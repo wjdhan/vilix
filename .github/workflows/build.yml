@@ -28,6 +28,22 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v7
 
+      - name: Check for case-insensitive path collisions
+        shell: python
+        run: |
+          import os
+          import subprocess
+
+          seen = {}
+          collisions = False
+          for raw in subprocess.check_output(['git', 'ls-files', '-z']).split(b'\0'):
+              path = os.fsdecode(raw)
+              previous = seen.setdefault(path.casefold(), path)
+              if previous != path:
+                  print(f'Case-insensitive path collision: {previous!r} and {path!r}')
+                  collisions = True
+          raise SystemExit(collisions)
+
       - uses: ./.github/actions/rust-setup
         with:
           toolchain: ${{ env.MSRV }}
