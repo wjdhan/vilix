@@ -20,6 +20,10 @@ Updated languages and queries:
 Packaging:
 -->
 
+# 26.12.1 (2026-12-18)
+
+* The Vilix tutorial now has thirteen hands-on chapters. Run `vx --tutor` or type `:tutor` to practise Vim commands and Range sessions.
+
 # 26.12 (2026-12-15)
 
 * Command-line hints describe what each command does without repeating Vim comparisons. Examples, arguments and shortcuts remain available in the hints and `:help`.

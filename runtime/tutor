@@ -1,304 +1,1404 @@
-========================================================================
-=                  Welcome to the Vilix tutorial                       =
-========================================================================
+                 V   V  IIIII  L      IIIII  X   X
+                 V   V    I    L        I     X X
+                 V   V    I    L        I      X
+                  V V     I    L        I     X X
+                   V    IIIII  LLLLL  IIIII  X   X
 
- Vilix has the keys of Vim. In this lesson you read a step, do it
- right here, and compare the result. It takes about twenty minutes.
+                   One cursor, many ways to edit.
 
- What you see is a copy. It is no file: nothing you do here is written
- anywhere, and the next lesson you open is new.
+         Welcome! Hold j to move down to the introduction.
 
-    vx --tutor         opens it from the shell
-    :tutor             opens it from the editor, in its own tab page
-    :q!                leaves it and gives up what you changed
-    :w practice.txt    keeps your copy in a file of that name
 
- Keys are written as you type them. Ctrl-r is the Control key held
- with r. Enter and Escape are the keys of those names. A command that
- starts with a colon, such as :q!, is typed and then run with Enter.
 
- A line that starts with --> is a line to practise on. The line below
- it shows what it should be when you are done.
 
- Press j to go down a line, or Ctrl-d to go down half a page. k and
- Ctrl-u go up.
+=================================================================
+=                         INTRODUCTION                          =
+=================================================================
 
-    1  Change text and take it back
-    2  See what you can type next
-    3  Find files and text
-    4  Edit by structure
-    5  Edit several places at once
-    6  What is off until you ask, and what needs a program
-    7  Where to read on
+ Vilix uses Vim keys. Right now you're in Normal mode: j moves
+ instead of typing a letter. Soon you'll switch to Insert mode
+ to write, then back to Normal to move again.
 
+ This text lives in a buffer, your working copy. It's unnamed.
+ Try things here! Each visit gives you a fresh copy:
 
-========================================================================
-=  1  CHANGE TEXT AND TAKE IT BACK                                     =
-========================================================================
+    From a shell, vx --tutor starts with just the lesson.
+    In Vilix, type :tutor and press Enter for a new tab page.
+    Your other work stays open.
 
- You are in Normal mode: keys are commands. h and l move left and
- right, w goes to the next word, 0 to the start of the line.
+ Start each exercise in Normal mode. Edit the line marked with
+ an arrow (-->). Compare it with the answer just below it.
+ Leave the arrow and the answer alone. Some exercises use plain
+ lines or temporary windows instead. Follow the steps to get back.
 
- 1.1  Delete and insert
+    hj      Press h, then j. Don't hold the first key down.
+    3j      A count: type 3, then j to move down three lines.
+    A       A capital letter means Shift and a together.
+    Ctrl-d  Hold Control and tap d to go down half a page.
+    Ctrl-u  Go up half a page. For one line up, press k.
 
- x deletes the character under the cursor. i starts Insert mode, where
- the keys you type are text, until Escape goes back to Normal mode.
+ Enter and Escape are keys. When asked to type "tea", type just
+ the three letters, not the quotes.
 
-  1. Go to the line marked --> below.
-  2. Put the cursor on a letter that is there once too often and
-     press x. Do so for each of them.
-  3. Put the cursor on the n of "mon", press i, type o and press
-     Escape.
+ Here's the route:
 
- --> Thhe coow jumpped over the mon.
-     The cow jumped over the moon.
+    1  Move and correct a sentence
+    2  Insert text and open lines
+    3  Combine commands or select first
+    4  Undo, copy and search
+    5  Change several places in a Range session
+    6  Find a character, replace and repeat
+    7  Reshape lines and adjust numbers
+    8  Keep text and record keys
+    9  Search for words and revisit jumps
+   10  Change case and discover commands
+   11  Toggle comments in a scratch window
+   12  Edit pairs and explore syntax
+   13  Move between windows and try optional tools
 
- 1.2  Change a word, and do it again
+ Coming back for lesson 12.1? From the line below, press /,
+ type the lesson number and press Enter to search for it.
+ Otherwise use j to start.
 
- An Operator acts on the text a Motion or a Text object names. c
- changes, and iw is the word the cursor is in: ciw deletes that word
- and starts Insert mode. A dot repeats the last change.
 
-  1. Put the cursor anywhere in the first "red" below.
-  2. Type ciw, then blue, then press Escape.
-  3. Go to the next "red" with w and press . (a dot). Do so once more.
 
- --> The red car passed the red bus and the red bike.
-     The blue car passed the blue bus and the blue bike.
 
- 1.3  Undo and redo
+=================================================================
+=                      1.1  MOVE FOUR WAYS                      =
+=================================================================
 
- u undoes the last change and Ctrl-r does it again. dd deletes a line.
+ Use j to reach the row with the star. Press 0 (zero) to get
+ to the very start of the line. Use l (lowercase L) to move
+ right to the star. If you pass it, h takes you left.
 
-  1. Go to the line below and press dd. The line is gone.
-  2. Press u. It is back. Press Ctrl-r: gone again. Press u once more.
-  3. Press u a few times more and watch the lines of 1.2 and 1.1 go
-     back to what they were. Ctrl-r, as many times, brings your work
-     back.
+             k
+         h   *   l
+             j
 
- --> Delete this line with dd, then bring it back with u.
-     Delete this line with dd, then bring it back with u.
+ 1. From the star, press j to land on j. Press k to come back.
+ 2. Press l four times to reach l. Press h four times to return.
+ 3. Hold j to head down to the next box.
 
 
-========================================================================
-=  2  SEE WHAT YOU CAN TYPE NEXT                                       =
-========================================================================
 
- You need not know every key. Start a command and stop: a box at the
- lower right lists what can follow. The box only shows. You type on as
- if it were not there, and Escape gives the command up.
 
-  1. Press d and look. The box lists what d can delete: Motions, Text
-     objects, a count. Press Escape. Nothing was deleted.
-  2. Press g and look. Press Escape.
+=================================================================
+=                  1.2  BACK OUT OF A COMMAND                   =
+=================================================================
 
- 2.1  The Leader menu
+ Some commands have names. A colon opens the Ex line at the
+ bottom of the screen. Enter runs the command. Let's cancel one.
 
- What Vim has no key for has a name instead: it is an Ex command,
- typed after a colon. The ones used most also have keys, and all those
- keys start with the Leader key. The Leader key is \ (backslash) unless
- your configuration names another.
+ 1. Anywhere on this line in Normal mode, press : (colon).
+ 2. Type "q!" and look for :q! at the bottom. Don't press Enter!
+ 3. Press Escape. The Ex line closes and you're still here.
 
-  1. Press \ and look. The box lists the keys that can follow, each
-     with what it does. A name with a + in front is a group with more
-     keys. Press Escape.
-  2. Press \ again, find "Open the picker of the Ex commands" in the
-     box and press its key. It is ? and the picker opens.
-  3. Type tutor. The list narrows to the command that opened this
-     lesson, with what it does.
-  4. Press Escape to close the picker. Enter would run the command.
-
- 2.2  If your keys are not these
-
- This lesson writes the keys vilix starts with. Your configuration can
- name another Leader key (mapleader) or map any of these keys to
- something else. Whatever it says, this holds:
-
-    the box     after your Leader key shows the keys as they are now,
-                your own mappings among them
-    :nmap       lists every mapping of Normal mode that is in effect,
-                and :vmap those of Visual mode. With keys after it,
-                only the mappings that begin with those keys.
-    the name    of a command runs it whatever the keys are: :ranges,
-                :file-picker, :command-palette. Tab completes a name.
-    :help       opens the reference. :help :ranges goes to a command,
-                :help dw to a key. :q closes it.
-
-  5. Type :nmap <Leader>t and press Enter. These are the keys of
-     lesson 4. Press Enter again to go on.
-
-
-========================================================================
-=  3  FIND FILES AND TEXT                                              =
-========================================================================
-
- A picker is a list that narrows while you type. In a wide terminal
- its right half shows the entry the > is on.
-
-    \f    the files of the workspace, by name
-    \/    the lines of those files that match a pattern
-    \b    the buffers that are open
-    \'    the picker that was open last, as you left it
-
- In a picker:
-
-    Tab, Ctrl-n        the next entry (Shift-Tab, Ctrl-p: go back)
-    Enter              open it in this window
-    Ctrl-s, Ctrl-v     open it in a new window, above or beside
-    Escape             close the picker and open nothing
-
-  1. Press \f. Type a few letters of the name of a file you know is
-     there. Move through the list with Tab.
-  2. Press Escape. Nothing was opened.
-  3. Press \/ and type a word that is in one of the files. Each entry
-     is a file and a line. Press Escape.
-  4. Press \' and the search is back with what you typed. Press
-     Escape.
-
- Enter would have opened the file in this window. The lesson is not
- lost then: it is a buffer still, and Ctrl-^ (on most keyboards
- Ctrl-6) comes back to it.
-
-
-========================================================================
-=  4  EDIT BY STRUCTURE                                                =
-========================================================================
-
- Vilix can read the syntax of a file: where a value, an argument or a
- function begins and ends. That needs a grammar for the language of
- the buffer. This lesson is plain text and has none, so make a small
- JSON buffer to practise in:
-
-  1. Type :new and press Enter. An empty window opens above this one.
-  2. Type :set filetype=json and press Enter.
-  3. Press i, type [10, 222, 34] and press Escape.
-
- Select by syntax node:
-
-  4. Put the cursor on 222 and press \to. The number is selected, in
-     Visual mode. Press \to again: now the whole list is, brackets and
-     all. \ti goes back in to the number. Press Escape.
+ Note: If you ever want to leave this copy without saving, type
+       :q! and press Enter. This closes the lesson window, or
+       exits Vilix if it's the last one.
 
- Change all of a kind:
-
-  5. Press 0 and then l to put the cursor on the 1 of 10. Press v.
-  6. Press \m. This opens a range session, the subject of lesson 5,
-     on what is selected.
-  7. Type fsiblings and press Enter. The bottom line says Ranges 1/3:
-     the three numbers, and not the commas or the brackets.
-  8. Type r0 and press Enter. The line is [0, 0, 0].
-  9. Type :q! and press Enter to close the JSON window. You are back
-     here.
-
- If step 4 answers "Syntax-tree is not available in current buffer",
- no grammar for JSON was found: see lesson 6.
-
- In a file of a programming language, \]f and \[f go to the next and
- the previous function, \]a and \[a to an argument, \]c and \[c to a
- comment. The Motions and Text objects of Vim, such as w, } and i(,
- go by the text as they always did. gd is Vim's too and looks at the
- text; \gd asks a language server.
-
-
-========================================================================
-=  5  EDIT SEVERAL PLACES AT ONCE                                      =
-========================================================================
-
- Vim changes one place, and a dot repeats the change at the next. A
- range session goes the other way round: it shows you a set of places
- first, the targets, and then makes one change to all of them.
-
- \m opens a range session, and so does :ranges. From Normal mode it
- starts with the whole buffer as one target, from Visual mode with
- what is selected. In this lesson, always select first, so that only
- the practice line can change.
-
- While the session is open the keys belong to it, and the lines at the
- bottom list them. Enter confirms what you typed. Escape gives it up,
- and Escape once more closes the session with nothing changed.
-
- 5.1  Match, look, replace
-
-  1. Go to the --> line below and press V to select the line.
-  2. Press \m. The bottom line says Ranges 1/1: one target, the line.
-  3. Press m and type cat. Three places are marked and the bottom
-     line says Ranges 1/3. Press Enter to take them.
-  4. Press r, type dog and press Enter. All three are changed, and you
-     are in Normal mode again.
-  5. Press u. One undo takes back all three. Ctrl-r makes the change
-     again.
-
- --> one cat, two cat, three cat
-     one dog, two dog, three dog
-
- 5.2  Split, keep, replace
-
- s splits every target where a pattern matches. k keeps the targets
- that have a match in them, and d drops those.
-
-  1. Go to the --> line below, press V and then \m.
-  2. Press s, type a comma and press Enter. Ranges 1/5: the five
-     pieces between the commas.
-  3. Press k, type cat and press Enter. Ranges 1/2: two pieces are
-     left.
-  4. Press r, type Z and press Enter.
-
- --> keep,cat one,dog two,cat three,keep
-     keep,Z,dog two,Z,keep
-
- There is more in a session. i and a insert before and after each
- target, o takes the name of an operation such as upper, sort or
- align, f the name of a refinement, t copies the targets to a
- register, and x runs a shell command on each. :help :ranges lists
- them.
-
-
-========================================================================
-=  6  WHAT IS OFF UNTIL YOU ASK, AND WHAT NEEDS A PROGRAM              =
-========================================================================
-
- With no configuration, every key you type does what it does in Vim.
- Two helpers change what typing does, so they are off until your
- config.toml names them:
-
-    [editor]
-    auto-pairs = true      typing ( also writes the )
-
-    [editor.smart-tab]
-    enable = true          Tab after text leaves the bracket or the
-                           string the cursor is in; needs a grammar
-
- :config-open opens that file, and :config-reload reads it again.
-
-  1. To try pairs now, type :set-option auto-pairs true and press
-     Enter.
-  2. Press o for a new line, type ( and press Escape. The line has ().
-  3. Press u, then type :set-option auto-pairs false and press Enter.
-
- Other things work once the program they talk to is there. Where it
- is missing the command says so, and nothing else is affected.
-
-    a grammar              the syntax tree of lesson 4, \]f and its
-                           like, colours
-    a language server      K, grn, gra, \gd, \gr, \d, \h and the menu
-                           of completions in Insert mode
-    a debug adapter        the keys after \G
-    a clipboard program    the registers "+ and "*, \y in Visual mode,
-                           \p
-    git                    \c, \]g and \[g, the marks beside changed
-                           lines
-
- In a shell, vx --health lists what was found, and vx --health rust
- what was found for one language.
-
-
-========================================================================
-=  7  WHERE TO READ ON                                                 =
-========================================================================
-
-    :help      the reference: every key by mode, the options, the Ex
-               commands
-    \?         every Ex command with what it does, to pick from
-    a pause    after the start of any command shows what can follow
-
- :q! leaves the lesson. :tutor brings a new one.
+
+
+
+=================================================================
+=                      1.3  LOSE A LETTER                       =
+=================================================================
+
+ Look for NORMAL on the status line near the bottom.
+
+ 1. On the arrow line, move to the first of the two s letters.
+ 2. Press x. The letter under the cursor disappears.
+
+ --> Pack the bassket.
+     Pack the basket.
+
+ Check the status line again. You're still in Normal mode, but
+ [+] now marks a change you haven't saved.
+
+ Note: If you removed the wrong letter, press u once to undo
+       that edit and try again.
+
+
+
+
+=================================================================
+=                      1.4  FILL IN A GAP                       =
+=================================================================
+
+ 1. On the arrow line, move to the a in the last word.
+ 2. Press i. The status line now says INSERT. Type "e".
+    The new letter goes just before the a.
+ 3. Press Escape. Look for NORMAL before you move on.
+
+ --> Bring the brad.
+     Bring the bread.
+
+
+
+
+=================================================================
+=                       1.5  KEEP A COPY?                       =
+=================================================================
+
+ There's no need to save. In fact, :w alone would fail here:
+ this buffer has no file name.
+
+ If you want to keep your work, choose a new path that doesn't
+ exist. For example, if practice.txt is free, type :w practice.txt
+ and press Enter. This creates the file and names your buffer.
+
+ In a named file, :w writes your changes to that file. Use :wq
+ to write and close the window. Press Enter to run either one.
+
+
+
+
+=================================================================
+=                      1.6  ASK FOR A HINT                      =
+=================================================================
+
+ 1. In Normal mode anywhere here, press \ (backslash). That's
+    the default Leader key. Watch for the Leader menu.
+ 2. Notice how quickly it disappears. By default, Vilix waits
+    one second for the next key. Press Escape to cancel if the
+    menu is still there.
+
+ The menu is a Next-input hint. It shows you what you can type;
+ you don't move into the box. Type Leader and the keys that
+ follow in quick succession. If the menu vanishes too soon,
+ press Escape and start again with Leader.
+
+ Note: If you've set mapleader, use your Leader instead of the
+       backslash. Check Normal mode mappings with :nmap and
+       Visual mode mappings with :vmap. Long lists may not fit.
+       To narrow the list, type :nmap <Leader>f (including the
+       angle brackets) and press Enter. Look for file-picker
+       by default. Press Escape to clear the list.
+
+
+
+
+=================================================================
+=                        CHAPTER 1 RECAP                        =
+=================================================================
+
+ * Move with h j k l. Use Ctrl-d and Ctrl-u for half pages.
+ * Delete one character with x. Insert before it with i.
+ * Press Escape to finish typing or cancel a command.
+ * [+] means unsaved changes. Use :q! and Enter to leave without
+   saving, or give :w a new path to keep your unnamed copy.
+
+
+
+
+=================================================================
+=                     2.1  BEFORE OR AFTER?                     =
+=================================================================
+
+ 1. Find the p on the arrow line. Press a to append after it.
+ 2. Type "s" and press Escape. Now there's a cup for each of us.
+
+ --> Set two cup.
+     Set two cups.
+
+ If you had used i on the p, the s would have gone before it.
+ Press u to undo a slip and try again.
+
+
+
+
+=================================================================
+=                      2.2  FINISH A LINE                       =
+=================================================================
+
+ 1. Start on the P on the arrow line. Press A.
+ 2. You're already at the end in Insert mode. Type " jam."
+    including the leading space and the period. Press Escape.
+
+ --> Pass the
+     Pass the jam.
+
+
+
+
+=================================================================
+=                  2.3  START AFTER THE INDENT                  =
+=================================================================
+
+ 1. On the indented line below, move to the second o.
+ 2. Press I (capital i). Type "At " including a space at the end,
+    then press Escape. "At" now follows the indent.
+ 3. Press u to put the line back as it was.
+
+    Noon
+
+ Note: I starts before the first nonblank character. On an arrow
+       line that's the arrow itself, so we used a plain line.
+
+
+
+
+=================================================================
+=                       2.4  OPEN A LINE                        =
+=================================================================
+
+ Use this plain line as the middle of a three-line timetable:
+
+    Midday
+
+ 1. On the M, press o (lowercase). Type "Dusk" and press Escape.
+    The new line appears below the old one.
+ 2. Press k to return to the middle of the day. Press O (capital).
+    Type "Dawn" and press Escape. It appears above.
+ 3. Read down: Dawn, Midday, Dusk. Press u twice to leave only
+    the original line.
+
+
+
+
+=================================================================
+=                        CHAPTER 2 RECAP                        =
+=================================================================
+
+ * Press i before a character or a after it.
+ * Use I to start after the indent, A to finish the line.
+ * Open a line below with o, above with O. Finish with Escape.
+
+
+
+
+=================================================================
+=                    3.1  HOW FAR IS A WORD?                    =
+=================================================================
+
+ A Motion tells the cursor where to go. Try three on this sign:
+
+    lake-side trail
+
+ 1. Start on the l of lake. Press e to reach the end of the word
+    (the e), then b to go back to its beginning.
+ 2. Press w to reach the next word. Surprise! The hyphen counts
+    as a word too. Another w lands on the s.
+ 3. Go back to the l of lake. Press 2w. Same s, with a count.
+
+ A WORD runs all the way to whitespace. Uppercase Motions treat
+ the whole hyphenated name as one WORD.
+
+ 4. From the l of lake again, press E to reach the e of side.
+    Press B to return to the l. Press W to jump to trail.
+
+
+
+
+=================================================================
+=               3.2  TELL A COMMAND HOW FAR TO GO               =
+=================================================================
+
+ An Operator waits for more keys to tell it what to act on.
+ Try d, the delete Operator, followed by a Motion you know.
+
+ 1. On the arrow line, move to the s of spare. Press d and pause.
+    Nothing has gone yet. Escape would cancel.
+ 2. Press w. The text up to (but not including) the p of plates
+    disappears, space and all. You're back in Normal mode.
+
+ --> Stack the spare plates.
+     Stack the plates.
+
+
+
+
+=================================================================
+=                   3.3  CHANGE A WORD TWICE                    =
+=================================================================
+
+ A Text object names a piece of text around the cursor. After
+ an Operator, iw means the inner word, without its spaces.
+ The Operator c changes text: it deletes and puts you in Insert
+ mode to write a replacement.
+
+ 1. On the arrow line, start on the first r. Press ciw.
+ 2. Type "fresh" and press Escape. Only the pears are fresh.
+ 3. Press 3w to reach the r before plums. Press . (a dot).
+    Both fruits are fresh now.
+
+ --> We need ripe pears and ripe plums.
+     We need fresh pears and fresh plums.
+
+ Note: A dot repeats the last complete Change. Here that includes
+       the word you typed, not just the deletion.
+
+
+
+
+=================================================================
+=               3.4  SEE IT BEFORE YOU DELETE IT                =
+=================================================================
+
+ In Visual mode you choose the area first and the Operator last.
+
+ 1. On the arrow line, move to the o of old. Press v to start
+    a characterwise selection. Press e to extend it to the d.
+ 2. Press l once to include the space. Check the highlight.
+    If it's wrong, press Escape and start again.
+ 3. Press d. The highlighted text vanishes. You're back in Normal.
+
+ --> Fold the old map.
+     Fold the map.
+
+ Note: Text objects work in Visual mode too. For instance, viw
+       highlights the word under the cursor. Escape lets it go.
+
+
+
+
+=================================================================
+=                3.5  SELECT ROWS OR A RECTANGLE                =
+=================================================================
+
+ Use this little table. We're just looking, so don't delete.
+
+    NW  NE
+    SW  SE
+
+ 1. On the N of NW, press V (capital). The whole line lights up.
+    Press j to include both lines, then Escape to leave linewise
+    Visual mode.
+ 2. Start on the N of NW again. Press Ctrl-v, then j and l.
+    In blockwise Visual mode only the left column, NW and SW,
+    should be marked. Press Escape to return to Normal mode.
+
+
+
+
+=================================================================
+=                        CHAPTER 3 RECAP                        =
+=================================================================
+
+ * Try w for the next word, e for an end and b for a start
+   behind you. Use W E B for WORDs. Add a count, as in 2w.
+ * Combine an Operator and a Motion (dw) or Text object (ciw).
+   Finish a change with Escape. Repeat it with a dot.
+ * Select characters with v, lines with V or a block with Ctrl-v.
+   Extend with Motions, then act or cancel with Escape.
+
+
+
+
+=================================================================
+=                  4.1  MAKE A LINE DISAPPEAR                   =
+=================================================================
+
+ 1. On the D of the arrow line, press dd. Doubling the delete
+    Operator takes the whole line. Only the answer remains.
+ 2. Press u to undo. Look for the arrow again.
+ 3. Press Ctrl-r to redo the deletion. The arrow is gone.
+ 4. Press u one last time to restore the practice line.
+
+ --> Delete this note.
+     Delete this note.
+
+
+
+
+=================================================================
+=                       4.2  MAKE AN ECHO                       =
+=================================================================
+
+ The Operator y yanks (copies) text into a Register, a place to
+ keep text for reuse. Put it back with p or P.
+
+ 1. On the h after the colon, press yiw to yank the word "ha".
+    It's still there. Press e to move to its last letter.
+ 2. Press p to put a copy after that letter. Now you have two.
+ 3. Press b to return to the h after the colon. Press P to put
+    another copy before it. You should have three.
+
+ --> Echo: ha!
+     Echo: hahaha!
+
+ Note: This uses a local Register. Deleting or changing text can
+       replace what you'll put next. Sharing with other programs
+       via the system clipboard needs a clipboard provider.
+
+
+
+
+=================================================================
+=                       4.3  FIND A BIRD                        =
+=================================================================
+
+ Use / to search forward and ? to search backward. Both take
+ Vim patterns. Plain letters like "finch" match themselves.
+
+ 1. On the S of the start line below, press /, type "finch" and
+    press Enter. Check that you landed on the f of finch-A.
+ 2. Press n for the next match (B), then N to go back to A.
+ 3. On the S of the stop line, press ?, type "finch" and press
+    Enter. Now you're on the f of finch-C.
+ 4. Press n to reach B, then N to return to C. Press j to go on.
+
+    START HERE
+    finch-A    finch-B    finch-C
+    STOP HERE
+
+ Note: Press Escape instead of Enter to cancel a search.
+
+
+
+
+=================================================================
+=                        CHAPTER 4 RECAP                        =
+=================================================================
+
+ * Delete a line with dd. Undo with u and redo with Ctrl-r.
+ * Yank a word with yiw. Put it after (p) or before (P) the cursor.
+ * Search with / or ? and Enter. Repeat in that direction with n
+   or go the other way with N.
+
+
+
+
+=================================================================
+=               5.1  PREVIEW, CANCEL AND REPLACE                =
+=================================================================
+
+ Want to change three colours at once? In a Range session you
+ can see the targets first, then give one operation to apply to
+ them all. Ordinary typing still works at one cursor.
+
+ Note: In Normal mode, \m or :ranges and Enter would start with
+       the WHOLE document. Here, always select first! In Visual
+       mode the session starts with just your selection.
+
+ 1. On the r of the first colour below, press V. Check that only
+    the arrow line is selected. Then press \m (Leader followed
+    by m). Look for Ranges 1/1: the line is one target.
+ 2. Press m for match. Type "red" but don't press Enter yet.
+    Three words light up. Ranges 1/3 means the first of three
+    targets is the primary one.
+ 3. Press Escape to cancel the prompt. Press Escape again to
+    close the session. You're back in linewise Visual mode.
+    Press Escape a third time to return to Normal. Nothing changed.
+
+ --> red kite, red hat, red boat
+     gold kite, gold hat, gold boat
+
+ Now make the edit on that same arrow line.
+
+ 4. In Normal mode on its first r, press V and then \m again.
+    Press m, type "red" and check for three targets. This time
+    press Enter to accept them.
+ 5. Press r for replace. Type "gold" and press Enter. All three
+    colours change and the session ends in Normal mode.
+ 6. Press u once. All three turn red again. Press Ctrl-r once
+    to put the gold back.
+
+
+
+
+=================================================================
+=                    5.2  KEEP WHOLE FIELDS                     =
+=================================================================
+
+ Match, split and filter take patterns (regular expressions).
+ Plain letters match themselves; a dot matches a single character.
+ We'll split a route at each comma and replace only the
+ stops that are closed.
+
+ 1. Start on the n of north below. Press V, check the line and
+    press \m to open a Range session.
+ 2. Press s to split, type a comma and press Enter. Look for
+    Ranges 1/5. The commas aren't part of the five fields.
+ 3. Press k to keep matches. Type "closed" and press Enter.
+    Ranges 1/2: the two entire fields containing that word remain.
+ 4. Press r, type "detour" and press Enter. You're back in Normal
+    mode. Check the commas and the three untouched stops.
+
+ --> north,closed pier,market,closed gate,south
+     north,detour,market,detour,south
+
+ Note: k keeps matching targets; d drops them from the set.
+       Neither one deletes any text.
+
+
+
+
+=================================================================
+=              5.3  OTHER WAYS TO USE THE TARGETS               =
+=================================================================
+
+ In a session, i and a ask for text to insert before or after
+ each target. Like r, they apply the text when you press Enter.
+ With o you can name an operation instead, such as "upper" to
+ turn the targets into capitals. Use f for a refinement, such as
+ the syntax exercise in Chapter 12.
+
+ For details, in Normal mode anywhere here type :help :ranges
+ and press Enter. Read the command entry, then type :q and press
+ Enter to close help and return.
+
+
+
+
+=================================================================
+=                        CHAPTER 5 RECAP                        =
+=================================================================
+
+ * Select a line with V before opening a session with \m.
+ * Use m to match, s to split and k to keep. Check the count.
+ * Press Escape to cancel a prompt, then again to leave the
+   session. Press Escape in Visual mode to clear the selection.
+ * Use r for replacement text and Enter to apply. One u undoes
+   the whole edit. Ctrl-r brings it back.
+
+
+
+
+=================================================================
+=                     6.1  LAND ON A COLON                      =
+=================================================================
+
+ A search can take you to another line. These four Motions can't.
+ Try them on the colours below, starting in Normal mode.
+
+    red:blue:green:gold
+
+ 1. On the r of red, press f then a colon. This finds the first
+    colon. Press ; to repeat and reach the second.
+ 2. Press , to repeat in reverse. Back on the first colon?
+ 3. Press t then a colon. This time you go only till the colon:
+    you stop one short, on the e of blue.
+ 4. Press f: to reach the second colon. Press T: to go back,
+    stopping just short of the first colon, on the b of blue.
+    Press F: to land on the first colon itself.
+
+ Note: To find a character across lines, use \af and then the
+       character. Repeat it with \a; (Leader, a, semicolon).
+
+
+
+
+=================================================================
+=                    6.2  REPLACE ONE LETTER                    =
+=================================================================
+
+ 1. Start on the X of the arrow line. Press r, then B.
+ 2. Check the gate. You're already back in Normal mode.
+    If you got the wrong gate, press u and try again.
+
+ --> Meet at Gate X.
+     Meet at Gate B.
+
+
+
+
+=================================================================
+=                 6.3  WRITE OVER A FEW LETTERS                 =
+=================================================================
+
+ 1. On the O of the arrow line, press R. Look for REPLACE.
+ 2. Type "NEW". In Replace mode, each letter overwrites the
+    one under the cursor. Don't type a space after the W.
+ 3. Press Escape to return to Normal. Check the rest of the map.
+
+ --> Map: OLD trail
+     Map: NEW trail
+
+
+
+
+=================================================================
+=                 6.4  REPEAT UP TO A LANDMARK                  =
+=================================================================
+
+ Can one Change replace two different words? Let's send a
+ postcard to ourselves.
+
+ 1. On the arrow line, start on the h of home. Press ct; to
+    change up to the next semicolon. The semicolon stays.
+ 2. Type "camp" and press Escape. Check the return address.
+ 3. Press f: to reach the next colon, then w to reach town.
+    Press . to repeat the Change. Both addresses now match.
+
+ --> From: home; To: town;
+     From: camp; To: camp;
+
+ Note: The dot repeats ct; and the text you typed, not the
+       trip to the second address. Undo with u once per address.
+
+
+
+
+=================================================================
+=                        CHAPTER 6 RECAP                        =
+=================================================================
+
+ * Use f to find a character and t to stop short. F and T go
+   backward. Repeat with ; or reverse with , on the same line.
+ * Replace one character with r and the new character.
+   Overwrite several with R and finish with Escape.
+ * Press . to repeat a complete Change.
+
+
+
+
+=================================================================
+=                 7.1  PAINT THE SAIL TO MATCH                  =
+=================================================================
+
+ 1. On the arrow line, press yiw on the b of blue to yank blue.
+ 2. Press 3w to reach white. Press viw and check the highlight.
+    If it covers more than the colour, press Escape and try again.
+ 3. Press p. In Visual mode a put replaces the highlighted area.
+    You're back in Normal mode. Do the two colours match?
+
+ --> Hull: blue Sail: white
+     Hull: blue Sail: blue
+
+ Note: To try again, undo with u and yank the colour again.
+       The text you replaced can take its place in the Register.
+
+
+
+
+=================================================================
+=                      7.2  JOIN TWO LINES                      =
+=================================================================
+
+ 1. On the T of the first plain line below, press J (capital).
+    The second line joins the first with a space between them.
+ 2. Read the whole direction on one line. Press u to undo the
+    join before going on.
+
+    Turn left
+    at dusk.
+
+ Note: Don't use J on an arrow line. You'd join the answer too!
+
+
+
+
+=================================================================
+=                 7.3  MOVE A LINE TO THE RIGHT                 =
+=================================================================
+
+ 1. Start on the l of the second line below. Press >> (the
+    greater-than key twice). The whole line moves to the right.
+ 2. Press u to undo the indent. The two lines line up again.
+
+    Supplies
+    lantern
+
+
+
+
+=================================================================
+=                    7.4  ONE MORE PASSENGER                    =
+=================================================================
+
+ 1. Start on the 8 of the arrow line. Press Ctrl-a to add one.
+    Now nine people are seated.
+ 2. Press 3w to reach the 2. Press Ctrl-x to subtract one.
+    Only one person is waiting. To try again, press u once
+    for each number you changed.
+
+ --> Seated: 8 Waiting: 2
+     Seated: 9 Waiting: 1
+
+
+
+
+=================================================================
+=                    7.5  LEAVE A DAY LATER                     =
+=================================================================
+
+ For dates and times try the Leader keys \+ and \- instead of
+ changing individual numbers.
+
+ 1. Start on the first 2 of the arrow line. Press \+ (Leader
+    then plus). One day later, it's the first of May.
+ 2. Press fa to reach the a of at, then w to reach the time.
+    Press \- to leave a minute earlier. Check the hour too.
+    Press u once per edit if you need to start over.
+
+ --> Depart 2026-04-30 at 12:00
+     Depart 2026-05-01 at 11:59
+
+
+
+
+=================================================================
+=                        CHAPTER 7 RECAP                        =
+=================================================================
+
+ * Yank with yiw. Select a word with viw and replace it with p.
+ * Join with J. Indent a line with >>. Undo with u.
+ * Add one with Ctrl-a, subtract one with Ctrl-x. Use \+ and \-
+   for a day on a date or a minute on a clock.
+
+
+
+
+=================================================================
+=                   8.1  KEEP THE FIRST SOUND                   =
+=================================================================
+
+ What if you need the first word after yanking a second one?
+ Give it a named Register. The double quote in these commands
+ is a key to press, followed by the Register name.
+
+ Note: These two lessons overwrite Registers a and b. If you
+       need what's in them, skip ahead to Chapter 9.
+
+ 1. Start on the t of tap on the arrow line. Press "ayiw
+    (double quote, a, y, i, w) to yank the word into Register a.
+ 2. Press w to reach clap, then yiw to yank that word too.
+    Check that neither yank changed the line.
+ 3. Press f! to reach the exclamation mark. Press "aP to put
+    the word from a before that mark. Look for tap, not clap.
+    If you miss, press u to undo the put and try again.
+
+ --> Beat: tap clap !
+     Beat: tap clap tap!
+
+
+
+
+=================================================================
+=                      8.2  RECORD A TICK                       =
+=================================================================
+
+ A macro is a series of keys saved in a Register. Record one
+ tick as you make it. Then play the keys at the next box.
+
+ 1. On the arrow line, start on the first opening bracket.
+    Press qb to start recording in Register b.
+ 2. Press l (lowercase L) to move onto the space. Press rX to
+    replace it with a capital X. Press q in Normal mode to stop.
+    Only the tea should be marked.
+ 3. Press f[ to reach the next opening bracket. Press @b to
+    play back the keys. Check that the milk is marked too.
+
+ --> Carton: [ ] tea  [ ] milk
+     Carton: [X] tea  [X] milk
+
+ Note: Stop recording before moving to the next box! To retry,
+       undo once per tick and record again. Putting with "bP
+       would write the keys as text instead of running them.
+
+
+
+
+=================================================================
+=                        CHAPTER 8 RECAP                        =
+=================================================================
+
+ * Prefix a yank or put with a double quote and a name.
+   Use "ayiw to save a word and "aP to put it before the cursor.
+ * Start recording with qb. Stop with q in Normal mode.
+   Press @b to execute the keys in Register b.
+
+
+
+
+=================================================================
+=              9.1  SEARCH WITHOUT TYPING THE WORD              =
+=================================================================
+
+    fern-A    ferns    fern-B
+
+ 1. Start on the f of fern-A above. Press * (star). This sets
+    a search for the whole word under the cursor and takes you
+    to the next one.
+ 2. Check where you landed. You skipped the plural and reached
+    the f of fern-B. Press # to search backward for that word.
+    You should be back at A.
+
+
+
+
+=================================================================
+=                  9.2  CHANGE A SEARCH MATCH                   =
+=================================================================
+
+ 1. On the W of the arrow line, press /, type "grey fox" with
+    the space and press Enter. You should be on the g.
+ 2. Press gn. The whole phrase lights up in Visual mode.
+    Wrong match? Press Escape and start again at the W.
+ 3. Press c, type "red kite" and press Escape. Check the time
+    of day: it shouldn't have changed.
+
+ --> Watch: grey fox at dawn
+     Watch: red kite at dawn
+
+ Note: From Normal mode, gn selects the match you're on or
+       the next one ahead. It uses the last search pattern.
+
+
+
+
+=================================================================
+=                   9.3  GO BACK TO THE SHORE                   =
+=================================================================
+
+ A search that takes you to another line is a jump. Vilix keeps
+ a list of jump positions so you can retrace your steps.
+
+    Quay
+       ~ ~ ~ ~ ~
+                 island
+
+ 1. Start on the Q above. Press /, type "island" and press Enter.
+    You've crossed the water.
+ 2. Press Ctrl-o to go back to the older position. Check for Q.
+ 3. Press Ctrl-i to go forward again. You're back on the island.
+
+
+
+
+=================================================================
+=                  9.4  READ A LABEL AND JUMP                   =
+=================================================================
+
+ 1. Start on the J below. Press zz to centre its line in the
+    window. Make sure both words are visible. Press \l (Leader
+    and lowercase L). Look for two characters covering the
+    start of the second word.
+
+    Jetty
+                 lighthouse
+
+ 2. Type those two characters in order. The labels disappear
+    and the cursor lands on the l of lighthouse.
+ 3. Press Ctrl-o to return to the J.
+
+ Note: Read the label you see, not the letters it covers.
+       Press Escape while the labels are up to cancel.
+
+
+
+
+=================================================================
+=                        CHAPTER 9 RECAP                        =
+=================================================================
+
+ * Search for the word under the cursor with * or go back with #.
+ * Use gn to select a search match, then c to change it.
+ * Return to an older jump with Ctrl-o, a newer one with Ctrl-i.
+ * Use \l and a two-character label to jump to a visible word.
+
+
+
+
+=================================================================
+=                   10.1  SEND A LOUD SIGNAL                    =
+=================================================================
+
+ Case changes can take a Text object too. Try gU (g then
+ uppercase U) with the inner word you used in Chapter 3.
+
+ 1. On the first s of the arrow line, press gU then iw.
+ 2. Check that only the signal turned to capitals. A single u
+    in Normal mode would undo the whole Change.
+
+ --> Radio: sos!
+     Radio: SOS!
+
+
+
+
+=================================================================
+=                    10.2  LOWER YOUR VOICE                     =
+=================================================================
+
+ 1. On the C of the arrow line, press gu then iw. This time
+    the u after g is lowercase.
+ 2. The shouting stops. Check that the sentence still starts
+    with a capital. Undo with u if you picked the wrong word.
+
+ --> Stay CALM.
+     Stay calm.
+
+
+
+
+=================================================================
+=                   10.3  ASK WHAT COMES NEXT                   =
+=================================================================
+
+ 1. In Normal mode on this line, press d and pause. Look for
+    a Next-input hint showing what you could delete. Press
+    Escape. You haven't deleted anything.
+ 2. On the same line, press \ and look for ? next to the
+    picker of Ex commands in the Leader menu. A plus sign
+    marks a group of keys. Press Escape to cancel.
+
+ Unlike d, Leader waits just one second by default. If the menu
+ disappears, press Escape and type the whole sequence again,
+ starting with Leader. A lone ? starts a backward search.
+
+ Note: If you've turned off auto-info, the keys still work.
+       If you've changed mapleader, use your Leader in place
+       of the backslash.
+
+
+
+
+=================================================================
+=                   10.4  CHECK YOUR MAPPINGS                   =
+=================================================================
+
+ What's \s for? It depends on the mode. Look it up without
+ running it. Type <Leader> literally here, angle brackets and
+ all. Start both commands in Normal mode on this line.
+
+ 1. Type :nmap <Leader>s and press Enter. By default you'll see
+    symbol-picker, for finding a symbol in the buffer.
+    Press Escape to clear the list without moving.
+ 2. Type :vmap <Leader>s and press Enter. Look for surround-add,
+    for wrapping a Visual area in a pair of delimiters. Press
+    Escape again.
+
+ Both commands list the mappings in effect that start with the
+ keys you give, including your own. With no keys, :nmap and
+ :vmap can show long lists. If the rows don't fit, the first
+ ones are hidden. Give a prefix to narrow the list.
+
+
+
+
+=================================================================
+=                 10.5  FIND A COMMAND BY NAME                  =
+=================================================================
+
+ A picker is a list you can narrow by typing. Use the command
+ palette to find the Ex command that opens this lesson.
+
+ 1. In Normal mode on this line, press \? to open the palette.
+ 2. Type "tutor". Look for :tutor and a description of what it
+    does. Enter would run it. Press Escape to cancel instead.
+ 3. Press \' (Leader then apostrophe) to recall the last picker.
+    Check that your filter is still there. Press Escape again.
+
+ Note: If the keys differ, type :command-palette and press
+       Enter instead. Tab completes names on the Ex line.
+       To look up a key, type :help dw and press Enter.
+       Type :q and press Enter to close help.
+
+
+
+
+=================================================================
+=                    10.6  FIND YOUR BUFFER                     =
+=================================================================
+
+ 1. In Normal mode on this line, press \b. This picker lists
+    the open buffers. Look for the star marking this one.
+    If you started with vx --tutor it may be the only entry.
+ 2. Press Escape. You're still in the lesson.
+
+ Note: The Leader keys for opening these pickers work in Normal
+       mode by default. Leave Visual mode with Escape first.
+
+
+
+
+=================================================================
+=                10.7  LOOK THROUGH A WORKSPACE                 =
+=================================================================
+
+ This part needs files in your workspace. If you have none,
+ skip to the recap. Start each step here in Normal mode.
+
+ 1. Press \f for the file picker. Type a few letters from a
+    file name you know. With several results, use Tab or Ctrl-n
+    to move down the list and Shift-Tab or Ctrl-p to go back.
+    In a wide window, look for a preview. Press Escape.
+ 2. Press \/ to search file contents. Type a word you expect
+    to find. Each hit shows a file and a matching line.
+    Press Escape without opening one.
+ 3. Press \' to see the search again. Check the word in the
+    prompt. Press Escape to return to this line.
+
+ Note: You can also type :file-picker and press Enter. In a
+       file picker, Enter opens the result in this window.
+       Ctrl-s or Ctrl-v opens it in a new window instead.
+       If you used Enter by accident, Ctrl-^ (usually Ctrl-6)
+       takes you back to the previous buffer.
+
+
+
+
+=================================================================
+=                       CHAPTER 10 RECAP                        =
+=================================================================
+
+ * Make a word uppercase with gUiw or lowercase with guiw.
+ * Pause after d for a hint. Type Leader shortcuts promptly.
+ * Check Normal mappings with :nmap and Visual ones with :vmap.
+ * Try \? for Ex commands, \b for buffers, \f for files and
+   \/ for text in files. Cancel with Escape. Recall with \'.
+
+
+
+
+=================================================================
+=                 11.1  COMMENT ONE LINE OR TWO                 =
+=================================================================
+
+ A window shows a buffer. Let's open a second window with a
+ throwaway buffer for two lines of Python. Read ahead first.
+ If there's no room for another window, skip to the recap.
+
+ 1. In Normal mode here, type :new and press Enter. Check that
+    you're in an empty window, NOT the lesson.
+ 2. Type :set filetype=python and press Enter. Now Vilix knows
+    that a line starting with # is a comment.
+ 3. Press i, type "lamp = 1" and press Enter. Type "bell = 0"
+    and press Escape. You're on the second line.
+
+ Note: To read ahead, press Ctrl-w, release both keys and press
+       p to visit the previous window. Scroll in the lesson,
+       then press Ctrl-w and p again to return to the bell.
+
+ 4. Press gcc. Only the second line changes to "# bell = 0".
+    Press gcc again to take the comment marker away.
+ 5. Press k to reach the first line. Press V then j to select
+    both lines. Press gc. Now both start with # and you're
+    back in Normal mode on the first line.
+ 6. Press V then j and gc again. Both markers disappear.
+ 7. In the Python window only, type :q! and press Enter.
+    The window closes and you're back in the lesson.
+
+ Note: If you get lost, press Escape and check which window
+       you're in before using :q! to close the scratch window.
+
+
+
+
+=================================================================
+=                       CHAPTER 11 RECAP                        =
+=================================================================
+
+ * Use gcc on one line or gc on Visual lines. Repeat to toggle.
+   These use the language's comment tokens. Here in the plain
+   text lesson there's no language set, so gcc does nothing.
+ * In a Range session, use o and type "comment" instead. Check
+   the preview before Enter. That operation works on the targets
+   and can fall back to # for lines even without a language.
+
+
+
+
+=================================================================
+=                   12.1  FIND THE OTHER HALF                   =
+=================================================================
+
+ Parentheses, brackets and braces come in pairs. Even in plain
+ text, % (percent) can help you see which ones go together.
+
+    nest((egg))!
+
+ 1. In Normal mode on the n above, press f then ( to reach
+    the first opening parenthesis.
+ 2. Press %. You skip over the inner pair and land on the
+    closing parenthesis just before the exclamation mark.
+ 3. Press % again to get back to the first one.
+
+
+
+
+=================================================================
+=                  12.2  KEEP THE PARENTHESES                   =
+=================================================================
+
+ Remember iw, the inner word? The Text object i( takes everything
+ inside a pair of parentheses, even the space between two words.
+
+ 1. On the arrow line, start on the s just inside the parentheses.
+    Press ci( (c, i, then the opening parenthesis).
+ 2. Type "air" and press Escape. Check that both ends stayed put.
+
+ --> Send(slow mail)
+     Send(air)
+
+ Note: If you missed, press u and try again. These edits don't
+       need a language or a grammar.
+
+
+
+
+=================================================================
+=                12.3  TAKE THE PARENTHESES TOO                 =
+=================================================================
+
+ 1. On the arrow line, move to the d inside the parentheses.
+ 2. Press da( (d, a, then the opening parenthesis). The Text
+    object a( includes the pair itself. No empty pair remains.
+
+ --> Letter(draft copy) ready.
+     Letter ready.
+
+
+
+
+=================================================================
+=                       12.4  WRAP A WORD                       =
+=================================================================
+
+ What if you want to keep the words and edit just the pair
+ around them? Try these three surround commands in Normal mode.
+
+ 1. On the arrow line, start on the f after the colon.
+ 2. Press ys then iw to name the inner word. Press ] to wrap
+    it in square brackets. You only type one bracket.
+
+ --> Tag: fragile
+     Tag: [fragile]
+
+
+
+
+=================================================================
+=                      12.5  CHANGE A PAIR                      =
+=================================================================
+
+ 1. Start on the first e inside the parentheses below.
+ 2. Press cs for change surround. Type ( for the old pair
+    and [ for the new one. Check both ends of the word.
+
+ --> Route: (express)
+     Route: [express]
+
+
+
+
+=================================================================
+=                      12.6  UNWRAP A WORD                      =
+=================================================================
+
+ 1. On the p of the arrow line, press ds then [.
+ 2. Both brackets disappear. The word inside stays put.
+
+ --> Six [parcels].
+     Six parcels.
+
+ Note: One u undoes a surround command. Compare ds[ with da[,
+       which would also delete the word between the brackets.
+
+
+
+
+=================================================================
+=          12.7  SELECT A NUMBER, THEN THE WHOLE LIST           =
+=================================================================
+
+ Optional: Vilix can recognise parts of a language, called syntax
+ nodes. You need a grammar for that language, not a language
+ server. If you don't have a JSON grammar, skip to the recap.
+
+ Read this exercise through first. If a step fails, press Escape
+ until you're in Normal mode. In the scratch window only, type
+ :q! and press Enter to return. See Chapter 13 for health checks.
+
+ 1. In Normal mode here, type :new and press Enter. Make sure
+    the cursor is in a new, empty window before you continue.
+ 2. Type :set filetype=json and press Enter.
+ 3. Press i and type "[10, 222, 34]" without the quotes.
+    If you use auto-pairs, leave off the closing bracket that
+    Vilix supplied. Press Escape.
+
+ Note: Need to scroll the lesson? In Normal mode press Ctrl-w
+       then p to switch windows. Repeat to return to the list.
+
+ 4. Press F then 2 to reach the last 2. Press \to to select
+    the whole number in Visual mode. Look for just 222.
+ 5. Press \to again. Now the whole list lights up, brackets
+    and all. Press \ti to shrink back to 222. Press Escape.
+
+ The numbers share a parent, the list. That makes them siblings.
+ Let's change all three without touching the punctuation.
+
+ 6. Press 0 (zero) then l to land on the 1 of 10. Press v,
+    then \m to start a Range session on just that character.
+ 7. Press f for a refinement. Type "siblings" and press Enter.
+    Check for Ranges 1/3 and three highlighted numbers. This
+    refinement reaches outside the selection on purpose.
+ 8. Press r, type "0" and press Enter. Look for [0, 0, 0].
+ 9. Back in Normal mode in the JSON window, type :q! and press
+    Enter to close just that window. You're back here.
+
+ Note: In code with a grammar and rules for finding functions,
+       use \]f for the next function or \[f for the previous
+       one. Try \]a and \[a for arguments, \]c and \[c for
+       comments. Ctrl-o takes you back after a jump.
+
+
+
+
+=================================================================
+=                       CHAPTER 12 RECAP                        =
+=================================================================
+
+ * Match brackets with %. Change inside with ci( or delete
+   the contents and the pair with da(.
+ * Wrap a word with ysiw], switch pairs with cs([ or remove
+   just the brackets with ds[.
+ * With a grammar, expand with \to and shrink with \ti.
+   From Visual mode, use \m then f and "siblings" to target
+   related nodes. Check the highlights before replacing.
+
+
+
+
+=================================================================
+=                  13.1  VISIT AN EMPTY WINDOW                  =
+=================================================================
+
+ One window can show the lesson while another shows your notes.
+ Read the steps first. They assume the default split direction.
+ If there's no room for a split, skip to 13.3.
+
+ 1. In Normal mode here, press Ctrl-w, let go, then press n.
+    Just like :new and Enter, this puts you in an empty window
+    above the lesson. Check that there are two windows.
+ 2. Press Ctrl-w then j. The cursor moves down to the lesson.
+ 3. Press Ctrl-w then k to go back up to the empty window.
+    Check that it's empty before you press Ctrl-w then c.
+    This closes just that window. The lesson fills the space.
+
+ Note: With splitbelow set, the new window opens below instead.
+       Reverse j and k in these two exercises. For windows side
+       by side, use Ctrl-w then h for left or l for right.
+
+
+
+
+=================================================================
+=               13.2  SEE ONE EDIT IN TWO PLACES                =
+=================================================================
+
+ 1. In Normal mode on the D below, press Ctrl-w then s.
+    Now both windows show this very same buffer.
+
+    Dock
+
+ 2. In the new window, press rR to turn Dock into Rock.
+    Look for the change in both windows.
+ 3. Press Ctrl-w then j to check the original window. Same Rock?
+ 4. Press Ctrl-w then k to get back to the new window. Press u
+    to undo the edit. Both should say Dock again.
+ 5. With two windows still open, press Ctrl-w then c to close
+    the extra view. You're back where you started.
+
+ Note: Ctrl-w then v splits this buffer vertically instead.
+       To open a file in a split, use \f in Normal mode in a
+       populated workspace. On a file in the picker, Ctrl-v
+       opens a vertical split, Ctrl-s a horizontal one. Escape
+       cancels the picker without opening anything.
+
+
+
+
+=================================================================
+=             13.3  MOVE THE CURSOR OR THE WINDOW?              =
+=================================================================
+
+ The Ctrl-w keys above are Vim's. Moving the cursor between
+ windows leaves the windows where they are. What if you want
+ the windows themselves to trade places?
+
+ Look up the keys without racing the Leader menu. In Normal
+ mode here, type <Leader> literally, including the brackets.
+
+ 1. Type :nmap <Leader>wx and press Enter. Look for four swap
+    directions. Press Escape to clear the list.
+ 2. Type :nmap <Leader>wt and press Enter. Look for
+    window-transpose. Press Escape. The layout hasn't changed.
+
+ With two windows, \wx then j would swap this window with the
+ one below. Use h, k or l instead to swap left, up or right.
+ Use \wt to turn a row of windows into a column or back again.
+
+
+
+
+=================================================================
+=                   13.4  TRY A HELPING HAND                    =
+=================================================================
+
+ The hints you've seen come from auto-info, on by default.
+ Two Insert mode helpers are off by default:
+
+    auto-pairs   Type ( and Vilix supplies the closing ) for you.
+    smart-tab    Press Tab after text to move past the end of a
+                 syntax node, such as a string. Needs a grammar.
+
+ Try auto-pairs just for a moment. If you have custom settings,
+ skip this trial. It changes a setting for the whole editor.
+
+ 1. In Normal mode on this line, type :set-option auto-pairs true
+    and press Enter.
+ 2. Press o for a new line. Type just ( and press Escape.
+    Look for () on the line you opened.
+ 3. Press u once to remove that line.
+ 4. Restore the default: type :set-option auto-pairs false and
+    press Enter. Type :get-option auto-pairs and press Enter.
+    Check that it says false.
+
+
+
+
+=================================================================
+=                 13.5  CHECK WHAT'S AVAILABLE                  =
+=================================================================
+
+ There's nothing to install to finish the lesson. If you skipped
+ a step, here's what to look for later:
+
+ * For syntax nodes you need a grammar. In a shell, not on the
+   Ex line, run vx --health json and look for Tree-sitter parser.
+   Try vx --health for an overview.
+ * File and search pickers need files in your workspace. To
+   share text with other programs you need a clipboard provider.
+ * A jump to a definition with \gd needs a language server.
+   Plain gd searches the text instead. Debugging with the keys
+   after \G needs a debug adapter.
+ * Use \c for changed files in a Git repository. In a tracked
+   file, \]g and \[g go to the next and previous change.
+
+
+
+
+=================================================================
+=                       CHAPTER 13 RECAP                        =
+=================================================================
+
+ * Press Ctrl-w, then n for an empty split or s for another
+   view of this buffer. Press Ctrl-w then v to split vertically.
+ * After Ctrl-w, use h j k l to move or c to close this window.
+   Use \wx and a direction to swap, \wt to transpose.
+ * Hints are on by default. Auto-pairs and smart-tab are opt-in.
+   Check optional tools from a shell with vx --health.
+
+
+
+
+=================================================================
+=                       WHERE TO READ ON                        =
+=================================================================
+
+ You've reached the end! Pick a command you want to try again.
+
+ 1. In Normal mode here, type :help and press Enter to open the
+    reference. To read about this lesson, try :help :tutor
+    instead. In the help window type :q and press Enter to
+    come back.
+ 2. To discover commands, press \? and type part of a name.
+    Press Escape to cancel. To see what keys can follow a
+    command like d, pause after it, then press Escape.
+
+ Ready to leave? In the lesson window, type :q! and press Enter
+ to leave without saving. For a fresh copy in Vilix, type :tutor
+ and press Enter. From a shell, start again with vx --tutor.

@@ -4,11 +4,15 @@ Open a file with `vx notes.txt`. You start in Normal mode. Press `i`, type a lin
 
 ### Learn by doing
 
-`vx --tutor` starts the editor on the lesson, and `:tutor` opens it from inside, in a tab page of its own so that your windows stay as they are. The lesson is a text you edit while you read it: Vim's change, repeat and undo, the box that shows what you can type next, the pickers, a syntax node and its siblings, and a range session, each with a line to practise on and the line it should become.
+Start with `vx --tutor` from a shell. It opens just the lesson, not any files named alongside it. Already in Vilix? Type `:tutor` and press Enter. The lesson opens in a new tab page, leaving your windows in place. Either way you get a fresh, unnamed copy you can edit as you read.
 
-What opens is a copy with no file name. Nothing you do in it is written anywhere, the installed lesson (`tutor` in the runtime directory) is never changed, and each time you open it you get a new one. `:q!` leaves it; `:w practice.txt` keeps your copy. With `--tutor`, files named on the command line are not opened.
+Hold `j` to reach the introduction. In thirteen chapters you'll go from fixing a letter to combining Vim commands, changing several places in a Range session and working in splits. Edit each arrow line and compare it with the answer underneath. Other exercises use plain lines or temporary windows. You can skip the workspace pickers and the JSON exercise if you don't have files to search or a JSON grammar.
 
-The lesson writes the keys vilix starts with. If your configuration names another `mapleader` or maps those keys, the lesson says how to find what is in effect: the box after your Leader key, `:nmap`, and the name of each command.
+The keys here are the defaults. If you've changed `mapleader`, use your Leader instead of `\`. The Leader menu shows what comes next, but by default you have one second to type the next key. Type the keys in quick succession. If the menu disappears, press Escape and start again with Leader.
+
+Check Normal mode mappings with `:nmap` and Visual mode mappings with `:vmap`. Long lists can be clipped at the top. Try a prefix: type `:nmap <Leader>f` (including the angle brackets) and press Enter. Look for `file-picker` by default. Press Escape to clear the list without moving. Use `:command-palette` to find Ex commands by name.
+
+There's no need to save. In the lesson window, type `:q!` and press Enter to leave without saving. To keep your work, give `:w` a new path first, for example `:w practice.txt` if that file doesn't exist. This names your copy and leaves the installed lesson alone.
 
 ### Edit as in Vim
 
