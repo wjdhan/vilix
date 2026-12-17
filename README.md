@@ -9,17 +9,35 @@ is the [Helix fork point](https://github.com/helix-editor/helix/commit/ffcec2ede
 This repository includes the editor, runtime, build files and conformance tests.
 Private development records and historical comparison runs are not included.
 
-## Build and start
+## Install from source
 
-From this checkout, with Rust, Git and a C/C++ compiler installed:
+On Linux or macOS, install [Rust via rustup](https://rustup.rs/), Git and a
+C/C++ compiler with C++14 support. The first build needs internet access
+to download dependencies and compile the Tree-sitter grammars.
 
 ```sh
+git clone https://github.com/wjdhan/vilix.git
+cd vilix
 cargo install --locked --path helix-term
+```
+
+`helix-term` is the directory containing the editor package. The command
+installs **`vx`**, not `hx`. Its themes, queries and compiled grammars stay
+in the checkout's `runtime/` directory.
+
+**Try it now** from the repository root:
+
+```sh
 export VILIX_RUNTIME="$PWD/runtime"
+vx --health
 vx README.md
 ```
 
-Type `:q` and press Enter to quit. See the [book](book/src/title-page.md) for editing examples, configuration and the command reference.
+Type `:q` and press Enter to quit. The export lasts only for this shell.
+For a [one-time setup, version selection and troubleshooting](book/src/building-from-source.md),
+see the build guide. Keep the checkout in place while using its runtime.
+
+See the [book](book/src/title-page.md) for editing examples, configuration and the command reference.
 
 ## What “complete” means
 
