@@ -1,0 +1,92 @@
+# Motions inside a line: `0 <Home> ^ $ <End> g_ |`, and `virtualedit`.
+
+[defaults]
+buffer = """
+  some text here   
+plain
+\ttab\tsep
+    
+
+가나다라
+end
+"""
+
+[[product]]
+name = '{n}{key}'
+keys = '{n}{key}'
+cursor = [1, 7]
+axes = [
+  [{ key = '<Home>' }, { key = '^' }, { key = '$' }, { key = '<End>' }, { key = 'g_' }, { key = '|' }],
+  [{ n = '' }, { n = '2' }, { n = '5' }, { n = '99' }],
+]
+
+[[case]]
+name = '0'
+cursor = [1, 7]
+keys = '0'
+
+[[case]]
+name = '0 in the first column'
+keys = '0'
+
+[[case]]
+name = '0 on a line of blanks'
+cursor = [4, 2]
+keys = '0'
+
+[[product]]
+name = '{key} over tabs'
+keys = '{key}'
+cursor = [3, 5]
+axes = [[{ key = '|' }, { key = '3|' }, { key = '8|' }, { key = '9|' }, { key = '12|' }, { key = '13|' }, { key = '17|' }, { key = '^' }, { key = '$' }, { key = '0' }]]
+
+[[product]]
+name = '{key} over wide characters'
+keys = '{key}'
+cursor = [6, 3]
+axes = [[{ key = '2|' }, { key = '3|' }, { key = '4|' }, { key = '8|' }, { key = '9|' }, { key = '$' }, { key = 'g_' }, { key = '^' }]]
+
+[[product]]
+name = '{key} on a line of blanks'
+keys = '{key}'
+cursor = [4, 1]
+axes = [[{ key = '^' }, { key = '$' }, { key = 'g_' }, { key = '<Home>' }, { key = '<End>' }, { key = '3|' }]]
+
+[[product]]
+name = '{key} on an empty line'
+keys = '{key}'
+cursor = [5, 0]
+axes = [[{ key = '0' }, { key = '^' }, { key = '$' }, { key = 'g_' }, { key = '5|' }, { key = '<Home>' }, { key = '<End>' }]]
+
+[[product]]
+name = '{key} in the last line'
+keys = '{key}'
+cursor = [7, 1]
+axes = [[{ key = '2$' }, { key = '2g_' }, { key = '2<End>' }, { key = '$' }, { key = 'g_' }]]
+
+# ----- virtualedit -----
+[[product]]
+name = '{keys} with virtualedit=onemore'
+keys = '{keys}'
+cursor = [2, 2]
+options = { virtualedit = 'onemore' }
+axes = [[
+  { keys = '$' }, { keys = 'l' }, { keys = '9l' }, { keys = '$l' }, { keys = '$lh' }, { keys = '$lj' }, { keys = '$lk' },
+  { keys = '$lx' }, { keys = '$ldh' }, { keys = '$l0' }, { keys = 'e' }, { keys = '$lb' }, { keys = '$lw' }, { keys = '$ldw' }, { keys = 'jj$l' },
+]]
+
+# ----- after an Operator -----
+[[product]]
+name = 'd{key}'
+keys = 'd{key}'
+cursor = [1, 7]
+axes = [[
+  { key = '0' }, { key = '<Home>' }, { key = '^' }, { key = '$' }, { key = '<End>' }, { key = 'g_' },
+  { key = '|' }, { key = '5|' }, { key = '12|' }, { key = '99|' }, { key = '2$' }, { key = '2g_' }, { key = '99$' },
+]]
+
+[[product]]
+name = 'd{key} on an empty line'
+keys = 'd{key}'
+cursor = [5, 0]
+axes = [[{ key = '0' }, { key = '$' }, { key = '^' }, { key = 'g_' }, { key = '2$' }]]

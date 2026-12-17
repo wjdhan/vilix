@@ -1,0 +1,11 @@
+[defaults]
+buffer = "origin\nfirst foo\nsecond foo\n"
+cursor = [1, 2]
+
+[[product]]
+name = '{search} then {navigation}'
+keys = '{search}{navigation}'
+axes = [
+  [{search='/foo<CR>'}, {search='/foo<Esc>'}, {search='/absent<CR>'}],
+  [{navigation=''}, {navigation='<C-o>'}, {navigation="`'"}],
+]

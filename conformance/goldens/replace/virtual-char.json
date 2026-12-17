@@ -1,0 +1,33 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"gr replaces a character","input":"827fc1790f3de80f","text":"xne two three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,0],"registers":{".":{"text":"x","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,1],"^":[1,1]}},
+    {"name":"gr with a count","input":"b6cf5e2103b85eb8","text":"xxx two three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,2],"registers":{".":{"text":"x","type":"charwise"}},"marks":{".":[1,2],"[":[1,0],"]":[1,3],"^":[1,3]}},
+    {"name":"gr with a count past the end of the line","input":"99ae52aea2a28829","text":"one two three\nfoxxx\n\ttab\tbed\na\tb\n","cursor":[2,4],"registers":{".":{"text":"x","type":"charwise"}},"marks":{".":[2,4],"[":[2,2],"]":[2,5],"^":[2,5]}},
+    {"name":"gr with a count to the end of the line","input":"e724bcb99fb4fe98","text":"one two three\nfoxx\n\ttab\tbed\na\tb\n","cursor":[2,3],"registers":{".":{"text":"x","type":"charwise"}},"marks":{".":[2,3],"[":[2,2],"]":[2,4],"^":[2,4]}},
+    {"name":"gr before a tab takes none of it","input":"53bb0f3df4938315","text":"one two three\nfour\nx\ttab\tbed\na\tb\n","cursor":[3,0],"registers":{".":{"text":"x","type":"charwise"}},"marks":{".":[3,0],"[":[3,0],"]":[3,1],"^":[3,1]}},
+    {"name":"gr with a count before a tab","input":"943c81b2b43946ae","text":"one two three\nfour\nxxx\ttab\tbed\na\tb\n","cursor":[3,2],"registers":{".":{"text":"x","type":"charwise"}},"marks":{".":[3,2],"[":[3,0],"]":[3,3],"^":[3,3]}},
+    {"name":"gr with a count that takes the tab","input":"7fe4f37be9a20f51","text":"one two three\nfour\nxxxxxxxxtab\tbed\na\tb\n","cursor":[3,7],"registers":{".":{"text":"x","type":"charwise"}},"marks":{".":[3,7],"[":[3,0],"]":[3,8],"^":[3,8]}},
+    {"name":"gr with a tab takes what it covers","input":"d01eb0b23396e16c","text":"\tthree\nfour\n\ttab\tbed\na\tb\n","cursor":[1,0],"registers":{".":{"text":"\u0016\t","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,1],"^":[1,1]}},
+    {"name":"gr with a tab and a count","input":"ef3aae554505f686","text":"\t\t\nfour\n\ttab\tbed\na\tb\n","cursor":[1,1],"registers":{".":{"text":"\u0016\t","type":"charwise"}},"marks":{".":[1,1],"[":[1,0],"]":[1,2],"^":[1,2]}},
+    {"name":"gr with CR types a carriage return","input":"f63f3ba21d598334","text":"one \ro three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,4],"registers":{".":{"text":"\u0016\r","type":"charwise"}},"marks":{".":[1,4],"[":[1,4],"]":[1,5],"^":[1,5]}},
+    {"name":"gr with CR and a count","input":"3dc8a47e7c00003e","text":"one \r\rthree\nfour\n\ttab\tbed\na\tb\n","cursor":[1,5],"registers":{".":{"text":"\u0016\r","type":"charwise"}},"marks":{".":[1,5],"[":[1,4],"]":[1,6],"^":[1,6]}},
+    {"name":"the dot command repeats gr","input":"7b31ad869b25a11c","text":"xxe xxo three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,5],"registers":{".":{"text":"x","type":"charwise"}},"marks":{".":[1,5],"[":[1,4],"]":[1,6],"^":[1,6]}},
+    {"name":"gr on an empty line","input":"3557799ad004426e","text":"x\nnext\n","cursor":[1,0],"registers":{".":{"text":"x","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,1],"^":[1,1]}},
+    {"name":"gr with a wide character","input":"b203b865318f2409","text":"한e two three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,0],"registers":{".":{"text":"한","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,3],"^":[1,3]}},
+    {"name":"gr on a wide character leaves a blank","input":"6c6180a5838820e2","text":"x 글 text\n","cursor":[1,0],"registers":{".":{"text":"x","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,1],"^":[1,1]}},
+    {"name":"gr with a digraph","input":"02ae900469671d35","text":"äne two three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,0],"registers":{".":{"text":"ä","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,2],"^":[1,2]}},
+    {"name":"gr with a character by its value","input":"62f7450e20e21914","text":"Ane two three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,0],"registers":{".":{"text":"A","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,1],"^":[1,1]}},
+    {"name":"gr and Esc do nothing","input":"7c4b2a22f22fd60a","text":"one two three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,0]},
+    {"name":"undo after gr","input":"5abbbf1952491657","text":"one two three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,0],"registers":{".":{"text":"x","type":"charwise"}},"marks":{"'":[1,2],".":[1,0],"[":[1,0],"]":[1,0],"^":[1,3]}},
+    {"name":"gr where modifiable is off","input":"5dc98942761ed4e5","text":"one two three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,0]},
+    {"name":"the dot command repeats gr with a new count","input":"7ae56fb9a0d0bf3f","text":"xxe xxx three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,6],"registers":{".":{"text":"x","type":"charwise"}},"marks":{".":[1,6],"[":[1,4],"]":[1,7],"^":[1,7]}},
+    {"name":"the dot command repeats gr after undo","input":"67dfbdb9958fa0f5","text":"one xxo three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,5],"registers":{".":{"text":"x","type":"charwise"}},"marks":{"'":[1,1],".":[1,5],"[":[1,4],"]":[1,6],"^":[1,6]}},
+    {"name":"gr after a register name","input":"da3b078505c31b64","text":"xxe two three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,1],"registers":{".":{"text":"x","type":"charwise"}},"marks":{".":[1,1],"[":[1,0],"]":[1,2],"^":[1,2]}},
+    {"name":"gr with a count on the last character","input":"ca2f81e189be81b1","text":"one two threxxx\nfour\n\ttab\tbed\na\tb\n","cursor":[1,14],"registers":{".":{"text":"x","type":"charwise"}},"marks":{".":[1,14],"[":[1,12],"]":[1,15],"^":[1,15]}},
+    {"name":"gr with a blank","input":"95e501178bcb3f03","text":" ne two three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,0],"registers":{".":{"text":" ","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,1],"^":[1,1]}},
+    {"name":"gr with CTRL-V and a tab","input":"238826df35025502","text":"\tthree\nfour\n\ttab\tbed\na\tb\n","cursor":[1,0],"registers":{".":{"text":"\u0016\t","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,1],"^":[1,1]}},
+    {"name":"gr with CTRL-V and CR","input":"dccd642122eabb76","text":"\re two three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,0],"registers":{".":{"text":"\u0016\r","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,1],"^":[1,1]}},
+    {"name":"gr with a digit and a count","input":"16393f1af18688ba","text":"55e two three\nfour\n\ttab\tbed\na\tb\n","cursor":[1,1],"registers":{".":{"text":"5","type":"charwise"}},"marks":{".":[1,1],"[":[1,0],"]":[1,2],"^":[1,2]}}
+  ]
+}

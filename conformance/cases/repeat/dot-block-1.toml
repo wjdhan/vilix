@@ -1,0 +1,150 @@
+# `.` after a blockwise Visual command: as many lines and columns from the
+# cursor.
+
+[defaults]
+buffer = """
+abcdefghijklmnopqrstuvwxyz
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+0123456789
+short
+
+abcdefghijklmnopqrstuvwxyz
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+0123456789012345
+last line of all
+"""
+
+# Blocks begun at the cursor (a block to the line ends and one made upwards
+# are in `dot-block-2.toml`)
+[[product]]
+name = '{select}{op}{then}'
+keys = '{select}{op}{then}'
+cursor = [1, 2]
+axes = [
+  [
+    { select = '<C-v>' }, { select = '<C-v>j' }, { select = '<C-v>jll' }, { select = '<C-v>jlO' },
+  ],
+  [
+    { op = 'd' }, { op = 'x' }, { op = 'cX<Esc>' }, { op = 'IX<Esc>' }, { op = 'AX<Esc>' }, { op = 'rZ' },
+    { op = '~' }, { op = 'U' }, { op = 'u' }, { op = '>' }, { op = '<lt>' }, { op = 'D' }, { op = 'C!<Esc>' },
+    { op = 'J' }, { op = '$AX<Esc>' },
+  ],
+  [{ then = '.' }, { then = 'j.' }, { then = '5j04l.' }, { then = '2.' }],
+]
+
+[[case]]
+name = 'columns, not characters: a tab'
+buffer = "abcdefghijklmnop\na\tbcdefghi\n\tabcdefghi\nabcdefghijklmnop\n"
+keys = 'l<C-v>4ldj0.'
+
+[[case]]
+name = 'columns, not characters: from inside a tab'
+buffer = "abcdefghijklmnop\nabcdefghijklmnop\n\tabcdefghi\n\tabcdefghi\n"
+keys = 'l<C-v>j4ldjj0.'
+
+[[case]]
+name = 'columns, not characters: wide characters'
+buffer = "abcdefghijklmnop\n한글한글한글한글\n한글한글한글한글\nabcdefghijklmnop\n"
+keys = 'l<C-v>2ldj0.'
+
+[[case]]
+name = 'columns over wide characters repeated on narrow ones'
+buffer = "한글한글한글한글\n한글한글한글한글\nabcdefghijklmnop\nabcdefghijklmnop\n"
+keys = '<C-v>jldjj0.'
+
+[[case]]
+name = 'a block that splits a wide character in .'
+buffer = "abcdefghijklmnop\nabcdefghijklmnop\na한글한글한글한글\na한글한글한글한글\n"
+keys = '<C-v>jlldjj0.'
+
+[[case]]
+name = 'I in a block that splits a wide character in .'
+buffer = "abcdefghijklmnop\nabcdefghijklmnop\na한글한글한글한글\na한글한글한글한글\n"
+keys = 'll<C-v>jlIX<Esc>jj0ll.'
+
+[[case]]
+name = 'more lines than there are'
+keys = '<C-v>3jldG.'
+
+[[case]]
+name = 'I with more lines than there are'
+keys = '<C-v>3jlIX<Esc>Gk.'
+
+[[case]]
+name = 'I over short lines in .'
+keys = '5l<C-v>jIX<Esc>jj.'
+
+[[case]]
+name = 'A over short lines in .'
+keys = '7l<C-v>jAX<Esc>jj.'
+
+[[case]]
+name = '$ then A in . reaches every line end'
+keys = '<C-v>j$AX<Esc>jj.'
+
+[[case]]
+name = '$ then d in . reaches every line end'
+keys = '5l<C-v>j$d5j.'
+
+[[case]]
+name = '$ then c in .'
+keys = '5l<C-v>j$cX<Esc>5j.'
+
+[[case]]
+name = 'a block in an empty line in .'
+keys = '<C-v>jld3j.'
+
+[[case]]
+name = 'I then . on an empty line'
+keys = '<C-v>jIX<Esc>4j.'
+
+[[case]]
+name = 'A then . on an empty line'
+keys = 'll<C-v>jAX<Esc>4j.'
+
+[[case]]
+name = 'from blockwise to charwise'
+keys = '<C-v>jlvdj.'
+
+[[case]]
+name = 'from charwise to blockwise'
+keys = 'vjl<C-v>dj.'
+
+[[case]]
+name = 'a register and . after a block'
+keys = '<C-v>jl"adj."ap'
+
+[[case]]
+name = 'I then . then u'
+keys = '<C-v>jlIX<Esc>jj.u'
+
+[[case]]
+name = 'I then . twice'
+keys = '<C-v>jIX<Esc>..'
+
+[[case]]
+name = 'c then . with a count'
+keys = '<C-v>jlcX<Esc>5j3.'
+
+[[case]]
+name = 'r over a tab in .'
+buffer = "abcdefghijklmnop\na\tbcdefghi\n\tabcdefghi\nabcdefghijklmnop\n"
+keys = 'l<C-v>4lrxj0l.'
+
+[[case]]
+name = 'virtualedit block'
+options = { virtualedit = 'block' }
+keys = '3j<C-v>j8ldgg.'
+
+[[case]]
+name = 'virtualedit block with A'
+options = { virtualedit = 'block' }
+keys = '3j3l<C-v>j5lAX<Esc>gg.'
+
+[[case]]
+name = 'a forced blockwise Operator then .'
+keys = 'd<C-v>jl5j.'
+
+[[case]]
+name = 'a block then 1 CTRL-V selects as much again after .'
+keys = '<C-v>jld5j.gg1<C-v>d'

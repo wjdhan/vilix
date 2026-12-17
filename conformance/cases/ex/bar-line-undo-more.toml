@@ -1,0 +1,2316 @@
+# An Ex line of several commands that change text is one undo step.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+"""
+cursor = [2, 3]
+
+[[case]]
+name = ':2,4d|1d<CR>'
+keys = ':2,4d|1d<CR>'
+
+[[case]]
+name = ':2,4d|1d<CR>u'
+keys = ':2,4d|1d<CR>u'
+
+[[case]]
+name = ':2,4d|1d<CR>uu'
+keys = ':2,4d|1d<CR>uu'
+
+[[case]]
+name = ':2,4d|1d<CR>u<C-r>'
+keys = ':2,4d|1d<CR>u<C-r>'
+
+[[case]]
+name = ':2,4d|1d<CR>uu<C-r>'
+keys = ':2,4d|1d<CR>uu<C-r>'
+
+[[case]]
+name = ':2,4d|1d<CR>U'
+keys = ':2,4d|1d<CR>U'
+
+[[case]]
+name = ':2,4d|1d<CR>.'
+keys = ':2,4d|1d<CR>.'
+
+[[case]]
+name = ':2,4d|1d<CR>u.'
+keys = ':2,4d|1d<CR>u.'
+
+[[case]]
+name = ':1d|d<CR>'
+keys = ':1d|d<CR>'
+
+[[case]]
+name = ':1d|d<CR>u'
+keys = ':1d|d<CR>u'
+
+[[case]]
+name = ':1d|d<CR>uu'
+keys = ':1d|d<CR>uu'
+
+[[case]]
+name = ':1d|d<CR>u<C-r>'
+keys = ':1d|d<CR>u<C-r>'
+
+[[case]]
+name = ':1d|d<CR>uu<C-r>'
+keys = ':1d|d<CR>uu<C-r>'
+
+[[case]]
+name = ':1d|d<CR>U'
+keys = ':1d|d<CR>U'
+
+[[case]]
+name = ':1d|d<CR>.'
+keys = ':1d|d<CR>.'
+
+[[case]]
+name = ':1d|d<CR>u.'
+keys = ':1d|d<CR>u.'
+
+[[case]]
+name = ':d|d|d<CR>'
+keys = ':d|d|d<CR>'
+
+[[case]]
+name = ':d|d|d<CR>u'
+keys = ':d|d|d<CR>u'
+
+[[case]]
+name = ':d|d|d<CR>uu'
+keys = ':d|d|d<CR>uu'
+
+[[case]]
+name = ':d|d|d<CR>u<C-r>'
+keys = ':d|d|d<CR>u<C-r>'
+
+[[case]]
+name = ':d|d|d<CR>uu<C-r>'
+keys = ':d|d|d<CR>uu<C-r>'
+
+[[case]]
+name = ':d|d|d<CR>U'
+keys = ':d|d|d<CR>U'
+
+[[case]]
+name = ':d|d|d<CR>.'
+keys = ':d|d|d<CR>.'
+
+[[case]]
+name = ':d|d|d<CR>u.'
+keys = ':d|d|d<CR>u.'
+
+[[case]]
+name = ':s/e/E/|s/o/O/<CR>'
+keys = ':s/e/E/|s/o/O/<CR>'
+
+[[case]]
+name = ':s/e/E/|s/o/O/<CR>.'
+keys = ':s/e/E/|s/o/O/<CR>.'
+
+[[case]]
+name = ':1s/e/E/|3s/x/X/<CR>'
+keys = ':1s/e/E/|3s/x/X/<CR>'
+
+[[case]]
+name = ':1s/e/E/|3s/x/X/<CR>U'
+keys = ':1s/e/E/|3s/x/X/<CR>U'
+
+[[case]]
+name = ':1s/e/E/|3s/x/X/<CR>.'
+keys = ':1s/e/E/|3s/x/X/<CR>.'
+
+[[case]]
+name = ':3d|1s/o/O/<CR>'
+keys = ':3d|1s/o/O/<CR>'
+
+[[case]]
+name = ':3d|1s/o/O/<CR>u'
+keys = ':3d|1s/o/O/<CR>u'
+
+[[case]]
+name = ':3d|1s/o/O/<CR>uu'
+keys = ':3d|1s/o/O/<CR>uu'
+
+[[case]]
+name = ':3d|1s/o/O/<CR>u<C-r>'
+keys = ':3d|1s/o/O/<CR>u<C-r>'
+
+[[case]]
+name = ':3d|1s/o/O/<CR>uu<C-r>'
+keys = ':3d|1s/o/O/<CR>uu<C-r>'
+
+[[case]]
+name = ':3d|1s/o/O/<CR>U'
+keys = ':3d|1s/o/O/<CR>U'
+
+[[case]]
+name = ':3d|1s/o/O/<CR>.'
+keys = ':3d|1s/o/O/<CR>.'
+
+[[case]]
+name = ':3d|1s/o/O/<CR>u.'
+keys = ':3d|1s/o/O/<CR>u.'
+
+[[case]]
+name = ':>|<lt><CR>'
+keys = ':>|<lt><CR>'
+
+[[case]]
+name = ':>|<lt><CR>u'
+keys = ':>|<lt><CR>u'
+
+[[case]]
+name = ':>|<lt><CR>uu'
+keys = ':>|<lt><CR>uu'
+
+[[case]]
+name = ':>|<lt><CR>U'
+keys = ':>|<lt><CR>U'
+
+[[case]]
+name = ':>|<lt><CR>.'
+keys = ':>|<lt><CR>.'
+
+[[case]]
+name = ':>|<lt><CR>u.'
+keys = ':>|<lt><CR>u.'
+
+[[case]]
+name = ':>|><CR>'
+keys = ':>|><CR>'
+
+[[case]]
+name = ':>|><CR>u'
+keys = ':>|><CR>u'
+
+[[case]]
+name = ':>|><CR>uu'
+keys = ':>|><CR>uu'
+
+[[case]]
+name = ':>|><CR>u<C-r>'
+keys = ':>|><CR>u<C-r>'
+
+[[case]]
+name = ':>|><CR>uu<C-r>'
+keys = ':>|><CR>uu<C-r>'
+
+[[case]]
+name = ':>|><CR>U'
+keys = ':>|><CR>U'
+
+[[case]]
+name = ':>|><CR>.'
+keys = ':>|><CR>.'
+
+[[case]]
+name = ':>|><CR>u.'
+keys = ':>|><CR>u.'
+
+[[case]]
+name = ':d|normal x<CR>'
+keys = ':d|normal x<CR>'
+
+[[case]]
+name = ':d|normal x<CR>U'
+keys = ':d|normal x<CR>U'
+
+[[case]]
+name = ':d|normal x<CR>.'
+keys = ':d|normal x<CR>.'
+
+[[case]]
+name = ':normal x|d<CR>'
+keys = ':normal x|d<CR>'
+
+[[case]]
+name = ':normal x|d<CR>u'
+keys = ':normal x|d<CR>u'
+
+[[case]]
+name = ':normal x|d<CR>uu'
+keys = ':normal x|d<CR>uu'
+
+[[case]]
+name = ':normal x|d<CR>u<C-r>'
+keys = ':normal x|d<CR>u<C-r>'
+
+[[case]]
+name = ':normal x|d<CR>uu<C-r>'
+keys = ':normal x|d<CR>uu<C-r>'
+
+[[case]]
+name = ':normal x|d<CR>U'
+keys = ':normal x|d<CR>U'
+
+[[case]]
+name = ':normal x|d<CR>.'
+keys = ':normal x|d<CR>.'
+
+[[case]]
+name = ':normal x|d<CR>u.'
+keys = ':normal x|d<CR>u.'
+
+[[case]]
+name = ':normal xjx<CR>'
+keys = ':normal xjx<CR>'
+
+[[case]]
+name = ':normal xjx<CR>u'
+keys = ':normal xjx<CR>u'
+
+[[case]]
+name = ':normal xjx<CR>uu'
+keys = ':normal xjx<CR>uu'
+
+[[case]]
+name = ':normal xjx<CR>u<C-r>'
+keys = ':normal xjx<CR>u<C-r>'
+
+[[case]]
+name = ':normal xjx<CR>uu<C-r>'
+keys = ':normal xjx<CR>uu<C-r>'
+
+[[case]]
+name = ':normal xjx<CR>U'
+keys = ':normal xjx<CR>U'
+
+[[case]]
+name = ':normal xjx<CR>.'
+keys = ':normal xjx<CR>.'
+
+[[case]]
+name = ':normal xjx<CR>u.'
+keys = ':normal xjx<CR>u.'
+
+[[case]]
+name = ':1d|2<CR>'
+keys = ':1d|2<CR>'
+
+[[case]]
+name = ':1d|2<CR>u'
+keys = ':1d|2<CR>u'
+
+[[case]]
+name = ':1d|2<CR>uu'
+keys = ':1d|2<CR>uu'
+
+[[case]]
+name = ':1d|2<CR>u<C-r>'
+keys = ':1d|2<CR>u<C-r>'
+
+[[case]]
+name = ':1d|2<CR>uu<C-r>'
+keys = ':1d|2<CR>uu<C-r>'
+
+[[case]]
+name = ':1d|2<CR>U'
+keys = ':1d|2<CR>U'
+
+[[case]]
+name = ':1d|2<CR>.'
+keys = ':1d|2<CR>.'
+
+[[case]]
+name = ':1d|2<CR>u.'
+keys = ':1d|2<CR>u.'
+
+[[case]]
+name = ':2|d<CR>'
+keys = ':2|d<CR>'
+
+[[case]]
+name = ':2|d<CR>u'
+keys = ':2|d<CR>u'
+
+[[case]]
+name = ':2|d<CR>uu'
+keys = ':2|d<CR>uu'
+
+[[case]]
+name = ':2|d<CR>u<C-r>'
+keys = ':2|d<CR>u<C-r>'
+
+[[case]]
+name = ':2|d<CR>uu<C-r>'
+keys = ':2|d<CR>uu<C-r>'
+
+[[case]]
+name = ':2|d<CR>U'
+keys = ':2|d<CR>U'
+
+[[case]]
+name = ':2|d<CR>.'
+keys = ':2|d<CR>.'
+
+[[case]]
+name = ':2|d<CR>u.'
+keys = ':2|d<CR>u.'
+
+[[case]]
+name = ':d|4nosuch|d<CR>'
+keys = ':d|4nosuch|d<CR>'
+
+[[case]]
+name = ':d|4nosuch|d<CR>u'
+keys = ':d|4nosuch|d<CR>u'
+
+[[case]]
+name = ':d|4nosuch|d<CR>uu'
+keys = ':d|4nosuch|d<CR>uu'
+
+[[case]]
+name = ':d|4nosuch|d<CR>u<C-r>'
+keys = ':d|4nosuch|d<CR>u<C-r>'
+
+[[case]]
+name = ':d|4nosuch|d<CR>uu<C-r>'
+keys = ':d|4nosuch|d<CR>uu<C-r>'
+
+[[case]]
+name = ':d|4nosuch|d<CR>U'
+keys = ':d|4nosuch|d<CR>U'
+
+[[case]]
+name = ':d|4nosuch|d<CR>.'
+keys = ':d|4nosuch|d<CR>.'
+
+[[case]]
+name = ':d|4nosuch|d<CR>u.'
+keys = ':d|4nosuch|d<CR>u.'
+
+[[case]]
+name = ':d|s/nomatch/x/|d<CR>'
+keys = ':d|s/nomatch/x/|d<CR>'
+
+[[case]]
+name = ':d|s/nomatch/x/|d<CR>u'
+keys = ':d|s/nomatch/x/|d<CR>u'
+
+[[case]]
+name = ':d|s/nomatch/x/|d<CR>uu'
+keys = ':d|s/nomatch/x/|d<CR>uu'
+
+[[case]]
+name = ':d|s/nomatch/x/|d<CR>u<C-r>'
+keys = ':d|s/nomatch/x/|d<CR>u<C-r>'
+
+[[case]]
+name = ':d|s/nomatch/x/|d<CR>uu<C-r>'
+keys = ':d|s/nomatch/x/|d<CR>uu<C-r>'
+
+[[case]]
+name = ':d|s/nomatch/x/|d<CR>U'
+keys = ':d|s/nomatch/x/|d<CR>U'
+
+[[case]]
+name = ':d|s/nomatch/x/|d<CR>.'
+keys = ':d|s/nomatch/x/|d<CR>.'
+
+[[case]]
+name = ':d|s/nomatch/x/|d<CR>u.'
+keys = ':d|s/nomatch/x/|d<CR>u.'
+
+[[case]]
+name = ':d|u<CR>'
+keys = ':d|u<CR>'
+
+[[case]]
+name = ':d|u<CR>u'
+keys = ':d|u<CR>u'
+
+[[case]]
+name = ':d|u<CR>uu'
+keys = ':d|u<CR>uu'
+
+[[case]]
+name = ':d|u<CR>U'
+keys = ':d|u<CR>U'
+
+[[case]]
+name = ':d|u<CR>.'
+keys = ':d|u<CR>.'
+
+[[case]]
+name = ':d|u<CR>u.'
+keys = ':d|u<CR>u.'
+
+[[case]]
+name = ':d|d|u<CR>'
+keys = ':d|d|u<CR>'
+
+[[case]]
+name = ':d|d|u<CR>u'
+keys = ':d|d|u<CR>u'
+
+[[case]]
+name = ':d|d|u<CR>uu'
+keys = ':d|d|u<CR>uu'
+
+[[case]]
+name = ':d|d|u<CR>U'
+keys = ':d|d|u<CR>U'
+
+[[case]]
+name = ':d|d|u<CR>.'
+keys = ':d|d|u<CR>.'
+
+[[case]]
+name = ':d|d|u<CR>u.'
+keys = ':d|d|u<CR>u.'
+
+[[case]]
+name = ':g/e/d<CR>'
+keys = ':g/e/d<CR>'
+
+[[case]]
+name = ':g/e/d<CR>u'
+keys = ':g/e/d<CR>u'
+
+[[case]]
+name = ':g/e/d<CR>uu'
+keys = ':g/e/d<CR>uu'
+
+[[case]]
+name = ':g/e/d<CR>u<C-r>'
+keys = ':g/e/d<CR>u<C-r>'
+
+[[case]]
+name = ':g/e/d<CR>uu<C-r>'
+keys = ':g/e/d<CR>uu<C-r>'
+
+[[case]]
+name = ':g/e/d<CR>U'
+keys = ':g/e/d<CR>U'
+
+[[case]]
+name = ':g/e/d<CR>.'
+keys = ':g/e/d<CR>.'
+
+[[case]]
+name = ':g/e/d<CR>u.'
+keys = ':g/e/d<CR>u.'
+
+[[case]]
+name = ':g/e/s/e/E/|s/o/O/<CR>'
+keys = ':g/e/s/e/E/|s/o/O/<CR>'
+
+[[case]]
+name = ':g/e/s/e/E/|s/o/O/<CR>u'
+keys = ':g/e/s/e/E/|s/o/O/<CR>u'
+
+[[case]]
+name = ':g/e/s/e/E/|s/o/O/<CR>uu'
+keys = ':g/e/s/e/E/|s/o/O/<CR>uu'
+
+[[case]]
+name = ':g/e/s/e/E/|s/o/O/<CR>u<C-r>'
+keys = ':g/e/s/e/E/|s/o/O/<CR>u<C-r>'
+
+[[case]]
+name = ':g/e/s/e/E/|s/o/O/<CR>uu<C-r>'
+keys = ':g/e/s/e/E/|s/o/O/<CR>uu<C-r>'
+
+[[case]]
+name = ':g/e/s/e/E/|s/o/O/<CR>U'
+keys = ':g/e/s/e/E/|s/o/O/<CR>U'
+
+[[case]]
+name = ':g/e/s/e/E/|s/o/O/<CR>.'
+keys = ':g/e/s/e/E/|s/o/O/<CR>.'
+
+[[case]]
+name = ':g/e/s/e/E/|s/o/O/<CR>u.'
+keys = ':g/e/s/e/E/|s/o/O/<CR>u.'
+
+[[case]]
+name = ':1m$|1m$<CR>'
+keys = ':1m$|1m$<CR>'
+
+[[case]]
+name = ':1m$|1m$<CR>u'
+keys = ':1m$|1m$<CR>u'
+
+[[case]]
+name = ':1m$|1m$<CR>uu'
+keys = ':1m$|1m$<CR>uu'
+
+[[case]]
+name = ':1m$|1m$<CR>U'
+keys = ':1m$|1m$<CR>U'
+
+[[case]]
+name = ':1m$|1m$<CR>.'
+keys = ':1m$|1m$<CR>.'
+
+[[case]]
+name = ':1m$|1m$<CR>u.'
+keys = ':1m$|1m$<CR>u.'
+
+[[case]]
+name = ':1t.|d<CR>'
+keys = ':1t.|d<CR>'
+
+[[case]]
+name = ':1t.|d<CR>u'
+keys = ':1t.|d<CR>u'
+
+[[case]]
+name = ':1t.|d<CR>uu'
+keys = ':1t.|d<CR>uu'
+
+[[case]]
+name = ':1t.|d<CR>u<C-r>'
+keys = ':1t.|d<CR>u<C-r>'
+
+[[case]]
+name = ':1t.|d<CR>uu<C-r>'
+keys = ':1t.|d<CR>uu<C-r>'
+
+[[case]]
+name = ':1t.|d<CR>U'
+keys = ':1t.|d<CR>U'
+
+[[case]]
+name = ':1t.|d<CR>.'
+keys = ':1t.|d<CR>.'
+
+[[case]]
+name = ':1t.|d<CR>u.'
+keys = ':1t.|d<CR>u.'
+
+[[case]]
+name = ':1,2j|d<CR>'
+keys = ':1,2j|d<CR>'
+
+[[case]]
+name = ':1,2j|d<CR>u'
+keys = ':1,2j|d<CR>u'
+
+[[case]]
+name = ':1,2j|d<CR>uu'
+keys = ':1,2j|d<CR>uu'
+
+[[case]]
+name = ':1,2j|d<CR>u<C-r>'
+keys = ':1,2j|d<CR>u<C-r>'
+
+[[case]]
+name = ':1,2j|d<CR>uu<C-r>'
+keys = ':1,2j|d<CR>uu<C-r>'
+
+[[case]]
+name = ':1,2j|d<CR>U'
+keys = ':1,2j|d<CR>U'
+
+[[case]]
+name = ':1,2j|d<CR>.'
+keys = ':1,2j|d<CR>.'
+
+[[case]]
+name = ':1,2j|d<CR>u.'
+keys = ':1,2j|d<CR>u.'
+
+[[case]]
+name = ':d|put<CR>'
+keys = ':d|put<CR>'
+
+[[case]]
+name = ':d|put<CR>u'
+keys = ':d|put<CR>u'
+
+[[case]]
+name = ':d|put<CR>uu'
+keys = ':d|put<CR>uu'
+
+[[case]]
+name = ':d|put<CR>U'
+keys = ':d|put<CR>U'
+
+[[case]]
+name = ':d|put<CR>.'
+keys = ':d|put<CR>.'
+
+[[case]]
+name = ':d|put<CR>u.'
+keys = ':d|put<CR>u.'
+
+[[case]]
+name = ':1ka|d|ka<CR>'
+keys = ':1ka|d|ka<CR>'
+
+[[case]]
+name = ':1ka|d|ka<CR>u'
+keys = ':1ka|d|ka<CR>u'
+
+[[case]]
+name = ':1ka|d|ka<CR>uu'
+keys = ':1ka|d|ka<CR>uu'
+
+[[case]]
+name = ':1ka|d|ka<CR>u<C-r>'
+keys = ':1ka|d|ka<CR>u<C-r>'
+
+[[case]]
+name = ':1ka|d|ka<CR>uu<C-r>'
+keys = ':1ka|d|ka<CR>uu<C-r>'
+
+[[case]]
+name = ':1ka|d|ka<CR>U'
+keys = ':1ka|d|ka<CR>U'
+
+[[case]]
+name = ':1ka|d|ka<CR>.'
+keys = ':1ka|d|ka<CR>.'
+
+[[case]]
+name = ':1ka|d|ka<CR>u.'
+keys = ':1ka|d|ka<CR>u.'
+
+[[case]]
+name = ':d|redo<CR>'
+keys = ':d|redo<CR>'
+
+[[case]]
+name = ':d|redo<CR>u'
+keys = ':d|redo<CR>u'
+
+[[case]]
+name = ':d|redo<CR>uu'
+keys = ':d|redo<CR>uu'
+
+[[case]]
+name = ':d|redo<CR>u<C-r>'
+keys = ':d|redo<CR>u<C-r>'
+
+[[case]]
+name = ':d|redo<CR>uu<C-r>'
+keys = ':d|redo<CR>uu<C-r>'
+
+[[case]]
+name = ':d|redo<CR>U'
+keys = ':d|redo<CR>U'
+
+[[case]]
+name = ':d|redo<CR>.'
+keys = ':d|redo<CR>.'
+
+[[case]]
+name = ':d|redo<CR>u.'
+keys = ':d|redo<CR>u.'
+
+[[case]]
+name = ':5d|1d|3d<CR>'
+keys = ':5d|1d|3d<CR>'
+
+[[case]]
+name = ':5d|1d|3d<CR>u'
+keys = ':5d|1d|3d<CR>u'
+
+[[case]]
+name = ':5d|1d|3d<CR>uu'
+keys = ':5d|1d|3d<CR>uu'
+
+[[case]]
+name = ':5d|1d|3d<CR>u<C-r>'
+keys = ':5d|1d|3d<CR>u<C-r>'
+
+[[case]]
+name = ':5d|1d|3d<CR>uu<C-r>'
+keys = ':5d|1d|3d<CR>uu<C-r>'
+
+[[case]]
+name = ':5d|1d|3d<CR>U'
+keys = ':5d|1d|3d<CR>U'
+
+[[case]]
+name = ':5d|1d|3d<CR>.'
+keys = ':5d|1d|3d<CR>.'
+
+[[case]]
+name = ':5d|1d|3d<CR>u.'
+keys = ':5d|1d|3d<CR>u.'
+
+[[case]]
+name = 'x:2,4d|1d<CR>'
+keys = 'x:2,4d|1d<CR>'
+
+[[case]]
+name = 'x:2,4d|1d<CR>u'
+keys = 'x:2,4d|1d<CR>u'
+
+[[case]]
+name = 'x:2,4d|1d<CR>uu'
+keys = 'x:2,4d|1d<CR>uu'
+
+[[case]]
+name = 'x:2,4d|1d<CR>u<C-r>'
+keys = 'x:2,4d|1d<CR>u<C-r>'
+
+[[case]]
+name = 'x:2,4d|1d<CR>uu<C-r>'
+keys = 'x:2,4d|1d<CR>uu<C-r>'
+
+[[case]]
+name = 'x:2,4d|1d<CR>U'
+keys = 'x:2,4d|1d<CR>U'
+
+[[case]]
+name = 'x:2,4d|1d<CR>.'
+keys = 'x:2,4d|1d<CR>.'
+
+[[case]]
+name = 'x:2,4d|1d<CR>u.'
+keys = 'x:2,4d|1d<CR>u.'
+
+[[case]]
+name = 'x:1d|d<CR>'
+keys = 'x:1d|d<CR>'
+
+[[case]]
+name = 'x:1d|d<CR>u'
+keys = 'x:1d|d<CR>u'
+
+[[case]]
+name = 'x:1d|d<CR>uu'
+keys = 'x:1d|d<CR>uu'
+
+[[case]]
+name = 'x:1d|d<CR>u<C-r>'
+keys = 'x:1d|d<CR>u<C-r>'
+
+[[case]]
+name = 'x:1d|d<CR>uu<C-r>'
+keys = 'x:1d|d<CR>uu<C-r>'
+
+[[case]]
+name = 'x:1d|d<CR>U'
+keys = 'x:1d|d<CR>U'
+
+[[case]]
+name = 'x:1d|d<CR>.'
+keys = 'x:1d|d<CR>.'
+
+[[case]]
+name = 'x:1d|d<CR>u.'
+keys = 'x:1d|d<CR>u.'
+
+[[case]]
+name = 'x:d|d|d<CR>'
+keys = 'x:d|d|d<CR>'
+
+[[case]]
+name = 'x:d|d|d<CR>u'
+keys = 'x:d|d|d<CR>u'
+
+[[case]]
+name = 'x:d|d|d<CR>uu'
+keys = 'x:d|d|d<CR>uu'
+
+[[case]]
+name = 'x:d|d|d<CR>u<C-r>'
+keys = 'x:d|d|d<CR>u<C-r>'
+
+[[case]]
+name = 'x:d|d|d<CR>uu<C-r>'
+keys = 'x:d|d|d<CR>uu<C-r>'
+
+[[case]]
+name = 'x:d|d|d<CR>U'
+keys = 'x:d|d|d<CR>U'
+
+[[case]]
+name = 'x:d|d|d<CR>.'
+keys = 'x:d|d|d<CR>.'
+
+[[case]]
+name = 'x:d|d|d<CR>u.'
+keys = 'x:d|d|d<CR>u.'
+
+[[case]]
+name = 'x:s/e/E/|s/o/O/<CR>'
+keys = 'x:s/e/E/|s/o/O/<CR>'
+
+[[case]]
+name = 'x:s/e/E/|s/o/O/<CR>U'
+keys = 'x:s/e/E/|s/o/O/<CR>U'
+
+[[case]]
+name = 'x:s/e/E/|s/o/O/<CR>.'
+keys = 'x:s/e/E/|s/o/O/<CR>.'
+
+[[case]]
+name = 'x:1s/e/E/|3s/x/X/<CR>'
+keys = 'x:1s/e/E/|3s/x/X/<CR>'
+
+[[case]]
+name = 'x:1s/e/E/|3s/x/X/<CR>U'
+keys = 'x:1s/e/E/|3s/x/X/<CR>U'
+
+[[case]]
+name = 'x:1s/e/E/|3s/x/X/<CR>.'
+keys = 'x:1s/e/E/|3s/x/X/<CR>.'
+
+[[case]]
+name = 'x:3d|1s/o/O/<CR>'
+keys = 'x:3d|1s/o/O/<CR>'
+
+[[case]]
+name = 'x:3d|1s/o/O/<CR>u'
+keys = 'x:3d|1s/o/O/<CR>u'
+
+[[case]]
+name = 'x:3d|1s/o/O/<CR>uu'
+keys = 'x:3d|1s/o/O/<CR>uu'
+
+[[case]]
+name = 'x:3d|1s/o/O/<CR>u<C-r>'
+keys = 'x:3d|1s/o/O/<CR>u<C-r>'
+
+[[case]]
+name = 'x:3d|1s/o/O/<CR>uu<C-r>'
+keys = 'x:3d|1s/o/O/<CR>uu<C-r>'
+
+[[case]]
+name = 'x:3d|1s/o/O/<CR>U'
+keys = 'x:3d|1s/o/O/<CR>U'
+
+[[case]]
+name = 'x:3d|1s/o/O/<CR>.'
+keys = 'x:3d|1s/o/O/<CR>.'
+
+[[case]]
+name = 'x:3d|1s/o/O/<CR>u.'
+keys = 'x:3d|1s/o/O/<CR>u.'
+
+[[case]]
+name = 'x:>|<lt><CR>'
+keys = 'x:>|<lt><CR>'
+
+[[case]]
+name = 'x:>|<lt><CR>u'
+keys = 'x:>|<lt><CR>u'
+
+[[case]]
+name = 'x:>|<lt><CR>uu'
+keys = 'x:>|<lt><CR>uu'
+
+[[case]]
+name = 'x:>|<lt><CR>U'
+keys = 'x:>|<lt><CR>U'
+
+[[case]]
+name = 'x:>|<lt><CR>.'
+keys = 'x:>|<lt><CR>.'
+
+[[case]]
+name = 'x:>|<lt><CR>u.'
+keys = 'x:>|<lt><CR>u.'
+
+[[case]]
+name = 'x:>|><CR>'
+keys = 'x:>|><CR>'
+
+[[case]]
+name = 'x:>|><CR>u'
+keys = 'x:>|><CR>u'
+
+[[case]]
+name = 'x:>|><CR>uu'
+keys = 'x:>|><CR>uu'
+
+[[case]]
+name = 'x:>|><CR>u<C-r>'
+keys = 'x:>|><CR>u<C-r>'
+
+[[case]]
+name = 'x:>|><CR>uu<C-r>'
+keys = 'x:>|><CR>uu<C-r>'
+
+[[case]]
+name = 'x:>|><CR>U'
+keys = 'x:>|><CR>U'
+
+[[case]]
+name = 'x:>|><CR>.'
+keys = 'x:>|><CR>.'
+
+[[case]]
+name = 'x:>|><CR>u.'
+keys = 'x:>|><CR>u.'
+
+[[case]]
+name = 'x:d|normal x<CR>'
+keys = 'x:d|normal x<CR>'
+
+[[case]]
+name = 'x:d|normal x<CR>U'
+keys = 'x:d|normal x<CR>U'
+
+[[case]]
+name = 'x:d|normal x<CR>.'
+keys = 'x:d|normal x<CR>.'
+
+[[case]]
+name = 'x:normal x|d<CR>'
+keys = 'x:normal x|d<CR>'
+
+[[case]]
+name = 'x:normal x|d<CR>u'
+keys = 'x:normal x|d<CR>u'
+
+[[case]]
+name = 'x:normal x|d<CR>uu'
+keys = 'x:normal x|d<CR>uu'
+
+[[case]]
+name = 'x:normal x|d<CR>u<C-r>'
+keys = 'x:normal x|d<CR>u<C-r>'
+
+[[case]]
+name = 'x:normal x|d<CR>uu<C-r>'
+keys = 'x:normal x|d<CR>uu<C-r>'
+
+[[case]]
+name = 'x:normal x|d<CR>U'
+keys = 'x:normal x|d<CR>U'
+
+[[case]]
+name = 'x:normal x|d<CR>.'
+keys = 'x:normal x|d<CR>.'
+
+[[case]]
+name = 'x:normal x|d<CR>u.'
+keys = 'x:normal x|d<CR>u.'
+
+[[case]]
+name = 'x:normal xjx<CR>'
+keys = 'x:normal xjx<CR>'
+
+[[case]]
+name = 'x:normal xjx<CR>u'
+keys = 'x:normal xjx<CR>u'
+
+[[case]]
+name = 'x:normal xjx<CR>uu'
+keys = 'x:normal xjx<CR>uu'
+
+[[case]]
+name = 'x:normal xjx<CR>u<C-r>'
+keys = 'x:normal xjx<CR>u<C-r>'
+
+[[case]]
+name = 'x:normal xjx<CR>uu<C-r>'
+keys = 'x:normal xjx<CR>uu<C-r>'
+
+[[case]]
+name = 'x:normal xjx<CR>U'
+keys = 'x:normal xjx<CR>U'
+
+[[case]]
+name = 'x:normal xjx<CR>.'
+keys = 'x:normal xjx<CR>.'
+
+[[case]]
+name = 'x:normal xjx<CR>u.'
+keys = 'x:normal xjx<CR>u.'
+
+[[case]]
+name = 'x:1d|2<CR>'
+keys = 'x:1d|2<CR>'
+
+[[case]]
+name = 'x:1d|2<CR>u'
+keys = 'x:1d|2<CR>u'
+
+[[case]]
+name = 'x:1d|2<CR>uu'
+keys = 'x:1d|2<CR>uu'
+
+[[case]]
+name = 'x:1d|2<CR>u<C-r>'
+keys = 'x:1d|2<CR>u<C-r>'
+
+[[case]]
+name = 'x:1d|2<CR>uu<C-r>'
+keys = 'x:1d|2<CR>uu<C-r>'
+
+[[case]]
+name = 'x:1d|2<CR>U'
+keys = 'x:1d|2<CR>U'
+
+[[case]]
+name = 'x:1d|2<CR>.'
+keys = 'x:1d|2<CR>.'
+
+[[case]]
+name = 'x:1d|2<CR>u.'
+keys = 'x:1d|2<CR>u.'
+
+[[case]]
+name = 'x:2|d<CR>'
+keys = 'x:2|d<CR>'
+
+[[case]]
+name = 'x:2|d<CR>u'
+keys = 'x:2|d<CR>u'
+
+[[case]]
+name = 'x:2|d<CR>uu'
+keys = 'x:2|d<CR>uu'
+
+[[case]]
+name = 'x:2|d<CR>u<C-r>'
+keys = 'x:2|d<CR>u<C-r>'
+
+[[case]]
+name = 'x:2|d<CR>uu<C-r>'
+keys = 'x:2|d<CR>uu<C-r>'
+
+[[case]]
+name = 'x:2|d<CR>U'
+keys = 'x:2|d<CR>U'
+
+[[case]]
+name = 'x:2|d<CR>.'
+keys = 'x:2|d<CR>.'
+
+[[case]]
+name = 'x:2|d<CR>u.'
+keys = 'x:2|d<CR>u.'
+
+[[case]]
+name = 'x:d|4nosuch|d<CR>'
+keys = 'x:d|4nosuch|d<CR>'
+
+[[case]]
+name = 'x:d|4nosuch|d<CR>u'
+keys = 'x:d|4nosuch|d<CR>u'
+
+[[case]]
+name = 'x:d|4nosuch|d<CR>uu'
+keys = 'x:d|4nosuch|d<CR>uu'
+
+[[case]]
+name = 'x:d|4nosuch|d<CR>u<C-r>'
+keys = 'x:d|4nosuch|d<CR>u<C-r>'
+
+[[case]]
+name = 'x:d|4nosuch|d<CR>uu<C-r>'
+keys = 'x:d|4nosuch|d<CR>uu<C-r>'
+
+[[case]]
+name = 'x:d|4nosuch|d<CR>U'
+keys = 'x:d|4nosuch|d<CR>U'
+
+[[case]]
+name = 'x:d|4nosuch|d<CR>.'
+keys = 'x:d|4nosuch|d<CR>.'
+
+[[case]]
+name = 'x:d|4nosuch|d<CR>u.'
+keys = 'x:d|4nosuch|d<CR>u.'
+
+[[case]]
+name = 'x:d|s/nomatch/x/|d<CR>'
+keys = 'x:d|s/nomatch/x/|d<CR>'
+
+[[case]]
+name = 'x:d|s/nomatch/x/|d<CR>u'
+keys = 'x:d|s/nomatch/x/|d<CR>u'
+
+[[case]]
+name = 'x:d|s/nomatch/x/|d<CR>uu'
+keys = 'x:d|s/nomatch/x/|d<CR>uu'
+
+[[case]]
+name = 'x:d|s/nomatch/x/|d<CR>u<C-r>'
+keys = 'x:d|s/nomatch/x/|d<CR>u<C-r>'
+
+[[case]]
+name = 'x:d|s/nomatch/x/|d<CR>uu<C-r>'
+keys = 'x:d|s/nomatch/x/|d<CR>uu<C-r>'
+
+[[case]]
+name = 'x:d|s/nomatch/x/|d<CR>U'
+keys = 'x:d|s/nomatch/x/|d<CR>U'
+
+[[case]]
+name = 'x:d|s/nomatch/x/|d<CR>.'
+keys = 'x:d|s/nomatch/x/|d<CR>.'
+
+[[case]]
+name = 'x:d|s/nomatch/x/|d<CR>u.'
+keys = 'x:d|s/nomatch/x/|d<CR>u.'
+
+[[case]]
+name = 'x:d|u<CR>'
+keys = 'x:d|u<CR>'
+
+[[case]]
+name = 'x:d|u<CR>u'
+keys = 'x:d|u<CR>u'
+
+[[case]]
+name = 'x:d|u<CR>uu'
+keys = 'x:d|u<CR>uu'
+
+[[case]]
+name = 'x:d|u<CR>u<C-r>'
+keys = 'x:d|u<CR>u<C-r>'
+
+[[case]]
+name = 'x:d|u<CR>uu<C-r>'
+keys = 'x:d|u<CR>uu<C-r>'
+
+[[case]]
+name = 'x:d|u<CR>U'
+keys = 'x:d|u<CR>U'
+
+[[case]]
+name = 'x:d|u<CR>.'
+keys = 'x:d|u<CR>.'
+
+[[case]]
+name = 'x:d|u<CR>u.'
+keys = 'x:d|u<CR>u.'
+
+[[case]]
+name = 'x:d|d|u<CR>'
+keys = 'x:d|d|u<CR>'
+
+[[case]]
+name = 'x:d|d|u<CR>u'
+keys = 'x:d|d|u<CR>u'
+
+[[case]]
+name = 'x:d|d|u<CR>uu'
+keys = 'x:d|d|u<CR>uu'
+
+[[case]]
+name = 'x:d|d|u<CR>u<C-r>'
+keys = 'x:d|d|u<CR>u<C-r>'
+
+[[case]]
+name = 'x:d|d|u<CR>uu<C-r>'
+keys = 'x:d|d|u<CR>uu<C-r>'
+
+[[case]]
+name = 'x:d|d|u<CR>U'
+keys = 'x:d|d|u<CR>U'
+
+[[case]]
+name = 'x:d|d|u<CR>.'
+keys = 'x:d|d|u<CR>.'
+
+[[case]]
+name = 'x:d|d|u<CR>u.'
+keys = 'x:d|d|u<CR>u.'
+
+[[case]]
+name = 'x:g/e/d<CR>'
+keys = 'x:g/e/d<CR>'
+
+[[case]]
+name = 'x:g/e/d<CR>u'
+keys = 'x:g/e/d<CR>u'
+
+[[case]]
+name = 'x:g/e/d<CR>uu'
+keys = 'x:g/e/d<CR>uu'
+
+[[case]]
+name = 'x:g/e/d<CR>u<C-r>'
+keys = 'x:g/e/d<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/e/d<CR>uu<C-r>'
+keys = 'x:g/e/d<CR>uu<C-r>'
+
+[[case]]
+name = 'x:g/e/d<CR>U'
+keys = 'x:g/e/d<CR>U'
+
+[[case]]
+name = 'x:g/e/d<CR>.'
+keys = 'x:g/e/d<CR>.'
+
+[[case]]
+name = 'x:g/e/d<CR>u.'
+keys = 'x:g/e/d<CR>u.'
+
+[[case]]
+name = 'x:g/e/s/e/E/|s/o/O/<CR>'
+keys = 'x:g/e/s/e/E/|s/o/O/<CR>'
+
+[[case]]
+name = 'x:g/e/s/e/E/|s/o/O/<CR>u'
+keys = 'x:g/e/s/e/E/|s/o/O/<CR>u'
+
+[[case]]
+name = 'x:g/e/s/e/E/|s/o/O/<CR>uu'
+keys = 'x:g/e/s/e/E/|s/o/O/<CR>uu'
+
+[[case]]
+name = 'x:g/e/s/e/E/|s/o/O/<CR>u<C-r>'
+keys = 'x:g/e/s/e/E/|s/o/O/<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/e/s/e/E/|s/o/O/<CR>uu<C-r>'
+keys = 'x:g/e/s/e/E/|s/o/O/<CR>uu<C-r>'
+
+[[case]]
+name = 'x:g/e/s/e/E/|s/o/O/<CR>U'
+keys = 'x:g/e/s/e/E/|s/o/O/<CR>U'
+
+[[case]]
+name = 'x:g/e/s/e/E/|s/o/O/<CR>.'
+keys = 'x:g/e/s/e/E/|s/o/O/<CR>.'
+
+[[case]]
+name = 'x:g/e/s/e/E/|s/o/O/<CR>u.'
+keys = 'x:g/e/s/e/E/|s/o/O/<CR>u.'
+
+[[case]]
+name = 'x:1m$|1m$<CR>'
+keys = 'x:1m$|1m$<CR>'
+
+[[case]]
+name = 'x:1m$|1m$<CR>u'
+keys = 'x:1m$|1m$<CR>u'
+
+[[case]]
+name = 'x:1m$|1m$<CR>uu'
+keys = 'x:1m$|1m$<CR>uu'
+
+[[case]]
+name = 'x:1m$|1m$<CR>uu<C-r>'
+keys = 'x:1m$|1m$<CR>uu<C-r>'
+
+[[case]]
+name = 'x:1m$|1m$<CR>.'
+keys = 'x:1m$|1m$<CR>.'
+
+[[case]]
+name = 'x:1m$|1m$<CR>u.'
+keys = 'x:1m$|1m$<CR>u.'
+
+[[case]]
+name = 'x:1t.|d<CR>'
+keys = 'x:1t.|d<CR>'
+
+[[case]]
+name = 'x:1t.|d<CR>u'
+keys = 'x:1t.|d<CR>u'
+
+[[case]]
+name = 'x:1t.|d<CR>uu'
+keys = 'x:1t.|d<CR>uu'
+
+[[case]]
+name = 'x:1t.|d<CR>u<C-r>'
+keys = 'x:1t.|d<CR>u<C-r>'
+
+[[case]]
+name = 'x:1t.|d<CR>uu<C-r>'
+keys = 'x:1t.|d<CR>uu<C-r>'
+
+[[case]]
+name = 'x:1t.|d<CR>U'
+keys = 'x:1t.|d<CR>U'
+
+[[case]]
+name = 'x:1t.|d<CR>.'
+keys = 'x:1t.|d<CR>.'
+
+[[case]]
+name = 'x:1t.|d<CR>u.'
+keys = 'x:1t.|d<CR>u.'
+
+[[case]]
+name = 'x:1,2j|d<CR>'
+keys = 'x:1,2j|d<CR>'
+
+[[case]]
+name = 'x:1,2j|d<CR>u'
+keys = 'x:1,2j|d<CR>u'
+
+[[case]]
+name = 'x:1,2j|d<CR>uu'
+keys = 'x:1,2j|d<CR>uu'
+
+[[case]]
+name = 'x:1,2j|d<CR>u<C-r>'
+keys = 'x:1,2j|d<CR>u<C-r>'
+
+[[case]]
+name = 'x:1,2j|d<CR>uu<C-r>'
+keys = 'x:1,2j|d<CR>uu<C-r>'
+
+[[case]]
+name = 'x:1,2j|d<CR>U'
+keys = 'x:1,2j|d<CR>U'
+
+[[case]]
+name = 'x:1,2j|d<CR>.'
+keys = 'x:1,2j|d<CR>.'
+
+[[case]]
+name = 'x:1,2j|d<CR>u.'
+keys = 'x:1,2j|d<CR>u.'
+
+[[case]]
+name = 'x:d|put<CR>'
+keys = 'x:d|put<CR>'
+
+[[case]]
+name = 'x:d|put<CR>u'
+keys = 'x:d|put<CR>u'
+
+[[case]]
+name = 'x:d|put<CR>uu'
+keys = 'x:d|put<CR>uu'
+
+[[case]]
+name = 'x:d|put<CR>uu<C-r>'
+keys = 'x:d|put<CR>uu<C-r>'
+
+[[case]]
+name = 'x:d|put<CR>U'
+keys = 'x:d|put<CR>U'
+
+[[case]]
+name = 'x:d|put<CR>.'
+keys = 'x:d|put<CR>.'
+
+[[case]]
+name = 'x:d|put<CR>u.'
+keys = 'x:d|put<CR>u.'
+
+[[case]]
+name = 'x:put|put<CR>'
+keys = 'x:put|put<CR>'
+
+[[case]]
+name = 'x:put|put<CR>u'
+keys = 'x:put|put<CR>u'
+
+[[case]]
+name = 'x:put|put<CR>uu'
+keys = 'x:put|put<CR>uu'
+
+[[case]]
+name = 'x:put|put<CR>uu<C-r>'
+keys = 'x:put|put<CR>uu<C-r>'
+
+[[case]]
+name = 'x:put|put<CR>U'
+keys = 'x:put|put<CR>U'
+
+[[case]]
+name = 'x:put|put<CR>.'
+keys = 'x:put|put<CR>.'
+
+[[case]]
+name = 'x:put|put<CR>u.'
+keys = 'x:put|put<CR>u.'
+
+[[case]]
+name = 'x:1ka|d|ka<CR>'
+keys = 'x:1ka|d|ka<CR>'
+
+[[case]]
+name = 'x:1ka|d|ka<CR>u'
+keys = 'x:1ka|d|ka<CR>u'
+
+[[case]]
+name = 'x:1ka|d|ka<CR>uu'
+keys = 'x:1ka|d|ka<CR>uu'
+
+[[case]]
+name = 'x:1ka|d|ka<CR>u<C-r>'
+keys = 'x:1ka|d|ka<CR>u<C-r>'
+
+[[case]]
+name = 'x:1ka|d|ka<CR>uu<C-r>'
+keys = 'x:1ka|d|ka<CR>uu<C-r>'
+
+[[case]]
+name = 'x:1ka|d|ka<CR>U'
+keys = 'x:1ka|d|ka<CR>U'
+
+[[case]]
+name = 'x:1ka|d|ka<CR>.'
+keys = 'x:1ka|d|ka<CR>.'
+
+[[case]]
+name = 'x:1ka|d|ka<CR>u.'
+keys = 'x:1ka|d|ka<CR>u.'
+
+[[case]]
+name = 'x:d|redo<CR>'
+keys = 'x:d|redo<CR>'
+
+[[case]]
+name = 'x:d|redo<CR>u'
+keys = 'x:d|redo<CR>u'
+
+[[case]]
+name = 'x:d|redo<CR>uu'
+keys = 'x:d|redo<CR>uu'
+
+[[case]]
+name = 'x:d|redo<CR>u<C-r>'
+keys = 'x:d|redo<CR>u<C-r>'
+
+[[case]]
+name = 'x:d|redo<CR>uu<C-r>'
+keys = 'x:d|redo<CR>uu<C-r>'
+
+[[case]]
+name = 'x:d|redo<CR>U'
+keys = 'x:d|redo<CR>U'
+
+[[case]]
+name = 'x:d|redo<CR>.'
+keys = 'x:d|redo<CR>.'
+
+[[case]]
+name = 'x:d|redo<CR>u.'
+keys = 'x:d|redo<CR>u.'
+
+[[case]]
+name = 'x:5d|1d|3d<CR>'
+keys = 'x:5d|1d|3d<CR>'
+
+[[case]]
+name = 'x:5d|1d|3d<CR>u'
+keys = 'x:5d|1d|3d<CR>u'
+
+[[case]]
+name = 'x:5d|1d|3d<CR>uu'
+keys = 'x:5d|1d|3d<CR>uu'
+
+[[case]]
+name = 'x:5d|1d|3d<CR>u<C-r>'
+keys = 'x:5d|1d|3d<CR>u<C-r>'
+
+[[case]]
+name = 'x:5d|1d|3d<CR>uu<C-r>'
+keys = 'x:5d|1d|3d<CR>uu<C-r>'
+
+[[case]]
+name = 'x:5d|1d|3d<CR>U'
+keys = 'x:5d|1d|3d<CR>U'
+
+[[case]]
+name = 'x:5d|1d|3d<CR>.'
+keys = 'x:5d|1d|3d<CR>.'
+
+[[case]]
+name = 'x:5d|1d|3d<CR>u.'
+keys = 'x:5d|1d|3d<CR>u.'
+
+[[case]]
+name = 'Gx:2,4d|1d<CR>'
+keys = 'Gx:2,4d|1d<CR>'
+
+[[case]]
+name = 'Gx:2,4d|1d<CR>u'
+keys = 'Gx:2,4d|1d<CR>u'
+
+[[case]]
+name = 'Gx:2,4d|1d<CR>uu'
+keys = 'Gx:2,4d|1d<CR>uu'
+
+[[case]]
+name = 'Gx:2,4d|1d<CR>u<C-r>'
+keys = 'Gx:2,4d|1d<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:2,4d|1d<CR>uu<C-r>'
+keys = 'Gx:2,4d|1d<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:2,4d|1d<CR>U'
+keys = 'Gx:2,4d|1d<CR>U'
+
+[[case]]
+name = 'Gx:2,4d|1d<CR>.'
+keys = 'Gx:2,4d|1d<CR>.'
+
+[[case]]
+name = 'Gx:2,4d|1d<CR>u.'
+keys = 'Gx:2,4d|1d<CR>u.'
+
+[[case]]
+name = 'Gx:1d|d<CR>'
+keys = 'Gx:1d|d<CR>'
+
+[[case]]
+name = 'Gx:1d|d<CR>u'
+keys = 'Gx:1d|d<CR>u'
+
+[[case]]
+name = 'Gx:1d|d<CR>uu'
+keys = 'Gx:1d|d<CR>uu'
+
+[[case]]
+name = 'Gx:1d|d<CR>u<C-r>'
+keys = 'Gx:1d|d<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:1d|d<CR>uu<C-r>'
+keys = 'Gx:1d|d<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:1d|d<CR>U'
+keys = 'Gx:1d|d<CR>U'
+
+[[case]]
+name = 'Gx:1d|d<CR>.'
+keys = 'Gx:1d|d<CR>.'
+
+[[case]]
+name = 'Gx:1d|d<CR>u.'
+keys = 'Gx:1d|d<CR>u.'
+
+[[case]]
+name = 'Gx:d|d|d<CR>'
+keys = 'Gx:d|d|d<CR>'
+
+[[case]]
+name = 'Gx:d|d|d<CR>u'
+keys = 'Gx:d|d|d<CR>u'
+
+[[case]]
+name = 'Gx:d|d|d<CR>uu'
+keys = 'Gx:d|d|d<CR>uu'
+
+[[case]]
+name = 'Gx:d|d|d<CR>u<C-r>'
+keys = 'Gx:d|d|d<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:d|d|d<CR>uu<C-r>'
+keys = 'Gx:d|d|d<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:d|d|d<CR>U'
+keys = 'Gx:d|d|d<CR>U'
+
+[[case]]
+name = 'Gx:d|d|d<CR>.'
+keys = 'Gx:d|d|d<CR>.'
+
+[[case]]
+name = 'Gx:d|d|d<CR>u.'
+keys = 'Gx:d|d|d<CR>u.'
+
+[[case]]
+name = 'Gx:s/e/E/|s/o/O/<CR>'
+keys = 'Gx:s/e/E/|s/o/O/<CR>'
+
+[[case]]
+name = 'Gx:s/e/E/|s/o/O/<CR>uu'
+keys = 'Gx:s/e/E/|s/o/O/<CR>uu'
+
+[[case]]
+name = 'Gx:s/e/E/|s/o/O/<CR>uu<C-r>'
+keys = 'Gx:s/e/E/|s/o/O/<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:s/e/E/|s/o/O/<CR>U'
+keys = 'Gx:s/e/E/|s/o/O/<CR>U'
+
+[[case]]
+name = 'Gx:s/e/E/|s/o/O/<CR>.'
+keys = 'Gx:s/e/E/|s/o/O/<CR>.'
+
+[[case]]
+name = 'Gx:1s/e/E/|3s/x/X/<CR>'
+keys = 'Gx:1s/e/E/|3s/x/X/<CR>'
+
+[[case]]
+name = 'Gx:1s/e/E/|3s/x/X/<CR>u'
+keys = 'Gx:1s/e/E/|3s/x/X/<CR>u'
+
+[[case]]
+name = 'Gx:1s/e/E/|3s/x/X/<CR>uu'
+keys = 'Gx:1s/e/E/|3s/x/X/<CR>uu'
+
+[[case]]
+name = 'Gx:1s/e/E/|3s/x/X/<CR>u<C-r>'
+keys = 'Gx:1s/e/E/|3s/x/X/<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:1s/e/E/|3s/x/X/<CR>uu<C-r>'
+keys = 'Gx:1s/e/E/|3s/x/X/<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:1s/e/E/|3s/x/X/<CR>U'
+keys = 'Gx:1s/e/E/|3s/x/X/<CR>U'
+
+[[case]]
+name = 'Gx:1s/e/E/|3s/x/X/<CR>.'
+keys = 'Gx:1s/e/E/|3s/x/X/<CR>.'
+
+[[case]]
+name = 'Gx:1s/e/E/|3s/x/X/<CR>u.'
+keys = 'Gx:1s/e/E/|3s/x/X/<CR>u.'
+
+[[case]]
+name = 'Gx:3d|1s/o/O/<CR>'
+keys = 'Gx:3d|1s/o/O/<CR>'
+
+[[case]]
+name = 'Gx:3d|1s/o/O/<CR>u'
+keys = 'Gx:3d|1s/o/O/<CR>u'
+
+[[case]]
+name = 'Gx:3d|1s/o/O/<CR>uu'
+keys = 'Gx:3d|1s/o/O/<CR>uu'
+
+[[case]]
+name = 'Gx:3d|1s/o/O/<CR>u<C-r>'
+keys = 'Gx:3d|1s/o/O/<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:3d|1s/o/O/<CR>uu<C-r>'
+keys = 'Gx:3d|1s/o/O/<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:3d|1s/o/O/<CR>U'
+keys = 'Gx:3d|1s/o/O/<CR>U'
+
+[[case]]
+name = 'Gx:3d|1s/o/O/<CR>.'
+keys = 'Gx:3d|1s/o/O/<CR>.'
+
+[[case]]
+name = 'Gx:3d|1s/o/O/<CR>u.'
+keys = 'Gx:3d|1s/o/O/<CR>u.'
+
+[[case]]
+name = 'Gx:>|<lt><CR>'
+keys = 'Gx:>|<lt><CR>'
+
+[[case]]
+name = 'Gx:>|<lt><CR>u'
+keys = 'Gx:>|<lt><CR>u'
+
+[[case]]
+name = 'Gx:>|<lt><CR>uu'
+keys = 'Gx:>|<lt><CR>uu'
+
+[[case]]
+name = 'Gx:>|<lt><CR>U'
+keys = 'Gx:>|<lt><CR>U'
+
+[[case]]
+name = 'Gx:>|<lt><CR>.'
+keys = 'Gx:>|<lt><CR>.'
+
+[[case]]
+name = 'Gx:>|<lt><CR>u.'
+keys = 'Gx:>|<lt><CR>u.'
+
+[[case]]
+name = 'Gx:>|><CR>'
+keys = 'Gx:>|><CR>'
+
+[[case]]
+name = 'Gx:>|><CR>u'
+keys = 'Gx:>|><CR>u'
+
+[[case]]
+name = 'Gx:>|><CR>uu'
+keys = 'Gx:>|><CR>uu'
+
+[[case]]
+name = 'Gx:>|><CR>u<C-r>'
+keys = 'Gx:>|><CR>u<C-r>'
+
+[[case]]
+name = 'Gx:>|><CR>uu<C-r>'
+keys = 'Gx:>|><CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:>|><CR>U'
+keys = 'Gx:>|><CR>U'
+
+[[case]]
+name = 'Gx:>|><CR>.'
+keys = 'Gx:>|><CR>.'
+
+[[case]]
+name = 'Gx:>|><CR>u.'
+keys = 'Gx:>|><CR>u.'
+
+[[case]]
+name = 'Gx:d|normal x<CR>'
+keys = 'Gx:d|normal x<CR>'
+
+[[case]]
+name = 'Gx:d|normal x<CR>U'
+keys = 'Gx:d|normal x<CR>U'
+
+[[case]]
+name = 'Gx:d|normal x<CR>.'
+keys = 'Gx:d|normal x<CR>.'
+
+[[case]]
+name = 'Gx:normal x|d<CR>'
+keys = 'Gx:normal x|d<CR>'
+
+[[case]]
+name = 'Gx:normal x|d<CR>u'
+keys = 'Gx:normal x|d<CR>u'
+
+[[case]]
+name = 'Gx:normal x|d<CR>uu'
+keys = 'Gx:normal x|d<CR>uu'
+
+[[case]]
+name = 'Gx:normal x|d<CR>u<C-r>'
+keys = 'Gx:normal x|d<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:normal x|d<CR>uu<C-r>'
+keys = 'Gx:normal x|d<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:normal x|d<CR>U'
+keys = 'Gx:normal x|d<CR>U'
+
+[[case]]
+name = 'Gx:normal x|d<CR>.'
+keys = 'Gx:normal x|d<CR>.'
+
+[[case]]
+name = 'Gx:normal x|d<CR>u.'
+keys = 'Gx:normal x|d<CR>u.'
+
+[[case]]
+name = 'Gx:normal xjx<CR>'
+keys = 'Gx:normal xjx<CR>'
+
+[[case]]
+name = 'Gx:normal xjx<CR>u'
+keys = 'Gx:normal xjx<CR>u'
+
+[[case]]
+name = 'Gx:normal xjx<CR>uu'
+keys = 'Gx:normal xjx<CR>uu'
+
+[[case]]
+name = 'Gx:normal xjx<CR>u<C-r>'
+keys = 'Gx:normal xjx<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:normal xjx<CR>uu<C-r>'
+keys = 'Gx:normal xjx<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:normal xjx<CR>U'
+keys = 'Gx:normal xjx<CR>U'
+
+[[case]]
+name = 'Gx:normal xjx<CR>.'
+keys = 'Gx:normal xjx<CR>.'
+
+[[case]]
+name = 'Gx:normal xjx<CR>u.'
+keys = 'Gx:normal xjx<CR>u.'
+
+[[case]]
+name = 'Gx:1d|2<CR>'
+keys = 'Gx:1d|2<CR>'
+
+[[case]]
+name = 'Gx:1d|2<CR>u'
+keys = 'Gx:1d|2<CR>u'
+
+[[case]]
+name = 'Gx:1d|2<CR>uu'
+keys = 'Gx:1d|2<CR>uu'
+
+[[case]]
+name = 'Gx:1d|2<CR>u<C-r>'
+keys = 'Gx:1d|2<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:1d|2<CR>uu<C-r>'
+keys = 'Gx:1d|2<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:1d|2<CR>U'
+keys = 'Gx:1d|2<CR>U'
+
+[[case]]
+name = 'Gx:1d|2<CR>.'
+keys = 'Gx:1d|2<CR>.'
+
+[[case]]
+name = 'Gx:1d|2<CR>u.'
+keys = 'Gx:1d|2<CR>u.'
+
+[[case]]
+name = 'Gx:2|d<CR>'
+keys = 'Gx:2|d<CR>'
+
+[[case]]
+name = 'Gx:2|d<CR>u'
+keys = 'Gx:2|d<CR>u'
+
+[[case]]
+name = 'Gx:2|d<CR>uu'
+keys = 'Gx:2|d<CR>uu'
+
+[[case]]
+name = 'Gx:2|d<CR>u<C-r>'
+keys = 'Gx:2|d<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:2|d<CR>uu<C-r>'
+keys = 'Gx:2|d<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:2|d<CR>U'
+keys = 'Gx:2|d<CR>U'
+
+[[case]]
+name = 'Gx:2|d<CR>.'
+keys = 'Gx:2|d<CR>.'
+
+[[case]]
+name = 'Gx:2|d<CR>u.'
+keys = 'Gx:2|d<CR>u.'
+
+[[case]]
+name = 'Gx:d|4nosuch|d<CR>'
+keys = 'Gx:d|4nosuch|d<CR>'
+
+[[case]]
+name = 'Gx:d|4nosuch|d<CR>u'
+keys = 'Gx:d|4nosuch|d<CR>u'
+
+[[case]]
+name = 'Gx:d|4nosuch|d<CR>uu'
+keys = 'Gx:d|4nosuch|d<CR>uu'
+
+[[case]]
+name = 'Gx:d|4nosuch|d<CR>uu<C-r>'
+keys = 'Gx:d|4nosuch|d<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:d|4nosuch|d<CR>U'
+keys = 'Gx:d|4nosuch|d<CR>U'
+
+[[case]]
+name = 'Gx:d|4nosuch|d<CR>.'
+keys = 'Gx:d|4nosuch|d<CR>.'
+
+[[case]]
+name = 'Gx:d|4nosuch|d<CR>u.'
+keys = 'Gx:d|4nosuch|d<CR>u.'
+
+[[case]]
+name = 'Gx:d|s/nomatch/x/|d<CR>'
+keys = 'Gx:d|s/nomatch/x/|d<CR>'
+
+[[case]]
+name = 'Gx:d|s/nomatch/x/|d<CR>u'
+keys = 'Gx:d|s/nomatch/x/|d<CR>u'
+
+[[case]]
+name = 'Gx:d|s/nomatch/x/|d<CR>uu'
+keys = 'Gx:d|s/nomatch/x/|d<CR>uu'
+
+[[case]]
+name = 'Gx:d|s/nomatch/x/|d<CR>uu<C-r>'
+keys = 'Gx:d|s/nomatch/x/|d<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:d|s/nomatch/x/|d<CR>U'
+keys = 'Gx:d|s/nomatch/x/|d<CR>U'
+
+[[case]]
+name = 'Gx:d|s/nomatch/x/|d<CR>.'
+keys = 'Gx:d|s/nomatch/x/|d<CR>.'
+
+[[case]]
+name = 'Gx:d|s/nomatch/x/|d<CR>u.'
+keys = 'Gx:d|s/nomatch/x/|d<CR>u.'
+
+[[case]]
+name = 'Gx:d|u<CR>'
+keys = 'Gx:d|u<CR>'
+
+[[case]]
+name = 'Gx:d|u<CR>u'
+keys = 'Gx:d|u<CR>u'
+
+[[case]]
+name = 'Gx:d|u<CR>uu'
+keys = 'Gx:d|u<CR>uu'
+
+[[case]]
+name = 'Gx:d|u<CR>u<C-r>'
+keys = 'Gx:d|u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:d|u<CR>uu<C-r>'
+keys = 'Gx:d|u<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:d|u<CR>U'
+keys = 'Gx:d|u<CR>U'
+
+[[case]]
+name = 'Gx:d|u<CR>.'
+keys = 'Gx:d|u<CR>.'
+
+[[case]]
+name = 'Gx:d|u<CR>u.'
+keys = 'Gx:d|u<CR>u.'
+
+[[case]]
+name = 'Gx:d|d|u<CR>u'
+keys = 'Gx:d|d|u<CR>u'
+
+[[case]]
+name = 'Gx:d|d|u<CR>uu'
+keys = 'Gx:d|d|u<CR>uu'
+
+[[case]]
+name = 'Gx:d|d|u<CR>u<C-r>'
+keys = 'Gx:d|d|u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:d|d|u<CR>uu<C-r>'
+keys = 'Gx:d|d|u<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:d|d|u<CR>.'
+keys = 'Gx:d|d|u<CR>.'
+
+[[case]]
+name = 'Gx:d|d|u<CR>u.'
+keys = 'Gx:d|d|u<CR>u.'
+
+[[case]]
+name = 'Gx:g/e/d<CR>'
+keys = 'Gx:g/e/d<CR>'
+
+[[case]]
+name = 'Gx:g/e/d<CR>u'
+keys = 'Gx:g/e/d<CR>u'
+
+[[case]]
+name = 'Gx:g/e/d<CR>uu'
+keys = 'Gx:g/e/d<CR>uu'
+
+[[case]]
+name = 'Gx:g/e/d<CR>u<C-r>'
+keys = 'Gx:g/e/d<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/e/d<CR>uu<C-r>'
+keys = 'Gx:g/e/d<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:g/e/d<CR>U'
+keys = 'Gx:g/e/d<CR>U'
+
+[[case]]
+name = 'Gx:g/e/d<CR>.'
+keys = 'Gx:g/e/d<CR>.'
+
+[[case]]
+name = 'Gx:g/e/d<CR>u.'
+keys = 'Gx:g/e/d<CR>u.'
+
+[[case]]
+name = 'Gx:g/e/s/e/E/|s/o/O/<CR>'
+keys = 'Gx:g/e/s/e/E/|s/o/O/<CR>'
+
+[[case]]
+name = 'Gx:g/e/s/e/E/|s/o/O/<CR>u'
+keys = 'Gx:g/e/s/e/E/|s/o/O/<CR>u'
+
+[[case]]
+name = 'Gx:g/e/s/e/E/|s/o/O/<CR>uu'
+keys = 'Gx:g/e/s/e/E/|s/o/O/<CR>uu'
+
+[[case]]
+name = 'Gx:g/e/s/e/E/|s/o/O/<CR>u<C-r>'
+keys = 'Gx:g/e/s/e/E/|s/o/O/<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/e/s/e/E/|s/o/O/<CR>uu<C-r>'
+keys = 'Gx:g/e/s/e/E/|s/o/O/<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:g/e/s/e/E/|s/o/O/<CR>U'
+keys = 'Gx:g/e/s/e/E/|s/o/O/<CR>U'
+
+[[case]]
+name = 'Gx:g/e/s/e/E/|s/o/O/<CR>.'
+keys = 'Gx:g/e/s/e/E/|s/o/O/<CR>.'
+
+[[case]]
+name = 'Gx:g/e/s/e/E/|s/o/O/<CR>u.'
+keys = 'Gx:g/e/s/e/E/|s/o/O/<CR>u.'
+
+[[case]]
+name = 'Gx:1m$|1m$<CR>'
+keys = 'Gx:1m$|1m$<CR>'
+
+[[case]]
+name = 'Gx:1m$|1m$<CR>u'
+keys = 'Gx:1m$|1m$<CR>u'
+
+[[case]]
+name = 'Gx:1m$|1m$<CR>uu'
+keys = 'Gx:1m$|1m$<CR>uu'
+
+[[case]]
+name = 'Gx:1m$|1m$<CR>u<C-r>'
+keys = 'Gx:1m$|1m$<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:1m$|1m$<CR>uu<C-r>'
+keys = 'Gx:1m$|1m$<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:1m$|1m$<CR>.'
+keys = 'Gx:1m$|1m$<CR>.'
+
+[[case]]
+name = 'Gx:1m$|1m$<CR>u.'
+keys = 'Gx:1m$|1m$<CR>u.'
+
+[[case]]
+name = 'Gx:1t.|d<CR>'
+keys = 'Gx:1t.|d<CR>'
+
+[[case]]
+name = 'Gx:1t.|d<CR>u'
+keys = 'Gx:1t.|d<CR>u'
+
+[[case]]
+name = 'Gx:1t.|d<CR>uu'
+keys = 'Gx:1t.|d<CR>uu'
+
+[[case]]
+name = 'Gx:1t.|d<CR>u<C-r>'
+keys = 'Gx:1t.|d<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:1t.|d<CR>uu<C-r>'
+keys = 'Gx:1t.|d<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:1t.|d<CR>U'
+keys = 'Gx:1t.|d<CR>U'
+
+[[case]]
+name = 'Gx:1t.|d<CR>.'
+keys = 'Gx:1t.|d<CR>.'
+
+[[case]]
+name = 'Gx:1t.|d<CR>u.'
+keys = 'Gx:1t.|d<CR>u.'
+
+[[case]]
+name = 'Gx:1,2j|d<CR>'
+keys = 'Gx:1,2j|d<CR>'
+
+[[case]]
+name = 'Gx:1,2j|d<CR>u'
+keys = 'Gx:1,2j|d<CR>u'
+
+[[case]]
+name = 'Gx:1,2j|d<CR>uu'
+keys = 'Gx:1,2j|d<CR>uu'
+
+[[case]]
+name = 'Gx:1,2j|d<CR>u<C-r>'
+keys = 'Gx:1,2j|d<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:1,2j|d<CR>uu<C-r>'
+keys = 'Gx:1,2j|d<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:1,2j|d<CR>U'
+keys = 'Gx:1,2j|d<CR>U'
+
+[[case]]
+name = 'Gx:1,2j|d<CR>.'
+keys = 'Gx:1,2j|d<CR>.'
+
+[[case]]
+name = 'Gx:1,2j|d<CR>u.'
+keys = 'Gx:1,2j|d<CR>u.'
+
+[[case]]
+name = 'Gx:d|put<CR>'
+keys = 'Gx:d|put<CR>'
+
+[[case]]
+name = 'Gx:d|put<CR>u'
+keys = 'Gx:d|put<CR>u'
+
+[[case]]
+name = 'Gx:d|put<CR>uu'
+keys = 'Gx:d|put<CR>uu'
+
+[[case]]
+name = 'Gx:d|put<CR>u<C-r>'
+keys = 'Gx:d|put<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:d|put<CR>uu<C-r>'
+keys = 'Gx:d|put<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:d|put<CR>U'
+keys = 'Gx:d|put<CR>U'
+
+[[case]]
+name = 'Gx:d|put<CR>.'
+keys = 'Gx:d|put<CR>.'
+
+[[case]]
+name = 'Gx:d|put<CR>u.'
+keys = 'Gx:d|put<CR>u.'
+
+[[case]]
+name = 'Gx:put|put<CR>'
+keys = 'Gx:put|put<CR>'
+
+[[case]]
+name = 'Gx:put|put<CR>u'
+keys = 'Gx:put|put<CR>u'
+
+[[case]]
+name = 'Gx:put|put<CR>uu'
+keys = 'Gx:put|put<CR>uu'
+
+[[case]]
+name = 'Gx:put|put<CR>u<C-r>'
+keys = 'Gx:put|put<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:put|put<CR>uu<C-r>'
+keys = 'Gx:put|put<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:put|put<CR>U'
+keys = 'Gx:put|put<CR>U'
+
+[[case]]
+name = 'Gx:put|put<CR>.'
+keys = 'Gx:put|put<CR>.'
+
+[[case]]
+name = 'Gx:put|put<CR>u.'
+keys = 'Gx:put|put<CR>u.'
+
+[[case]]
+name = 'Gx:1ka|d|ka<CR>'
+keys = 'Gx:1ka|d|ka<CR>'
+
+[[case]]
+name = 'Gx:1ka|d|ka<CR>u'
+keys = 'Gx:1ka|d|ka<CR>u'
+
+[[case]]
+name = 'Gx:1ka|d|ka<CR>uu'
+keys = 'Gx:1ka|d|ka<CR>uu'
+
+[[case]]
+name = 'Gx:1ka|d|ka<CR>uu<C-r>'
+keys = 'Gx:1ka|d|ka<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:1ka|d|ka<CR>U'
+keys = 'Gx:1ka|d|ka<CR>U'
+
+[[case]]
+name = 'Gx:1ka|d|ka<CR>.'
+keys = 'Gx:1ka|d|ka<CR>.'
+
+[[case]]
+name = 'Gx:1ka|d|ka<CR>u.'
+keys = 'Gx:1ka|d|ka<CR>u.'
+
+[[case]]
+name = 'Gx:d|redo<CR>'
+keys = 'Gx:d|redo<CR>'
+
+[[case]]
+name = 'Gx:d|redo<CR>u'
+keys = 'Gx:d|redo<CR>u'
+
+[[case]]
+name = 'Gx:d|redo<CR>uu'
+keys = 'Gx:d|redo<CR>uu'
+
+[[case]]
+name = 'Gx:d|redo<CR>uu<C-r>'
+keys = 'Gx:d|redo<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:d|redo<CR>U'
+keys = 'Gx:d|redo<CR>U'
+
+[[case]]
+name = 'Gx:d|redo<CR>.'
+keys = 'Gx:d|redo<CR>.'
+
+[[case]]
+name = 'Gx:d|redo<CR>u.'
+keys = 'Gx:d|redo<CR>u.'
+
+[[case]]
+name = 'Gx:5d|1d|3d<CR>'
+keys = 'Gx:5d|1d|3d<CR>'
+
+[[case]]
+name = 'Gx:5d|1d|3d<CR>u'
+keys = 'Gx:5d|1d|3d<CR>u'
+
+[[case]]
+name = 'Gx:5d|1d|3d<CR>uu'
+keys = 'Gx:5d|1d|3d<CR>uu'
+
+[[case]]
+name = 'Gx:5d|1d|3d<CR>u<C-r>'
+keys = 'Gx:5d|1d|3d<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:5d|1d|3d<CR>uu<C-r>'
+keys = 'Gx:5d|1d|3d<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:5d|1d|3d<CR>U'
+keys = 'Gx:5d|1d|3d<CR>U'
+
+[[case]]
+name = 'Gx:5d|1d|3d<CR>.'
+keys = 'Gx:5d|1d|3d<CR>.'
+
+[[case]]
+name = 'Gx:5d|1d|3d<CR>u.'
+keys = 'Gx:5d|1d|3d<CR>u.'

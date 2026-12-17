@@ -1,0 +1,8 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"readonly: the buffer can still be changed","input":"8de885f5eb6f2f8c","text":"two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"one ","type":"charwise"},"-":{"text":"one ","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"readonly: with a count","input":"42e01498558f3d23","text":"\none two three\nfour five\n","cursor":[2,0],"registers":{"\"":{"text":"one two three\nfour five\n","type":"linewise"},"1":{"text":"one two three\nfour five\n","type":"linewise"}},"marks":{".":[2,0],"[":[2,0],"]":[3,8]}},
+    {"name":"readonly: undo at the last line","input":"5f9775d98049a6a1","text":"one two three\nfour five\n","cursor":[2,0],"registers":{"\"":{"text":"four five\n","type":"linewise"},"1":{"text":"four five\n","type":"linewise"}},"marks":{"'":[1,0],".":[2,0],"[":[1,0],"]":[2,0]}}
+  ]
+}

@@ -1,0 +1,101 @@
+# Conformance matrix, family `replace`: the entries owned by ticket 13.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'insert'
+keys = '{char1}<BS>{char2}'
+tag = 'i_digraph'
+description = "enter digraph (only when 'digraph' option set)"
+ticket = 13
+status = "excluded"
+reason = '''A digraph only while the option `digraph` is set (`:help i_digraph`); under `nvim --clean` it is off and `<BS>` between two characters deletes the first. The spec's list of options `:set` accepts does not have `digraph`, and its Implementation Decisions cover it: "Every other Oracle option that affects keys is fixed at its `nvim --clean` value and not settable (`completeopt`, `complete`, `jumpoptions`, `include`, `path`, `comments`, `cpoptions`, …)." (design-04/A6). `replace/digraph.toml` pins that the keys are no digraph; digraphs are typed with `CTRL-K`.'''
+
+[[entry]]
+mode = 'insert'
+keys = 'CTRL-K {char1} {char2}'
+tag = 'i_CTRL-K'
+description = 'enter digraph'
+ticket = 13
+status = "supported"
+cases = ['replace/digraph.toml']
+
+[[entry]]
+mode = 'insert'
+keys = 'CTRL-Q'
+tag = 'i_CTRL-Q'
+description = 'same as CTRL-V, unless used for terminal control flow'
+ticket = 13
+status = "supported"
+cases = ['replace/literal.toml']
+
+[[entry]]
+mode = 'insert'
+keys = 'CTRL-SHIFT-Q {char}'
+tag = 'i_CTRL-SHIFT-Q'
+description = 'like CTRL-Q unless |tui-modifyOtherKeys| is active'
+ticket = 13
+status = "supported"
+cases = ['replace/literal.toml']
+
+[[entry]]
+mode = 'insert'
+keys = 'CTRL-V {char}'
+tag = 'i_CTRL-V'
+description = 'insert next non-digit literally'
+ticket = 13
+status = "supported"
+cases = ['replace/literal.toml']
+
+[[entry]]
+mode = 'insert'
+keys = 'CTRL-SHIFT-V {char}'
+tag = 'i_CTRL-SHIFT-V'
+description = 'like CTRL-V unless |tui-modifyOtherKeys| is active'
+ticket = 13
+status = "supported"
+cases = ['replace/literal.toml']
+
+[[entry]]
+mode = 'insert'
+keys = 'CTRL-V {number}'
+tag = 'i_CTRL-V_digit'
+description = 'insert three digit decimal number as a single byte.'
+ticket = 13
+status = "supported"
+cases = ['replace/literal.toml']
+
+[[entry]]
+mode = 'insert'
+keys = '<Insert>'
+tag = 'i_<Insert>'
+description = 'toggle Insert/Replace mode'
+ticket = 13
+status = "supported"
+cases = ['replace/replace.toml', 'replace/replace-back.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'R'
+tag = 'R'
+description = 'enter replace mode: overtype existing characters, repeat the entered text N-1 times'
+ticket = 13
+status = "supported"
+cases = ['replace/replace.toml', 'replace/replace-back.toml', 'replace/replace-break.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gR'
+tag = 'gR'
+description = 'enter Virtual Replace mode'
+ticket = 13
+status = "supported"
+cases = ['replace/virtual.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gr{char}'
+tag = 'gr'
+description = 'virtual replace N chars with {char}'
+ticket = 13
+status = "supported"
+cases = ['replace/virtual-char.toml']

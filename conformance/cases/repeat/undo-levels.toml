@@ -1,0 +1,189 @@
+# `undolevels`: how many changes can be undone.
+
+[defaults]
+buffer = """
+one two three
+  four five
+six
+six
+six
+seven eight
+"""
+
+[[case]]
+name = 'undolevels=2, u past the levels'
+keys = 'xxxxuuuu'
+options = { undolevels = 2 }
+
+[[case]]
+name = 'undolevels=2, u within the levels'
+keys = 'xxxxuu'
+options = { undolevels = 2 }
+
+[[case]]
+name = 'undolevels=2, CTRL-R'
+keys = 'xxxxuuuu<C-r><C-r><C-r>'
+options = { undolevels = 2 }
+
+[[case]]
+name = 'undolevels=2, u with a count'
+keys = 'xxxx9u'
+options = { undolevels = 2 }
+
+[[case]]
+name = 'undolevels=2, g-'
+keys = 'xxxx9g-'
+options = { undolevels = 2 }
+
+[[case]]
+name = 'undolevels=2, :earlier'
+keys = 'xxxx:earlier 9<CR>'
+options = { undolevels = 2 }
+
+[[case]]
+name = 'undolevels=2, :earlier 10s'
+keys = 'xxxx:earlier 10s<CR>'
+options = { undolevels = 2 }
+
+[[case]]
+name = 'undolevels=2, :undo 0'
+keys = 'xxxx:undo 0<CR>'
+options = { undolevels = 2 }
+
+[[case]]
+name = 'undolevels=2, :undo 1'
+keys = 'xxxx:undo 1<CR>'
+options = { undolevels = 2 }
+
+[[case]]
+name = 'undolevels=2, two changes'
+keys = 'xxuuu'
+options = { undolevels = 2 }
+
+[[case]]
+name = 'undolevels=2, three changes'
+keys = 'xxxuuu'
+options = { undolevels = 2 }
+
+[[case]]
+name = 'undolevels=1'
+keys = 'xxxuu'
+options = { undolevels = 1 }
+
+[[case]]
+name = 'undolevels=1, CTRL-R'
+keys = 'xxxuu<C-r>'
+options = { undolevels = 1 }
+
+[[case]]
+name = 'undolevels=1, one change'
+keys = 'xuu'
+options = { undolevels = 1 }
+
+[[case]]
+name = 'undolevels=3, a branch'
+keys = 'xxxuuAy<Esc>uuu'
+options = { undolevels = 3 }
+
+[[case]]
+name = 'undolevels=2, a branch and g-'
+keys = 'xxxuuAy<Esc>9g-'
+options = { undolevels = 2 }
+
+[[case]]
+name = 'undolevels=0, u'
+keys = 'xxu'
+options = { undolevels = 0 }
+
+[[case]]
+name = 'undolevels=0, u twice'
+keys = 'xxuu'
+options = { undolevels = 0 }
+
+[[case]]
+name = 'undolevels=0, u three times'
+keys = 'xxuuu'
+options = { undolevels = 0 }
+
+[[case]]
+name = 'undolevels=0, u with a count'
+keys = 'xx2u'
+options = { undolevels = 0 }
+
+[[case]]
+name = 'undolevels=0, CTRL-R'
+keys = 'xx<C-r>'
+options = { undolevels = 0 }
+
+[[case]]
+name = 'undolevels=0, CTRL-R after u'
+keys = 'xxu<C-r>'
+options = { undolevels = 0 }
+
+[[case]]
+name = 'undolevels=0, CTRL-R twice after u'
+keys = 'xxu<C-r><C-r>'
+options = { undolevels = 0 }
+
+[[case]]
+name = 'undolevels=0, u after dd'
+cursor = [2, 2]
+keys = 'ddjxuu'
+options = { undolevels = 0 }
+
+[[case]]
+name = 'undolevels=0, U'
+cursor = [2, 4]
+keys = 'xxU'
+options = { undolevels = 0 }
+
+[[case]]
+name = 'undolevels=-1, u'
+keys = 'xxu'
+options = { undolevels = -1 }
+
+[[case]]
+name = 'undolevels=-1, CTRL-R'
+keys = 'xxu<C-r>'
+options = { undolevels = -1 }
+
+[[case]]
+name = 'undolevels=-1, g-'
+keys = 'xxg-'
+options = { undolevels = -1 }
+
+[[case]]
+name = 'undolevels=-1, U'
+cursor = [2, 4]
+keys = 'xxU'
+options = { undolevels = -1 }
+
+[[case]]
+name = 'undolevels set after the changes'
+keys = 'xxxx:set undolevels=2<CR>uuuu'
+
+[[case]]
+name = 'undolevels set after the changes, then a change'
+keys = 'xxxx:set ul=2<CR>xuuuuu'
+
+[[case]]
+name = 'undolevels set to 0 after the changes'
+keys = 'xxx:set ul=0<CR>uu'
+
+[[case]]
+name = 'undolevels set to -1 after the changes'
+keys = 'xxx:set ul=-1<CR>uu'
+
+[[case]]
+name = 'undolevels set to -1, then a change'
+keys = 'xxx:set ul=-1<CR>xuu'
+
+[[case]]
+name = 'undolevels set to -1 and back'
+keys = 'xxx:set ul=-1<CR>:set ul=1000<CR>uu'
+
+[[case]]
+name = 'undolevels=1000'
+keys = 'xxxxuuuu'
+options = { undolevels = 1000 }
+

@@ -1,0 +1,88 @@
+# Undo and redo of `:>` and `:<`: where the cursor and the marks are left, from
+# the cursor in three lines.
+
+[defaults]
+buffer = """
+one
+  two
+three four
+    five
+six
+
+eight
+"""
+
+[[product]]
+name = 'from 1: {line}{then}'
+keys = ':{line}<CR>{then}'
+cursor = [1, 2]
+axes = [
+  [
+    { line = '1,1>' },
+    { line = '2,3>' },
+    { line = '3,3>' },
+    { line = '4,6>' },
+    { line = '7,7>' },
+    { line = '5,7>' },
+    { line = '1,1<lt>' },
+    { line = '2,3<lt>' },
+    { line = '3,3<lt>' },
+    { line = '4,6<lt>' },
+    { line = '7,7<lt>' },
+    { line = '5,7<lt>' },
+    { line = '>' },
+    { line = '<lt>' },
+    { line = '> 3' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]
+
+[[product]]
+name = 'from 3: {line}{then}'
+keys = ':{line}<CR>{then}'
+cursor = [3, 6]
+axes = [
+  [
+    { line = '1,1>' },
+    { line = '2,3>' },
+    { line = '3,3>' },
+    { line = '4,6>' },
+    { line = '7,7>' },
+    { line = '5,7>' },
+    { line = '1,1<lt>' },
+    { line = '2,3<lt>' },
+    { line = '3,3<lt>' },
+    { line = '4,6<lt>' },
+    { line = '7,7<lt>' },
+    { line = '5,7<lt>' },
+    { line = '>' },
+    { line = '<lt>' },
+    { line = '> 3' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]
+
+[[product]]
+name = 'from 6: {line}{then}'
+keys = ':{line}<CR>{then}'
+cursor = [6, 0]
+axes = [
+  [
+    { line = '1,1>' },
+    { line = '2,3>' },
+    { line = '3,3>' },
+    { line = '4,6>' },
+    { line = '7,7>' },
+    { line = '5,7>' },
+    { line = '1,1<lt>' },
+    { line = '2,3<lt>' },
+    { line = '3,3<lt>' },
+    { line = '4,6<lt>' },
+    { line = '7,7<lt>' },
+    { line = '5,7<lt>' },
+    { line = '>' },
+    { line = '<lt>' },
+    { line = '> 3' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]

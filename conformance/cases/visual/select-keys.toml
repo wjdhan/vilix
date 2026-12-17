@@ -1,0 +1,193 @@
+# `<BS>`, `CTRL-H` and `CTRL-O` in Visual mode. The matrix rows of these keys
+# in Visual mode are their Select-mode meanings, which are Excluded with Select
+# mode. In Visual mode itself they are what they are in Normal mode: the Motion
+# to the left and the jump back. Where `whichwrap` takes the Motion to the line
+# above, the cursor of Visual mode goes onto the line break; with
+# `selection=old`, and in Normal mode, it goes onto the last character.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven
+"""
+cursor = [1, 5]
+
+[[case]]
+name = '<BS> moves the end of the area left'
+keys = 'v<BS>'
+
+[[case]]
+name = '<BS> across the start of the area, then d'
+keys = 'vl<BS><BS><BS>d'
+
+[[case]]
+name = 'CTRL-H moves the end of the area left'
+keys = 'v<C-h>'
+
+[[case]]
+name = 'CTRL-H with a count, then y'
+keys = 'v2<C-h>y'
+
+[[case]]
+name = '<BS> in linewise Visual mode'
+keys = 'V<BS>d'
+
+[[case]]
+name = 'CTRL-H in blockwise Visual mode'
+keys = '<C-v>j<C-h>d'
+
+[[case]]
+name = 'CTRL-O goes back in the jumplist and keeps Visual mode'
+keys = 'jmaggv<C-o>'
+
+[[case]]
+name = 'CTRL-O with no jump to go back to'
+keys = 'v<C-o>x'
+
+# ----- across the start of a line -----
+
+[[product]]
+name = '{keys} in the first column'
+keys = '{keys}'
+cursor = [2, 0]
+axes = [[
+  { keys = 'v<BS>' }, { keys = 'v<C-h>' }, { keys = 'v2<BS>' }, { keys = 'v<BS><BS>' },
+  { keys = 'v<BS>d' }, { keys = 'v3<BS>d' }, { keys = 'v<BS>y' }, { keys = 'v<BS><Esc>' },
+  { keys = 'v<BS><Space>' }, { keys = 'v<BS><Space><Space>' }, { keys = 'v<BS>h' }, { keys = 'v<BS>l' },
+  { keys = 'v<BS>o' }, { keys = 'v<BS>j' },
+  { keys = 'V<BS>' }, { keys = 'V<BS>d' },
+  { keys = '<C-v><BS>' }, { keys = '<C-v><BS>d' }, { keys = '<C-v>l<BS><BS>d' },
+]]
+
+[[product]]
+name = '{keys} below an empty line'
+keys = '{keys}'
+buffer = """
+one two three
+four five six
+
+seven
+"""
+cursor = [4, 0]
+axes = [[
+  { keys = 'v<BS>' }, { keys = 'v<BS><BS>' }, { keys = 'v<BS><BS>d' }, { keys = 'v2<BS>' },
+  { keys = 'v3<BS>' }, { keys = 'v3<BS>d' },
+]]
+
+[[product]]
+name = '{keys} in the first column, whichwrap=h,l,<,>'
+keys = '{keys}'
+cursor = [2, 0]
+options = { whichwrap = 'h,l,<,>' }
+axes = [[{ keys = 'vh' }, { keys = 'v<Left>' }, { keys = 'vhd' }, { keys = 'v2h' }, { keys = 'v<BS>' }]]
+
+[[product]]
+name = '{keys} in the first column, virtualedit= selection=exclusive'
+keys = '{keys}'
+cursor = [2, 0]
+options = { virtualedit = '', selection = 'exclusive' }
+axes = [[
+  { keys = '<BS>' }, { keys = '2<BS>' }, { keys = '<BS>x' }, { keys = 'l3<C-h>' },
+  { keys = 'v<BS>' }, { keys = 'v<BS>d' }, { keys = 'vl3<BS>d' }, { keys = '<C-v><C-h>' }, { keys = '<C-v><BS>d' },
+]]
+
+[[product]]
+name = '{keys} in the first column, virtualedit= selection=old'
+keys = '{keys}'
+cursor = [2, 0]
+options = { virtualedit = '', selection = 'old' }
+axes = [[
+  { keys = '<BS>' }, { keys = '2<BS>' }, { keys = '<BS>x' }, { keys = 'l3<C-h>' },
+  { keys = 'v<BS>' }, { keys = 'v<BS>d' }, { keys = 'vl3<BS>d' }, { keys = '<C-v><C-h>' }, { keys = '<C-v><BS>d' },
+]]
+
+[[product]]
+name = '{keys} in the first column, virtualedit=onemore selection=inclusive'
+keys = '{keys}'
+cursor = [2, 0]
+options = { virtualedit = 'onemore', selection = 'inclusive' }
+axes = [[
+  { keys = '<BS>' }, { keys = '2<BS>' }, { keys = '<BS>x' }, { keys = 'l3<C-h>' },
+  { keys = 'v<BS>' }, { keys = 'v<BS>d' }, { keys = 'vl3<BS>d' }, { keys = '<C-v><C-h>' }, { keys = '<C-v><BS>d' },
+]]
+
+[[product]]
+name = '{keys} in the first column, virtualedit=onemore selection=exclusive'
+keys = '{keys}'
+cursor = [2, 0]
+options = { virtualedit = 'onemore', selection = 'exclusive' }
+axes = [[
+  { keys = '<BS>' }, { keys = '2<BS>' }, { keys = '<BS>x' }, { keys = 'l3<C-h>' },
+  { keys = 'v<BS>' }, { keys = 'v<BS>d' }, { keys = 'vl3<BS>d' }, { keys = '<C-v><C-h>' }, { keys = '<C-v><BS>d' },
+]]
+
+[[product]]
+name = '{keys} in the first column, virtualedit=onemore selection=old'
+keys = '{keys}'
+cursor = [2, 0]
+options = { virtualedit = 'onemore', selection = 'old' }
+axes = [[
+  { keys = '<BS>' }, { keys = '2<BS>' }, { keys = '<BS>x' }, { keys = 'l3<C-h>' },
+  { keys = 'v<BS>' }, { keys = 'v<BS>d' }, { keys = 'vl3<BS>d' }, { keys = '<C-v><C-h>' }, { keys = '<C-v><BS>d' },
+]]
+
+[[product]]
+name = '{keys} in the first column, virtualedit=block selection=inclusive'
+keys = '{keys}'
+cursor = [2, 0]
+options = { virtualedit = 'block', selection = 'inclusive' }
+axes = [[
+  { keys = '<BS>' }, { keys = '2<BS>' }, { keys = '<BS>x' }, { keys = 'l3<C-h>' },
+  { keys = 'v<BS>' }, { keys = 'v<BS>d' }, { keys = 'vl3<BS>d' }, { keys = '<C-v><C-h>' }, { keys = '<C-v><BS>d' },
+]]
+
+[[product]]
+name = '{keys} in the first column, virtualedit=block selection=exclusive'
+keys = '{keys}'
+cursor = [2, 0]
+options = { virtualedit = 'block', selection = 'exclusive' }
+axes = [[
+  { keys = '<BS>' }, { keys = '2<BS>' }, { keys = '<BS>x' }, { keys = 'l3<C-h>' },
+  { keys = 'v<BS>' }, { keys = 'v<BS>d' }, { keys = 'vl3<BS>d' }, { keys = '<C-v><C-h>' }, { keys = '<C-v><BS>d' },
+]]
+
+[[product]]
+name = '{keys} in the first column, virtualedit=block selection=old'
+keys = '{keys}'
+cursor = [2, 0]
+options = { virtualedit = 'block', selection = 'old' }
+axes = [[
+  { keys = '<BS>' }, { keys = '2<BS>' }, { keys = '<BS>x' }, { keys = 'l3<C-h>' },
+  { keys = 'v<BS>' }, { keys = 'v<BS>d' }, { keys = 'vl3<BS>d' }, { keys = '<C-v><C-h>' }, { keys = '<C-v><BS>d' },
+]]
+
+[[product]]
+name = '{keys} in the first column, virtualedit=all selection=inclusive'
+keys = '{keys}'
+cursor = [2, 0]
+options = { virtualedit = 'all', selection = 'inclusive' }
+axes = [[
+  { keys = '<BS>' }, { keys = '2<BS>' }, { keys = '<BS>x' }, { keys = 'l3<C-h>' },
+  { keys = 'v<BS>' }, { keys = 'v<BS>d' }, { keys = 'vl3<BS>d' }, { keys = '<C-v><C-h>' }, { keys = '<C-v><BS>d' },
+]]
+
+[[product]]
+name = '{keys} in the first column, virtualedit=all selection=exclusive'
+keys = '{keys}'
+cursor = [2, 0]
+options = { virtualedit = 'all', selection = 'exclusive' }
+axes = [[
+  { keys = '<BS>' }, { keys = '2<BS>' }, { keys = '<BS>x' }, { keys = 'l3<C-h>' },
+  { keys = 'v<BS>' }, { keys = 'v<BS>d' }, { keys = 'vl3<BS>d' }, { keys = '<C-v><C-h>' }, { keys = '<C-v><BS>d' },
+]]
+
+[[product]]
+name = '{keys} in the first column, virtualedit=all selection=old'
+keys = '{keys}'
+cursor = [2, 0]
+options = { virtualedit = 'all', selection = 'old' }
+axes = [[
+  { keys = '<BS>' }, { keys = '2<BS>' }, { keys = '<BS>x' }, { keys = 'l3<C-h>' },
+  { keys = 'v<BS>' }, { keys = 'v<BS>d' }, { keys = 'vl3<BS>d' }, { keys = '<C-v><C-h>' }, { keys = '<C-v><BS>d' },
+]]

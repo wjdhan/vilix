@@ -1,0 +1,68 @@
+# Blockwise Visual `*` and `#` search for the lines of the block, joined
+# by line breaks.
+
+[defaults]
+buffer = "ab\ncd ab\nab\ncd\nb\nb\nx\n"
+
+[[product]]
+name = '{what} {direction}'
+keys = '{what}{direction}'
+axes = [
+  [
+    { what = '<C-v>' }, { what = '<C-v>l' }, { what = 'l<C-v>j' }, { what = '4j<C-v>j' }, { what = '<C-v>j$' },
+    { what = '<C-v>jl' }, { what = 'jl<C-v>k' }, { what = '2j<C-v>jl' }, { what = 'j<C-v>j$' }, { what = '5j<C-v>j' },
+    { what = 'G<C-v>' }, { what = 'G<C-v>k' }, { what = '<C-v>G' }, { what = '<C-v>G$' }, { what = 'j3l<C-v>jl' },
+    { what = 'j3l<C-v>jjl' }, { what = '<C-v>jlo' }, { what = '<C-v>jlO' }, { what = 'j$<C-v>j' }, { what = '2j<C-v>jjl' },
+  ],
+  [{ direction = '*' }, { direction = '#' }, { direction = '2*' }, { direction = '2#' }, { direction = '*n' }, { direction = '#N' }, { direction = '*<Esc>' }],
+]
+
+# An empty line in the block, a block past the end of its lines
+[[product]]
+name = 'empty lines: {what} {direction}'
+buffer = "ab\n\nab\n\nab\n\n\nab\nabc\na\nabc\na\n"
+keys = '{what}{direction}'
+axes = [
+  [
+    { what = '<C-v>j' }, { what = '<C-v>jl' }, { what = 'j<C-v>' }, { what = 'j<C-v>j' }, { what = '<C-v>2j$' },
+    { what = '5j<C-v>j' }, { what = '5j<C-v>2j' }, { what = '8jll<C-v>j' }, { what = '8jl<C-v>jl' }, { what = '8jll<C-v>jj' },
+    { what = '8jll<C-v>3j' }, { what = 'G<C-v>k$' }, { what = 'l<C-v>j' }, { what = 'l<C-v>jj' },
+  ],
+  [{ direction = '*' }, { direction = '#' }, { direction = '2*' }, { direction = '*n' }],
+]
+
+# What is special in a pattern, wide characters and tabs
+[[product]]
+name = 'special: {what} {direction}'
+buffer = "a/b.\n\\*~[\na/b.\n\\*~[\naxbx\n한글\n글자\n한글\n글자\n\tab\n\tab\n ab\n"
+keys = '{what}{direction}'
+axes = [
+  [
+    { what = '<C-v>j$' }, { what = '<C-v>jl' }, { what = 'l<C-v>jl' }, { what = '5j<C-v>j' }, { what = '5j<C-v>jl' },
+    { what = '5j<C-v>j$' }, { what = '9j<C-v>j' }, { what = '9j<C-v>j4l' }, { what = '9jl<C-v>j' }, { what = '10j<C-v>j' },
+  ],
+  [{ direction = '*' }, { direction = '#' }, { direction = '*n' }],
+]
+
+# Options of the search
+[[product]]
+name = 'options: {options} {direction}'
+buffer = "Ab\ncd ab\nab\nCD\naB\ncd\n"
+keys = '{keys}{direction}'
+axes = [
+  [
+    { options = 'ignorecase', keys = ':set ic<CR><C-v>jl' }, { options = 'smartcase', keys = ':set ic scs<CR><C-v>jl' },
+    { options = 'nowrapscan', keys = ':set nows<CR>2j<C-v>jl' }, { options = 'nomagic', keys = ':set nomagic<CR>2j<C-v>jl' },
+  ],
+  [{ direction = '*' }, { direction = '#' }, { direction = '*n' }],
+]
+
+# What follows: the search register, the dot command, an Operator
+[[product]]
+name = 'then: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'l<C-v>j*:<C-r>/<CR>' }, { keys = 'l<C-v>j*dn' }, { keys = 'l<C-v>j*dgn' }, { keys = 'l<C-v>j#gv' },
+  { keys = 'l<C-v>j*gvd' }, { keys = 'l<C-v>j*``' }, { keys = 'l<C-v>j*<C-o>' }, { keys = 'l<C-v>j*:s//X/<CR>' },
+  { keys = 'l<C-v>j*ggnx.' }, { keys = 'l<C-v>jy*' }, { keys = 'l<C-v>j*/<Up><CR>' }, { keys = 'l<C-v>jg*' }, { keys = 'l<C-v>jg#' },
+]]

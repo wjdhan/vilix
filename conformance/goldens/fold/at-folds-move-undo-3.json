@@ -1,0 +1,16 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"E: 6G:m2<CR>u<C-r>","input":"aa1a7f53df98a537","text":"one two\n  three four\nnine ten\nfive x\nsix y\n  seven eight\neleven\n  twelve\nthirteen\nlast line\n","cursor":[3,0],"registers":{":":{"text":"m2","type":"charwise"}},"marks":{"'":[4,0],".":[7,0],"[":[3,0],"]":[7,0]}},
+    {"name":"E: 6G:m3<CR>u<C-r>","input":"d897799896acaac8","text":"one two\n  three four\nfive x\nnine ten\nsix y\n  seven eight\neleven\n  twelve\nthirteen\nlast line\n","cursor":[4,0],"registers":{":":{"text":"m3","type":"charwise"}},"marks":{"'":[3,0],".":[7,0],"[":[4,0],"]":[7,0]}},
+    {"name":"E: 6G:.,+1m2<CR>u<C-r>","input":"c33083636fc22f79","text":"one two\n  three four\nnine ten\neleven\nfive x\nsix y\n  seven eight\n  twelve\nthirteen\nlast line\n","cursor":[3,0],"registers":{":":{"text":".,+1m2","type":"charwise"}},"marks":{"'":[8,0],".":[8,0],"[":[3,0],"]":[8,0]}},
+    {"name":"E: 7G:.,+1m2<CR>u<C-r>","input":"77b84594a65ee482","text":"one two\n  three four\neleven\n  twelve\nfive x\nsix y\n  seven eight\nnine ten\nthirteen\nlast line\n","cursor":[3,0],"registers":{":":{"text":".,+1m2","type":"charwise"}},"marks":{"'":[9,0],".":[9,0],"[":[3,0],"]":[9,0]}},
+    {"name":"E: 7G:-1,.m2<CR>u<C-r>","input":"6d3bffe8e3c18a14","text":"one two\n  three four\nnine ten\neleven\nfive x\nsix y\n  seven eight\n  twelve\nthirteen\nlast line\n","cursor":[3,0],"registers":{":":{"text":"-1,.m2","type":"charwise"}},"marks":{"'":[5,0],".":[8,0],"[":[3,0],"]":[8,0]}},
+    {"name":"E: 8G:-1,.m2<CR>u<C-r>","input":"5206977a189b88c1","text":"one two\n  three four\neleven\n  twelve\nfive x\nsix y\n  seven eight\nnine ten\nthirteen\nlast line\n","cursor":[3,0],"registers":{":":{"text":"-1,.m2","type":"charwise"}},"marks":{"'":[5,0],".":[9,0],"[":[3,0],"]":[9,0]}},
+    {"name":"E: :7,8m2<CR>u<C-r>","input":"84d307cc4cd2cbfd","text":"one two\n  three four\neleven\n  twelve\nfive x\nsix y\n  seven eight\nnine ten\nthirteen\nlast line\n","cursor":[3,0],"registers":{":":{"text":"7,8m2","type":"charwise"}},"marks":{"'":[5,0],".":[9,0],"[":[3,0],"]":[9,0]}},
+    {"name":"E: :1,2m5<CR>u","input":"f8f976916f6ad170","text":"one two\n  three four\nfive x\nsix y\n  seven eight\nnine ten\neleven\n  twelve\nthirteen\nlast line\n","cursor":[3,0],"registers":{":":{"text":"1,2m5","type":"charwise"}},"marks":{".":[6,0],"[":[1,0],"]":[6,0]}},
+    {"name":"E: :1,2m5<CR>u<C-r>","input":"0aef1c303df68ec0","text":"five x\nsix y\n  seven eight\none two\n  three four\nnine ten\neleven\n  twelve\nthirteen\nlast line\n","cursor":[6,0],"registers":{":":{"text":"1,2m5","type":"charwise"}},"marks":{"'":[1,0],".":[1,0],"[":[1,0],"]":[5,0]}},
+    {"name":"E: :1,2m6<CR>u","input":"c5f3a0d80ea26927","text":"one two\n  three four\nfive x\nsix y\n  seven eight\nnine ten\neleven\n  twelve\nthirteen\nlast line\n","cursor":[3,0],"registers":{":":{"text":"1,2m6","type":"charwise"}},"marks":{".":[7,0],"[":[1,0],"]":[7,0]}},
+    {"name":"E: :1,2m6<CR>u<C-r>","input":"8f06956f04721425","text":"five x\nsix y\n  seven eight\nnine ten\none two\n  three four\neleven\n  twelve\nthirteen\nlast line\n","cursor":[7,0],"registers":{":":{"text":"1,2m6","type":"charwise"}},"marks":{"'":[1,0],".":[1,0],"[":[1,0],"]":[6,0]}}
+  ]
+}

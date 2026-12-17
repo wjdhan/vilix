@@ -1,0 +1,173 @@
+# Comment leaders while typing, on plain text with the Oracle's default
+# `comments`: `formatoptions` `r` on `<CR>`, `o` on `o` and `O`, and `c` when
+# a comment is broken at `textwidth`.
+
+[defaults]
+buffer = """
+// a line comment
+    # an indented comment
+/* a C comment
+ * its middle
+ */
+plain text
+- a list item
+> > quoted twice
+"""
+
+# ----- r -----
+
+[[product]]
+name = '<CR> at the end of line {line} with formatoptions={fo}'
+keys = ':set fo={fo}<CR>{down}A<CR>x<Esc>'
+axes = [
+  [{ line = '1', down = '' }, { line = '2', down = 'j' }, { line = '3', down = 'jj' }, { line = '4', down = '3j' }, { line = '5', down = '4j' }, { line = '6', down = '5j' }, { line = '7', down = '6j' }, { line = '8', down = '7j' }],
+  [{ fo = 'tcqj' }, { fo = 'r' }],
+]
+
+[[product]]
+name = '<CR> and <Esc> at the end of line {line} with formatoptions=r'
+keys = ':set fo=r<CR>{down}A<CR><Esc>'
+axes = [[{ line = '1', down = '' }, { line = '2', down = 'j' }, { line = '3', down = 'jj' }, { line = '4', down = '3j' }, { line = '7', down = '6j' }]]
+
+[[product]]
+name = '<CR> twice at the end of line {line} with formatoptions=r'
+keys = ':set fo=r<CR>{down}A<CR><CR>x<Esc>'
+axes = [[{ line = '1', down = '' }, { line = '2', down = 'j' }, { line = '4', down = '3j' }]]
+
+[[case]]
+name = '<CR> in the middle of a line comment'
+cursor = [1, 5]
+keys = ':set fo=r<CR>i<CR>x<Esc>'
+
+[[case]]
+name = '<CR> in the middle of a C comment'
+cursor = [3, 5]
+keys = ':set fo=r<CR>i<CR>x<Esc>'
+
+[[case]]
+name = '<CR> before the leader'
+cursor = [1, 0]
+keys = ':set fo=r<CR>i<CR>x<Esc>'
+
+[[case]]
+name = '<CR> with a count in a comment'
+keys = ':set fo=r<CR>3Aa<CR><Esc>'
+
+[[case]]
+name = '<CR> in a comment without autoindent'
+keys = ':set fo=r noai<CR>jA<CR>x<Esc>'
+
+[[case]]
+name = '<CR> in a C comment that ends in its line'
+buffer = "/* short */ code\n"
+keys = ':set fo=r<CR>A<CR>x<Esc>'
+
+[[case]]
+name = '<CR> after the end of an indented C comment'
+buffer = "    /* one\n     * two\n     */\n"
+cursor = [3, 0]
+keys = ':set fo=r<CR>A<CR>x<Esc>'
+
+[[case]]
+name = 'the end of a C comment typed after its middle leader'
+cursor = [4, 0]
+keys = ':set fo=r<CR>A<CR>/<Esc>'
+
+[[case]]
+name = 'a slash typed after text in a C comment'
+cursor = [4, 0]
+keys = ':set fo=r<CR>A<CR>a/<Esc>'
+
+[[case]]
+name = '<CR> after a hash with no blank after it'
+buffer = "#include\n# text\n"
+keys = ':set fo=r<CR>A<CR>x<Esc>jA<CR>y<Esc>'
+
+[[case]]
+name = '<CR> in a comment then the dot command'
+keys = ':set fo=r<CR>A<CR>x<Esc>j.'
+
+[[case]]
+name = '<CR> in a comment then undo'
+keys = ':set fo=r<CR>A<CR>x<Esc>u'
+
+# ----- o -----
+
+[[product]]
+name = 'o on line {line} with formatoptions={fo}'
+keys = ':set fo={fo}<CR>{down}ox<Esc>'
+axes = [
+  [{ line = '1', down = '' }, { line = '2', down = 'j' }, { line = '3', down = 'jj' }, { line = '4', down = '3j' }, { line = '5', down = '4j' }, { line = '6', down = '5j' }, { line = '7', down = '6j' }, { line = '8', down = '7j' }],
+  [{ fo = 'tcqj' }, { fo = 'o' }],
+]
+
+[[product]]
+name = 'O on line {line} with formatoptions={fo}'
+keys = ':set fo={fo}<CR>{down}Ox<Esc>'
+axes = [
+  [{ line = '1', down = '' }, { line = '2', down = 'j' }, { line = '3', down = 'jj' }, { line = '4', down = '3j' }, { line = '5', down = '4j' }, { line = '6', down = '5j' }, { line = '7', down = '6j' }, { line = '8', down = '7j' }],
+  [{ fo = 'tcqj' }, { fo = 'o' }],
+]
+
+[[product]]
+name = '{key} and <Esc> on line {line} with formatoptions=o'
+keys = ':set fo=o<CR>{down}{key}<Esc>'
+axes = [
+  [{ key = 'o' }, { key = 'O' }],
+  [{ line = '1', down = '' }, { line = '2', down = 'j' }, { line = '4', down = '3j' }],
+]
+
+[[case]]
+name = 'o with a count in a comment'
+keys = ':set fo=o<CR>3ox<Esc>'
+
+[[case]]
+name = 'o with a count in a comment and formatoptions=ro'
+keys = ':set fo=ro<CR>3ox<Esc>'
+
+[[case]]
+name = 'O with a count in a comment'
+keys = ':set fo=o<CR>j2Ox<Esc>'
+
+[[case]]
+name = 'o in a comment then the dot command'
+keys = ':set fo=o<CR>ox<Esc>j.'
+
+[[case]]
+name = 'o in a comment then undo'
+keys = ':set fo=o<CR>ox<Esc>u'
+
+[[case]]
+name = 'o in a comment stays in Insert mode after the leader'
+keys = ':set fo=o<CR>jo'
+
+[[case]]
+name = 'o in a comment and <BS> over the leader'
+keys = ':set fo=o<CR>o<C-h><C-h>x<Esc>'
+
+# ----- c -----
+
+[[product]]
+name = 'line {line} broken at textwidth with formatoptions={fo}'
+keys = ':set fo={fo} tw=24<CR>{down}A and some more words here<Esc>'
+axes = [
+  [{ line = '1', down = '' }, { line = '2', down = 'j' }, { line = '3', down = 'jj' }, { line = '4', down = '3j' }, { line = '6', down = '5j' }, { line = '7', down = '6j' }, { line = '8', down = '7j' }],
+  [{ fo = 'tcqj' }, { fo = 'c' }, { fo = 't' }, { fo = '' }],
+]
+
+[[case]]
+name = 'a comment broken twice'
+keys = ':set fo=c tw=24<CR>A and some more words here and even more of them<Esc>'
+
+[[case]]
+name = 'a comment is not broken inside its leader'
+buffer = "//       xxxxxxxxxxxxxxxxxxxxxxxx\n"
+keys = ':set fo=c tw=12<CR>A yy<Esc>'
+
+[[case]]
+name = 'a broken comment then the dot command'
+keys = ':set fo=c tw=24<CR>A and some more<Esc>j.'
+
+[[case]]
+name = 'a broken comment then undo'
+keys = ':set fo=c tw=24<CR>A and some more<Esc>u'

@@ -1,0 +1,15 @@
+# Window and tab page commands typed in Visual mode: the ones that leave the window end
+# Visual mode, the others keep it.
+
+[defaults]
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[product]]
+name = '{setup}{select}{key}{then}'
+keys = '{setup}{select}{key}{then}'
+axes = [
+    [{ setup = ':split<CR>' }, { setup = ':vsplit<CR>' }, { setup = ':tabnew<CR>ione<CR>two<Esc>gg' }, { setup = ':split<CR>:split<CR>' }, { setup = ':split<CR>G<C-w>w' }],
+    [{ select = 'vl' }, { select = 'Vj' }, { select = '$v' }],
+    [{ key = '<C-w>w' }, { key = '<C-w>W' }, { key = '<C-w>p' }, { key = '<C-w>j' }, { key = '<C-w>k' }, { key = '<C-w>h' }, { key = '<C-w>l' }, { key = '<C-w>t' }, { key = '<C-w>b' }, { key = '<C-w>s' }, { key = '<C-w>v' }, { key = '<C-w>n' }, { key = '<C-w>c' }, { key = '<C-w>q' }, { key = '<C-w>o' }, { key = '<C-w>x' }, { key = '<C-w>r' }, { key = '<C-w>R' }, { key = '<C-w>T' }, { key = '<C-w>K' }, { key = '<C-w>J' }, { key = '<C-w>H' }, { key = '<C-w>L' }, { key = '<C-w>=' }, { key = '<C-w><C-w>' }, { key = '2<C-w>w' }, { key = 'gt' }, { key = 'gT' }, { key = '<C-w>gt' }],
+    [{ then = '' }, { then = '<Esc>' }, { then = 'l' }, { then = 'gv<Esc>' }, { then = '<C-w>p' }],
+]

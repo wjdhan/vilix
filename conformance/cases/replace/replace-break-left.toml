@@ -1,0 +1,64 @@
+# Replace mode and `textwidth` (ticket 91, item 1): `CTRL-W` and `CTRL-U`
+# back over a line break that `textwidth` made.
+
+[defaults]
+buffer = "aaa bbbbcc\nnext\n"
+options = { textwidth = 10 }
+
+[[product]]
+name = 'over text, left: {keys}{back}{then}'
+keys = '{keys}{back}{then}'
+axes = [
+  [{ keys = 'Rxxx yyy zzz' }, { keys = 'Rxxx yyy zz' }, { keys = 'Rxxx yyy z' }, { keys = 'Rxxxx yyyy zzzz' }, { keys = 'Rxx yy zz ww' }, { keys = '2Rxxx yyy zzz' }, { keys = 'lRxx yyyy zzz' }],
+  [{ back = '<C-w><C-w>' }, { back = '<C-u><C-u>' }],
+  [{ then = '' }, { then = '<Esc>' }, { then = '<Esc>u' }],
+]
+
+[[product]]
+name = 'a longer line, left: {keys}{back}{then}'
+keys = '{keys}{back}{then}'
+buffer = "aaa bbbb cccc dddd\nnext\n"
+axes = [
+  [{ keys = 'Rxxx yyy zzz' }, { keys = 'Rxxx yyy zzz www' }, { keys = '$Rxxx yyy' }, { keys = 'wRxxxxxxxx yy' }],
+  [{ back = '<C-w><C-w>' }],
+  [{ then = '' }, { then = '<Esc>' }],
+]
+
+[[product]]
+name = 'a longer line, from its end: {keys}{back}{then}'
+keys = '{keys}{back}{then}'
+buffer = "aaa bbbb cccc dddd\nnext\n"
+axes = [
+  [{ keys = '$Rxxx yyy' }],
+  [{ back = '<C-u>' }],
+  [{ then = '' }, { then = '<Esc>' }],
+]
+
+[[product]]
+name = 'after CTRL-W: {keys}{back}{then}'
+keys = '{keys}{back}{then}'
+axes = [
+  [{ keys = 'Rxxx yyy zzz<C-w><BS>' }, { keys = 'Rxxx yyy zzz<C-w><C-w><C-w>' }, { keys = 'Rxxx yyy zz<BS><BS><BS><C-w>' }],
+  [{ back = '' }],
+  [{ then = '' }],
+]
+
+[[product]]
+name = 'in text that was there: {keys}{back}{then}'
+keys = '{keys}{back}{then}'
+buffer = "aaa bbbb cccc dddd\nnext\n"
+axes = [
+  [{ keys = '$Rxxx yyy<C-u><BS>' }, { keys = '$Rxxx yyy<C-u><BS><BS><BS><BS><BS>' }, { keys = '$Rxxx yyy<BS><BS><BS><BS><BS><BS><BS><BS><BS><BS><BS><BS>' }],
+  [{ back = '' }],
+  [{ then = '' }],
+]
+
+[[product]]
+name = 'where the line got longer: {keys}{back}{then}'
+keys = '{keys}{back}{then}'
+buffer = "aaa bbb\nnext\n"
+axes = [
+  [{ keys = 'Rxxx yyy zzz<C-w><C-w>' }, { keys = 'Rxxx yyy zzz<C-u><C-u>' }, { keys = 'Rxxx yyy zzz<C-w><BS>' }],
+  [{ back = '' }],
+  [{ then = '' }],
+]

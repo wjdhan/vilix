@@ -1,0 +1,24 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"i[ inside","input":"faf5b79748be9670","text":"x [a [] c]  y\n","cursor":[1,6],"registers":{"\"":{"text":"item","type":"charwise"},"-":{"text":"item","type":"charwise"}},"marks":{"'":[1,6],".":[1,6],"[":[1,6],"]":[1,6]}},
+    {"name":"i[ with count","input":"a9f8b3766de4b8e4","text":"x [X]  y\n","cursor":[1,3],"registers":{"\"":{"text":"a [item] c","type":"charwise"},"-":{"text":"a [item] c","type":"charwise"},".":{"text":"X","type":"charwise"}},"marks":{"'":[1,6],".":[1,3],"[":[1,3],"]":[1,4],"^":[1,4]}},
+    {"name":"i[ on opening delimiter","input":"42609fea322420d7","text":"x [a [item] c]  y\n","cursor":[1,3],"registers":{"\"":{"text":"a [item] c","type":"charwise"},"0":{"text":"a [item] c","type":"charwise"}},"marks":{"'":[1,2],"[":[1,3],"]":[1,12]}},
+    {"name":"i[ without closing delimiter","input":"b4e580285ecd73d8","text":"x [only\n","cursor":[1,3],"marks":{"'":[1,3]}},
+    {"name":"a[ inside","input":"fad9f79748a68878","text":"x [a  c]  y\n","cursor":[1,5],"registers":{"\"":{"text":"[item]","type":"charwise"},"-":{"text":"[item]","type":"charwise"}},"marks":{"'":[1,6],".":[1,5],"[":[1,5],"]":[1,5]}},
+    {"name":"a[ with count","input":"b803799c992fd0fc","text":"x X  y\n","cursor":[1,2],"registers":{"\"":{"text":"[a [item] c]","type":"charwise"},"-":{"text":"[a [item] c]","type":"charwise"},".":{"text":"X","type":"charwise"}},"marks":{"'":[1,6],".":[1,2],"[":[1,2],"]":[1,3],"^":[1,3]}},
+    {"name":"a[ on opening delimiter","input":"427bdfea323b554f","text":"x [a [item] c]  y\n","cursor":[1,2],"registers":{"\"":{"text":"[a [item] c]","type":"charwise"},"0":{"text":"[a [item] c]","type":"charwise"}},"marks":{"'":[1,2],"[":[1,2],"]":[1,13]}},
+    {"name":"a[ without closing delimiter","input":"b500c0285ee4a850","text":"x [only\n","cursor":[1,3],"marks":{"'":[1,3]}},
+    {"name":"i] inside","input":"faf5bd9748bea0a2","text":"x [a [] c]  y\n","cursor":[1,6],"registers":{"\"":{"text":"item","type":"charwise"},"-":{"text":"item","type":"charwise"}},"marks":{"'":[1,6],".":[1,6],"[":[1,6],"]":[1,6]}},
+    {"name":"i] with count","input":"c88e1f249fcc7586","text":"x [X]  y\n","cursor":[1,3],"registers":{"\"":{"text":"a [item] c","type":"charwise"},"-":{"text":"a [item] c","type":"charwise"},".":{"text":"X","type":"charwise"}},"marks":{"'":[1,6],".":[1,3],"[":[1,3],"]":[1,4],"^":[1,4]}},
+    {"name":"i] on opening delimiter","input":"42609dea32241d71","text":"x [a [item] c]  y\n","cursor":[1,3],"registers":{"\"":{"text":"a [item] c","type":"charwise"},"0":{"text":"a [item] c","type":"charwise"}},"marks":{"'":[1,2],"[":[1,3],"]":[1,12]}},
+    {"name":"i] without closing delimiter","input":"b4e586285ecd7e0a","text":"x [only\n","cursor":[1,3],"marks":{"'":[1,3]}},
+    {"name":"a] inside","input":"fad9fd9748a692aa","text":"x [a  c]  y\n","cursor":[1,5],"registers":{"\"":{"text":"[item]","type":"charwise"},"-":{"text":"[item]","type":"charwise"}},"marks":{"'":[1,6],".":[1,5],"[":[1,5],"]":[1,5]}},
+    {"name":"a] with count","input":"4100b46e59d08bfe","text":"x X  y\n","cursor":[1,2],"registers":{"\"":{"text":"[a [item] c]","type":"charwise"},"-":{"text":"[a [item] c]","type":"charwise"},".":{"text":"X","type":"charwise"}},"marks":{"'":[1,6],".":[1,2],"[":[1,2],"]":[1,3],"^":[1,3]}},
+    {"name":"a] on opening delimiter","input":"427bddea323b51e9","text":"x [a [item] c]  y\n","cursor":[1,2],"registers":{"\"":{"text":"[a [item] c]","type":"charwise"},"0":{"text":"[a [item] c]","type":"charwise"}},"marks":{"'":[1,2],"[":[1,2],"]":[1,13]}},
+    {"name":"a] without closing delimiter","input":"b500c6285ee4b282","text":"x [only\n","cursor":[1,3],"marks":{"'":[1,3]}},
+    {"name":"before opening delimiter","input":"ecb73c687cf7f656","text":"x []\n","cursor":[1,3],"registers":{"\"":{"text":"abc","type":"charwise"},"-":{"text":"abc","type":"charwise"}},"marks":{"'":[1,0],".":[1,3],"[":[1,3],"]":[1,3]}},
+    {"name":"at closing delimiter","input":"f4ff409a5708b75a","text":"[]\n","cursor":[1,1],"registers":{"\"":{"text":"abc","type":"charwise"},"-":{"text":"abc","type":"charwise"}},"marks":{"'":[1,4],".":[1,1],"[":[1,1],"]":[1,1]}},
+    {"name":"whole inner lines","input":"15d7b3fae7b967f7","text":"prefix [\n  ] end\n","cursor":[2,2],"registers":{"\"":{"text":"  first\n  second\n","type":"linewise"},"1":{"text":"  first\n  second\n","type":"linewise"}},"marks":{".":[2,0],"[":[2,0],"]":[2,0]}}
+  ]
+}

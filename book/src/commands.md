@@ -1,16 +1,9 @@
 # Commands
 
-- [Typable commands](#typable-commands)
-- [Static commands](#static-commands)
+Ex commands are typed on the command line, which `:` opens in Normal and Visual mode. A command may take a range of lines before its name and arguments after it, as in `:10,20s/old/new/g`.
 
-## Typable commands
+The table below lists every Ex command with its shorter names: a vim command by its whole name and by the shortest abbreviation the command line takes. It is generated from the command table of the editor. The same list is in the editor as `:help commands.txt`, and `:help :{name}` goes to one command.
 
-Typable commands are used from command mode and may take arguments. Command mode can be activated by pressing `:`. The built-in typable commands are:
+A mapping runs an Ex command with `<Cmd>{command}<CR>`; see [Mappings](./mappings.md).
 
 {{#include ./generated/typable-cmd.md}}
-
-## Static Commands
-
-Static commands take no arguments and can be bound to keys. Static commands can also be executed from the command picker (`<space>?`). The built-in static commands are:
-
-{{#include ./generated/static-cmd.md}}

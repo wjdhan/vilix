@@ -1,0 +1,41 @@
+# `gn`, `gN`, `gd` and `gD` under option values that are not the Oracle's.
+
+[[product]]
+name = '{search} then {at}{op}{n}{key} with {name}'
+keys = '{search}<CR>{at}{op}{n}{key}'
+buffer = "x Foo foo f.o foobar Foo\nFOO foo fOO f.o\n  f*o Foo foo f*o\n"
+options = { wrapscan = false }
+axes = [
+  [{ name = 'nowrapscan' }],
+  [{ search = '/foo' }, { search = '?Foo' }],
+  [{ at = 'gg0' }, { at = '2G5|' }, { at = 'G$' }],
+  [{ op = '' }, { op = 'd' }],
+  [{ n = '' }, { n = '2' }, { n = '9' }],
+  [{ key = 'gn' }, { key = 'gN' }],
+]
+
+[[product]]
+name = '{search} then {at}{op}{n}{key} with {name}'
+keys = '{search}<CR>{at}{op}{n}{key}'
+buffer = "x Foo foo f.o foobar Foo\nFOO foo fOO f.o\n  f*o Foo foo f*o\n"
+options = { ignorecase = true }
+axes = [
+  [{ name = 'ignorecase' }],
+  [{ search = '/foo' }, { search = '?Foo' }],
+  [{ at = 'gg0' }, { at = '2G5|' }, { at = 'G$' }],
+  [{ op = '' }, { op = 'd' }],
+  [{ n = '' }, { n = '2' }],
+  [{ key = 'gn' }, { key = 'gN' }],
+]
+
+[[product]]
+name = '{at}{n}{key} with {name}'
+keys = '{at}{n}{key}'
+buffer = "int Foo;\nint foo;\n{\n  foo = Foo;\n  FOO = foo;\n}\n"
+options = { ignorecase = true }
+axes = [
+  [{ name = 'ignorecase' }],
+  [{ at = '4G0w' }, { at = '4G$h' }, { at = '5G0w' }, { at = '5G$h' }],
+  [{ key = 'gd' }, { key = 'gD' }],
+  [{ n = '' }, { n = '2' }],
+]

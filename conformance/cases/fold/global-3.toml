@@ -1,0 +1,207 @@
+# `:g` and `:v` at closed folds, and an undo and a redo of them.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = 'F: :2,8v/x\|y/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/x\|y/normal yyp<CR>u'
+
+[[case]]
+name = 'F: :2,8v/x\|y/m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/x\|y/m$<CR>'
+
+[[case]]
+name = 'F: :2,8v/x\|y/m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/x\|y/m$<CR>u'
+
+[[case]]
+name = 'F: :2,8v/x\|y/m$<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/x\|y/m$<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /d<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /d<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /d<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /d<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /d<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /d<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal x<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal x<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal x<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /normal x<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal x<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal dd<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal dd<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal dd<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /normal dd<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal dd<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal Ax<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal Ax<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal Ax<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /normal Ax<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal Ax<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal J<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal J<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal J<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /normal J<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal J<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /s/e/E/<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /s/e/E/<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /s/e/E/<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /s/e/E/<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /s/e/E/<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /s/e/E/<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /m0<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /m0<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /m0<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /m0<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /t.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /t.<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /t.<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /t.<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /t.<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /t.<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /j<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /j<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /j<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /j<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /j<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /j<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /><CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /><CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /><CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /><CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /><CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal jx<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal jx<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal jx<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /normal jx<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal jx<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /k b<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /k b<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /k b<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /k b<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /k b<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /k b<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal zo<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal zo<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal zo<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /normal zo<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal zo<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal yyp<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal yyp<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /m$<CR>'
+
+[[case]]
+name = 'F: :2,8v/^  /m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /m$<CR>u'
+
+[[case]]
+name = 'F: :2,8v/^  /m$<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /m$<CR>u<C-r>'

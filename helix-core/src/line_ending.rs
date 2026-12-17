@@ -119,11 +119,6 @@ pub fn str_is_line_ending(s: &str) -> bool {
     LineEnding::from_str(s).is_some()
 }
 
-#[inline]
-pub fn rope_is_line_ending(r: RopeSlice) -> bool {
-    r.chunks().all(str_is_line_ending)
-}
-
 /// Attempts to detect what line ending the passed document uses.
 pub fn auto_detect_line_ending(doc: &Rope) -> Option<LineEnding> {
     // Return first matched line ending. Not all possible line endings
@@ -215,12 +210,6 @@ pub fn line_without_line_ending<'a>(slice: &'a RopeSlice, line_idx: usize) -> Ro
     let start = slice.line_to_char(line_idx);
     let end = line_end_char_index(slice, line_idx);
     slice.slice(start..end)
-}
-
-/// Returns the char index of the end of the given RopeSlice, not including
-/// any final line ending.
-pub fn rope_end_without_line_ending(slice: &RopeSlice) -> usize {
-    slice.len_chars() - get_line_ending(slice).map(|le| le.len_chars()).unwrap_or(0)
 }
 
 #[cfg(test)]

@@ -1,0 +1,39 @@
+# `p` and `P` over a block, blockwise text over other Visual regions, and
+# the keys that leave trailing blanks out: `zy`, `zp` and `zP`.
+
+[defaults]
+buffer = "abcdefgh\nijklmnop\nqr\nstuvwxyz\n\nABCDEFGH\n"
+
+[[product]]
+name = '{yank}{select}{put}'
+keys = '{yank}{select}{put}'
+axes = [
+  [{ yank = 'yiw' }, { yank = 'yy' }, { yank = 'l<C-v>jly' }, { yank = 'lvjy' }, { yank = '<C-v>2j$y' }],
+  [{ select = '3j<C-v>jl' }, { select = 'jl<C-v>2jl' }, { select = 'j<C-v>$' }, { select = '3j3l<C-v>j$' }],
+  [{ put = 'p' }, { put = 'P' }, { put = '2p' }],
+]
+
+# blockwise text over a charwise and a linewise region
+[[product]]
+name = 'block over {yank}{select}{put}'
+keys = '{yank}{select}{put}'
+axes = [
+  [{ yank = 'l<C-v>jly' }, { yank = '<C-v>2j$y' }],
+  [{ select = '3jlvl' }, { select = '3jV' }, { select = 'jlv$' }],
+  [{ put = 'p' }, { put = 'P' }, { put = '2p' }],
+]
+
+[[product]]
+name = 'trailing blanks {yank}{put}'
+keys = '{yank}{put}'
+buffer = "abc def \nab  \nabcdefgh\n\nxy\n"
+axes = [
+  [{ yank = '<C-v>2j$zy' }, { yank = 'l<C-v>3j3lzy' }, { yank = 'zyiw' }, { yank = '2zyy' }, { yank = '3lzy<C-v>j' }, { yank = '<C-v>2j$y' }, { yank = 'l<C-v>3j3ly' }, { yank = 'l<C-v>2j$zy' }],
+  [{ put = '' }, { put = 'zp' }, { put = 'zP' }, { put = '2zP' }, { put = 'G$2zp' }, { put = '3jzP' }, { put = 'G$p' }],
+]
+
+[[product]]
+name = 'named {keys}'
+keys = '{keys}'
+buffer = "abc def \nab  \nabcdefgh\n\nxy\n"
+axes = [[{ keys = 'l<C-v>j$"byG$"bzp' }, { keys = 'l<C-v>jl"byG"bzP' }, { keys = 'l<C-v>jl"by"B<C-v>jly"bzp' }, { keys = 'zp' }, { keys = '"czP' }]]

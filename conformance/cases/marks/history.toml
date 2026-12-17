@@ -1,0 +1,51 @@
+[defaults]
+buffer = "one aa\ntwo bb\nthree cc\nfour dd\nfive ee\n"
+
+[[product]]
+name = 'jumplist {variant}: {motion}'
+keys = 'lG2G4G{older}{count}{motion}'
+axes = [
+  [{motion='<C-o>',older=''}, {motion='<C-i>',older='3<C-o>'}, {motion='<Tab>',older='3<C-o>'}],
+  [{variant='plain',count=''}, {variant='count',count='2'}, {variant='outside list',count='9'}],
+]
+
+[[case]]
+name = 'jumplist remains valid when its line is undone'
+keys = "yypm'u<C-o><C-i>"
+
+[[case]]
+name = 'a jump survives a deleted and restored line'
+keys = "lGddum'<C-r><C-o><C-i>"
+
+[[case]]
+name = 'a fresh jump after walking back'
+keys = 'G2G4G2<C-o>3G2<C-o>'
+
+[[case]]
+name = 'clear a nonempty list'
+keys = 'G2G:clearjumps<CR><C-o>'
+
+[[case]]
+name = 'marks without jumplist side effects'
+keys = 'lmaG2Gg`a<C-o>'
+
+[[product]]
+name = 'changelist {variant}: {motion}'
+keys = 'xjxjxjxj{older}{count}{motion}'
+axes = [
+  [{motion='g;',older=''}, {motion='g,',older='4g;'}],
+  [{variant='plain',count=''}, {variant='count',count='2'}, {variant='outside list',count='9'}],
+]
+
+[[case]]
+name = 'changes close together on one line share an entry'
+keys = 'xllxjxj2g;'
+
+[[product]]
+name = 'visit {mark} {how} after {setup}: {variant}'
+keys = '{start}{setup}{away}{count}{how}{mark}'
+axes = [
+  [{mark='[',setup='yw'}, {mark=']',setup='yw'}, {mark='^',setup='iQ<Esc>'}, {mark='.',setup='x'}, {mark="'",setup='G'}, {mark='`',setup='G'}],
+  [{how="'"}, {how='`'}],
+  [{variant='plain',start='l',away='j',count=''}, {variant='count',start='j',away='k',count='2'}, {variant='last line',start='G',away='k',count=''}],
+]

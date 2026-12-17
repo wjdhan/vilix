@@ -1,0 +1,82 @@
+# The marks and the cursor after `u` and `CTRL-R` of a blockwise Visual
+# command: a block that begins or ends in an empty or a short line, and
+# the inserts `I`, `A` and `c` make on every line of the block.
+
+[defaults]
+buffer = """
+abcdefghijklmnopqrstuvwxyz
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+0123456789
+short
+
+abcdefghijklmnopqrstuvwxyz
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+
+last line of all
+"""
+
+[[product]]
+name = '{select}{op}{then}'
+keys = '{select}{op}{then}'
+axes = [
+  [
+    { select = '<C-v>jl' }, { select = 'll<C-v>2jl' }, { select = '3j<C-v>jl' }, { select = '4j<C-v>jl' },
+    { select = '4j<C-v>' }, { select = '4j<C-v>2j$' }, { select = '5jl<C-v>kkl' }, { select = '5j<C-v>k' },
+    { select = '6j<C-v>jl' }, { select = 'G<C-v>kl' }, { select = '<C-v>G$' }, { select = '2j9l<C-v>jj' },
+    { select = '7j<C-v>jl' }, { select = '7j<C-v>kl' }, { select = '4j<C-v>3jl' },
+  ],
+  [
+    { op = 'd' }, { op = 'x' }, { op = 'rZ' }, { op = '~' }, { op = 'U' }, { op = 'cX<Esc>' },
+    { op = 'IX<Esc>' }, { op = 'AX<Esc>' }, { op = '3IX<Esc>' }, { op = '$AX<Esc>' }, { op = 'J' },
+    { op = '>' }, { op = '<lt>' }, { op = 'D' }, { op = 'CX<Esc>' }, { op = 'p' }, { op = 'c<Esc>' },
+    { op = 'IX<CR>Y<Esc>' }, { op = '<C-a>' }, { op = 'u' }, { op = 'g?' }, { op = 'gJ' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }, { then = 'u<C-r>u' }],
+]
+
+# With a count, and a change before the block's
+[[product]]
+name = 'counts: x{select}{op}{then}'
+keys = 'x{select}{op}{then}'
+axes = [
+  [{ select = '<C-v>jl' }, { select = '4j<C-v>jl' }, { select = '5jl<C-v>kkl' }, { select = '7j<C-v>jl' }],
+  [{ op = 'd' }, { op = 'rZ' }, { op = 'IX<Esc>' }, { op = 'AX<Esc>' }, { op = 'cX<Esc>' }, { op = 'J' }],
+  [{ then = '2u' }, { then = '2u<C-r>' }, { then = '2u2<C-r>' }, { then = 'uu<C-r><C-r>' }, { then = 'u<C-r>.' }, { then = '.u' }, { then = '.u<C-r>' }, { then = '.uu<C-r>' }],
+]
+
+# The key sequence ticket 77 reported, and its neighbours
+[[product]]
+name = 'named: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = '4j<C-v>jldu' }, { keys = '4j<C-v>jlrZu' }, { keys = '4j<C-v>jldu<C-r>' }, { keys = '4j<C-v>jlrZu<C-r>' },
+  { keys = '4j<C-v>jd' }, { keys = '4j<C-v>jdu' }, { keys = '4j<C-v>2jldu' }, { keys = '7j<C-v>du' },
+  { keys = '<C-v>jIx<Esc>u<C-r>' }, { keys = '<C-v>jAx<Esc>u<C-r>' }, { keys = 'l<C-v>jlIx<Esc>u<C-r>' },
+  { keys = 'j<C-v>kIx<Esc>u<C-r>' }, { keys = '<C-v>3jIx<Esc>u<C-r>' }, { keys = 'G<C-v>Ix<Esc>u<C-r>' },
+  { keys = '<C-v>jIx<Esc>u<C-r>`.' }, { keys = '<C-v>jIx<Esc>u<C-r>g;' }, { keys = '<C-v>jIx<Esc>ugi' },
+]]
+
+# Nothing in the block: empty lines only
+[[product]]
+name = 'empty lines: {select}{op}{then}'
+keys = '{select}{op}{then}'
+buffer = "a\n\n\nb\n\n"
+axes = [
+  [{ select = 'j<C-v>j' }, { select = 'j<C-v>' }, { select = 'G<C-v>' }, { select = 'jj<C-v>k' }],
+  [
+    { op = 'd' }, { op = 'rZ' }, { op = '~' }, { op = 'cX<Esc>' }, { op = 'c<Esc>' }, { op = 'IX<Esc>' }, { op = 'AX<Esc>' },
+    { op = 'I<Esc>' }, { op = 'A<Esc>' }, { op = '>' }, { op = '<lt>' }, { op = 'p' }, { op = 'D' }, { op = 'J' }, { op = '<C-a>' },
+  ],
+  [{ then = '' }, { then = 'u' }, { then = 'u<C-r>' }],
+]
+
+# The same where the block cuts tabs and wide characters
+[[product]]
+name = 'cut: {select}{op}{then}'
+keys = '{select}{op}{then}'
+buffer = "a\tbc\tdef\n한글 텍스트 abc\n\n漢字かな交じり文\nabcdefghij\n\té́x\tend\n"
+axes = [
+  [{ select = 'l<C-v>jl' }, { select = 'j<C-v>jl' }, { select = '2j<C-v>jl' }, { select = '2j<C-v>3j2l' }, { select = '4j4l<C-v>3kl' }, { select = 'jl<C-v>4j' }],
+  [{ op = 'd' }, { op = 'rx' }, { op = 'r가' }, { op = 'IX<Esc>' }, { op = 'AX<Esc>' }, { op = 'cX<Esc>' }, { op = '~' }],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]

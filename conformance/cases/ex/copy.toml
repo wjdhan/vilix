@@ -1,0 +1,246 @@
+# `:[range]co[py] {address}` and `:[range]t {address}` (`:help :copy`).
+
+[defaults]
+buffer = """
+one
+  two
+three four
+    five
+six
+
+eight
+"""
+cursor = [3, 6]
+
+[[product]]
+name = 'one line: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':t .<CR>' },
+  { keys = ':t 0<CR>' },
+  { keys = ':t $<CR>' },
+  { keys = ':t.<CR>' },
+  { keys = ':t0<CR>' },
+  { keys = ':t$<CR>' },
+  { keys = ':co 0<CR>' },
+  { keys = ':copy $<CR>' },
+  { keys = ':cop .<CR>' },
+  { keys = ':co.<CR>' },
+  { keys = ':t +1<CR>' },
+  { keys = ':t -1<CR>' },
+  { keys = ':t 1<CR>' },
+  { keys = ':t 5<CR>' },
+  { keys = ':t +<CR>' },
+  { keys = ':t -<CR>' },
+  { keys = ':t 2 3<CR>' },
+  { keys = ':t 7<CR>' },
+  { keys = ':t 6<CR>' },
+  { keys = ':1t $<CR>' },
+  { keys = ':7t 0<CR>' },
+  { keys = ':6t 0<CR>' },
+  { keys = ':1t 1<CR>' },
+  { keys = ':1t 0<CR>' },
+  { keys = ':7t 7<CR>' },
+  { keys = ':2t 4<CR>' },
+  { keys = ':4t 1<CR>' },
+  { keys = ':t .+2<CR>' },
+  { keys = ':t $-1<CR>' },
+]]
+
+[[product]]
+name = 'a range: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':2,3t 5<CR>' },
+  { keys = ':2,3t 0<CR>' },
+  { keys = ':2,3t $<CR>' },
+  { keys = ':2,4t 3<CR>' },
+  { keys = ':2,4t 2<CR>' },
+  { keys = ':2,4t 4<CR>' },
+  { keys = ':2,4t 1<CR>' },
+  { keys = ':%t 0<CR>' },
+  { keys = ':%t $<CR>' },
+  { keys = ':%t 3<CR>' },
+  { keys = ':1,3t 4<CR>' },
+  { keys = ':5,7t 0<CR>' },
+  { keys = ':5,7t 6<CR>' },
+  { keys = ':.,+1t 0<CR>' },
+  { keys = ':.,+1t $<CR>' },
+  { keys = ':.,+1t .<CR>' },
+  { keys = ':6,7t 7<CR>' },
+]]
+
+[[product]]
+name = 'the address: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':t /six/<CR>' },
+  { keys = ':t ?one?<CR>' },
+  { keys = "jma:1t 'a<CR>" },
+  { keys = "Gmagg:t 'a<CR>" },
+  { keys = ':t 0|t $<CR>' },
+  { keys = ":2ka|t 'a<CR>" },
+  { keys = ':t /zzz/<CR>' },
+  { keys = ":t 'q<CR>" },
+  { keys = ':t 0|2,3t $<CR>' },
+  { keys = ':t 0|co $<CR>' },
+]]
+
+[[product]]
+name = 'undo, the dot command and the column: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':t 0<CR>u' },
+  { keys = ':t $<CR>u' },
+  { keys = ':t $<CR>u<C-r>' },
+  { keys = ':2,3t 5<CR>u' },
+  { keys = ':2,3t 5<CR>u<C-r>' },
+  { keys = ':5,7t 0<CR>u' },
+  { keys = ':t 0<CR>j' },
+  { keys = ':t $<CR>k' },
+  { keys = ':2,3t 5<CR>j' },
+  { keys = 'x:t 0<CR>.' },
+  { keys = 'x:t 0<CR>u' },
+  { keys = ':t 0<CR>.' },
+  { keys = 'yiw:t 0<CR>p' },
+  { keys = ':t .<CR>u' },
+  { keys = ':t .<CR>ix<Esc>u' },
+  { keys = ':2t .<CR>j' },
+]]
+
+[[product]]
+name = 'marks: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'ma:t 0<CR>' },
+  { keys = 'ma:t $<CR>' },
+  { keys = 'jmakmb:t 0<CR>' },
+  { keys = ':2ka|4kb|2,3t 1<CR>' },
+  { keys = 'mA:t 0<CR>' },
+  { keys = ':2,3t 5<CR>`[' },
+  { keys = ':2,3t 5<CR>`]' },
+  { keys = ':5,7t 0<CR>`[' },
+  { keys = ':5,7t 0<CR>`]' },
+  { keys = ':6ka|2,3t 5<CR>' },
+  { keys = ':t 0<CR>``' },
+  { keys = ":t $<CR>''" },
+  { keys = ':2,4t 3<CR>`]' },
+]]
+
+[[product]]
+name = 'what it refuses: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':t<CR>' },
+  { keys = ':co<CR>' },
+  { keys = ':t 9<CR>' },
+  { keys = ':t 0 x<CR>' },
+  { keys = ':t x<CR>' },
+  { keys = ':8t 0<CR>' },
+  { keys = ':t!<CR>' },
+  { keys = ':t! 0<CR>' },
+  { keys = ':co! 0<CR>' },
+  { keys = ':2,9t 0<CR>' },
+  { keys = ':t -9<CR>' },
+  { keys = ':set noma<CR>:t 0<CR>' },
+  { keys = ':set noma<CR>:2,3t $<CR>' },
+  { keys = ':set noma<CR>:t .<CR>' },
+  { keys = ':set noma<CR>:t 9<CR>' },
+]]
+
+[[product]]
+name = 'more undo and columns: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':t .<CR>u<C-r>' },
+  { keys = ':t 0<CR>u<C-r>' },
+  { keys = ':5,7t 0<CR>u<C-r>' },
+  { keys = ':2,4t 3<CR>u' },
+  { keys = ':2,4t 3<CR>u<C-r>' },
+  { keys = ':t -1<CR>u' },
+  { keys = ':t -1<CR>u<C-r>' },
+  { keys = ':2t .<CR>u' },
+  { keys = ':2t .<CR>u<C-r>' },
+  { keys = ':4t .<CR>u' },
+  { keys = ':4t 2<CR>u' },
+  { keys = ':4t 2<CR>u<C-r>' },
+  { keys = ':t 0<CR>uu' },
+  { keys = 'ma:t 0<CR>u' },
+  { keys = 'ma:t .<CR>u<C-r>' },
+  { keys = 'jj:t 0<CR>j' },
+  { keys = '$:t 0<CR>j' },
+  { keys = '$:t $<CR>k' },
+  { keys = ':t .<CR>x' },
+  { keys = ':7t 7<CR>u' },
+  { keys = ':7t 7<CR>u<C-r>' },
+  { keys = ':%t $<CR>u' },
+  { keys = ':%t $<CR>u<C-r>' },
+  { keys = ':6t .<CR>u' },
+  { keys = ':.,+1t .<CR>u' },
+  { keys = ':.,+1t +1<CR>u' },
+  { keys = ':.,+1t +1<CR>u<C-r>' },
+]]
+
+[[product]]
+name = 'a count before and Visual mode: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = '2:t 0<CR>' },
+  { keys = '2:t $<CR>' },
+  { keys = 'Vj:t 0<CR>' },
+  { keys = 'Vj:t $<CR>' },
+  { keys = 'Vk:co .<CR>' },
+  { keys = 'Vj:t 0<CR>gv' },
+  { keys = "Vj:t '><CR>" },
+  { keys = 'Vj:t 0<CR>u' },
+]]
+
+[[product]]
+name = 'startofline: {keys}'
+keys = '{keys}'
+options = { startofline = true }
+axes = [[
+  { keys = ':t 0<CR>' },
+  { keys = ':t $<CR>' },
+  { keys = ':2,3t 5<CR>' },
+  { keys = ':t .<CR>' },
+  { keys = ':t 0<CR>j' },
+  { keys = ':t 0<CR>u' },
+  { keys = ':2t 4<CR>' },
+]]
+
+[[product]]
+name = 'a cursor out of the column vertical Motions aim for: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'k:t 3<CR>' },
+  { keys = 'k:t 3<CR>j' },
+  { keys = 'k:t 3<CR>u' },
+  { keys = 'k:t 3<CR>u<C-r>' },
+  { keys = 'k:4t 5<CR>' },
+  { keys = 'k:4t 5<CR>u' },
+  { keys = 'k:4t 5<CR>u<C-r>' },
+  { keys = 'k:4t 0<CR>j' },
+  { keys = 'k:3,4t 0<CR>' },
+  { keys = 'k:t .<CR>u' },
+]]
+
+[[product]]
+name = 'wide characters: {keys}'
+keys = '{keys}'
+buffer = """
+한글 가나다
+a
+日本語 text
+é́ x
+"""
+cursor = [1, 7]
+axes = [[
+  { keys = ':t $<CR>' },
+  { keys = ':t $<CR>u' },
+  { keys = ':3t 0<CR>' },
+  { keys = ':3t 0<CR>u' },
+  { keys = ':3t 0<CR>u<C-r>' },
+  { keys = ':t 2<CR>j' },
+  { keys = ':4t .<CR>' },
+]]

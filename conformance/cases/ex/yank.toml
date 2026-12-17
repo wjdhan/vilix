@@ -1,0 +1,146 @@
+# `:[range]y[ank] [x] [count]` (`:help :yank`).
+
+[defaults]
+buffer = """
+one
+  two
+three four
+    five
+six
+
+eight
+"""
+cursor = [3, 6]
+
+[[product]]
+name = 'plain: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':y<CR>' },
+  { keys = ':yank<CR>' },
+  { keys = ':ya<CR>' },
+  { keys = ':y a<CR>' },
+  { keys = ':y _<CR>' },
+  { keys = ':2y<CR>' },
+  { keys = ':6y<CR>' },
+  { keys = ':7y<CR>' },
+  { keys = ':1y<CR>' },
+  { keys = ':$y<CR>' },
+]]
+
+[[product]]
+name = 'a range and a count: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':2,4y<CR>' },
+  { keys = ':%y<CR>' },
+  { keys = ':.,+1y<CR>' },
+  { keys = ':y 3<CR>' },
+  { keys = ':y3<CR>' },
+  { keys = ':y a 3<CR>' },
+  { keys = ':y a3<CR>' },
+  { keys = ':2,3y 2<CR>' },
+  { keys = ':y 99<CR>' },
+  { keys = ':6y 2<CR>' },
+  { keys = ':7y 2<CR>' },
+  { keys = ':y 1<CR>' },
+  { keys = ':1,$y a<CR>' },
+  { keys = ':5,7y<CR>' },
+]]
+
+[[product]]
+name = 'registers: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = '"ayy:2y A<CR>' },
+  { keys = '"ayw:2y A<CR>' },
+  { keys = ':y<CR>:2y<CR>' },
+  { keys = 'dd:y<CR>' },
+  { keys = ':y<CR>p' },
+  { keys = ':2,4y<CR>P' },
+  { keys = ':y|2y<CR>' },
+  { keys = ':y a|2y b<CR>' },
+  { keys = ':2y|4pu<CR>' },
+  { keys = ':2,4y<CR>G"0p' },
+  { keys = 'x:y<CR>' },
+]]
+
+[[product]]
+name = 'the cursor and the marks: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':y<CR>j' },
+  { keys = ':2,4y<CR>j' },
+  { keys = ':2,4y<CR>`[' },
+  { keys = ':2,4y<CR>`]' },
+  { keys = ':5y<CR>`]' },
+  { keys = 'x:y<CR>.' },
+  { keys = ':y<CR>u' },
+  { keys = ':6y<CR>`]' },
+  { keys = ':2,4y<CR>k' },
+]]
+
+[[product]]
+name = 'what it refuses: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':8y<CR>' },
+  { keys = ':y x y<CR>' },
+  { keys = ':y :<CR>' },
+  { keys = ':y 0<CR>' },
+  { keys = ':0y<CR>' },
+  { keys = ':y!<CR>' },
+  { keys = ':y a b<CR>' },
+  { keys = ':2,9y<CR>' },
+  { keys = ':set noma<CR>:y<CR>' },
+  { keys = ':set noma<CR>:2,4y a<CR>' },
+  { keys = ':set noma<CR>:y 3<CR>p' },
+]]
+
+[[product]]
+name = 'a count before and Visual mode: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = '2:y<CR>' },
+  { keys = 'Vj:y<CR>' },
+  { keys = 'Vk:y<CR>' },
+  { keys = 'vj:y a<CR>' },
+  { keys = 'Vj:y<CR>p' },
+  { keys = 'jj:y<CR>j' },
+  { keys = '$:y<CR>j' },
+]]
+
+[[product]]
+name = 'startofline: {keys}'
+keys = '{keys}'
+options = { startofline = true }
+axes = [[
+  { keys = ':y<CR>' },
+  { keys = ':2,4y<CR>' },
+  { keys = ':2y<CR>j' },
+]]
+
+[[product]]
+name = 'a cursor out of the column vertical Motions aim for: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'k:3,4y<CR>' },
+  { keys = 'k:y<CR>j' },
+  { keys = 'k:4y<CR>j' },
+]]
+
+[[product]]
+name = 'wide characters: {keys}'
+keys = '{keys}'
+buffer = """
+한글 가나다
+a
+日本語 text
+é́ x
+"""
+cursor = [1, 7]
+axes = [[
+  { keys = ':y<CR>' },
+  { keys = ':3y<CR>p' },
+  { keys = ':1,3y a<CR>' },
+]]

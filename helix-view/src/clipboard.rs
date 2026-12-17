@@ -27,6 +27,8 @@ pub enum ClipboardError {
     MissingStdout,
     #[error("This clipboard provider does not support reading")]
     ReadingNotSupported,
+    #[error("Clipboard endpoint unavailable")]
+    Unavailable,
 }
 
 type Result<T> = std::result::Result<T, ClipboardError>;
@@ -57,8 +59,16 @@ mod noop {
             Err(ClipboardError::ReadingNotSupported)
         }
 
+        pub fn get_checked(&self, endpoint: &ClipboardType) -> Result<String> {
+            self.get_contents(endpoint)
+        }
+
         pub fn set_contents(&self, _content: &str, _clipboard_type: ClipboardType) -> Result<()> {
             Ok(())
+        }
+
+        pub fn set_checked(&self, _content: &str, _clipboard_type: ClipboardType) -> Result<()> {
+            Err(ClipboardError::Unavailable)
         }
     }
 }
@@ -217,6 +227,13 @@ mod external {
         }
 
         pub fn get_contents(&self, clipboard_type: &ClipboardType) -> Result<String> {
+            match self.get_checked(clipboard_type) {
+                Err(ClipboardError::Unavailable) => Ok(String::new()),
+                result => result,
+            }
+        }
+
+        pub fn get_checked(&self, clipboard_type: &ClipboardType) -> Result<String> {
             fn yank_from_builtin(
                 provider: CommandProvider,
                 clipboard_type: &ClipboardType,
@@ -230,7 +247,7 @@ mod external {
                                 .ok_or(ClipboardError::MissingStdout);
                         }
 
-                        Ok(String::new())
+                        Err(ClipboardError::Unavailable)
                     }
                 }
             }
@@ -250,19 +267,25 @@ mod external {
                             clipboard_win::get_clipboard(clipboard_win::formats::Unicode)?;
                         Ok(contents)
                     }
-                    ClipboardType::Selection => Ok(String::new()),
+                    ClipboardType::Selection => Err(ClipboardError::Unavailable),
                 },
                 #[cfg(feature = "term")]
                 Self::Termcode => Err(ClipboardError::ReadingNotSupported),
                 Self::Custom(command_provider) => {
-                    execute_command(&command_provider.yank, None, true)?
-                        .ok_or(ClipboardError::MissingStdout)
+                    yank_from_builtin(command_provider.clone(), clipboard_type)
                 }
                 Self::None => Err(ClipboardError::ReadingNotSupported),
             }
         }
 
         pub fn set_contents(&self, content: &str, clipboard_type: ClipboardType) -> Result<()> {
+            match self.set_checked(content, clipboard_type) {
+                Err(ClipboardError::Unavailable) => Ok(()),
+                result => result,
+            }
+        }
+
+        pub fn set_checked(&self, content: &str, clipboard_type: ClipboardType) -> Result<()> {
             fn paste_to_builtin(
                 provider: CommandProvider,
                 content: &str,
@@ -274,7 +297,7 @@ mod external {
                         if let Some(cmd) = provider.paste_primary.as_ref() {
                             cmd
                         } else {
-                            return Ok(());
+                            return Err(ClipboardError::Unavailable);
                         }
                     }
                 };
@@ -296,7 +319,7 @@ mod external {
                         clipboard_win::set_clipboard(clipboard_win::formats::Unicode, content)?;
                         Ok(())
                     }
-                    ClipboardType::Selection => Ok(()),
+                    ClipboardType::Selection => Err(ClipboardError::Unavailable),
                 },
                 #[cfg(feature = "term")]
                 Self::Termcode => {
@@ -321,11 +344,11 @@ mod external {
                         if let Some(cmd) = &command_provider.paste_primary {
                             execute_command(cmd, Some(content), false).map(|_| ())
                         } else {
-                            Ok(())
+                            Err(ClipboardError::Unavailable)
                         }
                     }
                 },
-                Self::None => Ok(()),
+                Self::None => Err(ClipboardError::Unavailable),
             }
         }
     }

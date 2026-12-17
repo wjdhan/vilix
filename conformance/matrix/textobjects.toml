@@ -1,0 +1,326 @@
+# Conformance matrix, family `textobjects`: the entries owned by ticket 10.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'a"'
+tag = 'v_aquote'
+description = 'double quoted string'
+ticket = 10
+status = "supported"
+cases = ["textobjects/double-quote.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = "a'"
+tag = "v_a'"
+description = 'single quoted string'
+ticket = 10
+status = "supported"
+cases = ["textobjects/single-quote.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'a('
+tag = 'v_a('
+description = 'same as ab'
+ticket = 10
+status = "supported"
+cases = ["textobjects/parentheses.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'a)'
+tag = 'v_a)'
+description = 'same as ab'
+ticket = 10
+status = "supported"
+cases = ["textobjects/parentheses.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'a<'
+tag = 'v_a<'
+description = "\"a <>\" from '<' to the matching '>'"
+ticket = 10
+status = "supported"
+cases = ["textobjects/angles.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'a>'
+tag = 'v_a>'
+description = 'same as a<'
+ticket = 10
+status = "supported"
+cases = ["textobjects/angles.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'aB'
+tag = 'v_aB'
+description = '"a Block" from `[{` to `]}` (with brackets)'
+ticket = 10
+status = "supported"
+cases = ["textobjects/braces.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'aW'
+tag = 'v_aW'
+description = '"a WORD" (with white space)'
+ticket = 10
+status = "supported"
+cases = ["textobjects/words.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'a['
+tag = 'v_a['
+description = "\"a []\" from '[' to the matching ']'"
+ticket = 10
+status = "supported"
+cases = ["textobjects/brackets.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'a]'
+tag = 'v_a]'
+description = 'same as a['
+ticket = 10
+status = "supported"
+cases = ["textobjects/brackets.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'a`'
+tag = 'v_a`'
+description = 'string in backticks'
+ticket = 10
+status = "supported"
+cases = ["textobjects/backticks.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'ab'
+tag = 'v_ab'
+description = '"a block" from "[(" to "])" (with braces)'
+ticket = 10
+status = "supported"
+cases = ["textobjects/parentheses.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'ap'
+tag = 'v_ap'
+description = '"a paragraph" (with white space)'
+ticket = 10
+status = "supported"
+cases = ["textobjects/paragraphs.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'as'
+tag = 'v_as'
+description = '"a sentence" (with white space)'
+ticket = 10
+status = "supported"
+cases = ["textobjects/sentences.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'at'
+tag = 'v_at'
+description = '"a tag block" (with white space)'
+ticket = 10
+status = "supported"
+cases = ["textobjects/tags.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'aw'
+tag = 'v_aw'
+description = '"a word" (with white space)'
+ticket = 10
+status = "supported"
+cases = ["textobjects/words.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'a{'
+tag = 'v_a{'
+description = 'same as aB'
+ticket = 10
+status = "supported"
+cases = ["textobjects/braces.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'a}'
+tag = 'v_a}'
+description = 'same as aB'
+ticket = 10
+status = "supported"
+cases = ["textobjects/braces.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'i"'
+tag = 'v_iquote'
+description = 'double quoted string without the quotes'
+ticket = 10
+status = "supported"
+cases = ["textobjects/double-quote.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = "i'"
+tag = "v_i'"
+description = 'single quoted string without the quotes'
+ticket = 10
+status = "supported"
+cases = ["textobjects/single-quote.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'i('
+tag = 'v_i('
+description = 'same as ib'
+ticket = 10
+status = "supported"
+cases = ["textobjects/parentheses.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'i)'
+tag = 'v_i)'
+description = 'same as ib'
+ticket = 10
+status = "supported"
+cases = ["textobjects/parentheses.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'i<'
+tag = 'v_i<'
+description = "\"inner <>\" from '<' to the matching '>'"
+ticket = 10
+status = "supported"
+cases = ["textobjects/angles.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'i>'
+tag = 'v_i>'
+description = 'same as i<'
+ticket = 10
+status = "supported"
+cases = ["textobjects/angles.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'iB'
+tag = 'v_iB'
+description = '"inner Block" from `[{` and `]}`'
+ticket = 10
+status = "supported"
+cases = ["textobjects/braces.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'iW'
+tag = 'v_iW'
+description = '"inner WORD"'
+ticket = 10
+status = "supported"
+cases = ["textobjects/words.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'i['
+tag = 'v_i['
+description = "\"inner []\" from '[' to the matching ']'"
+ticket = 10
+status = "supported"
+cases = ["textobjects/brackets.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'i]'
+tag = 'v_i]'
+description = 'same as i['
+ticket = 10
+status = "supported"
+cases = ["textobjects/brackets.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'i`'
+tag = 'v_i`'
+description = 'string in backticks without the backticks'
+ticket = 10
+status = "supported"
+cases = ["textobjects/backticks.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'ib'
+tag = 'v_ib'
+description = '"inner block" from "[(" to "])"'
+ticket = 10
+status = "supported"
+cases = ["textobjects/parentheses.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'ip'
+tag = 'v_ip'
+description = '"inner paragraph"'
+ticket = 10
+status = "supported"
+cases = ["textobjects/paragraphs.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'is'
+tag = 'v_is'
+description = '"inner sentence"'
+ticket = 10
+status = "supported"
+cases = ["textobjects/sentences.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'it'
+tag = 'v_it'
+description = '"inner tag block"'
+ticket = 10
+status = "supported"
+cases = ["textobjects/tags.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'iw'
+tag = 'v_iw'
+description = '"inner word"'
+ticket = 10
+status = "supported"
+cases = ["textobjects/words.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'i{'
+tag = 'v_i{'
+description = 'same as iB'
+ticket = 10
+status = "supported"
+cases = ["textobjects/braces.toml"]
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'i}'
+tag = 'v_i}'
+description = 'same as iB'
+ticket = 10
+status = "supported"
+cases = ["textobjects/braces.toml"]

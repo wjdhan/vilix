@@ -1,0 +1,46 @@
+[defaults]
+buffer = "hello\nworld\n"
+
+[[case]]
+name = 'rX'
+keys = 'rX'
+
+[[case]]
+name = '3rZ'
+keys = '3rZ'
+
+[[case]]
+name = '9rQ'
+keys = '9rQ'
+
+[[case]]
+name = '2r<CR>'
+keys = '2r<CR>'
+
+[[case]]
+name = 'r<CR>'
+keys = 'r<CR>'
+
+[[case]]
+name = "replace wide character and combining cluster"
+buffer = "ä́界x\n"
+keys = "2rå"
+
+[[case]]
+name = "split keeps indentation"
+buffer = "    word\n"
+keys = "2r<CR>"
+options = { autoindent = true }
+cursor = [1,4]
+
+[[case]]
+name = 'replace by tab with expandtab'
+keys = '2r<Tab>'
+cursor = [1, 1]
+options = { expandtab = true, tabstop = 4 }
+
+[[case]]
+name = 'replace by literal tab'
+keys = '2r<Tab>'
+options = { expandtab = false, tabstop = 4 }
+

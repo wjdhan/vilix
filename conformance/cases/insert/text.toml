@@ -1,0 +1,391 @@
+# Text from elsewhere typed in Insert mode: `CTRL-R` and its `CTRL-R`, `CTRL-O`
+# and `CTRL-P` forms, `CTRL-A`, `CTRL-@`, `CTRL-E` and `CTRL-Y`.
+
+[defaults]
+buffer = """
+one two three
+    four five
+\tsix
+
+"""
+
+# ----- CTRL-R -----
+
+[[case]]
+name = 'CTRL-R with a yanked word'
+keys = 'ywwi<C-r>0<Esc>'
+
+[[case]]
+name = 'CTRL-R with the unnamed register'
+keys = 'ywwi<C-r>"<Esc>'
+
+[[case]]
+name = 'CTRL-R with a named register'
+keys = '"qyeA <C-r>q!<Esc>'
+
+[[case]]
+name = 'CTRL-R with a named register in upper case'
+keys = '"qyeA <C-r>Q!<Esc>'
+
+[[case]]
+name = 'CTRL-R with a count'
+keys = 'yww3i<C-r>0<Esc>'
+
+[[case]]
+name = 'CTRL-R at the end of a line'
+keys = 'yeA<C-r>0<Esc>'
+
+[[case]]
+name = 'CTRL-R on an empty line'
+keys = 'ye3ji<C-r>0<Esc>'
+
+[[case]]
+name = 'CTRL-R with an empty register types nothing'
+keys = 'ia<C-r>xb<Esc>'
+
+[[case]]
+name = 'CTRL-R and <Esc> types nothing'
+keys = 'ia<C-r><Esc>b<Esc>'
+
+[[case]]
+name = 'CTRL-R with a line types the line and a line break'
+cursor = [1, 4]
+keys = 'yyi<C-r>0<Esc>'
+
+[[case]]
+name = 'CTRL-R with lines gives each line the indent of the one before'
+cursor = [2, 6]
+keys = 'yjA<C-r>0x<Esc>'
+
+[[case]]
+name = 'CTRL-R with lines and no autoindent'
+cursor = [2, 6]
+keys = 'yjA<C-r>0x<Esc>'
+options = { autoindent = false }
+
+[[case]]
+name = 'CTRL-R with text of several lines'
+cursor = [1, 4]
+keys = 'y2ji<C-r>0<Esc>'
+
+[[case]]
+name = 'CTRL-R with the small delete register puts it'
+keys = 'dwA <C-r>-<Esc>'
+
+[[case]]
+name = 'CTRL-R with the last inserted text'
+keys = 'iab <Esc>A <C-r>.<Esc>'
+
+[[case]]
+name = 'CTRL-R with the last command line'
+keys = ':set sw=4<CR>i<C-r>:<Esc>'
+
+[[case]]
+name = 'CTRL-R with a tab in the register and expandtab'
+cursor = [3, 0]
+keys = 'ylkA<C-r>0x<Esc>'
+options = { expandtab = true, tabstop = 4 }
+
+[[case]]
+name = 'CTRL-R breaks a line longer than textwidth'
+keys = 'y$A <C-r>0<Esc>'
+options = { textwidth = 20 }
+
+[[case]]
+name = 'CTRL-R then the dot command'
+keys = 'ywwi<C-r>0<Esc>j.'
+
+[[case]]
+name = 'CTRL-R then the dot command types the same text again'
+keys = 'ywwi<C-r>0<Esc>wyw.'
+
+[[case]]
+name = 'CTRL-R then undo'
+keys = 'ywwia<C-r>0b<Esc>u'
+
+# ----- CTRL-R CTRL-R -----
+
+[[case]]
+name = 'CTRL-R CTRL-R with a yanked word'
+keys = 'ywwi<C-r><C-r>0<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-R with a count'
+keys = 'yww3i<C-r><C-r>0<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-R at the end of a line'
+keys = 'yeA<C-r><C-r>0<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-R with lines gives each line the indent of the one before'
+cursor = [2, 6]
+keys = 'yjA<C-r><C-r>0x<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-R with a named register'
+keys = '"qyeA <C-r><C-r>q!<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-R with an empty register types nothing'
+keys = 'ia<C-r><C-r>xb<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-R then the dot command'
+keys = 'ywwi<C-r><C-r>0<Esc>j.'
+
+# ----- CTRL-R CTRL-O -----
+
+[[case]]
+name = 'CTRL-R CTRL-O with a yanked word'
+keys = 'ywwi<C-r><C-o>0<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-O with a count'
+keys = 'yww3i<C-r><C-o>0<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-O at the end of a line'
+keys = 'yeA<C-r><C-o>0!<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-O on an empty line'
+keys = 'ye3ji<C-r><C-o>0<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-O with lines puts them above with their own indent'
+cursor = [2, 6]
+keys = 'yjjA<C-r><C-o>0x<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-O with a line in the middle of a line'
+cursor = [1, 4]
+keys = 'yyi<C-r><C-o>0x<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-O with text of several lines'
+cursor = [1, 4]
+keys = 'y2jwi<C-r><C-o>0x<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-O with an empty register puts nothing'
+keys = 'ia<C-r><C-o>xb<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-O is not broken at textwidth'
+keys = 'y$A <C-r><C-o>0<Esc>'
+options = { textwidth = 20 }
+
+[[case]]
+name = 'CTRL-R CTRL-O then the dot command'
+keys = 'ywwi<C-r><C-o>0<Esc>j.'
+
+[[case]]
+name = 'CTRL-R CTRL-O then the dot command reads the register again'
+keys = 'ywwi<C-r><C-o>0<Esc>wyw.'
+
+[[case]]
+name = 'CTRL-R CTRL-O then undo'
+keys = 'ywwia<C-r><C-o>0b<Esc>u'
+
+# ----- CTRL-R CTRL-P -----
+
+[[case]]
+name = 'CTRL-R CTRL-P with a yanked word'
+keys = 'ywwi<C-r><C-p>0<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-P with a count'
+keys = 'yww3i<C-r><C-p>0<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-P at the end of a line'
+keys = 'yeA<C-r><C-p>0!<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-P with lines gives them the indent of the cursor line'
+cursor = [1, 0]
+keys = 'yyjA<C-r><C-p>0x<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-P with indented lines on a line with no indent'
+cursor = [2, 6]
+keys = 'yjkA<C-r><C-p>0x<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-P with an empty register puts nothing'
+keys = 'ia<C-r><C-p>xb<Esc>'
+
+[[case]]
+name = 'CTRL-R CTRL-P then the dot command'
+keys = 'ywwi<C-r><C-p>0<Esc>j.'
+
+# ----- CTRL-A -----
+
+[[case]]
+name = 'CTRL-A'
+keys = 'iab <Esc>A <C-a>!<Esc>'
+
+[[case]]
+name = 'CTRL-A with a count'
+keys = 'iab<Esc>$3a-<C-a><Esc>'
+
+[[case]]
+name = 'CTRL-A at the end of the buffer'
+keys = 'iab<Esc>3jA<C-a><Esc>'
+
+[[case]]
+name = 'CTRL-A twice'
+keys = 'iab<Esc>A<C-a><C-a><Esc>'
+
+[[case]]
+name = 'CTRL-A types the keys that are not text again'
+keys = 'iab cd<C-w>e<Esc>A xy <C-a><Esc>'
+
+[[case]]
+name = 'CTRL-A types a line break again'
+cursor = [2, 6]
+keys = 'ia<CR>b<Esc>A<C-a><Esc>'
+
+[[case]]
+name = 'CTRL-A with nothing inserted before'
+keys = 'ia<C-a>b<Esc>'
+
+[[case]]
+name = 'CTRL-A then the dot command'
+keys = 'iab<Esc>A<C-a>c<Esc>j.'
+
+[[case]]
+name = 'CTRL-A then undo'
+keys = 'iab<Esc>Ax<C-a><Esc>u'
+
+# ----- CTRL-@ -----
+
+[[case]]
+name = 'CTRL-@'
+keys = 'iab <Esc>A <C-@>'
+
+[[case]]
+name = 'CTRL-@ with a count'
+keys = 'iab<Esc>$3a-<C-@>'
+
+[[case]]
+name = 'CTRL-@ at the end of the buffer'
+keys = 'iab<Esc>3jA<C-@>'
+
+[[case]]
+name = 'CTRL-@ after typed text'
+keys = 'iab<Esc>Axy<C-@>'
+
+[[case]]
+name = 'CTRL-@ with nothing inserted before'
+keys = 'ia<C-@>b<Esc>'
+
+[[case]]
+name = 'CTRL-@ then the dot command'
+keys = 'iab<Esc>Ac<C-@>j.'
+
+# ----- CTRL-E -----
+
+[[case]]
+name = 'CTRL-E'
+cursor = [1, 4]
+keys = 'i<C-e><C-e><C-e>x<Esc>'
+
+[[case]]
+name = 'CTRL-E with a count'
+cursor = [1, 4]
+keys = '3i<C-e><Esc>'
+
+[[case]]
+name = 'CTRL-E on the last line types nothing'
+cursor = [4, 0]
+keys = 'ia<C-e>b<Esc>'
+
+[[case]]
+name = 'CTRL-E after the end of the line below types nothing'
+cursor = [2, 12]
+keys = 'a<C-e>x<Esc>'
+
+[[case]]
+name = 'CTRL-E below a tab types the tab'
+cursor = [2, 2]
+keys = 'i<C-e>x<Esc>'
+
+[[case]]
+name = 'CTRL-E with wide characters below'
+buffer = "abcdef\n가나다\n"
+cursor = [1, 1]
+keys = 'i<C-e>x<Esc>'
+
+[[case]]
+name = 'CTRL-E in the middle of a wide character below'
+buffer = "abcdef\n가나다\n"
+cursor = [1, 3]
+keys = 'i<C-e>x<Esc>'
+
+[[case]]
+name = 'CTRL-E is not broken at textwidth'
+buffer = "aaaa bbbb\ncccccccccccc dddd\n"
+cursor = [1, 8]
+keys = 'a<C-e><C-e><C-e><C-e><C-e><Esc>'
+options = { textwidth = 10 }
+
+[[case]]
+name = 'CTRL-E then the dot command'
+cursor = [1, 4]
+keys = 'i<C-e><C-e><Esc>j0.'
+
+[[case]]
+name = 'CTRL-E then undo'
+cursor = [1, 4]
+keys = 'ia<C-e>b<Esc>u'
+
+# ----- CTRL-Y -----
+
+[[case]]
+name = 'CTRL-Y'
+cursor = [2, 4]
+keys = 'i<C-y><C-y><C-y>x<Esc>'
+
+[[case]]
+name = 'CTRL-Y with a count'
+cursor = [2, 4]
+keys = '3i<C-y><Esc>'
+
+[[case]]
+name = 'CTRL-Y on the first line types nothing'
+cursor = [1, 4]
+keys = 'ia<C-y>b<Esc>'
+
+[[case]]
+name = 'CTRL-Y after the end of the line above types nothing'
+buffer = "ab\nabcdef\n"
+cursor = [2, 4]
+keys = 'i<C-y>x<Esc>'
+
+[[case]]
+name = 'CTRL-Y below a tab types the tab'
+cursor = [4, 0]
+keys = 'i<C-y><C-y>x<Esc>'
+
+[[case]]
+name = 'CTRL-Y after a tab on its own line'
+cursor = [3, 1]
+keys = 'i<C-y><C-y>x<Esc>'
+
+[[case]]
+name = 'CTRL-Y with wide characters above'
+buffer = "가나다\nabcdef\n"
+cursor = [2, 2]
+keys = 'i<C-y>x<Esc>'
+
+[[case]]
+name = 'CTRL-Y then the dot command'
+cursor = [2, 4]
+keys = 'i<C-y><C-y><Esc>j0.'
+
+[[case]]
+name = 'CTRL-Y then undo'
+cursor = [2, 4]
+keys = 'ia<C-y>b<Esc>u'

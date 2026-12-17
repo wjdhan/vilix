@@ -1,0 +1,184 @@
+# Tag objects on a Visual region of two characters that starts or ends
+# inside a closing tag: the block is the innermost one whose opening tag
+# starts before the region and whose closing tag starts at or after its
+# last character.
+
+[[case]]
+name = "vlit<Esc> at 1,8 in <b><a>xy</a></b>"
+buffer = "<b><a>xy</a></b>"
+cursor = [1, 8]
+keys = "vlit<Esc>"
+
+[[case]]
+name = "vlat<Esc> at 1,8 in <b><a>xy</a></b>"
+buffer = "<b><a>xy</a></b>"
+cursor = [1, 8]
+keys = "vlat<Esc>"
+
+[[case]]
+name = "vhit<Esc> at 1,9 in <b><a>xy</a></b>"
+buffer = "<b><a>xy</a></b>"
+cursor = [1, 9]
+keys = "vhit<Esc>"
+
+[[case]]
+name = "vlit<Esc> at 1,12 in <b><a>xy</a></b>"
+buffer = "<b><a>xy</a></b>"
+cursor = [1, 12]
+keys = "vlit<Esc>"
+
+[[case]]
+name = "vlat<Esc> at 1,12 in <b><a>xy</a></b>"
+buffer = "<b><a>xy</a></b>"
+cursor = [1, 12]
+keys = "vlat<Esc>"
+
+[[case]]
+name = "vhit<Esc> at 1,13 in <b><a>xy</a></b>"
+buffer = "<b><a>xy</a></b>"
+cursor = [1, 13]
+keys = "vhit<Esc>"
+
+[[case]]
+name = "vlit<Esc> at 1,2 in <a></a>"
+buffer = "<a></a>"
+cursor = [1, 2]
+keys = "vlit<Esc>"
+
+[[case]]
+name = "vlit<Esc> at 1,3 in <a></a>"
+buffer = "<a></a>"
+cursor = [1, 3]
+keys = "vlit<Esc>"
+
+[[case]]
+name = "vlat<Esc> at 1,3 in <a></a>"
+buffer = "<a></a>"
+cursor = [1, 3]
+keys = "vlat<Esc>"
+
+[[case]]
+name = "vhit<Esc> at 1,3 in <a></a>"
+buffer = "<a></a>"
+cursor = [1, 3]
+keys = "vhit<Esc>"
+
+[[case]]
+name = "vhit<Esc> at 1,4 in <a></a>"
+buffer = "<a></a>"
+cursor = [1, 4]
+keys = "vhit<Esc>"
+
+[[case]]
+name = "vlit<Esc> at 1,2 in <a>x</a>"
+buffer = "<a>x</a>"
+cursor = [1, 2]
+keys = "vlit<Esc>"
+
+[[case]]
+name = "vlit<Esc> at 1,3 in <a>x</a>"
+buffer = "<a>x</a>"
+cursor = [1, 3]
+keys = "vlit<Esc>"
+
+[[case]]
+name = "vhit<Esc> at 1,3 in <a>x</a>"
+buffer = "<a>x</a>"
+cursor = [1, 3]
+keys = "vhit<Esc>"
+
+[[case]]
+name = "vlit<Esc> at 1,4 in <a>x</a>"
+buffer = "<a>x</a>"
+cursor = [1, 4]
+keys = "vlit<Esc>"
+
+[[case]]
+name = "vlat<Esc> at 1,4 in <a>x</a>"
+buffer = "<a>x</a>"
+cursor = [1, 4]
+keys = "vlat<Esc>"
+
+[[case]]
+name = "vhit<Esc> at 1,4 in <a>x</a>"
+buffer = "<a>x</a>"
+cursor = [1, 4]
+keys = "vhit<Esc>"
+
+[[case]]
+name = "vhit<Esc> at 1,5 in <a>x</a>"
+buffer = "<a>x</a>"
+cursor = [1, 5]
+keys = "vhit<Esc>"
+
+[[case]]
+name = "vlit<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "vlit<Esc>"
+
+[[case]]
+name = "vlat<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "vlat<Esc>"
+
+[[case]]
+name = "vhit<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "vhit<Esc>"
+
+[[case]]
+name = "vlit<Esc> at 3,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 0]
+keys = "vlit<Esc>"
+
+[[case]]
+name = "vlat<Esc> at 3,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 0]
+keys = "vlat<Esc>"
+
+[[case]]
+name = "vhit<Esc> at 3,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 1]
+keys = "vhit<Esc>"
+
+[[case]]
+name = "vlit<Esc> at 1,7 in <b><ab></b>xy <b>"
+buffer = "<b><ab></b>xy <b>"
+cursor = [1, 7]
+keys = "vlit<Esc>"
+
+[[case]]
+name = "vlat<Esc> at 1,7 in <b><ab></b>xy <b>"
+buffer = "<b><ab></b>xy <b>"
+cursor = [1, 7]
+keys = "vlat<Esc>"
+
+[[case]]
+name = "vhit<Esc> at 1,8 in <b><ab></b>xy <b>"
+buffer = "<b><ab></b>xy <b>"
+cursor = [1, 8]
+keys = "vhit<Esc>"
+
+[[case]]
+name = "vlit<Esc> at 2,0 in <a><b>\\n</a><a>"
+buffer = "<a><b>\n</a><a>"
+cursor = [2, 0]
+keys = "vlit<Esc>"
+
+[[case]]
+name = "vlat<Esc> at 2,0 in <a><b>\\n</a><a>"
+buffer = "<a><b>\n</a><a>"
+cursor = [2, 0]
+keys = "vlat<Esc>"
+
+[[case]]
+name = "vhit<Esc> at 2,1 in <a><b>\\n</a><a>"
+buffer = "<a><b>\n</a><a>"
+cursor = [2, 1]
+keys = "vhit<Esc>"

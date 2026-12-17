@@ -1,0 +1,339 @@
+# The keys that move the cursor in Insert mode. They end the insert as far as
+# undo, the dot command, a count and the register `.` go. `CTRL-G j` and
+# `CTRL-G k` go to the column the insert started in; after `CTRL-G U`,
+# `<Left>` and `<Right>` do not end the insert.
+
+[defaults]
+buffer = """
+one two three
+    four five, six
+
+seven
+"""
+
+# ----- <Left> and <Right> -----
+
+[[product]]
+name = '{key} in a line'
+cursor = [1, 5]
+keys = 'ia{key}b<Esc>'
+axes = [[{ key = '<Left>' }, { key = '<Right>' }, { key = '<Up>' }, { key = '<Down>' }, { key = '<Home>' }, { key = '<End>' }, { key = '<S-Left>' }, { key = '<C-Left>' }, { key = '<S-Right>' }, { key = '<C-Right>' }, { key = '<C-Home>' }, { key = '<C-End>' }]]
+
+[[product]]
+name = '{key} ends the insert for a count'
+cursor = [2, 6]
+keys = '3ia{key}b<Esc>'
+axes = [[{ key = '<Left>' }, { key = '<Right>' }, { key = '<Up>' }, { key = '<Down>' }, { key = '<Home>' }, { key = '<End>' }, { key = '<S-Left>' }, { key = '<C-Left>' }, { key = '<S-Right>' }, { key = '<C-Right>' }, { key = '<C-Home>' }, { key = '<C-End>' }]]
+
+[[product]]
+name = '{key} and nothing typed after it'
+cursor = [2, 6]
+keys = 'iab{key}<Esc>'
+axes = [[{ key = '<Left>' }, { key = '<Right>' }, { key = '<Up>' }, { key = '<Down>' }, { key = '<Home>' }, { key = '<End>' }, { key = '<S-Left>' }, { key = '<C-Left>' }, { key = '<S-Right>' }, { key = '<C-Right>' }, { key = '<C-Home>' }, { key = '<C-End>' }]]
+
+[[product]]
+name = '{key} starts an undo step'
+cursor = [2, 6]
+keys = 'iab{key}cd<Esc>u'
+axes = [[{ key = '<Left>' }, { key = '<Right>' }, { key = '<Up>' }, { key = '<Down>' }, { key = '<Home>' }, { key = '<End>' }, { key = '<S-Left>' }, { key = '<C-Left>' }, { key = '<S-Right>' }, { key = '<C-Right>' }, { key = '<C-Home>' }, { key = '<C-End>' }]]
+
+[[product]]
+name = 'the dot command after {key} repeats what was typed after it'
+cursor = [2, 6]
+keys = 'iab{key}cd<Esc>0.'
+axes = [[{ key = '<Left>' }, { key = '<Right>' }, { key = '<Up>' }, { key = '<Down>' }, { key = '<Home>' }, { key = '<End>' }, { key = '<S-Left>' }, { key = '<C-Left>' }, { key = '<S-Right>' }, { key = '<C-Right>' }, { key = '<C-Home>' }, { key = '<C-End>' }]]
+
+[[product]]
+name = 'the dot command after {key} and nothing typed repeats what was typed before it'
+cursor = [2, 6]
+keys = 'iab{key}<Esc>0.'
+axes = [[{ key = '<Left>' }, { key = '<Right>' }, { key = '<Up>' }, { key = '<Down>' }, { key = '<Home>' }, { key = '<End>' }, { key = '<S-Left>' }, { key = '<C-Left>' }, { key = '<S-Right>' }, { key = '<C-Right>' }]]
+
+[[product]]
+name = '{key} in the first column of the first line'
+keys = 'ia<Esc>0i{key}b<Esc>'
+axes = [[{ key = '<Left>' }, { key = '<Up>' }, { key = '<Home>' }, { key = '<S-Left>' }, { key = '<C-Left>' }, { key = '<C-Home>' }]]
+
+[[product]]
+name = '{key} at the end of the last line'
+cursor = [4, 4]
+keys = 'ax{key}b<Esc>'
+axes = [[{ key = '<Right>' }, { key = '<Down>' }, { key = '<End>' }, { key = '<S-Right>' }, { key = '<C-Right>' }, { key = '<C-End>' }]]
+
+[[product]]
+name = '{key} on an empty line'
+cursor = [3, 0]
+keys = 'i{key}b<Esc>'
+axes = [[{ key = '<Left>' }, { key = '<Right>' }, { key = '<Up>' }, { key = '<Down>' }, { key = '<Home>' }, { key = '<End>' }, { key = '<S-Left>' }, { key = '<C-Left>' }, { key = '<S-Right>' }, { key = '<C-Right>' }]]
+
+[[product]]
+name = '{key} twice'
+cursor = [2, 10]
+keys = 'i{key}{key}x<Esc>'
+axes = [[{ key = '<Left>' }, { key = '<Right>' }, { key = '<Up>' }, { key = '<Down>' }, { key = '<S-Left>' }, { key = '<C-Left>' }, { key = '<S-Right>' }, { key = '<C-Right>' }]]
+
+[[product]]
+name = '{key} over the end of a line'
+cursor = [1, 12]
+keys = 'a{key}{key}x<Esc>'
+axes = [[{ key = '<Right>' }, { key = '<S-Right>' }, { key = '<C-Right>' }]]
+
+[[product]]
+name = '{key} over the start of a line'
+cursor = [2, 4]
+keys = 'i{key}{key}x<Esc>'
+axes = [[{ key = '<Left>' }, { key = '<S-Left>' }, { key = '<C-Left>' }]]
+
+[[product]]
+name = '{key} with whichwrap={ww}'
+keys = ':set whichwrap={ww}<CR>jA<Right>x<Esc>ki<Home><Left>y<Esc>'
+axes = [[{ key = '<Left> and <Right>' }], [{ ww = '' }, { ww = '[' }, { ww = ']' }, { ww = '[,]' }, { ww = 'b,s' }]]
+
+[[case]]
+name = '<Left> over a wide character'
+buffer = "가나다\n"
+cursor = [1, 6]
+keys = 'i<Left>x<Esc>'
+
+[[case]]
+name = '<Right> over a wide character'
+buffer = "가나다\n"
+keys = 'i<Right>x<Esc>'
+
+[[case]]
+name = '<S-Right> between punctuation and words'
+cursor = [2, 4]
+keys = 'i<S-Right><S-Right><S-Right>x<Esc>'
+
+[[case]]
+name = '<C-Left> between punctuation and words'
+cursor = [2, 17]
+keys = 'a<C-Left><C-Left><C-Left>x<Esc>'
+
+# ----- <Up> and <Down> -----
+
+[[case]]
+name = '<Down> keeps the column over a short line'
+cursor = [2, 10]
+keys = 'i<Down><Down>x<Esc>'
+
+[[case]]
+name = '<Up> keeps the column over a short line'
+cursor = [4, 4]
+keys = 'a<Up><Up>x<Esc>'
+
+[[case]]
+name = '<Down> after <End> stays at the end of the line'
+keys = 'i<End><Down>x<Esc>'
+
+[[case]]
+name = '<Up> from after the end of a line'
+cursor = [2, 17]
+keys = 'a<Up>x<Esc>'
+
+[[case]]
+name = '<Down> into a tab'
+buffer = "abcdef\n\tx\n"
+cursor = [1, 3]
+keys = 'i<Down>y<Esc>'
+
+[[case]]
+name = '<Up> from after a tab'
+buffer = "abcdefghijkl\n\tx\n"
+cursor = [2, 1]
+keys = 'i<Up>y<Esc>'
+
+[[case]]
+name = '<Down> over wide characters'
+buffer = "abcdef\n가나다\n"
+cursor = [1, 3]
+keys = 'i<Down>y<Esc>'
+
+[[case]]
+name = '<Up> after typed text aims for the column after it'
+cursor = [2, 6]
+keys = 'iabc<Up>x<Esc>'
+
+[[case]]
+name = 'the indent of a new line goes when <Up> leaves it'
+cursor = [2, 6]
+keys = 'o<Up>x<Esc>'
+
+[[case]]
+name = 'the indent of a new line goes when <Down> leaves it'
+cursor = [2, 6]
+keys = 'O<Down>x<Esc>'
+
+[[case]]
+name = 'the indent of a new line stays when <Left> moves in it'
+cursor = [2, 6]
+keys = 'o<Left>x<Esc>'
+
+[[case]]
+name = 'the indent of a new line stays when <Home> moves in it'
+cursor = [2, 6]
+keys = 'o<Home>x<Esc>'
+
+# ----- <Home> and <End> -----
+
+[[case]]
+name = '<Home> goes before the indent'
+cursor = [2, 10]
+keys = 'i<Home>x<Esc>'
+
+[[case]]
+name = '<End> then <Home>'
+cursor = [2, 10]
+keys = 'i<End>a<Home>b<Esc>'
+
+[[case]]
+name = '<C-Home> then <C-End>'
+cursor = [2, 10]
+keys = 'i<C-Home>a<C-End>b<Esc>'
+
+[[case]]
+name = '<C-End> on a buffer of one line'
+buffer = "only\n"
+keys = 'i<C-End>x<Esc>'
+
+# ----- CTRL-G j and CTRL-G k -----
+
+[[product]]
+name = '{key} goes down to the column the insert started in'
+cursor = [1, 4]
+keys = 'iabc{key}x<Esc>'
+axes = [[{ key = '<C-g>j' }, { key = '<C-g><C-j>' }, { key = '<C-g><Down>' }]]
+
+[[product]]
+name = '{key} goes up to the column the insert started in'
+cursor = [2, 8]
+keys = 'iabc{key}x<Esc>'
+axes = [[{ key = '<C-g>k' }, { key = '<C-g><C-k>' }, { key = '<C-g><Up>' }]]
+
+[[product]]
+name = '{key} on the last line'
+cursor = [4, 2]
+keys = 'iabc{key}x<Esc>'
+axes = [[{ key = '<C-g>j' }, { key = '<C-g><C-j>' }, { key = '<C-g><Down>' }]]
+
+[[product]]
+name = '{key} on the first line'
+cursor = [1, 4]
+keys = 'iabc{key}x<Esc>'
+axes = [[{ key = '<C-g>k' }, { key = '<C-g><C-k>' }, { key = '<C-g><Up>' }]]
+
+[[product]]
+name = '{key} ends the insert for a count'
+cursor = [2, 8]
+keys = '3iab{key}x<Esc>'
+axes = [[{ key = '<C-g>j' }, { key = '<C-g><C-j>' }, { key = '<C-g><Down>' }, { key = '<C-g>k' }, { key = '<C-g><C-k>' }, { key = '<C-g><Up>' }]]
+
+[[product]]
+name = '{key} onto a shorter line'
+cursor = [2, 14]
+keys = 'iab{key}x<Esc>'
+axes = [[{ key = '<C-g>j' }, { key = '<C-g><C-j>' }, { key = '<C-g><Down>' }, { key = '<C-g>k' }, { key = '<C-g><C-k>' }, { key = '<C-g><Up>' }]]
+
+[[product]]
+name = '{key} twice'
+buffer = "one two\nthree four\nfive six\nseven eight\n"
+cursor = [2, 4]
+keys = 'iab{key}{key}x<Esc>'
+axes = [[{ key = '<C-g>j' }, { key = '<C-g>k' }]]
+
+[[product]]
+name = '{key} starts an undo step'
+cursor = [2, 8]
+keys = 'iab{key}cd<Esc>u'
+axes = [[{ key = '<C-g>j' }, { key = '<C-g><C-j>' }, { key = '<C-g><Down>' }, { key = '<C-g>k' }, { key = '<C-g><C-k>' }, { key = '<C-g><Up>' }]]
+
+[[case]]
+name = 'CTRL-G j after an opened line goes to the first column'
+cursor = [1, 4]
+keys = 'oab<C-g>jx<Esc>'
+
+# ----- CTRL-G U -----
+# The cursor key stays in what was typed: the register `.` is not compared.
+
+[[case]]
+name = 'CTRL-G U and <Left> do not end the insert'
+cursor = [1, 4]
+keys = 'i()<C-g>U<Left>x<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CTRL-G U and <Right> do not end the insert'
+cursor = [1, 4]
+keys = 'ia<C-g>U<Right>b<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CTRL-G U and <Left> are one undo step with what was typed'
+cursor = [1, 4]
+keys = 'i()<C-g>U<Left>x<Esc>u'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CTRL-G U holds for one key only'
+cursor = [1, 4]
+keys = 'i()<C-g>U<Left>x<Left>y<Esc>u'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CTRL-G U and a key that is no cursor key'
+cursor = [1, 4]
+keys = 'i()<C-g>Ux<Left>y<Esc>u'
+
+[[case]]
+name = 'CTRL-G U and <Left> then the dot command'
+cursor = [1, 4]
+keys = 'i()<C-g>U<Left>x<Esc>j.'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CTRL-G U and <Up> end the insert'
+cursor = [2, 6]
+keys = 'iab<C-g>U<Up>x<Esc>u'
+
+[[case]]
+name = 'CTRL-G U and <Left> in the first column'
+keys = 'i<C-g>U<Left>x<Esc>'
+
+# ----- with a count, <Up> and <Down> aim for the column before the insert -----
+
+[[case]]
+name = '<Up> after typed text with a count'
+cursor = [2, 6]
+keys = '3iab<Up>x<Esc>'
+
+[[case]]
+name = '<Up> after A with a count'
+cursor = [2, 6]
+keys = '3Aab<Up>x<Esc>'
+
+[[case]]
+name = '<Up> after o with a count'
+cursor = [2, 6]
+keys = '3oabcdefghi<Up>x<Esc>'
+
+[[case]]
+name = '<Up> after <Left> with a count'
+cursor = [2, 6]
+keys = '3iab<Left><Up>x<Esc>'
+
+[[case]]
+name = 'CTRL-G U and <Left> with a count'
+cursor = [1, 4]
+keys = '2i()<C-g>U<Left>x<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CTRL-G U and <Right> at the end of a line'
+cursor = [1, 12]
+keys = 'ax<C-g>U<Right>y<Esc>'

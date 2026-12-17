@@ -1,0 +1,175 @@
+# `:[range]sor[t][!] [b][f][i][l][n][o][r][u][x] [/{pattern}/]` (`:help :sort`).
+
+[defaults]
+buffer = """
+pear 10
+Apple 9
+  fig 0x1F
+apple 9
+pear 10
+banana -3
+Cherry 100
+
+date 0b101
+"""
+cursor = [3, 4]
+
+[[product]]
+name = 'plain: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':sort<CR>' },
+  { keys = ':sor<CR>' },
+  { keys = ':sort!<CR>' },
+  { keys = ':sort i<CR>' },
+  { keys = ':sort! i<CR>' },
+  { keys = ':sort u<CR>' },
+  { keys = ':sort iu<CR>' },
+  { keys = ':sort i u<CR>' },
+  { keys = ':sort! u<CR>' },
+  { keys = ':sort!iu<CR>' },
+  { keys = ':sort l<CR>' },
+]]
+
+[[product]]
+name = 'numbers: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':sort n<CR>' },
+  { keys = ':sort! n<CR>' },
+  { keys = ':sort nu<CR>' },
+  { keys = ':sort x<CR>' },
+  { keys = ':sort! x<CR>' },
+  { keys = ':sort o<CR>' },
+  { keys = ':sort b<CR>' },
+  { keys = ':sort f<CR>' },
+  { keys = ':sort xu<CR>' },
+  { keys = ':sort ni<CR>' },
+]]
+
+[[product]]
+name = 'a pattern: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':sort /\a\+ /<CR>' },
+  { keys = ':sort /\a\+ / r<CR>' },
+  { keys = ':sort r /\a\+ /<CR>' },
+  { keys = ':sort! /\a\+ /<CR>' },
+  { keys = ':sort! /\a\+ / r<CR>' },
+  { keys = ':sort /\d\+/ r<CR>' },
+  { keys = ':sort /\d\+/ rn<CR>' },
+  { keys = ':sort n /\a /<CR>' },
+  { keys = ':sort /p/<CR>' },
+  { keys = ':sort! /p/<CR>' },
+  { keys = ':sort /p/ r<CR>' },
+  { keys = ':sort /P/ i<CR>' },
+  { keys = ':sort /P/<CR>' },
+  { keys = ':sort ,a, r<CR>' },
+  { keys = ':sort /a/ u<CR>' },
+  { keys = ':sort /a/ ru<CR>' },
+  { keys = ':sort i /a/ u<CR>' },
+  { keys = ':sort x /0x/<CR>' },
+  { keys = ':sort /zzz/<CR>' },
+  { keys = ':sort! /zzz/<CR>' },
+  { keys = '/pear<CR>:sort //<CR>' },
+  { keys = '/pear<CR>:sort // r<CR>' },
+  { keys = ':sort /\a\+ / n|2<CR>' },
+  { keys = ':set ignorecase<CR>:sort /P/<CR>' },
+  { keys = ':set ignorecase smartcase<CR>:sort /p/ r<CR>' },
+]]
+
+[[product]]
+name = 'a range and a count: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':2,4sort<CR>' },
+  { keys = ':1,2sort<CR>' },
+  { keys = ':7,$sort<CR>' },
+  { keys = ':.,+2sort<CR>' },
+  { keys = ':.sort<CR>' },
+  { keys = ':$sort<CR>' },
+  { keys = ':1sort<CR>' },
+  { keys = ':%sort<CR>' },
+  { keys = ':%sort!<CR>' },
+  { keys = '3:sort<CR>' },
+  { keys = 'Vjj:sort<CR>' },
+  { keys = 'vG:sort n<CR>' },
+  { keys = ':4,6sort!<CR>' },
+  { keys = ':4,5sort<CR>' },
+  { keys = ':1,5sort u<CR>' },
+  { keys = ':4,$sort n<CR>' },
+  { keys = ':sort|2<CR>' },
+  { keys = ':2,3sort|sort!<CR>' },
+  { keys = ':sort n|d<CR>' },
+  { keys = 'ma:6<CR>mb:sort<CR>' },
+  { keys = 'majmb:2,5sort<CR>' },
+  { keys = "ma:sort<CR>'a" },
+  { keys = 'majmbjmc:sort u<CR>' },
+  { keys = 'majmbjmc:1,5sort u<CR>' },
+  { keys = 'Gma:1,5sort u<CR>' },
+  { keys = '4Gmajmb:1,5sort u<CR>' },
+]]
+
+[[product]]
+name = 'undone and redone: {keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [
+    { keys = ':sort<CR>' },
+    { keys = ':sort! u<CR>' },
+    { keys = ':2,4sort<CR>' },
+    { keys = ':7,$sort n<CR>' },
+    { keys = 'G:sort<CR>' },
+    { keys = 'gg:5,6sort<CR>' },
+    { keys = ':4,5sort<CR>' },
+    { keys = ':.sort<CR>' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }, { then = 'uu' }, { then = 'j' }, { then = 'x' }],
+]
+
+[[product]]
+name = 'nothing to do: {keys}'
+keys = '{keys}'
+buffer = "a\nb\nc\nd\n"
+cursor = [2, 0]
+axes = [[
+  { keys = ':sort<CR>' },
+  { keys = ':sort<CR>u' },
+  { keys = 'x:sort<CR>u' },
+  { keys = 'x:sort<CR>uu' },
+  { keys = ':sort!<CR>:sort<CR>' },
+  { keys = ':sort z<CR>' },
+  { keys = ':sort nx<CR>' },
+  { keys = ':sort /a<CR>' },
+  { keys = ':sort 2<CR>' },
+  { keys = ':set nomodifiable<CR>:sort!<CR>' },
+  { keys = ':set nomodifiable<CR>:sort<CR>' },
+  { keys = ':set nomodifiable<CR>:3sort<CR>' },
+  { keys = ':set nomodifiable<CR>:3,4sort z<CR>' },
+]]
+
+[[product]]
+name = 'one line and wide characters: {keys}'
+keys = '{keys}'
+buffer = "한글 2\n漢字 10\ne\u0301 1\n\tab 3\nab  3\n"
+cursor = [2, 3]
+axes = [[
+  { keys = ':sort<CR>' },
+  { keys = ':sort!<CR>' },
+  { keys = ':sort n<CR>' },
+  { keys = ':sort /\S\+/<CR>' },
+  { keys = ':sort /[가-힣]/ r<CR>' },
+  { keys = ':sort u<CR>' },
+  { keys = ':set startofline<CR>:sort<CR>' },
+  { keys = ':set startofline<CR>:sort!<CR>' },
+]]
+
+[[product]]
+name = 'an empty buffer: {keys}'
+keys = '{keys}'
+buffer = ""
+cursor = [1, 0]
+axes = [[
+  { keys = ':sort<CR>' },
+  { keys = ':sort u<CR>u' },
+]]

@@ -1,0 +1,27 @@
+# Blocks over tabs, wide characters, combining marks and emoji sequences:
+# a character the edge of the block cuts is split into blanks or left out.
+
+[defaults]
+buffer = "a\tbc\tdef\n한글 텍스트 abc\n漢字かな交じり文\nabcdefghij\n\té́x\tend\n👨‍👩‍👧 x🇰🇷y👍🏽z\n"
+
+[[product]]
+name = '{select}{op}'
+keys = '{select}{op}'
+axes = [
+  [{ select = '<C-v>5j' }, { select = 'l<C-v>3jl' }, { select = '<C-v>3j3l' }, { select = 'll<C-v>3j5h' }, { select = '3j4l<C-v>3kl' }, { select = '3j<C-v>3k$' }, { select = 'j<C-v>jl' }, { select = '3j9l<C-v>2k' }, { select = '3j2l<C-v>2jl' }, { select = 'jl<C-v>jo' }, { select = '3j5l<C-v>kkO' }, { select = '5jl<C-v>l' }],
+  [{ op = '' }, { op = 'd' }, { op = 'y' }, { op = 'rx' }, { op = 'r가' }, { op = '~' }, { op = 'IX<Esc>' }, { op = 'AX<Esc>' }, { op = 'cX<Esc>' }, { op = '>' }, { op = '<lt>' }, { op = 'yGP' }],
+]
+
+[[product]]
+name = 'tab stop 4: {select}{op}'
+keys = '{select}{op}'
+options = { tabstop = 4, shiftwidth = 4 }
+axes = [
+  [{ select = 'l<C-v>3jl' }, { select = '3j4l<C-v>3kl' }],
+  [{ op = 'd' }, { op = 'rx' }, { op = 'IX<Esc>' }, { op = 'AX<Esc>' }, { op = '>' }, { op = '<lt>' }],
+]
+
+[[product]]
+name = 'put {keys}'
+keys = '{keys}'
+axes = [[{ keys = 'l<C-v>3jldp' }, { keys = 'jyiwgg<C-v>3jlp' }, { keys = '3j<C-v>3k$ygg$p' }, { keys = 'j<C-v>jlyGzp' }]]

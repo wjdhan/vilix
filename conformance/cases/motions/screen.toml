@@ -1,0 +1,143 @@
+# `H M L`: the top, middle and bottom line of the window.
+# The window shows 22 lines.
+
+[defaults]
+buffer = """
+line 01 text
+line 02 text
+line 03 text
+line 04 text
+  line 05 text
+line 06 text
+line 07 text
+line 08 text
+line 09 text
+  line 10 text
+line 11 text
+line 12 text
+line 13 text
+line 14 text
+  line 15 text
+line 16 text
+line 17 text
+line 18 text
+line 19 text
+  line 20 text
+line 21 text
+line 22 text
+line 23 text
+line 24 text
+  line 25 text
+line 26 text
+line 27 text
+line 28 text
+line 29 text
+  line 30 text
+line 31 text
+line 32 text
+line 33 text
+line 34 text
+  line 35 text
+line 36 text
+line 37 text
+line 38 text
+line 39 text
+  line 40 text
+line 41 text
+line 42 text
+line 43 text
+line 44 text
+  line 45 text
+line 46 text
+line 47 text
+line 48 text
+line 49 text
+  line 50 text
+line 51 text
+line 52 text
+line 53 text
+line 54 text
+  line 55 text
+line 56 text
+line 57 text
+line 58 text
+line 59 text
+  line 60 text
+"""
+
+[[product]]
+name = '{n}{key} from the first line'
+keys = '{n}{key}'
+axes = [
+  [{ key = 'H' }, { key = 'M' }, { key = 'L' }],
+  [{ n = '' }, { n = '3' }, { n = '22' }, { n = '99' }],
+]
+
+[[product]]
+name = '{n}{key} keeps the column'
+keys = '{n}{key}'
+cursor = [12, 9]
+axes = [
+  [{ key = 'H' }, { key = 'M' }, { key = 'L' }],
+  [{ n = '' }, { n = '5' }],
+]
+
+[[product]]
+name = '{key} in a scrolled window'
+keys = '25j{key}'
+axes = [[{ key = 'H' }, { key = 'M' }, { key = 'L' }, { key = '2H' }, { key = '2L' }]]
+
+[[product]]
+name = '{key} at the end of the buffer'
+keys = '21j21j17j{key}'
+axes = [[{ key = 'H' }, { key = 'M' }, { key = 'L' }, { key = '30L' }]]
+
+[[product]]
+name = '{key} in a buffer shorter than the window'
+keys = '{key}'
+buffer = "one\n  two\nthree\nfour\nfive\n"
+cursor = [3, 2]
+axes = [[{ key = 'H' }, { key = 'M' }, { key = 'L' }, { key = '9H' }, { key = '9L' }, { key = '2H' }, { key = '2L' }, { key = 'dM' }, { key = 'dL' }]]
+
+[[product]]
+name = '{key} in a buffer of one line'
+keys = '{key}'
+buffer = "  only\n"
+cursor = [1, 4]
+axes = [[{ key = 'H' }, { key = 'M' }, { key = 'L' }]]
+
+[[product]]
+name = '{key} over wrapped lines'
+keys = '{key}'
+buffer = """
+wa00 wa01 wa02 wa03 wa04 wa05 wa06 wa07 wa08 wa09 wa10 wa11 wa12 wa13 wa14 wa15 wa16 wa17 wa18 wa19 wa20 wa21 wa22 wa23 wa24 wa25 wa26 wa27 wa28 wa29 wa30 wa31 wa32 wa33 wa34 wa35 wa36 wa37 wa38 wa39 wa40 wa41 wa42 wa43 wa44 wa45 wa46 wa47 wa48 wa49
+wb00 wb01 wb02 wb03 wb04 wb05 wb06 wb07 wb08 wb09 wb10 wb11 wb12 wb13 wb14 wb15 wb16 wb17 wb18 wb19 wb20 wb21 wb22 wb23 wb24 wb25 wb26 wb27 wb28 wb29 wb30 wb31 wb32 wb33 wb34 wb35 wb36 wb37 wb38 wb39 wb40 wb41 wb42 wb43 wb44 wb45 wb46 wb47 wb48 wb49
+wc00 wc01 wc02 wc03 wc04 wc05 wc06 wc07 wc08 wc09 wc10 wc11 wc12 wc13 wc14 wc15 wc16 wc17 wc18 wc19 wc20 wc21 wc22 wc23 wc24 wc25 wc26 wc27 wc28 wc29 wc30 wc31 wc32 wc33 wc34 wc35 wc36 wc37 wc38 wc39 wc40 wc41 wc42 wc43 wc44 wc45 wc46 wc47 wc48 wc49
+wd00 wd01 wd02 wd03 wd04 wd05 wd06 wd07 wd08 wd09 wd10 wd11 wd12 wd13 wd14 wd15 wd16 wd17 wd18 wd19 wd20 wd21 wd22 wd23 wd24 wd25 wd26 wd27 wd28 wd29 wd30 wd31 wd32 wd33 wd34 wd35 wd36 wd37 wd38 wd39 wd40 wd41 wd42 wd43 wd44 wd45 wd46 wd47 wd48 wd49
+we00 we01 we02 we03 we04 we05 we06 we07 we08 we09 we10 we11 we12 we13 we14 we15 we16 we17 we18 we19 we20 we21 we22 we23 we24 we25 we26 we27 we28 we29 we30 we31 we32 we33 we34 we35 we36 we37 we38 we39 we40 we41 we42 we43 we44 we45 we46 we47 we48 we49
+short one
+short two
+"""
+axes = [[{ key = 'H' }, { key = 'M' }, { key = 'L' }, { key = '2L' }, { key = '3H' }]]
+
+# ----- startofline, scrolloff -----
+[[product]]
+name = '{key} with startofline'
+keys = '{key}'
+cursor = [12, 9]
+options = { startofline = true }
+axes = [[{ key = 'H' }, { key = 'M' }, { key = 'L' }, { key = '5H' }, { key = '2L' }]]
+
+[[product]]
+name = '{key} with scrolloff=3'
+keys = '{key}'
+cursor = [12, 9]
+options = { scrolloff = 3 }
+axes = [[{ key = 'H' }, { key = 'M' }, { key = 'L' }, { key = '2L' }, { key = '5L' }, { key = '2H' }, { key = 'dL' }, { key = '14jH' }, { key = '14j2H' }, { key = '14j5H' }, { key = '14jL' }, { key = '14jdH' }]]
+
+# ----- after an Operator -----
+[[product]]
+name = 'd{key}'
+keys = 'd{key}'
+cursor = [12, 9]
+axes = [[{ key = 'H' }, { key = 'M' }, { key = 'L' }, { key = '10H' }, { key = '3L' }]]

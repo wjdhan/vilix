@@ -1,0 +1,1204 @@
+# Block objects after an Operator, where the block has to be looked for:
+# with the cursor before it, on a bracket, after a backslash or inside
+# quotes, with a count, and with brackets that end or start a line. Every
+# cursor of each buffer.
+
+[[case]]
+name = "di( at 1,1 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 1]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,1 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 1]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,1 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 1]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,1 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 1]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,1 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 1]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,2 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 2]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,2 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 2]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,2 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 2]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,2 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 2]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,2 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 2]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,3 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 3]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,3 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 3]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,3 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 3]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,3 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 3]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,3 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 3]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,4 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 4]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,4 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 4]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,4 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 4]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,4 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 4]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,4 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 4]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,5 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 5]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,5 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 5]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,5 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 5]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,5 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 5]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,5 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 5]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,6 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 6]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,6 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 6]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,6 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 6]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,6 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 6]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,6 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 6]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,7 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 7]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,7 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 7]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,7 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 7]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,7 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 7]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,7 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 7]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,8 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 8]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,8 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 8]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,8 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 8]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,8 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 8]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,8 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 8]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,9 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 9]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,9 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 9]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,9 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 9]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,9 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 9]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,9 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 9]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,10 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 10]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,10 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 10]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,10 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 10]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,10 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 10]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,10 in (( ')' x) )"
+buffer = "(( ')' x) )"
+cursor = [1, 10]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,0 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 0]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,0 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 0]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,0 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 0]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,0 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 0]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,0 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 0]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,1 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 1]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,1 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 1]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,1 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 1]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,1 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 1]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,1 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 1]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,2 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 2]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,2 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 2]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,2 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 2]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,2 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 2]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,2 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 2]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,3 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 3]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,3 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 3]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,3 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 3]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,3 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 3]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,3 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 3]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,4 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 4]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,4 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 4]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,4 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 4]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,4 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 4]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,4 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 4]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,5 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 5]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,5 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 5]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,5 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 5]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,5 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 5]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,5 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 5]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,6 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 6]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,6 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 6]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,6 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 6]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,6 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 6]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,6 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 6]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,7 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 7]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,7 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 7]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,7 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 7]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,7 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 7]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,7 in \\\\(a) (y)"
+buffer = "\\(a) (y)"
+cursor = [1, 7]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,0 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 0]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,0 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 0]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,0 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 0]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,0 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 0]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,0 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 0]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,1 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 1]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,1 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 1]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,1 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 1]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,1 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 1]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,1 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 1]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,2 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 2]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,2 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 2]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,2 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 2]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,2 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 2]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,2 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 2]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,3 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 3]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,3 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 3]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,3 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 3]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,3 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 3]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,3 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 3]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,4 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 4]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,4 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 4]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,4 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 4]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,4 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 4]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,4 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 4]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,5 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 5]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,5 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 5]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,5 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 5]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,5 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 5]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,5 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 5]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,6 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 6]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,6 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 6]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,6 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 6]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,6 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 6]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,6 in (\\\\(a b)"
+buffer = "(\\(a b)"
+cursor = [1, 6]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,0 in ()"
+buffer = "()"
+cursor = [1, 0]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,0 in ()"
+buffer = "()"
+cursor = [1, 0]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,0 in ()"
+buffer = "()"
+cursor = [1, 0]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,0 in ()"
+buffer = "()"
+cursor = [1, 0]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,0 in ()"
+buffer = "()"
+cursor = [1, 0]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,1 in ()"
+buffer = "()"
+cursor = [1, 1]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,1 in ()"
+buffer = "()"
+cursor = [1, 1]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,1 in ()"
+buffer = "()"
+cursor = [1, 1]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,1 in ()"
+buffer = "()"
+cursor = [1, 1]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,1 in ()"
+buffer = "()"
+cursor = [1, 1]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,0 in (\\n)"
+buffer = "(\n)"
+cursor = [1, 0]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,0 in (\\n)"
+buffer = "(\n)"
+cursor = [1, 0]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,0 in (\\n)"
+buffer = "(\n)"
+cursor = [1, 0]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,0 in (\\n)"
+buffer = "(\n)"
+cursor = [1, 0]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,0 in (\\n)"
+buffer = "(\n)"
+cursor = [1, 0]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 2,0 in (\\n)"
+buffer = "(\n)"
+cursor = [2, 0]
+keys = "di("
+
+[[case]]
+name = "ya( at 2,0 in (\\n)"
+buffer = "(\n)"
+cursor = [2, 0]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 2,0 in (\\n)"
+buffer = "(\n)"
+cursor = [2, 0]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 2,0 in (\\n)"
+buffer = "(\n)"
+cursor = [2, 0]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 2,0 in (\\n)"
+buffer = "(\n)"
+cursor = [2, 0]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 0]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 0]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 0]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 0]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 0]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 1]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 1]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 1]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 1]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 1]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 2,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 0]
+keys = "di("
+
+[[case]]
+name = "ya( at 2,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 0]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 2,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 0]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 2,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 0]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 2,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 0]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 2,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 1]
+keys = "di("
+
+[[case]]
+name = "ya( at 2,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 1]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 2,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 1]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 2,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 1]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 2,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 1]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 3,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [3, 0]
+keys = "di("
+
+[[case]]
+name = "ya( at 3,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [3, 0]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 3,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [3, 0]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 3,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [3, 0]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 3,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [3, 0]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [1, 0]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [1, 0]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [1, 0]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [1, 0]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [1, 0]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 2,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [2, 0]
+keys = "di("
+
+[[case]]
+name = "ya( at 2,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [2, 0]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 2,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [2, 0]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 2,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [2, 0]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 2,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [2, 0]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 3,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [3, 0]
+keys = "di("
+
+[[case]]
+name = "ya( at 3,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [3, 0]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 3,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [3, 0]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 3,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [3, 0]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 3,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [3, 0]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 4,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [4, 0]
+keys = "di("
+
+[[case]]
+name = "ya( at 4,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [4, 0]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 4,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [4, 0]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 4,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [4, 0]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 4,0 in (\\n \\n \\n)"
+buffer = "(\n \n \n)"
+cursor = [4, 0]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,0 in x(\\n a\\n b)y"
+buffer = "x(\n a\n b)y"
+cursor = [1, 0]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,0 in x(\\n a\\n b)y"
+buffer = "x(\n a\n b)y"
+cursor = [1, 0]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,0 in x(\\n a\\n b)y"
+buffer = "x(\n a\n b)y"
+cursor = [1, 0]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,0 in x(\\n a\\n b)y"
+buffer = "x(\n a\n b)y"
+cursor = [1, 0]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,0 in x(\\n a\\n b)y"
+buffer = "x(\n a\n b)y"
+cursor = [1, 0]
+keys = "cibX<Esc>"
+
+[[case]]
+name = "di( at 1,1 in x(\\n a\\n b)y"
+buffer = "x(\n a\n b)y"
+cursor = [1, 1]
+keys = "di("
+
+[[case]]
+name = "ya( at 1,1 in x(\\n a\\n b)y"
+buffer = "x(\n a\n b)y"
+cursor = [1, 1]
+keys = "ya("
+
+[[case]]
+name = "d2i( at 1,1 in x(\\n a\\n b)y"
+buffer = "x(\n a\n b)y"
+cursor = [1, 1]
+keys = "d2i("
+
+[[case]]
+name = "y2a) at 1,1 in x(\\n a\\n b)y"
+buffer = "x(\n a\n b)y"
+cursor = [1, 1]
+keys = "y2a)"
+
+[[case]]
+name = "cibX<Esc> at 1,1 in x(\\n a\\n b)y"
+buffer = "x(\n a\n b)y"
+cursor = [1, 1]
+keys = "cibX<Esc>"

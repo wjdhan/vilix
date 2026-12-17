@@ -1,0 +1,83 @@
+# Conformance matrix, family `tabs`: the entries owned by ticket 25.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-<Tab>'
+tag = 'CTRL-<Tab>'
+description = 'same as `g<Tab>` : go to last accessed tab page'
+ticket = 25
+status = "supported"
+cases = ['tabs/navigation.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<C-Tab>'
+tag = '<C-Tab>'
+description = 'same as "g<Tab>"'
+ticket = 25
+status = "supported"
+cases = ['tabs/navigation.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W T'
+tag = 'CTRL-W_T'
+description = 'move current window to a new tab page'
+ticket = 25
+status = "supported"
+cases = ['tabs/navigation.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W g t'
+tag = 'CTRL-W_gt'
+description = 'same as `gt`: go to next tab page'
+ticket = 25
+status = "supported"
+cases = ['tabs/navigation.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W g T'
+tag = 'CTRL-W_gT'
+description = 'same as `gT`: go to previous tab page'
+ticket = 25
+status = "supported"
+cases = ['tabs/navigation.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W g <Tab>'
+tag = 'CTRL-W_g<Tab>'
+description = 'same as |g<Tab>|: go to last accessed tab page'
+ticket = 25
+status = "supported"
+cases = ['tabs/navigation.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gT'
+tag = 'gT'
+description = 'go to the previous tab page'
+ticket = 25
+status = "supported"
+cases = ['tabs/navigation.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gt'
+tag = 'gt'
+description = 'go to the next tab page'
+ticket = 25
+status = "supported"
+cases = ['tabs/navigation.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g<Tab>'
+tag = 'g<Tab>'
+description = 'go to last accessed tab page'
+ticket = 25
+status = "supported"
+cases = ['tabs/navigation.toml']

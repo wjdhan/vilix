@@ -1,0 +1,16 @@
+# Insert-mode `CTRL-V <CR>` at the end of a line (ticket 91, item 4): the
+# carriage return is a character of the line, before its line break.
+
+[defaults]
+buffer = "abc def\nnext\nlast\n"
+
+[[product]]
+name = '{enter}{lit}{key}{then}'
+keys = '{enter}{lit}{key}{then}'
+axes = [
+  [{ enter = 'A' }, { enter = 'o' }],
+  [{ lit = '<C-v>' }, { lit = '<C-q>' }],
+  [{ key = '<CR>' }, { key = '<C-m>' }],
+  [{ then = '' }, { then = 'x<Esc>' }, { then = '<Esc>j.' }, { then = '<Esc>u' }],
+]
+

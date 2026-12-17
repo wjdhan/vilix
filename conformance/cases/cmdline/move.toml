@@ -1,0 +1,334 @@
+# Moving the cursor in a command line: CTRL-B, CTRL-E, <Home>, <End>,
+# <Left>, <Right>, <S-Left>, <S-Right>, <C-Left>, <C-Right>.
+#
+# A command line itself is not in a Golden. Each case types a character
+# where the cursor went and runs the line: the text of the buffer and the
+# registers `:` and `/` show where that was.
+
+[defaults]
+buffer = """
+one two three four
+five six seven
+"""
+
+# --- CTRL-B and <Home> -------------------------------------------------------
+
+[[case]]
+name = 'CTRL-B goes to the begin of the command line'
+keys = ':/one/X/<C-b>s<CR>'
+
+[[case]]
+name = 'CTRL-B at the begin stays'
+keys = ':<C-b><C-b>s/one/X/<CR>'
+
+[[case]]
+name = 'CTRL-B twice'
+keys = ':/one/X/<C-b><C-b>s<CR>'
+
+[[case]]
+name = 'CTRL-B in a search'
+keys = '/wo<C-b>t<CR>'
+
+[[case]]
+name = 'CTRL-B in a backward search'
+cursor = [2, 0]
+keys = '?wo<C-b>t<CR>'
+
+[[case]]
+name = 'Home goes to the begin of the command line'
+keys = ':/one/X/<Home>s<CR>'
+
+[[case]]
+name = 'Home at the begin stays'
+keys = ':<Home>s/one/X/<CR>'
+
+[[case]]
+name = 'Home in a search'
+keys = '/ix<Home>s<CR>'
+
+[[case]]
+name = 'Home after wide characters'
+keys = ':/one/한글 好/<Home>s<CR>'
+
+# --- CTRL-E and <End> --------------------------------------------------------
+
+[[case]]
+name = 'CTRL-E goes to the end of the command line'
+keys = ':/one/X<C-b>s<C-e>/<CR>'
+
+[[case]]
+name = 'CTRL-E at the end stays'
+keys = ':s/one/X<C-e><C-e>/<CR>'
+
+[[case]]
+name = 'CTRL-E on an empty command line'
+keys = ':<C-e>s/one/X/<CR>'
+
+[[case]]
+name = 'CTRL-E in a search'
+keys = '/hre<C-b>t<C-e>e<CR>'
+
+[[case]]
+name = 'End goes to the end of the command line'
+keys = ':/one/X<Home>s<End>/<CR>'
+
+[[case]]
+name = 'End at the end stays'
+keys = ':s/one/X<End><End>/<CR>'
+
+[[case]]
+name = 'End in a backward search'
+cursor = [2, 0]
+keys = '?hre<Home>t<End>e<CR>'
+
+[[case]]
+name = 'End after wide characters'
+keys = ':/one/한글 好<Home>s<End>/<CR>'
+
+# --- <Left> ------------------------------------------------------------------
+
+[[case]]
+name = 'Left'
+keys = ':s/one/ac/<Left><Left>b<CR>'
+
+[[case]]
+name = 'Left three times'
+keys = ':s/one/bcd/<Left><Left><Left><Left>a<CR>'
+
+[[case]]
+name = 'Left at the begin stays'
+keys = ':/one/X/<Left><Left><Left><Left><Left><Left><Left><Left><Left><Left>s<CR>'
+
+[[case]]
+name = 'Left on an empty command line'
+keys = ':<Left>s/one/X/<CR>'
+
+[[case]]
+name = 'Left over a wide character'
+keys = ':s/one/한글/<Left><Left>X<CR>'
+
+[[case]]
+name = 'Left over a character with a combining mark'
+keys = ':s/one/é́x/<Left><Left><Left>X<CR>'
+
+[[case]]
+name = 'Left over an emoji sequence'
+keys = ':s/one/a👨‍👩‍👧b/<Left><Left><Left>X<CR>'
+
+[[case]]
+name = 'Left in a search'
+keys = '/tre<Left><Left>h<CR>'
+
+# --- <Right> -----------------------------------------------------------------
+
+[[case]]
+name = 'Right'
+keys = ':sone/X/<C-b><Right>/<CR>'
+
+[[case]]
+name = 'Right three times'
+keys = ':s/ne/X/<C-b><Right><Right>o<CR>'
+
+[[case]]
+name = 'Right at the end stays'
+keys = ':s/one/X<Right><Right>/<CR>'
+
+[[case]]
+name = 'Right on an empty command line'
+keys = ':<Right>s/one/X/<CR>'
+
+[[case]]
+name = 'Right over a wide character'
+keys = ':s/one/한글/<C-b><Right><Right><Right><Right><Right><Right><Right>X<CR>'
+
+[[case]]
+name = 'Right over a character with a combining mark'
+keys = ':s/one/é́x/<C-b><Right><Right><Right><Right><Right><Right><Right>X<CR>'
+
+[[case]]
+name = 'Right over an emoji sequence'
+keys = ':s/one/a👨‍👩‍👧b/<C-b><Right><Right><Right><Right><Right><Right><Right><Right>X<CR>'
+
+[[case]]
+name = 'Right in a search'
+keys = '/tree<C-b><Right>h<CR>'
+
+# --- <S-Left> and <C-Left> ---------------------------------------------------
+
+[[case]]
+name = 'S-Left goes one WORD left'
+keys = ':s/one/a b.c d/<S-Left>X<CR>'
+
+[[case]]
+name = 'S-Left twice'
+keys = ':s/one/a b.c d/<S-Left><S-Left>X<CR>'
+
+[[case]]
+name = 'S-Left three times'
+keys = ':/one/a b.c d/<S-Left><S-Left><S-Left>s<CR>'
+
+[[case]]
+name = 'S-Left at the begin stays'
+keys = ':/one/X/<S-Left><S-Left>s<CR>'
+
+[[case]]
+name = 'S-Left on an empty command line'
+keys = ':<S-Left>s/one/X/<CR>'
+
+[[case]]
+name = 'S-Left from inside a WORD'
+keys = ':s/one/a bcd e/<Left><Left><Left><Left><S-Left>X<CR>'
+
+[[case]]
+name = 'S-Left from the second character of a WORD'
+keys = ':s/one/a bcd e/<Left><Left><Left><Left><Left><S-Left>X<CR>'
+
+[[case]]
+name = 'S-Left from the begin of a WORD'
+keys = ':/one/a bcd e/<Left><Left><Left><Left><Left><Left><S-Left>s<CR>'
+
+[[case]]
+name = 'S-Left from the blank after a WORD'
+keys = ':/one/ab cd e/<Left><Left><Left><Left><Left><Left><S-Left>s<CR>'
+
+[[case]]
+name = 'S-Left from the first of several blanks'
+keys = ':/one/ab   cd/<Left><Left><Left><Left><Left><Left><S-Left>s<CR>'
+
+[[case]]
+name = 'S-Left from the second of several blanks'
+keys = ':/one/ab   cd/<Left><Left><Left><Left><Left><S-Left>s<CR>'
+
+[[case]]
+name = 'S-Left from the begin of a WORD after several blanks'
+keys = ':s/one/ab   cd/<Left><Left><Left><S-Left>X<CR>'
+
+[[case]]
+name = 'S-Left from the begin of a WORD after several blanks, twice'
+keys = ':s/one/ab   cd/<Left><Left><Left><S-Left><S-Left>X<CR>'
+
+[[case]]
+name = 'S-Left from the begin of a WORD after several blanks, three times'
+keys = ':/one/ab   cd/<Left><Left><Left><S-Left><S-Left><S-Left>s<CR>'
+
+[[case]]
+name = 'S-Left over several blanks'
+keys = ':s/one/a   b   /<S-Left>X<CR>'
+
+[[case]]
+name = 'S-Left from blanks after a WORD'
+keys = ':s/one/a   b   c/<Left><Left><Left><S-Left>X<CR>'
+
+[[case]]
+name = 'S-Left: a tab is of the WORD'
+keys = ':s/one/a b<C-v><Tab>c<C-v><Tab>d/<S-Left>X<CR>'
+
+[[case]]
+name = 'S-Left over wide characters'
+keys = ':s/one/한글 好好 x/<S-Left><S-Left>X<CR>'
+
+[[case]]
+name = 'S-Left in a search'
+keys = '/ne two<S-Left><S-Left>o<CR>'
+
+[[case]]
+name = 'C-Left goes one WORD left'
+keys = ':s/one/a b.c d/<C-Left>X<CR>'
+
+[[case]]
+name = 'C-Left twice'
+keys = ':s/one/a b.c d/<C-Left><C-Left>X<CR>'
+
+[[case]]
+name = 'C-Left at the begin stays'
+keys = ':/one/X/<C-Left><C-Left>s<CR>'
+
+[[case]]
+name = 'C-Left over several blanks'
+keys = ':s/one/a   b   /<C-Left>X<CR>'
+
+# --- <S-Right> and <C-Right> -------------------------------------------------
+
+[[case]]
+name = 'S-Right goes one WORD right'
+keys = ':s/one/a b.c d/<C-b><S-Right>X<CR>'
+
+[[case]]
+name = 'S-Right twice'
+keys = ':s/one/a b.c d/<C-b><S-Right><S-Right>X<CR>'
+
+[[case]]
+name = 'S-Right three times'
+keys = ':s/one/a b.c d<C-b><S-Right><S-Right><S-Right>/<CR>'
+
+[[case]]
+name = 'S-Right at the end stays'
+keys = ':s/one/X<S-Right><S-Right>/<CR>'
+
+[[case]]
+name = 'S-Right on an empty command line'
+keys = ':<S-Right>s/one/X/<CR>'
+
+[[case]]
+name = 'S-Right to the end from the last WORD'
+keys = ':s/one/a b<C-b><S-Right><S-Right>/<CR>'
+
+[[case]]
+name = 'S-Right from inside a WORD'
+keys = ':s/one/a bcd e/<C-b><S-Right><Right><S-Right>X<CR>'
+
+[[case]]
+name = 'S-Right over several blanks'
+keys = ':s/one/a   b   c/<C-b><S-Right><S-Right>X<CR>'
+
+[[case]]
+name = 'S-Right from the first of several blanks, twice'
+keys = ':s/one/a   b   c/<C-b><S-Right><S-Right><S-Right>X<CR>'
+
+[[case]]
+name = 'S-Right from the first of several blanks, three times'
+keys = ':s/one/a   b   c/<C-b><S-Right><S-Right><S-Right><S-Right>X<CR>'
+
+[[case]]
+name = 'S-Right from the first of several blanks, four times'
+keys = ':s/one/a   b   c/<C-b><S-Right><S-Right><S-Right><S-Right><S-Right>X<CR>'
+
+[[case]]
+name = 'S-Right from the blank in front of a WORD'
+keys = ':s/one/a bcd e/<C-b><S-Right><S-Right>X<CR>'
+
+[[case]]
+name = 'S-Right from the end of a WORD'
+keys = ':s/one/a bcd e<C-b><S-Right><S-Right><S-Right>/<CR>'
+
+[[case]]
+name = 'S-Right with blanks at the end'
+keys = ':s/one/a b   <C-b><S-Right><S-Right>/<CR>'
+
+[[case]]
+name = 'S-Right: a tab is of the WORD'
+keys = ':s/one/a b<C-v><Tab>c<C-v><Tab>d e/<C-b><S-Right><S-Right>X<CR>'
+
+[[case]]
+name = 'S-Right over wide characters'
+keys = ':s/one/한글 好好 x/<C-b><S-Right><S-Right>X<CR>'
+
+[[case]]
+name = 'S-Right in a search'
+keys = '/tw thre<C-b><S-Right>o<CR>'
+
+[[case]]
+name = 'C-Right goes one WORD right'
+keys = ':s/one/a b.c d/<C-b><C-Right>X<CR>'
+
+[[case]]
+name = 'C-Right twice'
+keys = ':s/one/a b.c d/<C-b><C-Right><C-Right>X<CR>'
+
+[[case]]
+name = 'C-Right at the end stays'
+keys = ':s/one/X<C-Right><C-Right>/<CR>'
+
+[[case]]
+name = 'C-Right over several blanks'
+keys = ':s/one/a   b   c/<C-b><C-Right><C-Right>X<CR>'

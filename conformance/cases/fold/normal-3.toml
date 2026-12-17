@@ -1,0 +1,2783 @@
+# `:normal` with a range at closed folds.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = 'F: 2G:.,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 2G:.,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 2G:.,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 2G:.,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 2G:.,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+1normal >><CR>'
+
+[[case]]
+name = 'F: 2G:.,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 2G:.,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+1normal P<CR>'
+
+[[case]]
+name = 'F: 2G:.,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 2G:.,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 2G:.,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+1normal D<CR>'
+
+[[case]]
+name = 'F: 2G:.,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 2G:.,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal x<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal J<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal >><CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal P<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal D<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 2G:-1,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:-1,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal x<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal dd<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal Ax<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal J<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal jx<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal zo<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal yyp<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal kx<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal ddp<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal >><CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal zc<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal P<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal ww<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal D<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal 2x<CR>'
+
+[[case]]
+name = 'F: 2G:.,+2normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR2G:.,+2normal rX<CR>'
+
+[[case]]
+name = 'F: 3G:normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal x<CR>'
+
+[[case]]
+name = 'F: 3G:normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal dd<CR>'
+
+[[case]]
+name = 'F: 3G:normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal Ax<CR>'
+
+[[case]]
+name = 'F: 3G:normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal J<CR>'
+
+[[case]]
+name = 'F: 3G:normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal jx<CR>'
+
+[[case]]
+name = 'F: 3G:normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal zo<CR>'
+
+[[case]]
+name = 'F: 3G:normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal yyp<CR>'
+
+[[case]]
+name = 'F: 3G:normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal kx<CR>'
+
+[[case]]
+name = 'F: 3G:normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal ddp<CR>'
+
+[[case]]
+name = 'F: 3G:normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal >><CR>'
+
+[[case]]
+name = 'F: 3G:normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal zc<CR>'
+
+[[case]]
+name = 'F: 3G:normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal P<CR>'
+
+[[case]]
+name = 'F: 3G:normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 3G:normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal ww<CR>'
+
+[[case]]
+name = 'F: 3G:normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal D<CR>'
+
+[[case]]
+name = 'F: 3G:normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal 2x<CR>'
+
+[[case]]
+name = 'F: 3G:normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:normal rX<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal x<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal J<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal >><CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal P<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal D<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 3G:.,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal x<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal J<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal >><CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal P<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal D<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 3G:-1,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:-1,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal x<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal dd<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal Ax<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal J<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal jx<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal zo<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal yyp<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal kx<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal ddp<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal >><CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal zc<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal P<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal ww<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal D<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal 2x<CR>'
+
+[[case]]
+name = 'F: 3G:.,+2normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR3G:.,+2normal rX<CR>'
+
+[[case]]
+name = 'F: 4G:normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal x<CR>'
+
+[[case]]
+name = 'F: 4G:normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal dd<CR>'
+
+[[case]]
+name = 'F: 4G:normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal Ax<CR>'
+
+[[case]]
+name = 'F: 4G:normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal J<CR>'
+
+[[case]]
+name = 'F: 4G:normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal jx<CR>'
+
+[[case]]
+name = 'F: 4G:normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal zo<CR>'
+
+[[case]]
+name = 'F: 4G:normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal yyp<CR>'
+
+[[case]]
+name = 'F: 4G:normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal kx<CR>'
+
+[[case]]
+name = 'F: 4G:normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal ddp<CR>'
+
+[[case]]
+name = 'F: 4G:normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal >><CR>'
+
+[[case]]
+name = 'F: 4G:normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal zc<CR>'
+
+[[case]]
+name = 'F: 4G:normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal P<CR>'
+
+[[case]]
+name = 'F: 4G:normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 4G:normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal ww<CR>'
+
+[[case]]
+name = 'F: 4G:normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal D<CR>'
+
+[[case]]
+name = 'F: 4G:normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal 2x<CR>'
+
+[[case]]
+name = 'F: 4G:normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:normal rX<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal x<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal J<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal >><CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal P<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal D<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 4G:.,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal x<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal J<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal >><CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal P<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal D<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 4G:-1,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:-1,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal x<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal dd<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal Ax<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal J<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal jx<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal zo<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal yyp<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal kx<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal ddp<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal >><CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal zc<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal P<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal ww<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal D<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal 2x<CR>'
+
+[[case]]
+name = 'F: 4G:.,+2normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR4G:.,+2normal rX<CR>'
+
+[[case]]
+name = 'F: 5G:normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal x<CR>'
+
+[[case]]
+name = 'F: 5G:normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal dd<CR>'
+
+[[case]]
+name = 'F: 5G:normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal Ax<CR>'
+
+[[case]]
+name = 'F: 5G:normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal J<CR>'
+
+[[case]]
+name = 'F: 5G:normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal jx<CR>'
+
+[[case]]
+name = 'F: 5G:normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal zo<CR>'
+
+[[case]]
+name = 'F: 5G:normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal yyp<CR>'
+
+[[case]]
+name = 'F: 5G:normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal kx<CR>'
+
+[[case]]
+name = 'F: 5G:normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal ddp<CR>'
+
+[[case]]
+name = 'F: 5G:normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal >><CR>'
+
+[[case]]
+name = 'F: 5G:normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal zc<CR>'
+
+[[case]]
+name = 'F: 5G:normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal P<CR>'
+
+[[case]]
+name = 'F: 5G:normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 5G:normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal ww<CR>'
+
+[[case]]
+name = 'F: 5G:normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal D<CR>'
+
+[[case]]
+name = 'F: 5G:normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal 2x<CR>'
+
+[[case]]
+name = 'F: 5G:normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:normal rX<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal x<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal J<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal >><CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal P<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal D<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 5G:.,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal x<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal J<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal >><CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal P<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal D<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 5G:-1,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:-1,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal x<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal dd<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal Ax<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal J<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal jx<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal zo<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal yyp<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal kx<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal ddp<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal >><CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal zc<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal P<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal ww<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal D<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal 2x<CR>'
+
+[[case]]
+name = 'F: 5G:.,+2normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR5G:.,+2normal rX<CR>'
+
+[[case]]
+name = 'F: 6G:normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal x<CR>'
+
+[[case]]
+name = 'F: 6G:normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal dd<CR>'
+
+[[case]]
+name = 'F: 6G:normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal Ax<CR>'
+
+[[case]]
+name = 'F: 6G:normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal J<CR>'
+
+[[case]]
+name = 'F: 6G:normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal jx<CR>'
+
+[[case]]
+name = 'F: 6G:normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal zo<CR>'
+
+[[case]]
+name = 'F: 6G:normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal yyp<CR>'
+
+[[case]]
+name = 'F: 6G:normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal kx<CR>'
+
+[[case]]
+name = 'F: 6G:normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal ddp<CR>'
+
+[[case]]
+name = 'F: 6G:normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal >><CR>'
+
+[[case]]
+name = 'F: 6G:normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal zc<CR>'
+
+[[case]]
+name = 'F: 6G:normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal P<CR>'
+
+[[case]]
+name = 'F: 6G:normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 6G:normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal ww<CR>'
+
+[[case]]
+name = 'F: 6G:normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal D<CR>'
+
+[[case]]
+name = 'F: 6G:normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal 2x<CR>'
+
+[[case]]
+name = 'F: 6G:normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:normal rX<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal x<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal J<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal >><CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal P<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal D<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 6G:.,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal x<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal J<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal >><CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal P<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal D<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 6G:-1,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:-1,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal x<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal dd<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal Ax<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal J<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal jx<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal zo<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal yyp<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal kx<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal ddp<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal >><CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal zc<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal P<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal ww<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal D<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal 2x<CR>'
+
+[[case]]
+name = 'F: 6G:.,+2normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR6G:.,+2normal rX<CR>'
+
+[[case]]
+name = 'F: 7G:normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal x<CR>'
+
+[[case]]
+name = 'F: 7G:normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal dd<CR>'
+
+[[case]]
+name = 'F: 7G:normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal Ax<CR>'
+
+[[case]]
+name = 'F: 7G:normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal J<CR>'
+
+[[case]]
+name = 'F: 7G:normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal jx<CR>'
+
+[[case]]
+name = 'F: 7G:normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal zo<CR>'
+
+[[case]]
+name = 'F: 7G:normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal yyp<CR>'
+
+[[case]]
+name = 'F: 7G:normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal kx<CR>'
+
+[[case]]
+name = 'F: 7G:normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal ddp<CR>'
+
+[[case]]
+name = 'F: 7G:normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal >><CR>'
+
+[[case]]
+name = 'F: 7G:normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal zc<CR>'
+
+[[case]]
+name = 'F: 7G:normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal P<CR>'
+
+[[case]]
+name = 'F: 7G:normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 7G:normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal ww<CR>'
+
+[[case]]
+name = 'F: 7G:normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal D<CR>'
+
+[[case]]
+name = 'F: 7G:normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal 2x<CR>'
+
+[[case]]
+name = 'F: 7G:normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:normal rX<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal x<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal J<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal >><CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal P<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal D<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 7G:.,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal x<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal J<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal >><CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal P<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal D<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 7G:-1,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:-1,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal x<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal dd<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal Ax<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal J<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal jx<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal zo<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal yyp<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal kx<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal ddp<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal >><CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal zc<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal P<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal ww<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal D<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal 2x<CR>'
+
+[[case]]
+name = 'F: 7G:.,+2normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR7G:.,+2normal rX<CR>'
+
+[[case]]
+name = 'F: 8G:normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal x<CR>'
+
+[[case]]
+name = 'F: 8G:normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal dd<CR>'
+
+[[case]]
+name = 'F: 8G:normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal Ax<CR>'
+
+[[case]]
+name = 'F: 8G:normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal J<CR>'
+
+[[case]]
+name = 'F: 8G:normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal jx<CR>'
+
+[[case]]
+name = 'F: 8G:normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal zo<CR>'
+
+[[case]]
+name = 'F: 8G:normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal yyp<CR>'
+
+[[case]]
+name = 'F: 8G:normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal kx<CR>'
+
+[[case]]
+name = 'F: 8G:normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal ddp<CR>'
+
+[[case]]
+name = 'F: 8G:normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal >><CR>'
+
+[[case]]
+name = 'F: 8G:normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal zc<CR>'
+
+[[case]]
+name = 'F: 8G:normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal P<CR>'
+
+[[case]]
+name = 'F: 8G:normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 8G:normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal ww<CR>'
+
+[[case]]
+name = 'F: 8G:normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal D<CR>'
+
+[[case]]
+name = 'F: 8G:normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal 2x<CR>'
+
+[[case]]
+name = 'F: 8G:normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:normal rX<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal x<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal J<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal >><CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal P<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal D<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 8G:.,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal x<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal J<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal >><CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal P<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal D<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 8G:-1,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:-1,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal x<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal dd<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal Ax<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal J<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal jx<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal zo<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal yyp<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal kx<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal ddp<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal >><CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal zc<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal P<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal ww<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal D<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal 2x<CR>'
+
+[[case]]
+name = 'F: 8G:.,+2normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR8G:.,+2normal rX<CR>'
+
+[[case]]
+name = 'F: 9G:normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal x<CR>'
+
+[[case]]
+name = 'F: 9G:normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal dd<CR>'
+
+[[case]]
+name = 'F: 9G:normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal Ax<CR>'
+
+[[case]]
+name = 'F: 9G:normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal J<CR>'
+
+[[case]]
+name = 'F: 9G:normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal jx<CR>'
+
+[[case]]
+name = 'F: 9G:normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal zo<CR>'
+
+[[case]]
+name = 'F: 9G:normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal yyp<CR>'
+
+[[case]]
+name = 'F: 9G:normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal kx<CR>'
+
+[[case]]
+name = 'F: 9G:normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal ddp<CR>'
+
+[[case]]
+name = 'F: 9G:normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal >><CR>'
+
+[[case]]
+name = 'F: 9G:normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal zc<CR>'
+
+[[case]]
+name = 'F: 9G:normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal P<CR>'
+
+[[case]]
+name = 'F: 9G:normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 9G:normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal ww<CR>'
+
+[[case]]
+name = 'F: 9G:normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal D<CR>'
+
+[[case]]
+name = 'F: 9G:normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal 2x<CR>'
+
+[[case]]
+name = 'F: 9G:normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:normal rX<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal x<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal J<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal >><CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal P<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal D<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 9G:.,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal x<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal J<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal >><CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal P<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal D<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 9G:-1,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:-1,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal x<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal dd<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal Ax<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal J<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal jx<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal zo<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal yyp<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal kx<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal ddp<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal >><CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal zc<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal P<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal ww<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal D<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal 2x<CR>'
+
+[[case]]
+name = 'F: 9G:.,+2normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR9G:.,+2normal rX<CR>'
+
+[[case]]
+name = 'F: 10G:normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal x<CR>'
+
+[[case]]
+name = 'F: 10G:normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal dd<CR>'
+
+[[case]]
+name = 'F: 10G:normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal Ax<CR>'
+
+[[case]]
+name = 'F: 10G:normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal J<CR>'
+
+[[case]]
+name = 'F: 10G:normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal jx<CR>'
+
+[[case]]
+name = 'F: 10G:normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal zo<CR>'
+
+[[case]]
+name = 'F: 10G:normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal yyp<CR>'
+
+[[case]]
+name = 'F: 10G:normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal kx<CR>'
+
+[[case]]
+name = 'F: 10G:normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal ddp<CR>'
+
+[[case]]
+name = 'F: 10G:normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal >><CR>'
+
+[[case]]
+name = 'F: 10G:normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal zc<CR>'
+
+[[case]]
+name = 'F: 10G:normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal P<CR>'
+
+[[case]]
+name = 'F: 10G:normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 10G:normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal ww<CR>'
+
+[[case]]
+name = 'F: 10G:normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal D<CR>'
+
+[[case]]
+name = 'F: 10G:normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal 2x<CR>'
+
+[[case]]
+name = 'F: 10G:normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:normal rX<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal x<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal J<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal >><CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal P<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal D<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 10G:.,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal x<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal dd<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal Ax<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal J<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal jx<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal zo<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal yyp<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal kx<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal ddp<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal >><CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal zc<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal P<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal ww<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal D<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal 2x<CR>'
+
+[[case]]
+name = 'F: 10G:-1,+1normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:-1,+1normal rX<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal x<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal dd<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal Ax<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal J<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal jx<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal zo<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal yyp<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal kx<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal ddp<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal >><CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal zc<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal P<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal ww<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal D<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal 2x<CR>'
+
+[[case]]
+name = 'F: 10G:.,+2normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G:.,+2normal rX<CR>'
+
+[[case]]
+name = 'F: :%normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal x<CR>'
+
+[[case]]
+name = 'F: :%normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal dd<CR>'
+
+[[case]]
+name = 'F: :%normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal Ax<CR>'
+
+[[case]]
+name = 'F: :%normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal J<CR>'
+
+[[case]]
+name = 'F: :%normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal jx<CR>'
+
+[[case]]
+name = 'F: :%normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal zo<CR>'
+
+[[case]]
+name = 'F: :%normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal yyp<CR>'
+
+[[case]]
+name = 'F: :%normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal kx<CR>'
+
+[[case]]
+name = 'F: :%normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal ddp<CR>'
+
+[[case]]
+name = 'F: :%normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal >><CR>'
+
+[[case]]
+name = 'F: :%normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal zc<CR>'
+
+[[case]]
+name = 'F: :%normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal P<CR>'
+
+[[case]]
+name = 'F: :%normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: :%normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal ww<CR>'
+
+[[case]]
+name = 'F: :%normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal D<CR>'
+
+[[case]]
+name = 'F: :%normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal 2x<CR>'
+
+[[case]]
+name = 'F: :%normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:%normal rX<CR>'
+
+[[case]]
+name = 'F: :3,4normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal x<CR>'
+
+[[case]]
+name = 'F: :3,4normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal dd<CR>'
+
+[[case]]
+name = 'F: :3,4normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal Ax<CR>'
+
+[[case]]
+name = 'F: :3,4normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal J<CR>'
+
+[[case]]
+name = 'F: :3,4normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal jx<CR>'
+
+[[case]]
+name = 'F: :3,4normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal zo<CR>'
+
+[[case]]
+name = 'F: :3,4normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal yyp<CR>'
+
+[[case]]
+name = 'F: :3,4normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal kx<CR>'
+
+[[case]]
+name = 'F: :3,4normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal ddp<CR>'
+
+[[case]]
+name = 'F: :3,4normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal >><CR>'
+
+[[case]]
+name = 'F: :3,4normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal zc<CR>'
+
+[[case]]
+name = 'F: :3,4normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal P<CR>'
+
+[[case]]
+name = 'F: :3,4normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: :3,4normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal ww<CR>'
+
+[[case]]
+name = 'F: :3,4normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal D<CR>'
+
+[[case]]
+name = 'F: :3,4normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal 2x<CR>'
+
+[[case]]
+name = 'F: :3,4normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:3,4normal rX<CR>'
+
+[[case]]
+name = 'F: :4normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal x<CR>'
+
+[[case]]
+name = 'F: :4normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal dd<CR>'
+
+[[case]]
+name = 'F: :4normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal Ax<CR>'
+
+[[case]]
+name = 'F: :4normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal J<CR>'
+
+[[case]]
+name = 'F: :4normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal jx<CR>'
+
+[[case]]
+name = 'F: :4normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal zo<CR>'
+
+[[case]]
+name = 'F: :4normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal yyp<CR>'
+
+[[case]]
+name = 'F: :4normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal kx<CR>'
+
+[[case]]
+name = 'F: :4normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal ddp<CR>'
+
+[[case]]
+name = 'F: :4normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal >><CR>'
+
+[[case]]
+name = 'F: :4normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal zc<CR>'
+
+[[case]]
+name = 'F: :4normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal P<CR>'
+
+[[case]]
+name = 'F: :4normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: :4normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal ww<CR>'
+
+[[case]]
+name = 'F: :4normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal D<CR>'
+
+[[case]]
+name = 'F: :4normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal 2x<CR>'
+
+[[case]]
+name = 'F: :4normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:4normal rX<CR>'
+
+[[case]]
+name = 'F: :2,8normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal x<CR>'
+
+[[case]]
+name = 'F: :2,8normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal dd<CR>'
+
+[[case]]
+name = 'F: :2,8normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal Ax<CR>'
+
+[[case]]
+name = 'F: :2,8normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal J<CR>'
+
+[[case]]
+name = 'F: :2,8normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal jx<CR>'
+
+[[case]]
+name = 'F: :2,8normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal zo<CR>'
+
+[[case]]
+name = 'F: :2,8normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal yyp<CR>'
+
+[[case]]
+name = 'F: :2,8normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal kx<CR>'
+
+[[case]]
+name = 'F: :2,8normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal ddp<CR>'
+
+[[case]]
+name = 'F: :2,8normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal >><CR>'
+
+[[case]]
+name = 'F: :2,8normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal zc<CR>'
+
+[[case]]
+name = 'F: :2,8normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal P<CR>'
+
+[[case]]
+name = 'F: :2,8normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: :2,8normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal ww<CR>'
+
+[[case]]
+name = 'F: :2,8normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal D<CR>'
+
+[[case]]
+name = 'F: :2,8normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal 2x<CR>'
+
+[[case]]
+name = 'F: :2,8normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8normal rX<CR>'
+
+[[case]]
+name = 'F: :5,7normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal x<CR>'
+
+[[case]]
+name = 'F: :5,7normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal dd<CR>'
+
+[[case]]
+name = 'F: :5,7normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal Ax<CR>'
+
+[[case]]
+name = 'F: :5,7normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal J<CR>'
+
+[[case]]
+name = 'F: :5,7normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal jx<CR>'
+
+[[case]]
+name = 'F: :5,7normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal zo<CR>'
+
+[[case]]
+name = 'F: :5,7normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal yyp<CR>'
+
+[[case]]
+name = 'F: :5,7normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal kx<CR>'
+
+[[case]]
+name = 'F: :5,7normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal ddp<CR>'
+
+[[case]]
+name = 'F: :5,7normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal >><CR>'
+
+[[case]]
+name = 'F: :5,7normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal zc<CR>'
+
+[[case]]
+name = 'F: :5,7normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal P<CR>'
+
+[[case]]
+name = 'F: :5,7normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: :5,7normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal ww<CR>'
+
+[[case]]
+name = 'F: :5,7normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal D<CR>'
+
+[[case]]
+name = 'F: :5,7normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal 2x<CR>'
+
+[[case]]
+name = 'F: :5,7normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:5,7normal rX<CR>'
+
+[[case]]
+name = 'F: :8,10normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal x<CR>'
+
+[[case]]
+name = 'F: :8,10normal dd<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal dd<CR>'
+
+[[case]]
+name = 'F: :8,10normal Ax<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal Ax<CR>'
+
+[[case]]
+name = 'F: :8,10normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal J<CR>'
+
+[[case]]
+name = 'F: :8,10normal jx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal jx<CR>'
+
+[[case]]
+name = 'F: :8,10normal zo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal zo<CR>'
+
+[[case]]
+name = 'F: :8,10normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal yyp<CR>'
+
+[[case]]
+name = 'F: :8,10normal kx<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal kx<CR>'
+
+[[case]]
+name = 'F: :8,10normal ddp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal ddp<CR>'
+
+[[case]]
+name = 'F: :8,10normal >><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal >><CR>'
+
+[[case]]
+name = 'F: :8,10normal zc<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal zc<CR>'
+
+[[case]]
+name = 'F: :8,10normal P<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal P<CR>'
+
+[[case]]
+name = 'F: :8,10normal ix<Esc><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal ix<Esc><CR>'
+
+[[case]]
+name = 'F: :8,10normal ww<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal ww<CR>'
+
+[[case]]
+name = 'F: :8,10normal D<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal D<CR>'
+
+[[case]]
+name = 'F: :8,10normal 2x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal 2x<CR>'
+
+[[case]]
+name = 'F: :8,10normal rX<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:8,10normal rX<CR>'

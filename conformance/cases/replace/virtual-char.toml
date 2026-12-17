@@ -1,0 +1,132 @@
+# `gr{char}`: Virtual Replace mode for one character, with a count.
+
+[defaults]
+buffer = """
+one two three
+four
+	tab	bed
+a	b
+"""
+
+[[case]]
+name = 'gr replaces a character'
+keys = 'grx'
+
+[[case]]
+name = 'gr with a count'
+keys = '3grx'
+
+[[case]]
+name = 'gr with a count past the end of the line'
+cursor = [2, 2]
+keys = '3grx'
+
+[[case]]
+name = 'gr with a count to the end of the line'
+cursor = [2, 2]
+keys = '2grx'
+
+[[case]]
+name = 'gr before a tab takes none of it'
+cursor = [3, 0]
+keys = 'grx'
+
+[[case]]
+name = 'gr with a count before a tab'
+cursor = [3, 0]
+keys = '3grx'
+
+[[case]]
+name = 'gr with a count that takes the tab'
+cursor = [3, 0]
+keys = '8grx'
+
+[[case]]
+name = 'gr with a tab takes what it covers'
+keys = 'gr<Tab>'
+
+[[case]]
+name = 'gr with a tab and a count'
+keys = '2gr<Tab>'
+
+[[case]]
+name = 'gr with CR types a carriage return'
+cursor = [1, 4]
+keys = 'gr<CR>'
+
+[[case]]
+name = 'gr with CR and a count'
+cursor = [1, 4]
+keys = '2gr<CR>'
+
+[[case]]
+name = 'the dot command repeats gr'
+keys = '2grxw.'
+
+[[case]]
+name = 'gr on an empty line'
+buffer = "\nnext\n"
+keys = 'grx'
+
+[[case]]
+name = 'gr with a wide character'
+keys = 'gr한'
+
+[[case]]
+name = 'gr on a wide character leaves a blank'
+buffer = "한글 text\n"
+keys = 'grx'
+
+[[case]]
+name = 'gr with a digraph'
+keys = 'gr<C-k>a:'
+
+[[case]]
+name = 'gr with a character by its value'
+keys = 'gr<C-v>065'
+
+[[case]]
+name = 'gr and Esc do nothing'
+keys = 'gr<Esc>'
+
+[[case]]
+name = 'undo after gr'
+keys = '3grxu'
+
+[[case]]
+name = 'gr where modifiable is off'
+keys = 'grx'
+options = { modifiable = false }
+
+[[case]]
+name = 'the dot command repeats gr with a new count'
+keys = '2grxw3.'
+
+[[case]]
+name = 'the dot command repeats gr after undo'
+keys = '2grxuw.'
+
+[[case]]
+name = 'gr after a register name'
+keys = '"a2grx'
+
+[[case]]
+name = 'gr with a count on the last character'
+cursor = [1, 12]
+keys = '3grx'
+
+[[case]]
+name = 'gr with a blank'
+keys = 'gr<Space>'
+
+[[case]]
+name = 'gr with CTRL-V and a tab'
+keys = 'gr<C-v><Tab>'
+
+[[case]]
+name = 'gr with CTRL-V and CR'
+keys = 'gr<C-v><CR>'
+
+[[case]]
+name = 'gr with a digit and a count'
+keys = '2gr5'

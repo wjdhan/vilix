@@ -1,0 +1,8 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"CTRL-^ between typed letters starts a new run at the change mark","input":"184f3af06ade9163","text":"ab\n","cursor":[1,1],"registers":{".":{"text":"ab","type":"charwise"}},"marks":{".":[1,1],"[":[1,0],"]":[1,2],"^":[1,2]}},
+    {"name":"CTRL-^ between letters in a counted insert","input":"2f1abee9625cb728","text":"ababab\n","cursor":[1,5],"registers":{".":{"text":"ab","type":"charwise"}},"marks":{".":[1,4],"[":[1,0],"]":[1,6],"^":[1,6]}},
+    {"name":"CTRL-_ inserts the unit separator between letters","input":"660fe5cbb0675ada","text":"a\u001fb\n","cursor":[1,2],"registers":{".":{"text":"a\u001fb","type":"charwise"}},"marks":{".":[1,2],"[":[1,0],"]":[1,3],"^":[1,3]}}
+  ]
+}

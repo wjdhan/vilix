@@ -1,0 +1,182 @@
+# Conformance matrix, family `registers`: the entries owned by ticket 09.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = '"{register}'
+tag = 'quote'
+description = 'use {register} for next delete, yank or put ({.%#:} only work with put)'
+ticket = 9
+status = "supported"
+cases = ['registers/names.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'C'
+tag = 'C'
+description = 'change from the cursor position to the end of the line, and N-1 more lines [into register x]; synonym for "c$"'
+ticket = 9
+status = "supported"
+cases = ['registers/change.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'D'
+tag = 'D'
+description = 'delete the characters under the cursor until the end of the line and N-1 more lines [into register x]; synonym for "d$"'
+ticket = 9
+status = "supported"
+cases = ['registers/delete.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'P'
+tag = 'P'
+description = 'put the text [from register x] before the cursor N times'
+ticket = 9
+status = "supported"
+cases = ['registers/put.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'S'
+tag = 'S'
+description = 'delete N lines [into register x] and start insert; synonym for "cc".'
+ticket = 9
+status = "supported"
+cases = ['registers/change.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'X'
+tag = 'X'
+description = 'delete N characters before the cursor [into register x]'
+ticket = 9
+status = "supported"
+cases = ['registers/delete.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'c{motion}'
+tag = 'c'
+description = 'delete Nmove text [into register x] and start insert'
+ticket = 9
+status = "supported"
+cases = ['registers/change.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'cc'
+tag = 'cc'
+description = 'delete N lines [into register x] and start insert'
+ticket = 9
+status = "supported"
+cases = ['registers/change.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'p'
+tag = 'p'
+description = 'put the text [from register x] after the cursor N times'
+ticket = 9
+status = "supported"
+cases = ['registers/put.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 's'
+tag = 's'
+description = '(substitute) delete N characters [into register x] and start insert'
+ticket = 9
+status = "supported"
+cases = ['registers/change.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'y{motion}'
+tag = 'y'
+description = 'yank Nmove text [into register x]'
+ticket = 9
+status = "supported"
+cases = ['registers/yank.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'yy'
+tag = 'yy'
+description = 'yank N lines [into register x]'
+ticket = 9
+status = "supported"
+cases = ['registers/yank.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<Del>'
+tag = '<Del>'
+description = 'same as "x"'
+ticket = 9
+status = "supported"
+cases = ['registers/delete.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '[P'
+tag = '[P'
+description = 'same as "[p"'
+ticket = 9
+status = "supported"
+cases = ['registers/put-indent.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '[p'
+tag = '[p'
+description = 'like "P", but adjust indent to current line'
+ticket = 9
+status = "supported"
+cases = ['registers/put-indent.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ']P'
+tag = ']P'
+description = 'same as "[p"'
+ticket = 9
+status = "supported"
+cases = ['registers/put-indent.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ']p'
+tag = ']p'
+description = 'like "p", but adjust indent to current line'
+ticket = 9
+status = "supported"
+cases = ['registers/put-indent.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gP'
+tag = 'gP'
+description = 'put the text [from register x] before the cursor N times, leave the cursor after it'
+ticket = 9
+status = "supported"
+cases = ['registers/put.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gp'
+tag = 'gp'
+description = 'put the text [from register x] after the cursor N times, leave the cursor after it'
+ticket = 9
+status = "supported"
+cases = ['registers/put.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'Y'
+tag = 'Y-default'
+description = 'yank to the end of the line; mapped to "y$"'
+ticket = 9
+status = "supported"
+cases = ['registers/yank.toml']

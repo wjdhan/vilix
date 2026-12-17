@@ -1,0 +1,136 @@
+# A 22-row window, cursor in the text (not at the first nonblank).
+
+[defaults]
+buffer = """
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+"""
+
+[[product]]
+name = 'middle {keys}'
+keys = '{keys}'
+cursor = [40, 5]
+axes = [
+  [{ keys = '<C-d>' }, { keys = '<C-u>' }],
+]
+
+[[product]]
+name = 'count {keys}'
+keys = '2{keys}'
+cursor = [40, 5]
+axes = [
+  [{ keys = '<C-d>' }, { keys = '<C-u>' }],
+]
+
+[[product]]
+name = 'boundary {keys}'
+keys = '{keys}'
+cursor = [1, 0]
+buffer = """
+
+"""
+axes = [
+  [{ keys = '<C-d>' }, { keys = '<C-u>' }],
+]
+
+[[case]]
+name = 'margin: 4<C-d><C-d>'
+keys = '4<C-d><C-d>'
+cursor = [79, 5]
+options = { scrolloff = 3, scroll = 5 }
+
+[[case]]
+name = 'margin: <C-u><C-u>'
+keys = '<C-u><C-u>'
+cursor = [79, 5]
+options = { scrolloff = 3, scroll = 5 }
+
+[[case]]
+name = 'margin: <C-d>'
+keys = '<C-d>'
+cursor = [79, 5]
+options = { scrolloff = 3, scroll = 5 }
+
+[[case]]
+name = 'margin: <C-u>'
+keys = '<C-u>'
+cursor = [79, 5]
+options = { scrolloff = 3, scroll = 5 }

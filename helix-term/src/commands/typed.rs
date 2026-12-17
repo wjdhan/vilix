@@ -1,5 +1,4 @@
 use std::fmt::Write;
-use std::io::BufReader;
 use std::ops::{self, Deref};
 
 use crate::job::Job;
@@ -11,7 +10,7 @@ use helix_core::fuzzy::fuzzy_match;
 use helix_core::indent::MAX_INDENT;
 use helix_core::line_ending;
 use helix_stdx::path::home_dir;
-use helix_view::document::{read_to_string, DEFAULT_LANGUAGE_NAME};
+use helix_view::document::DEFAULT_LANGUAGE_NAME;
 use helix_view::editor::{CloseError, ConfigEvent};
 use helix_view::expansion;
 use serde_json::Value;
@@ -68,75 +67,6 @@ impl CommandCompleter {
     }
 }
 
-fn exit(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    if doc!(cx.editor).is_modified() {
-        write_impl(
-            cx,
-            args.first(),
-            WriteOptions {
-                force: false,
-                auto_format: !args.has_flag(WRITE_NO_FORMAT_FLAG.name),
-                code_actions: !args.has_flag(WRITE_NO_CODE_ACTIONS_FLAG.name),
-            },
-        )?;
-    }
-    cx.block_try_flush_writes()?;
-    quit(cx, Args::default(), event)
-}
-
-fn force_exit(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    if doc!(cx.editor).is_modified() {
-        write_impl(
-            cx,
-            args.first(),
-            WriteOptions {
-                force: true,
-                auto_format: !args.has_flag(WRITE_NO_FORMAT_FLAG.name),
-                code_actions: !args.has_flag(WRITE_NO_CODE_ACTIONS_FLAG.name),
-            },
-        )?;
-    }
-    cx.block_try_flush_writes()?;
-    quit(cx, Args::default(), event)
-}
-
-fn quit(cx: &mut compositor::Context, _args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    log::debug!("quitting...");
-
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    // last view and we have unsaved changes
-    if cx.editor.tree.views().count() == 1 {
-        buffers_remaining_impl(cx.editor)?
-    }
-
-    cx.block_try_flush_writes()?;
-    cx.editor.close(view!(cx.editor).id);
-
-    Ok(())
-}
-
-fn force_quit(cx: &mut compositor::Context, _args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    cx.block_try_flush_writes()?;
-    cx.editor.close(view!(cx.editor).id);
-
-    Ok(())
-}
-
 fn open(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
     if event != PromptEvent::Validate {
         return Ok(());
@@ -165,12 +95,20 @@ fn open_impl(cx: &mut compositor::Context, args: Args, action: Action) -> anyhow
             cx.jobs.callback(callback);
         } else {
             // Otherwise, just open the file
+            // a buffer there is already keeps the cursor it was left with,
+            // unless the argument names a place
+            let known = cx
+                .editor
+                .document_by_path(helix_stdx::path::canonicalize(&path))
+                .is_some();
             let _ = cx.editor.open(&path, action)?;
-            let (view, doc) = current!(cx.editor);
-            let pos = Selection::point(pos_at_coords(doc.text().slice(..), pos, true));
-            doc.set_selection(view.id, pos);
-            // does not affect opening a buffer without pos
-            align_view(doc, view, Align::Center);
+            if !known || pos != helix_core::Position::default() {
+                let (view, doc) = current!(cx.editor);
+                let pos = Selection::point(pos_at_coords(doc.text().slice(..), pos, true));
+                doc.set_selection(view.id, pos);
+                // does not affect opening a buffer without pos
+                align_view(doc, view, Align::Center);
+            }
         }
     }
     Ok(())
@@ -377,7 +315,7 @@ fn buffer_previous(
     Ok(())
 }
 
-fn write_impl(
+pub(crate) fn write_impl(
     cx: &mut compositor::Context,
     path: Option<&str>,
     options: WriteOptions,
@@ -524,38 +462,6 @@ pub struct WriteOptions {
     pub code_actions: bool,
 }
 
-fn write(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    write_impl(
-        cx,
-        args.first(),
-        WriteOptions {
-            force: false,
-            auto_format: !args.has_flag(WRITE_NO_FORMAT_FLAG.name),
-            code_actions: !args.has_flag(WRITE_NO_CODE_ACTIONS_FLAG.name),
-        },
-    )
-}
-
-fn force_write(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    write_impl(
-        cx,
-        args.first(),
-        WriteOptions {
-            force: true,
-            auto_format: !args.has_flag(WRITE_NO_FORMAT_FLAG.name),
-            code_actions: !args.has_flag(WRITE_NO_CODE_ACTIONS_FLAG.name),
-        },
-    )
-}
-
 fn write_buffer_close(
     cx: &mut compositor::Context,
     args: Args,
@@ -598,16 +504,6 @@ fn force_write_buffer_close(
     )?;
 
     buffer_close_by_ids_impl(cx, &[view!(cx.editor).doc], false)
-}
-
-fn new_file(cx: &mut compositor::Context, _args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    cx.editor.new_file(Action::Replace);
-
-    Ok(())
 }
 
 fn format(cx: &mut compositor::Context, _args: Args, event: PromptEvent) -> anyhow::Result<()> {
@@ -739,77 +635,6 @@ fn set_line_ending(
 
     Ok(())
 }
-fn earlier(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    let uk = args.join(" ").parse::<UndoKind>().map_err(|s| anyhow!(s))?;
-
-    let (view, doc) = current!(cx.editor);
-    let success = doc.earlier(view, uk);
-    if !success {
-        cx.editor.set_status("Already at oldest change");
-    }
-
-    Ok(())
-}
-
-fn later(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    let uk = args.join(" ").parse::<UndoKind>().map_err(|s| anyhow!(s))?;
-    let (view, doc) = current!(cx.editor);
-    let success = doc.later(view, uk);
-    if !success {
-        cx.editor.set_status("Already at newest change");
-    }
-
-    Ok(())
-}
-
-fn write_quit(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    write_impl(
-        cx,
-        args.first(),
-        WriteOptions {
-            force: false,
-            auto_format: !args.has_flag(WRITE_NO_FORMAT_FLAG.name),
-            code_actions: !args.has_flag(WRITE_NO_CODE_ACTIONS_FLAG.name),
-        },
-    )?;
-    cx.block_try_flush_writes()?;
-    quit(cx, Args::default(), event)
-}
-
-fn force_write_quit(
-    cx: &mut compositor::Context,
-    args: Args,
-    event: PromptEvent,
-) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    write_impl(
-        cx,
-        args.first(),
-        WriteOptions {
-            force: true,
-            auto_format: !args.has_flag(WRITE_NO_FORMAT_FLAG.name),
-            code_actions: !args.has_flag(WRITE_NO_CODE_ACTIONS_FLAG.name),
-        },
-    )?;
-    cx.block_try_flush_writes()?;
-    force_quit(cx, Args::default(), event)
-}
-
 /// Results in an error if there are modified buffers remaining and sets editor
 /// error, otherwise returns `Ok(())`. If the current document is unmodified,
 /// and there are modified documents, switches focus to one of them.
@@ -847,6 +672,8 @@ pub(super) fn buffers_remaining_impl(editor: &mut Editor) -> anyhow::Result<()> 
 pub struct WriteAllOptions {
     pub force: bool,
     pub write_scratch: bool,
+    /// Buffers that are `readonly` are left out.
+    pub skip_readonly: bool,
     pub auto_format: bool,
     pub code_actions: bool,
 }
@@ -866,7 +693,7 @@ pub fn write_all_impl(
         .into_iter()
         .filter_map(|id| {
             let doc = doc!(cx.editor, &id);
-            if !doc.is_modified() {
+            if !doc.is_modified() || (options.skip_readonly && doc.readonly) {
                 return None;
             }
             if doc.path().is_none() {
@@ -956,115 +783,26 @@ pub fn write_all_impl(
     Ok(())
 }
 
-fn write_all(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    write_all_impl(
-        cx,
-        WriteAllOptions {
-            force: false,
-            write_scratch: true,
-            auto_format: !args.has_flag(WRITE_NO_FORMAT_FLAG.name),
-            code_actions: !args.has_flag(WRITE_NO_CODE_ACTIONS_FLAG.name),
-        },
-    )
-}
-
-fn force_write_all(
-    cx: &mut compositor::Context,
-    args: Args,
-    event: PromptEvent,
-) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    write_all_impl(
-        cx,
-        WriteAllOptions {
-            force: true,
-            write_scratch: true,
-            auto_format: !args.has_flag(WRITE_NO_FORMAT_FLAG.name),
-            code_actions: !args.has_flag(WRITE_NO_CODE_ACTIONS_FLAG.name),
-        },
-    )
-}
-
-fn write_all_quit(
-    cx: &mut compositor::Context,
-    args: Args,
-    event: PromptEvent,
-) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-    write_all_impl(
-        cx,
-        WriteAllOptions {
-            force: false,
-            write_scratch: true,
-            auto_format: !args.has_flag(WRITE_NO_FORMAT_FLAG.name),
-            code_actions: !args.has_flag(WRITE_NO_CODE_ACTIONS_FLAG.name),
-        },
-    )?;
-    quit_all_impl(cx, false)
-}
-
-fn force_write_all_quit(
-    cx: &mut compositor::Context,
-    args: Args,
-    event: PromptEvent,
-) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-    let _ = write_all_impl(
-        cx,
-        WriteAllOptions {
-            force: true,
-            write_scratch: true,
-            auto_format: !args.has_flag(WRITE_NO_FORMAT_FLAG.name),
-            code_actions: !args.has_flag(WRITE_NO_CODE_ACTIONS_FLAG.name),
-        },
-    );
-    quit_all_impl(cx, true)
-}
-
-fn quit_all_impl(cx: &mut compositor::Context, force: bool) -> anyhow::Result<()> {
+pub(crate) fn quit_all_impl(cx: &mut compositor::Context, force: bool) -> anyhow::Result<()> {
     cx.block_try_flush_writes()?;
     if !force {
         buffers_remaining_impl(cx.editor)?;
     }
 
-    // close all views
-    let views: Vec<_> = cx.editor.tree.views().map(|(view, _)| view.id).collect();
+    // close all views, the current one last: it is where the run ends
+    let focus = cx.editor.tree.focus;
+    let mut views: Vec<_> = cx
+        .editor
+        .tree
+        .all_views()
+        .map(|(view, _)| view.id)
+        .collect();
+    views.sort_by_key(|view| *view == focus);
     for view_id in views {
         cx.editor.close(view_id);
     }
 
     Ok(())
-}
-
-fn quit_all(cx: &mut compositor::Context, _args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    quit_all_impl(cx, false)
-}
-
-fn force_quit_all(
-    cx: &mut compositor::Context,
-    _args: Args,
-    event: PromptEvent,
-) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    quit_all_impl(cx, true)
 }
 
 fn cquit(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
@@ -1138,19 +876,6 @@ fn theme(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow
     Ok(())
 }
 
-fn yank_main_selection_to_clipboard(
-    cx: &mut compositor::Context,
-    _args: Args,
-    event: PromptEvent,
-) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    yank_main_selection_to_register(cx.editor, '+');
-    Ok(())
-}
-
 fn yank_joined(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
     if event != PromptEvent::Validate {
         return Ok(());
@@ -1159,10 +884,7 @@ fn yank_joined(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> 
     let doc = doc!(cx.editor);
     let default_sep = Cow::Borrowed(doc.line_ending.as_str());
     let separator = args.first().unwrap_or(&default_sep);
-    let register = cx
-        .editor
-        .selected_register
-        .unwrap_or(cx.editor.config().default_yank_register);
+    let register = cx.editor.selected_register.unwrap_or('"');
     yank_joined_impl(cx.editor, separator, register);
     Ok(())
 }
@@ -1212,32 +934,6 @@ fn yank_joined_to_primary_clipboard(
     Ok(())
 }
 
-fn paste_clipboard_after(
-    cx: &mut compositor::Context,
-    _args: Args,
-    event: PromptEvent,
-) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    paste(cx.editor, '+', Paste::After, 1);
-    Ok(())
-}
-
-fn paste_clipboard_before(
-    cx: &mut compositor::Context,
-    _args: Args,
-    event: PromptEvent,
-) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    paste(cx.editor, '+', Paste::Before, 1);
-    Ok(())
-}
-
 fn paste_primary_clipboard_after(
     cx: &mut compositor::Context,
     _args: Args,
@@ -1261,19 +957,6 @@ fn paste_primary_clipboard_before(
     }
 
     paste(cx.editor, '*', Paste::Before, 1);
-    Ok(())
-}
-
-fn replace_selections_with_clipboard(
-    cx: &mut compositor::Context,
-    _args: Args,
-    event: PromptEvent,
-) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    replace_selections_with_register(cx.editor, '+', 1);
     Ok(())
 }
 
@@ -1332,20 +1015,6 @@ fn apply_directory_change(cx: &mut compositor::Context, dir: &Path) -> anyhow::R
     Ok(())
 }
 
-fn change_current_directory(
-    cx: &mut compositor::Context,
-    args: Args,
-    event: PromptEvent,
-) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    let dir = parse_first_arg_as_dir(&args, cx.editor.get_last_cwd().map(|p| p.to_path_buf()))?;
-
-    apply_directory_change(cx, &dir)
-}
-
 fn show_directory_stack(
     cx: &mut compositor::Context,
     _args: Args,
@@ -1390,7 +1059,8 @@ fn push_directory(
         .dir_stack
         .push_front(helix_stdx::env::current_working_dir());
 
-    change_current_directory(cx, args, event)
+    let dir = parse_first_arg_as_dir(&args, cx.editor.get_last_cwd().map(|p| p.to_path_buf()))?;
+    apply_directory_change(cx, &dir)
 }
 
 fn pop_directory(
@@ -1408,26 +1078,6 @@ fn pop_directory(
         cx.editor.set_error("Stack is empty");
     }
 
-    Ok(())
-}
-
-fn show_current_directory(
-    cx: &mut compositor::Context,
-    _args: Args,
-    event: PromptEvent,
-) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    let cwd = helix_stdx::env::current_working_dir();
-    let message = format!("Current working directory is {}", cwd.display());
-
-    if cwd.exists() {
-        cx.editor.set_status(message);
-    } else {
-        cx.editor.set_error(format!("{} (deleted)", message));
-    }
     Ok(())
 }
 
@@ -1582,7 +1232,7 @@ fn reload(cx: &mut compositor::Context, _args: Args, event: PromptEvent) -> anyh
         return Ok(());
     }
 
-    let scrolloff = cx.editor.config().scrolloff;
+    let scrolloff = cx.editor.options.scrolloff();
     let trust_full = doc_trust_full(cx.editor);
     let (view, doc) = current!(cx.editor);
     doc.reload(view, &cx.editor.diff_providers, trust_full)
@@ -1603,7 +1253,7 @@ fn reload_all(cx: &mut compositor::Context, _args: Args, event: PromptEvent) -> 
         return Ok(());
     }
 
-    let scrolloff = cx.editor.config().scrolloff;
+    let scrolloff = cx.editor.options.scrolloff();
     let view_id = view!(cx.editor).id;
 
     let docs_view_ids: Vec<(DocumentId, Vec<ViewId>)> = cx
@@ -1660,27 +1310,6 @@ fn reload_all(cx: &mut compositor::Context, _args: Args, event: PromptEvent) -> 
 }
 
 /// Update the [`Document`] if it has been modified.
-fn update(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    let (_view, doc) = current!(cx.editor);
-    if doc.is_modified() {
-        write_impl(
-            cx,
-            None,
-            WriteOptions {
-                force: false,
-                auto_format: !args.has_flag(WRITE_NO_FORMAT_FLAG.name),
-                code_actions: !args.has_flag(WRITE_NO_CODE_ACTIONS_FLAG.name),
-            },
-        )
-    } else {
-        Ok(())
-    }
-}
-
 fn lsp_workspace_command(
     cx: &mut compositor::Context,
     args: Args,
@@ -2109,27 +1738,28 @@ fn debug_eval(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> a
         return Ok(());
     }
 
-    if let Some(debugger) = cx.editor.debug_adapters.get_active_client() {
-        let (frame, thread_id) = match (debugger.active_frame, debugger.thread_id) {
-            (Some(frame), Some(thread_id)) => (frame, thread_id),
-            _ => {
-                bail!("Cannot find current stack frame to access variables")
-            }
-        };
+    let Some(debugger) = cx.editor.debug_adapters.get_active_client() else {
+        bail!(super::dap::NOT_RUNNING);
+    };
+    let (frame, thread_id) = match (debugger.active_frame, debugger.thread_id) {
+        (Some(frame), Some(thread_id)) => (frame, thread_id),
+        _ => {
+            bail!("Cannot find current stack frame to access variables")
+        }
+    };
 
-        // TODO: support no frame_id
+    // TODO: support no frame_id
 
-        let Some(frame_id) = debugger
-            .stack_frames
-            .get(&thread_id)
-            .and_then(|frames| frames.get(frame))
-            .map(|frame| frame.id)
-        else {
-            bail!("No stack frame {frame} for thread {thread_id}");
-        };
-        let response = helix_lsp::block_on(debugger.eval(args.join(" "), Some(frame_id)))?;
-        cx.editor.set_status(response.result);
-    }
+    let Some(frame_id) = debugger
+        .stack_frames
+        .get(&thread_id)
+        .and_then(|frames| frames.get(frame))
+        .map(|frame| frame.id)
+    else {
+        bail!("No stack frame {frame} for thread {thread_id}");
+    };
+    let response = helix_lsp::block_on(debugger.eval(args.join(" "), Some(frame_id)))?;
+    cx.editor.set_status(response.result);
     Ok(())
 }
 
@@ -2167,21 +1797,9 @@ fn debug_remote(
     dap_start_impl(cx, name.as_deref(), address, Some(args))
 }
 
-fn tutor(cx: &mut compositor::Context, _args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    let path = helix_loader::runtime_file(Path::new("tutor"));
-    cx.editor.open(&path, Action::Replace)?;
-    // Unset path to prevent accidentally saving to the original tutor file.
-    doc_mut!(cx.editor).set_path(None);
-    Ok(())
-}
-
 fn abort_goto_line_number_preview(cx: &mut compositor::Context) {
     if let Some(last_selection) = cx.editor.last_selection.take() {
-        let scrolloff = cx.editor.config().scrolloff;
+        let scrolloff = cx.editor.options.scrolloff();
 
         let (view, doc) = current!(cx.editor);
         doc.set_selection(view.id, last_selection);
@@ -2190,22 +1808,23 @@ fn abort_goto_line_number_preview(cx: &mut compositor::Context) {
 }
 
 fn update_goto_line_number_preview(cx: &mut compositor::Context, args: Args) -> anyhow::Result<()> {
+    // What is typed after `:goto` may be the rest of another name
+    // (`:goto-next-change`): then nothing is previewed, and no selection is
+    // kept to go back to at the next `:goto`.
+    let line = match args[0].parse::<usize>() {
+        Ok(line) => line,
+        Err(err) => {
+            abort_goto_line_number_preview(cx);
+            return Err(err.into());
+        }
+    };
     cx.editor.last_selection.get_or_insert_with(|| {
         let (view, doc) = current!(cx.editor);
         doc.selection(view.id).clone()
     });
 
-    let scrolloff = cx.editor.config().scrolloff;
-    let line = args[0].parse::<usize>()?;
-    goto_line_without_jumplist(
-        cx.editor,
-        NonZeroUsize::new(line),
-        if cx.editor.mode == Mode::Select {
-            Movement::Extend
-        } else {
-            Movement::Move
-        },
-    );
+    let scrolloff = cx.editor.options.scrolloff();
+    goto_line_without_jumplist(cx.editor, NonZeroUsize::new(line));
 
     let (view, doc) = current!(cx.editor);
     view.ensure_cursor_in_view(doc, scrolloff);
@@ -2226,14 +1845,8 @@ pub(super) fn goto_line_number(
             // is moved to the appropriate location.
             update_goto_line_number_preview(cx, args)?;
 
-            let last_selection = cx
-                .editor
-                .last_selection
-                .take()
-                .expect("update_goto_line_number_preview should always set last_selection");
-
-            let (view, doc) = current!(cx.editor);
-            view.push_jump_to(doc, last_selection);
+            // A bare Ex line address moves the cursor without recording a jump.
+            cx.editor.last_selection = None;
         }
 
         // When a user hits backspace and there are no numbers left,
@@ -2263,8 +1876,101 @@ fn get_option(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> a
     Ok(())
 }
 
+/// `:set`, `:setlocal` and `:setglobal`: the vim options.
+fn set_vim_options_in(
+    cx: &mut compositor::Context,
+    args: Args,
+    event: PromptEvent,
+    scope: helix_view::editor::SetScope,
+) -> anyhow::Result<()> {
+    if event != PromptEvent::Validate {
+        return Ok(());
+    }
+    let line = args.first().unwrap_or_default();
+    match crate::vim::options::set(cx.editor, line, scope) {
+        Ok(Some(shown)) => cx.editor.set_status(shown),
+        Ok(None) => {}
+        // vim's message as it is, without the name of the command before it
+        Err(error) => cx.editor.set_error(error.to_string()),
+    }
+    Ok(())
+}
+
+/// `:setfiletype`: sets the `filetype` option of the buffer, as
+/// `:setlocal filetype=` does. vilix runs no autocommands, so the file type
+/// is never "already set" by one; `FALLBACK` before the name changes nothing.
+fn set_filetype(
+    cx: &mut compositor::Context,
+    args: Args,
+    event: PromptEvent,
+) -> anyhow::Result<()> {
+    if event != PromptEvent::Validate {
+        return Ok(());
+    }
+    let line = args.first().unwrap_or_default().trim();
+    let name = match line.strip_prefix("FALLBACK") {
+        Some(rest) if rest.starts_with([' ', '\t']) => rest.trim_start(),
+        _ => line,
+    };
+    if name.is_empty() {
+        cx.editor.set_error("E471: Argument required");
+        return Ok(());
+    }
+    let scope = helix_view::editor::SetScope::Local;
+    if let Err(error) = crate::vim::options::set(cx.editor, &format!("filetype={name}"), scope) {
+        cx.editor.set_error(error.to_string());
+    }
+    Ok(())
+}
+
+/// `:registers` and `:display`: lists the registers, all that hold something
+/// or those named, each with its type.
+fn show_registers(
+    cx: &mut compositor::Context,
+    args: Args,
+    event: PromptEvent,
+) -> anyhow::Result<()> {
+    if event != PromptEvent::Validate {
+        return Ok(());
+    }
+    let names = args.first().unwrap_or_default();
+    let listing = crate::vim::registers::listing(cx.editor, names);
+    let lines: Vec<(&str, &str)> = listing.lines().skip(1).map(|line| (line, "")).collect();
+    let mut info = helix_view::info::Info::new("Type Name Content", &lines);
+    // a register can hold very long lines
+    info.width = info
+        .width
+        .min(cx.editor.tree.area().width.saturating_sub(4));
+    cx.editor.show_output(info);
+    Ok(())
+}
+
+fn set_vim_options(
+    cx: &mut compositor::Context,
+    args: Args,
+    event: PromptEvent,
+) -> anyhow::Result<()> {
+    set_vim_options_in(cx, args, event, helix_view::editor::SetScope::Both)
+}
+
+fn setlocal_vim_options(
+    cx: &mut compositor::Context,
+    args: Args,
+    event: PromptEvent,
+) -> anyhow::Result<()> {
+    set_vim_options_in(cx, args, event, helix_view::editor::SetScope::Local)
+}
+
+fn setglobal_vim_options(
+    cx: &mut compositor::Context,
+    args: Args,
+    event: PromptEvent,
+) -> anyhow::Result<()> {
+    set_vim_options_in(cx, args, event, helix_view::editor::SetScope::Global)
+}
+
 /// Change config at runtime. Access nested values by dot syntax, for
-/// example to disable smart case search, use `:set search.smart-case false`.
+/// example to enable auto-pairs, use `:set-option auto-pairs true`.
 fn set_option(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
     if event != PromptEvent::Validate {
         return Ok(());
@@ -2283,14 +1989,22 @@ fn set_option(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> a
         // JSON strings require quotes, so we can't .parse() directly
         Value::String(arg.to_string())
     } else {
-        arg.parse().map_err(field_error)?
+        // A word that is no value by itself is a string: `all` for a
+        // setting that is a table by default (`whitespace.render`). What
+        // the setting takes is checked below.
+        arg.parse()
+            .unwrap_or_else(|_| Value::String(arg.to_string()))
     };
-    let config = serde_json::from_value(config).map_err(field_error)?;
+    let mut config: helix_view::editor::Config =
+        serde_json::from_value(config).map_err(field_error)?;
+    // the vim options are no part of what is written out and read back
+    config.options = cx.editor.config().options.clone();
+    config.mappings = cx.editor.config().mappings.clone();
 
     cx.editor
         .config_events
         .0
-        .send(ConfigEvent::Update(config))?;
+        .send(ConfigEvent::Update(Box::new(config)))?;
     Ok(())
 }
 
@@ -2381,13 +2095,15 @@ fn toggle_option(
     };
 
     let status = format!("'{key}' is now set to {value}");
-    let config = serde_json::from_value(config)
+    let mut config: helix_view::editor::Config = serde_json::from_value(config)
         .map_err(|err| anyhow::anyhow!("Failed to parse config: {err}"))?;
+    config.options = cx.editor.config().options.clone();
+    config.mappings = cx.editor.config().mappings.clone();
 
     cx.editor
         .config_events
         .0
-        .send(ConfigEvent::Update(config))?;
+        .send(ConfigEvent::Update(Box::new(config)))?;
     cx.editor.set_status(status);
     Ok(())
 }
@@ -2405,66 +2121,27 @@ fn language(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> any
         return Ok(());
     }
 
-    let doc = doc_mut!(cx.editor);
-
-    let loader = cx.editor.syn_loader.load();
-    if &args[0] == DEFAULT_LANGUAGE_NAME {
-        doc.set_language(None, &loader)
-    } else {
-        doc.set_language_by_language_id(&args[0], &loader)?;
-    }
-    doc.detect_indent_and_line_ending();
-
-    let id = doc.id();
-    cx.editor.refresh_language_servers(id);
-    let doc = doc_mut!(cx.editor);
-    let diagnostics =
-        Editor::doc_diagnostics(&cx.editor.language_servers, &cx.editor.diagnostics, doc);
-    doc.replace_diagnostics(diagnostics, &[], None);
-    Ok(())
+    set_language(cx.editor, &args[0])
 }
 
-fn sort(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
+/// Sets the language of the current buffer, as `:set-language` and
+/// `:set filetype=` do. No name, or the name of plain text, is no language.
+pub(crate) fn set_language(editor: &mut Editor, name: &str) -> anyhow::Result<()> {
+    let doc = doc_mut!(editor);
+
+    let loader = editor.syn_loader.load();
+    if name.is_empty() || name == DEFAULT_LANGUAGE_NAME {
+        doc.set_language(None, &loader)
+    } else {
+        doc.set_language_by_language_id(name, &loader)?;
     }
+    doc.detect_indent_style();
 
-    let scrolloff = cx.editor.config().scrolloff;
-    let (view, doc) = current!(cx.editor);
-    let text = doc.text().slice(..);
-
-    let selection = doc.selection(view.id);
-
-    if selection.len() == 1 {
-        bail!("Sorting requires multiple selections. Hint: split selection first");
-    }
-
-    let mut fragments: Vec<_> = selection
-        .slices(text)
-        .map(|fragment| fragment.chunks().collect())
-        .collect();
-
-    fragments.sort_by(
-        match (args.has_flag("insensitive"), args.has_flag("reverse")) {
-            (true, true) => |a: &Tendril, b: &Tendril| b.to_lowercase().cmp(&a.to_lowercase()),
-            (true, false) => |a: &Tendril, b: &Tendril| a.to_lowercase().cmp(&b.to_lowercase()),
-            (false, true) => |a: &Tendril, b: &Tendril| b.cmp(a),
-            (false, false) => |a: &Tendril, b: &Tendril| a.cmp(b),
-        },
-    );
-
-    let transaction = Transaction::change(
-        doc.text(),
-        selection
-            .into_iter()
-            .zip(fragments)
-            .map(|(s, fragment)| (s.from(), s.to(), Some(fragment))),
-    );
-
-    doc.apply(&transaction, view.id);
-    doc.append_changes_to_history(view);
-    view.ensure_cursor_in_view(doc, scrolloff);
-
+    let id = doc.id();
+    editor.refresh_language_servers(id);
+    let doc = doc_mut!(editor);
+    let diagnostics = Editor::doc_diagnostics(&editor.language_servers, &editor.diagnostics, doc);
+    doc.replace_diagnostics(diagnostics, &[], None);
     Ok(())
 }
 
@@ -2473,18 +2150,27 @@ fn reflow(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyho
         return Ok(());
     }
 
-    let scrolloff = cx.editor.config().scrolloff;
+    let scrolloff = cx.editor.options.scrolloff();
+    // the lines of the range the command was given, or else of the cursor
+    let given = cx
+        .editor
+        .ex
+        .range
+        .map(|_| crate::vim::ex::line::lines(cx.editor));
     let (view, doc) = current!(cx.editor);
 
     // Find the text_width by checking the following sources in order:
     //   - The passed argument in `args`
-    //   - The configured text-width for this language in languages.toml
-    //   - The configured text-width in the config.toml
+    //   - The option `textwidth`, which the language may give as `text-width` in languages.toml
+    //   - 79, as vim's `gq` does while `textwidth` is 0
     let text_width: usize = args
         .first()
         .map(|num| num.parse::<usize>())
         .transpose()?
-        .unwrap_or_else(|| doc.text_width());
+        .unwrap_or_else(|| match doc.text_width() {
+            0 => 79,
+            width => width,
+        });
 
     let rope = doc.text();
     let comment_tokens: Vec<&str> = doc
@@ -2499,9 +2185,12 @@ fn reflow(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyho
         comment_tokens: &comment_tokens,
     };
 
-    let changes: Vec<_> = doc
-        .selection(view.id)
-        .line_ranges(rope.slice(..))
+    let lines: Vec<_> = match given {
+        Some(lines) => vec![lines],
+        None => doc.selection(view.id).line_ranges(rope.slice(..)).collect(),
+    };
+    let changes: Vec<_> = lines
+        .into_iter()
         .flat_map(|(start, end)| helix_core::wrap::reflow(rope.slice(..), start, end, &options))
         .collect();
     let transaction = Transaction::change(rope, changes.into_iter());
@@ -2696,7 +2385,9 @@ fn reset_diff_change(
     }
 
     let editor = &mut cx.editor;
-    let scrolloff = editor.config().scrolloff;
+    let scrolloff = editor.options.scrolloff();
+    // the lines of the range the command was given, or else of the cursor
+    let given = editor.ex.range.map(|_| crate::vim::ex::line::lines(editor));
 
     let (view, doc) = current!(editor);
     let Some(handle) = doc.diff_handle() else {
@@ -2707,10 +2398,14 @@ fn reset_diff_change(
     let doc_text = doc.text().slice(..);
     let diff_base = diff.diff_base();
     let mut changes = 0;
+    let lines: Vec<_> = match given {
+        Some(lines) => vec![lines],
+        None => doc.selection(view.id).line_ranges(doc_text).collect(),
+    };
 
     let transaction = Transaction::change(
         doc.text(),
-        diff.hunks_intersecting_line_ranges(doc.selection(view.id).line_ranges(doc_text))
+        diff.hunks_intersecting_line_ranges(lines.into_iter())
             .map(|hunk| {
                 changes += 1;
                 let start = diff_base.line_to_char(hunk.before.start as usize);
@@ -2749,6 +2444,7 @@ fn clear_register(
 
     if args.is_empty() {
         cx.editor.registers.clear();
+        cx.editor.search.borrow_mut().last = None;
         cx.editor.set_status("All registers cleared");
         return Ok(());
     }
@@ -2758,7 +2454,9 @@ fn clear_register(
         format!("Invalid register {}", &args[0])
     );
     let register = args[0].chars().next().unwrap_or_default();
-    if cx.editor.registers.remove(register) {
+    // `/` reads the last search pattern, which the search keeps
+    let forgot_pattern = register == '/' && cx.editor.search.borrow_mut().last.take().is_some();
+    if cx.editor.registers.remove(register) || forgot_pattern {
         cx.editor
             .set_status(format!("Register {} cleared", register));
     } else {
@@ -2783,7 +2481,57 @@ fn set_register(
     );
 
     let register = args[0].chars().next().unwrap_or_default();
+    if register == '/' {
+        set_search_pattern(cx.editor, args[1].into());
+        return Ok(());
+    }
     cx.editor.registers.write(register, vec![args[1].into()])
+}
+
+/// Makes `pattern` the last search pattern, which the register `/` reads
+/// and `n` searches for, as `:let @/ = …` does: no search is made and the
+/// search history stays as it is.
+fn set_search_pattern(editor: &mut Editor, pattern: String) {
+    let magic = editor.options.magic;
+    let mut search = editor.search.borrow_mut();
+    search.last = Some(helix_core::search::LastPattern {
+        pattern,
+        magic,
+        // it was not typed as a search: `smartcase` does not apply
+        no_smartcase: true,
+    });
+    search.highlight = true;
+}
+
+fn copy_register(
+    cx: &mut compositor::Context,
+    args: Args,
+    event: PromptEvent,
+) -> anyhow::Result<()> {
+    if event != PromptEvent::Validate {
+        return Ok(());
+    }
+
+    // the names are read as they are typed: `"` is one of them
+    let named = |arg: &str| match arg.chars().collect::<Vec<_>>()[..] {
+        [name] if helix_view::register::is_name(name) => Ok(name),
+        _ => Err(anyhow!("Invalid register {arg}")),
+    };
+    let (from, to) = match args[0].split_whitespace().collect::<Vec<_>>()[..] {
+        [from, to] => (named(from)?, named(to)?),
+        _ => bail!("Name two registers: the one to copy from and the one to copy to"),
+    };
+    let Some(content) = cx.editor.registers.content(Some(from), cx.editor) else {
+        bail!("Register {from} is empty");
+    };
+    if to == '/' {
+        set_search_pattern(cx.editor, content.text);
+    } else {
+        cx.editor.registers.assign(to, content)?;
+    }
+    cx.editor
+        .set_status(format!("Copied register {from} to {to}"));
+    Ok(())
 }
 
 fn redraw(cx: &mut compositor::Context, _args: Args, event: PromptEvent) -> anyhow::Result<()> {
@@ -2922,37 +2670,6 @@ fn yank_diagnostic(
     Ok(())
 }
 
-fn read(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
-    if event != PromptEvent::Validate {
-        return Ok(());
-    }
-
-    let scrolloff = cx.editor.config().scrolloff;
-    let (view, doc) = current!(cx.editor);
-
-    let filename = args.first().unwrap();
-    let path = helix_stdx::path::expand_tilde(PathBuf::from(filename.to_string()));
-
-    ensure!(
-        path.exists() && path.is_file(),
-        "path is not a file: {:?}",
-        path
-    );
-
-    let file = std::fs::File::open(path).map_err(|err| anyhow!("error opening file: {}", err))?;
-    let mut reader = BufReader::new(file);
-    let (contents, _, _) = read_to_string(&mut reader, Some(doc.encoding()))
-        .map_err(|err| anyhow!("error reading file: {}", err))?;
-    let contents = Tendril::from(contents);
-    let selection = doc.selection(view.id);
-    let transaction = Transaction::insert(doc.text(), selection, contents);
-    doc.apply(&transaction, view.id);
-    doc.append_changes_to_history(view);
-    view.ensure_cursor_in_view(doc, scrolloff);
-
-    Ok(())
-}
-
 fn echo(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
     if event != PromptEvent::Validate {
         return Ok(());
@@ -3015,56 +2732,243 @@ const WRITE_NO_CODE_ACTIONS_FLAG: Flag = Flag {
     ..Flag::DEFAULT
 };
 
+/// An Ex command of vim that reads its arguments itself: they reach it as
+/// they were typed.
+const fn vim_ex_command(
+    name: &'static str,
+    aliases: &'static [&'static str],
+    doc: &'static str,
+    fun: fn(&mut compositor::Context, Args, PromptEvent) -> anyhow::Result<()>,
+) -> TypableCommand {
+    TypableCommand {
+        name,
+        aliases,
+        doc,
+        fun,
+        completer: CommandCompleter::none(),
+        signature: Signature {
+            positionals: (0, Some(1)),
+            raw_after: Some(0),
+            ..Signature::DEFAULT
+        },
+    }
+}
+
+macro_rules! tab_command {
+    ($name:literal, $aliases:expr, $doc:literal) => {
+        vim_ex_command($name, $aliases, $doc, |cx, args, event| {
+            crate::vim::tabs::listed(cx, $name, args.first().unwrap_or_default(), event)
+        })
+    };
+}
+
+/// A command of the buffer list or the argument list, which
+/// `vim::buffers` reads from the line as it was typed.
+macro_rules! buffer_command {
+    ($name:literal, $aliases:expr, $doc:literal) => {
+        vim_ex_command($name, $aliases, $doc, |cx, args, event| {
+            crate::vim::buffers::listed(cx, $name, args.first().unwrap_or_default(), event)
+        })
+    };
+}
+
+/// A command of the quickfix list, which `vim::quickfix` reads from the
+/// line as it was typed.
+macro_rules! quickfix_command {
+    ($name:literal, $aliases:expr, $doc:literal) => {
+        vim_ex_command($name, $aliases, $doc, |cx, args, event| {
+            crate::vim::quickfix::listed(cx, $name, args.first().unwrap_or_default(), event)
+        })
+    };
+}
+
+/// An Ex command the vim engine runs: an Inherited feature that needs what
+/// a key gets. The Leader menu maps `<Leader>` keys to these commands; see
+/// `vim::leader`.
+macro_rules! leader_command {
+    ($name:literal, $doc:literal) => {
+        TypableCommand {
+            name: $name,
+            aliases: &[],
+            doc: $doc,
+            fun: |cx, _args, event| {
+                if event == PromptEvent::Validate {
+                    crate::vim::leader::request(cx.editor, $name);
+                }
+                Ok(())
+            },
+            completer: CommandCompleter::none(),
+            signature: Signature {
+                positionals: (0, Some(0)),
+                ..Signature::DEFAULT
+            },
+        }
+    };
+}
+
 pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
-    TypableCommand {
-        name: "exit",
-        aliases: &["x", "xit"],
-        doc: "Write changes to disk if the buffer is modified and then quit. Accepts an optional path (:exit some/path.txt).",
-        fun: exit,
-        completer: CommandCompleter::positional(&[completers::filename]),
-        signature: Signature {
-            positionals: (0, Some(1)),
-            flags: &[WRITE_NO_FORMAT_FLAG, WRITE_NO_CODE_ACTIONS_FLAG],
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "exit!",
-        aliases: &["x!", "xit!"],
-        doc: "Force write changes to disk, creating necessary subdirectories, if the buffer is modified and then quit. Accepts an optional path (:exit! some/path.txt).",
-        fun: force_exit,
-        completer: CommandCompleter::positional(&[completers::filename]),
-        signature: Signature {
-            positionals: (0, Some(1)),
-            flags: &[WRITE_NO_FORMAT_FLAG, WRITE_NO_CODE_ACTIONS_FLAG],
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "quit",
-        aliases: &["q"],
-        doc: "Close the current view.",
-        fun: quit,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "quit!",
-        aliases: &["q!"],
-        doc: "Force close the current view, ignoring unsaved changes.",
-        fun: force_quit,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            ..Signature::DEFAULT
-        },
-    },
+    leader_command!("file-picker", "Open the file picker in the workspace."),
+    leader_command!("file-picker-cwd", "Open the file picker in the current working directory."),
+    leader_command!("file-explorer", "Explore files in the workspace. The file explorer opens at the workspace root."),
+    leader_command!("file-explorer-buffer-directory", "Explore files beside the buffer. The file explorer opens in the directory of the current buffer."),
+    leader_command!("file-picker-buffer-directory", "Open the file picker in the directory of the current buffer."),
+    leader_command!("file-explorer-cwd", "Open the file explorer in the current working directory."),
+    leader_command!("buffer-picker", "Open the buffer picker."),
+    leader_command!("jumplist-picker", "Open the picker of the jumplist."),
+    leader_command!("symbol-picker", "Pick a symbol of the buffer. The picker lists symbols from the language server or else the syntax tree."),
+    leader_command!("workspace-symbol-picker", "Pick a symbol of the workspace. The picker lists symbols from the language server or else the syntax tree."),
+    leader_command!("syntax-symbol-picker", "Open the picker of the symbols of the buffer that the syntax tree has, whether or not a language server lists symbols."),
+    leader_command!("syntax-workspace-symbol-picker", "Open the picker of the symbols of the workspace that the syntax trees of its files have, whether or not a language server lists symbols."),
+    leader_command!("diagnostics-picker", "Pick a diagnostic of the buffer. The picker lists only diagnostics for the current buffer."),
+    leader_command!("workspace-diagnostics-picker", "Pick a workspace diagnostic. The picker lists diagnostics across the workspace with their file paths."),
+    leader_command!("changed-file-picker", "Open the picker of the files changed since the last commit."),
+    leader_command!("global-search", "Search the files of the workspace for a pattern and open the picker of the matches."),
+    leader_command!("command-palette", "Open the picker of the Ex commands."),
+    leader_command!("last-picker", "Open the picker that was open last."),
+    leader_command!("goto-definition", "Go to the definition of the symbol under the cursor. Several definitions are listed in a picker."),
+    leader_command!("goto-declaration", "Go to the declaration of the symbol under the cursor. Several declarations are listed in a picker."),
+    leader_command!("goto-type-definition", "Go to the definition of the type of the symbol under the cursor. Several are listed in a picker."),
+    leader_command!("goto-implementation", "Go to the implementation of the symbol under the cursor. Several implementations are listed in a picker."),
+    leader_command!("goto-reference", "Go to the reference to the symbol under the cursor. Several references are listed in a picker."),
+    leader_command!("debug-launch", "Launch the debug target."),
+    leader_command!("debug-restart", "Restart the debugging session."),
+    leader_command!("debug-toggle-breakpoint", "Toggle the breakpoint on the current line."),
+    leader_command!("debug-continue", "Continue the program being debugged."),
+    leader_command!("debug-pause", "Pause the program being debugged."),
+    leader_command!("debug-step-in", "Step into the function called on the current line."),
+    leader_command!("debug-step-out", "Step out of the current function."),
+    leader_command!("debug-step-over", "Step to the next line."),
+    leader_command!("debug-variables", "List the variables of the current stack frame."),
+    leader_command!("debug-terminate", "End the debugging session."),
+    leader_command!("debug-edit-condition", "Edit the condition of the breakpoint on the current line."),
+    leader_command!("debug-edit-log", "Edit the log message of the breakpoint on the current line."),
+    leader_command!("debug-switch-thread", "Switch to another thread of the program being debugged."),
+    leader_command!("debug-switch-frame", "Switch to another stack frame."),
+    leader_command!("debug-enable-exceptions", "Enable the exception breakpoints."),
+    leader_command!("debug-disable-exceptions", "Disable the exception breakpoints."),
+    leader_command!("syntax-expand", "Select the syntax node around the cursor or the Visual area, in Visual mode."),
+    leader_command!("syntax-shrink", "Select the syntax node selected before `:syntax-expand`, or else the first child node, in Visual mode."),
+    leader_command!("syntax-next-sibling", "Select the next sibling of the syntax node, in Visual mode."),
+    leader_command!("syntax-previous-sibling", "Select the previous sibling of the syntax node, in Visual mode."),
+    leader_command!("syntax-parent-end", "Go to the end of the syntax node around the cursor."),
+    leader_command!("syntax-parent-start", "Go to the start of the syntax node around the cursor."),
+    leader_command!("match-brackets", "Go to the matching bracket of the syntax tree. A bracket in a string or a comment matches none; from inside a pair the cursor goes to the bracket that closes it. `%` matches by the text."),
+    leader_command!("goto-next-function", "Go to the start of the next function. A count goes that many functions on. In Visual mode the area takes the function in: it reaches to its last character, or, going back, gives up the function it took last."),
+    leader_command!("goto-previous-function", "Go to the start of the previous function. A count goes that many functions back."),
+    leader_command!("goto-next-class", "Go to the start of the next class or type definition. A count goes that many on."),
+    leader_command!("goto-previous-class", "Go to the start of the previous class or type definition. A count goes that many back."),
+    leader_command!("goto-next-argument", "Go to the start of the next argument or parameter. A count goes that many on."),
+    leader_command!("goto-previous-argument", "Go to the start of the previous argument or parameter. A count goes that many back."),
+    leader_command!("goto-next-comment", "Go to the start of the next comment. A count goes that many comments on."),
+    leader_command!("goto-previous-comment", "Go to the start of the previous comment. A count goes that many comments back."),
+    leader_command!("goto-next-test", "Go to the start of the next test. A count goes that many tests on."),
+    leader_command!("goto-previous-test", "Go to the start of the previous test. A count goes that many tests back."),
+    leader_command!("goto-next-entry", "Go to the start of the next entry of a data structure. An entry is a member of an object or an element of an array. A count goes that many entries on."),
+    leader_command!("goto-previous-entry", "Go to the start of the previous entry of a data structure. A count goes that many entries back."),
+    leader_command!("goto-next-xml-element", "Go to the start of the next (X)HTML element. A count goes that many elements on."),
+    leader_command!("goto-previous-xml-element", "Go to the start of the previous (X)HTML element. A count goes that many elements back."),
+    leader_command!("goto-next-change", "Go to the first line of the next change against the last commit. A count goes that many changes on. In Visual mode the area reaches to the last line of the change."),
+    leader_command!("goto-previous-change", "Go to the first line of the previous change against the last commit. A count goes that many changes back."),
+    leader_command!("goto-first-change", "Go to the first line of the first change against the last commit."),
+    leader_command!("goto-last-change", "Go to the first line of the last change against the last commit."),
+    leader_command!("goto-last-modified-file", "Go to the buffer that was changed last. That is the one changed before the window showed another."),
+    leader_command!("goto-next-sub-word-start", "Go to the start of the next sub-word. That is a part of a word that begins with a capital after a small letter (`fooBar`) or after an underscore. A count goes that many sub-words on. In Visual mode the area reaches there."),
+    leader_command!("goto-previous-sub-word-start", "Go to the start of the sub-word the cursor is in, or of the one before it. A count goes that many sub-words back."),
+    leader_command!("goto-next-sub-word-end", "Go to the last character of this sub-word, or of the next one. A count goes that many sub-words on."),
+    leader_command!("goto-previous-sub-word-end", "Go to the last character of the sub-word before the cursor. A count goes that many sub-words back."),
+    leader_command!("find-next-char", "Wait for a character and go to the next one, on whichever line it is. `<CR>` is the end of a line. A count goes to that many of them on. `f` stays in its line."),
+    leader_command!("find-previous-char", "Wait for a character and go back to it, on whichever line it is. A count goes that many of them back. `F` stays in its line."),
+    leader_command!("till-next-char", "Wait for a character and go to just before the next one, on any line. `t` stays in its line."),
+    leader_command!("till-previous-char", "Wait for a character and go back to just after it, on any line. `T` stays in its line."),
+    leader_command!("repeat-find-char", "Do the last find of a character across lines again. That is `:find-next-char` and its like. `;` repeats `f`, `F`, `t` and `T` only."),
+    leader_command!("repeat-find-char-reverse", "Do the last find of a character across lines again in the other direction."),
+    leader_command!("repeat-last-motion", "Do the last motion of the Leader menu again. That is one to a sub-word, to a character across lines, to a function, class, argument, comment, test, entry, element or change, to the matching bracket, or in the syntax tree. A count goes that many on."),
+    leader_command!("search-word-bounded", "Make the last search pattern match whole words only, by `\\<` and `\\>` around it. `n` and `N` go on with it."),
+    leader_command!("increment", "Count on the date or the time the cursor is in. A date goes on by days and a time by minutes, as many as the count. Where there is none it is `CTRL-A`. In Visual mode what is selected is counted on: a date, a time or a number."),
+    leader_command!("decrement", "Count back the date or the time the cursor is in, by the count. Where there is none it is `CTRL-X`. In Visual mode what is selected is counted back."),
+    leader_command!("ranges", "Inspect and edit ranges in the document or Visual area. Use m to match, s to split, k/d to keep/remove, f to refine (save there keeps the targets for `:saved-ranges`). Edit with r (replace/delete), i/a (insert before/after) or o (named operation; surround puts a pair around each target; format asks the language server to format each target; join makes one line of the lines of each target, and join select goes on with the spaces it put in as the targets; comment, comment line and comment block toggle comments with the tokens of the language). Use t to transfer: main REG, join REG [separator], store [+ or *], or before/after/replace REG, fragments, indices (the number of each target) or targets (their own text again). Use x for per-target shell: pipe/send/before/after/keep COMMAND. Enter confirms; Escape cancels."),
+    leader_command!("reference-ranges", "Inspect and edit the references to the symbol under the cursor. Those in this document become the ranges of `:ranges`. The language server is asked for its document highlights, or else for its references. Places in other files are left to `:goto-reference` and `grr`."),
+    leader_command!("saved-ranges", "Inspect and edit a target set that a range session saved. Its targets become the ranges of `:ranges`: their order, their directions and the primary one are those saved. In a session `f`, `save` and Enter saves its targets; `saved` there takes them instead of the present ones. The newest set of this document is taken, or with a count before the key, or a number after `saved`, that many back. Text that changed since has no saved targets and neither has another document: both are refused. Jumps (`CTRL-O`, `CTRL-I`) move the cursor only and know nothing of these."),
+    leader_command!("jump-label", "Jump to a word by its label. Every word in the window gets a label of two characters, and typing one goes to its word."),
+    leader_command!("surround-add", "Surround the Visual area with a pair. The character typed next names the pair, as after `ys`."),
+    leader_command!("window-next", "Go to the next window, as `CTRL-W w`."),
+    leader_command!("window-left", "Go to the window on the left, as `CTRL-W h`."),
+    leader_command!("window-down", "Go to the window below, as `CTRL-W j`."),
+    leader_command!("window-up", "Go to the window above, as `CTRL-W k`."),
+    leader_command!("window-right", "Go to the window on the right, as `CTRL-W l`."),
+    leader_command!("window-move-left", "Move the window to the far left, as `CTRL-W H`."),
+    leader_command!("window-move-down", "Move the window to the very bottom, as `CTRL-W J`."),
+    leader_command!("window-move-up", "Move the window to the very top, as `CTRL-W K`."),
+    leader_command!("window-move-right", "Move the window to the far right, as `CTRL-W L`."),
+    leader_command!("window-swap-left", "Exchange the window with the one on its left. Each takes the place and the size of the other."),
+    leader_command!("window-swap-down", "Exchange the window with the one below it. Each takes the place and the size of the other."),
+    leader_command!("window-swap-up", "Exchange the window with the one above it. Each takes the place and the size of the other."),
+    leader_command!("window-swap-right", "Exchange the window with the one on its right. Each takes the place and the size of the other."),
+    leader_command!("window-transpose", "Turn the windows beside this one. Windows side by side are put one above the other, and the reverse."),
+    leader_command!("align-view-middle", "Scroll the window sideways until the cursor is in its middle column. With `wrap` on nothing is scrolled."),
+    vim_ex_command("tag", &["ta"], "Jump to a language-server definition.", |cx,a,e|crate::vim::tags::ex_lookup(cx,a,e,crate::vim::tags::List::Never)),
+    vim_ex_command("tselect", &["ts"], "Select a language-server definition.", |cx,a,e|crate::vim::tags::ex_lookup(cx,a,e,crate::vim::tags::List::Always)),
+    vim_ex_command("tjump", &["tj"], "Jump to a definition or choose among matches.", |cx,a,e|crate::vim::tags::ex_lookup(cx,a,e,crate::vim::tags::List::Several)),
+    vim_ex_command("tags", &[], "List the current window's tag stack.", crate::vim::tags::ex_tags),
+    vim_ex_command("pop", &["po"], "Return to an earlier tag origin.", crate::vim::tags::ex_pop),
+    vim_ex_command("diagnostics", &[], "Put the diagnostics of the workspace in the quickfix list `Diagnostics`, and open the quickfix window if there are any: `:diagnostics [severity ...]`. With severities (`error`, `warning`, `info`, `hint`) only the diagnostics of those are put there. The list is made anew in its place among the quickfix lists. `]q` and `[q` go through the entries.", crate::vim::lsp_lists::ex_diagnostics),
+    tab_command!("tab", &[], "Run a command, opening any new window in a new tab page."),
+    tab_command!("tabs", &[], "List the tab pages and their windows."),
+    tab_command!("tabnew", &[], "Open a new tab page with an empty buffer or a file."),
+    tab_command!("tabedit", &["tabe"], "Edit a file in a new tab page."),
+    tab_command!("tabclose", &["tabc"], "Close a tab page."),
+    tab_command!("tabonly", &["tabo"], "Close the other tab pages."),
+    tab_command!("tabnext", &["tabn"], "Go to the next or numbered tab page."),
+    tab_command!("tabNext", &["tabN"], "Go back one or more tab pages."),
+    tab_command!("tabprevious", &["tabp"], "Go back one or more tab pages."),
+    tab_command!("tabfirst", &["tabfir"], "Go to the first tab page."),
+    tab_command!("tabrewind", &["tabr"], "Go to the first tab page."),
+    tab_command!("tablast", &["tabl"], "Go to the last tab page."),
+    tab_command!("tabmove", &["tabm"], "Move the current tab page."),
+    tab_command!("tabdo", &["tabd"], "Run a command in the current window of each addressed tab page."),
+    vim_ex_command(">", &[], "Shift the lines of the range one `shiftwidth` to the right. `:>>` shifts twice, and so on; `:> {count}` shifts {count} lines from the last line of the range.", crate::vim::ex::shift::right),
+    vim_ex_command("<", &[], "Shift the lines of the range one `shiftwidth` to the left. `:<<` shifts twice, and so on; `:< {count}` shifts {count} lines from the last line of the range.", crate::vim::ex::shift::left),
+    vim_ex_command("delete", &[], "Delete the lines of the range into a register: `:[range]d [x] [count]`. With {count}, delete {count} lines from the last line of the range.", crate::vim::ex::lines::delete),
+    vim_ex_command("yank", &[], "Yank the lines of the range into a register: `:[range]y [x] [count]`. With {count}, yank {count} lines from the last line of the range.", crate::vim::ex::lines::yank),
+    vim_ex_command("put", &[], "Put the text of a register as lines below the line: `:[line]pu [x]`. `:0put` puts above the first line.", crate::vim::ex::lines::put),
+    vim_ex_command("put!", &[], "Put the text of a register as lines above the line.", crate::vim::ex::lines::put_bang),
+    vim_ex_command("m", &[], "Move the lines of the range below the line of the address: `:[range]m {address}`. `:m 0` moves them above the first line.", crate::vim::ex::lines::move_lines),
+    vim_ex_command("t", &[], "Copy the lines of the range below the line of the address (`:copy`): `:[range]t {address}`. `:t 0` copies them above the first line.", crate::vim::ex::lines::copy),
+    vim_ex_command("join", &[], "Join the lines of the range as `J` does: `:[range]j [count]`. One line is joined with the next; with {count}, {count} lines from the last line of the range are joined.", crate::vim::ex::lines::join),
+    vim_ex_command("join!", &[], "Join the lines of the range as `gJ` does: no blanks are put in or taken away.", crate::vim::ex::lines::join_bang),
+    vim_ex_command("sort", &[], "Sort the lines of the range, or of the buffer: `:[range]sort [b][f][i][n][o][r][u][x] [/{pattern}/]`. `n`, `x`, `o`, `b` and `f` sort by the first decimal, hexadecimal, octal, binary or floating point number of a line, `i` ignores case, `u` keeps one of equal lines. With a pattern the lines are sorted by what follows its match, with `r` by the match.", crate::vim::ex::sort::sort),
+    vim_ex_command("sort!", &[], "Sort the lines of the range, or of the buffer, in reverse order.", crate::vim::ex::sort::sort_bang),
+    vim_ex_command("normal", &[], "Read {keys} as if they were typed in Normal mode: `:[range]norm[al] {keys}`. With a range they are typed once at the start of each of its lines. A command the keys do not finish is given up.", |cx, a, e| crate::vim::macros::ex_normal(cx, a, e, true)),
+    vim_ex_command("normal!", &[], "As `:normal`, without mappings.", |cx, a, e| crate::vim::macros::ex_normal(cx, a, e, false)),
+    vim_ex_command("!", &[], "Run a shell command: `:!{cmd}`; with a range, filter the lines of the range through it: `:{range}!{filter}`. A `!` in the command is the shell command run last, and `%` the name of the file.", crate::vim::ex::shell::bang),
+    vim_ex_command("read", &["r"], "Put the lines of a file below the line: `:[line]read {file}`; `:[line]read !{cmd}` puts there what a shell command writes. `:0read` puts them above the first line.", crate::vim::ex::shell::read),
+    vim_ex_command("retab", &[], "Recalculate tab spacing and set `tabstop` to the new value: `:[range]retab [new_tabstop]`. With `expandtab` they become spaces.", crate::vim::ex::retab::retab),
+    vim_ex_command("retab!", &[], "As `:retab`, for the runs of spaces as well.", crate::vim::ex::retab::retab_bang),
+    vim_ex_command("fold", &[], "Make a closed fold of the lines of the range: `:{range}fold`.", crate::vim::fold::fold),
+    vim_ex_command("foldopen", &[], "Open one level of the folds at the lines of the range: `:{range}foldopen`.", |cx, a, e| crate::vim::fold::set(cx, a, e, true, false)),
+    vim_ex_command("foldopen!", &[], "As `:foldopen`, for every fold at the lines of the range.", |cx, a, e| crate::vim::fold::set(cx, a, e, true, true)),
+    vim_ex_command("foldclose", &[], "Close one level of the folds at the lines of the range: `:{range}foldclose`.", |cx, a, e| crate::vim::fold::set(cx, a, e, false, false)),
+    vim_ex_command("foldclose!", &[], "As `:foldclose`, for every fold at the lines of the range.", |cx, a, e| crate::vim::fold::set(cx, a, e, false, true)),
+    vim_ex_command("folddoopen", &[], "Run an Ex command at every line of the range (the buffer, if none is given) that is not in a closed fold: `:[range]folddoopen {cmd}`.", |cx, a, e| crate::vim::fold::each(cx, a, e, false)),
+    vim_ex_command("folddoclosed", &[], "Run an Ex command at every line of the range (the buffer, if none is given) that is in a closed fold: `:[range]folddoclosed {cmd}`.", |cx, a, e| crate::vim::fold::each(cx, a, e, true)),
+    vim_ex_command("global", &[], "Run an Ex command on each matching line in the range or buffer: `:[range]g/{pattern}/[cmd]`, with any delimiter. The lines are marked first; the command then runs at each of them that is still there, and all it changes is one undo step. Without a command the lines are shown. `:normal` types keys at each line.", crate::vim::ex::global::global),
+    vim_ex_command("global!", &[], "As `:global`, at the lines in which no match begins.", crate::vim::ex::global::vglobal),
+    vim_ex_command("vglobal", &[], "As `:global!`: `:[range]v/{pattern}/[cmd]`.", crate::vim::ex::global::vglobal),
+    vim_ex_command("substitute", &[], "Replace a pattern match on each line of the range: `:[range]s/{pattern}/{string}/[flags] [count]`, with any delimiter. The flags are `g` (every match of a line), `i` and `I` (ignore case or do not), `n` (count the matches), `e` (no match is no error), `&` (the flags of the last substitute), `r`, `p`, `#`, `l` and `c`. In {string}, `&` and `\\0` are the match, `\\1` to `\\9` its groups, `\\u \\U \\l \\L \\e \\E` change case, `\\r` breaks the line, and `~` is the last substitute string. Without arguments, `:s [flags] [count]` repeats the last substitute.", crate::vim::ex::substitute::substitute),
+    vim_ex_command("&", &[], "Repeat the last substitute with its pattern and string, without its flags: `:[range]&[flags] [count]`.", crate::vim::ex::substitute::repeat),
+    vim_ex_command("&&", &[], "Repeat the last substitute with its flags. The key `&` does this.", crate::vim::ex::substitute::repeat_with_flags),
+    vim_ex_command("~", &[], "Repeat the last substitute with its string and the last search pattern.", crate::vim::ex::substitute::repeat_search),
+    vim_ex_command("=", &[], "Say the number of the last line of the range, or of the buffer.", crate::vim::ex::lines::line_number),
+    vim_ex_command("nohlsearch", &["noh"], "Hide search highlights until the next search.", crate::vim::search::nohlsearch),
+    vim_ex_command("exit", &["x", "xit"], "Write the buffer if it has changes, then close the window (`ZZ`): `:[range]x [file]`. The last window quits the editor.", crate::vim::files::exit),
+    vim_ex_command("exit!", &["x!", "xit!"], "As `:exit`, writing a `readonly` buffer too.", crate::vim::files::exit_bang),
+    vim_ex_command("help", &["h"], "Open the help index or jump to a topic with `:help {topic}`. Examples: `:help dw`, `:help i_CTRL-R`, `:help 'scrolloff'`, `:help :s`.", crate::vim::help::ex_help),
+    vim_ex_command("helpclose", &["helpc"], "Close the help window, if there is one.", crate::vim::help::ex_helpclose),
+    vim_ex_command("quit", &["q"], "Close the current window. Closing the last window quits the editor unless a buffer has unsaved changes (`E37` for this buffer, `E162` for another).", crate::vim::files::quit),
+    vim_ex_command("quit!", &["q!"], "Close the current window and discard changes to its buffer (`ZQ`). The editor does not quit while another buffer has changes.", crate::vim::files::quit_bang),
     TypableCommand {
         name: "open",
-        aliases: &["o", "edit", "e"],
+        aliases: &["o"],
         doc: "Open a file from disk into the current view.",
         fun: open,
         completer: CommandCompleter::all(completers::filename),
@@ -3135,7 +3039,7 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
     },
     TypableCommand {
         name: "buffer-next",
-        aliases: &["bn", "bnext"],
+        aliases: &[],
         doc: "Goto next buffer.",
         fun: buffer_next,
         completer: CommandCompleter::none(),
@@ -3146,7 +3050,7 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
     },
     TypableCommand {
         name: "buffer-previous",
-        aliases: &["bp", "bprev"],
+        aliases: &[],
         doc: "Goto previous buffer.",
         fun: buffer_previous,
         completer: CommandCompleter::none(),
@@ -3155,30 +3059,82 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
             ..Signature::DEFAULT
         },
     },
-    TypableCommand {
-        name: "write",
-        aliases: &["w"],
-        doc: "Write changes to disk. Accepts an optional path (:write some/path.txt)",
-        fun: write,
-        completer: CommandCompleter::positional(&[completers::filename]),
-        signature: Signature {
-            positionals: (0, Some(1)),
-            flags: &[WRITE_NO_FORMAT_FLAG, WRITE_NO_CODE_ACTIONS_FLAG],
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "write!",
-        aliases: &["w!"],
-        doc: "Force write changes to disk creating necessary subdirectories. Accepts an optional path (:write! some/path.txt)",
-        fun: force_write,
-        completer: CommandCompleter::positional(&[completers::filename]),
-        signature: Signature {
-            positionals: (0, Some(1)),
-            flags: &[WRITE_NO_FORMAT_FLAG,WRITE_NO_CODE_ACTIONS_FLAG],
-            ..Signature::DEFAULT
-        },
-    },
+    buffer_command!("buffer", &["b"], "Switch buffers in the current window: `:b {N}` or `:{N}b` by its number, `:b {name}` by its name or a part of it that only one name has, `:b #` the alternate file. With the option `hidden` off the changes of the current buffer are `E37`, unless `autowrite` writes them or `!` hides the buffer."),
+    buffer_command!("sbuffer", &["sb"], "Open a buffer in a split window: `:sb {N}`, `:sb {name}`. After `:vertical` the windows are side by side."),
+    buffer_command!("bnext", &["bn"], "Go to the next buffer: `:{N}bn` and `:bn {N}` go N buffers on, around the end of the list. The key `]b` does this."),
+    buffer_command!("sbnext", &["sbn"], "Open the next buffer in a split window."),
+    buffer_command!("bNext", &["bN"], "Go to the previous buffer."),
+    buffer_command!("sbNext", &["sbN"], "Open the previous buffer in a split window."),
+    buffer_command!("bprevious", &["bp"], "Go to the previous buffer: `:{N}bp` and `:bp {N}` go N buffers back, around the start of the list. The key `[b` does this."),
+    buffer_command!("sbprevious", &["sbp"], "Open the previous buffer in a split window."),
+    buffer_command!("bfirst", &["bf"], "Go to the first buffer."),
+    buffer_command!("sbfirst", &["sbf"], "Open the first buffer in a split window."),
+    buffer_command!("brewind", &["br"], "Go to the first buffer. The key `[B` does this."),
+    buffer_command!("sbrewind", &["sbr"], "Open the first buffer in a split window."),
+    buffer_command!("blast", &["bl"], "Go to the last buffer. The key `]B` does this."),
+    buffer_command!("sblast", &["sbl"], "Open the last buffer in a split window."),
+    buffer_command!("bdelete", &["bd"], "Delete buffers from the buffer list: the current one, `:bd {N} ...` or `:{N},{M}bd` by number, `:bd {name}` by name. The windows that show a deleted buffer close. Changes are `E89`, and `:bd!` gives them up. A deleted buffer is forgotten, as after `:bwipeout`."),
+    buffer_command!("bwipeout", &["bw"], "Delete buffers and forget them."),
+    buffer_command!("buffers", &[], "List the buffers: number, `%` for the current buffer and `#` for the alternate one, `a` if a window shows the buffer and `h` if none does, `=` for `readonly`, `+` for changes, the name and the line of the cursor."),
+    buffer_command!("files", &[], "List the buffers, as `:buffers`."),
+    buffer_command!("ls", &[], "List the buffers, as `:buffers`."),
+    buffer_command!("args", &["ar"], "Print the argument list with the current file in brackets; `:args {files}` makes the files the argument list and edits the first one."),
+    buffer_command!("next", &["n"], "Edit the next file of the argument list: `:{N}next` goes N files on, `:next {files}` is `:args {files}`. With the option `hidden` off the changes of the current buffer are `E37`, and `:next!` gives them up. The key `]a` does this."),
+    buffer_command!("Next", &["N"], "Edit the previous file of the argument list."),
+    buffer_command!("previous", &["prev"], "Edit the previous file of the argument list: `:{N}prev` and `:prev {N}` go N files back. The key `[a` does this."),
+    buffer_command!("first", &["fir"], "Edit the first file of the argument list."),
+    buffer_command!("rewind", &["rew"], "Edit the first file of the argument list. The key `[A` does this."),
+    buffer_command!("last", &["la"], "Edit the last file of the argument list. The key `]A` does this."),
+    quickfix_command!("vimgrep", &["vim"], "Search files for a pattern and put the matches in the quickfix list: `:vim[grep][!] /{pattern}/[g][j] {file} ...`. One entry is made for each line with a match, and with the flag `g` one for each match. The first match is gone to unless the flag `j` is given. A file is a name, `%` for the file of the buffer, `#` for the alternate file, or a pattern with `*`, `?`, `[...]` and `**`. A file that is in a buffer is searched as the buffer has it. No match is `E480`."),
+    quickfix_command!("vimgrepadd", &["vimgrepa"], "As `:vimgrep`, adding the matches to the current quickfix list."),
+    quickfix_command!("grep", &["gr"], "Search files with the searcher built into vilix and make the quickfix list of the matches: `:gr[ep][!] [-i] [-w] [-F] {pattern} [{file or directory} ...]`. The pattern is a regular expression as the global search takes one; `-i` ignores case, `-w` matches whole words, `-F` takes the pattern as plain text. A directory is searched with all below it that the global search would search, and without a file the current directory is. The first match is gone to unless a `!` is given."),
+    quickfix_command!("grepadd", &["grepa"], "As `:grep`, adding the matches to the current quickfix list."),
+    quickfix_command!("copen", &["cope"], "Open the quickfix window at the bottom with `:copen [height]`. Entries appear as `file|line col| text`. It is 10 lines high unless a height is given. `<CR>` in it goes to the entry under the cursor; its text cannot be changed."),
+    quickfix_command!("cclose", &["ccl"], "Close the quickfix window."),
+    quickfix_command!("cwindow", &["cw"], "Open the quickfix window when the quickfix list has entries and close it when it has none: `:cwindow [height]`."),
+    quickfix_command!("cc", &[], "Jump to quickfix entry N or revisit the current entry: `:cc[!] [N]`. An empty list is `E42`."),
+    quickfix_command!("cnext", &["cn"], "Go to the next entry of the quickfix list: `:[count]cnext[!]`. After the last entry it is `E553`. The key `]q` does this."),
+    quickfix_command!("cprevious", &["cp"], "Go to the previous entry of the quickfix list: `:[count]cprevious[!]`. Before the first entry it is `E553`. The key `[q` does this."),
+    quickfix_command!("cNext", &["cN"], "Go to the previous entry of the quickfix list, as `:cprevious`."),
+    quickfix_command!("cfirst", &["cfir"], "Go to the first entry of the quickfix list, or to entry N: `:cfirst[!] [N]`."),
+    quickfix_command!("crewind", &["cr"], "Go to the first entry of the quickfix list, or to entry N, as `:cfirst`. The key `[Q` does this."),
+    quickfix_command!("clast", &["cla"], "Go to the last entry of the quickfix list, or to entry N: `:clast[!] [N]`. The key `]Q` does this."),
+    quickfix_command!("cnfile", &["cnf"], "Go to the first entry of the quickfix list that is in the next file: `:[count]cnfile[!]`. In the last file it is `E553`. The key `] CTRL-Q` does this."),
+    quickfix_command!("cpfile", &["cpf"], "Go to the last entry of the quickfix list that is in the previous file: `:[count]cpfile[!]`. In the first file it is `E553`. The key `[ CTRL-Q` does this."),
+    quickfix_command!("cNfile", &["cNf"], "Go to the last entry of the quickfix list that is in the previous file, as `:cpfile`."),
+    quickfix_command!("colder", &["col"], "Go to an older quickfix list: `:colder [count]`. The ten lists made last are kept. At the oldest list it is `E380`."),
+    quickfix_command!("cnewer", &["cnew"], "Go to a newer quickfix list: `:cnewer [count]`. At the newest list it is `E381`."),
+    quickfix_command!("chistory", &["chi"], "List the quickfix lists that are kept, with `>` before the current one."),
+    quickfix_command!("cdo", &[], "Run an Ex command at each quickfix entry: `:[range]cdo[!] {cmd}`. Visit each entry with `:cc` before running the command. A range takes the entries of those numbers only. An entry that cannot be gone to ends it."),
+    quickfix_command!("cfdo", &["cfd"], "Run an Ex command at the first entry of each file in the quickfix list: `:[range]cfdo[!] {cmd}`. A range takes the files of those numbers only."),
+    quickfix_command!("lvimgrep", &["lv"], "Search files for a pattern and put the matches in the current window's location list. A window that is split off another gets a copy of its location lists."),
+    quickfix_command!("lvimgrepadd", &["lvimgrepa"], "As `:lvimgrep`, adding the matches to the current location list, as `:vimgrepadd` does with the quickfix list."),
+    quickfix_command!("lgrep", &["lgr"], "Search files with the searcher built into vilix and make a location list of the matches for the current window, as `:grep` does with the quickfix list."),
+    quickfix_command!("lgrepadd", &["lgrepa"], "As `:lgrep`, adding the matches to the current location list, as `:grepadd` does with the quickfix list."),
+    quickfix_command!("lopen", &["lop"], "Open the window that shows the location list of the current window, below it, as `:copen` does with the quickfix list."),
+    quickfix_command!("lclose", &["lcl"], "Close the window that shows the location list of the current window, as `:cclose` does with the quickfix list."),
+    quickfix_command!("lwindow", &["lw"], "Open the window of the location list of the current window when the list has entries and close it when it has none, as `:cwindow` does with the quickfix list."),
+    quickfix_command!("ll", &[], "Go to an entry of the location list of the current window, as `:cc` does with the quickfix list."),
+    quickfix_command!("lnext", &["lne"], "Go to the next entry of the location list of the current window. The key `]l` does this, as `:cnext` does with the quickfix list."),
+    quickfix_command!("lprevious", &["lp"], "Go to the previous entry of the location list of the current window. The key `[l` does this, as `:cprevious` does with the quickfix list."),
+    quickfix_command!("lNext", &["lN"], "Go to the previous entry of the location list of the current window, as `:cNext` does with the quickfix list."),
+    quickfix_command!("lfirst", &["lfir"], "Go to the first entry of the location list of the current window, as `:cfirst` does with the quickfix list."),
+    quickfix_command!("lrewind", &["lr"], "Go to the first entry of the location list of the current window. The key `[L` does this, as `:crewind` does with the quickfix list."),
+    quickfix_command!("llast", &["lla"], "Go to the last entry of the location list of the current window. The key `]L` does this, as `:clast` does with the quickfix list."),
+    quickfix_command!("lnfile", &["lnf"], "Go to the first entry of the location list that is in the next file. The key `] CTRL-L` does this, as `:cnfile` does with the quickfix list."),
+    quickfix_command!("lpfile", &["lpf"], "Go to the last entry of the location list that is in the previous file. The key `[ CTRL-L` does this, as `:cpfile` does with the quickfix list."),
+    quickfix_command!("lNfile", &["lNf"], "Go to the last entry of the location list that is in the previous file, as `:cNfile` does with the quickfix list."),
+    quickfix_command!("lolder", &["lol"], "Go to the location list of the current window that was made before the current one, as `:colder` does with the quickfix list."),
+    quickfix_command!("lnewer", &["lnew"], "Go to the location list of the current window that was made after the current one, as `:cnewer` does with the quickfix list."),
+    quickfix_command!("lhistory", &["lhi"], "List the location lists of the current window that are kept, as `:chistory` does with the quickfix list."),
+    quickfix_command!("ldo", &["ld"], "Run an Ex command at every entry of the location list of the current window, as `:cdo` does with the quickfix list."),
+    quickfix_command!("lfdo", &[], "Run an Ex command in every file of the location list of the current window, as `:cfdo` does with the quickfix list."),
+    vim_ex_command("write", &["w"], "Write the buffer to disk: `:[range]w [file]`. A range writes only those lines. A different filename writes a copy unless the buffer is unnamed. Use `:w >> [file]` to append or `:w ++p {file}` to create missing directories. Errors: `E13` (file exists), `E45` (read-only), `E140` (partial write to the current file).", crate::vim::files::write),
+    vim_ex_command("saveas", &["sav"], "Save the buffer under a new name and use it for future writes: `:saveas {file}`. `:saveas ++p {file}` first makes the directories of the file that are not there.", crate::vim::files::saveas),
+    vim_ex_command("saveas!", &["sav!"], "As `:saveas`, over a file that exists.", crate::vim::files::saveas_bang),
+    vim_ex_command("edit", &["e"], "Edit a file in the current window: `:e {file}`, `:e #` for the alternate file, `:e #{N}` for buffer N. Without a file the buffer is read from its file again. Changes that would be lost are `E37`.", crate::vim::files::edit),
+    vim_ex_command("edit!", &["e!"], "As `:edit`, giving up the changes of the current buffer.", crate::vim::files::edit_bang),
+    vim_ex_command("write!", &["w!"], "As `:write`, over a file that exists, for a `readonly` buffer, and for a part of the buffer to its own file.", crate::vim::files::write_bang),
     TypableCommand {
         name: "write-buffer-close",
         aliases: &["wbc"],
@@ -3203,17 +3159,18 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
             ..Signature::DEFAULT
         },
     },
-    TypableCommand {
-        name: "new",
-        aliases: &["n"],
-        doc: "Create a new scratch buffer.",
-        fun: new_file,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            ..Signature::DEFAULT
-        },
-    },
+    vim_ex_command("enew", &["ene"], "Edit a new, empty buffer in the current window.", crate::vim::files::enew),
+    vim_ex_command("enew!", &["ene!"], "As `:enew`, giving up the changes of the current buffer.", crate::vim::files::enew_bang),
+    vim_ex_command("split", &["sp"], "Split the current window in two, one above the other. With a file name, edit that file in the new window. `:{N}split` makes the new window N lines high.", crate::vim::windows::ex::split),
+    vim_ex_command("new", &[], "Split the current window and edit a new, empty buffer in the new window. `:{N}new` makes the new window N lines high.", crate::vim::windows::ex::new),
+    vim_ex_command("vnew", &["vne"], "Like `:new`, but split the window into two side by side. `:{N}vnew` makes the new window N columns wide.", crate::vim::windows::ex::vnew),
+    vim_ex_command("only", &["on"], "Close all windows but the current one. With the option `hidden` off, a window that holds the only view of a changed buffer stays. `:{N}only` keeps window N.", crate::vim::windows::ex::only),
+    vim_ex_command("only!", &["on!"], "Close all windows but the current one, hiding changed buffers.", crate::vim::windows::ex::only_bang),
+    vim_ex_command("close", &["clo"], "Close the current window, unless it is the last one. With the option `hidden` off, a window that holds the only view of a changed buffer stays. `:{N}close` closes window N.", crate::vim::windows::ex::close),
+    vim_ex_command("close!", &["clo!"], "Close the current window, unless it is the last one, hiding a changed buffer.", crate::vim::windows::ex::close_bang),
+    vim_ex_command("hide", &["hid"], "Close the current window, unless it is the last one, and keep its buffer hidden. `:{N}hide` closes window N.", crate::vim::windows::ex::hide),
+    vim_ex_command("resize", &["res"], "Set the height of the current window: `:resize N` to N lines, `:resize +N` and `:resize -N` by N lines, `:resize` to the largest height possible. After `:vertical` it sets the width.", crate::vim::windows::ex::resize),
+    vim_ex_command("vertical", &["vert"], "Run a window command for windows side by side: `:vertical split`, `:vertical new`, `:vertical resize N`.", crate::vim::windows::ex::vertical),
     TypableCommand {
         name: "format",
         aliases: &["fmt"],
@@ -3250,122 +3207,19 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
             ..Signature::DEFAULT
         },
     },
-    TypableCommand {
-        name: "earlier",
-        aliases: &["ear"],
-        doc: "Jump back to an earlier point in edit history. Accepts a number of steps or a time span.",
-        fun: earlier,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(1)),
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "later",
-        aliases: &["lat"],
-        doc: "Jump to a later point in edit history. Accepts a number of steps or a time span.",
-        fun: later,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(1)),
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "write-quit",
-        aliases: &["wq"],
-        doc: "Write changes to disk and close the current view. Accepts an optional path (:wq some/path.txt)",
-        fun: write_quit,
-        completer: CommandCompleter::positional(&[completers::filename]),
-        signature: Signature {
-            positionals: (0, Some(1)),
-            flags: &[WRITE_NO_FORMAT_FLAG, WRITE_NO_CODE_ACTIONS_FLAG],
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "write-quit!",
-        aliases: &["wq!"],
-        doc: "Write changes to disk and close the current view forcefully. Accepts an optional path (:wq! some/path.txt)",
-        fun: force_write_quit,
-        completer: CommandCompleter::positional(&[completers::filename]),
-        signature: Signature {
-            positionals: (0, Some(1)),
-            flags: &[WRITE_NO_FORMAT_FLAG, WRITE_NO_CODE_ACTIONS_FLAG],
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "write-all",
-        aliases: &["wa"],
-        doc: "Write changes from all buffers to disk.",
-        fun: write_all,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            flags: &[WRITE_NO_FORMAT_FLAG, WRITE_NO_CODE_ACTIONS_FLAG],
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "write-all!",
-        aliases: &["wa!"],
-        doc: "Forcefully write changes from all buffers to disk creating necessary subdirectories.",
-        fun: force_write_all,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            flags: &[WRITE_NO_FORMAT_FLAG, WRITE_NO_CODE_ACTIONS_FLAG],
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "write-quit-all",
-        aliases: &["wqa", "xa"],
-        doc: "Write changes from all buffers to disk and close all views.",
-        fun: write_all_quit,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            flags: &[WRITE_NO_FORMAT_FLAG, WRITE_NO_CODE_ACTIONS_FLAG],
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "write-quit-all!",
-        aliases: &["wqa!", "xa!"],
-        doc: "Forcefully write changes from all buffers to disk, creating necessary subdirectories, and close all views (ignoring unsaved changes).",
-        fun: force_write_all_quit,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            flags: &[WRITE_NO_FORMAT_FLAG, WRITE_NO_CODE_ACTIONS_FLAG],
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "quit-all",
-        aliases: &["qa"],
-        doc: "Close all views.",
-        fun: quit_all,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "quit-all!",
-        aliases: &["qa!"],
-        doc: "Force close all views ignoring unsaved changes.",
-        fun: force_quit_all,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            ..Signature::DEFAULT
-        },
-    },
+    vim_ex_command("undo", &["u", "un", "und"], "Undo one change, or go to the text state after change {N} (`:undo 0`: the text before the first change).", crate::vim::undo::ex::undo),
+    vim_ex_command("undo!", &["u!", "un!", "und!"], "As `:undo`, and forget the changes undone.", crate::vim::undo::ex::undo_bang),
+    vim_ex_command("redo", &["red"], "Redo one change that was undone.", crate::vim::undo::ex::redo),
+    vim_ex_command("earlier", &["ea", "ear", "earl", "earli", "earlie"], "Go to an earlier text state: {N} states, {N}s, {N}m, {N}h or {N}d back in time, or {N}f file writes back.", crate::vim::undo::ex::earlier),
+    vim_ex_command("later", &["lat", "late"], "Go to a later text state: {N} states, {N}s, {N}m, {N}h or {N}d on in time, or {N}f file writes on.", crate::vim::undo::ex::later),
+    vim_ex_command("write-quit", &["wq"], "Write the buffer and close the window: `:[range]wq [file]`.", crate::vim::files::wq),
+    vim_ex_command("write-quit!", &["wq!"], "As `:wq`, writing a `readonly` buffer too.", crate::vim::files::wq_bang),
+    vim_ex_command("write-all", &["wa", "wall"], "Write every buffer that has changes. A buffer with no file is `E141`.", crate::vim::files::wall),
+    vim_ex_command("write-all!", &["wa!", "wall!"], "As `:wall`, writing `readonly` buffers too.", crate::vim::files::wall_bang),
+    vim_ex_command("write-quit-all", &["wqa", "xa"], "Write every buffer that has changes and quit.", crate::vim::files::wqall),
+    vim_ex_command("write-quit-all!", &["wqa!", "xa!"], "As `:wqall`, writing `readonly` buffers too.", crate::vim::files::wqall_bang),
+    vim_ex_command("quit-all", &["qa"], "Quit unless a buffer has unsaved changes.", crate::vim::files::qall),
+    vim_ex_command("quit-all!", &["qa!"], "Quit and discard all unsaved changes.", crate::vim::files::qall_bang),
     TypableCommand {
         name: "cquit",
         aliases: &["cq"],
@@ -3410,17 +3264,7 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
             ..Signature::DEFAULT
         },
     },
-    TypableCommand {
-        name: "clipboard-yank",
-        aliases: &[],
-        doc: "Yank main selection into system clipboard.",
-        fun: yank_main_selection_to_clipboard,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            ..Signature::DEFAULT
-        },
-    },
+    leader_command!("clipboard-yank", "Yank the Visual area, or else the current line, into the system clipboard: the register `+`."),
     TypableCommand {
         name: "clipboard-yank-join",
         aliases: &[],
@@ -3454,39 +3298,9 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
             ..Signature::DEFAULT
         },
     },
-    TypableCommand {
-        name: "clipboard-paste-after",
-        aliases: &[],
-        doc: "Paste system clipboard after selections.",
-        fun: paste_clipboard_after,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "clipboard-paste-before",
-        aliases: &[],
-        doc: "Paste system clipboard before selections.",
-        fun: paste_clipboard_before,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "clipboard-paste-replace",
-        aliases: &[],
-        doc: "Replace selections with content of system clipboard.",
-        fun: replace_selections_with_clipboard,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            ..Signature::DEFAULT
-        },
-    },
+    leader_command!("clipboard-paste-after", "Put the system clipboard after the cursor, as `\"+p`."),
+    leader_command!("clipboard-paste-before", "Put the system clipboard before the cursor, as `\"+P`."),
+    leader_command!("clipboard-paste-replace", "Replace the Visual area with the system clipboard."),
     TypableCommand {
         name: "primary-clipboard-paste-after",
         aliases: &[],
@@ -3531,17 +3345,8 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
             ..Signature::DEFAULT
         },
     },
-    TypableCommand {
-        name: "change-current-directory",
-        aliases: &["cd"],
-        doc: "Change the current working directory.",
-        fun: change_current_directory,
-        completer: CommandCompleter::positional(&[completers::directory]),
-        signature: Signature {
-            positionals: (1, Some(1)),
-            ..Signature::DEFAULT
-        },
-    },
+    vim_ex_command("change-current-directory", &["cd"], "Change the current directory: `:cd {directory}`, `:cd` for the home directory, `:cd -` for the directory before.", crate::vim::files::cd),
+    vim_ex_command("change-current-directory!", &["cd!"], "As `:cd`.", crate::vim::files::cd_bang),
     TypableCommand {
         name: "show-directory-stack",
         aliases: &[],
@@ -3575,17 +3380,7 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
             ..Signature::DEFAULT
         },
     },
-    TypableCommand {
-        name: "show-directory",
-        aliases: &["pwd"],
-        doc: "Show the current working directory.",
-        fun: show_current_directory,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            ..Signature::DEFAULT
-        },
-    },
+    vim_ex_command("show-directory", &["pwd"], "Print the current directory.", crate::vim::files::pwd),
     TypableCommand {
         name: "encoding",
         aliases: &[],
@@ -3630,18 +3425,8 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
             ..Signature::DEFAULT
         },
     },
-    TypableCommand {
-        name: "update",
-        aliases: &["u"],
-        doc: "Write changes only if the file has been modified.",
-        fun: update,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            flags: &[WRITE_NO_FORMAT_FLAG],
-            ..Signature::DEFAULT
-        },
-    },
+    vim_ex_command("update", &["up"], "Write the buffer if it has changes.", crate::vim::files::update),
+    vim_ex_command("update!", &["up!"], "As `:update`, as `:write!` writes.", crate::vim::files::update_bang),
     TypableCommand {
         name: "lsp-workspace-command",
         aliases: &[],
@@ -3755,7 +3540,7 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
     },
     TypableCommand {
         name: "vsplit-new",
-        aliases: &["vnew"],
+        aliases: &[],
         doc: "Open a scratch buffer in a vertical split.",
         fun: vsplit_new,
         completer: CommandCompleter::none(),
@@ -3766,7 +3551,7 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
     },
     TypableCommand {
         name: "hsplit",
-        aliases: &["hs", "sp"],
+        aliases: &["hs"],
         doc: "Open the file in a horizontal split.",
         fun: hsplit,
         completer: CommandCompleter::all(completers::filename),
@@ -3780,17 +3565,6 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
         aliases: &["hnew"],
         doc: "Open a scratch buffer in a horizontal split.",
         fun: hsplit_new,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "tutor",
-        aliases: &[],
-        doc: "Open the tutorial.",
-        fun: tutor,
         completer: CommandCompleter::none(),
         signature: Signature {
             positionals: (0, Some(0)),
@@ -3820,9 +3594,112 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
         },
     },
     TypableCommand {
+        name: "set",
+        aliases: &["se"],
+        doc: "Set or query editor options: `:set number`, `:set nonumber`, `:set number!`, `:set tabstop?`, `:set tabstop&`, `:set tabstop=4 shiftwidth=4`, `:set formatoptions+=r`. With no argument, show the options that differ from their default.",
+        fun: set_vim_options,
+        completer: CommandCompleter::none(),
+        signature: Signature {
+            positionals: (0, Some(1)),
+            raw_after: Some(0),
+            ..Signature::DEFAULT
+        },
+    },
+    vim_ex_command("setfiletype", &["setf"], "Set the buffer language (`filetype`): `:setfiletype rust`.", set_filetype),
+    vim_ex_command("map", &[], "Map the key sequence {lhs} to {rhs} in Normal, Visual and Operator-pending mode: `:map {lhs} {rhs}`. The keys of {rhs} are mapped again. With {lhs} only, or no argument, list the mappings.", crate::vim::mapping::ex::map),
+    vim_ex_command("nmap", &["nm"], "Map the key sequence {lhs} to {rhs} in Normal mode: `:nmap {lhs} {rhs}`. The keys of {rhs} are mapped again. With {lhs} only, or no argument, list the mappings.", crate::vim::mapping::ex::nmap),
+    vim_ex_command("vmap", &["vm"], "Map the key sequence {lhs} to {rhs} in Visual mode: `:vmap {lhs} {rhs}`. The keys of {rhs} are mapped again. With {lhs} only, or no argument, list the mappings.", crate::vim::mapping::ex::vmap),
+    vim_ex_command("xmap", &["xm"], "Map the key sequence {lhs} to {rhs} in Visual mode: `:xmap {lhs} {rhs}`. The keys of {rhs} are mapped again. With {lhs} only, or no argument, list the mappings.", crate::vim::mapping::ex::xmap),
+    vim_ex_command("omap", &["om"], "Map the key sequence {lhs} to {rhs} in Operator-pending mode: `:omap {lhs} {rhs}`. The keys of {rhs} are mapped again. With {lhs} only, or no argument, list the mappings.", crate::vim::mapping::ex::omap),
+    vim_ex_command("imap", &["im"], "Map the key sequence {lhs} to {rhs} in Insert mode: `:imap {lhs} {rhs}`. The keys of {rhs} are mapped again. With {lhs} only, or no argument, list the mappings.", crate::vim::mapping::ex::imap),
+    vim_ex_command("cmap", &["cm"], "Map the key sequence {lhs} to {rhs} in Command-line mode: `:cmap {lhs} {rhs}`. The keys of {rhs} are mapped again. With {lhs} only, or no argument, list the mappings.", crate::vim::mapping::ex::cmap),
+    vim_ex_command("map!", &[], "Like `:map`, for Insert and Command-line mode.", crate::vim::mapping::ex::map_bang),
+    vim_ex_command("noremap", &["no"], "Like `:map`, but the keys of {rhs} are not mapped again.", crate::vim::mapping::ex::noremap),
+    vim_ex_command("nnoremap", &["nn"], "Like `:nmap`, but the keys of {rhs} are not mapped again.", crate::vim::mapping::ex::nnoremap),
+    vim_ex_command("vnoremap", &["vn"], "Like `:vmap`, but the keys of {rhs} are not mapped again.", crate::vim::mapping::ex::vnoremap),
+    vim_ex_command("xnoremap", &["xn"], "Like `:xmap`, but the keys of {rhs} are not mapped again.", crate::vim::mapping::ex::xnoremap),
+    vim_ex_command("onoremap", &["ono"], "Like `:omap`, but the keys of {rhs} are not mapped again.", crate::vim::mapping::ex::onoremap),
+    vim_ex_command("inoremap", &["ino"], "Like `:imap`, but the keys of {rhs} are not mapped again.", crate::vim::mapping::ex::inoremap),
+    vim_ex_command("cnoremap", &["cno"], "Like `:cmap`, but the keys of {rhs} are not mapped again.", crate::vim::mapping::ex::cnoremap),
+    vim_ex_command("noremap!", &["no!"], "Like `:map!`, but the keys of {rhs} are not mapped again.", crate::vim::mapping::ex::noremap_bang),
+    vim_ex_command("unmap", &["unm"], "Remove the mapping of {lhs} in Normal, Visual and Operator-pending mode.", crate::vim::mapping::ex::unmap),
+    vim_ex_command("nunmap", &["nun"], "Remove the mapping of {lhs} in Normal mode.", crate::vim::mapping::ex::nunmap),
+    vim_ex_command("vunmap", &["vu"], "Remove the mapping of {lhs} in Visual mode.", crate::vim::mapping::ex::vunmap),
+    vim_ex_command("xunmap", &["xu"], "Remove the mapping of {lhs} in Visual mode.", crate::vim::mapping::ex::xunmap),
+    vim_ex_command("ounmap", &["ou"], "Remove the mapping of {lhs} in Operator-pending mode.", crate::vim::mapping::ex::ounmap),
+    vim_ex_command("iunmap", &["iu"], "Remove the mapping of {lhs} in Insert mode.", crate::vim::mapping::ex::iunmap),
+    vim_ex_command("cunmap", &["cu"], "Remove the mapping of {lhs} in Command-line mode.", crate::vim::mapping::ex::cunmap),
+    vim_ex_command("unmap!", &["unm!"], "Remove the mapping of {lhs} in Insert and Command-line mode.", crate::vim::mapping::ex::unmap_bang),
+    vim_ex_command("mapclear", &["mapc"], "Remove all mappings of Normal, Visual and Operator-pending mode.", crate::vim::mapping::ex::mapclear),
+    vim_ex_command("nmapclear", &["nmapc"], "Remove all mappings of Normal mode.", crate::vim::mapping::ex::nmapclear),
+    vim_ex_command("vmapclear", &["vmapc"], "Remove all mappings of Visual mode.", crate::vim::mapping::ex::vmapclear),
+    vim_ex_command("xmapclear", &["xmapc"], "Remove all mappings of Visual mode.", crate::vim::mapping::ex::xmapclear),
+    vim_ex_command("omapclear", &["omapc"], "Remove all mappings of Operator-pending mode.", crate::vim::mapping::ex::omapclear),
+    vim_ex_command("imapclear", &["imapc"], "Remove all mappings of Insert mode.", crate::vim::mapping::ex::imapclear),
+    vim_ex_command("cmapclear", &["cmapc"], "Remove all mappings of Command-line mode.", crate::vim::mapping::ex::cmapclear),
+    vim_ex_command("mapclear!", &["mapc!"], "Remove all mappings of Insert and Command-line mode.", crate::vim::mapping::ex::mapclear_bang),
+    vim_ex_command("abbreviate", &["ab", "abbr", "abbrev"], "Add an abbreviation for Insert and Command-line mode: `:abbreviate {lhs} {rhs}`. It expands when a character that is no keyword character is typed after {lhs}. With {lhs} only, or no argument, list the abbreviations.", crate::vim::mapping::ex::abbreviate),
+    vim_ex_command("iabbrev", &["ia", "iab", "iabbr"], "Add an abbreviation for Insert mode: `:iabbrev {lhs} {rhs}`. It expands when a character that is no keyword character is typed after {lhs}. With {lhs} only, or no argument, list the abbreviations.", crate::vim::mapping::ex::iabbrev),
+    vim_ex_command("cabbrev", &["ca", "cab", "cabbr"], "Add an abbreviation for Command-line mode: `:cabbrev {lhs} {rhs}`. It expands when a character that is no keyword character is typed after {lhs}. With {lhs} only, or no argument, list the abbreviations.", crate::vim::mapping::ex::cabbrev),
+    vim_ex_command("noreabbrev", &["norea", "noreab"], "Like `:abbreviate`, but the keys of {rhs} are not mapped.", crate::vim::mapping::ex::noreabbrev),
+    vim_ex_command("inoreabbrev", &["inorea", "inoreab"], "Like `:iabbrev`, but the keys of {rhs} are not mapped.", crate::vim::mapping::ex::inoreabbrev),
+    vim_ex_command("cnoreabbrev", &["cnorea", "cnoreab"], "Like `:cabbrev`, but the keys of {rhs} are not mapped.", crate::vim::mapping::ex::cnoreabbrev),
+    vim_ex_command("unabbreviate", &["una", "unab"], "Remove the abbreviation {lhs} of Insert and Command-line mode.", crate::vim::mapping::ex::unabbreviate),
+    vim_ex_command("iunabbrev", &["iuna", "iunab"], "Remove the abbreviation {lhs} of Insert mode.", crate::vim::mapping::ex::iunabbrev),
+    vim_ex_command("cunabbrev", &["cuna", "cunab"], "Remove the abbreviation {lhs} of Command-line mode.", crate::vim::mapping::ex::cunabbrev),
+    vim_ex_command("abclear", &["abc"], "Remove all abbreviations of Insert and Command-line mode.", crate::vim::mapping::ex::abclear),
+    vim_ex_command("iabclear", &["iabc"], "Remove all abbreviations of Insert mode.", crate::vim::mapping::ex::iabclear),
+    vim_ex_command("cabclear", &["cabc"], "Remove all abbreviations of Command-line mode.", crate::vim::mapping::ex::cabclear),
+    vim_ex_command("history", &["his", "hist", "histo", "histor"], "List the lines that were entered on the command line: `:history [{name}] [{first}][, [{last}]]`.", crate::vim::cmdline::ex::history),
+    vim_ex_command("digraphs", &["dig", "digr", "digra", "digrap", "digraph"], "List the digraphs, or define some: `:digraphs {char1}{char2} {number} ...`.", crate::vim::digraphs::ex::digraphs),
+    vim_ex_command("digraphs!", &["dig!", "digr!", "digra!", "digrap!", "digraph!"], "List the digraphs under headers that name each kind of character.", crate::vim::digraphs::ex::digraphs_bang),
+    vim_ex_command("mark", &["k", "ma"], "Set a mark at the cursor.", crate::vim::marks::ex::mark),
+    vim_ex_command("marks", &[], "List the marks that are set: all of them, or those named (`:marks aB`).", crate::vim::marks::ex::marks),
+    vim_ex_command("delmarks", &["delm"], "Delete the marks named: single marks and ranges (`:delmarks a b-d X`).", crate::vim::marks::ex::delmarks),
+    vim_ex_command("delmarks!", &["delm!"], "Delete all marks of the current buffer except `A`-`Z` and `0`-`9`.", crate::vim::marks::ex::delmarks_bang),
+    vim_ex_command("jumps", &["ju"], "List the jumplist of the current window.", crate::vim::marks::ex::jumps),
+    vim_ex_command("clearjumps", &["cle"], "Clear the jumplist of the current window.", crate::vim::marks::ex::clearjumps),
+    vim_ex_command("changes", &[], "List the changelist of the current buffer.", crate::vim::marks::ex::changes),
+    TypableCommand {
+        name: "registers",
+        aliases: &["reg", "display", "di"],
+        doc: "List the registers with their type and text: all that hold something, or those named (`:registers a b`).",
+        fun: show_registers,
+        completer: CommandCompleter::none(),
+        signature: Signature {
+            positionals: (0, Some(1)),
+            raw_after: Some(0),
+            ..Signature::DEFAULT
+        },
+    },
+    TypableCommand {
+        name: "setlocal",
+        aliases: &["setl"],
+        doc: "Like `:set`, but set only the value of the current buffer or window.",
+        fun: setlocal_vim_options,
+        completer: CommandCompleter::none(),
+        signature: Signature {
+            positionals: (0, Some(1)),
+            raw_after: Some(0),
+            ..Signature::DEFAULT
+        },
+    },
+    TypableCommand {
+        name: "setglobal",
+        aliases: &["setg"],
+        doc: "Like `:set`, but set only the global value, which new buffers and windows start from.",
+        fun: setglobal_vim_options,
+        completer: CommandCompleter::none(),
+        signature: Signature {
+            positionals: (0, Some(1)),
+            raw_after: Some(0),
+            ..Signature::DEFAULT
+        },
+    },
+    TypableCommand {
         name: "set-option",
-        aliases: &["set"],
-        doc: "Set a config option at runtime.\nFor example to disable smart case search, use `:set search.smart-case false`.",
+        aliases: &[],
+        doc: "Set a config option at runtime. Use `:set` for options such as `number`.\nFor example to enable auto-pairs, use `:set-option auto-pairs true`.",
         fun: set_option,
         // TODO: Add support for completion of the options value(s), when appropriate.
         completer: CommandCompleter::positional(&[completers::setting]),
@@ -3835,7 +3712,7 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
     TypableCommand {
         name: "toggle-option",
         aliases: &["toggle"],
-        doc: "Toggle a config option at runtime.\nFor example to toggle smart case search, use `:toggle search.smart-case`.",
+        doc: "Toggle a config option at runtime. Use `:set {option}!` for options such as `number`.\nFor example to toggle auto-pairs, use `:toggle auto-pairs`.",
         fun: toggle_option,
         completer: CommandCompleter::positional(&[completers::setting]),
         signature: Signature {
@@ -3847,7 +3724,7 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
     TypableCommand {
         name: "get-option",
         aliases: &["get"],
-        doc: "Get the current value of a config option.",
+        doc: "Get the current value of a config option. Use `:set {option}?` for options such as `number`.",
         fun: get_option,
         completer: CommandCompleter::positional(&[completers::setting]),
         signature: Signature {
@@ -3856,34 +3733,9 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
         },
     },
     TypableCommand {
-        name: "sort",
-        aliases: &[],
-        doc: "Sort ranges in selection.",
-        fun: sort,
-        completer: CommandCompleter::none(),
-        signature: Signature {
-            positionals: (0, Some(0)),
-            flags: &[
-                Flag {
-                    name: "insensitive",
-                    alias: Some('i'),
-                    doc: "sort the ranges case-insensitively",
-                    ..Flag::DEFAULT
-                },
-                Flag {
-                    name: "reverse",
-                    alias: Some('r'),
-                    doc: "sort ranges in reverse order",
-                    ..Flag::DEFAULT
-                },
-            ],
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
         name: "reflow",
         aliases: &[],
-        doc: "Hard-wrap the current selection of lines to a given width.",
+        doc: "Hard-wrap the lines of the range, or the current line, to a given width.",
         fun: reflow,
         completer: CommandCompleter::none(),
         signature: Signature {
@@ -3907,6 +3759,17 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
         aliases: &[],
         doc: "Refresh user config.",
         fun: refresh_config,
+        completer: CommandCompleter::none(),
+        signature: Signature {
+            positionals: (0, Some(0)),
+            ..Signature::DEFAULT
+        },
+    },
+    TypableCommand {
+        name: "tutor",
+        aliases: &[],
+        doc: "Open the lesson: a new copy of the tutor in a tab page of its own, to edit and to leave with `:q!`. It is no file, and the installed lesson is never written. `vx --tutor` starts on it.",
+        fun: crate::vim::tutor::ex_tutor,
         completer: CommandCompleter::none(),
         signature: Signature {
             positionals: (0, Some(0)),
@@ -3938,7 +3801,7 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
     TypableCommand {
         name: "log-open",
         aliases: &[],
-        doc: "Open the helix log file.",
+        doc: "Open the vilix log file.",
         fun: open_log,
         completer: CommandCompleter::none(),
         signature: Signature {
@@ -3980,7 +3843,7 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
     },
     TypableCommand {
         name: "run-shell-command",
-        aliases: &["sh", "!"],
+        aliases: &["sh"],
         doc: "Run a shell command",
         fun: run_shell_command,
         completer: SHELL_COMPLETER,
@@ -3989,7 +3852,7 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
     TypableCommand {
         name: "reset-diff-change",
         aliases: &["diffget", "diffg"],
-        doc: "Reset the diff change at the cursor position.",
+        doc: "Reset the diff change at the cursor position: the lines of the last commit are put back. With a range, every change that has a line in the range: `:%reset-diff-change` resets them all.",
         fun: reset_diff_change,
         completer: CommandCompleter::none(),
         signature: Signature {
@@ -4017,6 +3880,18 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
         signature: Signature {
             positionals: (2, Some(2)),
             raw_after: Some(1),
+            ..Signature::DEFAULT
+        },
+    },
+    TypableCommand {
+        name: "copy-register",
+        aliases: &[],
+        doc: "Copy the text and the type of the first register into the second. An uppercase second name appends.",
+        fun: copy_register,
+        completer: CommandCompleter::none(),
+        signature: Signature {
+            positionals: (1, Some(1)),
+            raw_after: Some(0),
             ..Signature::DEFAULT
         },
     },
@@ -4061,17 +3936,6 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
         completer: CommandCompleter::all(completers::register),
         signature: Signature {
             positionals: (0, Some(1)),
-            ..Signature::DEFAULT
-        },
-    },
-    TypableCommand {
-        name: "read",
-        aliases: &["r"],
-        doc: "Load a file into buffer",
-        fun: read,
-        completer: CommandCompleter::positional(&[completers::filename]),
-        signature: Signature {
-            positionals: (1, Some(1)),
             ..Signature::DEFAULT
         },
     },
@@ -4134,30 +3998,30 @@ pub static TYPABLE_COMMAND_MAP: LazyLock<HashMap<&'static str, &'static TypableC
             .collect()
     });
 
-fn execute_command_line(
+/// Runs what is on the command line: the Ex line that was entered, or, while
+/// it is typed, the preview of its command.
+pub(crate) fn execute_command_line(
     cx: &mut compositor::Context,
     input: &str,
     event: PromptEvent,
 ) -> anyhow::Result<()> {
-    let (command, rest, _) = command_line::split(input);
-    if command.is_empty() {
-        return Ok(());
-    }
-
-    // If command is numeric, interpret as line number and go there.
-    if command.parse::<usize>().is_ok() && rest.trim().is_empty() {
-        let cmd = TYPABLE_COMMAND_MAP.get("goto").unwrap();
-        return execute_command(cx, cmd, command, event);
-    }
-
-    match typed::TYPABLE_COMMAND_MAP.get(command) {
-        Some(cmd) => execute_command(cx, cmd, rest, event),
-        None if event == PromptEvent::Validate => Err(anyhow!("no such command: '{command}'")),
-        None => Ok(()),
+    use crate::vim::ex::line;
+    if event == PromptEvent::Validate {
+        line::execute(cx, input, true)
+    } else {
+        line::preview(cx, input, event)
     }
 }
 
-pub(super) fn execute_command(
+/// Runs an Ex command line as if it was typed and entered. This is how the
+/// `<Cmd>…<CR>` of a mapping runs.
+pub fn execute_ex_line(cx: &mut compositor::Context, line: &str) {
+    if let Err(err) = crate::vim::ex::line::execute(cx, line, false) {
+        cx.editor.set_error(err.to_string());
+    }
+}
+
+pub(crate) fn execute_command(
     cx: &mut compositor::Context,
     cmd: &TypableCommand,
     args: &str,
@@ -4165,7 +4029,32 @@ pub(super) fn execute_command(
 ) -> anyhow::Result<()> {
     let args = if event == PromptEvent::Validate {
         Args::parse(args, cmd.signature, true, |token| {
-            expansion::expand(cx.editor, token).map_err(|err| err.into())
+            // a shell command and a pattern are no arguments of Helix
+            if crate::vim::mapping::ex::reads_literal_keys(cmd.name)
+                || matches!(
+                    cmd.name,
+                    "!" | "read"
+                        | "sort"
+                        | "sort!"
+                        | "substitute"
+                        | "help"
+                        | "&"
+                        | "&&"
+                        | "~"
+                        | "normal"
+                        | "normal!"
+                        | "global"
+                        | "global!"
+                        | "vglobal"
+                        // two register names, of which `%` is one
+                        | "copy-register"
+                )
+                || crate::vim::files::reads_literal(cmd.name)
+            {
+                Ok(token.content)
+            } else {
+                expansion::expand(cx.editor, token).map_err(|err| err.into())
+            }
         })
         .map_err(|err| anyhow!("'{}': {err}", cmd.name))?
     } else {
@@ -4176,8 +4065,38 @@ pub(super) fn execute_command(
     (cmd.fun)(cx, args, event).map_err(|err| anyhow!("'{}': {err}", cmd.name))
 }
 
-#[allow(clippy::unnecessary_unwrap)]
 pub(super) fn command_mode(cx: &mut Context) {
+    command_mode_with(cx, String::new());
+}
+
+/// Runs `line` as an Ex line that was typed and entered on the command
+/// line: it goes into the history and the Register `:`.
+pub(crate) fn enter_ex_line(cx: &mut compositor::Context, line: &str) {
+    cx.editor
+        .cmdline_history
+        .of_mut(helix_view::cmdline::Kind::Command)
+        .add(line);
+    if let Err(err) = cx.editor.registers.push(':', line.to_string()) {
+        cx.editor.set_error(err.to_string());
+    }
+    cx.editor.ex.entered = true;
+    if let Err(err) = execute_command_line(cx, line, PromptEvent::Validate) {
+        cx.editor.set_error(err.to_string());
+    }
+}
+
+/// Opens the command line with `line` on it, as if it was typed there, and
+/// the cursor at the byte `cursor` of it.
+pub(crate) fn command_mode_at(cx: &mut Context, line: String, cursor: usize) {
+    command_line(cx, line, Some(cursor));
+}
+
+/// Opens the command line with `line` on it.
+pub(crate) fn command_mode_with(cx: &mut Context, line: String) {
+    command_line(cx, line, None);
+}
+
+fn command_line(cx: &mut Context, line: String, cursor: Option<usize>) {
     // Keep the register selected before `:` (as in `"a:yank-join`) for the typed command.
     let register = cx.register;
     let mut prompt = Prompt::new(
@@ -4194,15 +4113,43 @@ pub(super) fn command_mode(cx: &mut Context) {
         },
     );
     prompt.doc_fn = Box::new(command_line_doc);
+    if !line.is_empty() {
+        prompt = prompt.with_line(line, cx.editor);
+    }
+
+    if let Some(cursor) = cursor {
+        prompt = prompt.typed_with_cursor(cursor);
+    }
 
     // Calculate initial completion
     prompt.recalculate_completion(cx.editor);
     cx.push_layer(Box::new(prompt));
 }
 
+#[test]
+fn command_hints_explain_the_command_without_editor_comparisons() {
+    for command in TYPABLE_COMMAND_LIST {
+        let doc = command.doc.to_ascii_lowercase();
+        for phrase in [
+            "as vim",
+            "as in vim",
+            "like vim",
+            "vim's ",
+            "as neovim",
+            "like neovim",
+        ] {
+            assert!(
+                !doc.contains(phrase),
+                ":{}, redundant comparison: {}",
+                command.name,
+                command.doc
+            );
+        }
+    }
+}
+
 fn command_line_doc(input: &str) -> Option<Cow<'_, str>> {
-    let (command, _, _) = command_line::split(input);
-    let command = TYPABLE_COMMAND_MAP.get(command)?;
+    let command = crate::vim::ex::line::command_of(input)?;
 
     if command.aliases.is_empty() && command.signature.flags.is_empty() {
         return Some(Cow::Borrowed(command.doc));
@@ -4563,7 +4510,7 @@ fn current_workspace(cx: &compositor::Context) -> std::path::PathBuf {
 
 /// Whether the currently focused document's workspace is trusted for git operations (gix
 /// `Trust::Full`).
-fn doc_trust_full(editor: &helix_view::Editor) -> bool {
+pub(crate) fn doc_trust_full(editor: &helix_view::Editor) -> bool {
     let (_, doc) = current_ref!(editor);
     editor
         .workspace_trust

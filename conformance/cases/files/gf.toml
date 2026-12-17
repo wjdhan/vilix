@@ -1,0 +1,116 @@
+# The file whose name is under the cursor: `gf` and `gF` (`[f` and `]f` are
+# `gf`), `CTRL-W f`, `CTRL-W CTRL-F` and `CTRL-W F`, which split the window,
+# and `CTRL-W gf` and `CTRL-W gF`, which open a tab page.
+#
+# A case has no files: the Oracle runs in an empty directory and the harness
+# in the directory of the crate. So these cases are of names that are no
+# files (`E447`), of lines with no name (`E446`) and of counts (`E447`
+# again): nothing is edited, no window is split, no tab page is opened, the
+# cursor stays and nothing is a jump. What the keys do with a file that is
+# there, and what they say, is in the Hand-written tests of
+# `helix-term/tests/test/vim/goto_file.rs`.
+
+[defaults]
+buffer = """
+see zznone.txt here
+  zzdir/zznone:3 (zzother) end.
+
+last zzname
+"""
+
+# every key, with and without a count, at every kind of place
+[[product]]
+name = '{count}{key} {at}'
+keys = '{where}{count}{key}'
+axes = [
+  [{ count = '' }, { count = '2' }, { count = '3' }],
+  [
+    { key = 'gf' },
+    { key = 'gF' },
+    { key = '[f' },
+    { key = ']f' },
+    { key = '<C-w>f' },
+    { key = '<C-w><C-f>' },
+    { key = '<C-w>F' },
+    { key = '<C-w>gf' },
+    { key = '<C-w>gF' },
+  ],
+  [
+    { where = '', at = 'at the start of the buffer' },
+    { where = 'w', at = 'on a name' },
+    { where = '$', at = 'at the end of a line' },
+    { where = 'j', at = 'in the blanks before a name with a number' },
+    { where = 'jf(', at = 'on a bracket before a name' },
+    { where = 'j$', at = 'on the dot after the last name' },
+    { where = 'jj', at = 'in an empty line' },
+    { where = 'G$', at = 'at the end of the buffer' },
+  ],
+]
+
+# the count after `CTRL-W`
+[[product]]
+name = 'CTRL-W {count}{key} on a name'
+keys = 'w<C-w>{count}{key}'
+axes = [
+  [{ count = '1' }, { count = '2' }],
+  [{ key = 'f' }, { key = '<C-f>' }, { key = 'F' }, { key = 'gf' }, { key = 'gF' }],
+]
+
+# no jump is made: `CTRL-O` goes to the one before
+[[product]]
+name = '{key} is no jump'
+keys = 'Gggw{key}<C-o>'
+axes = [
+  [
+    { key = 'gf' },
+    { key = 'gF' },
+    { key = '[f' },
+    { key = ']f' },
+    { key = '<C-w>f' },
+    { key = '<C-w><C-f>' },
+    { key = '<C-w>F' },
+    { key = '<C-w>gf' },
+    { key = '<C-w>gF' },
+  ],
+]
+
+# among windows and tab pages
+[[product]]
+name = '{key} {among}'
+keys = '{before}w{key}'
+axes = [
+  [
+    { key = 'gf' },
+    { key = 'gF' },
+    { key = '[f' },
+    { key = ']f' },
+    { key = '<C-w>f' },
+    { key = '<C-w><C-f>' },
+    { key = '<C-w>F' },
+    { key = '<C-w>gf' },
+    { key = '<C-w>gF' },
+  ],
+  [
+    { before = '<C-w>s', among = 'in the upper window of two' },
+    { before = '<C-w>v<C-w>l', among = 'in the right window of two' },
+    { before = ':tabnew<CR>gT', among = 'in the first tab page of two' },
+  ],
+]
+
+# `CTRL-W CTRL-G` is `CTRL-W g`
+[[case]]
+name = 'CTRL-W CTRL-G f on a name'
+keys = 'w<C-w><C-g>f'
+
+[[case]]
+name = 'CTRL-W CTRL-G F with a count in an empty line'
+keys = 'jj2<C-w><C-g>F'
+
+# a changed buffer
+[[case]]
+name = 'gf after text was changed'
+keys = 'xwgf'
+
+[[case]]
+name = 'gF after text was changed on the number'
+keys = 'jxf3gF'

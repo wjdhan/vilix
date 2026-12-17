@@ -1,0 +1,81 @@
+# What `.` after a blockwise Visual command rests on: the block it makes
+# from the cursor has exactly as many screen columns, to the line ends
+# after `$`, and a put over a block is repeated as the delete it began with.
+
+[defaults]
+buffer = """
+abcdefghijklmnopqrstuvwxyz
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+0123456789
+short
+
+abcdefghijklmnopqrstuvwxyz
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+0123456789012345
+last line of all
+"""
+
+# Where the cursor is when `.` is typed: after `$` the block goes to the
+# line ends, on or after the end of short lines it keeps its columns, and
+# the column vertical Motions aim for afterwards (`j`)
+[[product]]
+name = 'the block of the dot command: {op} then {then}'
+keys = '<C-v>jl{op}{then}'
+axes = [
+  [
+    { op = 'd' }, { op = 'cX<Esc>' }, { op = 'IX<Esc>' }, { op = 'AX<Esc>' }, { op = 'rZ' }, { op = '~' },
+    { op = '>' }, { op = '<lt>' }, { op = 'J' }, { op = '=' }, { op = 'gq' }, { op = 'p' }, { op = 'D' },
+    { op = 'y' },
+  ],
+  [
+    { then = '2j$.' }, { then = '3j$.' }, { then = '3j4l.' }, { then = '2j$h.' }, { then = '2j$hl.' },
+    { then = 'G$.' }, { then = '5j03l.j' }, { then = '2j$.j' }, { then = '5j$.' },
+  ],
+]
+
+# The columns of the block cut tabs and wide characters
+[[product]]
+name = 'the block of the dot command cuts: {op} then {then}'
+keys = 'l<C-v>j3l{op}{then}'
+buffer = "abcdefghijklmnop\nabcdefghijklmnop\na\tbcdefghi\n\tabcdefghi\n한글한글한글한글\na한글한글한글한글\nab\n\t\n"
+axes = [
+  [
+    { op = 'd' }, { op = 'cX<Esc>' }, { op = 'IX<Esc>' }, { op = 'rZ' }, { op = '~' }, { op = '>' },
+    { op = 'p' },
+  ],
+  [
+    { then = 'jj0.' }, { then = 'jj0l.' }, { then = '3j0.' }, { then = '4j0.' }, { then = '4j0l.' },
+    { then = '5j0.' }, { then = '6j0.' }, { then = '6j$.' }, { then = 'G.' },
+  ],
+]
+
+# The same for `A`. (Where the block cuts a wide character in its first
+# line and a later line is short, the Oracle pads that line with a byte
+# that is no text: that one place has no case.)
+[[product]]
+name = 'the block of the dot command cuts: AX<Esc> then {then}'
+keys = 'l<C-v>j3lAX<Esc>{then}'
+buffer = "abcdefghijklmnop\nabcdefghijklmnop\na\tbcdefghi\n\tabcdefghi\n한글한글한글한글\na한글한글한글한글\nab\n\t\n"
+axes = [
+  [
+    { then = 'jj0.' }, { then = 'jj0l.' }, { then = '3j0.' }, { then = '4j0.' }, { then = '4j0l.' },
+    { then = '6j0.' }, { then = '6j$.' }, { then = 'G.' },
+  ],
+]
+
+# A put over a block is repeated as the delete of as large a block
+[[product]]
+name = 'a put over a block: {keys} then {then}'
+keys = '{keys}{then}'
+cursor = [1, 2]
+axes = [
+  [
+    { keys = '<C-v>jlp' }, { keys = '<C-v>jlP' }, { keys = 'yiw<C-v>jlP' }, { keys = 'yy<C-v>jlP' },
+    { keys = '"ayiw<C-v>jl"ap' }, { keys = 'yiw<C-v>jl3p' }, { keys = 'yl<C-v>j$p' }, { keys = 'ylj<C-v>khp' },
+    { keys = 'yiwvlP' }, { keys = 'yiwVP' }, { keys = '<C-v>jl"zp' },
+  ],
+  [
+    { then = '' }, { then = '.' }, { then = '5j0.' }, { then = '..' }, { then = '5j0.p' }, { then = '5j0"b.' },
+    { then = 'G$.' }, { then = '6j0.u' },
+  ],
+]

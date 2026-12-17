@@ -272,6 +272,21 @@ impl<T: ?Sized> Drop for RawBox<T> {
     }
 }
 
+/// The lines of a closed fold, which are displayed as one line: `text`,
+/// then the first of the lines.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FoldedLines {
+    /// The first char of the first line.
+    pub start: usize,
+    /// The char after the last one of the first line: its line break. From
+    /// here to `end` nothing is displayed but one line break.
+    pub hide: usize,
+    /// The char after the line break of the last line.
+    pub end: usize,
+    /// What is displayed before the first line.
+    pub text: Box<str>,
+}
+
 /// Annotations that change that is displayed when the document is render.
 /// Also commonly called virtual text.
 #[derive(Default)]
@@ -279,6 +294,8 @@ pub struct TextAnnotations<'a> {
     inline_annotations: Vec<Layer<'a, InlineAnnotation, Option<Highlight>>>,
     overlays: Vec<Layer<'a, Overlay, Option<Highlight>>>,
     line_annotations: Vec<(Cell<usize>, RawBox<dyn LineAnnotation + 'a>)>,
+    folds: Vec<FoldedLines>,
+    fold_highlight: Option<Highlight>,
 }
 
 impl Debug for TextAnnotations<'_> {
@@ -337,6 +354,38 @@ impl<'a> TextAnnotations<'a> {
         self
     }
 
+    /// Sets the closed folds: the lines of each are displayed as one line.
+    ///
+    /// The folds **must be sorted** and must not overlap. Their text is
+    /// rendered with `highlight` patched on top of `ui.text`.
+    pub fn set_folds(
+        &mut self,
+        folds: Vec<FoldedLines>,
+        highlight: Option<Highlight>,
+    ) -> &mut Self {
+        self.folds = folds;
+        self.fold_highlight = highlight;
+        self
+    }
+
+    /// Whether any lines are folded.
+    pub fn has_folds(&self) -> bool {
+        !self.folds.is_empty()
+    }
+
+    /// The closed fold `char_idx` is in.
+    pub fn fold_at(&self, char_idx: usize) -> Option<&FoldedLines> {
+        if self.folds.is_empty() {
+            return None;
+        }
+        let index = self.folds.partition_point(|fold| fold.end <= char_idx);
+        self.folds.get(index).filter(|fold| fold.start <= char_idx)
+    }
+
+    pub(crate) fn fold_highlight(&self) -> Option<Highlight> {
+        self.fold_highlight
+    }
+
     /// Add new grapheme overlays.
     ///
     /// The overlaid grapheme will be rendered with `highlight`
@@ -362,12 +411,6 @@ impl<'a> TextAnnotations<'a> {
         self.line_annotations
             .push((Cell::new(usize::MAX), layer.into()));
         self
-    }
-
-    /// Removes all line annotations, useful for vertical motions
-    /// so that virtual text lines are automatically skipped.
-    pub fn clear_line_annotations(&mut self) {
-        self.line_annotations.clear();
     }
 
     pub(crate) fn next_inline_annotation_at(

@@ -1,0 +1,12 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"cross:","input":"d2a528bca622d244","text":"xxx yyy\n c\nnext\n","cursor":[1,7],"mode":"replace","marks":{".":[2,0]}},
+    {"name":"cross:<BS>","input":"a50bd9f95f82a6d5","text":"xxx yyc\n c\nnext\n","cursor":[1,6],"mode":"replace","marks":{".":[1,6]}},
+    {"name":"cross:<BS><BS>","input":"f316d512ddc0d4c4","text":"xxx ybc\n c\nnext\n","cursor":[1,5],"mode":"replace","marks":{".":[1,5]}},
+    {"name":"cross:<BS><BS><BS>","input":"fc2474346e581155","text":"xxx bbc\n c\nnext\n","cursor":[1,4],"mode":"replace","marks":{".":[1,4]}},
+    {"name":"cross:<BS><BS><BS><BS>","input":"79b8a7610b582744","text":"xxxbbbc\n c\nnext\n","cursor":[1,3],"mode":"replace","marks":{".":[1,3]}},
+    {"name":"cross:<C-u>","input":"e3fc972963ac1793","text":"a bbbbc\n c\nnext\n","cursor":[1,0],"mode":"replace","marks":{".":[1,0]}},
+    {"name":"cross:<C-w>","input":"59d3c7995f71e859","text":"xxx bbc\n c\nnext\n","cursor":[1,4],"mode":"replace","marks":{".":[1,4]}}
+  ]
+}

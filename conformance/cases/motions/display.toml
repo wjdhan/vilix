@@ -1,0 +1,116 @@
+# The Motions over the screen lines of a wrapped line: `gj gk`, `g<Down>
+# g<Up>`, `g0 g<Home> g^ g$ g<End> gm`; and `gM`. The window is 80 columns
+# wide. Without `wrap` they act on the part of the line the window shows.
+
+[defaults]
+buffer = """
+w000 w001 w002 w003 w004 w005 w006 w007 w008 w009 w010 w011 w012 w013 w014 w015 w016 w017 w018 w019 w020 w021 w022 w023 w024 w025 w026 w027 w028 w029 w030 w031 w032 w033 w034 w035 w036 w037 w038 w039
+short
+    x000 x001 x002 x003 x004 x005 x006 x007 x008 x009 x010 x011 x012 x013 x014 x015 x016 x017 x018 x019 x020 x021 x022 x023 x024 x025 x026 x027 x028 x029 x030 x031 x032   
+
+가나다라마바사아자차가나다라마바사아자차가나다라마바사아자차가나다라마바사아자차가나다라마바사아자차
+a	b	cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+end
+"""
+
+[[product]]
+name = '{n}{key} in the first screen line'
+keys = '{n}{key}'
+cursor = [1, 10]
+axes = [
+  [{ key = 'gj' }, { key = 'gk' }, { key = 'g<Down>' }, { key = 'g<Up>' }, { key = 'g$' }, { key = 'g<End>' }, { key = 'gM' }],
+  [{ n = '' }, { n = '2' }, { n = '9' }],
+]
+
+[[product]]
+name = '{key} in the first screen line'
+keys = '{key}'
+cursor = [1, 10]
+axes = [[{ key = 'g0' }, { key = 'g<Home>' }, { key = 'g^' }, { key = 'gm' }, { key = '5gm' }, { key = '3g0' }, { key = '3g^' }, { key = '3g<Home>' }, { key = '75gM' }, { key = '100gM' }, { key = '101gM' }]]
+
+[[product]]
+name = '{key} in the second screen line'
+keys = '{key}'
+cursor = [1, 100]
+axes = [[
+  { key = 'gj' }, { key = 'gk' }, { key = '2gj' }, { key = '2gk' }, { key = 'g<Down>' }, { key = 'g<Up>' },
+  { key = 'g0' }, { key = 'g<Home>' }, { key = 'g^' }, { key = 'g$' }, { key = 'g<End>' }, { key = 'gm' }, { key = 'gM' }, { key = '2g$' }, { key = '3g$' }, { key = '10gM' },
+]]
+
+[[product]]
+name = '{key} in the last screen line'
+keys = '{key}'
+cursor = [1, 190]
+axes = [[{ key = 'gj' }, { key = 'gk' }, { key = 'g0' }, { key = 'g^' }, { key = 'g$' }, { key = 'gm' }, { key = '2g$' }, { key = 'g<End>' }]]
+
+[[product]]
+name = '{key} around blanks'
+keys = '{key}'
+cursor = [3, 90]
+axes = [[{ key = 'g0' }, { key = 'g^' }, { key = 'g$' }, { key = 'g<End>' }, { key = 'gkg^' }, { key = 'gkg0' }, { key = 'gjg$' }, { key = 'gjg<End>' }, { key = 'gjgj' }, { key = 'gkgk' }]]
+
+[[product]]
+name = '{key} in a short line'
+keys = '{key}'
+cursor = [2, 2]
+axes = [[{ key = 'gj' }, { key = 'gk' }, { key = 'g0' }, { key = 'g^' }, { key = 'g$' }, { key = 'gm' }, { key = 'gM' }, { key = 'g<End>' }, { key = 'g<Home>' }]]
+
+[[product]]
+name = '{key} on an empty line'
+keys = '{key}'
+cursor = [4, 0]
+axes = [[{ key = 'gj' }, { key = 'gk' }, { key = 'g0' }, { key = 'g$' }, { key = 'gm' }, { key = 'gM' }, { key = 'g^' }]]
+
+[[product]]
+name = '{key} over wide characters'
+keys = '{key}'
+cursor = [5, 9]
+axes = [[{ key = 'gj' }, { key = 'gk' }, { key = '2gj' }, { key = 'g$' }, { key = 'g0' }, { key = 'gm' }, { key = 'gM' }, { key = 'gjg0' }, { key = 'gjg$' }, { key = 'lgj' }]]
+
+[[product]]
+name = '{key} over tabs'
+keys = '{key}'
+cursor = [6, 0]
+axes = [[{ key = 'gj' }, { key = 'lgj' }, { key = 'g$' }, { key = 'gm' }, { key = 'gM' }, { key = 'gjgk' }, { key = 'lgjgk' }]]
+
+[[product]]
+name = '{key} at the ends of the buffer'
+keys = '{key}'
+axes = [[{ key = 'gk' }, { key = 'g<Up>' }, { key = 'Ggj' }, { key = 'Gg<Down>' }, { key = 'G2g$' }, { key = 'G9gk' }, { key = '99gj' }]]
+
+[[product]]
+name = 'column kept: {keys}'
+keys = '{keys}'
+cursor = [3, 0]
+axes = [[
+  { keys = '$gj' }, { keys = '$gjgj' }, { keys = '$gk' }, { keys = '$gkgk' }, { keys = 'g$gj' }, { keys = 'g$gjgj' }, { keys = 'g$j' }, { keys = '2g$j' },
+  { keys = '30lgjgjgj' }, { keys = '30lgkgkgk' }, { keys = '30lgjj' }, { keys = '30lgjgjk' }, { keys = 'gmj' }, { keys = 'gMk' }, { keys = 'gjg0k' }, { keys = 'g<End>j' },
+]]
+
+# ----- nowrap -----
+[[product]]
+name = '{key} without wrap'
+keys = '{key}'
+cursor = [1, 10]
+options = { wrap = false }
+axes = [[
+  { key = 'gj' }, { key = 'gk' }, { key = '2gj' }, { key = 'g<Down>' }, { key = 'jg<Up>' }, { key = 'g0' }, { key = 'g<Home>' }, { key = 'g^' },
+  { key = 'g$' }, { key = 'g<End>' }, { key = 'gm' }, { key = 'gM' }, { key = '2g$' }, { key = '3g$' }, { key = '9g$' }, { key = 'dgj' }, { key = 'dg$' }, { key = 'g$j' },
+  { key = '4jg$' }, { key = '4jgm' }, { key = '2jg^' },
+]]
+
+# ----- after an Operator -----
+[[product]]
+name = 'd{key}'
+keys = 'd{key}'
+cursor = [1, 100]
+axes = [[
+  { key = 'gj' }, { key = 'gk' }, { key = 'g0' }, { key = 'g^' }, { key = 'g$' }, { key = 'gm' }, { key = 'gM' }, { key = 'g<End>' }, { key = 'g<Home>' },
+  { key = 'g<Down>' }, { key = 'g<Up>' }, { key = '2gj' }, { key = '2g$' },
+]]
+
+[[product]]
+name = 'd{key} at the end of a line'
+keys = '${key}'
+cursor = [1, 100]
+axes = [[{ key = 'dgj' }, { key = 'dgk' }]]

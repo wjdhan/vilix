@@ -1,0 +1,2613 @@
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = "6Gma1G:'a,+1foldopen<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1foldopen<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1foldclose<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1foldclose<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1foldopen!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1foldopen!<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1foldclose!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1foldclose!<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1d<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1d<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1y<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1y<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1><CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1><CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1fold<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1fold<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1j<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1j<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1t.<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1t.<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1normal x<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1folddoopen s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1folddoclosed s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1k b<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,+1k b<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.foldopen<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.foldclose<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.foldopen!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.foldclose!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.d<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.y<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.><CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.><CR>"
+
+[[case]]
+name = "6Gma1G:'a,.fold<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.j<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.t.<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.normal x<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.folddoopen s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.folddoclosed s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.k b<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma1G:'a,.k b<CR>"
+
+[[case]]
+name = '6Gma1G:+1,9m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma1G:+1,9m0<CR>'
+
+[[case]]
+name = "6Gma2G:'a,+1foldopen<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1foldopen<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1foldclose<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1foldclose<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1foldopen!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1foldopen!<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1foldclose!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1foldclose!<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1d<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1d<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1y<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1y<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1><CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1><CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1fold<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1fold<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1j<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1j<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1t.<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1t.<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1normal x<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1folddoopen s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1folddoclosed s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1k b<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,+1k b<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.foldopen<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.foldclose<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.foldopen!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.foldclose!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.d<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.y<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.><CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.><CR>"
+
+[[case]]
+name = "6Gma2G:'a,.fold<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.j<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.t.<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.normal x<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.folddoopen s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.folddoclosed s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.k b<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma2G:.,'am0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma2G:.,'am0<CR>"
+
+[[case]]
+name = '6Gma2G:+1,9m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma2G:+1,9m0<CR>'
+
+[[case]]
+name = "6Gma3G:'a,+1m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.foldopen<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.foldclose<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.foldopen!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.foldclose!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.d<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.y<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.><CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.><CR>"
+
+[[case]]
+name = "6Gma3G:'a,.fold<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.j<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.t.<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.normal x<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.folddoopen s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.folddoclosed s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.k b<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma3G:.,'am0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma3G:.,'am0<CR>"
+
+[[case]]
+name = '6Gma3G:+1,9m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma3G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma3G:+1,9normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma3G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma4G:'a,+1m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.foldopen<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.foldclose<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.foldopen!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.foldclose!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.d<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.y<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.><CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.><CR>"
+
+[[case]]
+name = "6Gma4G:'a,.fold<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.j<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.t.<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.normal x<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.folddoopen s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.folddoclosed s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.k b<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma4G:.,'am0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma4G:.,'anormal x<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma4G:.,'anormal x<CR>"
+
+[[case]]
+name = '6Gma4G:+1,9m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma4G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma4G:+1,9normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma4G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma5G:'a,+1m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.foldopen<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.foldclose<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.foldopen!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.foldclose!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.d<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.y<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.><CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.><CR>"
+
+[[case]]
+name = "6Gma5G:'a,.fold<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.j<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.t.<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.normal x<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.folddoopen s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.folddoclosed s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.k b<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma5G:.,'am0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma5G:.,'anormal x<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma5G:.,'anormal x<CR>"
+
+[[case]]
+name = '6Gma5G:+1,9m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma5G:+1,9m0<CR>'
+
+[[case]]
+name = "6Gma6G:'a,+1m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma6G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma6G:'a,+1normal x<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma6G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma6G:'a,+1k b<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma6G:'a,+1k b<CR>"
+
+[[case]]
+name = "6Gma6G:'a,.m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma6G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma6G:.,'am0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma6G:.,'am0<CR>"
+
+[[case]]
+name = '6Gma6G:+1,9m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma6G:+1,9m0<CR>'
+
+[[case]]
+name = "6Gma7G:'a,+1m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma7G:'a,.m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afoldopen<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'afoldopen<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afoldclose<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'afoldclose<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afoldopen!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'afoldopen!<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afoldclose!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'afoldclose!<CR>"
+
+[[case]]
+name = "6Gma7G:.,'ad<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'ad<CR>"
+
+[[case]]
+name = "6Gma7G:.,'ay<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'ay<CR>"
+
+[[case]]
+name = "6Gma7G:.,'a><CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'a><CR>"
+
+[[case]]
+name = "6Gma7G:.,'afold<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'afold<CR>"
+
+[[case]]
+name = "6Gma7G:.,'aj<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'aj<CR>"
+
+[[case]]
+name = "6Gma7G:.,'am0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma7G:.,'at.<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'at.<CR>"
+
+[[case]]
+name = "6Gma7G:.,'anormal x<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma7G:.,'as/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'as/e/E/<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afolddoopen s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'afolddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afolddoclosed s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'afolddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma7G:.,'ak b<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma7G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma7G:+1,9m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma7G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma7G:+1,9normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma7G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma8G:'a,+1m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma8G:'a,.m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afoldopen<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'afoldopen<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afoldclose<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'afoldclose<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afoldopen!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'afoldopen!<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afoldclose!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'afoldclose!<CR>"
+
+[[case]]
+name = "6Gma8G:.,'ad<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'ad<CR>"
+
+[[case]]
+name = "6Gma8G:.,'ay<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'ay<CR>"
+
+[[case]]
+name = "6Gma8G:.,'a><CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'a><CR>"
+
+[[case]]
+name = "6Gma8G:.,'afold<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'afold<CR>"
+
+[[case]]
+name = "6Gma8G:.,'aj<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'aj<CR>"
+
+[[case]]
+name = "6Gma8G:.,'am0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma8G:.,'at.<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'at.<CR>"
+
+[[case]]
+name = "6Gma8G:.,'anormal x<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma8G:.,'as/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'as/e/E/<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afolddoopen s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'afolddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afolddoclosed s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'afolddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma8G:.,'ak b<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma8G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma8G:+1,9m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma8G:+1,9m0<CR>'
+
+[[case]]
+name = "6Gma9G:'a,+1m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma9G:'a,.m0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afoldopen<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'afoldopen<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afoldclose<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'afoldclose<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afoldopen!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'afoldopen!<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afoldclose!<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'afoldclose!<CR>"
+
+[[case]]
+name = "6Gma9G:.,'ad<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'ad<CR>"
+
+[[case]]
+name = "6Gma9G:.,'ay<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'ay<CR>"
+
+[[case]]
+name = "6Gma9G:.,'a><CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'a><CR>"
+
+[[case]]
+name = "6Gma9G:.,'afold<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'afold<CR>"
+
+[[case]]
+name = "6Gma9G:.,'aj<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'aj<CR>"
+
+[[case]]
+name = "6Gma9G:.,'am0<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma9G:.,'at.<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'at.<CR>"
+
+[[case]]
+name = "6Gma9G:.,'anormal x<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma9G:.,'as/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'as/e/E/<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afolddoopen s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'afolddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afolddoclosed s/e/E/<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'afolddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma9G:.,'ak b<CR>"
+keys = ":3,5fold<CR>:7,8fold<CR>6Gma9G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma9G:+1,9foldopen<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9foldopen<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9foldclose<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9foldclose<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9foldopen!<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9foldopen!<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9foldclose!<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9foldclose!<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9d<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9d<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9y<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9y<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9><CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9><CR>'
+
+[[case]]
+name = '6Gma9G:+1,9fold<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9fold<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9j<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9j<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9t.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9t.<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9normal x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9normal x<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9s/e/E/<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9s/e/E/<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9folddoopen s/e/E/<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9folddoopen s/e/E/<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9folddoclosed s/e/E/<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9folddoclosed s/e/E/<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9k b<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gma9G:+1,9k b<CR>'
+
+[[case]]
+name = "6Gma1G:'a,+1foldopen<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1foldopen<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1foldclose<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1foldclose<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1foldopen!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1foldopen!<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1foldclose!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1foldclose!<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1d<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1d<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1y<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1y<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1><CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1><CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1fold<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1fold<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1j<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1j<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1t.<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1t.<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1folddoopen s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1folddoclosed s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1k b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,+1k b<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.foldopen<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.foldclose<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.foldopen!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.foldclose!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.d<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.y<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.><CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.><CR>"
+
+[[case]]
+name = "6Gma1G:'a,.fold<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.j<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.t.<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.folddoopen s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.folddoclosed s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.k b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma1G:.,'anormal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma1G:.,'ak b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma1G:+1,9m0<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma1G:+1,9m0<CR>'
+
+[[case]]
+name = "6Gma2G:'a,+1m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.foldopen<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.foldclose<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.foldopen!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.foldclose!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.d<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.y<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.><CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.><CR>"
+
+[[case]]
+name = "6Gma2G:'a,.fold<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.j<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.t.<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.folddoopen s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.folddoclosed s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.k b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma2G:.,'am0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma2G:.,'anormal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma2G:.,'ak b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma2G:+1,9m0<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma2G:+1,9normal x<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma2G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma3G:'a,+1m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma3G:'a,+1normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.foldopen<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.foldclose<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.foldopen!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.foldclose!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.d<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.y<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.><CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.><CR>"
+
+[[case]]
+name = "6Gma3G:'a,.fold<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.j<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.t.<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.folddoopen s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.folddoclosed s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.k b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma3G:.,'am0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma3G:.,'anormal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma3G:.,'ak b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma3G:+1,9m0<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma3G:+1,9normal x<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma3G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma4G:'a,+1m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma4G:'a,+1normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.foldopen<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.foldclose<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.foldopen!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.foldclose!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.d<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.y<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.><CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.><CR>"
+
+[[case]]
+name = "6Gma4G:'a,.fold<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.j<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.t.<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.folddoopen s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.folddoclosed s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.k b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma4G:.,'am0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma4G:.,'anormal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma4G:.,'ak b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma4G:+1,9m0<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma4G:+1,9normal x<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma4G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma5G:'a,+1m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma5G:'a,+1normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.foldopen<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.foldclose<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.foldopen!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.foldclose!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.d<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.y<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.><CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.><CR>"
+
+[[case]]
+name = "6Gma5G:'a,.fold<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.j<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.t.<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.folddoopen s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.folddoclosed s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.k b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma5G:.,'am0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma5G:.,'anormal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma5G:.,'ak b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma5G:+1,9m0<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma5G:+1,9normal x<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma5G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma6G:'a,+1m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma6G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma6G:'a,+1normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma6G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma6G:'a,.m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma6G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma6G:'a,.normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma6G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma6G:.,'am0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma6G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma6G:.,'anormal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma6G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma6G:.,'ak b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma6G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma6G:+1,9m0<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma6G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma6G:+1,9normal x<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma6G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma7G:'a,+1m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma7G:'a,+1normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma7G:'a,.m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma7G:'a,.normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afoldopen<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'afoldopen<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afoldclose<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'afoldclose<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afoldopen!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'afoldopen!<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afoldclose!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'afoldclose!<CR>"
+
+[[case]]
+name = "6Gma7G:.,'ad<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'ad<CR>"
+
+[[case]]
+name = "6Gma7G:.,'ay<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'ay<CR>"
+
+[[case]]
+name = "6Gma7G:.,'a><CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'a><CR>"
+
+[[case]]
+name = "6Gma7G:.,'afold<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'afold<CR>"
+
+[[case]]
+name = "6Gma7G:.,'aj<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'aj<CR>"
+
+[[case]]
+name = "6Gma7G:.,'am0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma7G:.,'at.<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'at.<CR>"
+
+[[case]]
+name = "6Gma7G:.,'anormal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma7G:.,'as/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'as/e/E/<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afolddoopen s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'afolddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afolddoclosed s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'afolddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma7G:.,'ak b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma7G:+1,9m0<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma7G:+1,9normal x<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma7G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma8G:'a,+1m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma8G:'a,+1normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma8G:'a,.m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma8G:'a,.normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afoldopen<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'afoldopen<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afoldclose<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'afoldclose<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afoldopen!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'afoldopen!<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afoldclose!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'afoldclose!<CR>"
+
+[[case]]
+name = "6Gma8G:.,'ad<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'ad<CR>"
+
+[[case]]
+name = "6Gma8G:.,'ay<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'ay<CR>"
+
+[[case]]
+name = "6Gma8G:.,'a><CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'a><CR>"
+
+[[case]]
+name = "6Gma8G:.,'afold<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'afold<CR>"
+
+[[case]]
+name = "6Gma8G:.,'aj<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'aj<CR>"
+
+[[case]]
+name = "6Gma8G:.,'am0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma8G:.,'at.<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'at.<CR>"
+
+[[case]]
+name = "6Gma8G:.,'anormal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma8G:.,'as/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'as/e/E/<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afolddoopen s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'afolddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afolddoclosed s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'afolddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma8G:.,'ak b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma8G:+1,9m0<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma8G:+1,9normal x<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma8G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma9G:'a,+1m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma9G:'a,+1normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma9G:'a,.m0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma9G:'a,.normal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afoldopen<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'afoldopen<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afoldclose<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'afoldclose<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afoldopen!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'afoldopen!<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afoldclose!<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'afoldclose!<CR>"
+
+[[case]]
+name = "6Gma9G:.,'ad<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'ad<CR>"
+
+[[case]]
+name = "6Gma9G:.,'ay<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'ay<CR>"
+
+[[case]]
+name = "6Gma9G:.,'a><CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'a><CR>"
+
+[[case]]
+name = "6Gma9G:.,'afold<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'afold<CR>"
+
+[[case]]
+name = "6Gma9G:.,'aj<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'aj<CR>"
+
+[[case]]
+name = "6Gma9G:.,'am0<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma9G:.,'at.<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'at.<CR>"
+
+[[case]]
+name = "6Gma9G:.,'anormal x<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma9G:.,'as/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'as/e/E/<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afolddoopen s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'afolddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afolddoclosed s/e/E/<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'afolddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma9G:.,'ak b<CR> nested"
+keys = ":3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma9G:+1,9foldopen<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9foldopen<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9foldclose<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9foldclose<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9foldopen!<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9foldopen!<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9foldclose!<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9foldclose!<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9d<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9d<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9y<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9y<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9><CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9><CR>'
+
+[[case]]
+name = '6Gma9G:+1,9fold<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9fold<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9j<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9j<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9m0<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9t.<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9t.<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9normal x<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9normal x<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9s/e/E/<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9s/e/E/<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9folddoopen s/e/E/<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9folddoopen s/e/E/<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9folddoclosed s/e/E/<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9folddoclosed s/e/E/<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9k b<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gma9G:+1,9k b<CR>'
+
+[[case]]
+name = "6Gma1G:'a,+1foldopen<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1foldopen<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1foldclose<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1foldclose<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1foldopen!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1foldopen!<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1foldclose!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1foldclose!<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1d<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1d<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1y<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1y<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1><CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1><CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1fold<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1fold<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1j<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1j<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1t.<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1t.<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1folddoopen s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1folddoclosed s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,+1k b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,+1k b<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.foldopen<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.foldclose<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.foldopen!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.foldclose!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.d<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.y<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.><CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.><CR>"
+
+[[case]]
+name = "6Gma1G:'a,.fold<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.j<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.t.<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.folddoopen s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.folddoclosed s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma1G:'a,.k b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma1G:.,'anormal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma1G:.,'ak b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma1G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma1G:+1,9m0<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma1G:+1,9m0<CR>'
+
+[[case]]
+name = "6Gma2G:'a,+1foldopen<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1foldopen<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1foldclose<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1foldclose<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1foldopen!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1foldopen!<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1foldclose!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1foldclose!<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1d<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1d<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1y<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1y<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1><CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1><CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1fold<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1fold<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1j<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1j<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1t.<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1t.<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1folddoopen s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1folddoclosed s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,+1k b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,+1k b<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.foldopen<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.foldclose<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.foldopen!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.foldclose!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.d<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.y<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.><CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.><CR>"
+
+[[case]]
+name = "6Gma2G:'a,.fold<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.j<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.t.<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.folddoopen s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.folddoclosed s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma2G:'a,.k b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma2G:.,'am0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma2G:.,'anormal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma2G:.,'ak b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma2G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma2G:+1,9m0<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma2G:+1,9m0<CR>'
+
+[[case]]
+name = "6Gma3G:'a,+1m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma3G:'a,+1normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.foldopen<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.foldclose<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.foldopen!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.foldclose!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.d<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.y<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.><CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.><CR>"
+
+[[case]]
+name = "6Gma3G:'a,.fold<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.j<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.t.<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.folddoopen s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.folddoclosed s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma3G:'a,.k b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma3G:.,'am0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma3G:.,'anormal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma3G:.,'ak b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma3G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma3G:+1,9m0<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma3G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma3G:+1,9normal x<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma3G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma4G:'a,+1m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma4G:'a,+1normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.foldopen<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.foldclose<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.foldopen!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.foldclose!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.d<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.y<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.><CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.><CR>"
+
+[[case]]
+name = "6Gma4G:'a,.fold<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.j<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.t.<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.folddoopen s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.folddoclosed s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma4G:'a,.k b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma4G:.,'am0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma4G:.,'anormal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma4G:.,'ak b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma4G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma4G:+1,9m0<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma4G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma4G:+1,9normal x<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma4G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma5G:'a,+1m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma5G:'a,+1normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.foldopen<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.foldopen<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.foldclose<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.foldclose<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.foldopen!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.foldopen!<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.foldclose!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.foldclose!<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.d<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.d<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.y<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.y<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.><CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.><CR>"
+
+[[case]]
+name = "6Gma5G:'a,.fold<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.fold<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.j<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.j<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.t.<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.t.<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.s/e/E/<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.folddoopen s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.folddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.folddoclosed s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.folddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma5G:'a,.k b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:'a,.k b<CR>"
+
+[[case]]
+name = "6Gma5G:.,'am0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma5G:.,'anormal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma5G:.,'ak b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma5G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma5G:+1,9m0<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma5G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma5G:+1,9normal x<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma5G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma6G:'a,+1m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma6G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma6G:'a,+1normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma6G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma6G:'a,.m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma6G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma6G:'a,.normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma6G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma6G:.,'am0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma6G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma6G:.,'anormal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma6G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma6G:.,'ak b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma6G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma6G:+1,9m0<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma6G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma6G:+1,9normal x<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma6G:+1,9normal x<CR>'
+
+[[case]]
+name = "6Gma7G:'a,+1m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma7G:'a,+1normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma7G:'a,.m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma7G:'a,.normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afoldopen<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'afoldopen<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afoldclose<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'afoldclose<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afoldopen!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'afoldopen!<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afoldclose!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'afoldclose!<CR>"
+
+[[case]]
+name = "6Gma7G:.,'ad<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'ad<CR>"
+
+[[case]]
+name = "6Gma7G:.,'ay<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'ay<CR>"
+
+[[case]]
+name = "6Gma7G:.,'a><CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'a><CR>"
+
+[[case]]
+name = "6Gma7G:.,'afold<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'afold<CR>"
+
+[[case]]
+name = "6Gma7G:.,'aj<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'aj<CR>"
+
+[[case]]
+name = "6Gma7G:.,'am0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma7G:.,'at.<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'at.<CR>"
+
+[[case]]
+name = "6Gma7G:.,'anormal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma7G:.,'as/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'as/e/E/<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afolddoopen s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'afolddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma7G:.,'afolddoclosed s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'afolddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma7G:.,'ak b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma7G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma7G:+1,9m0<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma7G:+1,9m0<CR>'
+
+[[case]]
+name = "6Gma8G:'a,+1m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma8G:'a,+1normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma8G:'a,.m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma8G:'a,.normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afoldopen<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'afoldopen<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afoldclose<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'afoldclose<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afoldopen!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'afoldopen!<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afoldclose!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'afoldclose!<CR>"
+
+[[case]]
+name = "6Gma8G:.,'ad<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'ad<CR>"
+
+[[case]]
+name = "6Gma8G:.,'ay<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'ay<CR>"
+
+[[case]]
+name = "6Gma8G:.,'a><CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'a><CR>"
+
+[[case]]
+name = "6Gma8G:.,'afold<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'afold<CR>"
+
+[[case]]
+name = "6Gma8G:.,'aj<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'aj<CR>"
+
+[[case]]
+name = "6Gma8G:.,'am0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma8G:.,'at.<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'at.<CR>"
+
+[[case]]
+name = "6Gma8G:.,'anormal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma8G:.,'as/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'as/e/E/<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afolddoopen s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'afolddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma8G:.,'afolddoclosed s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'afolddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma8G:.,'ak b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma8G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma8G:+1,9m0<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma8G:+1,9m0<CR>'
+
+[[case]]
+name = "6Gma9G:'a,+1m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:'a,+1m0<CR>"
+
+[[case]]
+name = "6Gma9G:'a,+1normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:'a,+1normal x<CR>"
+
+[[case]]
+name = "6Gma9G:'a,.m0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:'a,.m0<CR>"
+
+[[case]]
+name = "6Gma9G:'a,.normal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:'a,.normal x<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afoldopen<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'afoldopen<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afoldclose<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'afoldclose<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afoldopen!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'afoldopen!<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afoldclose!<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'afoldclose!<CR>"
+
+[[case]]
+name = "6Gma9G:.,'ad<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'ad<CR>"
+
+[[case]]
+name = "6Gma9G:.,'ay<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'ay<CR>"
+
+[[case]]
+name = "6Gma9G:.,'a><CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'a><CR>"
+
+[[case]]
+name = "6Gma9G:.,'afold<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'afold<CR>"
+
+[[case]]
+name = "6Gma9G:.,'aj<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'aj<CR>"
+
+[[case]]
+name = "6Gma9G:.,'am0<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'am0<CR>"
+
+[[case]]
+name = "6Gma9G:.,'at.<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'at.<CR>"
+
+[[case]]
+name = "6Gma9G:.,'anormal x<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'anormal x<CR>"
+
+[[case]]
+name = "6Gma9G:.,'as/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'as/e/E/<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afolddoopen s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'afolddoopen s/e/E/<CR>"
+
+[[case]]
+name = "6Gma9G:.,'afolddoclosed s/e/E/<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'afolddoclosed s/e/E/<CR>"
+
+[[case]]
+name = "6Gma9G:.,'ak b<CR> inner"
+keys = ":3,7fold<CR>:4,5fold<CR>6Gma9G:.,'ak b<CR>"
+
+[[case]]
+name = '6Gma9G:+1,9foldopen<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9foldopen<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9foldclose<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9foldclose<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9foldopen!<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9foldopen!<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9foldclose!<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9foldclose!<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9d<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9d<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9y<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9y<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9><CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9><CR>'
+
+[[case]]
+name = '6Gma9G:+1,9fold<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9fold<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9j<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9j<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9m0<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9m0<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9t.<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9t.<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9normal x<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9normal x<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9s/e/E/<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9s/e/E/<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9folddoopen s/e/E/<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9folddoopen s/e/E/<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9folddoclosed s/e/E/<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9folddoclosed s/e/E/<CR>'
+
+[[case]]
+name = '6Gma9G:+1,9k b<CR> inner'
+keys = ':3,7fold<CR>:4,5fold<CR>6Gma9G:+1,9k b<CR>'

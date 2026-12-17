@@ -1,0 +1,15 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":":cc 6<CR>:.cdo normal! Ax<CR>","input":"75ab4a43f0f5c371","text":"c twox\n","cursor":[1,5],"registers":{".":{"text":"x","type":"charwise"},":":{"text":".cdo normal! Ax","type":"charwise"}},"marks":{"\"":[1,4],"'":[1,2],".":[1,5],"[":[1,5],"]":[1,6],"^":[1,6]}},
+    {"name":":cc 6<CR>:cdo .cdo normal! Ax<CR>","input":"bc031a022b171759","text":"c twox\n","cursor":[1,5],"registers":{".":{"text":"x","type":"charwise"},":":{"text":"cdo .cdo normal! Ax","type":"charwise"}},"marks":{"\"":[1,2],"'":[1,2],".":[1,5],"[":[1,5],"]":[1,6],"^":[1,6]}},
+    {"name":":cc 5<CR>:.,$cdo .cdo normal! Ax<CR>","input":"2b6d482531eded6e","text":"c twox\n","cursor":[1,5],"registers":{".":{"text":"x","type":"charwise"},":":{"text":".,$cdo .cdo normal! Ax","type":"charwise"}},"marks":{"\"":[1,4],"'":[1,2],".":[1,5],"[":[1,5],"]":[1,6],"^":[1,6]}},
+    {"name":":cc 6<CR>:.cdo .cdo normal! Ax<CR>","input":"a6f7ab4c6e7bd91d","text":"c twox\n","cursor":[1,5],"registers":{".":{"text":"x","type":"charwise"},":":{"text":".cdo .cdo normal! Ax","type":"charwise"}},"marks":{"\"":[1,4],"'":[1,2],".":[1,5],"[":[1,5],"]":[1,6],"^":[1,6]}},
+    {"name":":cc 6<CR>:.cdo cc<CR>","input":"f5a96013720b49c8","text":"c two\n","cursor":[1,2],"registers":{".":{"text":"c two","type":"charwise"},":":{"text":".cdo cc","type":"charwise"}},"marks":{"\"":[1,4],"'":[1,0],".":[1,0],"[":[1,0],"]":[1,5],"^":[1,5]}},
+    {"name":":cc 6<CR>:.cdo cc|normal! Ax<CR>","input":"57bf420ea731235d","text":"c twox\n","cursor":[1,5],"registers":{".":{"text":"x","type":"charwise"},":":{"text":".cdo cc|normal! Ax","type":"charwise"}},"marks":{"\"":[1,4],"'":[1,2],".":[1,5],"[":[1,5],"]":[1,6],"^":[1,6]}},
+    {"name":":cc 5<CR>:.,$cdo cc<CR>","input":"7a4c821cfd4b4341","text":"c two\n","cursor":[1,2],"registers":{".":{"text":"c two","type":"charwise"},":":{"text":".,$cdo cc","type":"charwise"}},"marks":{"\"":[1,4],"'":[1,0],".":[1,0],"[":[1,0],"]":[1,5],"^":[1,5]}},
+    {"name":":cc 5<CR>:.,$cdo cc|normal! Ax<CR>","input":"f752e18a980f4546","text":"c twox\n","cursor":[1,5],"registers":{".":{"text":"x","type":"charwise"},":":{"text":".,$cdo cc|normal! Ax","type":"charwise"}},"marks":{"\"":[1,4],"'":[1,0],".":[1,5],"[":[1,5],"]":[1,6],"^":[1,6]}},
+    {"name":":cdo cc|normal! Ax<CR>","input":"71051b33de0b064a","text":"c twox\n","cursor":[1,5],"registers":{".":{"text":"x","type":"charwise"},":":{"text":"cdo cc|normal! Ax","type":"charwise"}},"marks":{"\"":[1,4],"'":[1,0],".":[1,5],"[":[1,5],"]":[1,6],"^":[1,6]}},
+    {"name":":cdo cc<CR>","input":"6775cf1cc6dac3d5","text":"c two\n","cursor":[1,2],"registers":{".":{"text":"c two","type":"charwise"},":":{"text":"cdo cc","type":"charwise"}},"marks":{"\"":[1,4],"'":[1,0],".":[1,0],"[":[1,0],"]":[1,5],"^":[1,5]}}
+  ]
+}

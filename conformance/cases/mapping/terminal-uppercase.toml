@@ -1,0 +1,36 @@
+# Terminal input for a capital can be Char('Q') with the Shift modifier.
+# The Oracle treats it as the same mapping lhs as an unmodified capital Q.
+[defaults]
+buffer = "one two three four. alpha two!\n  alpha (beta gamma)\ndup\ndup\n"
+
+[[case]]
+name = 'shifted letter in the left-hand notation, plain capital as input'
+keys = ':nmap <lt>S-q> dw<CR>Q'
+
+[[case]]
+name = 'counted uppercase mapping'
+keys = ':nmap Q dw<CR>2<S-Q>'
+
+[[case]]
+name = 'uppercase mapping to a text-object operator'
+keys = ':nmap Q gUiw<CR>w<S-Q>'
+
+[[case]]
+name = 'repeat uppercase nonrecursive mapping'
+keys = ':noremap Q x<CR><S-Q>j.'
+
+[[case]]
+name = 'multi-key uppercase insert mapping'
+keys = ':imap QQ zz<CR>i<S-Q><S-Q>!<Esc>'
+
+[[case]]
+name = 'uppercase visual mapping'
+keys = ':vmap Q d<CR>vw<S-Q>'
+
+[[case]]
+name = 'uppercase operator-pending mapping'
+keys = ':omap Q iw<CR>wd<S-Q>'
+
+[[case]]
+name = 'register prefix before uppercase mapping'
+keys = ':nmap Q dd<CR>"a<S-Q>"ap'

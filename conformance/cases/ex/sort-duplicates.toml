@@ -1,0 +1,18 @@
+# Undo of a sort that removed duplicate lines but kept the first line(s).
+[defaults]
+buffer = "first\nsecond\ndup\ndup\ndup\nlast\n"
+
+[[case]]
+name = 'undo a reversed unique sort of identical lines'
+keys = ':3,5sort! u<CR>u'
+
+[[product]]
+name = 'exchange with a two-line unchanged prefix: {keys}'
+buffer = "first\nsecond\na\nb\nb\na\nlast\n"
+keys = ':3,6sort u<CR>{keys}'
+axes = [[{ keys = 'u' }, { keys = 'u<C-r>' }]]
+
+[[case]]
+name = 'redo with a changed line after an unchanged prefix'
+buffer = "first\nsecond\na\na\nb\nb\nlast\n"
+keys = ':3,6sort u<CR>u<C-r>'

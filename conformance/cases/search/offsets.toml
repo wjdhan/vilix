@@ -1,0 +1,74 @@
+[defaults]
+buffer = "one two one\nx one two\n  one final\n"
+
+[[case]]
+name = "/one/e<CR>"
+keys = "/one/e<CR>"
+
+[[case]]
+name = "/one/e+1<CR>"
+keys = "/one/e+1<CR>"
+
+[[case]]
+name = "/one/s-2<CR>"
+keys = "/one/s-2<CR>"
+
+[[case]]
+name = "/one/b+1<CR>"
+keys = "/one/b+1<CR>"
+
+[[case]]
+name = "/one/+2<CR>"
+keys = "/one/+2<CR>"
+
+[[case]]
+name = "/one/;/two/<CR>"
+keys = "/one/;/two/<CR>"
+
+[[case]]
+name = "/one/e<CR>n"
+keys = "/one/e<CR>n"
+
+[[case]]
+name = "/one/e<CR>N"
+keys = "/one/e<CR>N"
+
+[[case]]
+name = "/one/e<CR>/<CR>"
+keys = "/one/e<CR>/<CR>"
+
+[[case]]
+name = "/one/e<CR>//s-2<CR>"
+keys = "/one/e<CR>//s-2<CR>"
+
+[[case]]
+name = "2/one/b+1<CR>"
+keys = "2/one/b+1<CR>"
+
+[[case]]
+name = "?one?e-1<CR>"
+keys = "?one?e-1<CR>"
+
+[[case]]
+name = "d/one/+1<CR>"
+keys = "d/one/+1<CR>"
+
+[[case]]
+name = "d/one/e<CR>"
+keys = "d/one/e<CR>"
+
+[[case]]
+name = "/one/+1<CR>n"
+keys = "/one/+1<CR>n"
+
+[[case]]
+name = "/one/;/two/e<CR>n"
+keys = "/one/;/two/e<CR>n"
+
+[[case]]
+name = 'Up recalls the search line, including its offset'
+keys = '/one/e+1<CR>/two<CR>/<Up><Up><CR>'
+
+[[case]]
+name = 'the search register holds only the pattern, not its offset'
+keys = '/one/e+1<CR>"/p'

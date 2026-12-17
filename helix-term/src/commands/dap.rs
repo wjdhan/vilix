@@ -21,11 +21,25 @@ use anyhow::{anyhow, bail};
 
 use helix_view::handlers::dap::{breakpoints_changed, jump_to_stack_frame, select_thread_id};
 
+pub(crate) const NOT_RUNNING: &str = "Debugger is not running";
+
+/// The debugger of the session a command works on. With no session the
+/// command says so and does nothing else.
+macro_rules! session {
+    ($editor:expr) => {{
+        let Some(debugger) = $editor.debug_adapters.get_active_client_mut() else {
+            $editor.set_error(NOT_RUNNING);
+            return;
+        };
+        debugger
+    }};
+}
+
 fn thread_picker(
     cx: &mut Context,
     callback_fn: impl Fn(&mut Editor, &dap::Thread) + Send + 'static,
 ) {
-    let debugger = debugger!(cx.editor);
+    let debugger = session!(cx.editor);
 
     let future = debugger.threads();
     dap_callback(
@@ -77,16 +91,22 @@ fn thread_picker(
     );
 }
 
-fn get_breakpoint_at_current_line(editor: &mut Editor) -> Option<(usize, Breakpoint)> {
+/// The breakpoint on the cursor line and its index among those of the file,
+/// for a command that edits it. Where the line has none the command says so.
+fn breakpoint_to_edit(editor: &mut Editor) -> Option<(usize, Breakpoint)> {
     let (view, doc) = current!(editor);
     let text = doc.text().slice(..);
 
     let line = doc.selection(view.id).primary().cursor_line(text);
-    let path = doc.path()?;
-    editor.breakpoints.get(path).and_then(|breakpoints| {
-        let i = breakpoints.iter().position(|b| b.line == line);
-        i.map(|i| (i, breakpoints[i].clone()))
-    })
+    let found = doc.path().and_then(|path| {
+        let breakpoints = editor.breakpoints.get(path)?;
+        let i = breakpoints.iter().position(|b| b.line == line)?;
+        Some((i, breakpoints[i].clone()))
+    });
+    if found.is_none() {
+        editor.set_error("No breakpoint on the current line");
+    }
+    found
 }
 
 // -- DAP
@@ -301,7 +321,7 @@ pub fn dap_restart(cx: &mut Context) {
     let debugger = match cx.editor.debug_adapters.get_active_client() {
         Some(debugger) => debugger,
         None => {
-            cx.editor.set_error("Debugger is not running");
+            cx.editor.set_error(NOT_RUNNING);
             return;
         }
     };
@@ -439,7 +459,7 @@ pub fn dap_toggle_breakpoint_impl(cx: &mut Context, path: PathBuf, line: usize) 
 }
 
 pub fn dap_continue(cx: &mut Context) {
-    let debugger = debugger!(cx.editor);
+    let debugger = session!(cx.editor);
 
     if let Some(thread_id) = debugger.thread_id {
         let request = debugger.continue_thread(thread_id);
@@ -469,7 +489,7 @@ pub fn dap_pause(cx: &mut Context) {
 }
 
 pub fn dap_step_in(cx: &mut Context) {
-    let debugger = debugger!(cx.editor);
+    let debugger = session!(cx.editor);
 
     if let Some(thread_id) = debugger.thread_id {
         let request = debugger.step_in(thread_id);
@@ -484,7 +504,7 @@ pub fn dap_step_in(cx: &mut Context) {
 }
 
 pub fn dap_step_out(cx: &mut Context) {
-    let debugger = debugger!(cx.editor);
+    let debugger = session!(cx.editor);
 
     if let Some(thread_id) = debugger.thread_id {
         let request = debugger.step_out(thread_id);
@@ -498,7 +518,7 @@ pub fn dap_step_out(cx: &mut Context) {
 }
 
 pub fn dap_next(cx: &mut Context) {
-    let debugger = debugger!(cx.editor);
+    let debugger = session!(cx.editor);
 
     if let Some(thread_id) = debugger.thread_id {
         let request = debugger.next(thread_id);
@@ -512,7 +532,7 @@ pub fn dap_next(cx: &mut Context) {
 }
 
 pub fn dap_variables(cx: &mut Context) {
-    let debugger = debugger!(cx.editor);
+    let debugger = session!(cx.editor);
 
     if debugger.thread_id.is_none() {
         cx.editor
@@ -596,35 +616,44 @@ pub fn dap_variables(cx: &mut Context) {
 }
 
 pub fn dap_terminate(cx: &mut Context) {
-    cx.editor.set_status("Terminating debug session...");
-    let debugger = debugger!(cx.editor);
+    let debugger = session!(cx.editor);
 
-    if debugger
+    let asked = debugger
         .caps
         .as_ref()
         .is_some_and(|c| c.supports_terminate_request.unwrap_or_default())
-    {
-        let terminate_arguments = Some(TerminateArguments {
-            restart: Some(false),
+        .then(|| {
+            debugger.terminate(Some(TerminateArguments {
+                restart: Some(false),
+            }))
         });
-
-        let request = debugger.terminate(terminate_arguments);
-        dap_callback(cx.jobs, request, |editor, _compositor, _response: ()| {
-            // editor.set_error(format!("Failed to disconnect: {}", e));
-            editor.debug_adapters.unset_active_client();
-        });
-    } else {
-        cx.editor.debug_adapters.unset_active_client();
+    cx.editor.set_status("Terminating debug session...");
+    match asked {
+        Some(request) => {
+            dap_callback(cx.jobs, request, |editor, _compositor, _response: ()| {
+                // editor.set_error(format!("Failed to disconnect: {}", e));
+                editor.debug_adapters.unset_active_client();
+            })
+        }
+        None => cx.editor.debug_adapters.unset_active_client(),
     }
 }
 
 pub fn dap_enable_exceptions(cx: &mut Context) {
-    let debugger = debugger!(cx.editor);
+    let debugger = session!(cx.editor);
 
-    let filters = match &debugger.capabilities().exception_breakpoint_filters {
-        Some(filters) => filters.iter().map(|f| f.filter.clone()).collect(),
-        None => return,
-    };
+    let filters: Vec<_> = debugger
+        .capabilities()
+        .exception_breakpoint_filters
+        .iter()
+        .flatten()
+        .map(|f| f.filter.clone())
+        .collect();
+    if filters.is_empty() {
+        cx.editor
+            .set_error("Debugger offers no exception breakpoints");
+        return;
+    }
 
     let request = debugger.set_exception_breakpoints(filters);
 
@@ -638,7 +667,7 @@ pub fn dap_enable_exceptions(cx: &mut Context) {
 }
 
 pub fn dap_disable_exceptions(cx: &mut Context) {
-    let debugger = debugger!(cx.editor);
+    let debugger = session!(cx.editor);
 
     let request = debugger.set_exception_breakpoints(Vec::new());
 
@@ -653,84 +682,86 @@ pub fn dap_disable_exceptions(cx: &mut Context) {
 
 // TODO: both edit condition and edit log need to be stable: we might get new breakpoints from the debugger which can change offsets
 pub fn dap_edit_condition(cx: &mut Context) {
-    if let Some((pos, breakpoint)) = get_breakpoint_at_current_line(cx.editor) {
-        let Some(path) = doc!(cx.editor).path().map(ToOwned::to_owned) else {
-            return;
-        };
-        let callback = Box::pin(async move {
-            let call: Callback = Callback::EditorCompositor(Box::new(move |editor, compositor| {
-                let mut prompt = Prompt::new(
-                    "condition:".into(),
-                    None,
-                    ui::completers::none,
-                    move |cx, input: &str, event: PromptEvent| {
-                        if event != PromptEvent::Validate {
-                            return;
-                        }
+    let Some((pos, breakpoint)) = breakpoint_to_edit(cx.editor) else {
+        return;
+    };
+    let Some(path) = doc!(cx.editor).path().map(ToOwned::to_owned) else {
+        return;
+    };
+    let callback = Box::pin(async move {
+        let call: Callback = Callback::EditorCompositor(Box::new(move |editor, compositor| {
+            let mut prompt = Prompt::new(
+                "condition:".into(),
+                None,
+                ui::completers::none,
+                move |cx, input: &str, event: PromptEvent| {
+                    if event != PromptEvent::Validate {
+                        return;
+                    }
 
-                        let breakpoints = &mut cx.editor.breakpoints.get_mut(&path).unwrap();
-                        breakpoints[pos].condition = match input {
-                            "" => None,
-                            input => Some(input.to_owned()),
-                        };
+                    let breakpoints = &mut cx.editor.breakpoints.get_mut(&path).unwrap();
+                    breakpoints[pos].condition = match input {
+                        "" => None,
+                        input => Some(input.to_owned()),
+                    };
 
-                        let debugger = debugger!(cx.editor);
+                    let debugger = debugger!(cx.editor);
 
-                        if let Err(e) = breakpoints_changed(debugger, path.clone(), breakpoints) {
-                            cx.editor
-                                .set_error(format!("Failed to set breakpoints: {}", e));
-                        }
-                    },
-                );
-                if let Some(condition) = breakpoint.condition {
-                    prompt.insert_str(&condition, editor)
-                }
-                compositor.push(Box::new(prompt));
-            }));
-            Ok(call)
-        });
-        cx.jobs.callback(callback);
-    }
+                    if let Err(e) = breakpoints_changed(debugger, path.clone(), breakpoints) {
+                        cx.editor
+                            .set_error(format!("Failed to set breakpoints: {}", e));
+                    }
+                },
+            );
+            if let Some(condition) = breakpoint.condition {
+                prompt.insert_str(&condition, editor)
+            }
+            compositor.push(Box::new(prompt));
+        }));
+        Ok(call)
+    });
+    cx.jobs.callback(callback);
 }
 
 pub fn dap_edit_log(cx: &mut Context) {
-    if let Some((pos, breakpoint)) = get_breakpoint_at_current_line(cx.editor) {
-        let Some(path) = doc!(cx.editor).path().map(ToOwned::to_owned) else {
-            return;
-        };
-        let callback = Box::pin(async move {
-            let call: Callback = Callback::EditorCompositor(Box::new(move |editor, compositor| {
-                let mut prompt = Prompt::new(
-                    "log-message:".into(),
-                    None,
-                    ui::completers::none,
-                    move |cx, input: &str, event: PromptEvent| {
-                        if event != PromptEvent::Validate {
-                            return;
-                        }
+    let Some((pos, breakpoint)) = breakpoint_to_edit(cx.editor) else {
+        return;
+    };
+    let Some(path) = doc!(cx.editor).path().map(ToOwned::to_owned) else {
+        return;
+    };
+    let callback = Box::pin(async move {
+        let call: Callback = Callback::EditorCompositor(Box::new(move |editor, compositor| {
+            let mut prompt = Prompt::new(
+                "log-message:".into(),
+                None,
+                ui::completers::none,
+                move |cx, input: &str, event: PromptEvent| {
+                    if event != PromptEvent::Validate {
+                        return;
+                    }
 
-                        let breakpoints = &mut cx.editor.breakpoints.get_mut(&path).unwrap();
-                        breakpoints[pos].log_message = match input {
-                            "" => None,
-                            input => Some(input.to_owned()),
-                        };
+                    let breakpoints = &mut cx.editor.breakpoints.get_mut(&path).unwrap();
+                    breakpoints[pos].log_message = match input {
+                        "" => None,
+                        input => Some(input.to_owned()),
+                    };
 
-                        let debugger = debugger!(cx.editor);
-                        if let Err(e) = breakpoints_changed(debugger, path.clone(), breakpoints) {
-                            cx.editor
-                                .set_error(format!("Failed to set breakpoints: {}", e));
-                        }
-                    },
-                );
-                if let Some(log_message) = breakpoint.log_message {
-                    prompt.insert_str(&log_message, editor);
-                }
-                compositor.push(Box::new(prompt));
-            }));
-            Ok(call)
-        });
-        cx.jobs.callback(callback);
-    }
+                    let debugger = debugger!(cx.editor);
+                    if let Err(e) = breakpoints_changed(debugger, path.clone(), breakpoints) {
+                        cx.editor
+                            .set_error(format!("Failed to set breakpoints: {}", e));
+                    }
+                },
+            );
+            if let Some(log_message) = breakpoint.log_message {
+                prompt.insert_str(&log_message, editor);
+            }
+            compositor.push(Box::new(prompt));
+        }));
+        Ok(call)
+    });
+    cx.jobs.callback(callback);
 }
 
 pub fn dap_switch_thread(cx: &mut Context) {
@@ -739,7 +770,7 @@ pub fn dap_switch_thread(cx: &mut Context) {
     })
 }
 pub fn dap_switch_stack_frame(cx: &mut Context) {
-    let debugger = debugger!(cx.editor);
+    let debugger = session!(cx.editor);
 
     let thread_id = match debugger.thread_id {
         Some(thread_id) => thread_id,

@@ -1,0 +1,492 @@
+# The options of folding under other values than the default
+# (`:help fold-options`): `foldclose`, `foldlevelstart`, `foldenable`,
+# `foldlevel` and `foldminlines`. `foldmethod` is in indent.toml.
+
+[defaults]
+buffer = """
+one
+  two words here
+three
+
+  five
+six
+seven seven
+eight
+nine
+ten
+"""
+
+# foldclose=all: a fold the cursor is not in is displayed closed if
+# foldlevel would close it, whatever commands did to it
+[[product]]
+name = 'foldclose all: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldclose = 'all' }
+axes = [
+  [
+    { keys = '4GzO' },
+    { keys = '4GzO7G' },
+    { keys = '4GzO3G' },
+    { keys = '4GzO1G' },
+    { keys = '4GzO1G4G' },
+    { keys = '4GzO9G' },
+    { keys = '4GzO9Gzo' },
+    { keys = '4GzO9Gzo4G' },
+    { keys = '4Gzo1G4Gzo' },
+    { keys = 'zR4Gzc1G' },
+    { keys = 'zR4Gzc1G4G' },
+    { keys = 'zR4GzC1G4G' },
+    { keys = '4GzO4Gzc7G' },
+    { keys = '4GzO4Gzc7Gzc' },
+    { keys = '4GzO7Gzo' },
+    { keys = '4GzO7Gzo4Gzc7G4G' },
+    { keys = ':set fdl=1<CR>4GzO1G' },
+    { keys = ':set fdl=1<CR>4GzO7G' },
+    { keys = ':set fdl=1<CR>4GzO1G4G' },
+    { keys = ':set fdl=1<CR>4Gzc1G' },
+    { keys = '4GzOzn1GzN' },
+    { keys = '4GzOzn1GzN4G' },
+    { keys = ':set fml=5<CR>4GzO7G' },
+    { keys = 'zM4GzO1G' },
+    { keys = '4Gzv1G' },
+    { keys = '4Gzv1G4G' },
+    { keys = '4G' },
+    { keys = '4GzOgg' },
+    { keys = '4GzO:1<CR>' },
+    { keys = '4GzOG' },
+    { keys = '4GzO1G:set fcl=<CR>' },
+    { keys = '4GzO1G:set fcl=<CR>4Gzo' },
+    { keys = '4GzO9Gzo:set fcl=<CR>4G' },
+    { keys = '4GzO1G:set fcl=<CR>zX' },
+    { keys = '4GzO1G:set fcl=<CR>:4foldopen<CR>' },
+    { keys = '4GzOzC' },
+    { keys = '4GzOzc' },
+    { keys = '4GzO7G:3,6foldopen<CR>' },
+    { keys = '4GzO7Gzfgg' },
+  ],
+]
+
+[[product]]
+name = 'foldclose is set: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+axes = [
+  [
+    { keys = '4GzO1G:set fcl=all<CR>' },
+    { keys = '4GzO:set fcl=all<CR>' },
+    { keys = '4GzO:set fcl=all<CR>7G' },
+    { keys = '4GzO:set fcl=all<CR>1G:set fcl=<CR>' },
+    { keys = '4GzO:set fcl=all<CR>1G:set fcl&<CR>4G' },
+    { keys = '4GzO1G:set foldclose=all<CR>4G' },
+    { keys = ':set fcl=xyz<CR>4GzO1G' },
+    { keys = ':set fcl=all fdl=1<CR>4GzO1G' },
+    { keys = '4GzO1G:setglobal fcl=all<CR>' },
+  ],
+]
+
+[[product]]
+name = 'foldclose all with foldmethod indent: {keys}'
+keys = '{keys}'
+buffer = "a\n  b\n    c\n      d\n\n    e\n# x\n  f\n\t\tg\n \t h\ni\n   j\n     k\n\n\nl\n"
+options = { foldclose = 'all', foldmethod = 'indent', shiftwidth = 2 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = '3GzO' },
+    { keys = '3GzO11G' },
+    { keys = '3GzO12G' },
+    { keys = '3GzO12Gzo3G' },
+    { keys = '9GzO' },
+    { keys = '9GzO3G' },
+    { keys = ':set fdl=1<CR>3GzO11G' },
+  ],
+]
+
+# foldlevelstart: the foldlevel of a window that starts to edit another
+# buffer. The buffer the editor starts with is not one.
+[[product]]
+name = 'foldlevelstart {fdls}: {keys}'
+keys = '{keys}'
+options = { foldlevelstart = 1 }
+axes = [
+  [
+    { fdls = '1' },
+  ],
+  [
+    { keys = ':1,2fold<CR>zX' },
+    { keys = ':1,2fold<CR>:3,3fold<CR>:1,4fold<CR>zX' },
+    { keys = ':split<CR>:1,2fold<CR>zX' },
+    { keys = 'zr:1,2fold<CR>zX' },
+    { keys = ':enew<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX' },
+    { keys = ':new<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX' },
+    { keys = ':vnew<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX' },
+    { keys = ':tabnew<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX' },
+    { keys = ':set fdl=3<CR>:new<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX' },
+    { keys = ':new<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX<C-w>w:1,2fold<CR>zX' },
+    { keys = ':set fdls=0<CR>:new<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX' },
+    { keys = ':set fdls=-1<CR>:new<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX' },
+    { keys = ':set fdls=-1 fdl=2<CR>:new<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX' },
+  ],
+]
+
+[[product]]
+name = 'foldlevelstart is set: {keys}'
+keys = '{keys}'
+axes = [
+  [
+    { keys = ':set fdls=2<CR>:1,2fold<CR>zX' },
+    { keys = ':set fdls=2<CR>:new<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX' },
+    { keys = ':set fdls=2<CR>:enew<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX' },
+    { keys = ':set fdls=0 fdl=4<CR>:new<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX' },
+    { keys = ':set fdl=3<CR>:new<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX' },
+    { keys = ':new<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zX' },
+    { keys = ':set fdls=-2<CR>' },
+    { keys = ':set fdls=99<CR>:new<CR>ione<CR>two<CR>three<Esc>:1,2fold<CR>zXzM' },
+  ],
+]
+
+[[product]]
+name = 'foldlevelstart 0 with foldmethod indent: {keys}'
+keys = '{keys}'
+buffer = "a\n  b\n    c\n      d\n\n    e\n# x\n  f\n\t\tg\n \t h\ni\n   j\n     k\n\n\nl\n"
+options = { foldlevelstart = 0, foldmethod = 'indent', shiftwidth = 2, foldlevel = 5 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR:new<CR>:set fdm?<CR>' },
+  ],
+]
+
+# the other options, each pinned and set by a command
+[[product]]
+name = 'nofoldenable: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldenable = false }
+axes = [
+  [
+    { keys = '' },
+    { keys = '4Gzo' },
+    { keys = '4GzO' },
+    { keys = '4Gzc' },
+    { keys = '4GzOzc' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = 'zm' },
+    { keys = 'zX' },
+    { keys = '4Gzv' },
+    { keys = '4Gza' },
+    { keys = 'zi' },
+    { keys = 'zN' },
+    { keys = 'zn' },
+    { keys = ':4foldopen<CR>' },
+    { keys = '4GzO:4foldclose<CR>' },
+    { keys = ':folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoopen s/$/!/<CR>' },
+  ],
+]
+
+[[product]]
+name = 'foldenable is set: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+axes = [
+  [
+    { keys = ':set nofen<CR>' },
+    { keys = ':set nofen<CR>:set fen<CR>' },
+    { keys = ':set invfen<CR>' },
+    { keys = ':set fen!<CR>4Gzc' },
+    { keys = '4GzO:set nofen<CR>:set fen<CR>' },
+    { keys = ':setlocal nofen<CR>zfgg' },
+    { keys = ':set nofen<CR>:1fold<CR>' },
+    { keys = ':set nofen<CR>zF' },
+    { keys = ':set nofen<CR>4Gzd:set fen<CR>' },
+  ],
+]
+
+[[product]]
+name = 'foldlevel 1: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldlevel = 1 }
+axes = [
+  [
+    { keys = '' },
+    { keys = '4Gzo' },
+    { keys = '4GzO' },
+    { keys = '4Gzc' },
+    { keys = '4GzOzc' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = 'zm' },
+    { keys = 'zX' },
+    { keys = '4Gzv' },
+    { keys = '4Gza' },
+    { keys = 'zi' },
+    { keys = 'zN' },
+    { keys = 'zn' },
+    { keys = ':4foldopen<CR>' },
+    { keys = '4GzO:4foldclose<CR>' },
+    { keys = ':folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoopen s/$/!/<CR>' },
+  ],
+]
+
+[[product]]
+name = 'foldlevel 2: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldlevel = 2 }
+axes = [
+  [
+    { keys = '' },
+    { keys = '4Gzo' },
+    { keys = '4GzO' },
+    { keys = '4Gzc' },
+    { keys = '4GzOzc' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = 'zm' },
+    { keys = 'zX' },
+    { keys = '4Gzv' },
+    { keys = '4Gza' },
+    { keys = 'zi' },
+    { keys = 'zN' },
+    { keys = 'zn' },
+    { keys = ':4foldopen<CR>' },
+    { keys = '4GzO:4foldclose<CR>' },
+    { keys = ':folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoopen s/$/!/<CR>' },
+  ],
+]
+
+[[product]]
+name = 'foldlevel 3: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldlevel = 3 }
+axes = [
+  [
+    { keys = '' },
+    { keys = '4Gzo' },
+    { keys = '4GzO' },
+    { keys = '4Gzc' },
+    { keys = '4GzOzc' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = 'zm' },
+    { keys = 'zX' },
+    { keys = '4Gzv' },
+    { keys = '4Gza' },
+    { keys = 'zi' },
+    { keys = 'zN' },
+    { keys = 'zn' },
+    { keys = ':4foldopen<CR>' },
+    { keys = '4GzO:4foldclose<CR>' },
+    { keys = ':folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoopen s/$/!/<CR>' },
+  ],
+]
+
+[[product]]
+name = 'foldlevel 7: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldlevel = 7 }
+axes = [
+  [
+    { keys = '' },
+    { keys = '4Gzo' },
+    { keys = '4GzO' },
+    { keys = '4Gzc' },
+    { keys = '4GzOzc' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = 'zm' },
+    { keys = 'zX' },
+    { keys = '4Gzv' },
+    { keys = '4Gza' },
+    { keys = 'zi' },
+    { keys = 'zN' },
+    { keys = 'zn' },
+    { keys = ':4foldopen<CR>' },
+    { keys = '4GzO:4foldclose<CR>' },
+    { keys = ':folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoopen s/$/!/<CR>' },
+  ],
+]
+
+[[product]]
+name = 'foldlevel is set: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+axes = [
+  [
+    { keys = ':set fdl=1<CR>' },
+    { keys = ':set fdl=2<CR>' },
+    { keys = ':set fdl=3<CR>' },
+    { keys = ':set fdl=99<CR>' },
+    { keys = ':set fdl=0<CR>' },
+    { keys = '4GzO:set fdl=0<CR>' },
+    { keys = '4GzO:set fdl=1<CR>' },
+    { keys = '4Gzo:set fdl=0<CR>' },
+    { keys = ':set fdl=1<CR>4Gzc:set fdl=1<CR>' },
+    { keys = ':set fdl=1<CR>4Gzc:set fdl=2<CR>' },
+    { keys = ':set fdl=2<CR>4Gzo:set fdl=1<CR>' },
+    { keys = ':set fdl=-1<CR>' },
+    { keys = ':set fdl+=2<CR>' },
+    { keys = ':set fdl=3<CR>:set fdl-=1<CR>' },
+    { keys = ':setlocal fdl=1<CR>' },
+    { keys = ':set fdl=1<CR>:set fdl&<CR>' },
+    { keys = ':set foldlevel=1<CR>4Gzo' },
+  ],
+]
+
+[[product]]
+name = 'foldminlines 0: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldminlines = 0 }
+axes = [
+  [
+    { keys = '' },
+    { keys = '4Gzo' },
+    { keys = '4GzO' },
+    { keys = '4Gzc' },
+    { keys = '4GzOzc' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = 'zm' },
+    { keys = 'zX' },
+    { keys = '4Gzv' },
+    { keys = '4Gza' },
+    { keys = 'zi' },
+    { keys = 'zN' },
+    { keys = 'zn' },
+    { keys = ':4foldopen<CR>' },
+    { keys = '4GzO:4foldclose<CR>' },
+    { keys = ':folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoopen s/$/!/<CR>' },
+  ],
+]
+
+[[product]]
+name = 'foldminlines 2: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldminlines = 2 }
+axes = [
+  [
+    { keys = '' },
+    { keys = '4Gzo' },
+    { keys = '4GzO' },
+    { keys = '4Gzc' },
+    { keys = '4GzOzc' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = 'zm' },
+    { keys = 'zX' },
+    { keys = '4Gzv' },
+    { keys = '4Gza' },
+    { keys = 'zi' },
+    { keys = 'zN' },
+    { keys = 'zn' },
+    { keys = ':4foldopen<CR>' },
+    { keys = '4GzO:4foldclose<CR>' },
+    { keys = ':folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoopen s/$/!/<CR>' },
+  ],
+]
+
+[[product]]
+name = 'foldminlines 4: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldminlines = 4 }
+axes = [
+  [
+    { keys = '' },
+    { keys = '4Gzo' },
+    { keys = '4GzO' },
+    { keys = '4Gzc' },
+    { keys = '4GzOzc' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = 'zm' },
+    { keys = 'zX' },
+    { keys = '4Gzv' },
+    { keys = '4Gza' },
+    { keys = 'zi' },
+    { keys = 'zN' },
+    { keys = 'zn' },
+    { keys = ':4foldopen<CR>' },
+    { keys = '4GzO:4foldclose<CR>' },
+    { keys = ':folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoopen s/$/!/<CR>' },
+  ],
+]
+
+[[product]]
+name = 'foldminlines 7: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldminlines = 7 }
+axes = [
+  [
+    { keys = '' },
+    { keys = '4Gzo' },
+    { keys = '4GzO' },
+    { keys = '4Gzc' },
+    { keys = '4GzOzc' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = 'zm' },
+    { keys = 'zX' },
+    { keys = '4Gzv' },
+    { keys = '4Gza' },
+    { keys = 'zi' },
+    { keys = 'zN' },
+    { keys = 'zn' },
+    { keys = ':4foldopen<CR>' },
+    { keys = '4GzO:4foldclose<CR>' },
+    { keys = ':folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoopen s/$/!/<CR>' },
+  ],
+]
+
+[[product]]
+name = 'foldminlines 20: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldminlines = 20 }
+axes = [
+  [
+    { keys = '' },
+    { keys = '4Gzo' },
+    { keys = '4GzO' },
+    { keys = '4Gzc' },
+    { keys = '4GzOzc' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = 'zm' },
+    { keys = 'zX' },
+    { keys = '4Gzv' },
+    { keys = '4Gza' },
+    { keys = 'zi' },
+    { keys = 'zN' },
+    { keys = 'zn' },
+    { keys = ':4foldopen<CR>' },
+    { keys = '4GzO:4foldclose<CR>' },
+    { keys = ':folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoopen s/$/!/<CR>' },
+  ],
+]
+
+[[product]]
+name = 'foldminlines is set: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+axes = [
+  [
+    { keys = ':set fml=0<CR>' },
+    { keys = ':set fml=2<CR>' },
+    { keys = ':set fml=4<CR>' },
+    { keys = ':set fml=7<CR>' },
+    { keys = ':set fml=4<CR>4Gzo' },
+    { keys = ':set fml=4<CR>4Gzo:set fml=1<CR>' },
+    { keys = ':set fml=4<CR>4GzC:set fml=1<CR>' },
+    { keys = ':set fml=4<CR>:set fml&<CR>' },
+    { keys = ':set fml=-1<CR>' },
+    { keys = ':1fold<CR>:set fml=0<CR>' },
+    { keys = ':1fold<CR>:set fml=0<CR>zo' },
+    { keys = ':1fold<CR>zo:set fml=0<CR>' },
+    { keys = ':set foldminlines=7<CR>4Gzo' },
+  ],
+]

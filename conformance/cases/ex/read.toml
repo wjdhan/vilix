@@ -1,0 +1,101 @@
+# `:[range]r[ead] !{cmd}` (`:help :read!`). Reading a file is in the
+# Hand-written tests: a case has no file.
+
+[defaults]
+buffer = """
+pear
+  Apple
+fig tree
+apple
+
+cherry
+"""
+cursor = [3, 4]
+
+[[product]]
+name = 'plain: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ":r !printf 'x\\n'<CR>" },
+  { keys = ":read !printf 'x\\n'<CR>" },
+  { keys = ":r!printf 'x\\n'<CR>" },
+  { keys = ":r !printf '  x\\ny\\n'<CR>" },
+  { keys = ":r !printf 'x'<CR>" },
+  { keys = ":r !printf 'x\\n\\n'<CR>" },
+  { keys = ":r !printf '\\n'<CR>" },
+  { keys = ':r !true<CR>' },
+  { keys = ':r !echo a | tr a b<CR>' },
+  { keys = ":r !printf '한글\\n\\t漢字\\n'<CR>" },
+  { keys = ":r !printf 'x\\r\\ny\\r\\n'<CR>" },
+]]
+
+[[product]]
+name = 'a line and a count: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ":0r !printf 'x\\ny\\n'<CR>" },
+  { keys = ":1r !printf 'x\\ny\\n'<CR>" },
+  { keys = ":$r !printf 'x\\ny\\n'<CR>" },
+  { keys = ":$r !printf '  x'<CR>" },
+  { keys = ":2,4r !printf 'x\\n'<CR>" },
+  { keys = ":5r !printf 'x\\n'<CR>" },
+  { keys = ":-r !printf 'x\\n'<CR>" },
+  { keys = ":9r !printf 'x\\n'<CR>" },
+  { keys = "3:r !printf 'x\\n'<CR>" },
+  { keys = "Vj:r !printf 'x\\n'<CR>" },
+  { keys = ":0r !true<CR>" },
+  { keys = ":$r !true<CR>" },
+  { keys = ":2r !true<CR>" },
+  { keys = ":2r !true<CR>u" },
+  { keys = ":$r !true<CR>u" },
+  { keys = ":0r !true<CR>u" },
+  { keys = ":2r !true<CR>ix<Esc>u" },
+  { keys = ":/apple/r !printf 'x\\n'<CR>" },
+  { keys = ":r !printf 'x\\ny\\n'|head -n 1<CR>" },
+  { keys = ":set startofline<CR>:r !printf '  x\\n'<CR>" },
+  { keys = "majmbjmc:3r !printf 'x\\ny\\n'<CR>" },
+  { keys = "ma:0r !printf 'x\\ny\\n'<CR>" },
+  { keys = ":r !echo a<CR>:r !!<CR>" },
+  { keys = ":r !echo a<CR>:.!!<CR>" },
+]]
+
+[[product]]
+name = 'undone and redone: {keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [
+    { keys = ":r !printf 'x\\ny\\n'<CR>" },
+    { keys = ":0r !printf 'x\\ny\\n'<CR>" },
+    { keys = ":$r !printf 'x\\ny\\n'<CR>" },
+    { keys = ":1r !printf 'x\\n'<CR>" },
+    { keys = ":5r !printf '  x\\n'<CR>" },
+    { keys = ':r !true<CR>' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }, { then = 'uu' }, { then = 'j' }, { then = 'x' }, { then = 'p' }, { then = '.' }],
+]
+
+[[product]]
+name = 'what is refused: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':r !false<CR>' },
+  { keys = ':r !<CR>' },
+  { keys = ':r no-such-file-of-vilix<CR>' },
+  { keys = ':r<CR>' },
+  { keys = ":set nomodifiable<CR>:r !printf 'x\\n'<CR>" },
+  { keys = ":set nomodifiable<CR>:0r !printf 'x\\n'<CR>" },
+  { keys = ':set nomodifiable<CR>:r !true<CR>' },
+  { keys = ':set nomodifiable<CR>:$r no-such-file-of-vilix<CR>' },
+]]
+
+[[product]]
+name = 'an empty buffer: {keys}'
+keys = '{keys}'
+buffer = ""
+cursor = [1, 0]
+axes = [[
+  { keys = ":r !printf 'x\\n'<CR>" },
+  { keys = ":0r !printf 'x\\n'<CR>" },
+  { keys = ":r !printf 'x\\n'<CR>u" },
+  { keys = ':r !true<CR>' },
+]]

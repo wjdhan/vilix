@@ -1,0 +1,8 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":": and <Esc>","input":"bf237cdc63b64d6f","text":"one\ntwo\nthree\n","cursor":[2,1]},
+    {"name":": runs a command","input":"7f6056ec51d6c140","text":"one\ntwo\nthree\n","cursor":[3,0],"registers":{":":{"text":"3","type":"charwise"}}},
+    {"name":": after a pending Operator gives the Operator up","input":"1dda96d06275c3ca","text":"one\ntwo\nthree\n","cursor":[2,0],"registers":{":":{"text":"2","type":"charwise"}}}
+  ]
+}

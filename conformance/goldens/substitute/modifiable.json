@@ -1,0 +1,20 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":":s/one/X/<CR>","input":"6cf48501f0ee8b8b","text":"one two one\nthree one\n","cursor":[1,4],"registers":{":":{"text":"s/one/X/","type":"charwise"}}},
+    {"name":":%s/one/X/g<CR>","input":"a274a6f8770da6f3","text":"one two one\nthree one\n","cursor":[1,4],"registers":{":":{"text":"%s/one/X/g","type":"charwise"}}},
+    {"name":":s/zzz/X/<CR>","input":"4cf01448ade7fd49","text":"one two one\nthree one\n","cursor":[1,4],"registers":{":":{"text":"s/zzz/X/","type":"charwise"}}},
+    {"name":":s/zzz/X/e<CR>","input":"4fbb098924153334","text":"one two one\nthree one\n","cursor":[1,4],"registers":{":":{"text":"s/zzz/X/e","type":"charwise"}}},
+    {"name":":s/one/X/n<CR>","input":"2ab779321d7ad139","text":"one two one\nthree one\n","cursor":[1,0],"registers":{"/":{"text":"one","type":"charwise"},":":{"text":"s/one/X/n","type":"charwise"}},"marks":{"'":[1,4],"[":[1,0],"]":[1,0]}},
+    {"name":":%s/one/X/gn<CR>","input":"ca0723a8b599bf01","text":"one two one\nthree one\n","cursor":[1,0],"registers":{"/":{"text":"one","type":"charwise"},":":{"text":"%s/one/X/gn","type":"charwise"}},"marks":{"'":[1,4],"[":[1,0],"]":[2,0]}},
+    {"name":":2s/one/X/<CR>","input":"e9ac4f2bb9ed2d05","text":"one two one\nthree one\n","cursor":[1,4],"registers":{":":{"text":"2s/one/X/","type":"charwise"}}},
+    {"name":":s/one/X/<CR>n","input":"770f28554b28604f","text":"one two one\nthree one\n","cursor":[1,4],"registers":{":":{"text":"s/one/X/","type":"charwise"}}},
+    {"name":":s/one/X/n<CR>n","input":"aa2c0ae73c434d25","text":"one two one\nthree one\n","cursor":[1,8],"registers":{"/":{"text":"one","type":"charwise"},":":{"text":"s/one/X/n","type":"charwise"}},"marks":{"'":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":":s/one/X/<CR>:set ma<CR>:&<CR>","input":"58f3e3ce67026199","text":"one two one\nthree one\n","cursor":[1,4],"registers":{":":{"text":"&","type":"charwise"}}},
+    {"name":":s/one/X/n<CR>:set ma<CR>:&<CR>","input":"4f433b70a73c20d3","text":"X two one\nthree one\n","cursor":[1,0],"registers":{"/":{"text":"one","type":"charwise"},":":{"text":"&","type":"charwise"}},"marks":{"'":[1,4],".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":":set ma<CR>:s/one/X/<CR>:set noma<CR>j:&&<CR>","input":"46c81e5d8b7110e3","text":"X two one\nthree one\n","cursor":[2,0],"registers":{"/":{"text":"one","type":"charwise"},":":{"text":"&&","type":"charwise"}},"marks":{"'":[1,4],".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":":set ma<CR>:s/one/X/<CR>:set noma<CR>j&","input":"baba1ebc3f2d460c","text":"X two one\nthree one\n","cursor":[2,0],"registers":{"/":{"text":"one","type":"charwise"},":":{"text":"set noma","type":"charwise"}},"marks":{"'":[1,4],".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":":set ma<CR>:s/one/X/<CR>:set noma<CR>g&","input":"031057d245d1b423","text":"X two one\nthree one\n","cursor":[1,0],"registers":{"/":{"text":"one","type":"charwise"},":":{"text":"set noma","type":"charwise"}},"marks":{"'":[1,4],".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":":s/one/X/|2<CR>","input":"52a45a52c29e75a9","text":"one two one\nthree one\n","cursor":[1,4]}
+  ]
+}

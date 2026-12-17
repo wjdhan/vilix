@@ -1,0 +1,23 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"gd from [6, 7]","input":"ae4d9f982840ebb8","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[3,12],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[6,7]}},
+    {"name":"gd from [1, 4]","input":"f3af2d795c8d2864","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[1,4],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[1,4]}},
+    {"name":"gd from [5, 6]","input":"2511d00743ccadca","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[3,12],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[5,6]}},
+    {"name":"gD from [6, 7]","input":"ae4d7f982840b558","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[1,4],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[6,7]}},
+    {"name":"gD from [1, 4]","input":"f3af4d795c8d5ec4","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[1,4],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[1,4]}},
+    {"name":"gD from [5, 6]","input":"2511f00743cce42a","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[1,4],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[5,6]}},
+    {"name":"1gd from [6, 7]","input":"bdb4df8b70fe9305","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[3,12],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[6,7]}},
+    {"name":"1gd from [1, 4]","input":"20849136da3a78a9","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[1,4],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[1,4]}},
+    {"name":"1gd from [5, 6]","input":"f7efa2572d5603bb","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[3,12],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[5,6]}},
+    {"name":"1gD from [6, 7]","input":"bdb4bf8b70fe5ca5","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[1,4],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[6,7]}},
+    {"name":"1gD from [1, 4]","input":"20847136da3a4249","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[1,4],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[1,4]}},
+    {"name":"1gD from [5, 6]","input":"f7efc2572d563a1b","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[1,4],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[5,6]}},
+    {"name":"2gd from [6, 7]","input":"b292c08b69fca178","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[3,12],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[6,7]}},
+    {"name":"2gd from [1, 4]","input":"16066236d3c4803c","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[1,4],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[1,4]}},
+    {"name":"2gd from [5, 6]","input":"110c0f573b4fe982","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[3,12],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[5,6]}},
+    {"name":"2gD from [6, 7]","input":"b292a08b69fc6b18","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[1,4],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[6,7]}},
+    {"name":"2gD from [1, 4]","input":"16068236d3c4b69c","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[1,4],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[1,4]}},
+    {"name":"2gD from [5, 6]","input":"110bef573b4fb322","text":"int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n","cursor":[1,4],"registers":{"/":{"text":"\\V\\<id\\>","type":"charwise"}},"marks":{"'":[5,6]}}
+  ]
+}

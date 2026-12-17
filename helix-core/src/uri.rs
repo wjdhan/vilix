@@ -16,14 +16,6 @@ pub enum Uri {
 }
 
 impl Uri {
-    // This clippy allow mirrors helix_stdx::Url::from_file_path
-    #[allow(clippy::result_unit_err)]
-    pub fn to_url(&self) -> Result<helix_stdx::Url, ()> {
-        match self {
-            Uri::File(path) => helix_stdx::Url::from_file_path(path),
-        }
-    }
-
     pub fn as_path(&self) -> Option<&Path> {
         match self {
             Self::File(path) => Some(path),

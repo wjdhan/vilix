@@ -1,0 +1,104 @@
+# Motions to another line: `j k`, `<Down> <Up>`, `CTRL-J CTRL-N CTRL-P`,
+# `+ <CR> CTRL-M - _`, `gg G <C-Home> <C-End>`, `{count}%` and `go`; the
+# column vertical Motions aim for; `startofline`.
+
+[defaults]
+buffer = """
+first line here
+  second indented
+third
+
+    fifth deep indent
+sixth line is the longest line of them all
+seventh
+\teighth tab
+ninth
+  tenth
+eleventh
+  last line
+"""
+
+[[product]]
+name = '{n}{key}'
+keys = '{n}{key}'
+cursor = [5, 8]
+axes = [
+  [{ key = 'j' }, { key = '<Down>' }, { key = '<C-j>' }, { key = '<NL>' }, { key = '<C-n>' }, { key = 'k' }, { key = '<Up>' }, { key = '<C-p>' }, { key = '+' }, { key = '<CR>' }, { key = '<C-m>' }, { key = '-' }, { key = '_' }],
+  [{ n = '' }, { n = '3' }, { n = '99' }],
+]
+
+[[product]]
+name = '{key} in the first line'
+keys = '{key}'
+cursor = [1, 3]
+axes = [[{ key = 'k' }, { key = '<Up>' }, { key = '<C-p>' }, { key = '-' }, { key = '_' }]]
+
+[[product]]
+name = '{key} in the last line'
+keys = '{key}'
+cursor = [12, 6]
+axes = [[{ key = 'j' }, { key = '<Down>' }, { key = '<C-j>' }, { key = '<NL>' }, { key = '<C-n>' }, { key = '+' }, { key = '<CR>' }, { key = '<C-m>' }, { key = '_' }, { key = '2_' }]]
+
+[[product]]
+name = '{n}{key} to a line'
+keys = '{n}{key}'
+cursor = [5, 8]
+axes = [
+  [{ key = 'gg' }, { key = 'G' }, { key = '<C-Home>' }, { key = '<C-End>' }],
+  [{ n = '' }, { n = '3' }, { n = '8' }, { n = '99' }],
+]
+
+[[product]]
+name = '{n}% of the lines'
+keys = '{n}%'
+cursor = [5, 8]
+axes = [[{ n = '1' }, { n = '33' }, { n = '50' }, { n = '100' }, { n = '101' }]]
+
+[[product]]
+name = '{n}go'
+keys = '{n}go'
+cursor = [5, 8]
+axes = [[{ n = '' }, { n = '1' }, { n = '16' }, { n = '17' }, { n = '20' }, { n = '9999' }]]
+
+[[product]]
+name = '{n}go into a wide character'
+keys = '{n}go'
+buffer = "가나다\n"
+axes = [[{ n = '4' }, { n = '5' }, { n = '6' }, { n = '10' }, { n = '11' }]]
+
+# ----- the column vertical Motions aim for -----
+[[product]]
+name = 'column kept: {keys}'
+keys = '{keys}'
+cursor = [6, 30]
+axes = [[
+  { keys = 'jj' }, { keys = 'kk' }, { keys = 'kkjj' }, { keys = '2k2j' }, { keys = 'jjkk' },
+  { keys = '$kk' }, { keys = '$kkjj' }, { keys = '$jjj' }, { keys = '$hkkjj' }, { keys = 'klj' },
+  { keys = 'k+j' }, { keys = 'k_j' }, { keys = '2jk' }, { keys = '4|kj' }, { keys = '99|kkjj' },
+  { keys = '<End>kk' }, { keys = '0kk' }, { keys = '^k' }, { keys = 'g_kj' }, { keys = 'jGk' }, { keys = 'ggj' },
+]]
+
+# ----- startofline -----
+[[product]]
+name = '{key} with startofline'
+keys = '{key}'
+cursor = [6, 30]
+options = { startofline = true }
+axes = [[{ key = 'gg' }, { key = 'G' }, { key = '2G' }, { key = '5gg' }, { key = '50%' }, { key = '<C-Home>' }, { key = '<C-End>' }, { key = 'j' }, { key = 'dj' }, { key = 'dG' }]]
+
+# ----- after an Operator -----
+[[product]]
+name = 'd{key}'
+keys = 'd{key}'
+cursor = [5, 8]
+axes = [[
+  { key = 'j' }, { key = '2j' }, { key = 'k' }, { key = '<Down>' }, { key = '<Up>' }, { key = '<C-j>' }, { key = '<NL>' }, { key = '<C-n>' }, { key = '<C-p>' },
+  { key = '+' }, { key = '-' }, { key = '<CR>' }, { key = '<C-m>' }, { key = '_' }, { key = '2_' },
+  { key = 'gg' }, { key = 'G' }, { key = '3G' }, { key = '7gg' }, { key = '<C-Home>' }, { key = '<C-End>' },
+  { key = '50%' }, { key = '100%' }, { key = 'go' }, { key = '60go' }, { key = '99j' }, { key = '99k' },
+]]
+
+[[product]]
+name = 'd{key} where it cannot move'
+keys = '{key}'
+axes = [[{ key = 'dk' }, { key = 'd-' }, { key = 'Gdj' }, { key = 'Gd+' }, { key = 'Gd2_' }, { key = 'd101%' }]]

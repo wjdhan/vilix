@@ -1,0 +1,67 @@
+# The character searches `f F t T` and their repeats `;` and `,`.
+
+[defaults]
+buffer = """
+abcabc,abc;abc.a
+x
+한글 한자 a한
+"""
+
+[[product]]
+name = '{n}{key}'
+keys = '{n}{key}'
+cursor = [1, 4]
+axes = [
+  [{ key = 'fa' }, { key = 'Fa' }, { key = 'ta' }, { key = 'Ta' }, { key = 'fc' }, { key = 'Fb' }],
+  [{ n = '' }, { n = '2' }, { n = '9' }],
+]
+
+[[product]]
+name = '{find} then {again}'
+keys = '{find}{again}'
+cursor = [1, 4]
+axes = [
+  [{ find = 'fa' }, { find = 'Fa' }, { find = 'ta' }, { find = 'Ta' }],
+  [{ again = ';' }, { again = ',' }, { again = '2;' }, { again = '2,' }, { again = ';;' }, { again = ';,' }, { again = '9;' }, { again = '9,' }],
+]
+
+[[product]]
+name = '{key} with no search before'
+keys = '{key}'
+cursor = [1, 4]
+axes = [[{ key = ';' }, { key = ',' }, { key = '2;' }]]
+
+[[product]]
+name = 'not found: {keys}'
+keys = '{keys}'
+cursor = [1, 4]
+axes = [[{ keys = 'fz' }, { keys = 'Fz' }, { keys = 'tz' }, { keys = 'Tz' }, { keys = 'fz;' }, { keys = 'fzfa;' }, { keys = 'fafz;' }, { keys = 'fzx' }, { keys = 'f<Esc>x' }]]
+
+[[product]]
+name = 'next to the character: {keys}'
+keys = '{keys}'
+cursor = [1, 2]
+axes = [[{ keys = 'ta' }, { keys = 'ta;' }, { keys = 'ta2;' }, { keys = 'ta,' }, { keys = 'Tb' }, { keys = 'Tb;' }, { keys = 'Tb,' }, { keys = 'fc' }, { keys = 'tc' }]]
+
+[[product]]
+name = '{key} in a line of one character'
+keys = '{key}'
+cursor = [2, 0]
+axes = [[{ key = 'fx' }, { key = 'Fx' }, { key = 'tx' }, { key = 'Tx' }]]
+
+[[product]]
+name = '{keys} over wide characters'
+keys = '{keys}'
+cursor = [3, 0]
+axes = [[{ keys = 'f한' }, { keys = '2f한' }, { keys = 't자' }, { keys = '$F한' }, { keys = '$T한' }, { keys = 'f한;' }, { keys = 'f한;,' }, { keys = 'fa' }]]
+
+# ----- after an Operator -----
+[[product]]
+name = '{keys} after an Operator'
+keys = '{keys}'
+cursor = [1, 4]
+axes = [[
+  { keys = 'dfa' }, { keys = 'dFa' }, { keys = 'dta' }, { keys = 'dTa' }, { keys = 'd2fa' }, { keys = 'd2ta' }, { keys = 'd2Fa' },
+  { keys = 'dfz' }, { keys = 'd9fa' }, { keys = 'fad;' }, { keys = 'fad,' }, { keys = 'tad;' }, { keys = 'Tad;' }, { keys = 'Tad,' },
+  { keys = 'dfa.' }, { keys = 'dta.' }, { keys = 'dfau' }, { keys = 'd;' },
+]]

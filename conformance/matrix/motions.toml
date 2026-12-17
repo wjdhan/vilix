@@ -1,0 +1,695 @@
+# Conformance matrix, family `motions`: the entries owned by ticket 07.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = '<BS>'
+tag = '<BS>'
+description = 'same as "h"'
+ticket = 7
+status = "supported"
+cases = ['motions/char.toml', 'visual/select-keys.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-H'
+tag = 'CTRL-H'
+description = 'same as "h"'
+ticket = 7
+status = "supported"
+cases = ['motions/char.toml', 'visual/select-keys.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<NL>'
+tag = '<NL>'
+description = 'same as "j"'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-J'
+tag = 'CTRL-J'
+description = 'same as "j"'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<CR>'
+tag = '<CR>'
+description = 'cursor to the first CHAR N lines lower'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-M'
+tag = 'CTRL-M'
+description = 'same as <CR>'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-N'
+tag = 'CTRL-N'
+description = 'same as "j"'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-P'
+tag = 'CTRL-P'
+description = 'same as "k"'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<Space>'
+tag = '<Space>'
+description = 'same as "l"'
+ticket = 7
+status = "supported"
+cases = ['motions/char.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '%'
+tag = '%'
+description = 'find the next (curly/square) bracket on this line and go to its match, or go to matching comment bracket, or go to matching preprocessor directive.'
+ticket = 7
+status = "supported"
+cases = ['motions/percent.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '{count}%'
+tag = 'N%'
+description = 'go to N percentage in the file'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '('
+tag = '('
+description = 'cursor N sentences backward'
+ticket = 7
+status = "supported"
+cases = ['motions/sentence.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ')'
+tag = ')'
+description = 'cursor N sentences forward'
+ticket = 7
+status = "supported"
+cases = ['motions/sentence.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '+'
+tag = '+'
+description = 'same as <CR>'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ','
+tag = ','
+description = 'repeat latest f, t, F or T in opposite direction N times'
+ticket = 7
+status = "supported"
+cases = ['motions/find.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '-'
+tag = '-'
+description = 'cursor to the first CHAR N lines higher'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ';'
+tag = ';'
+description = 'repeat latest f, t, F or T N times'
+ticket = 7
+status = "supported"
+cases = ['motions/find.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'B'
+tag = 'B'
+description = 'cursor N WORDS backward'
+ticket = 7
+status = "supported"
+cases = ['motions/word.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'E'
+tag = 'E'
+description = 'cursor forward to the end of WORD N'
+ticket = 7
+status = "supported"
+cases = ['motions/word.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'F{char}'
+tag = 'F'
+description = 'cursor to the Nth occurrence of {char} to the left'
+ticket = 7
+status = "supported"
+cases = ['motions/find.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'G'
+tag = 'G'
+description = 'cursor to line N, default last line'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'H'
+tag = 'H'
+description = 'cursor to line N from top of screen'
+ticket = 7
+status = "supported"
+cases = ['motions/screen.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'L'
+tag = 'L'
+description = 'cursor to line N from bottom of screen'
+ticket = 7
+status = "supported"
+cases = ['motions/screen.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'M'
+tag = 'M'
+description = 'cursor to middle line of screen'
+ticket = 7
+status = "supported"
+cases = ['motions/screen.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'T{char}'
+tag = 'T'
+description = 'cursor till after Nth occurrence of {char} to the left'
+ticket = 7
+status = "supported"
+cases = ['motions/find.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'W'
+tag = 'W'
+description = 'cursor N WORDS forward'
+ticket = 7
+status = "supported"
+cases = ['motions/word.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '^'
+tag = '^'
+description = 'cursor to the first CHAR of the line'
+ticket = 7
+status = "supported"
+cases = ['motions/column.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '_'
+tag = '_'
+description = 'cursor to the first CHAR N - 1 lines lower'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'f{char}'
+tag = 'f'
+description = 'cursor to Nth occurrence of {char} to the right'
+ticket = 7
+status = "supported"
+cases = ['motions/find.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 't{char}'
+tag = 't'
+description = 'cursor till before Nth occurrence of {char} to the right'
+ticket = 7
+status = "supported"
+cases = ['motions/find.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '{'
+tag = '{'
+description = 'cursor N paragraphs backward'
+ticket = 7
+status = "supported"
+cases = ['motions/paragraph.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '|'
+tag = 'bar'
+description = 'cursor to column N'
+ticket = 7
+status = "supported"
+cases = ['motions/column.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '}'
+tag = '}'
+description = 'cursor N paragraphs forward'
+ticket = 7
+status = "supported"
+cases = ['motions/paragraph.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<C-End>'
+tag = '<C-End>'
+description = 'same as "G"'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<C-Home>'
+tag = '<C-Home>'
+description = 'same as "gg"'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<C-Left>'
+tag = '<C-Left>'
+description = 'same as "b"'
+ticket = 7
+status = "supported"
+cases = ['motions/word.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<C-Right>'
+tag = '<C-Right>'
+description = 'same as "w"'
+ticket = 7
+status = "supported"
+cases = ['motions/word.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<Down>'
+tag = '<Down>'
+description = 'same as "j"'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<End>'
+tag = '<End>'
+description = 'same as "$"'
+ticket = 7
+status = "supported"
+cases = ['motions/column.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<Home>'
+tag = '<Home>'
+description = 'same as "0"'
+ticket = 7
+status = "supported"
+cases = ['motions/column.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<Left>'
+tag = '<Left>'
+description = 'same as "h"'
+ticket = 7
+status = "supported"
+cases = ['motions/char.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<Right>'
+tag = '<Right>'
+description = 'same as "l"'
+ticket = 7
+status = "supported"
+cases = ['motions/char.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<S-Left>'
+tag = '<S-Left>'
+description = 'same as "b"'
+ticket = 7
+status = "supported"
+cases = ['motions/word.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<S-Right>'
+tag = '<S-Right>'
+description = 'same as "w"'
+ticket = 7
+status = "supported"
+cases = ['motions/word.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<Up>'
+tag = '<Up>'
+description = 'same as "k"'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '[#'
+tag = '[#'
+description = 'cursor to N previous unmatched #if, #else or #ifdef'
+ticket = 7
+status = "supported"
+cases = ['motions/conditional.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '[('
+tag = '[('
+description = "cursor N times back to unmatched '('"
+ticket = 7
+status = "supported"
+cases = ['motions/bracket.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '[*'
+tag = '[star'
+description = 'same as "[/"'
+ticket = 7
+status = "supported"
+cases = ['motions/conditional.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '[/'
+tag = '[/'
+description = 'cursor to N previous start of a C comment'
+ticket = 7
+status = "supported"
+cases = ['motions/conditional.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '[['
+tag = '[['
+description = 'cursor N sections backward'
+ticket = 7
+status = "supported"
+cases = ['motions/section.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '[]'
+tag = '[]'
+description = 'cursor N SECTIONS backward'
+ticket = 7
+status = "supported"
+cases = ['motions/section.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '[m'
+tag = '[m'
+description = 'cursor N times back to start of member function'
+ticket = 7
+status = "supported"
+cases = ['motions/method.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '[{'
+tag = '[{'
+description = "cursor N times back to unmatched '{'"
+ticket = 7
+status = "supported"
+cases = ['motions/bracket.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ']#'
+tag = ']#'
+description = 'cursor to N next unmatched #endif or #else'
+ticket = 7
+status = "supported"
+cases = ['motions/conditional.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '])'
+tag = '])'
+description = "cursor N times forward to unmatched ')'"
+ticket = 7
+status = "supported"
+cases = ['motions/bracket.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ']*'
+tag = ']star'
+description = 'same as "]/"'
+ticket = 7
+status = "supported"
+cases = ['motions/conditional.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ']/'
+tag = ']/'
+description = 'cursor to N next end of a C comment'
+ticket = 7
+status = "supported"
+cases = ['motions/conditional.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ']['
+tag = ']['
+description = 'cursor N SECTIONS forward'
+ticket = 7
+status = "supported"
+cases = ['motions/section.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ']]'
+tag = ']]'
+description = 'cursor N sections forward'
+ticket = 7
+status = "supported"
+cases = ['motions/section.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ']m'
+tag = ']m'
+description = 'cursor N times forward to end of member function'
+ticket = 7
+status = "supported"
+cases = ['motions/method.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ']}'
+tag = ']}'
+description = "cursor N times forward to unmatched '}'"
+ticket = 7
+status = "supported"
+cases = ['motions/bracket.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g$'
+tag = 'g$'
+description = "when 'wrap' off go to rightmost character of the current line that is on the screen; when 'wrap' on go to the rightmost character of the current screen line"
+ticket = 7
+status = "supported"
+cases = ['motions/display.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g0'
+tag = 'g0'
+description = "when 'wrap' off go to leftmost character of the current line that is on the screen; when 'wrap' on go to the leftmost character of the current screen line"
+ticket = 7
+status = "supported"
+cases = ['motions/display.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gE'
+tag = 'gE'
+description = 'go backwards to the end of the previous WORD'
+ticket = 7
+status = "supported"
+cases = ['motions/word.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g^'
+tag = 'g^'
+description = "when 'wrap' off go to leftmost non-white character of the current line that is on the screen; when 'wrap' on go to the leftmost non-white character of the current screen line"
+ticket = 7
+status = "supported"
+cases = ['motions/display.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g_'
+tag = 'g_'
+description = 'cursor to the last CHAR N - 1 lines lower'
+ticket = 7
+status = "supported"
+cases = ['motions/column.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'ge'
+tag = 'ge'
+description = 'go backwards to the end of the previous word'
+ticket = 7
+status = "supported"
+cases = ['motions/word.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gg'
+tag = 'gg'
+description = 'cursor to line N, default first line'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gj'
+tag = 'gj'
+description = "like \"j\", but when 'wrap' on go N screen lines down"
+ticket = 7
+status = "supported"
+cases = ['motions/display.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gk'
+tag = 'gk'
+description = "like \"k\", but when 'wrap' on go N screen lines up"
+ticket = 7
+status = "supported"
+cases = ['motions/display.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gm'
+tag = 'gm'
+description = 'go to character at middle of the screenline'
+ticket = 7
+status = "supported"
+cases = ['motions/display.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gM'
+tag = 'gM'
+description = 'go to character at middle of the text line'
+ticket = 7
+status = "supported"
+cases = ['motions/display.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'go'
+tag = 'go'
+description = 'cursor to byte N in the buffer'
+ticket = 7
+status = "supported"
+cases = ['motions/line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g<Down>'
+tag = 'g<Down>'
+description = 'same as "gj"'
+ticket = 7
+status = "supported"
+cases = ['motions/display.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g<End>'
+tag = 'g<End>'
+description = 'same as "g$" but go to the rightmost non-blank character instead'
+ticket = 7
+status = "supported"
+cases = ['motions/display.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g<Home>'
+tag = 'g<Home>'
+description = 'same as "g0"'
+ticket = 7
+status = "supported"
+cases = ['motions/display.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g<Up>'
+tag = 'g<Up>'
+description = 'same as "gk"'
+ticket = 7
+status = "supported"
+cases = ['motions/display.toml']

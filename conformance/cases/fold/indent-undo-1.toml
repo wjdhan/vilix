@@ -1,0 +1,6843 @@
+# `foldmethod=indent`: the folds after an edit, its undo and its redo.
+
+[defaults]
+buffer = """
+a
+  b
+    c
+    d
+  e
+f
+  g
+  h
+
+  i
+j
+    k
+l
+"""
+options = { foldmethod = 'indent', shiftwidth = 2 }
+
+[[case]]
+name = '1Gdd'
+keys = '1Gdd'
+
+[[case]]
+name = '1Gddu<C-r>'
+keys = '1Gddu<C-r>'
+
+[[case]]
+name = '1G2dd'
+keys = '1G2dd'
+
+[[case]]
+name = '1G2ddu'
+keys = '1G2ddu'
+
+[[case]]
+name = '1G2ddu<C-r>'
+keys = '1G2ddu<C-r>'
+
+[[case]]
+name = '1GJ'
+keys = '1GJ'
+
+[[case]]
+name = '1GJu'
+keys = '1GJu'
+
+[[case]]
+name = '1GJu<C-r>'
+keys = '1GJu<C-r>'
+
+[[case]]
+name = '1Gx'
+keys = '1Gx'
+
+[[case]]
+name = '1Gxu'
+keys = '1Gxu'
+
+[[case]]
+name = '1Gxu<C-r>'
+keys = '1Gxu<C-r>'
+
+[[case]]
+name = '1G>>'
+keys = '1G>>'
+
+[[case]]
+name = '1G>>u<C-r>'
+keys = '1G>>u<C-r>'
+
+[[case]]
+name = '1G<lt><lt>'
+keys = '1G<lt><lt>'
+
+[[case]]
+name = '1G<lt><lt>u'
+keys = '1G<lt><lt>u'
+
+[[case]]
+name = '1G<lt><lt>u<C-r>'
+keys = '1G<lt><lt>u<C-r>'
+
+[[case]]
+name = '1GOx<Esc>'
+keys = '1GOx<Esc>'
+
+[[case]]
+name = '1GOx<Esc>u'
+keys = '1GOx<Esc>u'
+
+[[case]]
+name = '1GOx<Esc>u<C-r>'
+keys = '1GOx<Esc>u<C-r>'
+
+[[case]]
+name = '1Gccx<Esc>'
+keys = '1Gccx<Esc>'
+
+[[case]]
+name = '1Gccx<Esc>u'
+keys = '1Gccx<Esc>u'
+
+[[case]]
+name = '1Gccx<Esc>u<C-r>'
+keys = '1Gccx<Esc>u<C-r>'
+
+[[case]]
+name = '1Gi  <Esc>u'
+keys = '1Gi  <Esc>u'
+
+[[case]]
+name = '1Gi  <Esc>u<C-r>'
+keys = '1Gi  <Esc>u<C-r>'
+
+[[case]]
+name = '1Gdj'
+keys = '1Gdj'
+
+[[case]]
+name = '1Gdju'
+keys = '1Gdju'
+
+[[case]]
+name = '1Gdju<C-r>'
+keys = '1Gdju<C-r>'
+
+[[case]]
+name = '1Gyyp'
+keys = '1Gyyp'
+
+[[case]]
+name = '1Gyypu'
+keys = '1Gyypu'
+
+[[case]]
+name = '1GyyP'
+keys = '1GyyP'
+
+[[case]]
+name = '1GyyPu'
+keys = '1GyyPu'
+
+[[case]]
+name = '1GyyPu<C-r>'
+keys = '1GyyPu<C-r>'
+
+[[case]]
+name = '1Gddp'
+keys = '1Gddp'
+
+[[case]]
+name = '1Gddpu'
+keys = '1Gddpu'
+
+[[case]]
+name = '1Gddpu<C-r>'
+keys = '1Gddpu<C-r>'
+
+[[case]]
+name = '2Gdd'
+keys = '2Gdd'
+
+[[case]]
+name = '2G2dd'
+keys = '2G2dd'
+
+[[case]]
+name = '2G2ddu<C-r>'
+keys = '2G2ddu<C-r>'
+
+[[case]]
+name = '2GJ'
+keys = '2GJ'
+
+[[case]]
+name = '2GJu'
+keys = '2GJu'
+
+[[case]]
+name = '2GJu<C-r>'
+keys = '2GJu<C-r>'
+
+[[case]]
+name = '2Gx'
+keys = '2Gx'
+
+[[case]]
+name = '2G>>'
+keys = '2G>>'
+
+[[case]]
+name = '2G>>u<C-r>'
+keys = '2G>>u<C-r>'
+
+[[case]]
+name = '2G<lt><lt>'
+keys = '2G<lt><lt>'
+
+[[case]]
+name = '2G<lt><lt>u<C-r>'
+keys = '2G<lt><lt>u<C-r>'
+
+[[case]]
+name = '2Gox<Esc>u'
+keys = '2Gox<Esc>u'
+
+[[case]]
+name = '2Gox<Esc>u<C-r>'
+keys = '2Gox<Esc>u<C-r>'
+
+[[case]]
+name = '2GOx<Esc>'
+keys = '2GOx<Esc>'
+
+[[case]]
+name = '2GOx<Esc>u'
+keys = '2GOx<Esc>u'
+
+[[case]]
+name = '2GOx<Esc>u<C-r>'
+keys = '2GOx<Esc>u<C-r>'
+
+[[case]]
+name = '2Gi  <Esc>u'
+keys = '2Gi  <Esc>u'
+
+[[case]]
+name = '2Gi  <Esc>u<C-r>'
+keys = '2Gi  <Esc>u<C-r>'
+
+[[case]]
+name = '2Gdj'
+keys = '2Gdj'
+
+[[case]]
+name = '2Gdju<C-r>'
+keys = '2Gdju<C-r>'
+
+[[case]]
+name = '2Gyyp'
+keys = '2Gyyp'
+
+[[case]]
+name = '2GyyP'
+keys = '2GyyP'
+
+[[case]]
+name = '2Gddp'
+keys = '2Gddp'
+
+[[case]]
+name = '2Gddpu'
+keys = '2Gddpu'
+
+[[case]]
+name = '3Gdd'
+keys = '3Gdd'
+
+[[case]]
+name = '3G2dd'
+keys = '3G2dd'
+
+[[case]]
+name = '3G2ddu<C-r>'
+keys = '3G2ddu<C-r>'
+
+[[case]]
+name = '3GJ'
+keys = '3GJ'
+
+[[case]]
+name = '3GJu'
+keys = '3GJu'
+
+[[case]]
+name = '3GJu<C-r>'
+keys = '3GJu<C-r>'
+
+[[case]]
+name = '3Gx'
+keys = '3Gx'
+
+[[case]]
+name = '3G>>'
+keys = '3G>>'
+
+[[case]]
+name = '3G>>u<C-r>'
+keys = '3G>>u<C-r>'
+
+[[case]]
+name = '3G<lt><lt>'
+keys = '3G<lt><lt>'
+
+[[case]]
+name = '3G<lt><lt>u<C-r>'
+keys = '3G<lt><lt>u<C-r>'
+
+[[case]]
+name = '3Gox<Esc>u'
+keys = '3Gox<Esc>u'
+
+[[case]]
+name = '3Gox<Esc>u<C-r>'
+keys = '3Gox<Esc>u<C-r>'
+
+[[case]]
+name = '3GOx<Esc>'
+keys = '3GOx<Esc>'
+
+[[case]]
+name = '3GOx<Esc>u'
+keys = '3GOx<Esc>u'
+
+[[case]]
+name = '3GOx<Esc>u<C-r>'
+keys = '3GOx<Esc>u<C-r>'
+
+[[case]]
+name = '3Gi  <Esc>'
+keys = '3Gi  <Esc>'
+
+[[case]]
+name = '3Gi  <Esc>u'
+keys = '3Gi  <Esc>u'
+
+[[case]]
+name = '3Gi  <Esc>u<C-r>'
+keys = '3Gi  <Esc>u<C-r>'
+
+[[case]]
+name = '3Gdj'
+keys = '3Gdj'
+
+[[case]]
+name = '3Gdju<C-r>'
+keys = '3Gdju<C-r>'
+
+[[case]]
+name = '3Gyyp'
+keys = '3Gyyp'
+
+[[case]]
+name = '3GyyP'
+keys = '3GyyP'
+
+[[case]]
+name = '3Gddp'
+keys = '3Gddp'
+
+[[case]]
+name = '3Gddpu'
+keys = '3Gddpu'
+
+[[case]]
+name = '4Gdd'
+keys = '4Gdd'
+
+[[case]]
+name = '4G2dd'
+keys = '4G2dd'
+
+[[case]]
+name = '4G2ddu<C-r>'
+keys = '4G2ddu<C-r>'
+
+[[case]]
+name = '4GJ'
+keys = '4GJ'
+
+[[case]]
+name = '4GJu'
+keys = '4GJu'
+
+[[case]]
+name = '4GJu<C-r>'
+keys = '4GJu<C-r>'
+
+[[case]]
+name = '4Gx'
+keys = '4Gx'
+
+[[case]]
+name = '4G>>'
+keys = '4G>>'
+
+[[case]]
+name = '4G>>u<C-r>'
+keys = '4G>>u<C-r>'
+
+[[case]]
+name = '4G<lt><lt>'
+keys = '4G<lt><lt>'
+
+[[case]]
+name = '4G<lt><lt>u<C-r>'
+keys = '4G<lt><lt>u<C-r>'
+
+[[case]]
+name = '4Gox<Esc>u'
+keys = '4Gox<Esc>u'
+
+[[case]]
+name = '4Gox<Esc>u<C-r>'
+keys = '4Gox<Esc>u<C-r>'
+
+[[case]]
+name = '4GOx<Esc>'
+keys = '4GOx<Esc>'
+
+[[case]]
+name = '4GOx<Esc>u'
+keys = '4GOx<Esc>u'
+
+[[case]]
+name = '4GOx<Esc>u<C-r>'
+keys = '4GOx<Esc>u<C-r>'
+
+[[case]]
+name = '4Gi  <Esc>'
+keys = '4Gi  <Esc>'
+
+[[case]]
+name = '4Gi  <Esc>u'
+keys = '4Gi  <Esc>u'
+
+[[case]]
+name = '4Gi  <Esc>u<C-r>'
+keys = '4Gi  <Esc>u<C-r>'
+
+[[case]]
+name = '4Gdj'
+keys = '4Gdj'
+
+[[case]]
+name = '4Gdju<C-r>'
+keys = '4Gdju<C-r>'
+
+[[case]]
+name = '4Gyyp'
+keys = '4Gyyp'
+
+[[case]]
+name = '4GyyP'
+keys = '4GyyP'
+
+[[case]]
+name = '4Gddp'
+keys = '4Gddp'
+
+[[case]]
+name = '4Gddpu'
+keys = '4Gddpu'
+
+[[case]]
+name = '5Gdd'
+keys = '5Gdd'
+
+[[case]]
+name = '5G2dd'
+keys = '5G2dd'
+
+[[case]]
+name = '5G2ddu<C-r>'
+keys = '5G2ddu<C-r>'
+
+[[case]]
+name = '5GJ'
+keys = '5GJ'
+
+[[case]]
+name = '5GJu<C-r>'
+keys = '5GJu<C-r>'
+
+[[case]]
+name = '5Gx'
+keys = '5Gx'
+
+[[case]]
+name = '5G>>'
+keys = '5G>>'
+
+[[case]]
+name = '5G>>u<C-r>'
+keys = '5G>>u<C-r>'
+
+[[case]]
+name = '5G<lt><lt>'
+keys = '5G<lt><lt>'
+
+[[case]]
+name = '5G<lt><lt>u<C-r>'
+keys = '5G<lt><lt>u<C-r>'
+
+[[case]]
+name = '5Gox<Esc>u'
+keys = '5Gox<Esc>u'
+
+[[case]]
+name = '5Gox<Esc>u<C-r>'
+keys = '5Gox<Esc>u<C-r>'
+
+[[case]]
+name = '5GOx<Esc>'
+keys = '5GOx<Esc>'
+
+[[case]]
+name = '5GOx<Esc>u'
+keys = '5GOx<Esc>u'
+
+[[case]]
+name = '5GOx<Esc>u<C-r>'
+keys = '5GOx<Esc>u<C-r>'
+
+[[case]]
+name = '5Gi  <Esc>u'
+keys = '5Gi  <Esc>u'
+
+[[case]]
+name = '5Gi  <Esc>u<C-r>'
+keys = '5Gi  <Esc>u<C-r>'
+
+[[case]]
+name = '5Gdj'
+keys = '5Gdj'
+
+[[case]]
+name = '5Gdju<C-r>'
+keys = '5Gdju<C-r>'
+
+[[case]]
+name = '5Gyyp'
+keys = '5Gyyp'
+
+[[case]]
+name = '5GyyP'
+keys = '5GyyP'
+
+[[case]]
+name = '5Gddp'
+keys = '5Gddp'
+
+[[case]]
+name = '5Gddpu'
+keys = '5Gddpu'
+
+[[case]]
+name = '6Gdd'
+keys = '6Gdd'
+
+[[case]]
+name = '6Gddu<C-r>'
+keys = '6Gddu<C-r>'
+
+[[case]]
+name = '6G2dd'
+keys = '6G2dd'
+
+[[case]]
+name = '6G2ddu'
+keys = '6G2ddu'
+
+[[case]]
+name = '6G2ddu<C-r>'
+keys = '6G2ddu<C-r>'
+
+[[case]]
+name = '6GJ'
+keys = '6GJ'
+
+[[case]]
+name = '6GJu'
+keys = '6GJu'
+
+[[case]]
+name = '6GJu<C-r>'
+keys = '6GJu<C-r>'
+
+[[case]]
+name = '6Gx'
+keys = '6Gx'
+
+[[case]]
+name = '6Gxu<C-r>'
+keys = '6Gxu<C-r>'
+
+[[case]]
+name = '6G>>'
+keys = '6G>>'
+
+[[case]]
+name = '6G>>u<C-r>'
+keys = '6G>>u<C-r>'
+
+[[case]]
+name = '6G<lt><lt>'
+keys = '6G<lt><lt>'
+
+[[case]]
+name = '6G<lt><lt>u'
+keys = '6G<lt><lt>u'
+
+[[case]]
+name = '6G<lt><lt>u<C-r>'
+keys = '6G<lt><lt>u<C-r>'
+
+[[case]]
+name = '6GOx<Esc>'
+keys = '6GOx<Esc>'
+
+[[case]]
+name = '6GOx<Esc>u'
+keys = '6GOx<Esc>u'
+
+[[case]]
+name = '6GOx<Esc>u<C-r>'
+keys = '6GOx<Esc>u<C-r>'
+
+[[case]]
+name = '6Gccx<Esc>'
+keys = '6Gccx<Esc>'
+
+[[case]]
+name = '6Gccx<Esc>u'
+keys = '6Gccx<Esc>u'
+
+[[case]]
+name = '6Gccx<Esc>u<C-r>'
+keys = '6Gccx<Esc>u<C-r>'
+
+[[case]]
+name = '6Gi  <Esc>u'
+keys = '6Gi  <Esc>u'
+
+[[case]]
+name = '6Gi  <Esc>u<C-r>'
+keys = '6Gi  <Esc>u<C-r>'
+
+[[case]]
+name = '6Gdj'
+keys = '6Gdj'
+
+[[case]]
+name = '6Gdju'
+keys = '6Gdju'
+
+[[case]]
+name = '6Gdju<C-r>'
+keys = '6Gdju<C-r>'
+
+[[case]]
+name = '6Gyyp'
+keys = '6Gyyp'
+
+[[case]]
+name = '6Gyypu'
+keys = '6Gyypu'
+
+[[case]]
+name = '6GyyP'
+keys = '6GyyP'
+
+[[case]]
+name = '6GyyPu'
+keys = '6GyyPu'
+
+[[case]]
+name = '6GyyPu<C-r>'
+keys = '6GyyPu<C-r>'
+
+[[case]]
+name = '6Gddp'
+keys = '6Gddp'
+
+[[case]]
+name = '6Gddpu'
+keys = '6Gddpu'
+
+[[case]]
+name = '6Gddpu<C-r>'
+keys = '6Gddpu<C-r>'
+
+[[case]]
+name = '7Gdd'
+keys = '7Gdd'
+
+[[case]]
+name = '7Gddu<C-r>'
+keys = '7Gddu<C-r>'
+
+[[case]]
+name = '7G2dd'
+keys = '7G2dd'
+
+[[case]]
+name = '7G2ddu'
+keys = '7G2ddu'
+
+[[case]]
+name = '7G2ddu<C-r>'
+keys = '7G2ddu<C-r>'
+
+[[case]]
+name = '7GJ'
+keys = '7GJ'
+
+[[case]]
+name = '7GJu'
+keys = '7GJu'
+
+[[case]]
+name = '7GJu<C-r>'
+keys = '7GJu<C-r>'
+
+[[case]]
+name = '7Gx'
+keys = '7Gx'
+
+[[case]]
+name = '7Gxu<C-r>'
+keys = '7Gxu<C-r>'
+
+[[case]]
+name = '7G>>u'
+keys = '7G>>u'
+
+[[case]]
+name = '7G<lt><lt>'
+keys = '7G<lt><lt>'
+
+[[case]]
+name = '7G<lt><lt>u<C-r>'
+keys = '7G<lt><lt>u<C-r>'
+
+[[case]]
+name = '7Gox<Esc>u'
+keys = '7Gox<Esc>u'
+
+[[case]]
+name = '7Gox<Esc>u<C-r>'
+keys = '7Gox<Esc>u<C-r>'
+
+[[case]]
+name = '7GOx<Esc>'
+keys = '7GOx<Esc>'
+
+[[case]]
+name = '7GOx<Esc>u'
+keys = '7GOx<Esc>u'
+
+[[case]]
+name = '7GOx<Esc>u<C-r>'
+keys = '7GOx<Esc>u<C-r>'
+
+[[case]]
+name = '7Gccx<Esc>'
+keys = '7Gccx<Esc>'
+
+[[case]]
+name = '7Gi  <Esc>'
+keys = '7Gi  <Esc>'
+
+[[case]]
+name = '7Gi  <Esc>u'
+keys = '7Gi  <Esc>u'
+
+[[case]]
+name = '7Gi  <Esc>u<C-r>'
+keys = '7Gi  <Esc>u<C-r>'
+
+[[case]]
+name = '7Gdj'
+keys = '7Gdj'
+
+[[case]]
+name = '7Gdju'
+keys = '7Gdju'
+
+[[case]]
+name = '7Gdju<C-r>'
+keys = '7Gdju<C-r>'
+
+[[case]]
+name = '7Gyyp'
+keys = '7Gyyp'
+
+[[case]]
+name = '7Gyypu'
+keys = '7Gyypu'
+
+[[case]]
+name = '7Gyypu<C-r>'
+keys = '7Gyypu<C-r>'
+
+[[case]]
+name = '7GyyP'
+keys = '7GyyP'
+
+[[case]]
+name = '7GyyPu'
+keys = '7GyyPu'
+
+[[case]]
+name = '7GyyPu<C-r>'
+keys = '7GyyPu<C-r>'
+
+[[case]]
+name = '7Gddp'
+keys = '7Gddp'
+
+[[case]]
+name = '7Gddpu'
+keys = '7Gddpu'
+
+[[case]]
+name = '8Gdd'
+keys = '8Gdd'
+
+[[case]]
+name = '8Gddu<C-r>'
+keys = '8Gddu<C-r>'
+
+[[case]]
+name = '8G2dd'
+keys = '8G2dd'
+
+[[case]]
+name = '8G2ddu'
+keys = '8G2ddu'
+
+[[case]]
+name = '8G2ddu<C-r>'
+keys = '8G2ddu<C-r>'
+
+[[case]]
+name = '8GJ'
+keys = '8GJ'
+
+[[case]]
+name = '8GJu'
+keys = '8GJu'
+
+[[case]]
+name = '8GJu<C-r>'
+keys = '8GJu<C-r>'
+
+[[case]]
+name = '8Gx'
+keys = '8Gx'
+
+[[case]]
+name = '8Gxu<C-r>'
+keys = '8Gxu<C-r>'
+
+[[case]]
+name = '8G>>u'
+keys = '8G>>u'
+
+[[case]]
+name = '8G<lt><lt>'
+keys = '8G<lt><lt>'
+
+[[case]]
+name = '8G<lt><lt>u<C-r>'
+keys = '8G<lt><lt>u<C-r>'
+
+[[case]]
+name = '8Gox<Esc>u'
+keys = '8Gox<Esc>u'
+
+[[case]]
+name = '8Gox<Esc>u<C-r>'
+keys = '8Gox<Esc>u<C-r>'
+
+[[case]]
+name = '8GOx<Esc>'
+keys = '8GOx<Esc>'
+
+[[case]]
+name = '8GOx<Esc>u'
+keys = '8GOx<Esc>u'
+
+[[case]]
+name = '8GOx<Esc>u<C-r>'
+keys = '8GOx<Esc>u<C-r>'
+
+[[case]]
+name = '8Gccx<Esc>'
+keys = '8Gccx<Esc>'
+
+[[case]]
+name = '8Gi  <Esc>'
+keys = '8Gi  <Esc>'
+
+[[case]]
+name = '8Gi  <Esc>u'
+keys = '8Gi  <Esc>u'
+
+[[case]]
+name = '8Gi  <Esc>u<C-r>'
+keys = '8Gi  <Esc>u<C-r>'
+
+[[case]]
+name = '8Gdj'
+keys = '8Gdj'
+
+[[case]]
+name = '8Gdju'
+keys = '8Gdju'
+
+[[case]]
+name = '8Gdju<C-r>'
+keys = '8Gdju<C-r>'
+
+[[case]]
+name = '8Gyyp'
+keys = '8Gyyp'
+
+[[case]]
+name = '8Gyypu'
+keys = '8Gyypu'
+
+[[case]]
+name = '8Gyypu<C-r>'
+keys = '8Gyypu<C-r>'
+
+[[case]]
+name = '8GyyP'
+keys = '8GyyP'
+
+[[case]]
+name = '8GyyPu'
+keys = '8GyyPu'
+
+[[case]]
+name = '8GyyPu<C-r>'
+keys = '8GyyPu<C-r>'
+
+[[case]]
+name = '8Gddp'
+keys = '8Gddp'
+
+[[case]]
+name = '8Gddpu'
+keys = '8Gddpu'
+
+[[case]]
+name = '9Gdd'
+keys = '9Gdd'
+
+[[case]]
+name = '9Gddu<C-r>'
+keys = '9Gddu<C-r>'
+
+[[case]]
+name = '9G2dd'
+keys = '9G2dd'
+
+[[case]]
+name = '9G2ddu'
+keys = '9G2ddu'
+
+[[case]]
+name = '9G2ddu<C-r>'
+keys = '9G2ddu<C-r>'
+
+[[case]]
+name = '9GJ'
+keys = '9GJ'
+
+[[case]]
+name = '9GJu<C-r>'
+keys = '9GJu<C-r>'
+
+[[case]]
+name = '9Gx'
+keys = '9Gx'
+
+[[case]]
+name = '9Gxu'
+keys = '9Gxu'
+
+[[case]]
+name = '9Gxu<C-r>'
+keys = '9Gxu<C-r>'
+
+[[case]]
+name = '9G>>u'
+keys = '9G>>u'
+
+[[case]]
+name = '9G<lt><lt>'
+keys = '9G<lt><lt>'
+
+[[case]]
+name = '9G<lt><lt>u<C-r>'
+keys = '9G<lt><lt>u<C-r>'
+
+[[case]]
+name = '9Gox<Esc>u'
+keys = '9Gox<Esc>u'
+
+[[case]]
+name = '9Gox<Esc>u<C-r>'
+keys = '9Gox<Esc>u<C-r>'
+
+[[case]]
+name = '9GOx<Esc>'
+keys = '9GOx<Esc>'
+
+[[case]]
+name = '9GOx<Esc>u'
+keys = '9GOx<Esc>u'
+
+[[case]]
+name = '9GOx<Esc>u<C-r>'
+keys = '9GOx<Esc>u<C-r>'
+
+[[case]]
+name = '9Gccx<Esc>'
+keys = '9Gccx<Esc>'
+
+[[case]]
+name = '9Gi  <Esc>'
+keys = '9Gi  <Esc>'
+
+[[case]]
+name = '9Gi  <Esc>u'
+keys = '9Gi  <Esc>u'
+
+[[case]]
+name = '9Gi  <Esc>u<C-r>'
+keys = '9Gi  <Esc>u<C-r>'
+
+[[case]]
+name = '9Gdj'
+keys = '9Gdj'
+
+[[case]]
+name = '9Gdju'
+keys = '9Gdju'
+
+[[case]]
+name = '9Gdju<C-r>'
+keys = '9Gdju<C-r>'
+
+[[case]]
+name = '9Gyyp'
+keys = '9Gyyp'
+
+[[case]]
+name = '9Gyypu'
+keys = '9Gyypu'
+
+[[case]]
+name = '9Gyypu<C-r>'
+keys = '9Gyypu<C-r>'
+
+[[case]]
+name = '9GyyP'
+keys = '9GyyP'
+
+[[case]]
+name = '9GyyPu'
+keys = '9GyyPu'
+
+[[case]]
+name = '9GyyPu<C-r>'
+keys = '9GyyPu<C-r>'
+
+[[case]]
+name = '9Gddp'
+keys = '9Gddp'
+
+[[case]]
+name = '9Gddpu'
+keys = '9Gddpu'
+
+[[case]]
+name = '10Gdd'
+keys = '10Gdd'
+
+[[case]]
+name = '10Gddu<C-r>'
+keys = '10Gddu<C-r>'
+
+[[case]]
+name = '10G2dd'
+keys = '10G2dd'
+
+[[case]]
+name = '10G2ddu'
+keys = '10G2ddu'
+
+[[case]]
+name = '10G2ddu<C-r>'
+keys = '10G2ddu<C-r>'
+
+[[case]]
+name = '10GJ'
+keys = '10GJ'
+
+[[case]]
+name = '10GJu'
+keys = '10GJu'
+
+[[case]]
+name = '10GJu<C-r>'
+keys = '10GJu<C-r>'
+
+[[case]]
+name = '10Gx'
+keys = '10Gx'
+
+[[case]]
+name = '10Gxu<C-r>'
+keys = '10Gxu<C-r>'
+
+[[case]]
+name = '10G>>u'
+keys = '10G>>u'
+
+[[case]]
+name = '10G<lt><lt>'
+keys = '10G<lt><lt>'
+
+[[case]]
+name = '10G<lt><lt>u<C-r>'
+keys = '10G<lt><lt>u<C-r>'
+
+[[case]]
+name = '10Gox<Esc>u'
+keys = '10Gox<Esc>u'
+
+[[case]]
+name = '10Gox<Esc>u<C-r>'
+keys = '10Gox<Esc>u<C-r>'
+
+[[case]]
+name = '10GOx<Esc>'
+keys = '10GOx<Esc>'
+
+[[case]]
+name = '10GOx<Esc>u'
+keys = '10GOx<Esc>u'
+
+[[case]]
+name = '10GOx<Esc>u<C-r>'
+keys = '10GOx<Esc>u<C-r>'
+
+[[case]]
+name = '10Gccx<Esc>'
+keys = '10Gccx<Esc>'
+
+[[case]]
+name = '10Gi  <Esc>'
+keys = '10Gi  <Esc>'
+
+[[case]]
+name = '10Gi  <Esc>u'
+keys = '10Gi  <Esc>u'
+
+[[case]]
+name = '10Gi  <Esc>u<C-r>'
+keys = '10Gi  <Esc>u<C-r>'
+
+[[case]]
+name = '10Gdj'
+keys = '10Gdj'
+
+[[case]]
+name = '10Gdju'
+keys = '10Gdju'
+
+[[case]]
+name = '10Gdju<C-r>'
+keys = '10Gdju<C-r>'
+
+[[case]]
+name = '10Gyyp'
+keys = '10Gyyp'
+
+[[case]]
+name = '10Gyypu'
+keys = '10Gyypu'
+
+[[case]]
+name = '10Gyypu<C-r>'
+keys = '10Gyypu<C-r>'
+
+[[case]]
+name = '10GyyP'
+keys = '10GyyP'
+
+[[case]]
+name = '10GyyPu'
+keys = '10GyyPu'
+
+[[case]]
+name = '10GyyPu<C-r>'
+keys = '10GyyPu<C-r>'
+
+[[case]]
+name = '10Gddp'
+keys = '10Gddp'
+
+[[case]]
+name = '10Gddpu'
+keys = '10Gddpu'
+
+[[case]]
+name = '11Gdd'
+keys = '11Gdd'
+
+[[case]]
+name = '11G2dd'
+keys = '11G2dd'
+
+[[case]]
+name = '11G2ddu'
+keys = '11G2ddu'
+
+[[case]]
+name = '11G2ddu<C-r>'
+keys = '11G2ddu<C-r>'
+
+[[case]]
+name = '11GJ'
+keys = '11GJ'
+
+[[case]]
+name = '11GJu'
+keys = '11GJu'
+
+[[case]]
+name = '11GJu<C-r>'
+keys = '11GJu<C-r>'
+
+[[case]]
+name = '11Gx'
+keys = '11Gx'
+
+[[case]]
+name = '11Gxu<C-r>'
+keys = '11Gxu<C-r>'
+
+[[case]]
+name = '11G>>'
+keys = '11G>>'
+
+[[case]]
+name = '11G>>u<C-r>'
+keys = '11G>>u<C-r>'
+
+[[case]]
+name = '11G<lt><lt>'
+keys = '11G<lt><lt>'
+
+[[case]]
+name = '11G<lt><lt>u'
+keys = '11G<lt><lt>u'
+
+[[case]]
+name = '11G<lt><lt>u<C-r>'
+keys = '11G<lt><lt>u<C-r>'
+
+[[case]]
+name = '11Gox<Esc>'
+keys = '11Gox<Esc>'
+
+[[case]]
+name = '11Gox<Esc>u'
+keys = '11Gox<Esc>u'
+
+[[case]]
+name = '11Gox<Esc>u<C-r>'
+keys = '11Gox<Esc>u<C-r>'
+
+[[case]]
+name = '11GOx<Esc>'
+keys = '11GOx<Esc>'
+
+[[case]]
+name = '11GOx<Esc>u'
+keys = '11GOx<Esc>u'
+
+[[case]]
+name = '11GOx<Esc>u<C-r>'
+keys = '11GOx<Esc>u<C-r>'
+
+[[case]]
+name = '11Gccx<Esc>'
+keys = '11Gccx<Esc>'
+
+[[case]]
+name = '11Gccx<Esc>u'
+keys = '11Gccx<Esc>u'
+
+[[case]]
+name = '11Gccx<Esc>u<C-r>'
+keys = '11Gccx<Esc>u<C-r>'
+
+[[case]]
+name = '11Gi  <Esc>u'
+keys = '11Gi  <Esc>u'
+
+[[case]]
+name = '11Gi  <Esc>u<C-r>'
+keys = '11Gi  <Esc>u<C-r>'
+
+[[case]]
+name = '11Gdj'
+keys = '11Gdj'
+
+[[case]]
+name = '11Gdju'
+keys = '11Gdju'
+
+[[case]]
+name = '11Gdju<C-r>'
+keys = '11Gdju<C-r>'
+
+[[case]]
+name = '11Gyyp'
+keys = '11Gyyp'
+
+[[case]]
+name = '11Gyypu'
+keys = '11Gyypu'
+
+[[case]]
+name = '11Gyypu<C-r>'
+keys = '11Gyypu<C-r>'
+
+[[case]]
+name = '11GyyP'
+keys = '11GyyP'
+
+[[case]]
+name = '11GyyPu'
+keys = '11GyyPu'
+
+[[case]]
+name = '11GyyPu<C-r>'
+keys = '11GyyPu<C-r>'
+
+[[case]]
+name = '11Gddp'
+keys = '11Gddp'
+
+[[case]]
+name = '11Gddpu'
+keys = '11Gddpu'
+
+[[case]]
+name = '11Gddpu<C-r>'
+keys = '11Gddpu<C-r>'
+
+[[case]]
+name = '12Gdd'
+keys = '12Gdd'
+
+[[case]]
+name = '12Gddu'
+keys = '12Gddu'
+
+[[case]]
+name = '12Gddu<C-r>'
+keys = '12Gddu<C-r>'
+
+[[case]]
+name = '12G2dd'
+keys = '12G2dd'
+
+[[case]]
+name = '12G2ddu'
+keys = '12G2ddu'
+
+[[case]]
+name = '12G2ddu<C-r>'
+keys = '12G2ddu<C-r>'
+
+[[case]]
+name = '12GJ'
+keys = '12GJ'
+
+[[case]]
+name = '12GJu'
+keys = '12GJu'
+
+[[case]]
+name = '12GJu<C-r>'
+keys = '12GJu<C-r>'
+
+[[case]]
+name = '12Gx'
+keys = '12Gx'
+
+[[case]]
+name = '12Gxu'
+keys = '12Gxu'
+
+[[case]]
+name = '12Gxu<C-r>'
+keys = '12Gxu<C-r>'
+
+[[case]]
+name = '12G>>'
+keys = '12G>>'
+
+[[case]]
+name = '12G>>u'
+keys = '12G>>u'
+
+[[case]]
+name = '12G>>u<C-r>'
+keys = '12G>>u<C-r>'
+
+[[case]]
+name = '12G<lt><lt>'
+keys = '12G<lt><lt>'
+
+[[case]]
+name = '12G<lt><lt>u'
+keys = '12G<lt><lt>u'
+
+[[case]]
+name = '12G<lt><lt>u<C-r>'
+keys = '12G<lt><lt>u<C-r>'
+
+[[case]]
+name = '12Gox<Esc>u'
+keys = '12Gox<Esc>u'
+
+[[case]]
+name = '12Gox<Esc>u<C-r>'
+keys = '12Gox<Esc>u<C-r>'
+
+[[case]]
+name = '12GOx<Esc>u'
+keys = '12GOx<Esc>u'
+
+[[case]]
+name = '12GOx<Esc>u<C-r>'
+keys = '12GOx<Esc>u<C-r>'
+
+[[case]]
+name = '12Gccx<Esc>'
+keys = '12Gccx<Esc>'
+
+[[case]]
+name = '12Gccx<Esc>u'
+keys = '12Gccx<Esc>u'
+
+[[case]]
+name = '12Gccx<Esc>u<C-r>'
+keys = '12Gccx<Esc>u<C-r>'
+
+[[case]]
+name = '12Gi  <Esc>'
+keys = '12Gi  <Esc>'
+
+[[case]]
+name = '12Gi  <Esc>u'
+keys = '12Gi  <Esc>u'
+
+[[case]]
+name = '12Gi  <Esc>u<C-r>'
+keys = '12Gi  <Esc>u<C-r>'
+
+[[case]]
+name = '12Gdj'
+keys = '12Gdj'
+
+[[case]]
+name = '12Gdju'
+keys = '12Gdju'
+
+[[case]]
+name = '12Gdju<C-r>'
+keys = '12Gdju<C-r>'
+
+[[case]]
+name = '12Gyyp'
+keys = '12Gyyp'
+
+[[case]]
+name = '12Gyypu'
+keys = '12Gyypu'
+
+[[case]]
+name = '12Gyypu<C-r>'
+keys = '12Gyypu<C-r>'
+
+[[case]]
+name = '12GyyP'
+keys = '12GyyP'
+
+[[case]]
+name = '12GyyPu'
+keys = '12GyyPu'
+
+[[case]]
+name = '12GyyPu<C-r>'
+keys = '12GyyPu<C-r>'
+
+[[case]]
+name = '12Gddp'
+keys = '12Gddp'
+
+[[case]]
+name = '12Gddpu'
+keys = '12Gddpu'
+
+[[case]]
+name = '12Gddpu<C-r>'
+keys = '12Gddpu<C-r>'
+
+[[case]]
+name = '13Gdd'
+keys = '13Gdd'
+
+[[case]]
+name = '13Gddu'
+keys = '13Gddu'
+
+[[case]]
+name = '13Gddu<C-r>'
+keys = '13Gddu<C-r>'
+
+[[case]]
+name = '13G2dd'
+keys = '13G2dd'
+
+[[case]]
+name = '13G2ddu'
+keys = '13G2ddu'
+
+[[case]]
+name = '13G2ddu<C-r>'
+keys = '13G2ddu<C-r>'
+
+[[case]]
+name = '13GJ'
+keys = '13GJ'
+
+[[case]]
+name = '13GJu'
+keys = '13GJu'
+
+[[case]]
+name = '13GJu<C-r>'
+keys = '13GJu<C-r>'
+
+[[case]]
+name = '13Gx'
+keys = '13Gx'
+
+[[case]]
+name = '13Gxu'
+keys = '13Gxu'
+
+[[case]]
+name = '13Gxu<C-r>'
+keys = '13Gxu<C-r>'
+
+[[case]]
+name = '13G>>'
+keys = '13G>>'
+
+[[case]]
+name = '13G>>u'
+keys = '13G>>u'
+
+[[case]]
+name = '13G>>u<C-r>'
+keys = '13G>>u<C-r>'
+
+[[case]]
+name = '13G<lt><lt>'
+keys = '13G<lt><lt>'
+
+[[case]]
+name = '13G<lt><lt>u'
+keys = '13G<lt><lt>u'
+
+[[case]]
+name = '13G<lt><lt>u<C-r>'
+keys = '13G<lt><lt>u<C-r>'
+
+[[case]]
+name = '13Gox<Esc>'
+keys = '13Gox<Esc>'
+
+[[case]]
+name = '13Gox<Esc>u'
+keys = '13Gox<Esc>u'
+
+[[case]]
+name = '13Gox<Esc>u<C-r>'
+keys = '13Gox<Esc>u<C-r>'
+
+[[case]]
+name = '13GOx<Esc>'
+keys = '13GOx<Esc>'
+
+[[case]]
+name = '13GOx<Esc>u'
+keys = '13GOx<Esc>u'
+
+[[case]]
+name = '13GOx<Esc>u<C-r>'
+keys = '13GOx<Esc>u<C-r>'
+
+[[case]]
+name = '13Gccx<Esc>'
+keys = '13Gccx<Esc>'
+
+[[case]]
+name = '13Gccx<Esc>u'
+keys = '13Gccx<Esc>u'
+
+[[case]]
+name = '13Gccx<Esc>u<C-r>'
+keys = '13Gccx<Esc>u<C-r>'
+
+[[case]]
+name = '13Gi  <Esc>u'
+keys = '13Gi  <Esc>u'
+
+[[case]]
+name = '13Gi  <Esc>u<C-r>'
+keys = '13Gi  <Esc>u<C-r>'
+
+[[case]]
+name = '13Gdj'
+keys = '13Gdj'
+
+[[case]]
+name = '13Gdju'
+keys = '13Gdju'
+
+[[case]]
+name = '13Gdju<C-r>'
+keys = '13Gdju<C-r>'
+
+[[case]]
+name = '13Gyyp'
+keys = '13Gyyp'
+
+[[case]]
+name = '13Gyypu'
+keys = '13Gyypu'
+
+[[case]]
+name = '13Gyypu<C-r>'
+keys = '13Gyypu<C-r>'
+
+[[case]]
+name = '13GyyP'
+keys = '13GyyP'
+
+[[case]]
+name = '13GyyPu'
+keys = '13GyyPu'
+
+[[case]]
+name = '13GyyPu<C-r>'
+keys = '13GyyPu<C-r>'
+
+[[case]]
+name = '13Gddp'
+keys = '13Gddp'
+
+[[case]]
+name = '13Gddpu'
+keys = '13Gddpu'
+
+[[case]]
+name = '13Gddpu<C-r>'
+keys = '13Gddpu<C-r>'
+
+[[case]]
+name = 'zR1Gdd'
+keys = 'zR1Gdd'
+
+[[case]]
+name = 'zR1Gddu'
+keys = 'zR1Gddu'
+
+[[case]]
+name = 'zR1Gddu<C-r>'
+keys = 'zR1Gddu<C-r>'
+
+[[case]]
+name = 'zR1G2dd'
+keys = 'zR1G2dd'
+
+[[case]]
+name = 'zR1G2ddu'
+keys = 'zR1G2ddu'
+
+[[case]]
+name = 'zR1G2ddu<C-r>'
+keys = 'zR1G2ddu<C-r>'
+
+[[case]]
+name = 'zR1GJ'
+keys = 'zR1GJ'
+
+[[case]]
+name = 'zR1GJu'
+keys = 'zR1GJu'
+
+[[case]]
+name = 'zR1GJu<C-r>'
+keys = 'zR1GJu<C-r>'
+
+[[case]]
+name = 'zR1Gx'
+keys = 'zR1Gx'
+
+[[case]]
+name = 'zR1Gxu'
+keys = 'zR1Gxu'
+
+[[case]]
+name = 'zR1Gxu<C-r>'
+keys = 'zR1Gxu<C-r>'
+
+[[case]]
+name = 'zR1G>>'
+keys = 'zR1G>>'
+
+[[case]]
+name = 'zR1G>>u'
+keys = 'zR1G>>u'
+
+[[case]]
+name = 'zR1G>>u<C-r>'
+keys = 'zR1G>>u<C-r>'
+
+[[case]]
+name = 'zR1G<lt><lt>'
+keys = 'zR1G<lt><lt>'
+
+[[case]]
+name = 'zR1G<lt><lt>u'
+keys = 'zR1G<lt><lt>u'
+
+[[case]]
+name = 'zR1G<lt><lt>u<C-r>'
+keys = 'zR1G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zR1Gox<Esc>'
+keys = 'zR1Gox<Esc>'
+
+[[case]]
+name = 'zR1Gox<Esc>u'
+keys = 'zR1Gox<Esc>u'
+
+[[case]]
+name = 'zR1Gox<Esc>u<C-r>'
+keys = 'zR1Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zR1GOx<Esc>'
+keys = 'zR1GOx<Esc>'
+
+[[case]]
+name = 'zR1GOx<Esc>u'
+keys = 'zR1GOx<Esc>u'
+
+[[case]]
+name = 'zR1GOx<Esc>u<C-r>'
+keys = 'zR1GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR1Gccx<Esc>'
+keys = 'zR1Gccx<Esc>'
+
+[[case]]
+name = 'zR1Gccx<Esc>u'
+keys = 'zR1Gccx<Esc>u'
+
+[[case]]
+name = 'zR1Gccx<Esc>u<C-r>'
+keys = 'zR1Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR1Gi  <Esc>'
+keys = 'zR1Gi  <Esc>'
+
+[[case]]
+name = 'zR1Gi  <Esc>u'
+keys = 'zR1Gi  <Esc>u'
+
+[[case]]
+name = 'zR1Gi  <Esc>u<C-r>'
+keys = 'zR1Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zR1Gdj'
+keys = 'zR1Gdj'
+
+[[case]]
+name = 'zR1Gdju'
+keys = 'zR1Gdju'
+
+[[case]]
+name = 'zR1Gdju<C-r>'
+keys = 'zR1Gdju<C-r>'
+
+[[case]]
+name = 'zR1Gyyp'
+keys = 'zR1Gyyp'
+
+[[case]]
+name = 'zR1Gyypu'
+keys = 'zR1Gyypu'
+
+[[case]]
+name = 'zR1Gyypu<C-r>'
+keys = 'zR1Gyypu<C-r>'
+
+[[case]]
+name = 'zR1GyyP'
+keys = 'zR1GyyP'
+
+[[case]]
+name = 'zR1GyyPu'
+keys = 'zR1GyyPu'
+
+[[case]]
+name = 'zR1GyyPu<C-r>'
+keys = 'zR1GyyPu<C-r>'
+
+[[case]]
+name = 'zR1Gddp'
+keys = 'zR1Gddp'
+
+[[case]]
+name = 'zR1Gddpu'
+keys = 'zR1Gddpu'
+
+[[case]]
+name = 'zR1Gddpu<C-r>'
+keys = 'zR1Gddpu<C-r>'
+
+[[case]]
+name = 'zR2Gdd'
+keys = 'zR2Gdd'
+
+[[case]]
+name = 'zR2Gddu'
+keys = 'zR2Gddu'
+
+[[case]]
+name = 'zR2Gddu<C-r>'
+keys = 'zR2Gddu<C-r>'
+
+[[case]]
+name = 'zR2G2dd'
+keys = 'zR2G2dd'
+
+[[case]]
+name = 'zR2G2ddu'
+keys = 'zR2G2ddu'
+
+[[case]]
+name = 'zR2G2ddu<C-r>'
+keys = 'zR2G2ddu<C-r>'
+
+[[case]]
+name = 'zR2GJ'
+keys = 'zR2GJ'
+
+[[case]]
+name = 'zR2GJu'
+keys = 'zR2GJu'
+
+[[case]]
+name = 'zR2GJu<C-r>'
+keys = 'zR2GJu<C-r>'
+
+[[case]]
+name = 'zR2Gx'
+keys = 'zR2Gx'
+
+[[case]]
+name = 'zR2Gxu'
+keys = 'zR2Gxu'
+
+[[case]]
+name = 'zR2Gxu<C-r>'
+keys = 'zR2Gxu<C-r>'
+
+[[case]]
+name = 'zR2G>>'
+keys = 'zR2G>>'
+
+[[case]]
+name = 'zR2G>>u'
+keys = 'zR2G>>u'
+
+[[case]]
+name = 'zR2G>>u<C-r>'
+keys = 'zR2G>>u<C-r>'
+
+[[case]]
+name = 'zR2G<lt><lt>'
+keys = 'zR2G<lt><lt>'
+
+[[case]]
+name = 'zR2G<lt><lt>u'
+keys = 'zR2G<lt><lt>u'
+
+[[case]]
+name = 'zR2G<lt><lt>u<C-r>'
+keys = 'zR2G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zR2Gox<Esc>'
+keys = 'zR2Gox<Esc>'
+
+[[case]]
+name = 'zR2Gox<Esc>u'
+keys = 'zR2Gox<Esc>u'
+
+[[case]]
+name = 'zR2Gox<Esc>u<C-r>'
+keys = 'zR2Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zR2GOx<Esc>'
+keys = 'zR2GOx<Esc>'
+
+[[case]]
+name = 'zR2GOx<Esc>u'
+keys = 'zR2GOx<Esc>u'
+
+[[case]]
+name = 'zR2GOx<Esc>u<C-r>'
+keys = 'zR2GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR2Gccx<Esc>'
+keys = 'zR2Gccx<Esc>'
+
+[[case]]
+name = 'zR2Gccx<Esc>u'
+keys = 'zR2Gccx<Esc>u'
+
+[[case]]
+name = 'zR2Gccx<Esc>u<C-r>'
+keys = 'zR2Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR2Gi  <Esc>'
+keys = 'zR2Gi  <Esc>'
+
+[[case]]
+name = 'zR2Gi  <Esc>u'
+keys = 'zR2Gi  <Esc>u'
+
+[[case]]
+name = 'zR2Gi  <Esc>u<C-r>'
+keys = 'zR2Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zR2Gdj'
+keys = 'zR2Gdj'
+
+[[case]]
+name = 'zR2Gdju'
+keys = 'zR2Gdju'
+
+[[case]]
+name = 'zR2Gdju<C-r>'
+keys = 'zR2Gdju<C-r>'
+
+[[case]]
+name = 'zR2Gyyp'
+keys = 'zR2Gyyp'
+
+[[case]]
+name = 'zR2Gyypu'
+keys = 'zR2Gyypu'
+
+[[case]]
+name = 'zR2Gyypu<C-r>'
+keys = 'zR2Gyypu<C-r>'
+
+[[case]]
+name = 'zR2GyyP'
+keys = 'zR2GyyP'
+
+[[case]]
+name = 'zR2GyyPu'
+keys = 'zR2GyyPu'
+
+[[case]]
+name = 'zR2GyyPu<C-r>'
+keys = 'zR2GyyPu<C-r>'
+
+[[case]]
+name = 'zR2Gddp'
+keys = 'zR2Gddp'
+
+[[case]]
+name = 'zR2Gddpu'
+keys = 'zR2Gddpu'
+
+[[case]]
+name = 'zR2Gddpu<C-r>'
+keys = 'zR2Gddpu<C-r>'
+
+[[case]]
+name = 'zR3Gdd'
+keys = 'zR3Gdd'
+
+[[case]]
+name = 'zR3Gddu'
+keys = 'zR3Gddu'
+
+[[case]]
+name = 'zR3Gddu<C-r>'
+keys = 'zR3Gddu<C-r>'
+
+[[case]]
+name = 'zR3G2dd'
+keys = 'zR3G2dd'
+
+[[case]]
+name = 'zR3G2ddu'
+keys = 'zR3G2ddu'
+
+[[case]]
+name = 'zR3G2ddu<C-r>'
+keys = 'zR3G2ddu<C-r>'
+
+[[case]]
+name = 'zR3GJ'
+keys = 'zR3GJ'
+
+[[case]]
+name = 'zR3GJu'
+keys = 'zR3GJu'
+
+[[case]]
+name = 'zR3GJu<C-r>'
+keys = 'zR3GJu<C-r>'
+
+[[case]]
+name = 'zR3Gx'
+keys = 'zR3Gx'
+
+[[case]]
+name = 'zR3Gxu'
+keys = 'zR3Gxu'
+
+[[case]]
+name = 'zR3Gxu<C-r>'
+keys = 'zR3Gxu<C-r>'
+
+[[case]]
+name = 'zR3G>>'
+keys = 'zR3G>>'
+
+[[case]]
+name = 'zR3G>>u'
+keys = 'zR3G>>u'
+
+[[case]]
+name = 'zR3G>>u<C-r>'
+keys = 'zR3G>>u<C-r>'
+
+[[case]]
+name = 'zR3G<lt><lt>'
+keys = 'zR3G<lt><lt>'
+
+[[case]]
+name = 'zR3G<lt><lt>u'
+keys = 'zR3G<lt><lt>u'
+
+[[case]]
+name = 'zR3G<lt><lt>u<C-r>'
+keys = 'zR3G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zR3Gox<Esc>'
+keys = 'zR3Gox<Esc>'
+
+[[case]]
+name = 'zR3Gox<Esc>u'
+keys = 'zR3Gox<Esc>u'
+
+[[case]]
+name = 'zR3Gox<Esc>u<C-r>'
+keys = 'zR3Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zR3GOx<Esc>'
+keys = 'zR3GOx<Esc>'
+
+[[case]]
+name = 'zR3GOx<Esc>u'
+keys = 'zR3GOx<Esc>u'
+
+[[case]]
+name = 'zR3GOx<Esc>u<C-r>'
+keys = 'zR3GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR3Gccx<Esc>'
+keys = 'zR3Gccx<Esc>'
+
+[[case]]
+name = 'zR3Gccx<Esc>u'
+keys = 'zR3Gccx<Esc>u'
+
+[[case]]
+name = 'zR3Gccx<Esc>u<C-r>'
+keys = 'zR3Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR3Gi  <Esc>'
+keys = 'zR3Gi  <Esc>'
+
+[[case]]
+name = 'zR3Gi  <Esc>u'
+keys = 'zR3Gi  <Esc>u'
+
+[[case]]
+name = 'zR3Gi  <Esc>u<C-r>'
+keys = 'zR3Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zR3Gdj'
+keys = 'zR3Gdj'
+
+[[case]]
+name = 'zR3Gdju'
+keys = 'zR3Gdju'
+
+[[case]]
+name = 'zR3Gdju<C-r>'
+keys = 'zR3Gdju<C-r>'
+
+[[case]]
+name = 'zR3Gyyp'
+keys = 'zR3Gyyp'
+
+[[case]]
+name = 'zR3Gyypu'
+keys = 'zR3Gyypu'
+
+[[case]]
+name = 'zR3Gyypu<C-r>'
+keys = 'zR3Gyypu<C-r>'
+
+[[case]]
+name = 'zR3GyyP'
+keys = 'zR3GyyP'
+
+[[case]]
+name = 'zR3GyyPu'
+keys = 'zR3GyyPu'
+
+[[case]]
+name = 'zR3GyyPu<C-r>'
+keys = 'zR3GyyPu<C-r>'
+
+[[case]]
+name = 'zR3Gddp'
+keys = 'zR3Gddp'
+
+[[case]]
+name = 'zR3Gddpu'
+keys = 'zR3Gddpu'
+
+[[case]]
+name = 'zR3Gddpu<C-r>'
+keys = 'zR3Gddpu<C-r>'
+
+[[case]]
+name = 'zR4Gdd'
+keys = 'zR4Gdd'
+
+[[case]]
+name = 'zR4Gddu'
+keys = 'zR4Gddu'
+
+[[case]]
+name = 'zR4Gddu<C-r>'
+keys = 'zR4Gddu<C-r>'
+
+[[case]]
+name = 'zR4G2dd'
+keys = 'zR4G2dd'
+
+[[case]]
+name = 'zR4G2ddu'
+keys = 'zR4G2ddu'
+
+[[case]]
+name = 'zR4G2ddu<C-r>'
+keys = 'zR4G2ddu<C-r>'
+
+[[case]]
+name = 'zR4GJ'
+keys = 'zR4GJ'
+
+[[case]]
+name = 'zR4GJu'
+keys = 'zR4GJu'
+
+[[case]]
+name = 'zR4GJu<C-r>'
+keys = 'zR4GJu<C-r>'
+
+[[case]]
+name = 'zR4Gx'
+keys = 'zR4Gx'
+
+[[case]]
+name = 'zR4Gxu'
+keys = 'zR4Gxu'
+
+[[case]]
+name = 'zR4Gxu<C-r>'
+keys = 'zR4Gxu<C-r>'
+
+[[case]]
+name = 'zR4G>>'
+keys = 'zR4G>>'
+
+[[case]]
+name = 'zR4G>>u'
+keys = 'zR4G>>u'
+
+[[case]]
+name = 'zR4G>>u<C-r>'
+keys = 'zR4G>>u<C-r>'
+
+[[case]]
+name = 'zR4G<lt><lt>'
+keys = 'zR4G<lt><lt>'
+
+[[case]]
+name = 'zR4G<lt><lt>u'
+keys = 'zR4G<lt><lt>u'
+
+[[case]]
+name = 'zR4G<lt><lt>u<C-r>'
+keys = 'zR4G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zR4Gox<Esc>'
+keys = 'zR4Gox<Esc>'
+
+[[case]]
+name = 'zR4Gox<Esc>u'
+keys = 'zR4Gox<Esc>u'
+
+[[case]]
+name = 'zR4Gox<Esc>u<C-r>'
+keys = 'zR4Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zR4GOx<Esc>'
+keys = 'zR4GOx<Esc>'
+
+[[case]]
+name = 'zR4GOx<Esc>u'
+keys = 'zR4GOx<Esc>u'
+
+[[case]]
+name = 'zR4GOx<Esc>u<C-r>'
+keys = 'zR4GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR4Gccx<Esc>'
+keys = 'zR4Gccx<Esc>'
+
+[[case]]
+name = 'zR4Gccx<Esc>u'
+keys = 'zR4Gccx<Esc>u'
+
+[[case]]
+name = 'zR4Gccx<Esc>u<C-r>'
+keys = 'zR4Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR4Gi  <Esc>'
+keys = 'zR4Gi  <Esc>'
+
+[[case]]
+name = 'zR4Gi  <Esc>u'
+keys = 'zR4Gi  <Esc>u'
+
+[[case]]
+name = 'zR4Gi  <Esc>u<C-r>'
+keys = 'zR4Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zR4Gdj'
+keys = 'zR4Gdj'
+
+[[case]]
+name = 'zR4Gdju'
+keys = 'zR4Gdju'
+
+[[case]]
+name = 'zR4Gdju<C-r>'
+keys = 'zR4Gdju<C-r>'
+
+[[case]]
+name = 'zR4Gyyp'
+keys = 'zR4Gyyp'
+
+[[case]]
+name = 'zR4Gyypu'
+keys = 'zR4Gyypu'
+
+[[case]]
+name = 'zR4Gyypu<C-r>'
+keys = 'zR4Gyypu<C-r>'
+
+[[case]]
+name = 'zR4GyyP'
+keys = 'zR4GyyP'
+
+[[case]]
+name = 'zR4GyyPu'
+keys = 'zR4GyyPu'
+
+[[case]]
+name = 'zR4GyyPu<C-r>'
+keys = 'zR4GyyPu<C-r>'
+
+[[case]]
+name = 'zR4Gddp'
+keys = 'zR4Gddp'
+
+[[case]]
+name = 'zR4Gddpu'
+keys = 'zR4Gddpu'
+
+[[case]]
+name = 'zR4Gddpu<C-r>'
+keys = 'zR4Gddpu<C-r>'
+
+[[case]]
+name = 'zR5Gdd'
+keys = 'zR5Gdd'
+
+[[case]]
+name = 'zR5Gddu'
+keys = 'zR5Gddu'
+
+[[case]]
+name = 'zR5Gddu<C-r>'
+keys = 'zR5Gddu<C-r>'
+
+[[case]]
+name = 'zR5G2dd'
+keys = 'zR5G2dd'
+
+[[case]]
+name = 'zR5G2ddu'
+keys = 'zR5G2ddu'
+
+[[case]]
+name = 'zR5G2ddu<C-r>'
+keys = 'zR5G2ddu<C-r>'
+
+[[case]]
+name = 'zR5GJ'
+keys = 'zR5GJ'
+
+[[case]]
+name = 'zR5GJu'
+keys = 'zR5GJu'
+
+[[case]]
+name = 'zR5GJu<C-r>'
+keys = 'zR5GJu<C-r>'
+
+[[case]]
+name = 'zR5Gx'
+keys = 'zR5Gx'
+
+[[case]]
+name = 'zR5Gxu'
+keys = 'zR5Gxu'
+
+[[case]]
+name = 'zR5Gxu<C-r>'
+keys = 'zR5Gxu<C-r>'
+
+[[case]]
+name = 'zR5G>>'
+keys = 'zR5G>>'
+
+[[case]]
+name = 'zR5G>>u'
+keys = 'zR5G>>u'
+
+[[case]]
+name = 'zR5G>>u<C-r>'
+keys = 'zR5G>>u<C-r>'
+
+[[case]]
+name = 'zR5G<lt><lt>'
+keys = 'zR5G<lt><lt>'
+
+[[case]]
+name = 'zR5G<lt><lt>u'
+keys = 'zR5G<lt><lt>u'
+
+[[case]]
+name = 'zR5G<lt><lt>u<C-r>'
+keys = 'zR5G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zR5Gox<Esc>'
+keys = 'zR5Gox<Esc>'
+
+[[case]]
+name = 'zR5Gox<Esc>u'
+keys = 'zR5Gox<Esc>u'
+
+[[case]]
+name = 'zR5Gox<Esc>u<C-r>'
+keys = 'zR5Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zR5GOx<Esc>'
+keys = 'zR5GOx<Esc>'
+
+[[case]]
+name = 'zR5GOx<Esc>u'
+keys = 'zR5GOx<Esc>u'
+
+[[case]]
+name = 'zR5GOx<Esc>u<C-r>'
+keys = 'zR5GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR5Gccx<Esc>'
+keys = 'zR5Gccx<Esc>'
+
+[[case]]
+name = 'zR5Gccx<Esc>u'
+keys = 'zR5Gccx<Esc>u'
+
+[[case]]
+name = 'zR5Gccx<Esc>u<C-r>'
+keys = 'zR5Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR5Gi  <Esc>'
+keys = 'zR5Gi  <Esc>'
+
+[[case]]
+name = 'zR5Gi  <Esc>u'
+keys = 'zR5Gi  <Esc>u'
+
+[[case]]
+name = 'zR5Gi  <Esc>u<C-r>'
+keys = 'zR5Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zR5Gdj'
+keys = 'zR5Gdj'
+
+[[case]]
+name = 'zR5Gdju'
+keys = 'zR5Gdju'
+
+[[case]]
+name = 'zR5Gdju<C-r>'
+keys = 'zR5Gdju<C-r>'
+
+[[case]]
+name = 'zR5Gyyp'
+keys = 'zR5Gyyp'
+
+[[case]]
+name = 'zR5Gyypu'
+keys = 'zR5Gyypu'
+
+[[case]]
+name = 'zR5Gyypu<C-r>'
+keys = 'zR5Gyypu<C-r>'
+
+[[case]]
+name = 'zR5GyyP'
+keys = 'zR5GyyP'
+
+[[case]]
+name = 'zR5GyyPu'
+keys = 'zR5GyyPu'
+
+[[case]]
+name = 'zR5GyyPu<C-r>'
+keys = 'zR5GyyPu<C-r>'
+
+[[case]]
+name = 'zR5Gddp'
+keys = 'zR5Gddp'
+
+[[case]]
+name = 'zR5Gddpu'
+keys = 'zR5Gddpu'
+
+[[case]]
+name = 'zR5Gddpu<C-r>'
+keys = 'zR5Gddpu<C-r>'
+
+[[case]]
+name = 'zR6Gdd'
+keys = 'zR6Gdd'
+
+[[case]]
+name = 'zR6Gddu'
+keys = 'zR6Gddu'
+
+[[case]]
+name = 'zR6Gddu<C-r>'
+keys = 'zR6Gddu<C-r>'
+
+[[case]]
+name = 'zR6G2dd'
+keys = 'zR6G2dd'
+
+[[case]]
+name = 'zR6G2ddu'
+keys = 'zR6G2ddu'
+
+[[case]]
+name = 'zR6G2ddu<C-r>'
+keys = 'zR6G2ddu<C-r>'
+
+[[case]]
+name = 'zR6GJ'
+keys = 'zR6GJ'
+
+[[case]]
+name = 'zR6GJu'
+keys = 'zR6GJu'
+
+[[case]]
+name = 'zR6GJu<C-r>'
+keys = 'zR6GJu<C-r>'
+
+[[case]]
+name = 'zR6Gx'
+keys = 'zR6Gx'
+
+[[case]]
+name = 'zR6Gxu'
+keys = 'zR6Gxu'
+
+[[case]]
+name = 'zR6Gxu<C-r>'
+keys = 'zR6Gxu<C-r>'
+
+[[case]]
+name = 'zR6G>>'
+keys = 'zR6G>>'
+
+[[case]]
+name = 'zR6G>>u'
+keys = 'zR6G>>u'
+
+[[case]]
+name = 'zR6G>>u<C-r>'
+keys = 'zR6G>>u<C-r>'
+
+[[case]]
+name = 'zR6G<lt><lt>'
+keys = 'zR6G<lt><lt>'
+
+[[case]]
+name = 'zR6G<lt><lt>u'
+keys = 'zR6G<lt><lt>u'
+
+[[case]]
+name = 'zR6G<lt><lt>u<C-r>'
+keys = 'zR6G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zR6Gox<Esc>'
+keys = 'zR6Gox<Esc>'
+
+[[case]]
+name = 'zR6Gox<Esc>u'
+keys = 'zR6Gox<Esc>u'
+
+[[case]]
+name = 'zR6Gox<Esc>u<C-r>'
+keys = 'zR6Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zR6GOx<Esc>'
+keys = 'zR6GOx<Esc>'
+
+[[case]]
+name = 'zR6GOx<Esc>u'
+keys = 'zR6GOx<Esc>u'
+
+[[case]]
+name = 'zR6GOx<Esc>u<C-r>'
+keys = 'zR6GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR6Gccx<Esc>'
+keys = 'zR6Gccx<Esc>'
+
+[[case]]
+name = 'zR6Gccx<Esc>u'
+keys = 'zR6Gccx<Esc>u'
+
+[[case]]
+name = 'zR6Gccx<Esc>u<C-r>'
+keys = 'zR6Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR6Gi  <Esc>'
+keys = 'zR6Gi  <Esc>'
+
+[[case]]
+name = 'zR6Gi  <Esc>u'
+keys = 'zR6Gi  <Esc>u'
+
+[[case]]
+name = 'zR6Gi  <Esc>u<C-r>'
+keys = 'zR6Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zR6Gdj'
+keys = 'zR6Gdj'
+
+[[case]]
+name = 'zR6Gdju'
+keys = 'zR6Gdju'
+
+[[case]]
+name = 'zR6Gdju<C-r>'
+keys = 'zR6Gdju<C-r>'
+
+[[case]]
+name = 'zR6Gyyp'
+keys = 'zR6Gyyp'
+
+[[case]]
+name = 'zR6Gyypu'
+keys = 'zR6Gyypu'
+
+[[case]]
+name = 'zR6Gyypu<C-r>'
+keys = 'zR6Gyypu<C-r>'
+
+[[case]]
+name = 'zR6GyyP'
+keys = 'zR6GyyP'
+
+[[case]]
+name = 'zR6GyyPu'
+keys = 'zR6GyyPu'
+
+[[case]]
+name = 'zR6GyyPu<C-r>'
+keys = 'zR6GyyPu<C-r>'
+
+[[case]]
+name = 'zR6Gddp'
+keys = 'zR6Gddp'
+
+[[case]]
+name = 'zR6Gddpu'
+keys = 'zR6Gddpu'
+
+[[case]]
+name = 'zR6Gddpu<C-r>'
+keys = 'zR6Gddpu<C-r>'
+
+[[case]]
+name = 'zR7Gdd'
+keys = 'zR7Gdd'
+
+[[case]]
+name = 'zR7Gddu'
+keys = 'zR7Gddu'
+
+[[case]]
+name = 'zR7Gddu<C-r>'
+keys = 'zR7Gddu<C-r>'
+
+[[case]]
+name = 'zR7G2dd'
+keys = 'zR7G2dd'
+
+[[case]]
+name = 'zR7G2ddu'
+keys = 'zR7G2ddu'
+
+[[case]]
+name = 'zR7G2ddu<C-r>'
+keys = 'zR7G2ddu<C-r>'
+
+[[case]]
+name = 'zR7GJ'
+keys = 'zR7GJ'
+
+[[case]]
+name = 'zR7GJu'
+keys = 'zR7GJu'
+
+[[case]]
+name = 'zR7GJu<C-r>'
+keys = 'zR7GJu<C-r>'
+
+[[case]]
+name = 'zR7Gx'
+keys = 'zR7Gx'
+
+[[case]]
+name = 'zR7Gxu'
+keys = 'zR7Gxu'
+
+[[case]]
+name = 'zR7Gxu<C-r>'
+keys = 'zR7Gxu<C-r>'
+
+[[case]]
+name = 'zR7G>>'
+keys = 'zR7G>>'
+
+[[case]]
+name = 'zR7G>>u'
+keys = 'zR7G>>u'
+
+[[case]]
+name = 'zR7G>>u<C-r>'
+keys = 'zR7G>>u<C-r>'
+
+[[case]]
+name = 'zR7G<lt><lt>'
+keys = 'zR7G<lt><lt>'
+
+[[case]]
+name = 'zR7G<lt><lt>u'
+keys = 'zR7G<lt><lt>u'
+
+[[case]]
+name = 'zR7G<lt><lt>u<C-r>'
+keys = 'zR7G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zR7Gox<Esc>'
+keys = 'zR7Gox<Esc>'
+
+[[case]]
+name = 'zR7Gox<Esc>u'
+keys = 'zR7Gox<Esc>u'
+
+[[case]]
+name = 'zR7Gox<Esc>u<C-r>'
+keys = 'zR7Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zR7GOx<Esc>'
+keys = 'zR7GOx<Esc>'
+
+[[case]]
+name = 'zR7GOx<Esc>u'
+keys = 'zR7GOx<Esc>u'
+
+[[case]]
+name = 'zR7GOx<Esc>u<C-r>'
+keys = 'zR7GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR7Gccx<Esc>'
+keys = 'zR7Gccx<Esc>'
+
+[[case]]
+name = 'zR7Gccx<Esc>u'
+keys = 'zR7Gccx<Esc>u'
+
+[[case]]
+name = 'zR7Gccx<Esc>u<C-r>'
+keys = 'zR7Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR7Gi  <Esc>'
+keys = 'zR7Gi  <Esc>'
+
+[[case]]
+name = 'zR7Gi  <Esc>u'
+keys = 'zR7Gi  <Esc>u'
+
+[[case]]
+name = 'zR7Gi  <Esc>u<C-r>'
+keys = 'zR7Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zR7Gdj'
+keys = 'zR7Gdj'
+
+[[case]]
+name = 'zR7Gdju'
+keys = 'zR7Gdju'
+
+[[case]]
+name = 'zR7Gdju<C-r>'
+keys = 'zR7Gdju<C-r>'
+
+[[case]]
+name = 'zR7Gyyp'
+keys = 'zR7Gyyp'
+
+[[case]]
+name = 'zR7Gyypu'
+keys = 'zR7Gyypu'
+
+[[case]]
+name = 'zR7Gyypu<C-r>'
+keys = 'zR7Gyypu<C-r>'
+
+[[case]]
+name = 'zR7GyyP'
+keys = 'zR7GyyP'
+
+[[case]]
+name = 'zR7GyyPu'
+keys = 'zR7GyyPu'
+
+[[case]]
+name = 'zR7GyyPu<C-r>'
+keys = 'zR7GyyPu<C-r>'
+
+[[case]]
+name = 'zR7Gddp'
+keys = 'zR7Gddp'
+
+[[case]]
+name = 'zR7Gddpu'
+keys = 'zR7Gddpu'
+
+[[case]]
+name = 'zR7Gddpu<C-r>'
+keys = 'zR7Gddpu<C-r>'
+
+[[case]]
+name = 'zR8Gdd'
+keys = 'zR8Gdd'
+
+[[case]]
+name = 'zR8Gddu'
+keys = 'zR8Gddu'
+
+[[case]]
+name = 'zR8Gddu<C-r>'
+keys = 'zR8Gddu<C-r>'
+
+[[case]]
+name = 'zR8G2dd'
+keys = 'zR8G2dd'
+
+[[case]]
+name = 'zR8G2ddu'
+keys = 'zR8G2ddu'
+
+[[case]]
+name = 'zR8G2ddu<C-r>'
+keys = 'zR8G2ddu<C-r>'
+
+[[case]]
+name = 'zR8GJ'
+keys = 'zR8GJ'
+
+[[case]]
+name = 'zR8GJu'
+keys = 'zR8GJu'
+
+[[case]]
+name = 'zR8GJu<C-r>'
+keys = 'zR8GJu<C-r>'
+
+[[case]]
+name = 'zR8Gx'
+keys = 'zR8Gx'
+
+[[case]]
+name = 'zR8Gxu'
+keys = 'zR8Gxu'
+
+[[case]]
+name = 'zR8Gxu<C-r>'
+keys = 'zR8Gxu<C-r>'
+
+[[case]]
+name = 'zR8G>>'
+keys = 'zR8G>>'
+
+[[case]]
+name = 'zR8G>>u'
+keys = 'zR8G>>u'
+
+[[case]]
+name = 'zR8G>>u<C-r>'
+keys = 'zR8G>>u<C-r>'
+
+[[case]]
+name = 'zR8G<lt><lt>'
+keys = 'zR8G<lt><lt>'
+
+[[case]]
+name = 'zR8G<lt><lt>u'
+keys = 'zR8G<lt><lt>u'
+
+[[case]]
+name = 'zR8G<lt><lt>u<C-r>'
+keys = 'zR8G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zR8Gox<Esc>'
+keys = 'zR8Gox<Esc>'
+
+[[case]]
+name = 'zR8Gox<Esc>u'
+keys = 'zR8Gox<Esc>u'
+
+[[case]]
+name = 'zR8Gox<Esc>u<C-r>'
+keys = 'zR8Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zR8GOx<Esc>'
+keys = 'zR8GOx<Esc>'
+
+[[case]]
+name = 'zR8GOx<Esc>u'
+keys = 'zR8GOx<Esc>u'
+
+[[case]]
+name = 'zR8GOx<Esc>u<C-r>'
+keys = 'zR8GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR8Gccx<Esc>'
+keys = 'zR8Gccx<Esc>'
+
+[[case]]
+name = 'zR8Gccx<Esc>u'
+keys = 'zR8Gccx<Esc>u'
+
+[[case]]
+name = 'zR8Gccx<Esc>u<C-r>'
+keys = 'zR8Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR8Gi  <Esc>'
+keys = 'zR8Gi  <Esc>'
+
+[[case]]
+name = 'zR8Gi  <Esc>u'
+keys = 'zR8Gi  <Esc>u'
+
+[[case]]
+name = 'zR8Gi  <Esc>u<C-r>'
+keys = 'zR8Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zR8Gdj'
+keys = 'zR8Gdj'
+
+[[case]]
+name = 'zR8Gdju'
+keys = 'zR8Gdju'
+
+[[case]]
+name = 'zR8Gdju<C-r>'
+keys = 'zR8Gdju<C-r>'
+
+[[case]]
+name = 'zR8Gyyp'
+keys = 'zR8Gyyp'
+
+[[case]]
+name = 'zR8Gyypu'
+keys = 'zR8Gyypu'
+
+[[case]]
+name = 'zR8Gyypu<C-r>'
+keys = 'zR8Gyypu<C-r>'
+
+[[case]]
+name = 'zR8GyyP'
+keys = 'zR8GyyP'
+
+[[case]]
+name = 'zR8GyyPu'
+keys = 'zR8GyyPu'
+
+[[case]]
+name = 'zR8GyyPu<C-r>'
+keys = 'zR8GyyPu<C-r>'
+
+[[case]]
+name = 'zR8Gddp'
+keys = 'zR8Gddp'
+
+[[case]]
+name = 'zR8Gddpu'
+keys = 'zR8Gddpu'
+
+[[case]]
+name = 'zR8Gddpu<C-r>'
+keys = 'zR8Gddpu<C-r>'
+
+[[case]]
+name = 'zR9Gdd'
+keys = 'zR9Gdd'
+
+[[case]]
+name = 'zR9Gddu'
+keys = 'zR9Gddu'
+
+[[case]]
+name = 'zR9Gddu<C-r>'
+keys = 'zR9Gddu<C-r>'
+
+[[case]]
+name = 'zR9G2dd'
+keys = 'zR9G2dd'
+
+[[case]]
+name = 'zR9G2ddu'
+keys = 'zR9G2ddu'
+
+[[case]]
+name = 'zR9G2ddu<C-r>'
+keys = 'zR9G2ddu<C-r>'
+
+[[case]]
+name = 'zR9GJ'
+keys = 'zR9GJ'
+
+[[case]]
+name = 'zR9GJu'
+keys = 'zR9GJu'
+
+[[case]]
+name = 'zR9GJu<C-r>'
+keys = 'zR9GJu<C-r>'
+
+[[case]]
+name = 'zR9Gx'
+keys = 'zR9Gx'
+
+[[case]]
+name = 'zR9Gxu'
+keys = 'zR9Gxu'
+
+[[case]]
+name = 'zR9Gxu<C-r>'
+keys = 'zR9Gxu<C-r>'
+
+[[case]]
+name = 'zR9G>>'
+keys = 'zR9G>>'
+
+[[case]]
+name = 'zR9G>>u'
+keys = 'zR9G>>u'
+
+[[case]]
+name = 'zR9G>>u<C-r>'
+keys = 'zR9G>>u<C-r>'
+
+[[case]]
+name = 'zR9G<lt><lt>'
+keys = 'zR9G<lt><lt>'
+
+[[case]]
+name = 'zR9G<lt><lt>u'
+keys = 'zR9G<lt><lt>u'
+
+[[case]]
+name = 'zR9G<lt><lt>u<C-r>'
+keys = 'zR9G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zR9Gox<Esc>'
+keys = 'zR9Gox<Esc>'
+
+[[case]]
+name = 'zR9Gox<Esc>u'
+keys = 'zR9Gox<Esc>u'
+
+[[case]]
+name = 'zR9Gox<Esc>u<C-r>'
+keys = 'zR9Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zR9GOx<Esc>'
+keys = 'zR9GOx<Esc>'
+
+[[case]]
+name = 'zR9GOx<Esc>u'
+keys = 'zR9GOx<Esc>u'
+
+[[case]]
+name = 'zR9GOx<Esc>u<C-r>'
+keys = 'zR9GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR9Gccx<Esc>'
+keys = 'zR9Gccx<Esc>'
+
+[[case]]
+name = 'zR9Gccx<Esc>u'
+keys = 'zR9Gccx<Esc>u'
+
+[[case]]
+name = 'zR9Gccx<Esc>u<C-r>'
+keys = 'zR9Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR9Gi  <Esc>'
+keys = 'zR9Gi  <Esc>'
+
+[[case]]
+name = 'zR9Gi  <Esc>u'
+keys = 'zR9Gi  <Esc>u'
+
+[[case]]
+name = 'zR9Gi  <Esc>u<C-r>'
+keys = 'zR9Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zR9Gdj'
+keys = 'zR9Gdj'
+
+[[case]]
+name = 'zR9Gdju'
+keys = 'zR9Gdju'
+
+[[case]]
+name = 'zR9Gdju<C-r>'
+keys = 'zR9Gdju<C-r>'
+
+[[case]]
+name = 'zR9Gyyp'
+keys = 'zR9Gyyp'
+
+[[case]]
+name = 'zR9Gyypu'
+keys = 'zR9Gyypu'
+
+[[case]]
+name = 'zR9Gyypu<C-r>'
+keys = 'zR9Gyypu<C-r>'
+
+[[case]]
+name = 'zR9GyyP'
+keys = 'zR9GyyP'
+
+[[case]]
+name = 'zR9GyyPu'
+keys = 'zR9GyyPu'
+
+[[case]]
+name = 'zR9GyyPu<C-r>'
+keys = 'zR9GyyPu<C-r>'
+
+[[case]]
+name = 'zR9Gddp'
+keys = 'zR9Gddp'
+
+[[case]]
+name = 'zR9Gddpu'
+keys = 'zR9Gddpu'
+
+[[case]]
+name = 'zR9Gddpu<C-r>'
+keys = 'zR9Gddpu<C-r>'
+
+[[case]]
+name = 'zR10Gdd'
+keys = 'zR10Gdd'
+
+[[case]]
+name = 'zR10Gddu'
+keys = 'zR10Gddu'
+
+[[case]]
+name = 'zR10Gddu<C-r>'
+keys = 'zR10Gddu<C-r>'
+
+[[case]]
+name = 'zR10G2dd'
+keys = 'zR10G2dd'
+
+[[case]]
+name = 'zR10G2ddu'
+keys = 'zR10G2ddu'
+
+[[case]]
+name = 'zR10G2ddu<C-r>'
+keys = 'zR10G2ddu<C-r>'
+
+[[case]]
+name = 'zR10GJ'
+keys = 'zR10GJ'
+
+[[case]]
+name = 'zR10GJu'
+keys = 'zR10GJu'
+
+[[case]]
+name = 'zR10GJu<C-r>'
+keys = 'zR10GJu<C-r>'
+
+[[case]]
+name = 'zR10Gx'
+keys = 'zR10Gx'
+
+[[case]]
+name = 'zR10Gxu'
+keys = 'zR10Gxu'
+
+[[case]]
+name = 'zR10Gxu<C-r>'
+keys = 'zR10Gxu<C-r>'
+
+[[case]]
+name = 'zR10G>>'
+keys = 'zR10G>>'
+
+[[case]]
+name = 'zR10G>>u'
+keys = 'zR10G>>u'
+
+[[case]]
+name = 'zR10G>>u<C-r>'
+keys = 'zR10G>>u<C-r>'
+
+[[case]]
+name = 'zR10G<lt><lt>'
+keys = 'zR10G<lt><lt>'
+
+[[case]]
+name = 'zR10G<lt><lt>u'
+keys = 'zR10G<lt><lt>u'
+
+[[case]]
+name = 'zR10G<lt><lt>u<C-r>'
+keys = 'zR10G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zR10Gox<Esc>'
+keys = 'zR10Gox<Esc>'
+
+[[case]]
+name = 'zR10Gox<Esc>u'
+keys = 'zR10Gox<Esc>u'
+
+[[case]]
+name = 'zR10Gox<Esc>u<C-r>'
+keys = 'zR10Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zR10GOx<Esc>'
+keys = 'zR10GOx<Esc>'
+
+[[case]]
+name = 'zR10GOx<Esc>u'
+keys = 'zR10GOx<Esc>u'
+
+[[case]]
+name = 'zR10GOx<Esc>u<C-r>'
+keys = 'zR10GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR10Gccx<Esc>'
+keys = 'zR10Gccx<Esc>'
+
+[[case]]
+name = 'zR10Gccx<Esc>u'
+keys = 'zR10Gccx<Esc>u'
+
+[[case]]
+name = 'zR10Gccx<Esc>u<C-r>'
+keys = 'zR10Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR10Gi  <Esc>'
+keys = 'zR10Gi  <Esc>'
+
+[[case]]
+name = 'zR10Gi  <Esc>u'
+keys = 'zR10Gi  <Esc>u'
+
+[[case]]
+name = 'zR10Gi  <Esc>u<C-r>'
+keys = 'zR10Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zR10Gdj'
+keys = 'zR10Gdj'
+
+[[case]]
+name = 'zR10Gdju'
+keys = 'zR10Gdju'
+
+[[case]]
+name = 'zR10Gdju<C-r>'
+keys = 'zR10Gdju<C-r>'
+
+[[case]]
+name = 'zR10Gyyp'
+keys = 'zR10Gyyp'
+
+[[case]]
+name = 'zR10Gyypu'
+keys = 'zR10Gyypu'
+
+[[case]]
+name = 'zR10Gyypu<C-r>'
+keys = 'zR10Gyypu<C-r>'
+
+[[case]]
+name = 'zR10GyyP'
+keys = 'zR10GyyP'
+
+[[case]]
+name = 'zR10GyyPu'
+keys = 'zR10GyyPu'
+
+[[case]]
+name = 'zR10GyyPu<C-r>'
+keys = 'zR10GyyPu<C-r>'
+
+[[case]]
+name = 'zR10Gddp'
+keys = 'zR10Gddp'
+
+[[case]]
+name = 'zR10Gddpu'
+keys = 'zR10Gddpu'
+
+[[case]]
+name = 'zR10Gddpu<C-r>'
+keys = 'zR10Gddpu<C-r>'
+
+[[case]]
+name = 'zR11Gdd'
+keys = 'zR11Gdd'
+
+[[case]]
+name = 'zR11Gddu'
+keys = 'zR11Gddu'
+
+[[case]]
+name = 'zR11Gddu<C-r>'
+keys = 'zR11Gddu<C-r>'
+
+[[case]]
+name = 'zR11G2dd'
+keys = 'zR11G2dd'
+
+[[case]]
+name = 'zR11G2ddu'
+keys = 'zR11G2ddu'
+
+[[case]]
+name = 'zR11G2ddu<C-r>'
+keys = 'zR11G2ddu<C-r>'
+
+[[case]]
+name = 'zR11GJ'
+keys = 'zR11GJ'
+
+[[case]]
+name = 'zR11GJu'
+keys = 'zR11GJu'
+
+[[case]]
+name = 'zR11GJu<C-r>'
+keys = 'zR11GJu<C-r>'
+
+[[case]]
+name = 'zR11Gx'
+keys = 'zR11Gx'
+
+[[case]]
+name = 'zR11Gxu'
+keys = 'zR11Gxu'
+
+[[case]]
+name = 'zR11Gxu<C-r>'
+keys = 'zR11Gxu<C-r>'
+
+[[case]]
+name = 'zR11G>>'
+keys = 'zR11G>>'
+
+[[case]]
+name = 'zR11G>>u'
+keys = 'zR11G>>u'
+
+[[case]]
+name = 'zR11G>>u<C-r>'
+keys = 'zR11G>>u<C-r>'
+
+[[case]]
+name = 'zR11G<lt><lt>'
+keys = 'zR11G<lt><lt>'
+
+[[case]]
+name = 'zR11G<lt><lt>u'
+keys = 'zR11G<lt><lt>u'
+
+[[case]]
+name = 'zR11G<lt><lt>u<C-r>'
+keys = 'zR11G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zR11Gox<Esc>'
+keys = 'zR11Gox<Esc>'
+
+[[case]]
+name = 'zR11Gox<Esc>u'
+keys = 'zR11Gox<Esc>u'
+
+[[case]]
+name = 'zR11Gox<Esc>u<C-r>'
+keys = 'zR11Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zR11GOx<Esc>'
+keys = 'zR11GOx<Esc>'
+
+[[case]]
+name = 'zR11GOx<Esc>u'
+keys = 'zR11GOx<Esc>u'
+
+[[case]]
+name = 'zR11GOx<Esc>u<C-r>'
+keys = 'zR11GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR11Gccx<Esc>'
+keys = 'zR11Gccx<Esc>'
+
+[[case]]
+name = 'zR11Gccx<Esc>u'
+keys = 'zR11Gccx<Esc>u'
+
+[[case]]
+name = 'zR11Gccx<Esc>u<C-r>'
+keys = 'zR11Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR11Gi  <Esc>'
+keys = 'zR11Gi  <Esc>'
+
+[[case]]
+name = 'zR11Gi  <Esc>u'
+keys = 'zR11Gi  <Esc>u'
+
+[[case]]
+name = 'zR11Gi  <Esc>u<C-r>'
+keys = 'zR11Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zR11Gdj'
+keys = 'zR11Gdj'
+
+[[case]]
+name = 'zR11Gdju'
+keys = 'zR11Gdju'
+
+[[case]]
+name = 'zR11Gdju<C-r>'
+keys = 'zR11Gdju<C-r>'
+
+[[case]]
+name = 'zR11Gyyp'
+keys = 'zR11Gyyp'
+
+[[case]]
+name = 'zR11Gyypu'
+keys = 'zR11Gyypu'
+
+[[case]]
+name = 'zR11Gyypu<C-r>'
+keys = 'zR11Gyypu<C-r>'
+
+[[case]]
+name = 'zR11GyyP'
+keys = 'zR11GyyP'
+
+[[case]]
+name = 'zR11GyyPu'
+keys = 'zR11GyyPu'
+
+[[case]]
+name = 'zR11GyyPu<C-r>'
+keys = 'zR11GyyPu<C-r>'
+
+[[case]]
+name = 'zR11Gddp'
+keys = 'zR11Gddp'
+
+[[case]]
+name = 'zR11Gddpu'
+keys = 'zR11Gddpu'
+
+[[case]]
+name = 'zR11Gddpu<C-r>'
+keys = 'zR11Gddpu<C-r>'
+
+[[case]]
+name = 'zR12Gdd'
+keys = 'zR12Gdd'
+
+[[case]]
+name = 'zR12Gddu'
+keys = 'zR12Gddu'
+
+[[case]]
+name = 'zR12Gddu<C-r>'
+keys = 'zR12Gddu<C-r>'
+
+[[case]]
+name = 'zR12G2dd'
+keys = 'zR12G2dd'
+
+[[case]]
+name = 'zR12G2ddu'
+keys = 'zR12G2ddu'
+
+[[case]]
+name = 'zR12G2ddu<C-r>'
+keys = 'zR12G2ddu<C-r>'
+
+[[case]]
+name = 'zR12GJ'
+keys = 'zR12GJ'
+
+[[case]]
+name = 'zR12GJu'
+keys = 'zR12GJu'
+
+[[case]]
+name = 'zR12GJu<C-r>'
+keys = 'zR12GJu<C-r>'
+
+[[case]]
+name = 'zR12Gx'
+keys = 'zR12Gx'
+
+[[case]]
+name = 'zR12Gxu'
+keys = 'zR12Gxu'
+
+[[case]]
+name = 'zR12Gxu<C-r>'
+keys = 'zR12Gxu<C-r>'
+
+[[case]]
+name = 'zR12G>>'
+keys = 'zR12G>>'
+
+[[case]]
+name = 'zR12G>>u'
+keys = 'zR12G>>u'
+
+[[case]]
+name = 'zR12G>>u<C-r>'
+keys = 'zR12G>>u<C-r>'
+
+[[case]]
+name = 'zR12G<lt><lt>'
+keys = 'zR12G<lt><lt>'
+
+[[case]]
+name = 'zR12G<lt><lt>u'
+keys = 'zR12G<lt><lt>u'
+
+[[case]]
+name = 'zR12G<lt><lt>u<C-r>'
+keys = 'zR12G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zR12Gox<Esc>'
+keys = 'zR12Gox<Esc>'
+
+[[case]]
+name = 'zR12Gox<Esc>u'
+keys = 'zR12Gox<Esc>u'
+
+[[case]]
+name = 'zR12Gox<Esc>u<C-r>'
+keys = 'zR12Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zR12GOx<Esc>'
+keys = 'zR12GOx<Esc>'
+
+[[case]]
+name = 'zR12GOx<Esc>u'
+keys = 'zR12GOx<Esc>u'
+
+[[case]]
+name = 'zR12GOx<Esc>u<C-r>'
+keys = 'zR12GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR12Gccx<Esc>'
+keys = 'zR12Gccx<Esc>'
+
+[[case]]
+name = 'zR12Gccx<Esc>u'
+keys = 'zR12Gccx<Esc>u'
+
+[[case]]
+name = 'zR12Gccx<Esc>u<C-r>'
+keys = 'zR12Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR12Gi  <Esc>'
+keys = 'zR12Gi  <Esc>'
+
+[[case]]
+name = 'zR12Gi  <Esc>u'
+keys = 'zR12Gi  <Esc>u'
+
+[[case]]
+name = 'zR12Gi  <Esc>u<C-r>'
+keys = 'zR12Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zR12Gdj'
+keys = 'zR12Gdj'
+
+[[case]]
+name = 'zR12Gdju'
+keys = 'zR12Gdju'
+
+[[case]]
+name = 'zR12Gdju<C-r>'
+keys = 'zR12Gdju<C-r>'
+
+[[case]]
+name = 'zR12Gyyp'
+keys = 'zR12Gyyp'
+
+[[case]]
+name = 'zR12Gyypu'
+keys = 'zR12Gyypu'
+
+[[case]]
+name = 'zR12Gyypu<C-r>'
+keys = 'zR12Gyypu<C-r>'
+
+[[case]]
+name = 'zR12GyyP'
+keys = 'zR12GyyP'
+
+[[case]]
+name = 'zR12GyyPu'
+keys = 'zR12GyyPu'
+
+[[case]]
+name = 'zR12GyyPu<C-r>'
+keys = 'zR12GyyPu<C-r>'
+
+[[case]]
+name = 'zR12Gddp'
+keys = 'zR12Gddp'
+
+[[case]]
+name = 'zR12Gddpu'
+keys = 'zR12Gddpu'
+
+[[case]]
+name = 'zR12Gddpu<C-r>'
+keys = 'zR12Gddpu<C-r>'
+
+[[case]]
+name = 'zR13Gdd'
+keys = 'zR13Gdd'
+
+[[case]]
+name = 'zR13Gddu'
+keys = 'zR13Gddu'
+
+[[case]]
+name = 'zR13Gddu<C-r>'
+keys = 'zR13Gddu<C-r>'
+
+[[case]]
+name = 'zR13G2dd'
+keys = 'zR13G2dd'
+
+[[case]]
+name = 'zR13G2ddu'
+keys = 'zR13G2ddu'
+
+[[case]]
+name = 'zR13G2ddu<C-r>'
+keys = 'zR13G2ddu<C-r>'
+
+[[case]]
+name = 'zR13GJ'
+keys = 'zR13GJ'
+
+[[case]]
+name = 'zR13GJu'
+keys = 'zR13GJu'
+
+[[case]]
+name = 'zR13GJu<C-r>'
+keys = 'zR13GJu<C-r>'
+
+[[case]]
+name = 'zR13Gx'
+keys = 'zR13Gx'
+
+[[case]]
+name = 'zR13Gxu'
+keys = 'zR13Gxu'
+
+[[case]]
+name = 'zR13Gxu<C-r>'
+keys = 'zR13Gxu<C-r>'
+
+[[case]]
+name = 'zR13G>>'
+keys = 'zR13G>>'
+
+[[case]]
+name = 'zR13G>>u'
+keys = 'zR13G>>u'
+
+[[case]]
+name = 'zR13G>>u<C-r>'
+keys = 'zR13G>>u<C-r>'
+
+[[case]]
+name = 'zR13G<lt><lt>'
+keys = 'zR13G<lt><lt>'
+
+[[case]]
+name = 'zR13G<lt><lt>u'
+keys = 'zR13G<lt><lt>u'
+
+[[case]]
+name = 'zR13G<lt><lt>u<C-r>'
+keys = 'zR13G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zR13Gox<Esc>'
+keys = 'zR13Gox<Esc>'
+
+[[case]]
+name = 'zR13Gox<Esc>u'
+keys = 'zR13Gox<Esc>u'
+
+[[case]]
+name = 'zR13Gox<Esc>u<C-r>'
+keys = 'zR13Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zR13GOx<Esc>'
+keys = 'zR13GOx<Esc>'
+
+[[case]]
+name = 'zR13GOx<Esc>u'
+keys = 'zR13GOx<Esc>u'
+
+[[case]]
+name = 'zR13GOx<Esc>u<C-r>'
+keys = 'zR13GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR13Gccx<Esc>'
+keys = 'zR13Gccx<Esc>'
+
+[[case]]
+name = 'zR13Gccx<Esc>u'
+keys = 'zR13Gccx<Esc>u'
+
+[[case]]
+name = 'zR13Gccx<Esc>u<C-r>'
+keys = 'zR13Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zR13Gi  <Esc>'
+keys = 'zR13Gi  <Esc>'
+
+[[case]]
+name = 'zR13Gi  <Esc>u'
+keys = 'zR13Gi  <Esc>u'
+
+[[case]]
+name = 'zR13Gi  <Esc>u<C-r>'
+keys = 'zR13Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zR13Gdj'
+keys = 'zR13Gdj'
+
+[[case]]
+name = 'zR13Gdju'
+keys = 'zR13Gdju'
+
+[[case]]
+name = 'zR13Gdju<C-r>'
+keys = 'zR13Gdju<C-r>'
+
+[[case]]
+name = 'zR13Gyyp'
+keys = 'zR13Gyyp'
+
+[[case]]
+name = 'zR13Gyypu'
+keys = 'zR13Gyypu'
+
+[[case]]
+name = 'zR13Gyypu<C-r>'
+keys = 'zR13Gyypu<C-r>'
+
+[[case]]
+name = 'zR13GyyP'
+keys = 'zR13GyyP'
+
+[[case]]
+name = 'zR13GyyPu'
+keys = 'zR13GyyPu'
+
+[[case]]
+name = 'zR13GyyPu<C-r>'
+keys = 'zR13GyyPu<C-r>'
+
+[[case]]
+name = 'zR13Gddp'
+keys = 'zR13Gddp'
+
+[[case]]
+name = 'zR13Gddpu'
+keys = 'zR13Gddpu'
+
+[[case]]
+name = 'zR13Gddpu<C-r>'
+keys = 'zR13Gddpu<C-r>'
+
+[[case]]
+name = 'zM1Gdd'
+keys = 'zM1Gdd'
+
+[[case]]
+name = 'zM1Gddu<C-r>'
+keys = 'zM1Gddu<C-r>'
+
+[[case]]
+name = 'zM1G2dd'
+keys = 'zM1G2dd'
+
+[[case]]
+name = 'zM1G2ddu'
+keys = 'zM1G2ddu'
+
+[[case]]
+name = 'zM1G2ddu<C-r>'
+keys = 'zM1G2ddu<C-r>'
+
+[[case]]
+name = 'zM1GJ'
+keys = 'zM1GJ'
+
+[[case]]
+name = 'zM1GJu'
+keys = 'zM1GJu'
+
+[[case]]
+name = 'zM1GJu<C-r>'
+keys = 'zM1GJu<C-r>'
+
+[[case]]
+name = 'zM1Gx'
+keys = 'zM1Gx'
+
+[[case]]
+name = 'zM1Gxu'
+keys = 'zM1Gxu'
+
+[[case]]
+name = 'zM1Gxu<C-r>'
+keys = 'zM1Gxu<C-r>'
+
+[[case]]
+name = 'zM1G>>'
+keys = 'zM1G>>'
+
+[[case]]
+name = 'zM1G>>u<C-r>'
+keys = 'zM1G>>u<C-r>'
+
+[[case]]
+name = 'zM1G<lt><lt>'
+keys = 'zM1G<lt><lt>'
+
+[[case]]
+name = 'zM1G<lt><lt>u'
+keys = 'zM1G<lt><lt>u'
+
+[[case]]
+name = 'zM1G<lt><lt>u<C-r>'
+keys = 'zM1G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zM1GOx<Esc>'
+keys = 'zM1GOx<Esc>'
+
+[[case]]
+name = 'zM1GOx<Esc>u'
+keys = 'zM1GOx<Esc>u'
+
+[[case]]
+name = 'zM1GOx<Esc>u<C-r>'
+keys = 'zM1GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM1Gccx<Esc>'
+keys = 'zM1Gccx<Esc>'
+
+[[case]]
+name = 'zM1Gccx<Esc>u'
+keys = 'zM1Gccx<Esc>u'
+
+[[case]]
+name = 'zM1Gccx<Esc>u<C-r>'
+keys = 'zM1Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM1Gi  <Esc>u'
+keys = 'zM1Gi  <Esc>u'
+
+[[case]]
+name = 'zM1Gi  <Esc>u<C-r>'
+keys = 'zM1Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zM1Gdj'
+keys = 'zM1Gdj'
+
+[[case]]
+name = 'zM1Gdju'
+keys = 'zM1Gdju'
+
+[[case]]
+name = 'zM1Gdju<C-r>'
+keys = 'zM1Gdju<C-r>'
+
+[[case]]
+name = 'zM1Gyyp'
+keys = 'zM1Gyyp'
+
+[[case]]
+name = 'zM1Gyypu'
+keys = 'zM1Gyypu'
+
+[[case]]
+name = 'zM1GyyP'
+keys = 'zM1GyyP'
+
+[[case]]
+name = 'zM1GyyPu'
+keys = 'zM1GyyPu'
+
+[[case]]
+name = 'zM1GyyPu<C-r>'
+keys = 'zM1GyyPu<C-r>'
+
+[[case]]
+name = 'zM1Gddp'
+keys = 'zM1Gddp'
+
+[[case]]
+name = 'zM1Gddpu'
+keys = 'zM1Gddpu'
+
+[[case]]
+name = 'zM1Gddpu<C-r>'
+keys = 'zM1Gddpu<C-r>'
+
+[[case]]
+name = 'zM2Gdd'
+keys = 'zM2Gdd'
+
+[[case]]
+name = 'zM2G2dd'
+keys = 'zM2G2dd'
+
+[[case]]
+name = 'zM2G2ddu<C-r>'
+keys = 'zM2G2ddu<C-r>'
+
+[[case]]
+name = 'zM2GJ'
+keys = 'zM2GJ'
+
+[[case]]
+name = 'zM2GJu'
+keys = 'zM2GJu'
+
+[[case]]
+name = 'zM2GJu<C-r>'
+keys = 'zM2GJu<C-r>'
+
+[[case]]
+name = 'zM2Gx'
+keys = 'zM2Gx'
+
+[[case]]
+name = 'zM2G>>'
+keys = 'zM2G>>'
+
+[[case]]
+name = 'zM2G>>u<C-r>'
+keys = 'zM2G>>u<C-r>'
+
+[[case]]
+name = 'zM2G<lt><lt>'
+keys = 'zM2G<lt><lt>'
+
+[[case]]
+name = 'zM2G<lt><lt>u<C-r>'
+keys = 'zM2G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zM2Gox<Esc>u'
+keys = 'zM2Gox<Esc>u'
+
+[[case]]
+name = 'zM2Gox<Esc>u<C-r>'
+keys = 'zM2Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zM2GOx<Esc>'
+keys = 'zM2GOx<Esc>'
+
+[[case]]
+name = 'zM2GOx<Esc>u'
+keys = 'zM2GOx<Esc>u'
+
+[[case]]
+name = 'zM2GOx<Esc>u<C-r>'
+keys = 'zM2GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM2Gi  <Esc>u'
+keys = 'zM2Gi  <Esc>u'
+
+[[case]]
+name = 'zM2Gi  <Esc>u<C-r>'
+keys = 'zM2Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zM2Gdj'
+keys = 'zM2Gdj'
+
+[[case]]
+name = 'zM2Gdju<C-r>'
+keys = 'zM2Gdju<C-r>'
+
+[[case]]
+name = 'zM2Gyyp'
+keys = 'zM2Gyyp'
+
+[[case]]
+name = 'zM2GyyP'
+keys = 'zM2GyyP'
+
+[[case]]
+name = 'zM2Gddp'
+keys = 'zM2Gddp'
+
+[[case]]
+name = 'zM2Gddpu'
+keys = 'zM2Gddpu'
+
+[[case]]
+name = 'zM3Gdd'
+keys = 'zM3Gdd'
+
+[[case]]
+name = 'zM3G2dd'
+keys = 'zM3G2dd'
+
+[[case]]
+name = 'zM3G2ddu<C-r>'
+keys = 'zM3G2ddu<C-r>'
+
+[[case]]
+name = 'zM3GJ'
+keys = 'zM3GJ'
+
+[[case]]
+name = 'zM3GJu'
+keys = 'zM3GJu'
+
+[[case]]
+name = 'zM3GJu<C-r>'
+keys = 'zM3GJu<C-r>'
+
+[[case]]
+name = 'zM3Gx'
+keys = 'zM3Gx'
+
+[[case]]
+name = 'zM3G>>'
+keys = 'zM3G>>'
+
+[[case]]
+name = 'zM3G>>u<C-r>'
+keys = 'zM3G>>u<C-r>'
+
+[[case]]
+name = 'zM3G<lt><lt>'
+keys = 'zM3G<lt><lt>'
+
+[[case]]
+name = 'zM3G<lt><lt>u<C-r>'
+keys = 'zM3G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zM3Gox<Esc>u'
+keys = 'zM3Gox<Esc>u'
+
+[[case]]
+name = 'zM3Gox<Esc>u<C-r>'
+keys = 'zM3Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zM3GOx<Esc>'
+keys = 'zM3GOx<Esc>'
+
+[[case]]
+name = 'zM3GOx<Esc>u'
+keys = 'zM3GOx<Esc>u'
+
+[[case]]
+name = 'zM3GOx<Esc>u<C-r>'
+keys = 'zM3GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM3Gi  <Esc>'
+keys = 'zM3Gi  <Esc>'
+
+[[case]]
+name = 'zM3Gi  <Esc>u'
+keys = 'zM3Gi  <Esc>u'
+
+[[case]]
+name = 'zM3Gi  <Esc>u<C-r>'
+keys = 'zM3Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zM3Gdj'
+keys = 'zM3Gdj'
+
+[[case]]
+name = 'zM3Gdju<C-r>'
+keys = 'zM3Gdju<C-r>'
+
+[[case]]
+name = 'zM3Gyyp'
+keys = 'zM3Gyyp'
+
+[[case]]
+name = 'zM3GyyP'
+keys = 'zM3GyyP'
+
+[[case]]
+name = 'zM3Gddp'
+keys = 'zM3Gddp'
+
+[[case]]
+name = 'zM3Gddpu'
+keys = 'zM3Gddpu'
+
+[[case]]
+name = 'zM4Gdd'
+keys = 'zM4Gdd'
+
+[[case]]
+name = 'zM4G2dd'
+keys = 'zM4G2dd'
+
+[[case]]
+name = 'zM4G2ddu<C-r>'
+keys = 'zM4G2ddu<C-r>'
+
+[[case]]
+name = 'zM4GJ'
+keys = 'zM4GJ'
+
+[[case]]
+name = 'zM4GJu'
+keys = 'zM4GJu'
+
+[[case]]
+name = 'zM4GJu<C-r>'
+keys = 'zM4GJu<C-r>'
+
+[[case]]
+name = 'zM4Gx'
+keys = 'zM4Gx'
+
+[[case]]
+name = 'zM4G>>'
+keys = 'zM4G>>'
+
+[[case]]
+name = 'zM4G>>u<C-r>'
+keys = 'zM4G>>u<C-r>'
+
+[[case]]
+name = 'zM4G<lt><lt>'
+keys = 'zM4G<lt><lt>'
+
+[[case]]
+name = 'zM4G<lt><lt>u<C-r>'
+keys = 'zM4G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zM4Gox<Esc>u'
+keys = 'zM4Gox<Esc>u'
+
+[[case]]
+name = 'zM4Gox<Esc>u<C-r>'
+keys = 'zM4Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zM4GOx<Esc>'
+keys = 'zM4GOx<Esc>'
+
+[[case]]
+name = 'zM4GOx<Esc>u'
+keys = 'zM4GOx<Esc>u'
+
+[[case]]
+name = 'zM4GOx<Esc>u<C-r>'
+keys = 'zM4GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM4Gi  <Esc>'
+keys = 'zM4Gi  <Esc>'
+
+[[case]]
+name = 'zM4Gi  <Esc>u'
+keys = 'zM4Gi  <Esc>u'
+
+[[case]]
+name = 'zM4Gi  <Esc>u<C-r>'
+keys = 'zM4Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zM4Gdj'
+keys = 'zM4Gdj'
+
+[[case]]
+name = 'zM4Gdju<C-r>'
+keys = 'zM4Gdju<C-r>'
+
+[[case]]
+name = 'zM4Gyyp'
+keys = 'zM4Gyyp'
+
+[[case]]
+name = 'zM4GyyP'
+keys = 'zM4GyyP'
+
+[[case]]
+name = 'zM4Gddp'
+keys = 'zM4Gddp'
+
+[[case]]
+name = 'zM4Gddpu'
+keys = 'zM4Gddpu'
+
+[[case]]
+name = 'zM5Gdd'
+keys = 'zM5Gdd'
+
+[[case]]
+name = 'zM5G2dd'
+keys = 'zM5G2dd'
+
+[[case]]
+name = 'zM5G2ddu<C-r>'
+keys = 'zM5G2ddu<C-r>'
+
+[[case]]
+name = 'zM5GJ'
+keys = 'zM5GJ'
+
+[[case]]
+name = 'zM5GJu<C-r>'
+keys = 'zM5GJu<C-r>'
+
+[[case]]
+name = 'zM5Gx'
+keys = 'zM5Gx'
+
+[[case]]
+name = 'zM5G>>'
+keys = 'zM5G>>'
+
+[[case]]
+name = 'zM5G>>u<C-r>'
+keys = 'zM5G>>u<C-r>'
+
+[[case]]
+name = 'zM5G<lt><lt>'
+keys = 'zM5G<lt><lt>'
+
+[[case]]
+name = 'zM5G<lt><lt>u<C-r>'
+keys = 'zM5G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zM5Gox<Esc>u'
+keys = 'zM5Gox<Esc>u'
+
+[[case]]
+name = 'zM5Gox<Esc>u<C-r>'
+keys = 'zM5Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zM5GOx<Esc>'
+keys = 'zM5GOx<Esc>'
+
+[[case]]
+name = 'zM5GOx<Esc>u'
+keys = 'zM5GOx<Esc>u'
+
+[[case]]
+name = 'zM5GOx<Esc>u<C-r>'
+keys = 'zM5GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM5Gi  <Esc>u'
+keys = 'zM5Gi  <Esc>u'
+
+[[case]]
+name = 'zM5Gi  <Esc>u<C-r>'
+keys = 'zM5Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zM5Gdj'
+keys = 'zM5Gdj'
+
+[[case]]
+name = 'zM5Gdju<C-r>'
+keys = 'zM5Gdju<C-r>'
+
+[[case]]
+name = 'zM5Gyyp'
+keys = 'zM5Gyyp'
+
+[[case]]
+name = 'zM5GyyP'
+keys = 'zM5GyyP'
+
+[[case]]
+name = 'zM5Gddp'
+keys = 'zM5Gddp'
+
+[[case]]
+name = 'zM5Gddpu'
+keys = 'zM5Gddpu'
+
+[[case]]
+name = 'zM6Gdd'
+keys = 'zM6Gdd'
+
+[[case]]
+name = 'zM6Gddu<C-r>'
+keys = 'zM6Gddu<C-r>'
+
+[[case]]
+name = 'zM6G2dd'
+keys = 'zM6G2dd'
+
+[[case]]
+name = 'zM6G2ddu'
+keys = 'zM6G2ddu'
+
+[[case]]
+name = 'zM6G2ddu<C-r>'
+keys = 'zM6G2ddu<C-r>'
+
+[[case]]
+name = 'zM6GJ'
+keys = 'zM6GJ'
+
+[[case]]
+name = 'zM6GJu'
+keys = 'zM6GJu'
+
+[[case]]
+name = 'zM6GJu<C-r>'
+keys = 'zM6GJu<C-r>'
+
+[[case]]
+name = 'zM6Gx'
+keys = 'zM6Gx'
+
+[[case]]
+name = 'zM6Gxu<C-r>'
+keys = 'zM6Gxu<C-r>'
+
+[[case]]
+name = 'zM6G>>'
+keys = 'zM6G>>'
+
+[[case]]
+name = 'zM6G>>u<C-r>'
+keys = 'zM6G>>u<C-r>'
+
+[[case]]
+name = 'zM6G<lt><lt>'
+keys = 'zM6G<lt><lt>'
+
+[[case]]
+name = 'zM6G<lt><lt>u'
+keys = 'zM6G<lt><lt>u'
+
+[[case]]
+name = 'zM6G<lt><lt>u<C-r>'
+keys = 'zM6G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zM6GOx<Esc>'
+keys = 'zM6GOx<Esc>'
+
+[[case]]
+name = 'zM6GOx<Esc>u'
+keys = 'zM6GOx<Esc>u'
+
+[[case]]
+name = 'zM6GOx<Esc>u<C-r>'
+keys = 'zM6GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM6Gccx<Esc>'
+keys = 'zM6Gccx<Esc>'
+
+[[case]]
+name = 'zM6Gccx<Esc>u'
+keys = 'zM6Gccx<Esc>u'
+
+[[case]]
+name = 'zM6Gccx<Esc>u<C-r>'
+keys = 'zM6Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM6Gi  <Esc>u'
+keys = 'zM6Gi  <Esc>u'
+
+[[case]]
+name = 'zM6Gi  <Esc>u<C-r>'
+keys = 'zM6Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zM6Gdj'
+keys = 'zM6Gdj'
+
+[[case]]
+name = 'zM6Gdju'
+keys = 'zM6Gdju'
+
+[[case]]
+name = 'zM6Gdju<C-r>'
+keys = 'zM6Gdju<C-r>'
+
+[[case]]
+name = 'zM6Gyyp'
+keys = 'zM6Gyyp'
+
+[[case]]
+name = 'zM6Gyypu'
+keys = 'zM6Gyypu'
+
+[[case]]
+name = 'zM6GyyP'
+keys = 'zM6GyyP'
+
+[[case]]
+name = 'zM6GyyPu'
+keys = 'zM6GyyPu'
+
+[[case]]
+name = 'zM6GyyPu<C-r>'
+keys = 'zM6GyyPu<C-r>'
+
+[[case]]
+name = 'zM6Gddp'
+keys = 'zM6Gddp'
+
+[[case]]
+name = 'zM6Gddpu'
+keys = 'zM6Gddpu'
+
+[[case]]
+name = 'zM6Gddpu<C-r>'
+keys = 'zM6Gddpu<C-r>'
+
+[[case]]
+name = 'zM7Gdd'
+keys = 'zM7Gdd'
+
+[[case]]
+name = 'zM7Gddu<C-r>'
+keys = 'zM7Gddu<C-r>'
+
+[[case]]
+name = 'zM7G2dd'
+keys = 'zM7G2dd'
+
+[[case]]
+name = 'zM7G2ddu'
+keys = 'zM7G2ddu'
+
+[[case]]
+name = 'zM7G2ddu<C-r>'
+keys = 'zM7G2ddu<C-r>'
+
+[[case]]
+name = 'zM7GJ'
+keys = 'zM7GJ'
+
+[[case]]
+name = 'zM7GJu'
+keys = 'zM7GJu'
+
+[[case]]
+name = 'zM7GJu<C-r>'
+keys = 'zM7GJu<C-r>'
+
+[[case]]
+name = 'zM7Gx'
+keys = 'zM7Gx'
+
+[[case]]
+name = 'zM7Gxu<C-r>'
+keys = 'zM7Gxu<C-r>'
+
+[[case]]
+name = 'zM7G>>u'
+keys = 'zM7G>>u'
+
+[[case]]
+name = 'zM7G<lt><lt>'
+keys = 'zM7G<lt><lt>'
+
+[[case]]
+name = 'zM7G<lt><lt>u<C-r>'
+keys = 'zM7G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zM7Gox<Esc>u'
+keys = 'zM7Gox<Esc>u'
+
+[[case]]
+name = 'zM7Gox<Esc>u<C-r>'
+keys = 'zM7Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zM7GOx<Esc>'
+keys = 'zM7GOx<Esc>'
+
+[[case]]
+name = 'zM7GOx<Esc>u'
+keys = 'zM7GOx<Esc>u'
+
+[[case]]
+name = 'zM7GOx<Esc>u<C-r>'
+keys = 'zM7GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM7Gccx<Esc>'
+keys = 'zM7Gccx<Esc>'
+
+[[case]]
+name = 'zM7Gi  <Esc>'
+keys = 'zM7Gi  <Esc>'
+
+[[case]]
+name = 'zM7Gi  <Esc>u'
+keys = 'zM7Gi  <Esc>u'
+
+[[case]]
+name = 'zM7Gi  <Esc>u<C-r>'
+keys = 'zM7Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zM7Gdj'
+keys = 'zM7Gdj'
+
+[[case]]
+name = 'zM7Gdju'
+keys = 'zM7Gdju'
+
+[[case]]
+name = 'zM7Gdju<C-r>'
+keys = 'zM7Gdju<C-r>'
+
+[[case]]
+name = 'zM7Gyyp'
+keys = 'zM7Gyyp'
+
+[[case]]
+name = 'zM7Gyypu'
+keys = 'zM7Gyypu'
+
+[[case]]
+name = 'zM7Gyypu<C-r>'
+keys = 'zM7Gyypu<C-r>'
+
+[[case]]
+name = 'zM7GyyP'
+keys = 'zM7GyyP'
+
+[[case]]
+name = 'zM7GyyPu'
+keys = 'zM7GyyPu'
+
+[[case]]
+name = 'zM7GyyPu<C-r>'
+keys = 'zM7GyyPu<C-r>'
+
+[[case]]
+name = 'zM7Gddp'
+keys = 'zM7Gddp'
+
+[[case]]
+name = 'zM7Gddpu'
+keys = 'zM7Gddpu'
+
+[[case]]
+name = 'zM8Gdd'
+keys = 'zM8Gdd'
+
+[[case]]
+name = 'zM8Gddu<C-r>'
+keys = 'zM8Gddu<C-r>'
+
+[[case]]
+name = 'zM8G2dd'
+keys = 'zM8G2dd'
+
+[[case]]
+name = 'zM8G2ddu'
+keys = 'zM8G2ddu'
+
+[[case]]
+name = 'zM8G2ddu<C-r>'
+keys = 'zM8G2ddu<C-r>'
+
+[[case]]
+name = 'zM8GJ'
+keys = 'zM8GJ'
+
+[[case]]
+name = 'zM8GJu'
+keys = 'zM8GJu'
+
+[[case]]
+name = 'zM8GJu<C-r>'
+keys = 'zM8GJu<C-r>'
+
+[[case]]
+name = 'zM8Gx'
+keys = 'zM8Gx'
+
+[[case]]
+name = 'zM8Gxu<C-r>'
+keys = 'zM8Gxu<C-r>'
+
+[[case]]
+name = 'zM8G>>u'
+keys = 'zM8G>>u'
+
+[[case]]
+name = 'zM8G<lt><lt>'
+keys = 'zM8G<lt><lt>'
+
+[[case]]
+name = 'zM8G<lt><lt>u<C-r>'
+keys = 'zM8G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zM8Gox<Esc>u'
+keys = 'zM8Gox<Esc>u'
+
+[[case]]
+name = 'zM8Gox<Esc>u<C-r>'
+keys = 'zM8Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zM8GOx<Esc>'
+keys = 'zM8GOx<Esc>'
+
+[[case]]
+name = 'zM8GOx<Esc>u'
+keys = 'zM8GOx<Esc>u'
+
+[[case]]
+name = 'zM8GOx<Esc>u<C-r>'
+keys = 'zM8GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM8Gccx<Esc>'
+keys = 'zM8Gccx<Esc>'
+
+[[case]]
+name = 'zM8Gi  <Esc>'
+keys = 'zM8Gi  <Esc>'
+
+[[case]]
+name = 'zM8Gi  <Esc>u'
+keys = 'zM8Gi  <Esc>u'
+
+[[case]]
+name = 'zM8Gi  <Esc>u<C-r>'
+keys = 'zM8Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zM8Gdj'
+keys = 'zM8Gdj'
+
+[[case]]
+name = 'zM8Gdju'
+keys = 'zM8Gdju'
+
+[[case]]
+name = 'zM8Gdju<C-r>'
+keys = 'zM8Gdju<C-r>'
+
+[[case]]
+name = 'zM8Gyyp'
+keys = 'zM8Gyyp'
+
+[[case]]
+name = 'zM8Gyypu'
+keys = 'zM8Gyypu'
+
+[[case]]
+name = 'zM8Gyypu<C-r>'
+keys = 'zM8Gyypu<C-r>'
+
+[[case]]
+name = 'zM8GyyP'
+keys = 'zM8GyyP'
+
+[[case]]
+name = 'zM8GyyPu'
+keys = 'zM8GyyPu'
+
+[[case]]
+name = 'zM8GyyPu<C-r>'
+keys = 'zM8GyyPu<C-r>'
+
+[[case]]
+name = 'zM8Gddp'
+keys = 'zM8Gddp'
+
+[[case]]
+name = 'zM8Gddpu'
+keys = 'zM8Gddpu'
+
+[[case]]
+name = 'zM9Gdd'
+keys = 'zM9Gdd'
+
+[[case]]
+name = 'zM9Gddu<C-r>'
+keys = 'zM9Gddu<C-r>'
+
+[[case]]
+name = 'zM9G2dd'
+keys = 'zM9G2dd'
+
+[[case]]
+name = 'zM9G2ddu'
+keys = 'zM9G2ddu'
+
+[[case]]
+name = 'zM9G2ddu<C-r>'
+keys = 'zM9G2ddu<C-r>'
+
+[[case]]
+name = 'zM9GJ'
+keys = 'zM9GJ'
+
+[[case]]
+name = 'zM9GJu<C-r>'
+keys = 'zM9GJu<C-r>'
+
+[[case]]
+name = 'zM9Gx'
+keys = 'zM9Gx'
+
+[[case]]
+name = 'zM9Gxu'
+keys = 'zM9Gxu'
+
+[[case]]
+name = 'zM9Gxu<C-r>'
+keys = 'zM9Gxu<C-r>'
+
+[[case]]
+name = 'zM9G>>u'
+keys = 'zM9G>>u'
+
+[[case]]
+name = 'zM9G<lt><lt>'
+keys = 'zM9G<lt><lt>'
+
+[[case]]
+name = 'zM9G<lt><lt>u<C-r>'
+keys = 'zM9G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zM9Gox<Esc>u'
+keys = 'zM9Gox<Esc>u'
+
+[[case]]
+name = 'zM9Gox<Esc>u<C-r>'
+keys = 'zM9Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zM9GOx<Esc>'
+keys = 'zM9GOx<Esc>'
+
+[[case]]
+name = 'zM9GOx<Esc>u'
+keys = 'zM9GOx<Esc>u'
+
+[[case]]
+name = 'zM9GOx<Esc>u<C-r>'
+keys = 'zM9GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM9Gccx<Esc>'
+keys = 'zM9Gccx<Esc>'
+
+[[case]]
+name = 'zM9Gi  <Esc>'
+keys = 'zM9Gi  <Esc>'
+
+[[case]]
+name = 'zM9Gi  <Esc>u'
+keys = 'zM9Gi  <Esc>u'
+
+[[case]]
+name = 'zM9Gi  <Esc>u<C-r>'
+keys = 'zM9Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zM9Gdj'
+keys = 'zM9Gdj'
+
+[[case]]
+name = 'zM9Gdju'
+keys = 'zM9Gdju'
+
+[[case]]
+name = 'zM9Gdju<C-r>'
+keys = 'zM9Gdju<C-r>'
+
+[[case]]
+name = 'zM9Gyyp'
+keys = 'zM9Gyyp'
+
+[[case]]
+name = 'zM9Gyypu'
+keys = 'zM9Gyypu'
+
+[[case]]
+name = 'zM9Gyypu<C-r>'
+keys = 'zM9Gyypu<C-r>'
+
+[[case]]
+name = 'zM9GyyP'
+keys = 'zM9GyyP'
+
+[[case]]
+name = 'zM9GyyPu'
+keys = 'zM9GyyPu'
+
+[[case]]
+name = 'zM9GyyPu<C-r>'
+keys = 'zM9GyyPu<C-r>'
+
+[[case]]
+name = 'zM9Gddp'
+keys = 'zM9Gddp'
+
+[[case]]
+name = 'zM9Gddpu'
+keys = 'zM9Gddpu'
+
+[[case]]
+name = 'zM10Gdd'
+keys = 'zM10Gdd'
+
+[[case]]
+name = 'zM10Gddu<C-r>'
+keys = 'zM10Gddu<C-r>'
+
+[[case]]
+name = 'zM10G2dd'
+keys = 'zM10G2dd'
+
+[[case]]
+name = 'zM10G2ddu'
+keys = 'zM10G2ddu'
+
+[[case]]
+name = 'zM10G2ddu<C-r>'
+keys = 'zM10G2ddu<C-r>'
+
+[[case]]
+name = 'zM10GJ'
+keys = 'zM10GJ'
+
+[[case]]
+name = 'zM10GJu'
+keys = 'zM10GJu'
+
+[[case]]
+name = 'zM10GJu<C-r>'
+keys = 'zM10GJu<C-r>'
+
+[[case]]
+name = 'zM10Gx'
+keys = 'zM10Gx'
+
+[[case]]
+name = 'zM10Gxu<C-r>'
+keys = 'zM10Gxu<C-r>'
+
+[[case]]
+name = 'zM10G>>u'
+keys = 'zM10G>>u'
+
+[[case]]
+name = 'zM10G<lt><lt>'
+keys = 'zM10G<lt><lt>'
+
+[[case]]
+name = 'zM10G<lt><lt>u<C-r>'
+keys = 'zM10G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zM10Gox<Esc>u'
+keys = 'zM10Gox<Esc>u'
+
+[[case]]
+name = 'zM10Gox<Esc>u<C-r>'
+keys = 'zM10Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zM10GOx<Esc>'
+keys = 'zM10GOx<Esc>'
+
+[[case]]
+name = 'zM10GOx<Esc>u'
+keys = 'zM10GOx<Esc>u'
+
+[[case]]
+name = 'zM10GOx<Esc>u<C-r>'
+keys = 'zM10GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM10Gccx<Esc>'
+keys = 'zM10Gccx<Esc>'
+
+[[case]]
+name = 'zM10Gi  <Esc>'
+keys = 'zM10Gi  <Esc>'
+
+[[case]]
+name = 'zM10Gi  <Esc>u'
+keys = 'zM10Gi  <Esc>u'
+
+[[case]]
+name = 'zM10Gi  <Esc>u<C-r>'
+keys = 'zM10Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zM10Gdj'
+keys = 'zM10Gdj'
+
+[[case]]
+name = 'zM10Gdju'
+keys = 'zM10Gdju'
+
+[[case]]
+name = 'zM10Gdju<C-r>'
+keys = 'zM10Gdju<C-r>'
+
+[[case]]
+name = 'zM10Gyyp'
+keys = 'zM10Gyyp'
+
+[[case]]
+name = 'zM10Gyypu'
+keys = 'zM10Gyypu'
+
+[[case]]
+name = 'zM10Gyypu<C-r>'
+keys = 'zM10Gyypu<C-r>'
+
+[[case]]
+name = 'zM10GyyP'
+keys = 'zM10GyyP'
+
+[[case]]
+name = 'zM10GyyPu'
+keys = 'zM10GyyPu'
+
+[[case]]
+name = 'zM10GyyPu<C-r>'
+keys = 'zM10GyyPu<C-r>'
+
+[[case]]
+name = 'zM10Gddp'
+keys = 'zM10Gddp'
+
+[[case]]
+name = 'zM10Gddpu'
+keys = 'zM10Gddpu'
+
+[[case]]
+name = 'zM11Gdd'
+keys = 'zM11Gdd'
+
+[[case]]
+name = 'zM11G2dd'
+keys = 'zM11G2dd'
+
+[[case]]
+name = 'zM11G2ddu'
+keys = 'zM11G2ddu'
+
+[[case]]
+name = 'zM11G2ddu<C-r>'
+keys = 'zM11G2ddu<C-r>'
+
+[[case]]
+name = 'zM11GJ'
+keys = 'zM11GJ'
+
+[[case]]
+name = 'zM11GJu'
+keys = 'zM11GJu'
+
+[[case]]
+name = 'zM11GJu<C-r>'
+keys = 'zM11GJu<C-r>'
+
+[[case]]
+name = 'zM11Gx'
+keys = 'zM11Gx'
+
+[[case]]
+name = 'zM11Gxu<C-r>'
+keys = 'zM11Gxu<C-r>'
+
+[[case]]
+name = 'zM11G>>'
+keys = 'zM11G>>'
+
+[[case]]
+name = 'zM11G>>u<C-r>'
+keys = 'zM11G>>u<C-r>'
+
+[[case]]
+name = 'zM11G<lt><lt>'
+keys = 'zM11G<lt><lt>'
+
+[[case]]
+name = 'zM11G<lt><lt>u'
+keys = 'zM11G<lt><lt>u'
+
+[[case]]
+name = 'zM11G<lt><lt>u<C-r>'
+keys = 'zM11G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zM11Gox<Esc>'
+keys = 'zM11Gox<Esc>'
+
+[[case]]
+name = 'zM11Gox<Esc>u'
+keys = 'zM11Gox<Esc>u'
+
+[[case]]
+name = 'zM11Gox<Esc>u<C-r>'
+keys = 'zM11Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zM11GOx<Esc>'
+keys = 'zM11GOx<Esc>'
+
+[[case]]
+name = 'zM11GOx<Esc>u'
+keys = 'zM11GOx<Esc>u'
+
+[[case]]
+name = 'zM11GOx<Esc>u<C-r>'
+keys = 'zM11GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM11Gccx<Esc>'
+keys = 'zM11Gccx<Esc>'
+
+[[case]]
+name = 'zM11Gccx<Esc>u'
+keys = 'zM11Gccx<Esc>u'
+
+[[case]]
+name = 'zM11Gccx<Esc>u<C-r>'
+keys = 'zM11Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM11Gi  <Esc>u'
+keys = 'zM11Gi  <Esc>u'
+
+[[case]]
+name = 'zM11Gi  <Esc>u<C-r>'
+keys = 'zM11Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zM11Gdj'
+keys = 'zM11Gdj'
+
+[[case]]
+name = 'zM11Gdju'
+keys = 'zM11Gdju'
+
+[[case]]
+name = 'zM11Gdju<C-r>'
+keys = 'zM11Gdju<C-r>'
+
+[[case]]
+name = 'zM11Gyyp'
+keys = 'zM11Gyyp'
+
+[[case]]
+name = 'zM11Gyypu'
+keys = 'zM11Gyypu'
+
+[[case]]
+name = 'zM11Gyypu<C-r>'
+keys = 'zM11Gyypu<C-r>'
+
+[[case]]
+name = 'zM11GyyP'
+keys = 'zM11GyyP'
+
+[[case]]
+name = 'zM11GyyPu'
+keys = 'zM11GyyPu'
+
+[[case]]
+name = 'zM11GyyPu<C-r>'
+keys = 'zM11GyyPu<C-r>'
+
+[[case]]
+name = 'zM11Gddp'
+keys = 'zM11Gddp'
+
+[[case]]
+name = 'zM11Gddpu'
+keys = 'zM11Gddpu'
+
+[[case]]
+name = 'zM11Gddpu<C-r>'
+keys = 'zM11Gddpu<C-r>'
+
+[[case]]
+name = 'zM12Gdd'
+keys = 'zM12Gdd'
+
+[[case]]
+name = 'zM12Gddu'
+keys = 'zM12Gddu'
+
+[[case]]
+name = 'zM12Gddu<C-r>'
+keys = 'zM12Gddu<C-r>'
+
+[[case]]
+name = 'zM12G2dd'
+keys = 'zM12G2dd'
+
+[[case]]
+name = 'zM12G2ddu'
+keys = 'zM12G2ddu'
+
+[[case]]
+name = 'zM12G2ddu<C-r>'
+keys = 'zM12G2ddu<C-r>'
+
+[[case]]
+name = 'zM12GJ'
+keys = 'zM12GJ'
+
+[[case]]
+name = 'zM12GJu'
+keys = 'zM12GJu'
+
+[[case]]
+name = 'zM12GJu<C-r>'
+keys = 'zM12GJu<C-r>'
+
+[[case]]
+name = 'zM12Gx'
+keys = 'zM12Gx'
+
+[[case]]
+name = 'zM12Gxu'
+keys = 'zM12Gxu'
+
+[[case]]
+name = 'zM12Gxu<C-r>'
+keys = 'zM12Gxu<C-r>'
+
+[[case]]
+name = 'zM12G>>'
+keys = 'zM12G>>'
+
+[[case]]
+name = 'zM12G>>u'
+keys = 'zM12G>>u'
+
+[[case]]
+name = 'zM12G>>u<C-r>'
+keys = 'zM12G>>u<C-r>'
+
+[[case]]
+name = 'zM12G<lt><lt>'
+keys = 'zM12G<lt><lt>'
+
+[[case]]
+name = 'zM12G<lt><lt>u'
+keys = 'zM12G<lt><lt>u'
+
+[[case]]
+name = 'zM12G<lt><lt>u<C-r>'
+keys = 'zM12G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zM12Gox<Esc>u'
+keys = 'zM12Gox<Esc>u'
+
+[[case]]
+name = 'zM12Gox<Esc>u<C-r>'
+keys = 'zM12Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zM12GOx<Esc>u'
+keys = 'zM12GOx<Esc>u'
+
+[[case]]
+name = 'zM12GOx<Esc>u<C-r>'
+keys = 'zM12GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM12Gccx<Esc>'
+keys = 'zM12Gccx<Esc>'
+
+[[case]]
+name = 'zM12Gccx<Esc>u'
+keys = 'zM12Gccx<Esc>u'
+
+[[case]]
+name = 'zM12Gccx<Esc>u<C-r>'
+keys = 'zM12Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM12Gi  <Esc>'
+keys = 'zM12Gi  <Esc>'
+
+[[case]]
+name = 'zM12Gi  <Esc>u'
+keys = 'zM12Gi  <Esc>u'
+
+[[case]]
+name = 'zM12Gi  <Esc>u<C-r>'
+keys = 'zM12Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zM12Gdj'
+keys = 'zM12Gdj'
+
+[[case]]
+name = 'zM12Gdju'
+keys = 'zM12Gdju'
+
+[[case]]
+name = 'zM12Gdju<C-r>'
+keys = 'zM12Gdju<C-r>'
+
+[[case]]
+name = 'zM12Gyyp'
+keys = 'zM12Gyyp'
+
+[[case]]
+name = 'zM12Gyypu'
+keys = 'zM12Gyypu'
+
+[[case]]
+name = 'zM12Gyypu<C-r>'
+keys = 'zM12Gyypu<C-r>'
+
+[[case]]
+name = 'zM12GyyP'
+keys = 'zM12GyyP'
+
+[[case]]
+name = 'zM12GyyPu'
+keys = 'zM12GyyPu'
+
+[[case]]
+name = 'zM12GyyPu<C-r>'
+keys = 'zM12GyyPu<C-r>'
+
+[[case]]
+name = 'zM12Gddp'
+keys = 'zM12Gddp'
+
+[[case]]
+name = 'zM12Gddpu'
+keys = 'zM12Gddpu'
+
+[[case]]
+name = 'zM12Gddpu<C-r>'
+keys = 'zM12Gddpu<C-r>'
+
+[[case]]
+name = 'zM13Gdd'
+keys = 'zM13Gdd'
+
+[[case]]
+name = 'zM13Gddu'
+keys = 'zM13Gddu'
+
+[[case]]
+name = 'zM13Gddu<C-r>'
+keys = 'zM13Gddu<C-r>'
+
+[[case]]
+name = 'zM13G2dd'
+keys = 'zM13G2dd'
+
+[[case]]
+name = 'zM13G2ddu'
+keys = 'zM13G2ddu'
+
+[[case]]
+name = 'zM13G2ddu<C-r>'
+keys = 'zM13G2ddu<C-r>'
+
+[[case]]
+name = 'zM13GJ'
+keys = 'zM13GJ'
+
+[[case]]
+name = 'zM13GJu'
+keys = 'zM13GJu'
+
+[[case]]
+name = 'zM13GJu<C-r>'
+keys = 'zM13GJu<C-r>'
+
+[[case]]
+name = 'zM13Gx'
+keys = 'zM13Gx'
+
+[[case]]
+name = 'zM13Gxu'
+keys = 'zM13Gxu'
+
+[[case]]
+name = 'zM13Gxu<C-r>'
+keys = 'zM13Gxu<C-r>'
+
+[[case]]
+name = 'zM13G>>'
+keys = 'zM13G>>'
+
+[[case]]
+name = 'zM13G>>u'
+keys = 'zM13G>>u'
+
+[[case]]
+name = 'zM13G>>u<C-r>'
+keys = 'zM13G>>u<C-r>'
+
+[[case]]
+name = 'zM13G<lt><lt>'
+keys = 'zM13G<lt><lt>'
+
+[[case]]
+name = 'zM13G<lt><lt>u'
+keys = 'zM13G<lt><lt>u'
+
+[[case]]
+name = 'zM13G<lt><lt>u<C-r>'
+keys = 'zM13G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zM13Gox<Esc>'
+keys = 'zM13Gox<Esc>'
+
+[[case]]
+name = 'zM13Gox<Esc>u'
+keys = 'zM13Gox<Esc>u'
+
+[[case]]
+name = 'zM13Gox<Esc>u<C-r>'
+keys = 'zM13Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zM13GOx<Esc>'
+keys = 'zM13GOx<Esc>'
+
+[[case]]
+name = 'zM13GOx<Esc>u'
+keys = 'zM13GOx<Esc>u'
+
+[[case]]
+name = 'zM13GOx<Esc>u<C-r>'
+keys = 'zM13GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM13Gccx<Esc>'
+keys = 'zM13Gccx<Esc>'
+
+[[case]]
+name = 'zM13Gccx<Esc>u'
+keys = 'zM13Gccx<Esc>u'
+
+[[case]]
+name = 'zM13Gccx<Esc>u<C-r>'
+keys = 'zM13Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zM13Gi  <Esc>u'
+keys = 'zM13Gi  <Esc>u'
+
+[[case]]
+name = 'zM13Gi  <Esc>u<C-r>'
+keys = 'zM13Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zM13Gdj'
+keys = 'zM13Gdj'
+
+[[case]]
+name = 'zM13Gdju'
+keys = 'zM13Gdju'
+
+[[case]]
+name = 'zM13Gdju<C-r>'
+keys = 'zM13Gdju<C-r>'
+
+[[case]]
+name = 'zM13Gyyp'
+keys = 'zM13Gyyp'
+
+[[case]]
+name = 'zM13Gyypu'
+keys = 'zM13Gyypu'
+
+[[case]]
+name = 'zM13Gyypu<C-r>'
+keys = 'zM13Gyypu<C-r>'
+
+[[case]]
+name = 'zM13GyyP'
+keys = 'zM13GyyP'
+
+[[case]]
+name = 'zM13GyyPu'
+keys = 'zM13GyyPu'
+
+[[case]]
+name = 'zM13GyyPu<C-r>'
+keys = 'zM13GyyPu<C-r>'
+
+[[case]]
+name = 'zM13Gddp'
+keys = 'zM13Gddp'
+
+[[case]]
+name = 'zM13Gddpu'
+keys = 'zM13Gddpu'
+
+[[case]]
+name = 'zM13Gddpu<C-r>'
+keys = 'zM13Gddpu<C-r>'
+
+[[case]]
+name = 'zr1Gdd'
+keys = 'zr1Gdd'
+
+[[case]]
+name = 'zr1Gddu'
+keys = 'zr1Gddu'
+
+[[case]]
+name = 'zr1Gddu<C-r>'
+keys = 'zr1Gddu<C-r>'
+
+[[case]]
+name = 'zr1G2dd'
+keys = 'zr1G2dd'
+
+[[case]]
+name = 'zr1GJ'
+keys = 'zr1GJ'
+
+[[case]]
+name = 'zr1GJu'
+keys = 'zr1GJu'
+
+[[case]]
+name = 'zr1GJu<C-r>'
+keys = 'zr1GJu<C-r>'
+
+[[case]]
+name = 'zr1Gx'
+keys = 'zr1Gx'
+
+[[case]]
+name = 'zr1Gxu'
+keys = 'zr1Gxu'
+
+[[case]]
+name = 'zr1Gxu<C-r>'
+keys = 'zr1Gxu<C-r>'
+
+[[case]]
+name = 'zr1G>>'
+keys = 'zr1G>>'
+
+[[case]]
+name = 'zr1G>>u'
+keys = 'zr1G>>u'
+
+[[case]]
+name = 'zr1G>>u<C-r>'
+keys = 'zr1G>>u<C-r>'
+
+[[case]]
+name = 'zr1G<lt><lt>'
+keys = 'zr1G<lt><lt>'
+
+[[case]]
+name = 'zr1G<lt><lt>u'
+keys = 'zr1G<lt><lt>u'
+
+[[case]]
+name = 'zr1G<lt><lt>u<C-r>'
+keys = 'zr1G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zr1Gox<Esc>'
+keys = 'zr1Gox<Esc>'
+
+[[case]]
+name = 'zr1Gox<Esc>u'
+keys = 'zr1Gox<Esc>u'
+
+[[case]]
+name = 'zr1Gox<Esc>u<C-r>'
+keys = 'zr1Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zr1GOx<Esc>'
+keys = 'zr1GOx<Esc>'
+
+[[case]]
+name = 'zr1GOx<Esc>u'
+keys = 'zr1GOx<Esc>u'
+
+[[case]]
+name = 'zr1GOx<Esc>u<C-r>'
+keys = 'zr1GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr1Gccx<Esc>'
+keys = 'zr1Gccx<Esc>'
+
+[[case]]
+name = 'zr1Gccx<Esc>u'
+keys = 'zr1Gccx<Esc>u'
+
+[[case]]
+name = 'zr1Gccx<Esc>u<C-r>'
+keys = 'zr1Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr1Gi  <Esc>'
+keys = 'zr1Gi  <Esc>'
+
+[[case]]
+name = 'zr1Gi  <Esc>u'
+keys = 'zr1Gi  <Esc>u'
+
+[[case]]
+name = 'zr1Gi  <Esc>u<C-r>'
+keys = 'zr1Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zr1Gdj'
+keys = 'zr1Gdj'
+
+[[case]]
+name = 'zr1Gyyp'
+keys = 'zr1Gyyp'
+
+[[case]]
+name = 'zr1Gyypu'
+keys = 'zr1Gyypu'
+
+[[case]]
+name = 'zr1Gyypu<C-r>'
+keys = 'zr1Gyypu<C-r>'
+
+[[case]]
+name = 'zr1GyyP'
+keys = 'zr1GyyP'
+
+[[case]]
+name = 'zr1GyyPu'
+keys = 'zr1GyyPu'
+
+[[case]]
+name = 'zr1GyyPu<C-r>'
+keys = 'zr1GyyPu<C-r>'
+
+[[case]]
+name = 'zr1Gddp'
+keys = 'zr1Gddp'
+
+[[case]]
+name = 'zr1Gddpu'
+keys = 'zr1Gddpu'
+
+[[case]]
+name = 'zr2Gdd'
+keys = 'zr2Gdd'
+
+[[case]]
+name = 'zr2Gddu'
+keys = 'zr2Gddu'
+
+[[case]]
+name = 'zr2Gddu<C-r>'
+keys = 'zr2Gddu<C-r>'
+
+[[case]]
+name = 'zr2G2dd'
+keys = 'zr2G2dd'
+
+[[case]]
+name = 'zr2G2ddu'
+keys = 'zr2G2ddu'
+
+[[case]]
+name = 'zr2G2ddu<C-r>'
+keys = 'zr2G2ddu<C-r>'
+
+[[case]]
+name = 'zr2GJ'
+keys = 'zr2GJ'
+
+[[case]]
+name = 'zr2GJu'
+keys = 'zr2GJu'
+
+[[case]]
+name = 'zr2GJu<C-r>'
+keys = 'zr2GJu<C-r>'
+
+[[case]]
+name = 'zr2Gx'
+keys = 'zr2Gx'
+
+[[case]]
+name = 'zr2Gxu'
+keys = 'zr2Gxu'
+
+[[case]]
+name = 'zr2Gxu<C-r>'
+keys = 'zr2Gxu<C-r>'
+
+[[case]]
+name = 'zr2G>>u'
+keys = 'zr2G>>u'
+
+[[case]]
+name = 'zr2G>>u<C-r>'
+keys = 'zr2G>>u<C-r>'
+
+[[case]]
+name = 'zr2G<lt><lt>'
+keys = 'zr2G<lt><lt>'
+
+[[case]]
+name = 'zr2G<lt><lt>u'
+keys = 'zr2G<lt><lt>u'
+
+[[case]]
+name = 'zr2G<lt><lt>u<C-r>'
+keys = 'zr2G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zr2Gox<Esc>u<C-r>'
+keys = 'zr2Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zr2GOx<Esc>'
+keys = 'zr2GOx<Esc>'
+
+[[case]]
+name = 'zr2GOx<Esc>u'
+keys = 'zr2GOx<Esc>u'
+
+[[case]]
+name = 'zr2GOx<Esc>u<C-r>'
+keys = 'zr2GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr2Gccx<Esc>'
+keys = 'zr2Gccx<Esc>'
+
+[[case]]
+name = 'zr2Gccx<Esc>u'
+keys = 'zr2Gccx<Esc>u'
+
+[[case]]
+name = 'zr2Gccx<Esc>u<C-r>'
+keys = 'zr2Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr2Gi  <Esc>u'
+keys = 'zr2Gi  <Esc>u'
+
+[[case]]
+name = 'zr2Gi  <Esc>u<C-r>'
+keys = 'zr2Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zr2Gdj'
+keys = 'zr2Gdj'
+
+[[case]]
+name = 'zr2Gdju'
+keys = 'zr2Gdju'
+
+[[case]]
+name = 'zr2Gdju<C-r>'
+keys = 'zr2Gdju<C-r>'
+
+[[case]]
+name = 'zr2Gyyp'
+keys = 'zr2Gyyp'
+
+[[case]]
+name = 'zr2Gyypu'
+keys = 'zr2Gyypu'
+
+[[case]]
+name = 'zr2GyyP'
+keys = 'zr2GyyP'
+
+[[case]]
+name = 'zr2GyyPu'
+keys = 'zr2GyyPu'
+
+[[case]]
+name = 'zr2GyyPu<C-r>'
+keys = 'zr2GyyPu<C-r>'
+
+[[case]]
+name = 'zr2Gddp'
+keys = 'zr2Gddp'
+
+[[case]]
+name = 'zr2Gddpu'
+keys = 'zr2Gddpu'
+
+[[case]]
+name = 'zr2Gddpu<C-r>'
+keys = 'zr2Gddpu<C-r>'
+
+[[case]]
+name = 'zr3Gdd'
+keys = 'zr3Gdd'
+
+[[case]]
+name = 'zr3Gddu<C-r>'
+keys = 'zr3Gddu<C-r>'
+
+[[case]]
+name = 'zr3G2dd'
+keys = 'zr3G2dd'
+
+[[case]]
+name = 'zr3G2ddu<C-r>'
+keys = 'zr3G2ddu<C-r>'
+
+[[case]]
+name = 'zr3GJ'
+keys = 'zr3GJ'
+
+[[case]]
+name = 'zr3GJu'
+keys = 'zr3GJu'
+
+[[case]]
+name = 'zr3GJu<C-r>'
+keys = 'zr3GJu<C-r>'
+
+[[case]]
+name = 'zr3Gx'
+keys = 'zr3Gx'
+
+[[case]]
+name = 'zr3Gxu<C-r>'
+keys = 'zr3Gxu<C-r>'
+
+[[case]]
+name = 'zr3G>>u'
+keys = 'zr3G>>u'
+
+[[case]]
+name = 'zr3G<lt><lt>'
+keys = 'zr3G<lt><lt>'
+
+[[case]]
+name = 'zr3G<lt><lt>u<C-r>'
+keys = 'zr3G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zr3Gox<Esc>u'
+keys = 'zr3Gox<Esc>u'
+
+[[case]]
+name = 'zr3Gox<Esc>u<C-r>'
+keys = 'zr3Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zr3GOx<Esc>'
+keys = 'zr3GOx<Esc>'
+
+[[case]]
+name = 'zr3GOx<Esc>u'
+keys = 'zr3GOx<Esc>u'
+
+[[case]]
+name = 'zr3GOx<Esc>u<C-r>'
+keys = 'zr3GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr3Gccx<Esc>'
+keys = 'zr3Gccx<Esc>'
+
+[[case]]
+name = 'zr3Gi  <Esc>'
+keys = 'zr3Gi  <Esc>'
+
+[[case]]
+name = 'zr3Gi  <Esc>u'
+keys = 'zr3Gi  <Esc>u'
+
+[[case]]
+name = 'zr3Gi  <Esc>u<C-r>'
+keys = 'zr3Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zr3Gdj'
+keys = 'zr3Gdj'
+
+[[case]]
+name = 'zr3Gdju<C-r>'
+keys = 'zr3Gdju<C-r>'
+
+[[case]]
+name = 'zr3Gyyp'
+keys = 'zr3Gyyp'
+
+[[case]]
+name = 'zr3Gyypu'
+keys = 'zr3Gyypu'
+
+[[case]]
+name = 'zr3Gyypu<C-r>'
+keys = 'zr3Gyypu<C-r>'
+
+[[case]]
+name = 'zr3GyyP'
+keys = 'zr3GyyP'
+
+[[case]]
+name = 'zr3GyyPu'
+keys = 'zr3GyyPu'
+
+[[case]]
+name = 'zr3GyyPu<C-r>'
+keys = 'zr3GyyPu<C-r>'
+
+[[case]]
+name = 'zr3Gddp'
+keys = 'zr3Gddp'
+
+[[case]]
+name = 'zr3Gddpu'
+keys = 'zr3Gddpu'
+
+[[case]]
+name = 'zr4Gdd'
+keys = 'zr4Gdd'
+
+[[case]]
+name = 'zr4Gddu<C-r>'
+keys = 'zr4Gddu<C-r>'
+
+[[case]]
+name = 'zr4G2dd'
+keys = 'zr4G2dd'
+
+[[case]]
+name = 'zr4G2ddu<C-r>'
+keys = 'zr4G2ddu<C-r>'
+
+[[case]]
+name = 'zr4GJ'
+keys = 'zr4GJ'
+
+[[case]]
+name = 'zr4GJu'
+keys = 'zr4GJu'
+
+[[case]]
+name = 'zr4GJu<C-r>'
+keys = 'zr4GJu<C-r>'
+
+[[case]]
+name = 'zr4Gx'
+keys = 'zr4Gx'
+
+[[case]]
+name = 'zr4Gxu<C-r>'
+keys = 'zr4Gxu<C-r>'
+
+[[case]]
+name = 'zr4G>>u'
+keys = 'zr4G>>u'
+
+[[case]]
+name = 'zr4G<lt><lt>'
+keys = 'zr4G<lt><lt>'
+
+[[case]]
+name = 'zr4G<lt><lt>u<C-r>'
+keys = 'zr4G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zr4Gox<Esc>u'
+keys = 'zr4Gox<Esc>u'
+
+[[case]]
+name = 'zr4Gox<Esc>u<C-r>'
+keys = 'zr4Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zr4GOx<Esc>'
+keys = 'zr4GOx<Esc>'
+
+[[case]]
+name = 'zr4GOx<Esc>u'
+keys = 'zr4GOx<Esc>u'
+
+[[case]]
+name = 'zr4GOx<Esc>u<C-r>'
+keys = 'zr4GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr4Gccx<Esc>'
+keys = 'zr4Gccx<Esc>'
+
+[[case]]
+name = 'zr4Gi  <Esc>'
+keys = 'zr4Gi  <Esc>'
+
+[[case]]
+name = 'zr4Gi  <Esc>u'
+keys = 'zr4Gi  <Esc>u'
+
+[[case]]
+name = 'zr4Gi  <Esc>u<C-r>'
+keys = 'zr4Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zr4Gdj'
+keys = 'zr4Gdj'
+
+[[case]]
+name = 'zr4Gdju<C-r>'
+keys = 'zr4Gdju<C-r>'
+
+[[case]]
+name = 'zr4Gyyp'
+keys = 'zr4Gyyp'
+
+[[case]]
+name = 'zr4Gyypu'
+keys = 'zr4Gyypu'
+
+[[case]]
+name = 'zr4Gyypu<C-r>'
+keys = 'zr4Gyypu<C-r>'
+
+[[case]]
+name = 'zr4GyyP'
+keys = 'zr4GyyP'
+
+[[case]]
+name = 'zr4GyyPu'
+keys = 'zr4GyyPu'
+
+[[case]]
+name = 'zr4GyyPu<C-r>'
+keys = 'zr4GyyPu<C-r>'
+
+[[case]]
+name = 'zr4Gddp'
+keys = 'zr4Gddp'
+
+[[case]]
+name = 'zr4Gddpu'
+keys = 'zr4Gddpu'
+
+[[case]]
+name = 'zr5Gdd'
+keys = 'zr5Gdd'
+
+[[case]]
+name = 'zr5Gddu'
+keys = 'zr5Gddu'
+
+[[case]]
+name = 'zr5Gddu<C-r>'
+keys = 'zr5Gddu<C-r>'
+
+[[case]]
+name = 'zr5G2dd'
+keys = 'zr5G2dd'
+
+[[case]]
+name = 'zr5G2ddu'
+keys = 'zr5G2ddu'
+
+[[case]]
+name = 'zr5G2ddu<C-r>'
+keys = 'zr5G2ddu<C-r>'
+
+[[case]]
+name = 'zr5GJ'
+keys = 'zr5GJ'
+
+[[case]]
+name = 'zr5GJu'
+keys = 'zr5GJu'
+
+[[case]]
+name = 'zr5GJu<C-r>'
+keys = 'zr5GJu<C-r>'
+
+[[case]]
+name = 'zr5Gx'
+keys = 'zr5Gx'
+
+[[case]]
+name = 'zr5Gxu'
+keys = 'zr5Gxu'
+
+[[case]]
+name = 'zr5Gxu<C-r>'
+keys = 'zr5Gxu<C-r>'
+
+[[case]]
+name = 'zr5G>>'
+keys = 'zr5G>>'
+
+[[case]]
+name = 'zr5G>>u<C-r>'
+keys = 'zr5G>>u<C-r>'
+
+[[case]]
+name = 'zr5G<lt><lt>'
+keys = 'zr5G<lt><lt>'
+
+[[case]]
+name = 'zr5G<lt><lt>u'
+keys = 'zr5G<lt><lt>u'
+
+[[case]]
+name = 'zr5G<lt><lt>u<C-r>'
+keys = 'zr5G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zr5Gox<Esc>'
+keys = 'zr5Gox<Esc>'
+
+[[case]]
+name = 'zr5Gox<Esc>u'
+keys = 'zr5Gox<Esc>u'
+
+[[case]]
+name = 'zr5Gox<Esc>u<C-r>'
+keys = 'zr5Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zr5GOx<Esc>'
+keys = 'zr5GOx<Esc>'
+
+[[case]]
+name = 'zr5GOx<Esc>u'
+keys = 'zr5GOx<Esc>u'
+
+[[case]]
+name = 'zr5GOx<Esc>u<C-r>'
+keys = 'zr5GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr5Gccx<Esc>'
+keys = 'zr5Gccx<Esc>'
+
+[[case]]
+name = 'zr5Gccx<Esc>u'
+keys = 'zr5Gccx<Esc>u'
+
+[[case]]
+name = 'zr5Gccx<Esc>u<C-r>'
+keys = 'zr5Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr5Gi  <Esc>u'
+keys = 'zr5Gi  <Esc>u'
+
+[[case]]
+name = 'zr5Gi  <Esc>u<C-r>'
+keys = 'zr5Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zr5Gdj'
+keys = 'zr5Gdj'
+
+[[case]]
+name = 'zr5Gdju'
+keys = 'zr5Gdju'
+
+[[case]]
+name = 'zr5Gdju<C-r>'
+keys = 'zr5Gdju<C-r>'
+
+[[case]]
+name = 'zr5Gyyp'
+keys = 'zr5Gyyp'
+
+[[case]]
+name = 'zr5Gyypu'
+keys = 'zr5Gyypu'
+
+[[case]]
+name = 'zr5Gyypu<C-r>'
+keys = 'zr5Gyypu<C-r>'
+
+[[case]]
+name = 'zr5GyyP'
+keys = 'zr5GyyP'
+
+[[case]]
+name = 'zr5GyyPu'
+keys = 'zr5GyyPu'
+
+[[case]]
+name = 'zr5GyyPu<C-r>'
+keys = 'zr5GyyPu<C-r>'
+
+[[case]]
+name = 'zr5Gddp'
+keys = 'zr5Gddp'
+
+[[case]]
+name = 'zr5Gddpu'
+keys = 'zr5Gddpu'
+
+[[case]]
+name = 'zr5Gddpu<C-r>'
+keys = 'zr5Gddpu<C-r>'
+
+[[case]]
+name = 'zr6Gdd'
+keys = 'zr6Gdd'
+
+[[case]]
+name = 'zr6Gddu'
+keys = 'zr6Gddu'
+
+[[case]]
+name = 'zr6Gddu<C-r>'
+keys = 'zr6Gddu<C-r>'
+
+[[case]]
+name = 'zr6G2dd'
+keys = 'zr6G2dd'
+
+[[case]]
+name = 'zr6G2ddu'
+keys = 'zr6G2ddu'
+
+[[case]]
+name = 'zr6G2ddu<C-r>'
+keys = 'zr6G2ddu<C-r>'
+
+[[case]]
+name = 'zr6GJ'
+keys = 'zr6GJ'
+
+[[case]]
+name = 'zr6GJu'
+keys = 'zr6GJu'
+
+[[case]]
+name = 'zr6GJu<C-r>'
+keys = 'zr6GJu<C-r>'
+
+[[case]]
+name = 'zr6Gx'
+keys = 'zr6Gx'
+
+[[case]]
+name = 'zr6Gxu'
+keys = 'zr6Gxu'
+
+[[case]]
+name = 'zr6Gxu<C-r>'
+keys = 'zr6Gxu<C-r>'
+
+[[case]]
+name = 'zr6G>>'
+keys = 'zr6G>>'
+
+[[case]]
+name = 'zr6G>>u'
+keys = 'zr6G>>u'
+
+[[case]]
+name = 'zr6G>>u<C-r>'
+keys = 'zr6G>>u<C-r>'
+
+[[case]]
+name = 'zr6G<lt><lt>'
+keys = 'zr6G<lt><lt>'
+
+[[case]]
+name = 'zr6G<lt><lt>u'
+keys = 'zr6G<lt><lt>u'
+
+[[case]]
+name = 'zr6G<lt><lt>u<C-r>'
+keys = 'zr6G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zr6Gox<Esc>'
+keys = 'zr6Gox<Esc>'
+
+[[case]]
+name = 'zr6Gox<Esc>u'
+keys = 'zr6Gox<Esc>u'
+
+[[case]]
+name = 'zr6Gox<Esc>u<C-r>'
+keys = 'zr6Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zr6GOx<Esc>'
+keys = 'zr6GOx<Esc>'
+
+[[case]]
+name = 'zr6GOx<Esc>u'
+keys = 'zr6GOx<Esc>u'
+
+[[case]]
+name = 'zr6GOx<Esc>u<C-r>'
+keys = 'zr6GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr6Gccx<Esc>'
+keys = 'zr6Gccx<Esc>'
+
+[[case]]
+name = 'zr6Gccx<Esc>u'
+keys = 'zr6Gccx<Esc>u'
+
+[[case]]
+name = 'zr6Gccx<Esc>u<C-r>'
+keys = 'zr6Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr6Gi  <Esc>'
+keys = 'zr6Gi  <Esc>'
+
+[[case]]
+name = 'zr6Gi  <Esc>u'
+keys = 'zr6Gi  <Esc>u'
+
+[[case]]
+name = 'zr6Gi  <Esc>u<C-r>'
+keys = 'zr6Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zr6Gdj'
+keys = 'zr6Gdj'
+
+[[case]]
+name = 'zr6Gdju'
+keys = 'zr6Gdju'
+
+[[case]]
+name = 'zr6Gdju<C-r>'
+keys = 'zr6Gdju<C-r>'
+
+[[case]]
+name = 'zr6Gyyp'
+keys = 'zr6Gyyp'
+
+[[case]]
+name = 'zr6Gyypu'
+keys = 'zr6Gyypu'
+
+[[case]]
+name = 'zr6Gyypu<C-r>'
+keys = 'zr6Gyypu<C-r>'
+
+[[case]]
+name = 'zr6GyyP'
+keys = 'zr6GyyP'
+
+[[case]]
+name = 'zr6GyyPu'
+keys = 'zr6GyyPu'
+
+[[case]]
+name = 'zr6GyyPu<C-r>'
+keys = 'zr6GyyPu<C-r>'
+
+[[case]]
+name = 'zr6Gddp'
+keys = 'zr6Gddp'
+
+[[case]]
+name = 'zr6Gddpu'
+keys = 'zr6Gddpu'
+
+[[case]]
+name = 'zr6Gddpu<C-r>'
+keys = 'zr6Gddpu<C-r>'
+
+[[case]]
+name = 'zr7Gdd'
+keys = 'zr7Gdd'
+
+[[case]]
+name = 'zr7Gddu'
+keys = 'zr7Gddu'
+
+[[case]]
+name = 'zr7Gddu<C-r>'
+keys = 'zr7Gddu<C-r>'
+
+[[case]]
+name = 'zr7G2dd'
+keys = 'zr7G2dd'
+
+[[case]]
+name = 'zr7G2ddu'
+keys = 'zr7G2ddu'
+
+[[case]]
+name = 'zr7G2ddu<C-r>'
+keys = 'zr7G2ddu<C-r>'
+
+[[case]]
+name = 'zr7GJ'
+keys = 'zr7GJ'
+
+[[case]]
+name = 'zr7GJu'
+keys = 'zr7GJu'
+
+[[case]]
+name = 'zr7GJu<C-r>'
+keys = 'zr7GJu<C-r>'
+
+[[case]]
+name = 'zr7Gx'
+keys = 'zr7Gx'
+
+[[case]]
+name = 'zr7Gxu'
+keys = 'zr7Gxu'
+
+[[case]]
+name = 'zr7Gxu<C-r>'
+keys = 'zr7Gxu<C-r>'
+
+[[case]]
+name = 'zr7G>>'
+keys = 'zr7G>>'
+
+[[case]]
+name = 'zr7G>>u'
+keys = 'zr7G>>u'
+
+[[case]]
+name = 'zr7G>>u<C-r>'
+keys = 'zr7G>>u<C-r>'
+
+[[case]]
+name = 'zr7G<lt><lt>'
+keys = 'zr7G<lt><lt>'
+
+[[case]]
+name = 'zr7G<lt><lt>u'
+keys = 'zr7G<lt><lt>u'
+
+[[case]]
+name = 'zr7G<lt><lt>u<C-r>'
+keys = 'zr7G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zr7Gox<Esc>'
+keys = 'zr7Gox<Esc>'
+
+[[case]]
+name = 'zr7Gox<Esc>u'
+keys = 'zr7Gox<Esc>u'
+
+[[case]]
+name = 'zr7Gox<Esc>u<C-r>'
+keys = 'zr7Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zr7GOx<Esc>'
+keys = 'zr7GOx<Esc>'
+
+[[case]]
+name = 'zr7GOx<Esc>u'
+keys = 'zr7GOx<Esc>u'
+
+[[case]]
+name = 'zr7GOx<Esc>u<C-r>'
+keys = 'zr7GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr7Gccx<Esc>'
+keys = 'zr7Gccx<Esc>'
+
+[[case]]
+name = 'zr7Gccx<Esc>u'
+keys = 'zr7Gccx<Esc>u'
+
+[[case]]
+name = 'zr7Gccx<Esc>u<C-r>'
+keys = 'zr7Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr7Gi  <Esc>'
+keys = 'zr7Gi  <Esc>'
+
+[[case]]
+name = 'zr7Gi  <Esc>u'
+keys = 'zr7Gi  <Esc>u'
+
+[[case]]
+name = 'zr7Gi  <Esc>u<C-r>'
+keys = 'zr7Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zr7Gdj'
+keys = 'zr7Gdj'
+
+[[case]]
+name = 'zr7Gdju'
+keys = 'zr7Gdju'
+
+[[case]]
+name = 'zr7Gdju<C-r>'
+keys = 'zr7Gdju<C-r>'
+
+[[case]]
+name = 'zr7Gyyp'
+keys = 'zr7Gyyp'
+
+[[case]]
+name = 'zr7Gyypu'
+keys = 'zr7Gyypu'
+
+[[case]]
+name = 'zr7Gyypu<C-r>'
+keys = 'zr7Gyypu<C-r>'
+
+[[case]]
+name = 'zr7GyyP'
+keys = 'zr7GyyP'
+
+[[case]]
+name = 'zr7GyyPu'
+keys = 'zr7GyyPu'
+
+[[case]]
+name = 'zr7GyyPu<C-r>'
+keys = 'zr7GyyPu<C-r>'
+
+[[case]]
+name = 'zr7Gddp'
+keys = 'zr7Gddp'
+
+[[case]]
+name = 'zr7Gddpu'
+keys = 'zr7Gddpu'
+
+[[case]]
+name = 'zr7Gddpu<C-r>'
+keys = 'zr7Gddpu<C-r>'
+
+[[case]]
+name = 'zr8Gdd'
+keys = 'zr8Gdd'
+
+[[case]]
+name = 'zr8Gddu'
+keys = 'zr8Gddu'
+
+[[case]]
+name = 'zr8Gddu<C-r>'
+keys = 'zr8Gddu<C-r>'
+
+[[case]]
+name = 'zr8G2dd'
+keys = 'zr8G2dd'
+
+[[case]]
+name = 'zr8G2ddu'
+keys = 'zr8G2ddu'
+
+[[case]]
+name = 'zr8G2ddu<C-r>'
+keys = 'zr8G2ddu<C-r>'
+
+[[case]]
+name = 'zr8GJ'
+keys = 'zr8GJ'
+
+[[case]]
+name = 'zr8GJu'
+keys = 'zr8GJu'
+
+[[case]]
+name = 'zr8GJu<C-r>'
+keys = 'zr8GJu<C-r>'
+
+[[case]]
+name = 'zr8Gx'
+keys = 'zr8Gx'
+
+[[case]]
+name = 'zr8Gxu'
+keys = 'zr8Gxu'
+
+[[case]]
+name = 'zr8Gxu<C-r>'
+keys = 'zr8Gxu<C-r>'
+
+[[case]]
+name = 'zr8G>>'
+keys = 'zr8G>>'
+
+[[case]]
+name = 'zr8G>>u'
+keys = 'zr8G>>u'
+
+[[case]]
+name = 'zr8G>>u<C-r>'
+keys = 'zr8G>>u<C-r>'
+
+[[case]]
+name = 'zr8G<lt><lt>'
+keys = 'zr8G<lt><lt>'
+
+[[case]]
+name = 'zr8G<lt><lt>u'
+keys = 'zr8G<lt><lt>u'
+
+[[case]]
+name = 'zr8G<lt><lt>u<C-r>'
+keys = 'zr8G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zr8Gox<Esc>'
+keys = 'zr8Gox<Esc>'
+
+[[case]]
+name = 'zr8Gox<Esc>u'
+keys = 'zr8Gox<Esc>u'
+
+[[case]]
+name = 'zr8Gox<Esc>u<C-r>'
+keys = 'zr8Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zr8GOx<Esc>'
+keys = 'zr8GOx<Esc>'
+
+[[case]]
+name = 'zr8GOx<Esc>u'
+keys = 'zr8GOx<Esc>u'
+
+[[case]]
+name = 'zr8GOx<Esc>u<C-r>'
+keys = 'zr8GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr8Gccx<Esc>'
+keys = 'zr8Gccx<Esc>'
+
+[[case]]
+name = 'zr8Gccx<Esc>u'
+keys = 'zr8Gccx<Esc>u'
+
+[[case]]
+name = 'zr8Gccx<Esc>u<C-r>'
+keys = 'zr8Gccx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr8Gi  <Esc>'
+keys = 'zr8Gi  <Esc>'
+
+[[case]]
+name = 'zr8Gi  <Esc>u'
+keys = 'zr8Gi  <Esc>u'
+
+[[case]]
+name = 'zr8Gi  <Esc>u<C-r>'
+keys = 'zr8Gi  <Esc>u<C-r>'
+
+[[case]]
+name = 'zr8Gdj'
+keys = 'zr8Gdj'
+
+[[case]]
+name = 'zr8Gdju'
+keys = 'zr8Gdju'
+
+[[case]]
+name = 'zr8Gdju<C-r>'
+keys = 'zr8Gdju<C-r>'
+
+[[case]]
+name = 'zr8Gyyp'
+keys = 'zr8Gyyp'
+
+[[case]]
+name = 'zr8Gyypu'
+keys = 'zr8Gyypu'
+
+[[case]]
+name = 'zr8Gyypu<C-r>'
+keys = 'zr8Gyypu<C-r>'
+
+[[case]]
+name = 'zr8GyyP'
+keys = 'zr8GyyP'
+
+[[case]]
+name = 'zr8GyyPu'
+keys = 'zr8GyyPu'
+
+[[case]]
+name = 'zr8GyyPu<C-r>'
+keys = 'zr8GyyPu<C-r>'
+
+[[case]]
+name = 'zr8Gddp'
+keys = 'zr8Gddp'
+
+[[case]]
+name = 'zr8Gddpu'
+keys = 'zr8Gddpu'
+
+[[case]]
+name = 'zr8Gddpu<C-r>'
+keys = 'zr8Gddpu<C-r>'
+
+[[case]]
+name = 'zr9Gdd'
+keys = 'zr9Gdd'
+
+[[case]]
+name = 'zr9Gddu'
+keys = 'zr9Gddu'
+
+[[case]]
+name = 'zr9Gddu<C-r>'
+keys = 'zr9Gddu<C-r>'
+
+[[case]]
+name = 'zr9G2dd'
+keys = 'zr9G2dd'
+
+[[case]]
+name = 'zr9G2ddu'
+keys = 'zr9G2ddu'
+
+[[case]]
+name = 'zr9G2ddu<C-r>'
+keys = 'zr9G2ddu<C-r>'
+
+[[case]]
+name = 'zr9GJ'
+keys = 'zr9GJ'
+
+[[case]]
+name = 'zr9GJu'
+keys = 'zr9GJu'
+
+[[case]]
+name = 'zr9GJu<C-r>'
+keys = 'zr9GJu<C-r>'
+
+[[case]]
+name = 'zr9Gx'
+keys = 'zr9Gx'
+
+[[case]]
+name = 'zr9Gxu'
+keys = 'zr9Gxu'
+
+[[case]]
+name = 'zr9Gxu<C-r>'
+keys = 'zr9Gxu<C-r>'
+
+[[case]]
+name = 'zr9G>>'
+keys = 'zr9G>>'
+
+[[case]]
+name = 'zr9G>>u'
+keys = 'zr9G>>u'
+
+[[case]]
+name = 'zr9G>>u<C-r>'
+keys = 'zr9G>>u<C-r>'
+
+[[case]]
+name = 'zr9G<lt><lt>'
+keys = 'zr9G<lt><lt>'
+
+[[case]]
+name = 'zr9G<lt><lt>u'
+keys = 'zr9G<lt><lt>u'
+
+[[case]]
+name = 'zr9G<lt><lt>u<C-r>'
+keys = 'zr9G<lt><lt>u<C-r>'
+
+[[case]]
+name = 'zr9Gox<Esc>'
+keys = 'zr9Gox<Esc>'
+
+[[case]]
+name = 'zr9Gox<Esc>u'
+keys = 'zr9Gox<Esc>u'
+
+[[case]]
+name = 'zr9Gox<Esc>u<C-r>'
+keys = 'zr9Gox<Esc>u<C-r>'
+
+[[case]]
+name = 'zr9GOx<Esc>'
+keys = 'zr9GOx<Esc>'
+
+[[case]]
+name = 'zr9GOx<Esc>u'
+keys = 'zr9GOx<Esc>u'
+
+[[case]]
+name = 'zr9GOx<Esc>u<C-r>'
+keys = 'zr9GOx<Esc>u<C-r>'
+
+[[case]]
+name = 'zr9Gccx<Esc>'
+keys = 'zr9Gccx<Esc>'
+
+[[case]]
+name = 'zr9Gccx<Esc>u'
+keys = 'zr9Gccx<Esc>u'

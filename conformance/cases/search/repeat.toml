@@ -1,0 +1,92 @@
+[defaults]
+buffer = "one two one\nx one two\n  one final\n"
+
+[[case]]
+name = "/one<CR>n"
+keys = "/one<CR>n"
+
+[[case]]
+name = "/one<CR>n from [3, 6]"
+keys = "/one<CR>n"
+cursor = [3, 6]
+
+[[case]]
+name = "/one<CR>2n"
+keys = "/one<CR>2n"
+
+[[case]]
+name = "/one<CR>2n from [3, 6]"
+keys = "/one<CR>2n"
+cursor = [3, 6]
+
+[[case]]
+name = "/one<CR>N"
+keys = "/one<CR>N"
+
+[[case]]
+name = "/one<CR>N from [3, 6]"
+keys = "/one<CR>N"
+cursor = [3, 6]
+
+[[case]]
+name = "/one<CR>2N"
+keys = "/one<CR>2N"
+
+[[case]]
+name = "/one<CR>2N from [3, 6]"
+keys = "/one<CR>2N"
+cursor = [3, 6]
+
+[[case]]
+name = "?one<CR>n"
+keys = "?one<CR>n"
+
+[[case]]
+name = "?one<CR>n from [3, 6]"
+keys = "?one<CR>n"
+cursor = [3, 6]
+
+[[case]]
+name = "?one<CR>N"
+keys = "?one<CR>N"
+
+[[case]]
+name = "?one<CR>N from [3, 6]"
+keys = "?one<CR>N"
+cursor = [3, 6]
+
+[[case]]
+name = "/one<CR>/<CR>"
+keys = "/one<CR>/<CR>"
+
+[[case]]
+name = "/one<CR>/<CR> from [3, 6]"
+keys = "/one<CR>/<CR>"
+cursor = [3, 6]
+
+[[case]]
+name = "/one<CR>2/<CR>"
+keys = "/one<CR>2/<CR>"
+
+[[case]]
+name = "/one<CR>2/<CR> from [3, 6]"
+keys = "/one<CR>2/<CR>"
+cursor = [3, 6]
+
+[[case]]
+name = "?one<CR>?<CR>"
+keys = "?one<CR>?<CR>"
+
+[[case]]
+name = "?one<CR>?<CR> from [3, 6]"
+keys = "?one<CR>?<CR>"
+cursor = [3, 6]
+
+[[case]]
+name = "/one<CR>2?<CR>"
+keys = "/one<CR>2?<CR>"
+
+[[case]]
+name = "/one<CR>2?<CR> from [3, 6]"
+keys = "/one<CR>2?<CR>"
+cursor = [3, 6]

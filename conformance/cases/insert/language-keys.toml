@@ -1,0 +1,12 @@
+# No language mappings or reverse insertion under nvim --clean.
+[[case]]
+name = 'CTRL-^ between typed letters starts a new run at the change mark'
+keys = 'ia<C-^>b<Esc>'
+
+[[case]]
+name = 'CTRL-^ between letters in a counted insert'
+keys = '3ia<C-^>b<Esc>'
+
+[[case]]
+name = 'CTRL-_ inserts the unit separator between letters'
+keys = 'ia<C-_>b<Esc>'

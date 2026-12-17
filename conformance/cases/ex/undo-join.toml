@@ -1,0 +1,70 @@
+# Undo and redo of `:join`: where the cursor and the marks are left, from
+# the cursor in three lines.
+
+[defaults]
+buffer = """
+one
+  two
+three four
+    five
+six
+
+eight
+"""
+
+[[product]]
+name = 'from 1: {line}{then}'
+keys = ':{line}<CR>{then}'
+cursor = [1, 2]
+axes = [
+  [
+    { line = '2,3j' },
+    { line = '4,6j' },
+    { line = '5,7j' },
+    { line = '2,3j!' },
+    { line = '4,6j!' },
+    { line = '5,7j!' },
+    { line = 'j' },
+    { line = 'j!' },
+    { line = 'j 3' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]
+
+[[product]]
+name = 'from 3: {line}{then}'
+keys = ':{line}<CR>{then}'
+cursor = [3, 6]
+axes = [
+  [
+    { line = '2,3j' },
+    { line = '4,6j' },
+    { line = '5,7j' },
+    { line = '2,3j!' },
+    { line = '4,6j!' },
+    { line = '5,7j!' },
+    { line = 'j' },
+    { line = 'j!' },
+    { line = 'j 3' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]
+
+[[product]]
+name = 'from 6: {line}{then}'
+keys = ':{line}<CR>{then}'
+cursor = [6, 0]
+axes = [
+  [
+    { line = '2,3j' },
+    { line = '4,6j' },
+    { line = '5,7j' },
+    { line = '2,3j!' },
+    { line = '4,6j!' },
+    { line = '5,7j!' },
+    { line = 'j' },
+    { line = 'j!' },
+    { line = 'j 3' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]

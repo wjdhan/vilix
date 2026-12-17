@@ -1,0 +1,100 @@
+# `[<Space>` and `]<Space>`: an empty line above or below the cursor line,
+# without leaving Normal mode. The cursor stays on its character.
+
+[defaults]
+buffer = """
+one two
+  three four
+five
+"""
+cursor = [2, 4]
+
+[[product]]
+name = '{count}{key}{then}'
+keys = '{count}{key}{then}'
+axes = [
+  [{ count = '' }, { count = '1' }, { count = '3' }, { count = '12' }],
+  [{ key = '[<Space>' }, { key = ']<Space>' }],
+  [{ then = '' }, { then = '.' }, { then = 'u' }, { then = '2.' }, { then = 'j.' }, { then = 'x' }],
+]
+
+[[product]]
+name = 'in the first line: {key}{then}'
+cursor = [1, 6]
+keys = '{key}{then}'
+axes = [
+  [{ key = '[<Space>' }, { key = ']<Space>' }, { key = '2[<Space>' }, { key = '2]<Space>' }],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]
+
+[[product]]
+name = 'in the last line: {key}{then}'
+cursor = [3, 3]
+keys = '{key}{then}'
+axes = [
+  [{ key = '[<Space>' }, { key = ']<Space>' }, { key = '2[<Space>' }, { key = '2]<Space>' }],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]
+
+[[product]]
+name = 'in an empty buffer: {key}{then}'
+buffer = ""
+cursor = [1, 0]
+keys = '{key}{then}'
+axes = [
+  [{ key = '[<Space>' }, { key = ']<Space>' }, { key = '2[<Space>' }, { key = '2]<Space>' }],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]
+
+[[product]]
+name = 'a register is not used: "a{key}'
+keys = '"a{key}'
+axes = [[{ key = '[<Space>' }, { key = ']<Space>' }]]
+
+[[product]]
+name = 'after a delete, the delete is no longer repeated: x{key}.'
+keys = 'x{key}.'
+axes = [[{ key = '[<Space>' }, { key = ']<Space>' }]]
+
+[[product]]
+name = 'undo then redo: {key}u<C-r>'
+keys = '{key}u<C-r>'
+axes = [[{ key = '[<Space>' }, { key = ']<Space>' }]]
+
+[[product]]
+name = 'the screen follows: {key}'
+buffer = """
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+"""
+cursor = [22, 0]
+keys = '{key}'
+axes = [[{ key = '30[<Space>' }, { key = '30]<Space>' }, { key = '5[<Space>' }, { key = '5]<Space>' }]]

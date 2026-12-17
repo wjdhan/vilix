@@ -1,0 +1,36 @@
+# `U` after an executed register and after a mapping, and `U` in line 1.
+#
+# Where a case changes line 1 first it changes another line before that: the
+# generator puts the buffer there by a change of line 1, which the Oracle
+# remembers for `U` until another line changes.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+ten
+"""
+
+[[product]]
+name = '{at} {keys} {then}'
+keys = '{at}{keys}{then}'
+axes = [
+  [{ at = 'jxu' }, { at = 'jxk' }, { at = 'j' }, { at = 'jxj' }, { at = 'Gxgg' }, { at = 'Gxuggj' }],
+  [
+    { keys = 'qaxlxq@a' }, { keys = 'qaxq@a' }, { keys = 'qaxq3@a' }, { keys = 'qaxq@a@@' }, { keys = 'qaxjxq@a' }, { keys = 'qaxjxkq@a' },
+    { keys = 'qaix<Esc>q@a' }, { keys = 'xqaxq@a' }, { keys = 'qaxq@ax' }, { keys = 'qaxUq@a' }, { keys = 'qaxqu@a' },
+    { keys = ':nnoremap Q xlx<CR>Q' }, { keys = ':nnoremap Q xlx<CR>QQ' }, { keys = ':normal xlx<CR>' }, { keys = 'x:normal xlx<CR>' },
+    { keys = 'xlx' }, { keys = 'x' }, { keys = 'xx.' }, { keys = 'xu' }, { keys = 'iab<Esc>' }, { keys = 'ddx' }, { keys = 'x:s/e/E/<CR>' },
+  ],
+  [{ then = '' }, { then = 'U' }, { then = 'UU' }, { then = 'Uu' }, { then = 'UjU' }],
+]
+
+# No change before `U`, where another line than line 1 was changed first.
+[[product]]
+name = '{at} {then}'
+keys = '{at}{then}'
+axes = [
+  [{ at = 'jxu' }, { at = 'jxk' }, { at = 'jxj' }, { at = 'Gxgg' }, { at = 'Gxuggj' }, { at = 'jxuk' }, { at = 'jxGx' }],
+  [{ then = '' }, { then = 'U' }, { then = 'UU' }, { then = 'Uu' }, { then = 'UjU' }, { then = 'UuU' }, { then = 'Uu<C-r>' }, { then = 'UUuu' }, { then = '2U' }],
+]

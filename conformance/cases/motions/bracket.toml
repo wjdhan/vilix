@@ -1,0 +1,66 @@
+# The Motions to an unmatched bracket: `[( [{ ]) ]}`.
+
+[defaults]
+buffer = """
+f(a, (b, c), [d, {e}], g) {
+  if (x) { y(1); }
+  z = "(";
+}
+tail ) } text
+"""
+
+[[product]]
+name = '{n}{key} inside nested parentheses'
+keys = '{n}{key}'
+cursor = [1, 6]
+axes = [
+  [{ key = '[(' }, { key = '])' }, { key = '[{' }, { key = ']}' }],
+  [{ n = '' }, { n = '2' }, { n = '9' }],
+]
+
+[[product]]
+name = '{n}{key} inside nested braces'
+keys = '{n}{key}'
+cursor = [2, 11]
+axes = [
+  [{ key = '[(' }, { key = '])' }, { key = '[{' }, { key = ']}' }],
+  [{ n = '' }, { n = '2' }, { n = '3' }],
+]
+
+[[product]]
+name = '{key} with nothing unmatched'
+keys = '{key}'
+cursor = [5, 0]
+axes = [[{ key = '[(' }, { key = '[{' }, { key = '])' }, { key = ']}' }, { key = '2])' }, { key = '$])' }]]
+
+[[product]]
+name = '{key} on a bracket'
+keys = '{key}'
+cursor = [1, 5]
+axes = [[{ key = '[(' }, { key = '])' }, { key = '5l])' }, { key = '5l[(' }]]
+
+[[product]]
+name = '{key} past a quoted bracket'
+keys = '{key}'
+cursor = [3, 2]
+axes = [[{ key = ']}' }, { key = '[{' }, { key = '])' }, { key = '$[(' }]]
+
+[[product]]
+name = '{key} without the pair in matchpairs'
+keys = '{key}'
+cursor = [1, 6]
+options = { matchpairs = '{:},[:]' }
+axes = [[{ key = '[(' }, { key = '])' }, { key = ']}' }]]
+
+# ----- after an Operator -----
+[[product]]
+name = 'd{key}'
+keys = 'd{key}'
+cursor = [1, 6]
+axes = [[{ key = '[(' }, { key = '])' }, { key = '2[(' }, { key = '2])' }, { key = ']}' }, { key = '[{' }]]
+
+[[product]]
+name = 'd{key} over lines'
+keys = 'd{key}'
+cursor = [2, 11]
+axes = [[{ key = '[{' }, { key = ']}' }, { key = '2[{' }, { key = '2]}' }, { key = '[(' }]]

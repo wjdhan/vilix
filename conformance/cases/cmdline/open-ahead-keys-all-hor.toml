@@ -1,0 +1,62 @@
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+options = { foldopen = "all,hor" }
+
+[[case]]
+name = '4G:x fdo=all,hor'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>4G:x'
+
+[[case]]
+name = '2Gj:x fdo=all,hor'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>2Gj:x'
+
+[[case]]
+name = '4G: fdo=all,hor'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>4G:'
+
+[[case]]
+name = '2Gj: fdo=all,hor'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>2Gj:'
+
+[[case]]
+name = '4G:dd fdo=all,hor'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>4G:dd'
+
+[[case]]
+name = '2Gj:dd fdo=all,hor'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>2Gj:dd'
+
+[[case]]
+name = '4G:j fdo=all,hor'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>4G:j'
+
+[[case]]
+name = '2Gj:j fdo=all,hor'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>2Gj:j'
+
+[[case]]
+name = '4G:zc fdo=all,hor'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>4G:zc'
+
+[[case]]
+name = '2Gj:zc fdo=all,hor'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>2Gj:zc'
+
+[[case]]
+name = '4G:vy fdo=all,hor'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>4G:vy'
+
+[[case]]
+name = '2Gj:vy fdo=all,hor'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>2Gj:vy'

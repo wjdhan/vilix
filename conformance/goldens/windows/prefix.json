@@ -1,0 +1,12 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"CTRL-G and a key that is no command: both are taken","input":"db7c803fef9f0c9c","text":"ne\ntwo\nthree\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"CTRL-G with a count","input":"4f86592a72968395","text":"ne\ntwo\nthree\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"CTRL-G after a split","input":"4bfa6dca95a9e112","text":"ne\ntwo\nthree\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]},"layout":{"current":0,"windows":[[0,0,80,11],[12,0,80,10]]}},
+    {"name":"g and a key that is no command: both are taken","input":"b4397221f1856d48","text":"ne\ntwo\nthree\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"a key that is no window command is taken","input":"a69e8b44ef0f946e","text":"ne\ntwo\nthree\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"a count and a key that is no window command","input":"4f096718b673fa85","text":"ne\ntwo\nthree\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"<Esc> ends the command","input":"a4974be1ea6be7e4","text":"ne\ntwo\nthree\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"i","input":"6606d871ce70f4dc","text":"hello big world\nsecond line\n\n","cursor":[1,9],"registers":{".":{"text":"big ","type":"charwise"}},"marks":{".":[1,6],"[":[1,6],"]":[1,10],"^":[1,10]}},
+    {"name":"i in the first column","input":"c824876863e332f2","text":"hellohello world\nsecond line\n\n","cursor":[1,4],"registers":{".":{"text":"hello","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,5],"^":[1,5]}},
+    {"name":"i with a count","input":"8a4ecba945622d12","text":"hello abababworld\nsecond line\n\n","cursor":[1,11],"registers":{".":{"text":"ab","type":"charwise"}},"marks":{".":[1,10],"[":[1,6],"]":[1,12],"^":[1,12]}},
+    {"name":"i on an empty line","input":"dbcdf515a99b8fdb","text":"hello world\nsecond line\ntext\n","cursor":[3,3],"registers":{".":{"text":"text","type":"charwise"}},"marks":{".":[3,0],"[":[3,0],"]":[3,4],"^":[3,4]}},
+    {"name":"i and <Esc> at once","input":"0855354e57b006e6","text":"hello world\nsecond line\n\n","cursor":[1,5],"registers":{".":{"text":"","type":"charwise"}},"marks":{"[":[1,6],"]":[1,6],"^":[1,6]}},
+    {"name":"i and <Esc> in the first column","input":"3d8289b8a63964c4","text":"hello world\nsecond line\n\n","cursor":[1,0],"registers":{".":{"text":"","type":"charwise"}},"marks":{"[":[1,0],"]":[1,0],"^":[1,0]}},
+    {"name":"i stays in Insert mode","input":"53c6d6ade0ae93dd","text":"hello bigworld\nsecond line\n\n","cursor":[1,9],"mode":"insert","marks":{".":[1,6]}},
+    {"name":"i with wide characters","input":"3e4389bc637292e9","text":"hello 가나world\nsecond line\n\n","cursor":[1,9],"registers":{".":{"text":"가나","type":"charwise"}},"marks":{".":[1,9],"[":[1,6],"]":[1,12],"^":[1,12]}},
+    {"name":"a","input":"c95b44f36803eee6","text":"helloX world\nsecond line\n\n","cursor":[1,5],"registers":{".":{"text":"X","type":"charwise"}},"marks":{".":[1,5],"[":[1,5],"]":[1,6],"^":[1,6]}},
+    {"name":"a on the last character","input":"b691f27757a31fae","text":"hello world!\nsecond line\n\n","cursor":[1,11],"registers":{".":{"text":"!","type":"charwise"}},"marks":{".":[1,11],"[":[1,11],"]":[1,12],"^":[1,12]}},
+    {"name":"a with a count","input":"3b42f68d2bc80d6d","text":"helloXXX world\nsecond line\n\n","cursor":[1,7],"registers":{".":{"text":"X","type":"charwise"}},"marks":{".":[1,7],"[":[1,5],"]":[1,8],"^":[1,8]}},
+    {"name":"a on an empty line","input":"ee63652ddc6f2373","text":"hello world\nsecond line\ntext\n","cursor":[3,3],"registers":{".":{"text":"text","type":"charwise"}},"marks":{".":[3,0],"[":[3,0],"]":[3,4],"^":[3,4]}},
+    {"name":"a and <Esc> at once","input":"f46a7e1e68582710","text":"hello world\nsecond line\n\n","cursor":[1,4],"registers":{".":{"text":"","type":"charwise"}},"marks":{"[":[1,5],"]":[1,5],"^":[1,5]}},
+    {"name":"a stays in Insert mode","input":"fbfd17475276a521","text":"hello world!\nsecond line\n\n","cursor":[1,12],"mode":"insert","marks":{".":[1,11]}},
+    {"name":"a after a wide character","input":"40101f68f19f12f4","text":"가나X다\n","cursor":[1,6],"registers":{".":{"text":"X","type":"charwise"}},"marks":{".":[1,6],"[":[1,6],"]":[1,7],"^":[1,7]}},
+    {"name":"typing a digit and a command key in Insert mode","input":"4b1b56b676f45a6f","text":"3dw.u:hello world\nsecond line\n\n","cursor":[1,5],"registers":{".":{"text":"3dw.u:","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,6],"^":[1,6]}},
+    {"name":"<Esc> in Normal mode","input":"32aa20e7afea5867","text":"hello world\nsecond line\n\n","cursor":[1,6]}
+  ]
+}

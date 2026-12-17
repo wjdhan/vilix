@@ -1,0 +1,9 @@
+[defaults]
+buffer = "   first\n   second\n   third\n"
+cursor = [2, 4]
+options = { autoindent = false }
+
+[[product]]
+name = 'without autoindent: {change}'
+keys = '{change}'
+axes = [[{change='cc'}, {change='2cc'}, {change='ck'}, {change='Vjc'}, {change='Vkc'}]]

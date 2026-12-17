@@ -1,0 +1,57 @@
+# `iw aw iW aW`, `is as` and `ip ap` selected anew in Visual mode, where the
+# first run left gaps (ticket 68): on an empty line, with a count the buffer
+# cannot satisfy, on the first line of a paragraph, and the mark `'` after a
+# sentence object. The cases end in `<Esc>` so that the marks `<` and `>`
+# show both ends of the region; a failed object leaves `>` on the stop after
+# the last character of a line.
+
+
+[[product]]
+name = '{mode}{object} on the first line of a paragraph'
+keys = '{mode}{object}<Esc>'
+buffer = "a1\na2\n\nb1\n\n \n\t\nc1\nc2\n\nd1\n"
+cursor = [8, 0]
+axes = [
+  [{ mode = 'v' }, { mode = 'V' }],
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '2ap' }, { object = '3ip' }, { object = '3ap' }, { object = '4ip' }],
+]
+
+[[product]]
+name = 'line {line}: {mode}{object}'
+keys = '{line}G{mode}{object}<Esc>'
+buffer = "a1\na2\n\nb1\n\n \n\t\nc1\nc2\n\nd1\n"
+axes = [
+  [{ line = '1' }, { line = '2' }, { line = '3' }, { line = '4' }, { line = '5' }, { line = '6' }, { line = '10' }, { line = '11' }],
+  [{ mode = 'v' }, { mode = 'V' }],
+  [{ object = 'ap' }, { object = '2ap' }, { object = '2ip' }, { object = '9ip' }],
+]
+
+[[product]]
+name = '{region}{object} on a region within one line'
+keys = '{region}{object}<Esc>'
+buffer = "a1\na2\n\nb1\n\n \n\t\nc1\nc2\n\nd1\n"
+cursor = [2, 1]
+axes = [
+  [{ region = 'vh' }, { region = 'v0' }, { region = 'hvl' }, { region = 'vho' }, { region = 'Vo' }],
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '2ap' }, { object = '9ap' }],
+]
+
+[[product]]
+name = '{mode}{object} before nroff macros, line {line}'
+keys = '{line}G{mode}{object}<Esc>'
+buffer = "one\ntwo\n.PP\nthree\n\nfour\n.SH\n.PP\nfive\n"
+axes = [
+  [{ line = '1' }, { line = '3' }, { line = '5' }, { line = '6' }, { line = '7' }, { line = '9' }],
+  [{ mode = 'v' }, { mode = 'V' }, { mode = 'Vj' }, { mode = 'Vk' }],
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '2ap' }],
+]
+
+[[product]]
+name = '{mode}{object} in a buffer that ends in blank lines, line {line}'
+keys = '{line}G{mode}{object}<Esc>'
+buffer = "one\n\n\n"
+axes = [
+  [{ line = '1' }, { line = '2' }, { line = '3' }],
+  [{ mode = 'v' }, { mode = 'V' }],
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '2ap' }],
+]

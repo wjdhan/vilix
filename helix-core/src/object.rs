@@ -52,43 +52,6 @@ pub fn select_next_sibling(syntax: &Syntax, text: RopeSlice, selection: Selectio
     )
 }
 
-pub fn select_all_siblings(syntax: &Syntax, text: RopeSlice, selection: Selection) -> Selection {
-    let mut cursor = syntax.walk();
-    selection.transform_iter(move |range| {
-        let (from, to) = range.into_byte_range(text);
-        cursor.reset_to_byte_range(from as u32, to as u32);
-
-        if !cursor.goto_parent_with(|parent| parent.child_count() > 1) {
-            return vec![range].into_iter();
-        }
-
-        select_children(&mut cursor, text, range).into_iter()
-    })
-}
-
-pub fn select_all_children(syntax: &Syntax, text: RopeSlice, selection: Selection) -> Selection {
-    let mut cursor = syntax.walk();
-    selection.transform_iter(move |range| {
-        let (from, to) = range.into_byte_range(text);
-        cursor.reset_to_byte_range(from as u32, to as u32);
-        select_children(&mut cursor, text, range).into_iter()
-    })
-}
-
-fn select_children(cursor: &mut TreeCursor, text: RopeSlice, range: Range) -> Vec<Range> {
-    let children = cursor
-        .children()
-        .filter(|child| child.is_named())
-        .map(|child| Range::from_node(child, text, range.direction()))
-        .collect::<Vec<_>>();
-
-    if !children.is_empty() {
-        children
-    } else {
-        vec![range]
-    }
-}
-
 pub fn select_prev_sibling(syntax: &Syntax, text: RopeSlice, selection: Selection) -> Selection {
     select_node_impl(
         syntax,

@@ -14,10 +14,10 @@ use tokio::task::JoinSet;
 
 use crate::commands;
 use crate::compositor::Compositor;
+use crate::events::EditKind;
 use crate::events::{OnModeSwitch, PostCommand, PostInsertChar};
 use crate::handlers::completion::request::{request_incomplete_completion_list, Trigger};
 use crate::job::dispatch;
-use crate::keymap::MappableCommand;
 use crate::ui::lsp::signature_help::SignatureHelp;
 use crate::ui::{self, Popup};
 
@@ -133,7 +133,8 @@ fn show_completion(
 
     let size = compositor.size();
     let ui = compositor.find::<ui::EditorView>().unwrap();
-    if ui.completion.is_some() {
+    // a completion begun with a key has the keys of the popup
+    if ui.completion.is_some() || ui.vim().completes() {
         return;
     }
     word::retain_valid_completions(trigger, doc, view.id, &mut items);
@@ -232,26 +233,17 @@ fn clear_completions(cx: &mut commands::Context) {
 }
 
 fn completion_post_command_hook(
-    PostCommand { command, cx }: &mut PostCommand<'_, '_>,
+    PostCommand { kind, cx }: &mut PostCommand<'_, '_>,
 ) -> anyhow::Result<()> {
     if cx.editor.mode == Mode::Insert {
         if cx.editor.last_completion.is_some() {
-            match command {
-                MappableCommand::Static {
-                    name: "completion", ..
-                } => (),
-                MappableCommand::Static {
-                    name: "delete_char_backward",
-                    ..
-                } => update_completion_filter(cx, None),
+            match kind {
+                EditKind::Backspace => update_completion_filter(cx, None),
                 _ => clear_completions(cx),
             }
         } else {
-            let event = match command {
-                MappableCommand::Static {
-                    name: "delete_char_backward" | "delete_word_forward" | "delete_char_forward",
-                    ..
-                } => {
+            let event = match kind {
+                EditKind::Backspace | EditKind::DeleteForward => {
                     let (view, doc) = current!(cx.editor);
                     let primary_cursor = doc
                         .selection(view.id)
@@ -261,13 +253,7 @@ fn completion_post_command_hook(
                         cursor: primary_cursor,
                     }
                 }
-                // hacks: some commands are handeled elsewhere and we don't want to
-                // cancel in that case
-                MappableCommand::Static {
-                    name: "completion" | "insert_mode" | "append_mode",
-                    ..
-                } => return Ok(()),
-                _ => CompletionEvent::Cancel,
+                EditKind::Other => CompletionEvent::Cancel,
             };
             cx.editor.handlers.completions.event(event);
         }

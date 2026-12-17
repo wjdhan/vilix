@@ -1,0 +1,13 @@
+# Undo exchanges the saved lines, not every line between them. Matched
+# lines between two Normal edits still have their turn in the global.
+[defaults]
+buffer = "Aone\nBtwo\nCthree\nDfour\nEfive\n"
+
+[[case]]
+name = 'matched line between two undone edits'
+keys = ':g/^[ABC]/normal xjjxu<CR>'
+
+[[case]]
+name = 'redo of inner undo retains byte column on replacement line'
+buffer = "åäö\n0123456789\nz\n"
+keys = ':g/^z/normal gg$ddu<CR>u<C-r>'

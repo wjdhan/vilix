@@ -1,0 +1,198 @@
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+options = { foldopen = "" }
+
+[[case]]
+name = '2Gi<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<C-o>j<Esc>'
+
+[[case]]
+name = '2Gi<C-o>j fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<C-o>j'
+
+[[case]]
+name = '2GA<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<C-o>j<Esc>'
+
+[[case]]
+name = '2GA<C-o>j fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<C-o>j'
+
+[[case]]
+name = '2Ga<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<C-o>j<Esc>'
+
+[[case]]
+name = '2GR<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<C-o>j<Esc>'
+
+[[case]]
+name = '2GI<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<C-o>j<Esc>'
+
+[[case]]
+name = '6Gi<C-o>k<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<C-o>k<Esc>'
+
+[[case]]
+name = '6Gi<C-o>k fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<C-o>k'
+
+[[case]]
+name = '6Gi<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<C-o>j<Esc>'
+
+[[case]]
+name = '6Gi<C-o>j fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<C-o>j'
+
+[[case]]
+name = '6GA<C-o>k<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<C-o>k<Esc>'
+
+[[case]]
+name = '6GA<C-o>k fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<C-o>k'
+
+[[case]]
+name = '6GA<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<C-o>j<Esc>'
+
+[[case]]
+name = '6GA<C-o>j fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<C-o>j'
+
+[[case]]
+name = '6Ga<C-o>k<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<C-o>k<Esc>'
+
+[[case]]
+name = '6Ga<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<C-o>j<Esc>'
+
+[[case]]
+name = '6GR<C-o>k<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<C-o>k<Esc>'
+
+[[case]]
+name = '6GR<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<C-o>j<Esc>'
+
+[[case]]
+name = '6GI<C-o>k<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<C-o>k<Esc>'
+
+[[case]]
+name = '6GI<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<C-o>j<Esc>'
+
+[[case]]
+name = '9Gi<C-o>k<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<C-o>k<Esc>'
+
+[[case]]
+name = '9Gi<C-o>k fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<C-o>k'
+
+[[case]]
+name = '9GA<C-o>k<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-o>k<Esc>'
+
+[[case]]
+name = '9GA<C-o>k fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-o>k'
+
+[[case]]
+name = '9GA<C-o>jX<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-o>jX<Esc>'
+
+[[case]]
+name = '9GA<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-o>j<Esc>'
+
+[[case]]
+name = '9GA<C-o>j fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-o>j'
+
+[[case]]
+name = '9Ga<C-o>k<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<C-o>k<Esc>'
+
+[[case]]
+name = '9GR<C-o>k<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<C-o>k<Esc>'
+
+[[case]]
+name = '9GI<C-o>k<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<C-o>k<Esc>'
+
+[[case]]
+name = '1GA<C-o>jX<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<C-o>jX<Esc>'
+
+[[case]]
+name = '1GA<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<C-o>j<Esc>'
+
+[[case]]
+name = '1GA<C-o>j fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<C-o>j'
+
+[[case]]
+name = '4GA<C-o>kX<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-o>kX<Esc>'
+
+[[case]]
+name = '4GA<C-o>k<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-o>k<Esc>'
+
+[[case]]
+name = '4GA<C-o>k fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-o>k'
+
+[[case]]
+name = '4GA<C-o>jX<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-o>jX<Esc>'
+
+[[case]]
+name = '4GA<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-o>j<Esc>'
+
+[[case]]
+name = '4GA<C-o>j fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-o>j'
+
+[[case]]
+name = '7GA<C-o>kX<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-o>kX<Esc>'
+
+[[case]]
+name = '7GA<C-o>k<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-o>k<Esc>'
+
+[[case]]
+name = '7GA<C-o>k fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-o>k'
+
+[[case]]
+name = '7GA<C-o>jX<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-o>jX<Esc>'
+
+[[case]]
+name = '7GA<C-o>j<Esc> fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-o>j<Esc>'
+
+[[case]]
+name = '7GA<C-o>j fdo='
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-o>j'

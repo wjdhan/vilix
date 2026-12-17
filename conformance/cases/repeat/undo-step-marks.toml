@@ -1,0 +1,25 @@
+# The marks after `u` of a line opened at an empty line and of a join with an
+# empty line.
+
+[defaults]
+buffer = """
+one two
+
+three four
+
+
+  five
+six
+"""
+
+[[product]]
+name = '{at}{op}{then}'
+keys = '{at}{op}{then}'
+axes = [
+  [{ at = '' }, { at = 'j' }, { at = '2j' }, { at = '3j' }, { at = '4j' }, { at = '5j' }, { at = 'G' }, { at = 'xj' }, { at = 'x3j' }, { at = 'majmb' }, { at = '3jma' }],
+  [
+    { op = 'o<Esc>' }, { op = 'ox<Esc>' }, { op = 'O<Esc>' }, { op = 'Ox<Esc>' }, { op = '2ox<Esc>' }, { op = 'o<CR><Esc>' },
+    { op = 'J' }, { op = '3J' }, { op = 'gJ' }, { op = '3gJ' }, { op = 'VjJ' }, { op = ':j<CR>' }, { op = ':j!<CR>' }, { op = '4J' },
+  ],
+  [{ then = '' }, { then = 'u' }, { then = 'u<C-r>' }, { then = 'uu' }],
+]

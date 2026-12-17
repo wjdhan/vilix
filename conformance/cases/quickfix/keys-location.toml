@@ -1,0 +1,108 @@
+# The keys `[l ]l [L ]L [CTRL-L ]CTRL-L`: Neovim's default mappings to
+# `:lprevious`, `:lnext`, `:lrewind`, `:llast`, `:lpfile` and `:lnfile`, plain, with a
+# count and at the ends of the list, from the first entry, from the third
+# and from the last. The list has six entries in three buffers (`zza`: 1 to
+# 3, `zzb`: 4 and 5, `zzc`: 6); the text and the cursor of a Golden say
+# which entry the key went to. What the keys say at the ends is in the
+# Hand-written tests of `helix-term/tests/test/vim/quickfix.rs`.
+
+[[product]]
+name = '{at}{key}'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>:e zzc<CR>ic two<Esc>:lvimgrep /two/g zza zzb zzc<CR>{at}{key}'
+axes = [
+  [
+    { at = '' },
+    { at = ':ll 3<CR>' },
+    { at = ':llast<CR>' },
+  ],
+  [
+    { key = ']l' },
+    { key = '2]l' },
+    { key = '9]l' },
+    { key = '[l' },
+    { key = '2[l' },
+    { key = '9[l' },
+    { key = ']L' },
+    { key = '2]L' },
+    { key = '9]L' },
+    { key = '[L' },
+    { key = '2[L' },
+    { key = '9[L' },
+    { key = ']<C-l>' },
+    { key = '2]<C-l>' },
+    { key = '9]<C-l>' },
+    { key = '[<C-l>' },
+    { key = '2[<C-l>' },
+    { key = '9[<C-l>' },
+    { key = ']l]l' },
+    { key = ']L[l' },
+    { key = ']<C-l>]l' },
+    { key = '3]l2[l' },
+  ],
+]
+
+[[product]]
+name = '{key} with no location list'
+buffer = "one two\nthree\n"
+cursor = [1, 2]
+keys = '{key}j'
+axes = [
+  [
+    { key = ']l' },
+    { key = '[l' },
+    { key = ']L' },
+    { key = '[L' },
+    { key = ']<C-l>' },
+    { key = '[<C-l>' },
+    { key = '2]l' },
+  ],
+]
+
+[[product]]
+name = '{key} in a list with no entry'
+keys = ':e zza<CR>ione two<CR>three<Esc>gg:lvimgrep /zzz/ %<CR>{key}j'
+axes = [
+  [
+    { key = ']l' },
+    { key = '[l' },
+    { key = ']L' },
+    { key = '[L' },
+    { key = ']<C-l>' },
+    { key = '[<C-l>' },
+  ],
+]
+
+[[product]]
+name = '{key} in a list of one entry'
+keys = ':e zza<CR>ione two<CR>three<Esc>gg:lvimgrep /three/ %<CR>gg{key}'
+axes = [
+  [
+    { key = ']l' },
+    { key = '[l' },
+    { key = ']L' },
+    { key = '[L' },
+    { key = ']<C-l>' },
+    { key = '[<C-l>' },
+    { key = '3]L' },
+  ],
+]
+
+[[case]]
+name = ']l in Visual mode is not the key'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:lvimgrep /two/g %<CR>v]l'
+
+[[case]]
+name = 'd]l is no Operator with a Motion'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:lvimgrep /two/g %<CR>d]lx'
+
+[[case]]
+name = ']l then CTRL-O goes back'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:lvimgrep /two/g %<CR>]l<C-o>'
+
+[[case]]
+name = ']l is not repeated by the dot command'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:lvimgrep /two/g %<CR>x]l.'
+
+[[case]]
+name = ']l in a macro'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:lvimgrep /two/g %<CR>qa]lxq@a'

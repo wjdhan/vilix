@@ -1,0 +1,234 @@
+# One insert is one undo step; `CTRL-G u`, `CTRL-U`, `CTRL-W` and the cursor keys begin a new one.
+
+[defaults]
+buffer = """
+one two three
+  four five
+six
+six
+six
+seven eight
+"""
+
+[[case]]
+name = 'u after an insert of words'
+cursor = [1, 4]
+keys = 'ifoo bar baz <Esc>u'
+
+[[case]]
+name = 'u after two inserts'
+cursor = [1, 4]
+keys = 'ifoo<Esc>abar<Esc>u'
+
+[[case]]
+name = 'uu after two inserts'
+cursor = [1, 4]
+keys = 'ifoo<Esc>abar<Esc>uu'
+
+[[case]]
+name = 'u after an insert with CTRL-G u'
+cursor = [1, 4]
+keys = 'ifoo<C-g>ubar<Esc>u'
+
+[[case]]
+name = 'uu after an insert with CTRL-G u'
+cursor = [1, 4]
+keys = 'ifoo<C-g>ubar<Esc>uu'
+
+[[case]]
+name = 'CTRL-R after an insert with CTRL-G u'
+cursor = [1, 4]
+keys = 'ifoo<C-g>ubar<Esc>uu<C-r>'
+
+[[case]]
+name = 'u after an insert with CTRL-G u twice'
+cursor = [1, 4]
+keys = 'ifoo<C-g>u<C-g>ubar<Esc>u'
+
+[[case]]
+name = 'uu after an insert with CTRL-G u twice'
+cursor = [1, 4]
+keys = 'ifoo<C-g>u<C-g>ubar<Esc>uu'
+
+[[case]]
+name = 'u after CTRL-G u with nothing typed after'
+cursor = [1, 4]
+keys = 'ifoo<C-g>u<Esc>u'
+
+[[case]]
+name = 'u after CTRL-G u with nothing typed before'
+cursor = [1, 4]
+keys = 'i<C-g>ufoo<Esc>u'
+
+[[case]]
+name = 'u after an insert with CTRL-U'
+cursor = [1, 4]
+keys = 'ifoo<C-u><Esc>u'
+
+[[case]]
+name = 'uu after an insert with CTRL-U'
+cursor = [1, 4]
+keys = 'ifoo<C-u><Esc>uu'
+
+[[case]]
+name = 'u after an insert with CTRL-U and text'
+cursor = [1, 4]
+keys = 'ifoo<C-u>bar<Esc>u'
+
+[[case]]
+name = 'uu after an insert with CTRL-U and text'
+cursor = [1, 4]
+keys = 'ifoo<C-u>bar<Esc>uu'
+
+[[case]]
+name = 'uuu after an insert with CTRL-U and text'
+cursor = [1, 4]
+keys = 'ifoo<C-u>bar<Esc>uuu'
+
+[[case]]
+name = 'u after an insert with CTRL-W'
+cursor = [1, 4]
+keys = 'ifoo bar<C-w><Esc>u'
+
+[[case]]
+name = 'uu after an insert with CTRL-W'
+cursor = [1, 4]
+keys = 'ifoo bar<C-w><Esc>uu'
+
+[[case]]
+name = 'u after an insert with CTRL-W and text'
+cursor = [1, 4]
+keys = 'ifoo bar<C-w>baz<Esc>u'
+
+[[case]]
+name = 'uu after an insert with CTRL-W and text'
+cursor = [1, 4]
+keys = 'ifoo bar<C-w>baz<Esc>uu'
+
+[[case]]
+name = 'u after an insert with CTRL-W twice'
+cursor = [1, 4]
+keys = 'ifoo bar<C-w><C-w><Esc>u'
+
+[[case]]
+name = 'uu after an insert with CTRL-W twice'
+cursor = [1, 4]
+keys = 'ifoo bar<C-w><C-w><Esc>uu'
+
+[[case]]
+name = 'u after an insert with <Left>'
+cursor = [1, 4]
+keys = 'ifoo<Left>bar<Esc>u'
+
+[[case]]
+name = 'uu after an insert with <Left>'
+cursor = [1, 4]
+keys = 'ifoo<Left>bar<Esc>uu'
+
+[[case]]
+name = 'u after an insert with <Right>'
+cursor = [1, 4]
+keys = 'ifoo<Right>bar<Esc>u'
+
+[[case]]
+name = 'uu after an insert with <Right>'
+cursor = [1, 4]
+keys = 'ifoo<Right>bar<Esc>uu'
+
+[[case]]
+name = 'u after an insert with <Up>'
+cursor = [2, 4]
+keys = 'ifoo<Up>bar<Esc>u'
+
+[[case]]
+name = 'uu after an insert with <Down>'
+cursor = [1, 4]
+keys = 'ifoo<Down>bar<Esc>uu'
+
+[[case]]
+name = 'u after an insert with <Home>'
+cursor = [1, 4]
+keys = 'ifoo<Home>bar<Esc>u'
+
+[[case]]
+name = 'uu after an insert with <End>'
+cursor = [1, 4]
+keys = 'ifoo<End>bar<Esc>uu'
+
+[[case]]
+name = 'u after an insert with CTRL-G U <Left>'
+cursor = [1, 4]
+keys = 'ifoo<C-g>U<Left>bar<Esc>u'
+skip = ['registers..']
+skip_reason = 'a key with no character form is stored as its name'
+
+[[case]]
+name = 'u after an insert with CTRL-H'
+cursor = [1, 4]
+keys = 'ifoo<C-h><C-h>bar<Esc>u'
+
+[[case]]
+name = 'u after an insert with CTRL-O'
+cursor = [1, 4]
+keys = 'ifoo<C-o>wbar<Esc>u'
+
+[[case]]
+name = 'uu after an insert with CTRL-O'
+cursor = [1, 4]
+keys = 'ifoo<C-o>wbar<Esc>uu'
+
+[[case]]
+name = 'u after an insert with CTRL-O x'
+cursor = [1, 4]
+keys = 'ifoo<C-o>xbar<Esc>u'
+
+[[case]]
+name = 'uu after an insert with CTRL-O x'
+cursor = [1, 4]
+keys = 'ifoo<C-o>xbar<Esc>uu'
+
+[[case]]
+name = 'u after an insert with CTRL-G j'
+cursor = [1, 4]
+keys = 'ifoo<C-g>jbar<Esc>u'
+
+[[case]]
+name = 'u after an insert with a line break'
+cursor = [1, 4]
+keys = 'ifoo<CR>bar<Esc>u'
+
+[[case]]
+name = 'u in an insert with CTRL-O'
+cursor = [1, 4]
+keys = 'ifoo<C-o>ubar<Esc>'
+
+[[case]]
+name = 'g- after an insert with CTRL-G u'
+cursor = [1, 4]
+keys = 'ifoo<C-g>ubar<Esc>g-'
+
+[[case]]
+name = 'U after an insert with CTRL-G u'
+cursor = [2, 4]
+keys = 'ifoo<C-g>ubar<Esc>U'
+
+[[case]]
+name = 'u after o with CTRL-G u'
+cursor = [1, 4]
+keys = 'ofoo<C-g>ubar<Esc>u'
+
+[[case]]
+name = 'uu after o with CTRL-G u'
+cursor = [1, 4]
+keys = 'ofoo<C-g>ubar<Esc>uu'
+
+[[case]]
+name = 'u after cw with CTRL-G u'
+cursor = [1, 4]
+keys = 'cwfoo<C-g>ubar<Esc>u'
+
+[[case]]
+name = 'uu after cw with CTRL-G u'
+cursor = [1, 4]
+keys = 'cwfoo<C-g>ubar<Esc>uu'
+

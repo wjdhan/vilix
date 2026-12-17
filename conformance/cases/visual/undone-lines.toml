@@ -1,0 +1,17 @@
+# The state after `u` of a delete of lines selected in Visual mode.# Cut by ticket 85: these differed from the Oracle when it ended. Keys, buffers and
+# Goldens are as probed.
+
+[[case]]
+name = "4G3lVGdu"
+keys = "4G3lVGdu"
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[case]]
+name = "4G$VGdu"
+keys = "4G$VGdu"
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[case]]
+name = "G$V2kdu"
+keys = "G$V2kdu"
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"

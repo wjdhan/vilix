@@ -1,0 +1,40 @@
+[[case]]
+name='yank empty line charwise'
+buffer="one\n\ntwo"
+cursor=[2,0]
+keys='vy'
+
+[[case]]
+name='delete backward across newline'
+buffer="one\ntwo"
+cursor=[2,0]
+keys='vhd'
+
+[[case]]
+name='counted shift in Visual mode'
+buffer="  aa\n  bb\ncc"
+keys='Vj2>'
+options={shiftwidth=2,expandtab=true}
+
+[[case]]
+name='yank forward whole lines from a column'
+buffer="aa bb\ncc dd"
+cursor=[1,2]
+keys='Vjy'
+
+[[case]]
+name='yank backward whole lines from a column'
+buffer="aa bb\ncc dd"
+cursor=[2,2]
+keys='Vky'
+
+[[case]]
+name='reselect yank of a composing character'
+buffer="ábcdef"
+keys='vly02vy'
+
+[[case]]
+name='force charwise motion from middle of line'
+buffer="one two\nthree four"
+cursor=[1,2]
+keys='dvj'

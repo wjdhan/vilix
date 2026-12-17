@@ -1,0 +1,249 @@
+# Recording: `q{0-9a-zA-Z"}` starts it and `q` ends it. What was typed is
+# the text of the register, control keys as their characters.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+ten
+"""
+
+[[case]]
+name = 'qa records until q'
+keys = 'qaxq'
+
+[[case]]
+name = 'a recording of several commands'
+keys = 'qadwjxq'
+
+[[case]]
+name = 'a recording with a count in it'
+keys = 'qa2x3lq'
+
+[[case]]
+name = 'a recording of nothing leaves the register empty'
+keys = 'qaq'
+
+[[case]]
+name = 'a recording of nothing empties the register'
+keys = '"ayyqaq'
+
+[[case]]
+name = 'an empty register puts nothing'
+keys = '"ayyqaq"ap'
+
+[[case]]
+name = 'an empty register puts nothing after the cursor'
+keys = 'qaq4l"ap'
+
+[[case]]
+name = 'an empty register puts nothing with a count'
+keys = 'qaq$3"ap'
+
+[[case]]
+name = 'a recording replaces what the register held'
+keys = '"ayyqaxq'
+
+[[case]]
+name = 'qA appends to the register'
+keys = 'qaxqqAjxq'
+
+[[case]]
+name = 'qA appends twice'
+keys = 'qaxqqAjqqAxq'
+
+[[case]]
+name = 'qA appends to a register that is empty'
+keys = 'qAxq'
+
+[[case]]
+name = 'qA appends to yanked characters'
+keys = '"ayiwqAxq'
+
+[[case]]
+name = 'qA appends to a yanked line'
+keys = '"ayyqAxq'
+
+[[case]]
+name = 'qA of nothing leaves the register'
+keys = 'qaxqqAq'
+
+[[case]]
+name = 'a recording into a numbered register'
+keys = 'q5xq'
+
+[[case]]
+name = 'a recording into register 0'
+keys = 'q0xq'
+
+[[case]]
+name = 'a recording into the unnamed register'
+keys = 'q"xq'
+
+[[case]]
+name = 'a recording into the unnamed register is put'
+keys = 'q"lq""p'
+
+[[case]]
+name = 'a register that cannot be recorded into'
+keys = 'q-x'
+
+[[case]]
+name = 'a recording keeps the unnamed register'
+keys = 'yiwqalqp'
+
+[[case]]
+name = 'two recordings'
+keys = 'qaxqqbdwq'
+
+[[case]]
+name = 'Insert mode is left with the character of <Esc>'
+keys = 'qaifoo<Esc>q'
+
+[[case]]
+name = '<CR> is recorded as its character'
+keys = 'qaA<CR>x<Esc>q'
+
+[[case]]
+name = '<Tab> is recorded as its character'
+keys = 'qai<Tab><Esc>q'
+
+[[case]]
+name = 'control keys are recorded as their characters'
+keys = 'qaix<C-o>0<C-t><C-d><Esc><C-a>q'
+buffer = "7 one\n"
+
+[[case]]
+name = 'a blank is recorded as itself'
+keys = 'qa<Space>i<Space><Esc>q'
+
+[[case]]
+name = '<lt> is recorded as its character'
+keys = 'qa<lt><lt>A<lt>Up><Esc>q'
+
+[[case]]
+name = 'q in Insert mode is text'
+keys = 'qaiq<Esc>q'
+
+[[case]]
+name = 'q after g is no end'
+keys = 'qagqqq'
+
+[[case]]
+name = 'q as the name of a mark is no end'
+keys = 'qamqlq'
+
+[[case]]
+name = 'q as the name of a register is no end'
+keys = 'qa"qyiwq'
+
+[[case]]
+name = 'q after an Operator gives the Operator up'
+keys = 'qadqxq'
+
+[[case]]
+name = 'a count before the q that ends'
+keys = 'qax3q'
+
+[[case]]
+name = 'an Ex command is recorded with its line'
+keys = 'qa:s/one/1/<CR>q'
+
+[[case]]
+name = 'a search is recorded with its pattern'
+keys = 'qa/five<CR>q'
+
+[[case]]
+name = 'a command line given up is recorded'
+keys = 'qa:abc<Esc>xq'
+
+[[case]]
+name = 'recording goes on through Visual mode'
+keys = 'qaveyq'
+
+[[case]]
+name = 'recording begins in Visual mode'
+keys = 'vqaeq'
+
+[[case]]
+name = 'recording ends in Visual mode'
+keys = 'qavq'
+
+[[case]]
+name = 'a recording is put as text'
+keys = 'qaxjq"ap'
+
+[[case]]
+name = 'a recording with control characters is put as text'
+keys = 'qaAfoo<Esc>0q"ap'
+
+[[case]]
+name = 'a recording is put on the command line'
+keys = 'qalq:s/one/<C-r>a/<CR>'
+
+[[case]]
+name = 'a recording is inserted'
+keys = 'qalqi<C-r>a<Esc>'
+
+[[case]]
+name = 'what a mapping stands for is not recorded'
+keys = ':nmap Z x<CR>qaZq'
+
+[[case]]
+name = 'the keys of a mapping are recorded as typed'
+keys = ':nmap ZZZ x<CR>qaZZZlq'
+
+[[case]]
+name = 'an Insert-mode mapping is recorded as typed'
+keys = ':imap jk <lt>Esc><CR>qaifoojkq'
+
+[[case]]
+name = 'what an executed register types is not recorded'
+keys = 'qbxqqa@blq'
+
+[[case]]
+name = 'what the dot command repeats is not recorded'
+keys = 'xqa.lq'
+
+[[case]]
+name = 'a recording with an arrow key'
+keys = 'qai<Right>x<Esc>q'
+skip = ['registers.a']
+skip_reason = 'a key with no character form is stored as its name'
+
+[[case]]
+name = 'a recording with <BS>'
+keys = 'qa$<BS>xq'
+skip = ['registers.a']
+skip_reason = 'a key with no character form is stored as its name'
+
+[[case]]
+name = 'a recording with a function key and <Del>'
+keys = 'qa<Del><F5>lq'
+skip = ['registers.a']
+skip_reason = 'a key with no character form is stored as its name'
+
+[[case]]
+name = 'q in an executed register begins no recording'
+keys = 'Oqajq<Esc>0"by$dd@b'
+
+[[case]]
+name = 'q in an executed register ends no recording'
+keys = 'Oxq<Esc>0"by$ddqa@blq'
+
+[[case]]
+name = 'a mapping to q ends the recording and is not recorded'
+keys = ':nmap Z q<CR>qaxZ'
+
+[[case]]
+name = 'a mapping of two keys to q is not recorded'
+keys = ':nmap ZZ q<CR>qaxZZ'
+
+[[case]]
+name = 'a mapping that ends with q is recorded'
+keys = ':nmap Z xq<CR>qalZ'
+
+[[case]]
+name = 'a mapping begins the recording'
+keys = ':nmap Z qa<CR>Zxq'

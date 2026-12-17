@@ -1,0 +1,38 @@
+# `g&`: `:%s//~/&`, the last substitute string for the last search pattern
+# in all lines, with the flags of the last substitute (`:help g&`).
+
+[defaults]
+buffer = """
+one two one two
+two One two one
+three one one
+one
+two two
+"""
+cursor = [1, 0]
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/one/X/<CR>g&' },
+  { keys = ':s/one/X/g<CR>g&' },
+  { keys = ':s/one/X/g<CR>/two<CR>g&' },
+  { keys = ':s/one/X/<CR>/two<CR>g&' },
+  { keys = ':s/one/X/g<CR>3g&' },
+  { keys = ':s/one/X/g<CR>Gg&' },
+  { keys = ':s/one/X/g<CR>/three<CR>g&' },
+  { keys = ':s/one/X/g<CR>/zzz<CR>g&' },
+  { keys = ':s/ONE/X/gi<CR>g&' },
+  { keys = ':s/one/X/g<CR>g&u' },
+  { keys = ':s/one/X/g<CR>g&u<C-r>' },
+  { keys = ':s/one/X/g<CR>g&``' },
+  { keys = ':s/one/X/g<CR>/two<CR>g&g&' },
+  { keys = ':s/one/X/g<CR>/two<CR>g&:&&<CR>' },
+  { keys = ':s/one/a\rb/<CR>g&' },
+  { keys = ':s/one/X/g<CR>*g&' },
+  { keys = 'g&' },
+  { keys = '/two<CR>g&' },
+  { keys = ':s/one/X/gn<CR>g&' },
+  { keys = ':s/one/X/g<CR>:set noma<CR>g&' },
+]]

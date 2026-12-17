@@ -12,6 +12,7 @@ pub mod job;
 pub mod keymap;
 pub mod logging;
 pub mod ui;
+pub mod vim;
 
 #[cfg(not(windows))]
 use std::env::var_os;
@@ -103,8 +104,26 @@ fn filter_picker_entry(entry: &DirEntry, root: &Path, dedup_symlinks: bool) -> b
 fn open_external_url_callback(
     url: Url,
 ) -> impl Future<Output = Result<job::Callback, anyhow::Error>> + Send + 'static {
-    let commands = open::commands(url.as_str());
-    async {
+    open_external_callback(url.to_string())
+}
+
+/// Gives `target`, a URL or a file name, to the opener of the system.
+///
+/// Integration builds start no opener: they record the target as a
+/// [`vim::misc::Effect`].
+fn open_external_callback(
+    target: String,
+) -> impl Future<Output = Result<job::Callback, anyhow::Error>> + Send + 'static {
+    let commands = if cfg!(feature = "integration") {
+        vim::misc::record(vim::misc::Effect::Open(target));
+        None
+    } else {
+        Some(open::commands(&target))
+    };
+    async move {
+        let Some(commands) = commands else {
+            return Ok(job::Callback::Editor(Box::new(|_| {})));
+        };
         for cmd in commands {
             let mut command: tokio::process::Command = cmd.into();
             command.stdin(Stdio::null());

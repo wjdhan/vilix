@@ -1,54 +1,38 @@
-## Registers
+# Registers
 
-- [User-defined registers](#user-defined-registers)
-- [Default registers](#default-registers)
-- [Special registers](#special-registers)
+Yanks and deletes put text in registers. Prefix an Operator or put with a double quote and a register name: `"ayy` yanks the line into register a; `"ap` puts its contents after the cursor. Text retains its characterwise, linewise or blockwise type. Use `:registers` to inspect the contents.
 
-In Helix, registers are storage locations for text and other data, such as the
-result of a search. Registers can be used to cut, copy, and paste text, similar
-to the clipboard in other text editors. Usage is similar to Vim, with `"` being
-used to select a register.
+To record keys in register a, type `qa`, perform the edit and press `q` in Normal mode. Play the recorded keys with `@a`; `@@` plays them again.
 
-### User-defined registers
+## Special registers
 
-Helix allows you to create your own named registers for storing text, for
-example:
+These registers hold what Vim puts in them. A put or Insert-mode `Ctrl-R` reads them by name.
 
-- `"ay` - Yank the current selection to register `a`.
-- `"op` - Paste the text in register `o` after the selection.
+| Register | Holds | Written by |
+| --- | --- | --- |
+| `"` | The register written last by a yank or a delete | every yank and delete |
+| `0`, `1`–`9`, `-` | The last yank; the last deleted lines, oldest in `9`; the last delete inside a line | yanks and deletes that name no register |
+| `/` | The last search pattern | a search, `:set-register / PATTERN`, `:copy-register a /` |
+| `:` | The last command line, without its colon | entering a command line |
+| `.` | The text inserted last | Insert mode |
+| `%` | The name of the current file | read-only |
+| `#` | The name of the alternate file | read-only |
+| `_` | Nothing | whatever goes there is discarded |
+| `+`, `*` | The system clipboard and the primary selection | need a clipboard provider |
 
-If a register is selected before invoking a change or delete command, the selection will be stored in the register and the action will be carried out:
+A macro is recorded in the register you name (`qa`) and is the text of that register: `"ap` puts its keys. No register is always the last recorded macro: `Q` plays the register recorded last, and `@@` the one played last.
 
-- `"hc` - Store the selection in register `h` and then change it (delete and enter insert mode).
-- `"md` - Store the selection in register `m` and delete it.
+To number several places, or to put the text of each of several places next to it again, use the sources `indices` and `targets` of a [range session](usage.md).
 
-### Default registers
+## Commands on registers
 
-Commands that use registers, like yank (`y`), use a default register if none is specified.
-These registers are used as defaults:
+| Command | Effect |
+| --- | --- |
+| `:registers`, `:display` | List the registers that hold something, with their type. |
+| `:set-register a TEXT` | Give register a the text. `:set-register / PATTERN` makes the pattern the one `n` searches for. |
+| `:copy-register a b` | Give register b the text and the type of register a. An uppercase second name appends. Any register can be copied from, for instance `:copy-register % +` copies the file name to the system clipboard. `%`, `#`, `.` and `:` cannot be copied to. |
+| `:clear-register a` | Empty register a. With no name, empty every register, both clipboards included, and forget the last search pattern. |
+| `:yank-diagnostic a` | Put the messages of the diagnostics under the cursor into register a, one per line; with no name, into the system clipboard. |
+| `:show-clipboard-provider` | Show which clipboard provider the `+` and `*` registers use. |
 
-| Register character | Contains              |
-| ---                | ---                   |
-| `/`                | Last search           |
-| `:`                | Last executed command |
-| `"`                | Last yanked text      |
-| `@`                | Last recorded macro   |
-
-### Special registers
-
-Some registers have special behavior when read from and written to.
-
-| Register character | When read              | When written             |
-| ---                | ---                    | ---                      |
-| `_`                | No values are returned | All values are discarded |
-| `#`                | Selection indices (first selection is `1`, second is `2`, etc.) | This register is not writable |
-| `.`                | Contents of the current selections | This register is not writable |
-| `%`                | Name of the current file | This register is not writable |
-| `+`                | Reads from the system clipboard | Joins and yanks to the system clipboard |
-| `*`                | Reads from the primary clipboard | Joins and yanks to the primary clipboard |
-
-When yanking multiple selections to the clipboard registers, the selections
-are joined with newlines. Pasting from these registers will paste multiple
-selections if the clipboard was last yanked to by the Helix session. Otherwise
-the clipboard contents are pasted as one selection.
-
+`:set-register`, `:copy-register` and `:clear-register` leave the unnamed register showing the register it showed, unless they name `"` or the register it shows.

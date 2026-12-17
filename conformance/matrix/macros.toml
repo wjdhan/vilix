@@ -1,0 +1,76 @@
+# Conformance matrix, family `macros`: the entries owned by ticket 21. Ticket 50
+# classified those of recording and executing, ticket 21 `@:` and the
+# Visual-mode entries.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = '@{a-z}'
+tag = '@'
+description = 'execute the contents of register {a-z} N times'
+ticket = 21
+status = "supported"
+cases = ['macros/execute.toml', 'macros/abort.toml', 'macros/recursion.toml', 'macros/register-text.toml', 'macros/dot.toml', 'macros/undo.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '@:'
+tag = '@:'
+description = 'repeat the previous ":" command N times'
+ticket = 21
+status = "supported"
+cases = ['macros/ex-repeat.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '@@'
+tag = '@@'
+description = 'repeat the previous @{a-z} N times'
+ticket = 21
+status = "supported"
+cases = ['macros/execute.toml', 'macros/recursion.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'q{0-9a-zA-Z"}'
+tag = 'q'
+description = 'record typed characters into named register {0-9a-zA-Z"} (uppercase to append)'
+ticket = 21
+status = "supported"
+cases = ['macros/record.toml', 'macros/register-text.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'q'
+tag = 'q'
+description = '(while recording) stops recording'
+ticket = 21
+status = "supported"
+cases = ['macros/record.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'Q'
+tag = 'Q'
+description = 'replay last recorded register'
+ticket = 21
+status = "supported"
+cases = ['macros/execute.toml', 'macros/abort.toml', 'macros/recursion.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'Q'
+tag = 'v_Q-default'
+description = 'in linewise Visual mode, repeat the last recorded register for each selected line'
+ticket = 21
+status = "supported"
+cases = ['macros/visual.toml']
+
+[[entry]]
+mode = 'visual'
+keys = '@{0-9a-z".=*+}'
+tag = 'v_@-default'
+description = 'in linewise Visual mode, execute the contents of the register for each selected line'
+ticket = 21
+status = "supported"
+cases = ['macros/visual.toml', 'macros/ex-repeat.toml']

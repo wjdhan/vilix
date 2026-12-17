@@ -1,0 +1,169 @@
+# `:normal {keys}` reads the keys as if they were typed, with mappings, and
+# `:normal! {keys}` without. With a range they are typed once at the start
+# of each line. A command the keys do not finish is given up, and one that
+# fails ends the keys of its line only.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+ten eleven
+twelve
+"""
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  # plain
+  { keys = ':normal dw<CR>' },
+  { keys = ':norm dw<CR>' },
+  { keys = ':normal   x<CR>' },
+  { keys = ':normal! x<CR>' },
+  { keys = ':normal!x<CR>' },
+  { keys = 'w:normal ixy<C-v><Esc>x<CR>' },
+  { keys = ':normal x|x<CR>' },
+  { keys = ':normal dd|dd<CR>' },
+  { keys = ':normal Gx<CR>' },
+  { keys = ':normal G<CR><C-o>' },
+  { keys = ':normal ma<CR>' },
+  { keys = ':normal yiw<CR>' },
+  { keys = ':normal ftx<CR>' },
+  { keys = ':normal ohello<C-v><CR>world<CR>' },
+  { keys = ':normal x<CR>:normal x<CR>' },
+  { keys = ':normal Vjd<CR>' },
+  { keys = ':normal vjlcxy<CR>' },
+  # the keys are taken as they are: quotes, backslashes, `%` and blanks
+  { keys = ":normal A\"a b\" 'c' \\d %e<CR>" },
+  { keys = ':normal Ax  <CR>' },
+  { keys = ':normal A#<C-v><Tab>y<CR>' },
+  { keys = ':normal i(<C-v><Esc>A)<C-v><Esc>%x<CR>' },
+  # with a count
+  { keys = ':normal 2dw<CR>' },
+  { keys = ':normal 3J<CR>' },
+  { keys = ':normal 5ix<CR>' },
+  { keys = ':normal 3ix<C-v><Esc><CR>' },
+  { keys = ':normal 3Ax<CR>' },
+  # no keys, and what is no `:normal`
+  { keys = ':normal<CR>x' },
+  { keys = ':normal!<CR>x' },
+  { keys = ':nor dw<CR>' },
+  { keys = ':normalx<CR>' },
+  # with a range: at the start of each line
+  { keys = ':%normal Ax<CR>' },
+  { keys = ':2,3normal Ax<CR>' },
+  { keys = 'jll:2,3normal x<CR>' },
+  { keys = ':3normal x<CR>' },
+  { keys = ':5normal x<CR>' },
+  { keys = ':$normal x<CR>' },
+  { keys = 'j3:normal x<CR>' },
+  { keys = ':2,3normal >><CR>' },
+  { keys = ':%normal vy<CR>' },
+  { keys = 'v:normal x<CR>' },
+  { keys = 'jVj:normal x<CR>' },
+  # a range whose lines go away, or whose keys leave the line
+  { keys = ':%normal dd<CR>' },
+  { keys = ':2,4normal dd<CR>' },
+  { keys = ':4,5normal ddggx<CR>' },
+  { keys = ':1,2normal jdd<CR>' },
+  { keys = ':%normal jx<CR>' },
+  # a command that fails ends the keys of its line
+  { keys = ':normal kx<CR>' },
+  { keys = ':%normal kx<CR>' },
+  { keys = ':%normal fvx<CR>' },
+  { keys = ':%normal /e<C-v><CR>x<CR>' },
+  { keys = ':normal :zzz<C-v><CR>x<CR>' },
+  # a command that is not finished is given up
+  { keys = ':normal d<CR>w' },
+  { keys = ':normal d<CR>d' },
+  { keys = ':normal ix<CR>' },
+  { keys = ':normal ix<CR>y' },
+  { keys = 'w:normal ixy<CR>' },
+  { keys = 'w:normal axy<CR>' },
+  { keys = ':normal Rxy<CR>' },
+  { keys = ':normal o<CR>' },
+  { keys = ':normal c<CR>' },
+  { keys = ':normal cw<CR>' },
+  { keys = ':normal 2<CR>x' },
+  { keys = ':normal 3<CR>j' },
+  { keys = ':normal "a<CR>yy' },
+  { keys = ':normal y<CR>p' },
+  { keys = ':normal gU<CR>w' },
+  { keys = ':normal f<CR>x' },
+  { keys = ':normal r<CR>x' },
+  { keys = ':normal g<CR>x' },
+  { keys = ':normal z<CR>x' },
+  { keys = ':normal m<CR>a' },
+  { keys = ':normal @<CR>a' },
+  { keys = ':normal q<CR>a' },
+  { keys = ':normal <C-v><C-w><CR>s' },
+  { keys = ':normal :d<CR>' },
+  { keys = ':normal /two<CR>' },
+  { keys = ':normal /two<CR>n' },
+  { keys = ':normal v<CR>' },
+  { keys = ':normal vj<CR>' },
+  { keys = ':normal <C-v><C-v>jlAx<CR>' },
+  { keys = ':normal <C-v><C-v>jlAx<C-v><Esc><CR>' },
+  { keys = ':normal <C-v><C-v>jlc<CR>' },
+  # an Ex command line in the keys, and `:normal` in `:normal`
+  { keys = ':normal :d<C-v><CR>x<CR>' },
+  { keys = ':normal :s/e/E/<C-v><CR><CR>' },
+  { keys = ':normal :s/e/E/<C-v><CR><CR>j@:' },
+  { keys = ':normal :normal x<C-v><CR>x<CR>' },
+  # undo and the dot command
+  { keys = ':normal x<CR>u' },
+  { keys = ':normal xx<CR>u' },
+  { keys = ':normal xixy<CR>u' },
+  { keys = ':%normal x<CR>u' },
+  { keys = ':%normal fvx<CR>u' },
+  { keys = ':normal xu<CR>' },
+  { keys = ':normal x<CR>.' },
+  { keys = ':normal Ahi<CR>j.' },
+  { keys = 'x:normal .<CR>' },
+  { keys = 'xu:normal <C-v><C-r><CR>' },
+  # registers: recorded, executed, and executed at each line
+  { keys = ':normal qaxq<CR>' },
+  { keys = 'qa:normal x<CR>q@a' },
+  { keys = 'qa:normal x<CR>q3@a' },
+  { keys = 'qa:normal wx<CR>jq3@a' },
+  { keys = 'qa:normal kx<CR>xq@a' },
+  { keys = 'qa:normal :zzz<C-v><CR><CR>xq@a' },
+  { keys = 'qqxq:normal @q<CR>' },
+  { keys = 'qqxq:normal 3@q<CR>' },
+  { keys = 'qqxq:normal Q<CR>' },
+  { keys = 'qqxq:2,4normal @q<CR>' },
+  { keys = 'qqA!<Esc>qVjj:normal @q<CR>' },
+  { keys = 'qqA!<Esc>qjVj:normal @q<CR>' },
+  { keys = 'qqA!<Esc>qVjj:normal @q<CR>gv' },
+  { keys = 'qqA!<Esc>qVjj:normal 2@q<CR>' },
+  { keys = 'qqA!<Esc>q0jVG:normal @q<CR>u' },
+  # mappings and abbreviations
+  { keys = ':nnoremap x dd<CR>j:normal x<CR>' },
+  { keys = ':nnoremap x dd<CR>j:normal! x<CR>' },
+  { keys = 'qqxq:nnoremap x dd<CR>j:normal @q<CR>' },
+  { keys = 'qqxq:nnoremap x dd<CR>j:normal! @q<CR>' },
+  { keys = ':nnoremap Z :normal x<lt>CR><CR>Z' },
+  { keys = ':nnoremap Z :normal x<lt>CR>w<CR>Z' },
+  { keys = ':nnoremap Z :%normal fvx<lt>CR>w<CR>Z' },
+  { keys = ':nnoremap Z :normal kx<lt>CR>w<CR>Z' },
+  # a `:normal` that runs itself ends with an error
+  { keys = ':nnoremap x :normal x<lt>CR><CR>x' },
+  { keys = ':nnoremap Z :normal Z<lt>CR><CR>Zx' },
+  { keys = ':inoremap a b<CR>:normal ia<CR>' },
+  { keys = ':inoremap a b<CR>:normal! ia<CR>' },
+  { keys = ':iabbrev ab xyz<CR>:normal iab <CR>' },
+  { keys = ':iabbrev ab xyz<CR>:normal! iab <CR>' },
+]]
+
+# A key that types no character is in the register by its name, where the
+# Oracle has codes of its own: the text of that register is not compared.
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+skip = ['registers.q']
+skip_reason = 'a key with no character form is stored as its name'
+axes = [[
+  { keys = 'qqA<Left>!<Esc>q:2,3normal @q<CR>' },
+  { keys = 'qq<Right>x<Down>q:normal 2@q<CR>' },
+]]

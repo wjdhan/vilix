@@ -1,0 +1,19 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"no keys","input":"bdf25870c061339c","text":"hello world\nsecond line\n","cursor":[1,0]},
+    {"name":"no keys, cursor placed","input":"9dca9289c2ee3330","text":"hello world\nsecond line\n","cursor":[2,7]},
+    {"name":"no keys, wide characters","input":"fb41a57110453fe4","text":"한글 text\n","cursor":[1,3]},
+    {"name":"no keys, empty buffer","input":"d4941c7f48be9b86","text":"\n","cursor":[1,0]},
+    {"name":"no keys, option pinned","input":"e94c09a5833e1d1a","text":"hello world\nsecond line\n","cursor":[1,0]},
+    {"name":"insert text","input":"81f0f735896921c8","text":"well, hello world\nsecond line\n","cursor":[1,5],"registers":{".":{"text":"well, ","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,6],"^":[1,6]}},
+    {"name":"insert a on line 1","input":"a451a01608fd11f7","text":"ahello world\nsecond line\n","cursor":[1,0],"registers":{".":{"text":"a","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,1],"^":[1,1]}},
+    {"name":"insert {braces} on line 1","input":"d9f8ea14e98ad0d8","text":"{braces}hello world\nsecond line\n","cursor":[1,7],"registers":{".":{"text":"{braces}","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,8],"^":[1,8]}},
+    {"name":"insert <lt>tag> on line 1","input":"bc018d3a6cb203e4","text":"<tag>hello world\nsecond line\n","cursor":[1,4],"registers":{".":{"text":"<tag>","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,5],"^":[1,5]}},
+    {"name":"insert 가나 on line 1","input":"25bd7ea62c8b26bb","text":"가나hello world\nsecond line\n","cursor":[1,3],"registers":{".":{"text":"가나","type":"charwise"}},"marks":{".":[1,3],"[":[1,0],"]":[1,6],"^":[1,6]}},
+    {"name":"insert a on line 2","input":"dbd085344c00e425","text":"hello world\nasecond line\n","cursor":[2,0],"registers":{".":{"text":"a","type":"charwise"}},"marks":{".":[2,0],"[":[2,0],"]":[2,1],"^":[2,1]}},
+    {"name":"insert {braces} on line 2","input":"2e0c24f8f3644b7e","text":"hello world\n{braces}second line\n","cursor":[2,7],"registers":{".":{"text":"{braces}","type":"charwise"}},"marks":{".":[2,0],"[":[2,0],"]":[2,8],"^":[2,8]}},
+    {"name":"insert <lt>tag> on line 2","input":"5fabdfb7bfb2728a","text":"hello world\n<tag>second line\n","cursor":[2,4],"registers":{".":{"text":"<tag>","type":"charwise"}},"marks":{".":[2,0],"[":[2,0],"]":[2,5],"^":[2,5]}},
+    {"name":"insert 가나 on line 2","input":"456b76a54d791831","text":"hello world\n가나second line\n","cursor":[2,3],"registers":{".":{"text":"가나","type":"charwise"}},"marks":{".":[2,3],"[":[2,0],"]":[2,6],"^":[2,6]}}
+  ]
+}

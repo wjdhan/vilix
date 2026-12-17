@@ -1,0 +1,362 @@
+# `CTRL-W i` and `CTRL-W CTRL-I` split the window and jump, in the new
+# window, to the line `[ CTRL-I` jumps to. Where there is no such line the
+# window is not split.
+
+[defaults]
+buffer = """
+// foo in comment
+  int foo = 1;
+bar foo baz
+#define foo 3
+foobar foo_x
+   foo(bar)
+/* foo */
+last Foo
+end foo
+"""
+cursor = [3, 5]
+
+[[case]]
+name = 'CTRL-W i'
+keys = '<C-w>i'
+
+[[case]]
+name = 'CTRL-W CTRL-I'
+keys = '<C-w><C-i>'
+
+[[case]]
+name = 'CTRL-W Tab'
+keys = '<C-w><Tab>'
+
+[[case]]
+name = '1 CTRL-W i finds a comment'
+keys = '1<C-w>i'
+
+[[case]]
+name = '2 CTRL-W i'
+keys = '2<C-w>i'
+
+[[case]]
+name = '4 CTRL-W i'
+keys = '4<C-w>i'
+
+[[case]]
+name = 'CTRL-W 4i'
+keys = '<C-w>4i'
+
+[[case]]
+name = '2 CTRL-W 2i'
+keys = '2<C-w>2i'
+
+[[case]]
+name = '7 CTRL-W CTRL-I'
+keys = '7<C-w><C-i>'
+
+[[case]]
+name = '3 CTRL-W i is the line of the cursor'
+keys = '3<C-w>i'
+cursor = [3, 6]
+
+[[case]]
+name = '8 CTRL-W i is more than there is'
+keys = '8<C-w>i'
+
+[[case]]
+name = 'CTRL-W i on the first match'
+keys = '<C-w>i'
+cursor = [2, 7]
+
+[[case]]
+name = 'CTRL-W i in the last line'
+keys = '<C-w>i'
+cursor = [9, 4]
+
+[[case]]
+name = 'CTRL-W i in the first line'
+keys = '<C-w>i'
+cursor = [1, 3]
+
+[[case]]
+name = 'CTRL-W i after the last word'
+keys = '<C-w>i'
+cursor = [6, 10]
+
+[[case]]
+name = 'CTRL-W i on an empty line'
+keys = '<C-w>i'
+buffer = """
+foo
+
+foo
+"""
+cursor = [2, 0]
+
+[[case]]
+name = 'CTRL-W i with ignorecase'
+keys = '<C-w>i'
+cursor = [8, 6]
+options = { ignorecase = true }
+
+[[case]]
+name = 'CTRL-W i with splitbelow'
+keys = '<C-w>i'
+options = { splitbelow = true }
+
+[[case]]
+name = 'CTRL-W i then x'
+keys = '<C-w>ix'
+
+[[case]]
+name = '3 CTRL-W i then x'
+keys = '3<C-w>ix'
+cursor = [3, 6]
+
+[[case]]
+name = '8 CTRL-W i then x'
+keys = '8<C-w>ix'
+
+[[case]]
+name = 'CTRL-W i then back to the mark'
+keys = '<C-w>i``x'
+
+[[case]]
+name = 'CTRL-W i then CTRL-O'
+keys = '<C-w>i<C-o>x'
+
+[[case]]
+name = 'CTRL-W i then j'
+keys = '<C-w>ijx'
+
+[[case]]
+name = 'CTRL-W i then the window below'
+keys = '<C-w>i<C-w>jx'
+
+[[case]]
+name = 'CTRL-W i then close'
+keys = '<C-w>i<C-w>cx'
+
+[[case]]
+name = 'CTRL-W i twice'
+keys = '<C-w>i<C-w>i'
+
+[[case]]
+name = 'CTRL-W i then 4 CTRL-W i'
+keys = '<C-w>i4<C-w>i'
+
+[[case]]
+name = 'CTRL-W i in a long buffer'
+keys = '<C-w>i'
+buffer = """
+line 1
+x foo y
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+x foo y
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+line 51
+line 52
+line 53
+line 54
+line 55
+line 56
+line 57
+x foo y
+line 59
+line 60
+"""
+cursor = [58, 2]
+
+[[case]]
+name = '2 CTRL-W i in a long buffer'
+keys = '2<C-w>i'
+buffer = """
+line 1
+x foo y
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+x foo y
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+line 51
+line 52
+line 53
+line 54
+line 55
+line 56
+line 57
+x foo y
+line 59
+line 60
+"""
+cursor = [58, 2]
+
+[[case]]
+name = '3 CTRL-W i in a long buffer'
+keys = '3<C-w>i'
+buffer = """
+line 1
+x foo y
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+x foo y
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+line 51
+line 52
+line 53
+line 54
+line 55
+line 56
+line 57
+x foo y
+line 59
+line 60
+"""
+cursor = [2, 2]
+
+[[case]]
+name = 'CTRL-W i in a window of two'
+keys = '<C-w>v<C-w>i'
+
+[[case]]
+name = 'CTRL-W i into a closed fold'
+keys = 'jzfjG2<C-w>i'
+buffer = """
+foo
+x
+a foo
+b
+c
+foo
+"""
+cursor = [1, 0]

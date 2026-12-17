@@ -1,0 +1,101 @@
+[defaults]
+buffer = "One.\n   two!\n three\n"
+
+[[case]]
+name = 'join with a space'
+keys = 'J'
+
+[[case]]
+name = 'join three lines, spacing sentences'
+keys = '3J'
+options = { joinspaces = true }
+
+[[case]]
+name = 'no next line'
+keys = 'J'
+cursor = [3, 0]
+
+[[case]]
+name = 'retain indentation'
+keys = 'gJ'
+
+[[case]]
+name = 'raw join three lines'
+keys = '3gJ'
+
+[[case]]
+name = 'raw join beyond buffer'
+keys = '4gJ'
+
+[[case]]
+name = 'join consecutive comment lines'
+buffer = "// one\n   // two\n"
+keys = 'J'
+
+[[case]]
+name = 'retain leader without j'
+buffer = "// one\n   // two\n"
+options = { formatoptions = 'tcq' }
+keys = 'J'
+
+[[case]]
+name = "join an empty next line"
+buffer = "one\n\nnext\n"
+keys = "J"
+
+[[case]]
+name = "join before close parenthesis"
+buffer = "foo(\n )\n"
+keys = "J"
+
+[[case]]
+name = "join two line comments without formatoptions j"
+buffer = "# a\n# b\n"
+keys = "J"
+options = { formatoptions = "tcq" }
+
+[[case]]
+name = "hash without blank is not a leader"
+buffer = "#a\n#b\n"
+keys = "J"
+
+[[case]]
+name = "different comment leaders"
+buffer = "// a\n# b\n"
+keys = "J"
+
+[[case]]
+name = "nested quotation leaders"
+buffer = ">> a\n> b\n"
+keys = "J"
+
+[[case]]
+name = "first-line-only bullet"
+buffer = "- one\n- two\n"
+keys = "J"
+
+[[case]]
+name = "middle of block comment"
+buffer = "/* one\n * two\n"
+keys = "J"
+
+[[case]]
+name = "do not remove comment terminator"
+buffer = " * a\n */\n"
+keys = "J"
+
+[[case]]
+name = "preserve a tab between words"
+buffer = "one\t\n two\n"
+keys = "J"
+
+[[case]]
+name = "sentence with one trailing blank"
+buffer = "One. \n two\n"
+keys = "J"
+options = { joinspaces = true }
+
+[[case]]
+name = "large count at final pair"
+buffer = "one\ntwo\n"
+keys = "9J"

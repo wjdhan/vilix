@@ -1,0 +1,41 @@
+# `:g` and `:v` where `modifiable` is off (`:help 'modifiable'`).
+
+[defaults]
+buffer = """
+one two one
+three one
+four
+"""
+cursor = [1, 4]
+options = { modifiable = false }
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':g/one/d<CR>' },
+  { keys = ':v/one/d<CR>' },
+  { keys = ':g/one/<CR>' },
+  { keys = ':v/one/<CR>' },
+  { keys = ':g/one/p<CR>' },
+  { keys = ':g/one/s/one/X/<CR>' },
+  { keys = ':g/one/s/one/X/n<CR>' },
+  { keys = ':g/one/normal x<CR>' },
+  { keys = ':g/one/normal $<CR>' },
+  { keys = ':g/one/y<CR>' },
+  { keys = ':g/one/y A<CR>' },
+  { keys = ':g/one/ka<CR>' },
+  { keys = ':g/one/t.<CR>' },
+  { keys = ':g/one/m0<CR>' },
+  { keys = ':g/one/j<CR>' },
+  { keys = ':g/one/><CR>' },
+  { keys = ':g/zzz/d<CR>' },
+  { keys = ':v/./d<CR>' },
+  { keys = ':2,3g/one/d<CR>' },
+  { keys = ':g/four/d<CR>x' },
+  { keys = ':g/one/d<CR>:set ma<CR>:g/one/d<CR>' },
+  { keys = ':g/one/set ma<CR>x' },
+  { keys = ':g/one/set ma|d<CR>' },
+  { keys = ':set ma<CR>:g/one/set noma|d<CR>' },
+  { keys = ':g/four/<CR>:set ma<CR>:s//X/<CR>' },
+]]

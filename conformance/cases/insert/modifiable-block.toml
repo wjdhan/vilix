@@ -1,0 +1,43 @@
+# Blockwise Visual `I` and `A` in a buffer that takes no change (ticket 12).
+# The dot command after a block is ticket 16's.
+
+[defaults]
+buffer = """
+one two three
+  four five
+six
+"""
+
+# Blockwise Visual `I` and `A` where `modifiable` is off: Insert mode
+# starts, and what is typed fails.
+[[product]]
+name = 'nomodifiable: {select}{keys}'
+options = { modifiable = false }
+cursor = [1, 4]
+keys = '{select}{keys}'
+axes = [
+  [
+    { select = '<C-v>' }, { select = '<C-v>jl' }, { select = '<C-v>j$' },
+    { select = 'j<C-v>kl' }, { select = '<C-v>2jl' }, { select = '2j<C-v>kk' },
+    { select = '2j<C-v>k4l' }, { select = '<C-v>jh' },
+  ],
+  [
+    { keys = 'I' }, { keys = 'Ix' }, { keys = 'Ix<Esc>' }, { keys = '3Ix<Esc>' },
+    { keys = 'A' }, { keys = 'Ax' }, { keys = 'Ax<Esc>' }, { keys = 'I<Esc>gv' },
+    { keys = 'Ix<Esc>u' }, { keys = 'A<Esc>gi' },
+  ],
+]
+
+
+# With `virtualedit` the block may begin after the end of its first line:
+# the blanks that would fill the line cannot be put there.
+[[product]]
+name = 'nomodifiable, virtualedit: {select}{keys}'
+options = { modifiable = false, virtualedit = 'all' }
+buffer = "ab\nabcdefgh\nabcdefgh\n"
+cursor = [2, 5]
+keys = '{select}{keys}'
+axes = [
+  [{ select = '<C-v>k' }, { select = '<C-v>kl' }, { select = 'j<C-v>kkh' }, { select = '<C-v>j' }, { select = '<C-v>k$' }],
+  [{ keys = 'I' }, { keys = 'A' }, { keys = 'Ix<Esc>' }, { keys = 'Ax<Esc>' }, { keys = 'c' }, { keys = 'd' }],
+]

@@ -29,8 +29,9 @@ The main data structure used for representing buffers is a `Rope`. We re-export
 the excellent [ropey](https://github.com/cessen/ropey) library. Ropes are cheap
 to clone, and allow us to easily make snapshots of a text state.
 
-Multiple selections are a core editing primitive. Document selections are
-represented by a `Selection`. Each `Range` in the selection consists of a moving
+Document selections are represented by a `Selection`. The user has one cursor
+(see [ADR 0001](./adr/0001-native-vim-engine.md)); a `Selection` of several ranges
+also represents blockwise Visual mode, language-server edits, and visible targets in an explicitly opened [range session](./adr/0007-scoped-range-sessions.md). Each `Range` in the selection consists of a moving
 `head` and an immovable `anchor`. A single cursor in the editor is simply
 a selection with a single range, with the head and the anchor in the same
 position.
@@ -103,10 +104,15 @@ The terminal frontend.
 
 The `main` function sets up a new `Application` that runs the event loop.
 
-`commands.rs` is probably the most interesting file. It contains all commands
-(actions tied to keybindings). 
+`vim/` is the vim engine, the only key handler. Keys reach it through one
+typeahead queue (`vim/typeahead.rs`); `vim/mod.rs` is the state machine that
+reads count, register, Operator and Motion or Text object. Each key family has
+a module there that adds its bindings in a `register` function, a test file
+under `helix-term/tests/test/vim/` and a directory of Conformance cases under
+`conformance/cases/`.
 
-`keymap.rs` links commands to key combinations.
+`commands.rs` contains the commands inherited from Helix. No key is bound to
+them; the engine runs the ones it needs.
 
 
 ## TUI / Term

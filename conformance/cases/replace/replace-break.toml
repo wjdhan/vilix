@@ -1,0 +1,130 @@
+# Replace mode and `textwidth`: a line is broken only where typing makes it
+# longer, and `<BS>` over the break puts back the blanks that went with it.
+# `<CR>` takes the blanks after it, and `<BS>` puts them back.
+
+[defaults]
+buffer = "aaa bbb\nnext\n"
+options = { textwidth = 10 }
+
+[[case]]
+name = 'the line is broken'
+keys = 'Rxxx yyy zzz'
+
+[[case]]
+name = 'BS after the break'
+keys = 'Rxxx yyy zzz<BS>'
+
+[[case]]
+name = 'BS to the start of the new line'
+keys = 'Rxxx yyy zzz<BS><BS><BS>'
+
+[[case]]
+name = 'BS over the break puts the blank back'
+keys = 'Rxxx yyy zzz<BS><BS><BS><BS>'
+
+[[case]]
+name = 'BS over the break and on'
+keys = 'Rxxx yyy zzz<BS><BS><BS><BS><BS>'
+
+[[case]]
+name = 'two blanks before the break'
+buffer = "aaa\nnext\n"
+keys = 'Rxxx yyy  zzz'
+
+[[case]]
+name = 'two blanks: BS over the break'
+buffer = "aaa\nnext\n"
+keys = 'Rxxx yyy  zzz<BS><BS><BS><BS>'
+
+[[case]]
+name = 'two blanks: BS over the break and on'
+buffer = "aaa\nnext\n"
+keys = 'Rxxx yyy  zzz<BS><BS><BS><BS><BS>'
+
+[[case]]
+name = 'two blanks: BS over the break and two on'
+buffer = "aaa\nnext\n"
+keys = 'Rxxx yyy  zzz<BS><BS><BS><BS><BS><BS>'
+
+[[case]]
+name = 'Insert mode, for comparison'
+buffer = "aaa\nnext\n"
+keys = 'Axxx yyy  zzz<BS><BS><BS><BS>'
+
+[[case]]
+name = 'autoindent: the line is broken'
+buffer = "  aaa\nnext\n"
+keys = 'Rxxxxx yyy zzz'
+options = { textwidth = 10, autoindent = true }
+
+[[case]]
+name = 'autoindent: BS over the break'
+buffer = "  aaa\nnext\n"
+keys = 'Rxxxxx yyy zzz<BS><BS><BS><BS><BS>'
+options = { textwidth = 10, autoindent = true, smarttab = false }
+
+[[case]]
+name = 'autoindent: BS over the break and on'
+buffer = "  aaa\nnext\n"
+keys = 'Rxxxxx yyy zzz<BS><BS><BS><BS><BS><BS>'
+options = { textwidth = 10, autoindent = true, smarttab = false }
+
+[[case]]
+name = 'autoindent: BS over the break and two on'
+buffer = "  aaa\nnext\n"
+keys = 'Rxxxxx yyy zzz<BS><BS><BS><BS><BS><BS><BS>'
+options = { textwidth = 10, autoindent = true, smarttab = false }
+
+[[case]]
+name = 'CR in Insert mode with autoindent, for comparison'
+buffer = "    one two three\n"
+cursor = [1, 8]
+keys = 'i<CR><Esc>'
+options = { autoindent = true }
+
+[[case]]
+name = 'CR at the end of a line with autoindent'
+buffer = "    one\nx\n"
+cursor = [1, 6]
+keys = 'Re<CR><Esc>'
+options = { autoindent = true }
+
+[[case]]
+name = 'CR at the end of a line in Insert mode, for comparison'
+buffer = "    one\nx\n"
+cursor = [1, 6]
+keys = 'ae<CR><Esc>'
+options = { autoindent = true }
+
+[[case]]
+name = 'CR takes the blanks after it'
+buffer = "one   two\n"
+cursor = [1, 3]
+keys = 'R<CR>x'
+options = { autoindent = true }
+
+[[case]]
+name = 'CR in Insert mode takes the blanks after it'
+buffer = "one   two\n"
+cursor = [1, 3]
+keys = 'i<CR>x'
+options = { autoindent = true }
+
+[[case]]
+name = 'BS puts the blanks after CR back'
+buffer = "one   two\n"
+cursor = [1, 3]
+keys = 'R<CR>x<BS><BS>'
+options = { autoindent = true }
+
+[[case]]
+name = 'CR takes the blanks after it without autoindent'
+buffer = "one   two\n"
+cursor = [1, 3]
+keys = 'R<CR>x'
+
+[[case]]
+name = 'the blank at the break took the place of a character'
+buffer = "aaa bbbbcc\nnext\n"
+keys = 'Rxxx yyy zzz'
+options = { textwidth = 10 }

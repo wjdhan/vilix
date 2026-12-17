@@ -1,0 +1,8 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"tag ending in two line breaks","input":"fde86b5529558582","text":"<a>한\n\n</a>\n","cursor":[1,3],"registers":{"\"":{"text":"한\n\n","type":"charwise"},"0":{"text":"한\n\n","type":"charwise"}},"marks":{"'":[1,3],"[":[1,3],"]":[2,0]}},
+    {"name":"tag ends in a break after a wide character: yit","input":"803997c07a926000","text":"<a>한\n</a>\n","cursor":[1,3],"registers":{"\"":{"text":"한\n","type":"charwise"},"0":{"text":"한\n","type":"charwise"}},"marks":{"'":[1,3],"[":[1,3],"]":[1,3]}},
+    {"name":"tag ends in a break after a wide character: vity","input":"f0a4f51acd0e18f4","text":"<a>한\n</a>\n","cursor":[1,3],"registers":{"\"":{"text":"한\n","type":"charwise"},"0":{"text":"한\n","type":"charwise"}},"marks":{"'":[1,3],"<":[1,3],">":[1,6],"[":[1,3],"]":[1,3]}}
+  ]
+}

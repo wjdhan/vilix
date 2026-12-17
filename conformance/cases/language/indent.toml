@@ -1,0 +1,112 @@
+# The keys whose indent comes from the language of a buffer, on plain text
+# with no language: `=`, `==`, Visual `=` and the indent of `o`, `O`, `<CR>`,
+# `cc` and `S` follow `autoindent` only (ADR 0005).
+
+[defaults]
+buffer = """
+if x:
+    first
+      second
+\tthird
+
+    after a blank
+last
+"""
+
+# ----- = -----
+
+[[product]]
+name = '{count}== on line {line}'
+keys = '{down}{count}=='
+axes = [
+  [{ line = '1', down = '' }, { line = '2', down = 'j' }, { line = '3', down = 'jj' }, { line = '4', down = '3j' }, { line = '5', down = '4j' }, { line = '6', down = '5j' }, { line = '7', down = '6j' }],
+  [{ count = '' }, { count = '2' }, { count = '9' }],
+]
+
+[[product]]
+name = '={motion} from line {line}'
+keys = '{down}={motion}'
+axes = [
+  [{ line = '1', down = '' }, { line = '3', down = 'jj' }, { line = '6', down = '5j' }, { line = '7', down = '6j' }],
+  [{ motion = 'j' }, { motion = 'k' }, { motion = 'G' }, { motion = 'gg' }, { motion = 'ip' }, { motion = '2j' }, { motion = '$' }],
+]
+
+[[product]]
+name = 'Visual = with {select} from line {line}'
+keys = '{down}{select}='
+axes = [
+  [{ line = '2', down = 'j' }, { line = '3', down = 'jj' }, { line = '6', down = '5j' }],
+  [{ select = 'V' }, { select = 'Vj' }, { select = 'vk' }, { select = '<C-v>j' }, { select = 'VG' }],
+]
+
+[[product]]
+name = '{keys} from the middle of line 3'
+cursor = [3, 8]
+keys = '{keys}'
+axes = [[
+  { keys = '==' }, { keys = '2==' }, { keys = '=j' }, { keys = '=k' }, { keys = '=G' }, { keys = '=ip' },
+  { keys = '=w' }, { keys = '=b' }, { keys = '=$' }, { keys = '=$j' }, { keys = '=0' }, { keys = '=iw' },
+  { keys = 'V=' }, { keys = 'Vj=' }, { keys = 'Vk=' }, { keys = 'vj=' }, { keys = 'vk=' },
+  { keys = '<C-v>j=' }, { keys = '<C-v>jl=' }, { keys = '<C-v>k=' }, { keys = 'Vk=j' }, { keys = 'Vj=j' },
+  { keys = '>$' }, { keys = '>$j' }, { keys = '<lt>$' }, { keys = '<lt>$j' },
+]]
+
+[[case]]
+name = '== then . and u'
+keys = 'jj==j.u'
+
+[[case]]
+name = '=G with expandtab and shiftwidth'
+keys = '=G'
+options = { expandtab = true, shiftwidth = 2 }
+
+[[case]]
+name = '=G with startofline'
+cursor = [3, 8]
+keys = '=G'
+options = { startofline = true }
+
+# ----- o, O, <CR>, cc, S -----
+
+[[product]]
+name = '{key} on line {line} with {ai}'
+keys = ':set {ai}<CR>{down}{key}x<Esc>'
+axes = [
+  [{ key = 'o' }, { key = 'O' }, { key = 'A<CR>' }, { key = 'cc' }, { key = 'S' }],
+  [{ line = '1', down = '' }, { line = '2', down = 'j' }, { line = '3', down = 'jj' }, { line = '4', down = '3j' }, { line = '5', down = '4j' }, { line = '6', down = '5j' }, { line = '7', down = '6j' }],
+  [{ ai = 'ai' }, { ai = 'noai' }],
+]
+
+[[product]]
+name = '{key} and nothing typed on line {line}'
+keys = '{down}{key}<Esc>'
+axes = [
+  [{ key = 'o' }, { key = 'O' }, { key = 'A<CR>' }, { key = 'cc' }, { key = 'S' }],
+  [{ line = '2', down = 'j' }, { line = '4', down = '3j' }, { line = '7', down = '6j' }],
+]
+
+[[product]]
+name = '{count}{key} with a count on line 3'
+keys = 'jj{count}{key}x<Esc>'
+axes = [
+  [{ key = 'o' }, { key = 'O' }, { key = 'cc' }, { key = 'S' }],
+  [{ count = '2' }, { count = '9' }],
+]
+
+[[case]]
+name = '<CR> in the indent'
+cursor = [3, 2]
+keys = 'i<CR>x<Esc>'
+
+[[case]]
+name = '<CR> in the middle of an indented line'
+cursor = [3, 9]
+keys = 'i<CR>x<Esc>'
+
+[[case]]
+name = '<CR> twice keeps the indent'
+keys = 'jjA<CR><CR>x<Esc>'
+
+[[case]]
+name = 'o then . and u'
+keys = 'jox<Esc>j.u'

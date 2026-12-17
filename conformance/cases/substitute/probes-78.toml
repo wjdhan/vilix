@@ -1,0 +1,43 @@
+# Sequences ticket 78 probed against the Oracle and left in no case file: the
+# changelist after a delete of the last line, keys of `:g/…/normal` that
+# shift or undo, and the answer `a` to flag `c` after some `y`.
+
+[defaults]
+buffer = """
+  one two one
+\tthree One one
+four
+    one ONE one one
+five one
+"""
+cursor = [2, 3]
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'Gddg;' },
+  { keys = 'xGddggg;g;' },
+  { keys = 'xGddggg;' },
+  { keys = 'xGddggg;g;g,' },
+  { keys = '2Gdd3Gddg;' },
+  { keys = 'GddGddg;g;' },
+  { keys = ':g/one/normal >>k<CR>' },
+  { keys = ':g/one/normal >>j<CR>' },
+  { keys = ':g/one/normal 2>>k<CR>' },
+  { keys = ':g/one/normal <lt><lt>k<CR>' },
+  { keys = 'x:g/four/normal u<CR>' },
+  { keys = 'x:g/one/normal u<CR>' },
+  { keys = 'x:g/five/normal u<CR>' },
+  { keys = 'x:g/four/normal u<CR>u' },
+  { keys = ':%s/ one/\r/gc<CR>a' },
+  { keys = ':%s/ one/\r/gc<CR>ya' },
+  { keys = ':%s/ one/\r/gc<CR>yya' },
+  { keys = ':%s/ one/\r/gc<CR>yyya' },
+  { keys = ':%s/ one/\r/gc<CR>yyyya' },
+  { keys = ':%s/ one/\r/gc<CR>yyyyya' },
+  { keys = ':%s/ one/\r/gc<CR>yyau' },
+  { keys = ':%s/ one/\r/gc<CR>nya' },
+  { keys = ':%s/e\n/E /c<CR>yl' },
+  { keys = ':1,3s/\n/+/c<CR>l' },
+]]

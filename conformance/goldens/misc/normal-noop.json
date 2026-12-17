@@ -1,0 +1,29 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"<C-\\><C-n>","input":"197ae8c25a2b458a","text":"one two three\nfour five\n","cursor":[1,0]},
+    {"name":"<C-\\><C-n>x","input":"771f743f3787da36","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"<C-\\><C-n>dw","input":"f23ed86b5bcbba47","text":"two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"one ","type":"charwise"},"-":{"text":"one ","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"<C-\\><C-n>j","input":"771f623f3787bba0","text":"one two three\nfour five\n","cursor":[2,0]},
+    {"name":"<C-\\><C-g>","input":"19996ac25a451fff","text":"one two three\nfour five\n","cursor":[1,0]},
+    {"name":"<C-\\><C-g>x","input":"c4cfef3f63749265","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"<C-\\><C-g>dw","input":"e2299ab5ff4e0162","text":"two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"one ","type":"charwise"},"-":{"text":"one ","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"<C-\\><C-g>j","input":"c4cffd3f6374aa2f","text":"one two three\nfour five\n","cursor":[2,0]},
+    {"name":"a count is forgotten: 3<C-\\><C-n>x","input":"6058d93e259c7bf9","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"a count is forgotten: 3<C-\\><C-g>x","input":"10f46e3df83c977a","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"an Operator is given up: d<C-\\><C-n>x","input":"a8fcf44c23651dca","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"an Operator is given up: d<C-\\><C-g>x","input":"f6ae5f4c4f536dc9","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"an Operator is given up: c<C-\\><C-n>x","input":"d24ef2bdba32bc09","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"an Operator is given up: c<C-\\><C-g>x","input":"849d87bd8e446c0a","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"an Operator is given up: 2d<C-\\><C-n>x","input":"8eebd84c29f797dc","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"an Operator is given up: 2d<C-\\><C-g>x","input":"534bb34c087af62b","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"an Operator is given up: \"ay<C-\\><C-n>x","input":"eb18673acc78a4b2","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"an Operator is given up: \"ay<C-\\><C-g>x","input":"af79423aaafdb601","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"a register is forgotten: \"a<C-\\><C-n>x","input":"6968dfcbdbfe14dd","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"a register is forgotten: \"a<C-\\><C-g>x","input":"a6bbf4cbfeec2fde","text":"ne two three\nfour five\n","cursor":[1,0],"registers":{"\"":{"text":"o","type":"charwise"},"-":{"text":"o","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"on the last character of the last line: <C-\\><C-n>x","input":"bdee28594fa33063","text":"one two three\nfour fiv\n","cursor":[2,7],"registers":{"\"":{"text":"e","type":"charwise"},"-":{"text":"e","type":"charwise"}},"marks":{".":[2,8],"[":[2,8],"]":[2,8]}},
+    {"name":"on the last character of the last line: <C-\\><C-g>x","input":"703cbd5923b4e064","text":"one two three\nfour fiv\n","cursor":[2,7],"registers":{"\"":{"text":"e","type":"charwise"},"-":{"text":"e","type":"charwise"}},"marks":{".":[2,8],"[":[2,8],"]":[2,8]}},
+    {"name":"in an empty buffer: <C-\\><C-n>x","input":"49231155cde04b5c","text":"\n","cursor":[1,0]},
+    {"name":"in an empty buffer: <C-\\><C-g>x","input":"0d82ec55ac63a9ab","text":"\n","cursor":[1,0]}
+  ]
+}

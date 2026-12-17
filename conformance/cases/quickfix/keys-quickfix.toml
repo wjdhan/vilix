@@ -1,0 +1,108 @@
+# The keys `[q ]q [Q ]Q [CTRL-Q ]CTRL-Q`: Neovim's default mappings to
+# `:cprevious`, `:cnext`, `:crewind`, `:clast`, `:cpfile` and `:cnfile`, plain, with a
+# count and at the ends of the list, from the first entry, from the third
+# and from the last. The list has six entries in three buffers (`zza`: 1 to
+# 3, `zzb`: 4 and 5, `zzc`: 6); the text and the cursor of a Golden say
+# which entry the key went to. What the keys say at the ends is in the
+# Hand-written tests of `helix-term/tests/test/vim/quickfix.rs`.
+
+[[product]]
+name = '{at}{key}'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>:e zzc<CR>ic two<Esc>:vimgrep /two/g zza zzb zzc<CR>{at}{key}'
+axes = [
+  [
+    { at = '' },
+    { at = ':cc 3<CR>' },
+    { at = ':clast<CR>' },
+  ],
+  [
+    { key = ']q' },
+    { key = '2]q' },
+    { key = '9]q' },
+    { key = '[q' },
+    { key = '2[q' },
+    { key = '9[q' },
+    { key = ']Q' },
+    { key = '2]Q' },
+    { key = '9]Q' },
+    { key = '[Q' },
+    { key = '2[Q' },
+    { key = '9[Q' },
+    { key = ']<C-q>' },
+    { key = '2]<C-q>' },
+    { key = '9]<C-q>' },
+    { key = '[<C-q>' },
+    { key = '2[<C-q>' },
+    { key = '9[<C-q>' },
+    { key = ']q]q' },
+    { key = ']Q[q' },
+    { key = ']<C-q>]q' },
+    { key = '3]q2[q' },
+  ],
+]
+
+[[product]]
+name = '{key} with no list'
+buffer = "one two\nthree\n"
+cursor = [1, 2]
+keys = '{key}j'
+axes = [
+  [
+    { key = ']q' },
+    { key = '[q' },
+    { key = ']Q' },
+    { key = '[Q' },
+    { key = ']<C-q>' },
+    { key = '[<C-q>' },
+    { key = '2]q' },
+  ],
+]
+
+[[product]]
+name = '{key} in a list with no entry'
+keys = ':e zza<CR>ione two<CR>three<Esc>gg:vimgrep /zzz/ %<CR>{key}j'
+axes = [
+  [
+    { key = ']q' },
+    { key = '[q' },
+    { key = ']Q' },
+    { key = '[Q' },
+    { key = ']<C-q>' },
+    { key = '[<C-q>' },
+  ],
+]
+
+[[product]]
+name = '{key} in a list of one entry'
+keys = ':e zza<CR>ione two<CR>three<Esc>gg:vimgrep /three/ %<CR>gg{key}'
+axes = [
+  [
+    { key = ']q' },
+    { key = '[q' },
+    { key = ']Q' },
+    { key = '[Q' },
+    { key = ']<C-q>' },
+    { key = '[<C-q>' },
+    { key = '3]Q' },
+  ],
+]
+
+[[case]]
+name = ']q in Visual mode is not the key'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:vimgrep /two/g %<CR>v]q'
+
+[[case]]
+name = 'd]q is no Operator with a Motion'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:vimgrep /two/g %<CR>d]qx'
+
+[[case]]
+name = ']q then CTRL-O goes back'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:vimgrep /two/g %<CR>]q<C-o>'
+
+[[case]]
+name = ']q is not repeated by the dot command'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:vimgrep /two/g %<CR>x]q.'
+
+[[case]]
+name = ']q in a macro'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:vimgrep /two/g %<CR>qa]qxq@a'

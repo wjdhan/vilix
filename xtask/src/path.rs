@@ -33,3 +33,7 @@ pub fn tests_highlight() -> PathBuf {
         .join("query")
         .join("highlights")
 }
+
+pub fn conformance() -> PathBuf {
+    project_root().join("conformance")
+}

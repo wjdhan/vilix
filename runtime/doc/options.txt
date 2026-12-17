@@ -1,0 +1,271 @@
+
+==============================================================================
+Options                                                          *options.txt*
+
+        The options `:set`, `:setlocal` and `:setglobal` know, with their
+        defaults. Any other name is `E518: Unknown option`.
+
+'ignorecase' 'ic'                                        *'ignorecase'* *'ic'*
+        boolean (default off)
+        global
+
+'smartcase' 'scs'                                        *'smartcase'* *'scs'*
+        boolean (default off)
+        global
+
+'hlsearch' 'hls'                                          *'hlsearch'* *'hls'*
+        boolean (default on)
+        global
+
+'incsearch' 'is'                                          *'incsearch'* *'is'*
+        boolean (default on)
+        global
+
+'wrapscan' 'ws'                                            *'wrapscan'* *'ws'*
+        boolean (default on)
+        global
+
+'magic'                                                              *'magic'*
+        boolean (default on)
+        global
+
+'tabstop' 'ts'                                              *'tabstop'* *'ts'*
+        number (default 8)
+        local to buffer
+
+'shiftwidth' 'sw'                                        *'shiftwidth'* *'sw'*
+        number (default 8)
+        local to buffer
+
+'softtabstop' 'sts'                                    *'softtabstop'* *'sts'*
+        number (default 0)
+        local to buffer
+
+'expandtab' 'et'                                          *'expandtab'* *'et'*
+        boolean (default off)
+        local to buffer
+
+'autoindent' 'ai'                                        *'autoindent'* *'ai'*
+        boolean (default on)
+        local to buffer
+
+'shiftround' 'sr'                                        *'shiftround'* *'sr'*
+        boolean (default off)
+        global
+
+'smarttab' 'sta'                                          *'smarttab'* *'sta'*
+        boolean (default on)
+        global
+
+'textwidth' 'tw'                                          *'textwidth'* *'tw'*
+        number (default 0)
+        local to buffer
+
+'formatoptions' 'fo'                                  *'formatoptions'* *'fo'*
+        string (default "tcqj")
+        local to buffer
+
+'joinspaces' 'js'                                        *'joinspaces'* *'js'*
+        boolean (default off)
+        global
+
+'nrformats' 'nf'                                          *'nrformats'* *'nf'*
+        string (default "bin,hex")
+        local to buffer
+
+'iskeyword' 'isk'                                        *'iskeyword'* *'isk'*
+        string (default "@,48-57,_,192-255")
+        local to buffer
+
+'matchpairs' 'mps'                                      *'matchpairs'* *'mps'*
+        string (default "(:),{:},[:]")
+        local to buffer
+
+'backspace' 'bs'                                          *'backspace'* *'bs'*
+        string (default "indent,eol,start")
+        global
+
+'whichwrap' 'ww'                                          *'whichwrap'* *'ww'*
+        string (default "b,s")
+        global
+
+'virtualedit' 've'                                      *'virtualedit'* *'ve'*
+        string (default "")
+        global or local to window
+
+'selection' 'sel'                                        *'selection'* *'sel'*
+        string (default "inclusive")
+        global
+
+'startofline' 'sol'                                    *'startofline'* *'sol'*
+        boolean (default off)
+        global
+
+'tildeop' 'top'                                            *'tildeop'* *'top'*
+        boolean (default off)
+        global
+
+'clipboard' 'cb'                                          *'clipboard'* *'cb'*
+        string (default "")
+        global
+
+'undolevels' 'ul'                                        *'undolevels'* *'ul'*
+        number (default 1000)
+        global or local to buffer
+
+'modifiable' 'ma'                                        *'modifiable'* *'ma'*
+        boolean (default on)
+        local to buffer
+
+'readonly' 'ro'                                            *'readonly'* *'ro'*
+        boolean (default off)
+        local to buffer
+
+'fileformat' 'ff'                                        *'fileformat'* *'ff'*
+        string (default "unix")
+        local to buffer
+
+'fixendofline' 'fixeol'                            *'fixendofline'* *'fixeol'*
+        boolean (default on)
+        local to buffer
+
+'filetype' 'ft'                                            *'filetype'* *'ft'*
+        string (default "")
+        local to buffer
+
+'timeout' 'to'                                              *'timeout'* *'to'*
+        boolean (default on)
+        global
+
+'timeoutlen' 'tm'                                        *'timeoutlen'* *'tm'*
+        number (default 1000)
+        global
+
+'maxmapdepth' 'mmd'                                    *'maxmapdepth'* *'mmd'*
+        number (default 1000)
+        global
+
+'number' 'nu'                                                *'number'* *'nu'*
+        boolean (default on)
+        local to window
+
+'relativenumber' 'rnu'                              *'relativenumber'* *'rnu'*
+        boolean (default off)
+        local to window
+
+'wrap'                                                                *'wrap'*
+        boolean (default on)
+        local to window
+
+'linebreak' 'lbr'                                        *'linebreak'* *'lbr'*
+        boolean (default off)
+        local to window
+
+'scrolloff' 'so'                                          *'scrolloff'* *'so'*
+        number (default 0)
+        global or local to window
+
+'sidescrolloff' 'siso'                              *'sidescrolloff'* *'siso'*
+        number (default 0)
+        global or local to window
+
+'sidescroll' 'ss'                                        *'sidescroll'* *'ss'*
+        number (default 1)
+        global
+
+'cursorline' 'cul'                                      *'cursorline'* *'cul'*
+        boolean (default off)
+        local to window
+
+'list'                                                                *'list'*
+        boolean (default off)
+        local to window
+
+'colorcolumn' 'cc'                                      *'colorcolumn'* *'cc'*
+        string (default "")
+        local to window
+
+'showtabline' 'stal'                                  *'showtabline'* *'stal'*
+        number (default 1)
+        global
+
+'laststatus' 'ls'                                        *'laststatus'* *'ls'*
+        number (default 2)
+        global
+
+'scroll' 'scr'                                              *'scroll'* *'scr'*
+        number (default 0)
+        local to window
+
+'splitbelow' 'sb'                                        *'splitbelow'* *'sb'*
+        boolean (default off)
+        global
+
+'splitright' 'spr'                                      *'splitright'* *'spr'*
+        boolean (default off)
+        global
+
+'equalalways' 'ea'                                      *'equalalways'* *'ea'*
+        boolean (default on)
+        global
+
+'winheight' 'wh'                                          *'winheight'* *'wh'*
+        number (default 1)
+        global
+
+'winwidth' 'wiw'                                          *'winwidth'* *'wiw'*
+        number (default 20)
+        global
+
+'winminheight' 'wmh'                                  *'winminheight'* *'wmh'*
+        number (default 1)
+        global
+
+'winminwidth' 'wmw'                                    *'winminwidth'* *'wmw'*
+        number (default 1)
+        global
+
+'hidden' 'hid'                                              *'hidden'* *'hid'*
+        boolean (default on)
+        global
+
+'autowrite' 'aw'                                          *'autowrite'* *'aw'*
+        boolean (default off)
+        global
+
+'autoread' 'ar'                                            *'autoread'* *'ar'*
+        boolean (default on)
+        global or local to buffer
+
+'confirm' 'cf'                                              *'confirm'* *'cf'*
+        boolean (default off)
+        global
+
+'foldmethod' 'fdm'                                      *'foldmethod'* *'fdm'*
+        string (default "manual")
+        local to window
+
+'foldlevel' 'fdl'                                        *'foldlevel'* *'fdl'*
+        number (default 0)
+        local to window
+
+'foldlevelstart' 'fdls'                            *'foldlevelstart'* *'fdls'*
+        number (default -1)
+        global
+
+'foldenable' 'fen'                                      *'foldenable'* *'fen'*
+        boolean (default on)
+        local to window
+
+'foldminlines' 'fml'                                  *'foldminlines'* *'fml'*
+        number (default 1)
+        local to window
+
+'foldopen' 'fdo'                                          *'foldopen'* *'fdo'*
+        string (default "block,hor,mark,percent,quickfix,search,tag,undo")
+        global
+
+'foldclose' 'fcl'                                        *'foldclose'* *'fcl'*
+        string (default "")
+        global
+

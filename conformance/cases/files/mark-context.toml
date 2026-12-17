@@ -1,0 +1,66 @@
+# The mark `'` of a window that a command makes show another buffer (item 2
+# of ticket 99). The commands of the buffer list leave it at the line and
+# the column the cursor had in the buffer before, the commands that edit a
+# file at the start of the buffer. The buffers are the one the case starts
+# in (1) and the files `zza` (2) and `zzb` (3), which do not exist; the
+# cursor is put at `{a}` in `zza` and at `{b}` in `zzb` before the command
+# shows `zza` again.
+
+[defaults]
+buffer = """
+one two
+three
+four
+"""
+
+[[product]]
+name = '{a} {b} {back}'
+keys = ':e zza<CR>ia1 abcdef<CR>a2 abcdef<CR>a3 abcdef<CR>a4 abcdef<Esc>{a}:e zzb<CR>ib1 abcdef<CR>b2 abcdef<CR>b3 abcdef<CR>b4 abcdef<CR>b5 abcdef<CR>b6 abcdef<Esc>{b}{back}'
+axes = [
+  [
+    { a = 'gg0' },
+    { a = 'gg3|' },
+    { a = '3G0' },
+    { a = '3G4|' },
+    { a = '' },
+  ],
+  [
+    { b = 'gg0' },
+    { b = 'gg5|' },
+    { b = '3G0' },
+    { b = '3G4|' },
+    { b = '3G5|' },
+    { b = '4G5|' },
+    { b = '' },
+  ],
+  [
+    { back = ':b2<CR>' },
+    { back = ':b zza<CR>' },
+    { back = ':bp<CR>' },
+    { back = ':bN<CR>' },
+    { back = ':2bn<CR>' },
+    { back = '[b' },
+    { back = ':sb2<CR>' },
+    { back = ':sbp<CR>' },
+    { back = '<C-^>' },
+    { back = '2<C-^>' },
+    { back = ':e #<CR>' },
+    { back = ':e zza<CR>' },
+    { back = ':sp zza<CR>' },
+    { back = ':sp #<CR>' },
+    { back = ':new zza<CR>' },
+    { back = ':vs zza<CR>' },
+    { back = ':tabe zza<CR>' },
+    { back = '<C-w>^' },
+    { back = '<C-o>' },
+    { back = ':b2<CR>:b3<CR>' },
+    { back = ':b2<CR><C-^>' },
+    { back = ':b2<CR>G' },
+    { back = ":b2<CR>''" },
+    { back = ':b2<CR>``' },
+    { back = "<C-^>''" },
+    { back = ':bfirst<CR>' },
+    { back = ':bfirst<CR>:blast<CR>' },
+    { back = ':brewind<CR>:bn<CR>' },
+  ],
+]

@@ -1,0 +1,44 @@
+[[product]]
+name = '{pat} under 48-57'
+keys = ':%s/{pat}/X/g<CR>'
+buffer = "a12 123 1b x1 22 x\n"
+options = { iskeyword = '48-57' }
+axes = [[
+  { pat = '\<lt>\(1\|2\)\>' },
+  { pat = '\<lt>\%(1\|2\)' },
+  { pat = '\<lt>1*2' },
+  { pat = '2\=\>' },
+  { pat = '\<lt>\k\{0,2}\>' },
+  { pat = 'x\|\<lt>1' },
+  { pat = '\(1\|\<lt>2\)' },
+]]
+
+[[product]]
+name = '{pat} under @,^a-c,@-@'
+keys = ':%s/{pat}/X/g<CR>'
+buffer = "ade cab cd@e xed d de\n"
+options = { iskeyword = '@,^a-c,@-@' }
+axes = [[
+  { pat = '\<lt>\(d\|e\)\>' },
+  { pat = '\<lt>\%(d\|e\)' },
+  { pat = '\<lt>d*e' },
+  { pat = 'e\=\>' },
+  { pat = '\<lt>\k\{0,2}\>' },
+  { pat = 'x\|\<lt>d' },
+  { pat = '\(d\|\<lt>e\)' },
+]]
+
+[[product]]
+name = '{pat} under @,-'
+keys = ':%s/{pat}/X/g<CR>'
+buffer = "b- a-b -a b ab x a\n"
+options = { iskeyword = '@,-' }
+axes = [[
+  { pat = '\<lt>\(a\|b\)\>' },
+  { pat = '\<lt>\%(a\|b\)' },
+  { pat = '\<lt>a*b' },
+  { pat = 'b\=\>' },
+  { pat = '\<lt>\k\{0,2}\>' },
+  { pat = 'x\|\<lt>a' },
+  { pat = '\(a\|\<lt>b\)' },
+]]

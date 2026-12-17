@@ -1,0 +1,465 @@
+# `p`, `P`, `gp` and `gP`, plain, with a count and at a boundary.
+
+[defaults]
+buffer = """
+one two three four five
+  indented line here
+(punct) foo.bar baz
+
+short
+last line of the buffer
+"""
+
+# ----- characters -----
+[[case]]
+name = 'p of characters'
+cursor = [1, 4]
+keys = 'ywjp'
+
+[[case]]
+name = 'P of characters'
+cursor = [1, 4]
+keys = 'ywjP'
+
+[[case]]
+name = 'gp of characters'
+cursor = [1, 4]
+keys = 'ywjgp'
+
+[[case]]
+name = 'gP of characters'
+cursor = [1, 4]
+keys = 'ywjgP'
+
+[[case]]
+name = '3p of characters'
+cursor = [1, 4]
+keys = 'ywj3p'
+
+[[case]]
+name = '3P of characters'
+cursor = [1, 4]
+keys = 'ywj3P'
+
+[[case]]
+name = '3gp of characters'
+cursor = [1, 4]
+keys = 'yej3gp'
+
+[[case]]
+name = '3gP of characters'
+cursor = [1, 4]
+keys = 'yej3gP'
+
+[[case]]
+name = 'p of characters on the last character'
+cursor = [1, 4]
+keys = 'yw$p'
+
+[[case]]
+name = 'P of characters on the last character'
+cursor = [1, 4]
+keys = 'yw$P'
+
+[[case]]
+name = 'gp of characters on the last character'
+cursor = [1, 4]
+keys = 'yw$gp'
+
+[[case]]
+name = 'gP of characters on the last character'
+cursor = [1, 4]
+keys = 'yw$gP'
+
+[[case]]
+name = 'p of characters in the first column'
+cursor = [1, 4]
+keys = 'ywj0p'
+
+[[case]]
+name = 'P of characters in the first column'
+cursor = [1, 4]
+keys = 'ywj0P'
+
+[[case]]
+name = 'p of characters on an empty line'
+cursor = [1, 4]
+keys = 'yw3jp'
+
+[[case]]
+name = 'P of characters on an empty line'
+cursor = [1, 4]
+keys = 'yw3jP'
+
+[[case]]
+name = 'gp of characters on an empty line'
+cursor = [1, 4]
+keys = 'yw3jgp'
+
+[[case]]
+name = 'gP of characters on an empty line'
+cursor = [1, 4]
+keys = 'yw3jgP'
+
+[[case]]
+name = 'p of characters on an empty buffer'
+buffer = "word\n"
+keys = 'ywddp'
+
+[[case]]
+name = 'p of one character'
+cursor = [1, 4]
+keys = 'ylp'
+
+[[case]]
+name = 'P of one character'
+cursor = [1, 4]
+keys = 'ylP'
+
+[[case]]
+name = 'gp of one character'
+cursor = [1, 4]
+keys = 'ylgp'
+
+[[case]]
+name = 'p of wide characters'
+buffer = "가나다 라마\nabc\n"
+keys = 'ywjp'
+
+[[case]]
+name = 'gp of wide characters'
+buffer = "가나다 라마\nabc\n"
+keys = 'ywjgp'
+
+[[case]]
+name = 'p after a wide character'
+buffer = "ab 가나다\n"
+keys = 'ywwp'
+
+[[case]]
+name = 'P of wide characters at the end of a line'
+buffer = "가나 다라\nabc\n"
+keys = 'yw$P'
+
+# ----- characters over several lines -----
+[[case]]
+name = 'p of two lines of characters'
+cursor = [1, 19]
+keys = 'y2wjp'
+
+[[case]]
+name = 'P of two lines of characters'
+cursor = [1, 19]
+keys = 'y2wjP'
+
+[[case]]
+name = 'gp of two lines of characters'
+cursor = [1, 19]
+keys = 'y2wjgp'
+
+[[case]]
+name = 'gP of two lines of characters'
+cursor = [1, 19]
+keys = 'y2wjgP'
+
+[[case]]
+name = '2p of two lines of characters'
+cursor = [1, 19]
+keys = 'y2wj2p'
+
+[[case]]
+name = '2P of two lines of characters'
+cursor = [1, 19]
+keys = 'y2wj2P'
+
+[[case]]
+name = '2gp of two lines of characters'
+cursor = [1, 19]
+keys = 'y2wj2gp'
+
+[[case]]
+name = 'p of two lines of characters on the last character'
+cursor = [1, 19]
+keys = 'y2w$p'
+
+[[case]]
+name = 'gp of two lines of characters on the last character'
+cursor = [1, 19]
+keys = 'y2w$gp'
+
+[[case]]
+name = 'p of two lines of characters on an empty line'
+cursor = [1, 19]
+keys = 'y2w3jp'
+
+[[case]]
+name = 'gp of two lines of characters on an empty line'
+cursor = [1, 19]
+keys = 'y2w3jgp'
+
+[[case]]
+name = 'p of characters and the end of their line'
+cursor = [3, 8]
+keys = '2Yjp'
+
+[[case]]
+name = 'gp of characters and the end of their line'
+cursor = [3, 8]
+keys = '2Yjgp'
+
+[[case]]
+name = 'P of characters and an empty line'
+cursor = [3, 8]
+keys = '2Ykp'
+
+[[case]]
+name = 'p of two lines of characters at the end of the buffer'
+cursor = [1, 19]
+keys = 'y2w5j$p'
+
+[[case]]
+name = 'gp of two lines of characters at the end of the buffer'
+cursor = [1, 19]
+keys = 'y2w5j$gp'
+
+# ----- lines -----
+[[case]]
+name = 'p of a line'
+cursor = [2, 6]
+keys = 'yyjp'
+
+[[case]]
+name = 'P of a line'
+cursor = [2, 6]
+keys = 'yyjP'
+
+[[case]]
+name = 'gp of a line'
+cursor = [2, 6]
+keys = 'yyjgp'
+
+[[case]]
+name = 'gP of a line'
+cursor = [2, 6]
+keys = 'yyjgP'
+
+[[case]]
+name = '3p of a line'
+cursor = [2, 6]
+keys = 'yyj3p'
+
+[[case]]
+name = '3P of a line'
+cursor = [2, 6]
+keys = 'yyj3P'
+
+[[case]]
+name = '3gp of a line'
+cursor = [2, 6]
+keys = 'yyj3gp'
+
+[[case]]
+name = '3gP of a line'
+cursor = [2, 6]
+keys = 'yyj3gP'
+
+[[case]]
+name = 'p of two lines'
+cursor = [2, 6]
+keys = 'yjjp'
+
+[[case]]
+name = 'P of two lines'
+cursor = [2, 6]
+keys = 'yjjP'
+
+[[case]]
+name = '2p of two lines'
+cursor = [2, 6]
+keys = 'yjj2p'
+
+[[case]]
+name = 'gp of two lines'
+cursor = [2, 6]
+keys = 'yjjgp'
+
+[[case]]
+name = 'gP of two lines'
+cursor = [2, 6]
+keys = 'yjjgP'
+
+[[case]]
+name = 'p of a line on the last line'
+cursor = [2, 6]
+keys = 'yy4jp'
+
+[[case]]
+name = 'gp of a line on the last line'
+cursor = [2, 6]
+keys = 'yy4jgp'
+
+[[case]]
+name = '2gp of a line on the last line'
+cursor = [2, 6]
+keys = 'yy4j2gp'
+
+[[case]]
+name = 'P of a line on the first line'
+cursor = [2, 6]
+keys = 'yykP'
+
+[[case]]
+name = 'gP of a line on the first line'
+cursor = [2, 6]
+keys = 'yykgP'
+
+[[case]]
+name = 'gP of a line on the last line'
+cursor = [2, 6]
+keys = 'yy4jgP'
+
+[[case]]
+name = 'p of a line on an empty line'
+cursor = [2, 6]
+keys = 'yy2jp'
+
+[[case]]
+name = 'P of a line on an empty line'
+cursor = [2, 6]
+keys = 'yy2jP'
+
+[[case]]
+name = 'p of an empty line'
+cursor = [4, 0]
+keys = 'yykp'
+
+[[case]]
+name = 'P of an empty line'
+cursor = [4, 0]
+keys = 'yykP'
+
+[[case]]
+name = 'gp of an empty line'
+cursor = [4, 0]
+keys = 'yykgp'
+
+[[case]]
+name = 'p of lines that end with an empty line'
+cursor = [2, 6]
+keys = 'y2jjp'
+
+[[case]]
+name = 'p of a line on an empty buffer'
+buffer = "word\n"
+keys = 'yyddp'
+
+[[case]]
+name = 'P of a line on an empty buffer'
+buffer = "word\n"
+keys = 'yyddP'
+
+[[case]]
+name = 'p of a line of wide characters'
+buffer = "가나다\nabc\n"
+keys = 'yyjp'
+
+[[case]]
+name = 'p of a deleted line'
+cursor = [2, 6]
+keys = 'ddp'
+
+[[case]]
+name = 'P of a deleted last line'
+cursor = [6, 4]
+keys = 'ddP'
+
+[[case]]
+name = 'p of a line of blanks'
+buffer = "    \nabc\n"
+keys = 'yyjp'
+
+# ----- repeating and undoing a put -----
+[[case]]
+name = 'p then the dot command'
+cursor = [1, 4]
+keys = 'ywjp.'
+
+[[case]]
+name = 'p then the dot command with a count'
+cursor = [1, 4]
+keys = 'ywjp3.'
+
+[[case]]
+name = '3p then the dot command'
+cursor = [1, 4]
+keys = 'ywj3p.'
+
+[[case]]
+name = 'P then the dot command'
+cursor = [1, 4]
+keys = 'ywjP.'
+
+[[case]]
+name = 'gp then the dot command'
+cursor = [1, 4]
+keys = 'ywjgp.'
+
+[[case]]
+name = 'p of a line then the dot command'
+cursor = [2, 6]
+keys = 'yyjp.'
+
+[[case]]
+name = 'gP of a line then the dot command'
+cursor = [2, 6]
+keys = 'yyjgP.'
+
+[[case]]
+name = 'p from a named register then the dot command'
+cursor = [2, 6]
+keys = '"ayywdw"ap.'
+
+[[case]]
+name = 'u after p'
+cursor = [1, 4]
+keys = 'ywjpu'
+
+[[case]]
+name = 'u after P'
+cursor = [1, 4]
+keys = 'ywjPu'
+
+[[case]]
+name = 'u after p of a line'
+cursor = [2, 6]
+keys = 'yyjpu'
+
+[[case]]
+name = 'u after P of a line'
+cursor = [2, 6]
+keys = 'yyjPu'
+
+[[case]]
+name = 'u after gp of a line'
+cursor = [2, 6]
+keys = 'yyjgpu'
+
+[[case]]
+name = 'u after 3p'
+cursor = [1, 4]
+keys = 'ywj3pu'
+
+[[case]]
+name = 'CTRL-R after p'
+cursor = [1, 4]
+keys = 'ywjpu<C-r>'
+
+[[case]]
+name = 'CTRL-R after p of a line'
+cursor = [2, 6]
+keys = 'yyjpu<C-r>'
+
+[[case]]
+name = 'u after p of two lines of characters'
+cursor = [1, 19]
+keys = 'y2wjpu'

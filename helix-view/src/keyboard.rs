@@ -357,6 +357,14 @@ impl From<crossterm::event::ModifierKeyCode> for ModifierKeyCode {
         }
     }
 }
+/// The function key the Undo key is where keys are what a terminal
+/// reports: no terminal reports an Undo key, and none has this function
+/// key.
+const UNDO_FUNCTION_KEY: u8 = 255;
+/// The function key the Help key is, as [`UNDO_FUNCTION_KEY`] is the Undo
+/// key.
+const HELP_FUNCTION_KEY: u8 = 254;
+
 /// Represents a key.
 #[derive(Debug, PartialOrd, Ord, PartialEq, Eq, Clone, Copy, Hash)]
 pub enum KeyCode {
@@ -410,6 +418,12 @@ pub enum KeyCode {
     Pause,
     /// Menu key.
     Menu,
+    /// Undo key, as some keyboards have it. No terminal reports it: it is
+    /// reached through a mapping or a key written in key notation.
+    Undo,
+    /// Help key, as some keyboards have it. Like [`KeyCode::Undo`], it is
+    /// reached through a mapping or a key written in key notation.
+    Help,
     /// KeypadBegin key.
     KeypadBegin,
     /// A media key.
@@ -447,6 +461,8 @@ impl From<KeyCode> for termina::event::KeyCode {
             KeyCode::PrintScreen => CKeyCode::PrintScreen,
             KeyCode::Pause => CKeyCode::Pause,
             KeyCode::Menu => CKeyCode::Menu,
+            KeyCode::Undo => CKeyCode::Function(UNDO_FUNCTION_KEY),
+            KeyCode::Help => CKeyCode::Function(HELP_FUNCTION_KEY),
             KeyCode::KeypadBegin => CKeyCode::KeypadBegin,
             KeyCode::Media(media_key_code) => CKeyCode::Media(media_key_code.into()),
             KeyCode::Modifier(modifier_key_code) => CKeyCode::Modifier(modifier_key_code.into()),
@@ -474,6 +490,8 @@ impl From<termina::event::KeyCode> for KeyCode {
             CKeyCode::BackTab => unreachable!("BackTab should have been handled on KeyEvent level"),
             CKeyCode::Delete => KeyCode::Delete,
             CKeyCode::Insert => KeyCode::Insert,
+            CKeyCode::Function(UNDO_FUNCTION_KEY) => KeyCode::Undo,
+            CKeyCode::Function(HELP_FUNCTION_KEY) => KeyCode::Help,
             CKeyCode::Function(f_number) => KeyCode::F(f_number),
             CKeyCode::Char(character) => KeyCode::Char(character),
             CKeyCode::Null => KeyCode::Null,
@@ -520,6 +538,8 @@ impl From<KeyCode> for crossterm::event::KeyCode {
             KeyCode::PrintScreen => CKeyCode::PrintScreen,
             KeyCode::Pause => CKeyCode::Pause,
             KeyCode::Menu => CKeyCode::Menu,
+            KeyCode::Undo => CKeyCode::F(UNDO_FUNCTION_KEY),
+            KeyCode::Help => CKeyCode::F(HELP_FUNCTION_KEY),
             KeyCode::KeypadBegin => CKeyCode::KeypadBegin,
             KeyCode::Media(media_key_code) => CKeyCode::Media(media_key_code.into()),
             KeyCode::Modifier(modifier_key_code) => CKeyCode::Modifier(modifier_key_code.into()),
@@ -547,6 +567,8 @@ impl From<crossterm::event::KeyCode> for KeyCode {
             CKeyCode::BackTab => unreachable!("BackTab should have been handled on KeyEvent level"),
             CKeyCode::Delete => KeyCode::Delete,
             CKeyCode::Insert => KeyCode::Insert,
+            CKeyCode::F(UNDO_FUNCTION_KEY) => KeyCode::Undo,
+            CKeyCode::F(HELP_FUNCTION_KEY) => KeyCode::Help,
             CKeyCode::F(f_number) => KeyCode::F(f_number),
             CKeyCode::Char(character) => KeyCode::Char(character),
             CKeyCode::Null => KeyCode::Null,

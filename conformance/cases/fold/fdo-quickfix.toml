@@ -1,0 +1,71 @@
+# `foldopen` has the item `quickfix` (`:help 'foldopen'`): the commands that
+# go to an entry of the quickfix list or of a location list open the closed
+# folds at the cursor. Without the item the folds stay closed. The buffer
+# `zza` has matches in its lines 2, 4, 6 and 8; the lines 3 to 5 and 7 to 8
+# are closed folds.
+
+[[product]]
+name = '{fdo}{list}{cmd}'
+keys = ':e zza<CR>ia<CR>b two<CR>c<CR>d two<CR>e<CR>f two<CR>g<CR>h two<Esc>:3,5fold<CR>:7,8fold<CR>gg{fdo}{list}{cmd}'
+axes = [
+  [
+    { fdo = '' },
+    { fdo = ':set fdo-=quickfix<CR>' },
+    { fdo = ':set fdo=quickfix<CR>' },
+    { fdo = ':set fdo=<CR>' },
+    { fdo = ':set fdo=all<CR>' },
+  ],
+  [
+    { list = ':vimgrep /two/ zza<CR>' },
+    { list = ':vimgrep /two/j zza<CR>' },
+  ],
+  [
+    { cmd = '' },
+    { cmd = ':cn<CR>' },
+    { cmd = ':cnext<CR>' },
+    { cmd = ':2cn<CR>' },
+    { cmd = ':3cn<CR>' },
+    { cmd = ':cc<CR>' },
+    { cmd = ':cc 2<CR>' },
+    { cmd = ':cc 4<CR>' },
+    { cmd = ':clast<CR>' },
+    { cmd = ':cfirst<CR>' },
+    { cmd = ':clast<CR>:cp<CR>' },
+    { cmd = ':clast<CR>:cN<CR>' },
+    { cmd = ':clast<CR>zc:cprevious<CR>' },
+    { cmd = ':cn<CR>zc:cc<CR>' },
+    { cmd = ':cn<CR>zcgg:cc<CR>' },
+    { cmd = ':cnfile<CR>' },
+    { cmd = ':cn<CR>zcgg:crewind<CR>:cn<CR>' },
+  ],
+]
+
+[[product]]
+name = '{fdo}{list}{cmd}'
+keys = ':e zza<CR>ia<CR>b two<CR>c<CR>d two<CR>e<CR>f two<CR>g<CR>h two<Esc>:3,5fold<CR>:7,8fold<CR>gg{fdo}{list}{cmd}'
+axes = [
+  [
+    { fdo = '' },
+    { fdo = ':set fdo-=quickfix<CR>' },
+    { fdo = ':set fdo=quickfix<CR>' },
+    { fdo = ':set fdo=<CR>' },
+  ],
+  [
+    { list = ':lvimgrep /two/ zza<CR>' },
+    { list = ':lvimgrep /two/j zza<CR>' },
+  ],
+  [
+    { cmd = '' },
+    { cmd = ':lne<CR>' },
+    { cmd = ':lnext<CR>' },
+    { cmd = ':2lne<CR>' },
+    { cmd = ':ll<CR>' },
+    { cmd = ':ll 2<CR>' },
+    { cmd = ':ll 4<CR>' },
+    { cmd = ':llast<CR>' },
+    { cmd = ':lfirst<CR>' },
+    { cmd = ':llast<CR>:lp<CR>' },
+    { cmd = ':llast<CR>zc:lprevious<CR>' },
+    { cmd = ':lne<CR>zcgg:ll<CR>' },
+  ],
+]

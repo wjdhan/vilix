@@ -1,0 +1,25 @@
+# A `:ldo` in the command of a `:ldo` (item 3 of ticket 99): the one inside
+# goes through its entries, and the one outside goes on from the entry that
+# one ended at. The location list has six entries in three buffers (`zza`: 1 to 3,
+# `zzb`: 4 and 5, `zzc`: 6), files that do not exist. A Golden holds the
+# buffer the command ended in; `:bfirst` and `:b3` after it show what it
+# did in `zza` and `zzb`.
+
+[[product]]
+name = 'location {cmd}{then}'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>:e zzc<CR>ic two<Esc>:lvimgrep /two/g zza zzb zzc<CR>:{cmd}<CR>{then}'
+axes = [
+  [
+    { cmd = 'ldo ldo normal! Ax' },
+    { cmd = 'ldo lfdo normal! Ax' },
+    { cmd = 'lfdo ldo normal! Ax' },
+    { cmd = 'ldo 2,3ldo normal! Ax' },
+    { cmd = 'ldo cdo normal! Ax' },
+    { cmd = 'ldo lnext' },
+  ],
+  [
+    { then = '' },
+    { then = ':bfirst<CR>' },
+    { then = ':b3<CR>' },
+  ],
+]

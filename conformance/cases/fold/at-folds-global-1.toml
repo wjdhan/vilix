@@ -1,0 +1,547 @@
+# `:g` and `:v` at closed folds, and an undo and a redo of them.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = 'A: :g/e/t.<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/e/t.<CR>u<C-r>'
+
+[[case]]
+name = 'A: :g/e/normal yyp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/e/normal yyp<CR>'
+
+[[case]]
+name = 'A: :g/x\|y/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/x\|y/normal yyp<CR>u'
+
+[[case]]
+name = 'A: :g/x\|y/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/x\|y/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'A: :g/x\|y/m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/x\|y/m$<CR>u'
+
+[[case]]
+name = 'A: :g/^  /m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/^  /m0<CR>u'
+
+[[case]]
+name = 'A: :g/^  /m0<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/^  /m0<CR>u<C-r>'
+
+[[case]]
+name = 'A: :g/^  /m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/^  /m$<CR>'
+
+[[case]]
+name = 'A: :g/^  /m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/^  /m$<CR>u'
+
+[[case]]
+name = 'A: :g/^  /m$<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/^  /m$<CR>u<C-r>'
+
+[[case]]
+name = 'A: :g/n/m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/n/m0<CR>u'
+
+[[case]]
+name = 'A: :g/n/m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/n/m$<CR>u'
+
+[[case]]
+name = 'A: :v/e/d<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:v/e/d<CR>u<C-r>'
+
+[[case]]
+name = 'A: :v/e/m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:v/e/m0<CR>u'
+
+[[case]]
+name = 'A: :v/e/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:v/e/normal yyp<CR>u'
+
+[[case]]
+name = 'A: :v/e/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:v/e/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'A: :v/e/m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:v/e/m$<CR>u'
+
+[[case]]
+name = 'A: :v/x\|y/m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:v/x\|y/m0<CR>u'
+
+[[case]]
+name = 'A: :v/x\|y/m0<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:v/x\|y/m0<CR>u<C-r>'
+
+[[case]]
+name = 'A: :v/^  /t.<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:v/^  /t.<CR>u<C-r>'
+
+[[case]]
+name = 'A: :v/n/t.<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:v/n/t.<CR>u<C-r>'
+
+[[case]]
+name = 'A: :v/n/m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:v/n/m$<CR>'
+
+[[case]]
+name = 'A: :v/n/m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:v/n/m$<CR>u'
+
+[[case]]
+name = 'A: :v/n/m$<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:v/n/m$<CR>u<C-r>'
+
+[[case]]
+name = 'A: :2,8g/e/t.<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8g/e/t.<CR>u<C-r>'
+
+[[case]]
+name = 'A: :2,8g/x\|y/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8g/x\|y/normal yyp<CR>u'
+
+[[case]]
+name = 'A: :2,8g/x\|y/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8g/x\|y/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'A: :2,8g/x\|y/m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8g/x\|y/m$<CR>u'
+
+[[case]]
+name = 'A: :2,8g/^  /m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8g/^  /m0<CR>u'
+
+[[case]]
+name = 'A: :2,8g/^  /m0<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8g/^  /m0<CR>u<C-r>'
+
+[[case]]
+name = 'A: :2,8g/^  /m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8g/^  /m$<CR>'
+
+[[case]]
+name = 'A: :2,8g/^  /m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8g/^  /m$<CR>u'
+
+[[case]]
+name = 'A: :2,8g/^  /m$<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8g/^  /m$<CR>u<C-r>'
+
+[[case]]
+name = 'A: :2,8g/n/m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8g/n/m0<CR>u'
+
+[[case]]
+name = 'A: :2,8g/n/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8g/n/normal yyp<CR>u'
+
+[[case]]
+name = 'A: :2,8g/n/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8g/n/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'A: :2,8v/e/d<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8v/e/d<CR>u<C-r>'
+
+[[case]]
+name = 'A: :2,8v/e/m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8v/e/m0<CR>u'
+
+[[case]]
+name = 'A: :2,8v/e/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8v/e/normal yyp<CR>u'
+
+[[case]]
+name = 'A: :2,8v/e/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8v/e/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'A: :2,8v/e/m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8v/e/m$<CR>u'
+
+[[case]]
+name = 'A: :2,8v/x\|y/m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8v/x\|y/m0<CR>u'
+
+[[case]]
+name = 'A: :2,8v/x\|y/m0<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8v/x\|y/m0<CR>u<C-r>'
+
+[[case]]
+name = 'A: :2,8v/^  /normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8v/^  /normal yyp<CR>u'
+
+[[case]]
+name = 'A: :2,8v/^  /normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,8v/^  /normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'B: :g/e/t.<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:g/e/t.<CR>u<C-r>'
+
+[[case]]
+name = 'B: :g/x\|y/normal yyp<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:g/x\|y/normal yyp<CR>u'
+
+[[case]]
+name = 'B: :g/x\|y/normal yyp<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:g/x\|y/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'B: :g/^  /m0<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:g/^  /m0<CR>u'
+
+[[case]]
+name = 'B: :g/^  /m0<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:g/^  /m0<CR>u<C-r>'
+
+[[case]]
+name = 'B: :g/^  /t.<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:g/^  /t.<CR>u<C-r>'
+
+[[case]]
+name = 'B: :g/^  /normal yyp<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:g/^  /normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'B: :g/n/m0<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:g/n/m0<CR>u'
+
+[[case]]
+name = 'B: :g/n/t.<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:g/n/t.<CR>u<C-r>'
+
+[[case]]
+name = 'B: :g/n/normal yyp<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:g/n/normal yyp<CR>'
+
+[[case]]
+name = 'B: :g/n/m$<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:g/n/m$<CR>u'
+
+[[case]]
+name = 'B: :v/e/normal yyp<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:v/e/normal yyp<CR>u'
+
+[[case]]
+name = 'B: :v/e/normal yyp<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:v/e/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'B: :v/x\|y/m0<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:v/x\|y/m0<CR>u'
+
+[[case]]
+name = 'B: :v/x\|y/m0<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:v/x\|y/m0<CR>u<C-r>'
+
+[[case]]
+name = 'B: :v/x\|y/t.<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:v/x\|y/t.<CR>u<C-r>'
+
+[[case]]
+name = 'B: :v/x\|y/normal yyp<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:v/x\|y/normal yyp<CR>'
+
+[[case]]
+name = 'B: :v/n/t.<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:v/n/t.<CR>u<C-r>'
+
+[[case]]
+name = 'B: :v/n/normal yyp<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:v/n/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'B: :2,8g/e/t.<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8g/e/t.<CR>u<C-r>'
+
+[[case]]
+name = 'B: :2,8g/e/normal yyp<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8g/e/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'B: :2,8g/x\|y/normal yyp<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8g/x\|y/normal yyp<CR>u'
+
+[[case]]
+name = 'B: :2,8g/x\|y/normal yyp<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8g/x\|y/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'B: :2,8g/^  /m0<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8g/^  /m0<CR>u'
+
+[[case]]
+name = 'B: :2,8g/^  /m0<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8g/^  /m0<CR>u<C-r>'
+
+[[case]]
+name = 'B: :2,8g/^  /t.<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8g/^  /t.<CR>u<C-r>'
+
+[[case]]
+name = 'B: :2,8g/^  /normal yyp<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8g/^  /normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'B: :2,8g/n/m0<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8g/n/m0<CR>u'
+
+[[case]]
+name = 'B: :2,8g/n/normal yyp<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8g/n/normal yyp<CR>u'
+
+[[case]]
+name = 'B: :2,8g/n/normal yyp<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8g/n/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'B: :2,8v/e/normal yyp<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8v/e/normal yyp<CR>u'
+
+[[case]]
+name = 'B: :2,8v/e/normal yyp<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8v/e/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'B: :2,8v/x\|y/m0<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8v/x\|y/m0<CR>u'
+
+[[case]]
+name = 'B: :2,8v/x\|y/m0<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8v/x\|y/m0<CR>u<C-r>'
+
+[[case]]
+name = 'B: :2,8v/x\|y/t.<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8v/x\|y/t.<CR>u<C-r>'
+
+[[case]]
+name = 'B: :2,8v/x\|y/normal yyp<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8v/x\|y/normal yyp<CR>'
+
+[[case]]
+name = 'B: :2,8v/x\|y/normal yyp<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8v/x\|y/normal yyp<CR>u'
+
+[[case]]
+name = 'B: :2,8v/x\|y/normal yyp<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8v/x\|y/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'B: :2,8v/^  /normal yyp<CR>u'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8v/^  /normal yyp<CR>u'
+
+[[case]]
+name = 'B: :2,8v/^  /normal yyp<CR>u<C-r>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,8v/^  /normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'C: :g/e/t.<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:g/e/t.<CR>u<C-r>'
+
+[[case]]
+name = 'C: :g/x\|y/m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:g/x\|y/m0<CR>u'
+
+[[case]]
+name = 'C: :g/x\|y/m0<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:g/x\|y/m0<CR>u<C-r>'
+
+[[case]]
+name = 'C: :g/x\|y/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:g/x\|y/normal yyp<CR>u'
+
+[[case]]
+name = 'C: :g/x\|y/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:g/x\|y/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'C: :g/x\|y/m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:g/x\|y/m$<CR>u'
+
+[[case]]
+name = 'C: :g/^  /normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:g/^  /normal yyp<CR>u'
+
+[[case]]
+name = 'C: :g/^  /normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:g/^  /normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'C: :g/n/m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:g/n/m0<CR>u'
+
+[[case]]
+name = 'C: :g/n/m0<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:g/n/m0<CR>u<C-r>'
+
+[[case]]
+name = 'C: :g/n/t.<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:g/n/t.<CR>u<C-r>'
+
+[[case]]
+name = 'C: :g/n/m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:g/n/m$<CR>u'
+
+[[case]]
+name = 'C: :g/n/m$<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:g/n/m$<CR>u<C-r>'
+
+[[case]]
+name = 'C: :v/e/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:v/e/normal yyp<CR>u'
+
+[[case]]
+name = 'C: :v/e/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:v/e/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'C: :v/e/m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:v/e/m$<CR>u'
+
+[[case]]
+name = 'C: :v/x\|y/t.<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:v/x\|y/t.<CR>u<C-r>'
+
+[[case]]
+name = 'C: :v/^  /normal J<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:v/^  /normal J<CR>u<C-r>'
+
+[[case]]
+name = 'C: :v/^  /m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:v/^  /m0<CR>u'
+
+[[case]]
+name = 'C: :v/^  /m0<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:v/^  /m0<CR>u<C-r>'
+
+[[case]]
+name = 'C: :v/^  /t.<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:v/^  /t.<CR>u<C-r>'
+
+[[case]]
+name = 'C: :v/^  /j<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:v/^  /j<CR>u<C-r>'
+
+[[case]]
+name = 'C: :v/n/t.<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:v/n/t.<CR>u<C-r>'
+
+[[case]]
+name = 'C: :v/n/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:v/n/normal yyp<CR>u'
+
+[[case]]
+name = 'C: :v/n/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:v/n/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'C: :2,8g/e/t.<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/e/t.<CR>u<C-r>'
+
+[[case]]
+name = 'C: :2,8g/e/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/e/normal yyp<CR>u'
+
+[[case]]
+name = 'C: :2,8g/e/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/e/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'C: :2,8g/x\|y/m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/x\|y/m0<CR>u'
+
+[[case]]
+name = 'C: :2,8g/x\|y/m0<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/x\|y/m0<CR>u<C-r>'
+
+[[case]]
+name = 'C: :2,8g/x\|y/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/x\|y/normal yyp<CR>u'
+
+[[case]]
+name = 'C: :2,8g/x\|y/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/x\|y/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'C: :2,8g/x\|y/m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/x\|y/m$<CR>u'
+
+[[case]]
+name = 'C: :2,8g/^  /normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/^  /normal yyp<CR>u'
+
+[[case]]
+name = 'C: :2,8g/^  /normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/^  /normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'C: :2,8g/n/m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/n/m0<CR>u'
+
+[[case]]
+name = 'C: :2,8g/n/m0<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/n/m0<CR>u<C-r>'
+
+[[case]]
+name = 'C: :2,8g/n/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/n/normal yyp<CR>u'
+
+[[case]]
+name = 'C: :2,8g/n/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/n/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'C: :2,8g/n/m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/n/m$<CR>u'
+
+[[case]]
+name = 'C: :2,8g/n/m$<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8g/n/m$<CR>u<C-r>'
+
+[[case]]
+name = 'C: :2,8v/e/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8v/e/normal yyp<CR>u'
+
+[[case]]
+name = 'C: :2,8v/e/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8v/e/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'C: :2,8v/e/m$<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8v/e/m$<CR>u'
+
+[[case]]
+name = 'C: :2,8v/x\|y/normal yyp<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8v/x\|y/normal yyp<CR>u'
+
+[[case]]
+name = 'C: :2,8v/x\|y/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8v/x\|y/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'C: :2,8v/^  /d<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8v/^  /d<CR>u<C-r>'
+
+[[case]]
+name = 'C: :2,8v/^  /m0<CR>u'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,8v/^  /m0<CR>u'

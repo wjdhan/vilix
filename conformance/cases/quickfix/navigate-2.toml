@@ -1,0 +1,58 @@
+# Going through the quickfix list: `:cc`, `:cnext`, `:cprevious`, `:cNext`,
+# `:cfirst`, `:crewind`, `:clast`, `:cnfile`, `:cpfile` and `:cNfile`, plain,
+# with a count and at the ends of the list, from the last entry and from the fourth. The list has six
+# entries in three buffers (`zza`: 1 to 3, `zzb`: 4 and 5, `zzc`: 6); the
+# text and the cursor of a Golden say which entry the command went to. The
+# messages (`E553`, `E42`) are in the Hand-written tests of
+# `helix-term/tests/test/vim/quickfix.rs`.
+
+[[product]]
+name = '{at}:{cmd}'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>:e zzc<CR>ic two<Esc>:vimgrep /two/g zza zzb zzc<CR>{at}:{cmd}<CR>'
+axes = [
+  [
+    { at = ':clast<CR>' },
+    { at = ':cc 4<CR>' },
+  ],
+  [
+    { cmd = 'cc' },
+    { cmd = 'cc 2' },
+    { cmd = '2cc' },
+    { cmd = 'cc 9' },
+    { cmd = 'cc!' },
+    { cmd = 'cc 0' },
+    { cmd = 'cn' },
+    { cmd = 'cnext' },
+    { cmd = '2cn' },
+    { cmd = 'cn 2' },
+    { cmd = '9cn' },
+    { cmd = 'cn!' },
+    { cmd = 'cp' },
+    { cmd = 'cprevious' },
+    { cmd = 'cN' },
+    { cmd = 'cNext' },
+    { cmd = '2cp' },
+    { cmd = 'cp 2' },
+    { cmd = '9cp' },
+    { cmd = 'cfirst' },
+    { cmd = 'cfir 3' },
+    { cmd = 'crewind' },
+    { cmd = 'cr' },
+    { cmd = '2cr' },
+    { cmd = 'clast' },
+    { cmd = 'cla 2' },
+    { cmd = '5cla' },
+    { cmd = 'cnfile' },
+    { cmd = 'cnf' },
+    { cmd = '2cnf' },
+    { cmd = 'cnf 2' },
+    { cmd = '9cnf' },
+    { cmd = 'cnf!' },
+    { cmd = 'cpfile' },
+    { cmd = 'cpf' },
+    { cmd = 'cNfile' },
+    { cmd = 'cNf' },
+    { cmd = '2cpf' },
+    { cmd = '9cpf' },
+  ],
+]

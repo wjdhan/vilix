@@ -1,0 +1,35 @@
+# The entries of a quickfix list after the text above them changed: a line
+# put in above an entry moves it down, a line taken out above it moves it
+# up, an entry whose own line is taken out stays at its number, and an
+# entry in a line that `:move` moves goes with the line. The list has three
+# entries, in lines 2, 3 and 5 of a buffer of six lines; the first line of
+# the buffer is never changed.
+
+[[product]]
+name = '{edit} then {then}'
+keys = ':e zza<CR>itop<CR>one two<CR>three two two<CR>four<CR>five two<CR>six<Esc>gg:vimgrep /two/ %<CR>{edit}{then}'
+axes = [
+  [
+    { edit = '2GOnew<Esc>' },
+    { edit = '2Gonew<Esc>' },
+    { edit = '2Gdd' },
+    { edit = '3Gdd' },
+    { edit = '4Gdd' },
+    { edit = 'Gdd' },
+    { edit = '5Gdd' },
+    { edit = '2GJ' },
+    { edit = '3GJ' },
+    { edit = 'ggJ' },
+    { edit = '2GyyP' },
+    { edit = '2Gyyp' },
+    { edit = '2GyyGp' },
+    { edit = '2GOnew<Esc>u' },
+    { edit = '2Gddu' },
+  ],
+  [
+    { then = ':cc<CR>' },
+    { then = ':cn<CR>' },
+    { then = ':clast<CR>' },
+    { then = ':copen<CR>' },
+  ],
+]

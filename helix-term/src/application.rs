@@ -25,14 +25,12 @@ use crate::{
     config::Config,
     handlers,
     job::Jobs,
-    keymap::Keymaps,
     ui::{self, overlay::overlaid},
 };
 
 use log::{debug, error, info, warn};
 use std::{
     io::{stdin, IsTerminal},
-    path::Path,
     sync::Arc,
 };
 
@@ -68,6 +66,8 @@ type TerminalEvent = crossterm::event::Event;
 type Terminal = tui::terminal::Terminal<TerminalBackend>;
 
 pub struct Application {
+    /// The file that holds what survives a restart, if this run has one.
+    state_file: Option<crate::vim::persist::StateFile>,
     compositor: Compositor,
     terminal: Terminal,
     pub editor: Editor,
@@ -79,15 +79,59 @@ pub struct Application {
     lsp_progress: LspProgressMap,
 
     theme_mode: Option<theme::Mode>,
+
+    /// The owner of the event hooks this application registered: they are
+    /// taken out when it closes.
+    hooks: helix_event::HookOwner,
+
+    /// The terminal event that was already there when the one before it
+    /// was handled: a key typed ahead.
+    ahead: Option<std::io::Result<TerminalEvent>>,
+}
+
+/// The next terminal event: the one read ahead, or else the next of the
+/// stream.
+async fn next_input<S>(
+    ahead: &mut Option<std::io::Result<TerminalEvent>>,
+    input_stream: &mut S,
+) -> Option<std::io::Result<TerminalEvent>>
+where
+    S: Stream<Item = std::io::Result<TerminalEvent>> + Unpin,
+{
+    use futures_util::StreamExt;
+    match ahead.take() {
+        Some(event) => Some(event),
+        None => input_stream.next().await,
+    }
+}
+
+/// Ends when the wait for the rest of a mapping is over; never, if none
+/// is waited for.
+async fn typeahead_timeout(deadline: Option<std::time::Instant>) {
+    match deadline {
+        Some(deadline) => tokio::time::sleep_until(deadline.into()).await,
+        None => std::future::pending().await,
+    }
 }
 
 #[cfg(feature = "integration")]
 fn setup_integration_logging() {
-    let level = std::env::var("HELIX_LOG_LEVEL")
+    let level = std::env::var("VILIX_LOG_LEVEL")
         .map(|lvl| lvl.parse().unwrap())
         .unwrap_or(log::LevelFilter::Info);
 
     crate::logging::init_stdout(level);
+}
+
+/// The data directory of a run that was given none: the one of the
+/// platform. An application of the integration tests has none, so that no
+/// test reads or writes the state of the user who runs it.
+fn default_data_directory() -> Option<std::path::PathBuf> {
+    if cfg!(feature = "integration") {
+        None
+    } else {
+        Some(helix_loader::data_dir())
+    }
 }
 
 impl Application {
@@ -95,6 +139,18 @@ impl Application {
         args: Args,
         config: Config,
         lang_loader: syntax::Loader,
+        workspace_trust: helix_loader::workspace_trust::WorkspaceTrust,
+    ) -> Result<Self, Error> {
+        Self::with_loader(args, config, Arc::new(lang_loader), workspace_trust)
+    }
+
+    /// As [`Application::new`], with a language loader that other
+    /// applications of the process may hold too: building one reads the
+    /// configuration of every language.
+    pub fn with_loader(
+        args: Args,
+        config: Config,
+        lang_loader: Arc<syntax::Loader>,
         workspace_trust: helix_loader::workspace_trust::WorkspaceTrust,
     ) -> Result<Self, Error> {
         #[cfg(feature = "integration")]
@@ -120,11 +176,12 @@ impl Application {
         let area = terminal.size();
         let mut compositor = Compositor::new(area);
         let config = Arc::new(ArcSwap::from_pointee(config));
+        let hooks = helix_event::own_hooks();
         let handlers = handlers::setup(config.clone());
         let mut editor = Editor::new(
             area,
             Arc::new(theme_loader),
-            Arc::new(ArcSwap::from_pointee(lang_loader)),
+            Arc::new(ArcSwap::new(lang_loader)),
             Arc::new(Map::new(Arc::clone(&config), |config: &Config| {
                 &config.editor
             })),
@@ -133,20 +190,23 @@ impl Application {
         );
         Self::load_configured_theme(&mut editor, &config.load(), &mut terminal, theme_mode);
 
-        let keys = Box::new(Map::new(Arc::clone(&config), |config: &Config| {
-            &config.keys
-        }));
-        let editor_view = Box::new(ui::EditorView::new(Keymaps::new(keys)));
+        let editor_view = Box::new(ui::EditorView::default());
         compositor.push(editor_view);
 
         let jobs = Jobs::new();
+        let data_directory = args.data_directory.clone().or_else(default_data_directory);
 
         if args.load_tutor {
-            let path = helix_loader::runtime_file(Path::new("tutor"));
-            editor.open(&path, Action::VerticalSplit)?;
-            // Unset path to prevent accidentally saving to the original tutor file.
-            doc_mut!(editor).set_path(None);
+            // the lesson alone: files named besides are not opened
+            crate::vim::tutor::open(&mut editor, Action::VerticalSplit).map_err(Error::msg)?;
         } else if !args.files.is_empty() {
+            // the files named on the command line are the argument list
+            editor.ex.args = args
+                .files
+                .iter()
+                .filter(|(path, _)| !path.is_dir())
+                .map(|(path, _)| helix_stdx::path::canonicalize(path))
+                .collect();
             let mut files_it = args.files.into_iter().peekable();
 
             // If the first file is a directory, skip it and open a picker
@@ -158,6 +218,14 @@ impl Application {
             // If there are any more files specified, open them
             if files_it.peek().is_some() {
                 let mut nr_of_files = 0;
+                // The files of `--vsplit` and `--hsplit` are laid out in
+                // the order they were given, left to right and top to
+                // bottom, whatever `splitright` and `splitbelow` say.
+                let sizing = editor.tree.sizing();
+                let mut in_order = sizing;
+                in_order.splitright = true;
+                in_order.splitbelow = true;
+                editor.tree.set_sizing(in_order, None);
                 for (file, pos) in files_it {
                     nr_of_files += 1;
                     if file.is_dir() {
@@ -206,6 +274,7 @@ impl Application {
                         doc.set_selection(view_id, selection);
                     }
                 }
+                editor.tree.set_sizing(sizing, None);
 
                 // if all files were invalid, replace with empty buffer
                 if nr_of_files == 0 {
@@ -244,15 +313,22 @@ impl Application {
         ])
         .context("build signal handler")?;
 
+        // last, so that its message is not written over
+        let state_file =
+            data_directory.map(|dir| crate::vim::persist::StateFile::load(&dir, &mut editor));
+
         let app = Self {
+            state_file,
             compositor,
             terminal,
             editor,
             config,
             signals,
+            ahead: None,
             jobs,
             lsp_progress: LspProgressMap::new(),
             theme_mode,
+            hooks,
         };
 
         Ok(app)
@@ -304,6 +380,37 @@ impl Application {
         }
     }
 
+    /// Whether input currently goes to a `:`, `/`, or `?` command line
+    /// rather than the editor's underlying buffer mode.
+    #[cfg(feature = "integration")]
+    pub fn command_line_active(&mut self) -> bool {
+        self.compositor
+            .find::<ui::Prompt>()
+            .is_some_and(|p| p.is_command_line())
+    }
+
+    /// The lines of text on the screen of the test backend, as last rendered.
+    #[cfg(feature = "integration")]
+    pub fn screen(&self) -> Vec<String> {
+        let buffer = self.terminal.backend().buffer();
+        let width = usize::from(buffer.area.width).max(1);
+        buffer
+            .content
+            .chunks(width)
+            .map(|row| row.iter().map(|cell| cell.symbol.as_str()).collect())
+            .collect()
+    }
+
+    /// The rendered style of one cell in the integration backend.
+    #[cfg(feature = "integration")]
+    pub fn screen_style(&self, x: u16, y: u16) -> Option<helix_view::graphics::Style> {
+        self.terminal
+            .backend()
+            .buffer()
+            .get(x, y)
+            .map(|cell| cell.style())
+    }
+
     pub async fn event_loop_until_idle<S>(&mut self, input_stream: &mut S) -> bool
     where
         S: Stream<Item = std::io::Result<TerminalEvent>> + Unpin,
@@ -323,8 +430,29 @@ impl Application {
                         return false;
                     };
                 }
-                Some(event) = input_stream.next() => {
+                Some(event) = next_input(&mut self.ahead, input_stream) => {
+                    // the editor knows whether a key is typed ahead, as
+                    // `foldopen=all` asks
+                    // A pending terminal read arms its reader thread with this
+                    // poll's waker. Poll once with the event loop's real waker.
+                    self.ahead = match futures_util::poll!(input_stream.next()) {
+                        std::task::Poll::Ready(event) => event,
+                        std::task::Poll::Pending => None,
+                    };
+                    self.editor.typed_ahead = matches!(self.ahead, Some(Ok(TerminalEvent::Key(_))));
                     self.handle_terminal_events(event).await;
+                }
+                () = typeahead_timeout(self.compositor.typeahead_deadline()) => {
+                    // keys that began a mapping waited `timeoutlen` in vain
+                    let mut cx = crate::compositor::Context {
+                        editor: &mut self.editor,
+                        jobs: &mut self.jobs,
+                        scroll: None,
+                    };
+                    self.compositor.typeahead_timed_out(&mut cx);
+                    if !self.editor.should_close() {
+                        self.render().await;
+                    }
                 }
                 Some(callback) = self.jobs.callbacks.recv() => {
                     if let Some(job) = self.jobs.handle_callback(&mut self.editor, &mut self.compositor, Ok(Some(callback))) {
@@ -358,7 +486,11 @@ impl Application {
                         // set in `handle_document_write`) can run before the `DocumentSavedEvent` is processed. Slow file I/O on Windows
                         // (atomic_save's rename/fsync dance over the still-open temp file) makes this race observable.
                         // Errors produce an event too, so it cannot hang.
-                        if _idle_handled && self.editor.write_count == 0 {
+                        // Keys that wait `timeoutlen` for the rest of a mapping are not done either.
+                        if _idle_handled
+                            && self.editor.write_count == 0
+                            && self.compositor.typeahead_deadline().is_none()
+                        {
                             return true;
                         }
                     }
@@ -407,7 +539,7 @@ impl Application {
         self.editor.refresh_config(&old_editor_config);
 
         // reset view position in case softwrap was enabled/disabled
-        let scrolloff = self.editor.config().scrolloff;
+        let scrolloff = self.editor.options.scrolloff();
         for (view, _) in self.editor.tree.views() {
             let doc = doc_mut!(self.editor, &view.doc);
             view.ensure_cursor_in_view(doc, scrolloff);
@@ -710,6 +842,11 @@ impl Application {
         let should_redraw = match event.unwrap() {
             #[cfg(not(windows))]
             termina::Event::WindowResized(termina::WindowSize { rows, cols, .. }) => {
+                // The test backend has no terminal to ask for its size: it
+                // takes the size of the event, so that a test can pin it.
+                #[cfg(feature = "integration")]
+                self.terminal.backend_mut().resize(cols, rows);
+
                 self.terminal
                     .resize(Rect::new(0, 0, cols, rows))
                     .expect("Unable to resize terminal");
@@ -747,6 +884,9 @@ impl Application {
             }
             #[cfg(windows)]
             TerminalEvent::Resize(width, height) => {
+                #[cfg(feature = "integration")]
+                self.terminal.backend_mut().resize(width, height);
+
                 self.terminal
                     .resize(Rect::new(0, 0, width, height))
                     .expect("Unable to resize terminal");
@@ -1365,6 +1505,14 @@ impl Application {
         }
 
         self.editor.close_language_servers(None).await;
+
+        // once: a second close finds nothing to write
+        if let Some(state_file) = self.state_file.take() {
+            state_file.save(&self.editor);
+        }
+
+        // nothing of this application is to be called for an event any more
+        helix_event::remove_hooks(self.hooks);
 
         errs
     }

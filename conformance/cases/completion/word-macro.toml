@@ -1,0 +1,60 @@
+# The searches of the word under the cursor inside a macro (ticket 98; the
+# cases ticket 62 wrote and left out because `q` recorded nothing yet). A
+# search that has only an error message for an answer ends the macro, as any
+# command that fails does: the `x` recorded after it is not typed again, and
+# a count of the macro is given up. While the macro is recorded the keys are
+# typed by hand, where nothing is given up.
+
+[defaults]
+buffer = """
+// foo in comment
+  int foo = 1;
+bar foo baz
+#define foo 3
+foobar foo_x
+   foo(bar)
+/* foo */
+last Foo
+end foo
+"""
+cursor = [3, 5]
+
+# recorded where the search finds its line, run where it does and where it
+# does not
+[[product]]
+name = 'q {search}x q, {move}{run}'
+keys = 'qq{search}xq{move}{run}'
+axes = [
+  [
+    { search = '[i' }, { search = ']i' }, { search = '[I' }, { search = ']I' },
+    { search = '[<Tab>' }, { search = ']<Tab>' }, { search = '<C-w>i' },
+    { search = '[<C-d>' }, { search = ']<C-d>' },
+    { search = '2[i' }, { search = '2]<Tab>' }, { search = 'd[i' }, { search = 'd]<Tab>' }, { search = 'v]id' },
+  ],
+  [
+    { move = '' },
+    { move = 'G$' },
+    { move = '6G$' },
+    { move = '3G$' },
+    { move = 'gg3l' },
+  ],
+  [{ run = '@q' }, { run = '2@q' }, { run = '@q@@' }, { run = ':normal @q<CR>' }],
+]
+
+# recorded where the search has only a message, and run there again
+[[product]]
+name = 'q {search}x q at {where}, {run}'
+keys = '{at}qq{search}xq{run}'
+axes = [
+  [
+    { search = '[i' }, { search = ']i' }, { search = '[I' }, { search = ']I' },
+    { search = '[<Tab>' }, { search = ']<Tab>' }, { search = '<C-w>i' }, { search = '[<C-d>' },
+    { search = '9[i' }, { search = '3[i' }, { search = '9[I' }, { search = 'd9[i' }, { search = 'd[<Tab>' },
+  ],
+  [
+    { where = 'the last line', at = 'G$' },
+    { where = 'the end of a line', at = '6G$' },
+    { where = 'a word that is nowhere else', at = '3G$' },
+  ],
+  [{ run = '@q' }, { run = '3@q' }],
+]

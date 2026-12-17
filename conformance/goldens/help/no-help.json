@@ -1,0 +1,15 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"F1 in Visual mode","input":"5cd07f6ed7e32b0d","text":"one two three\nfour five six\n","cursor":[1,5],"mode":"visual"},
+    {"name":"Help in Visual mode","input":"0c0d17412359e78f","text":"one two three\nfour five six\n","cursor":[1,5],"mode":"visual"},
+    {"name":"F1 in linewise Visual mode","input":"731328708b17b8bb","text":"one two three\nfour five six\n","cursor":[2,4],"mode":"visual-line"},
+    {"name":"Help in linewise Visual mode","input":"7ece73c41d142509","text":"one two three\nfour five six\n","cursor":[2,4],"mode":"visual-line"},
+    {"name":"F1 in blockwise Visual mode","input":"b10f3a359e914493","text":"one two three\nfour five six\n","cursor":[2,5],"mode":"visual-block"},
+    {"name":"Help in blockwise Visual mode","input":"f46fa057fe6208c1","text":"one two three\nfour five six\n","cursor":[2,5],"mode":"visual-block"},
+    {"name":"F1 in Visual mode, then an Operator","input":"16ff2f763109e20d","text":"one o three\nfour five six\n","cursor":[1,4],"registers":{"\"":{"text":"tw","type":"charwise"},"-":{"text":"tw","type":"charwise"}},"marks":{".":[1,4],"<":[1,4],">":[1,5],"[":[1,4],"]":[1,4]}},
+    {"name":"F1 after an Operator","input":"12f55660ff337cc6","text":"one two three\nfour five six\n","cursor":[1,8]},
+    {"name":"Help after an Operator","input":"4ccdba4fcade74b0","text":"one two three\nfour five six\n","cursor":[1,8]},
+    {"name":"F1 after an Operator and a count","input":"9593fe27fcead169","text":"one wo three\nfour five six\n","cursor":[1,4],"registers":{"\"":{"text":"t","type":"charwise"},"-":{"text":"t","type":"charwise"}},"marks":{".":[1,4],"[":[1,4],"]":[1,4]}}
+  ]
+}

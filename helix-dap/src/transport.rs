@@ -196,7 +196,16 @@ impl Transport {
                 self.id, res.message, res.body, res.request_seq, res.command
             );
 
-            Err(Error::Other(anyhow::format_err!("{:?}", res.body)))
+            // What the adapter says of the failure: the text meant for the
+            // user if it gives one, else the short message of the response.
+            let detail = res
+                .body
+                .as_ref()
+                .and_then(|body| body.get("error")?.get("format")?.as_str());
+            let message = detail
+                .or(res.message.as_deref())
+                .unwrap_or("DAP request failed");
+            Err(Error::Other(anyhow::format_err!("{message}")))
         }
     }
 

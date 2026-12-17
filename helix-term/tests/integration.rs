@@ -3,7 +3,7 @@ mod test {
     mod helpers;
 
     use helix_core::{syntax::config::AutoPairConfig, Selection};
-    use helix_term::config::Config;
+    use helix_term::{application::Application, config::Config};
 
     use indoc::indoc;
 
@@ -11,7 +11,7 @@ mod test {
 
     #[tokio::test(flavor = "multi_thread")]
     async fn hello_world() -> anyhow::Result<()> {
-        test(("#[\n|]#", "ihello world<esc>", "hello world#[|\n]#")).await?;
+        test(("#[\n|]#", "ihello world<esc>", "hello worl#[d|]#")).await?;
         Ok(())
     }
 
@@ -19,6 +19,7 @@ mod test {
     mod command_line;
     mod commands;
     mod completion;
-    mod movement;
+    mod conformance;
     mod splits;
+    mod vim;
 }

@@ -1,0 +1,30 @@
+# `I`, `A` and `c` insert on every line of the block.
+
+[defaults]
+buffer = "abcdefgh\nijklmnop\nqr\nstuvwxyz\n\nABCDEFGH\n"
+
+[[product]]
+name = '{select}{op}'
+keys = '{select}{op}'
+axes = [
+  [{ select = 'l<C-v>jl' }, { select = 'l<C-v>3jll' }, { select = '<C-v>5j$' }, { select = '4l<C-v>5jl' }, { select = 'G<C-v>' }, { select = '3j3l<C-v>3k' }, { select = 'jjl<C-v>j3l' }, { select = '4j<C-v>j3l' }, { select = 'jj$<C-v>kkh' }],
+  [{ op = 'IX<Esc>' }, { op = 'AX<Esc>' }, { op = 'cX<Esc>' }, { op = 'I<Esc>' }, { op = 'A<Esc>' }, { op = 'c<Esc>' }, { op = 'Ax y<Esc>' }, { op = 'CX<Esc>' }, { op = 'I한<Esc>' }, { op = '3IX<Esc>' }, { op = '2AX<Esc>' }],
+]
+
+# more than text in the insert, and what follows it
+[[product]]
+name = 'keys {select}{op}'
+keys = '{select}{op}'
+axes = [
+  [{ select = 'l<C-v>jl' }, { select = '4l<C-v>5jl' }],
+  [{ op = 'IX<Esc>u' }, { op = 'AX<Esc>u' }, { op = 'cX<Esc>u' }, { op = 'AX<Esc>gvd' }, { op = 'IX' }, { op = '"acX<Esc>' }],
+]
+
+# A line break in the insert: nothing goes to the other lines.
+[[product]]
+name = 'line break {select}{op}'
+keys = '{select}{op}'
+axes = [
+  [{ select = 'l<C-v>jl' }, { select = '4l<C-v>5jl' }],
+  [{ op = 'IX<CR>Y<Esc>' }, { op = 'AX<CR>Y<Esc>' }, { op = 'cX<CR>Y<Esc>' }],
+]

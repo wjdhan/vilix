@@ -1,6 +1,6 @@
-# Helix flake package
+# Vilix flake package
 #
-# `grammarOverlays` can be used to override the normal helix `languages.toml`
+# `grammarOverlays` can be used to override the normal vilix `languages.toml`
 # grammars with those from nixpkgs if that behavior is desired using the
 # following snippet as an argument to the `.override` of this package. There is
 # one extra setting, and that is the `passthru.SHARED_LIB` for the tree-sitter
@@ -10,7 +10,7 @@
 # overridden package should that path change.
 #
 # Note: This may cause incompatibility overriding all of the grammars like this.
-#       Be sure that the nixpkgs grammar works with the version of helix being
+#       Be sure that the nixpkgs grammar works with the version of vilix being
 #       built here!
 #
 # ```nix
@@ -57,9 +57,9 @@ let
   );
 
   # Remove the grammars built in `grammars.nix` from the languages.toml during
-  # the build. Anything else is kept in for the user to build with `hx -g`
+  # the build. Anything else is kept in for the user to build with `vx -g`
   languages_all = readTOML ./languages.toml;
-  languages_min = (formats.toml { }).generate "helix-languages.toml" (
+  languages_min = (formats.toml { }).generate "vilix-languages.toml" (
     (builtins.removeAttrs languages_all [ "grammar" ])
     // {
       grammar = builtins.filter (g: !builtins.elem g.name grammars.names) languages_all.grammar;
@@ -71,16 +71,16 @@ let
   # grammars.nix file, then taking the runtime directory in the git repo
   # and hooking symlinks up to it.
   grammars = callPackage ./grammars.nix { inherit grammarOverlays includeGrammarIf; };
-  runtimeDir = runCommand "helix-runtime" { } ''
+  runtimeDir = runCommand "vilix-runtime" { } ''
     mkdir -vp $out
     ln -vs -t $out ${./runtime}/*
     rm -vf $out/grammars
     ln -vs ${grammars} $out/grammars
   '';
 
-  # Creates an 'unwrapped' helix without references to the grammars
-  helix-unwrapped = rustPlatform.buildRustPackage (self: {
-    pname = "helix-unwrapped";
+  # Creates an 'unwrapped' vilix without references to the grammars
+  vilix-unwrapped = rustPlatform.buildRustPackage (self: {
+    pname = "vilix-unwrapped";
     version = wsTOML.workspace.package.version;
     src = fs.toSource {
       root = ./.;
@@ -106,10 +106,10 @@ let
 
     buildType = "release";
 
-    # Helix attempts to reach out to the network and get the grammars. Nix doesn't allow this.
-    HELIX_DISABLE_AUTO_GRAMMAR_BUILD = "1";
-    # So Helix knows what rev it is.
-    HELIX_NIX_BUILD_REV = gitRev;
+    # The build attempts to reach out to the network and get the grammars. Nix doesn't allow this.
+    VILIX_DISABLE_AUTO_GRAMMAR_BUILD = "1";
+    # So vilix knows what rev it is.
+    VILIX_NIX_BUILD_REV = gitRev;
 
     doCheck = false;
     strictDeps = true;
@@ -117,11 +117,11 @@ let
     # Get all the application stuff in the output directory.
     postInstall = ''
       mkdir -p $out/lib
-      installShellCompletion ${./contrib/completion}/hx.{bash,fish,zsh}
+      installShellCompletion ${./contrib/completion}/vx.{bash,fish,zsh}
       mkdir -p $out/share/{applications,icons/hicolor/{256x256,scalable}/apps}
-      cp ${./contrib/Helix.desktop} $out/share/applications/Helix.desktop
-      cp ${./logo.svg} $out/share/icons/hicolor/scalable/apps/helix.svg
-      cp ${./contrib/helix.png} $out/share/icons/hicolor/256x256/apps/helix.png
+      cp ${./contrib/Vilix.desktop} $out/share/applications/Vilix.desktop
+      cp ${./logo.svg} $out/share/icons/hicolor/scalable/apps/vilix.svg
+      cp ${./contrib/vilix.png} $out/share/icons/hicolor/256x256/apps/vilix.png
     '';
 
     meta = {
@@ -132,25 +132,25 @@ let
     };
   });
 in
-# Helix falls back to the `runtime` directory next to its executable, so put the
-# runtime there instead of setting `HELIX_RUNTIME`, which would override the
+# Vilix falls back to the `runtime` directory next to its executable, so put the
+# runtime there instead of setting `VILIX_RUNTIME`, which would override the
 # user's own and leak into child processes.
-runCommand "helix-${helix-unwrapped.version}"
+runCommand "vilix-${vilix-unwrapped.version}"
   {
-    inherit (helix-unwrapped) version meta;
+    inherit (vilix-unwrapped) version meta;
 
     passthru = {
-      unwrapped = helix-unwrapped;
+      unwrapped = vilix-unwrapped;
       inherit runtimeDir grammars;
     };
   }
   ''
-    cp -r ${helix-unwrapped} $out
+    cp -r ${vilix-unwrapped} $out
     chmod -R u+w $out
-    mkdir -p $out/libexec/helix
-    ln -s ${runtimeDir} $out/libexec/helix/runtime
+    mkdir -p $out/libexec/vilix
+    ln -s ${runtimeDir} $out/libexec/vilix/runtime
     for f in $out/bin/*; do
-      mv "$f" $out/libexec/helix/
-      ln -s "../libexec/helix/$(basename "$f")" "$f"
+      mv "$f" $out/libexec/vilix/
+      ln -s "../libexec/vilix/$(basename "$f")" "$f"
     done
   ''

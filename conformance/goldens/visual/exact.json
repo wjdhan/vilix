@@ -1,0 +1,18 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"vjd from the first column to the first character of a line","input":"00dc61f9f2dc3e3a","text":"\nc\nd\n","cursor":[1,0],"registers":{"\"":{"text":"a\nb","type":"charwise"},"1":{"text":"a\nb","type":"charwise"}},"marks":{".":[2,0],"<":[1,0],">":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"vjx","input":"00dc45f9f2dc0ea6","text":"\nc\nd\n","cursor":[1,0],"registers":{"\"":{"text":"a\nb","type":"charwise"},"1":{"text":"a\nb","type":"charwise"}},"marks":{".":[2,0],"<":[1,0],">":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"vd on an empty line takes its line break only","input":"81ea7a3689a1947b","text":"abc\n\ndef\n","cursor":[2,0],"registers":{"\"":{"text":"\n","type":"charwise"},"1":{"text":"\n","type":"charwise"}},"marks":{".":[3,0],"<":[2,0],">":[2,0],"[":[2,0],"]":[2,0]}},
+    {"name":"vd from the indent to the end of a later line","input":"1c6c6a70ba601d87","text":"  \n  c\n","cursor":[1,1],"registers":{"\"":{"text":"a\n  b","type":"charwise"},"1":{"text":"a\n  b","type":"charwise"}},"marks":{".":[2,0],"<":[1,2],">":[1,4],"[":[1,2],"]":[1,2]}},
+    {"name":"vjd then put back","input":"52b8e5b7ac3e0e1e","text":"a\nb\nc\nd\n","cursor":[1,0],"registers":{"\"":{"text":"a\nb","type":"charwise"},"1":{"text":"a\nb","type":"charwise"}},"marks":{".":[1,0],"<":[1,0],">":[1,0],"[":[1,0],"]":[2,0]}},
+    {"name":"vjd with selection=exclusive","input":"4489e15e8c3c74f7","text":"  b\n  c\n","cursor":[1,0],"registers":{"\"":{"text":"  a\n","type":"charwise"},"1":{"text":"  a\n","type":"charwise"}},"marks":{".":[2,0],"<":[1,0],">":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"vj$d with selection=exclusive","input":"16fd3e0e67fd7673","text":"\n  c\n","cursor":[1,0],"registers":{"\"":{"text":"  a\n  b","type":"charwise"},"1":{"text":"  a\n  b","type":"charwise"}},"marks":{".":[2,0],"<":[1,0],">":[1,3],"[":[1,0],"]":[1,0]}},
+    {"name":"vjd with selection=old","input":"b95eab05bb18e462","text":" b\n  c\n","cursor":[1,0],"registers":{"\"":{"text":"  a\n ","type":"charwise"},"1":{"text":"  a\n ","type":"charwise"}},"marks":{".":[2,0],"<":[1,0],">":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"blockwise text put over a charwise region of whole lines","input":"3d4d87dc6c37a041","text":"xy\n  c\nxy\n","cursor":[1,0],"registers":{"\"":{"text":"  a\n  b","type":"charwise"},"0":{"text":"xy","type":"blockwise","width":2},"1":{"text":"  a\n  b","type":"charwise"}},"marks":{"'":[3,0],".":[1,0],"<":[1,0],">":[1,1],"[":[1,0],"]":[1,1]}},
+    {"name":"dv} keeps the forced charwise region","input":"4cdc5e71a0c818f7","text":"\n  c\n","cursor":[1,0],"registers":{"\"":{"text":"  a\n  b\n","type":"charwise"},"1":{"text":"  a\n  b\n","type":"charwise"}},"marks":{"'":[1,0],".":[2,0],"[":[1,0],"]":[1,0]}},
+    {"name":"d} without the force is linewise","input":"2d7a83768d05d481","text":"\n  c\n","cursor":[1,0],"registers":{"\"":{"text":"  a\n  b\n","type":"linewise"},"1":{"text":"  a\n  b\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"dvj","input":"52a681cbb16bb7a0","text":"  b\n  c\n","cursor":[1,2],"registers":{"\"":{"text":"  a\n","type":"linewise"},"1":{"text":"  a\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"dv2w","input":"dc1e741e7995e3ed","text":"a\n  b\n  c\n","cursor":[1,0],"registers":{"\"":{"text":"  ","type":"charwise"},"-":{"text":"  ","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}}
+  ]
+}

@@ -1,0 +1,86 @@
+# `.`: the last Change again, plain, with a count and at a boundary; and the
+# keys of the acceptance list, each followed by `.`, `u` and `CTRL-R`.
+
+[defaults]
+buffer = """
+one two three four five six seven eight nine ten
+  indented line here
+third line
+fourth line
+last line
+"""
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+cursor = [1, 4]
+axes = [
+  [
+    { keys = '3dw' }, { keys = 'd2w' }, { keys = '2dd' }, { keys = 'x' },
+    { keys = 'ihello<Esc>' }, { keys = 'aX<Esc>' },
+  ],
+  [
+    { then = '' }, { then = '.' }, { then = 'u' }, { then = 'u<C-r>' }, { then = '.u' },
+    { then = '..' }, { then = 'j.' },
+  ],
+]
+
+[[case]]
+name = '. with a count replaces the count'
+keys = '2x3.'
+
+[[case]]
+name = '. keeps the count it was given'
+keys = 'x3..'
+
+[[case]]
+name = '. with a count on an Operator'
+keys = 'dw2.'
+
+[[case]]
+name = '. with a count on counts that were multiplied'
+keys = '2d2w.'
+
+[[case]]
+name = '. with a count on an insert'
+keys = 'iab<Esc>3.'
+
+[[case]]
+name = '. repeats an insert with a count'
+cursor = [1, 4]
+keys = '2iab<Esc>j.'
+
+[[case]]
+name = '. repeats the register'
+keys = '"adwj0.'
+
+[[case]]
+name = '. with nothing to repeat'
+cursor = [1, 4]
+keys = '.'
+
+[[case]]
+name = '. after a Motion repeats the Change before it'
+keys = 'xww.'
+
+[[case]]
+name = '. at the end of the line'
+cursor = [5, 7]
+keys = 'x..'
+
+[[case]]
+name = '. on the last line'
+cursor = [4, 0]
+keys = 'dd..'
+
+[[case]]
+name = '. after u repeats what was undone'
+keys = 'dwu.'
+
+[[case]]
+name = '. is one undo step'
+keys = 'iab<Esc>3.u'
+
+[[case]]
+name = '. repeats typed text that looks like commands'
+keys = 'idw.<Esc>j.'

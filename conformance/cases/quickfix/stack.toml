@@ -1,0 +1,70 @@
+# The stack of quickfix lists: `:colder`, `:cnewer` and `:chistory`, plain,
+# with a count and at the ends of the stack. Three lists are made (three
+# entries, one entry, five entries); what follows the command shows which
+# list is the current one. What the commands say is in the Hand-written
+# tests of `helix-term/tests/test/vim/quickfix.rs`.
+
+[[product]]
+name = '{at}:{cmd} then {then}'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<Esc>gg:vimgrep /two/g %<CR>:vimgrep /one/ %<CR>:vimgrep /e/g %<CR>{at}:{cmd}<CR>{then}'
+axes = [
+  [
+    { at = '' },
+    { at = ':colder<CR>' },
+    { at = ':colder 2<CR>' },
+  ],
+  [
+    { cmd = 'colder' },
+    { cmd = 'col' },
+    { cmd = '2colder' },
+    { cmd = 'colder 2' },
+    { cmd = '9colder' },
+    { cmd = 'cnewer' },
+    { cmd = 'cnew' },
+    { cmd = '2cnewer' },
+    { cmd = 'cnewer 9' },
+    { cmd = 'chistory' },
+    { cmd = 'chi' },
+  ],
+  [
+    { then = ':clast<CR>' },
+    { then = ':copen<CR>' },
+  ],
+]
+
+[[case]]
+name = 'a new list after colder takes the place of the newer ones'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<Esc>gg:vimgrep /two/g %<CR>:vimgrep /one/ %<CR>:vimgrep /e/g %<CR>:colder 2<CR>:vimgrep /four/ %<CR>:cnewer<CR>:copen<CR>'
+
+[[case]]
+name = 'a new list after colder is the second one'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<Esc>gg:vimgrep /two/g %<CR>:vimgrep /one/ %<CR>:vimgrep /e/g %<CR>:colder 2<CR>:vimgrep /four/ %<CR>:colder<CR>:copen<CR>'
+
+[[case]]
+name = 'each list keeps its current entry'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<Esc>gg:vimgrep /two/g %<CR>:cn<CR>:vimgrep /e/g %<CR>:clast<CR>:colder<CR>:cc<CR>'
+
+[[case]]
+name = 'each list keeps its current entry, back at the newer one'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<Esc>gg:vimgrep /two/g %<CR>:cn<CR>:vimgrep /e/g %<CR>:clast<CR>:colder<CR>:cnewer<CR>:cc<CR>'
+
+[[case]]
+name = 'colder with no list'
+buffer = "one two\n"
+keys = ':colder<CR>:copen<CR>'
+
+[[case]]
+name = 'the open window follows colder'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<Esc>gg:vimgrep /two/g %<CR>:vimgrep /one/ %<CR>:copen<CR>:colder<CR>'
+
+[[case]]
+name = 'the oldest of eleven lists is forgotten'
+keys = ':e zza<CR>ia b c d e f<CR>g h i j k<Esc>gg:vimgrep /a/ %<CR>:vimgrep /b/ %<CR>:vimgrep /c/ %<CR>:vimgrep /d/ %<CR>:vimgrep /e/ %<CR>:vimgrep /f/ %<CR>:vimgrep /g/ %<CR>:vimgrep /h/ %<CR>:vimgrep /i/ %<CR>:vimgrep /j/ %<CR>:vimgrep /k/ %<CR>:colder 9<CR>:copen<CR>'
+
+[[case]]
+name = 'ten lists are kept'
+keys = ':e zza<CR>ia b c d e f<CR>g h i j k<Esc>gg:vimgrep /a/ %<CR>:vimgrep /b/ %<CR>:vimgrep /c/ %<CR>:vimgrep /d/ %<CR>:vimgrep /e/ %<CR>:vimgrep /f/ %<CR>:vimgrep /g/ %<CR>:vimgrep /h/ %<CR>:vimgrep /i/ %<CR>:vimgrep /j/ %<CR>:vimgrep /k/ %<CR>:colder 10<CR>:copen<CR>'
+
+[[case]]
+name = 'the tenth list back'
+keys = ':e zza<CR>ia b c d e f<CR>g h i j k<Esc>gg:vimgrep /a/ %<CR>:vimgrep /b/ %<CR>:vimgrep /c/ %<CR>:vimgrep /d/ %<CR>:vimgrep /e/ %<CR>:vimgrep /f/ %<CR>:vimgrep /g/ %<CR>:vimgrep /h/ %<CR>:vimgrep /i/ %<CR>:vimgrep /j/ %<CR>:vimgrep /k/ %<CR>:colder 9<CR>:cnewer 4<CR>:copen<CR>'

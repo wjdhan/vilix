@@ -1,0 +1,426 @@
+# The cmdline window: `q:`, `q/`, `q?` and CTRL-F on a command line open a
+# window on the lines of the history, with the command line as typed so far
+# as its last line. <CR> runs the line under the cursor, `:quit` and its like
+# close the window and run nothing. CTRL-C puts the line on the command line,
+# which no Golden shows (the replay harness has no Command-line mode to
+# compare): that is a Hand-written test.
+#
+# A case that ends in the window shows its text, its cursor and where it is
+# on the screen. A case that leaves it shows what the line did that ran.
+
+[defaults]
+buffer = """
+one two three four
+five six seven
+one two three four
+"""
+
+# ----- q: ---------------------------------------------------------------------
+
+[[case]]
+name = 'q: with no history'
+keys = 'q:'
+
+[[case]]
+name = 'q: with one line of history'
+keys = ':s/one/1/<CR>q:'
+
+[[case]]
+name = 'q: with three lines of history'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>q:'
+
+[[case]]
+name = 'q: with more lines of history than the window is high'
+keys = ':1<CR>:2<CR>:3<CR>:1,2<CR>:1,3<CR>:2,3<CR>:1;2<CR>:1;3<CR>:2;3<CR>q:'
+
+[[case]]
+name = 'q: with more lines than the window is high, gg'
+keys = ':1<CR>:2<CR>:3<CR>:1,2<CR>:1,3<CR>:2,3<CR>:1;2<CR>:1;3<CR>:2;3<CR>q:gg'
+
+[[case]]
+name = 'q: with a count'
+keys = ':2<CR>3q:'
+
+[[case]]
+name = 'q: with a register'
+keys = ':2<CR>"aq:'
+
+[[case]]
+name = 'q: in Visual mode'
+keys = 'vjq:'
+
+[[case]]
+name = 'q: in Visual mode, the line runs'
+keys = 'vjq:ad<CR>'
+
+[[case]]
+name = 'q: in the last line of the buffer'
+cursor = [3, 4]
+keys = ':s/one/1/<CR>q:'
+
+# ----- <CR> -------------------------------------------------------------------
+
+[[case]]
+name = 'CR on the empty last line'
+keys = ':s/one/1/<CR>jq:<CR>'
+
+[[case]]
+name = 'CR with no history'
+keys = 'q:<CR>'
+
+[[case]]
+name = 'CR on the newest line of the history'
+keys = ':s/one/1/<CR>:s/two/2/<CR>jq:k<CR>'
+
+[[case]]
+name = 'CR on an older line of the history'
+keys = ':s/one/1/<CR>:s/two/2/<CR>jjq:kk<CR>'
+
+[[case]]
+name = 'CR on the oldest line, reached with a count'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:3<CR>q:3k<CR>'
+
+[[case]]
+name = 'CR on the oldest line, reached with gg'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:3<CR>q:gg<CR>'
+
+[[case]]
+name = 'CR on a line typed in the window'
+keys = 'q:is/two/2/<Esc><CR>'
+
+[[case]]
+name = 'CR in Insert mode'
+keys = 'q:is/two/2/<CR>'
+
+[[case]]
+name = 'CR in Insert mode in the middle of the line'
+keys = 'q:is/two/2/<Left><Left><Left><CR>'
+
+[[case]]
+name = 'CR on a line of the history that was changed'
+keys = ':s/one/1/<CR>jq:kfnrx<CR>'
+
+[[case]]
+name = 'CR on a line of the history that was appended to'
+keys = ':s/one/1/<CR>uq:kAg<CR>'
+
+[[case]]
+name = 'CR on a line with a range'
+keys = 'q:i2,3d<CR>'
+
+[[case]]
+name = 'CR on a line of two commands'
+keys = 'q:i2d|s/one/1/<CR>'
+
+[[case]]
+name = 'CR runs the line in the window q: was typed in'
+keys = ':split<CR>jq:id<CR>'
+
+[[case]]
+name = 'the line that ran is the newest of the history'
+keys = ':1<CR>:2<CR>:3<CR>q:kk<CR>q:'
+
+[[case]]
+name = 'a line that was changed and ran is added to the history'
+keys = ':1<CR>:2<CR>q:kr3<CR>q:'
+
+[[case]]
+name = 'the changes of other lines are lost'
+keys = ':1<CR>:2<CR>q:ggdd<CR>q:'
+
+# ----- q/ and q? --------------------------------------------------------------
+
+[[case]]
+name = 'q/ with no history'
+keys = 'q/'
+
+[[case]]
+name = 'q/ with two lines of history'
+keys = '/two<CR>/six<CR>ggq/'
+
+[[case]]
+name = 'q? with two lines of history'
+keys = '/two<CR>?one<CR>q?'
+
+[[case]]
+name = 'q/ does not show the history of the Ex lines'
+keys = ':2<CR>/two<CR>q/'
+
+[[case]]
+name = 'q: does not show the history of the searches'
+keys = ':2<CR>/two<CR>q:'
+
+[[case]]
+name = 'q/ CR on a line of the history'
+keys = '/two<CR>/six<CR>ggq/kk<CR>'
+
+[[case]]
+name = 'q/ CR on the newest line of the history'
+keys = '/two<CR>/six<CR>ggq/k<CR>'
+
+[[case]]
+name = 'q? CR on a line of the history searches backwards'
+keys = '/two<CR>/six<CR>Gq?kk<CR>'
+
+[[case]]
+name = 'q/ CR on a typed line'
+keys = 'q/ithree<CR>'
+
+[[case]]
+name = 'q? CR on a typed line'
+keys = 'q?ithree<CR>'
+
+[[case]]
+name = 'q/ CR on a line with an offset'
+keys = 'q/isix/e<CR>'
+
+[[case]]
+name = 'q/ CR on the empty line searches for the last pattern'
+keys = '/two<CR>ggq/<CR>'
+
+[[case]]
+name = 'q/ CR on a pattern that is not found'
+keys = 'jq/inine<CR>'
+
+[[case]]
+name = 'q/ the search that ran is repeated with n'
+keys = '/six<CR>ggq/ifour<CR>n'
+
+[[case]]
+name = 'q/ the line that ran is the newest of the history'
+keys = '/two<CR>/six<CR>/four<CR>ggq/gg<CR>q/'
+
+# ----- CTRL-F -----------------------------------------------------------------
+
+[[case]]
+name = 'CTRL-F on an empty Ex line'
+keys = ':2<CR>:<C-f>'
+
+[[case]]
+name = 'CTRL-F at the end of an Ex line'
+keys = ':2<CR>:s/one<C-f>'
+
+[[case]]
+name = 'CTRL-F in the middle of an Ex line'
+keys = ':2<CR>:s/one<Left><Left><C-f>'
+
+[[case]]
+name = 'CTRL-F at the begin of an Ex line'
+keys = ':2<CR>:s/one<C-b><C-f>'
+
+[[case]]
+name = 'CTRL-F with no history'
+keys = ':s/one<C-f>'
+
+[[case]]
+name = 'CTRL-F, the line is finished in the window and runs'
+keys = ':s/one<C-f>a/1/<CR>'
+
+[[case]]
+name = 'CTRL-F, the line is changed in the window and runs'
+keys = ':s/one/1/<C-f>Fecwtwo/2<Esc><CR>'
+
+[[case]]
+name = 'CTRL-F, an older line runs'
+keys = ':s/two/2/<CR>u:s/one<C-f>k<CR>'
+
+[[case]]
+name = 'CTRL-F on a line that begins with a range'
+keys = 'Vj:<C-f>'
+
+[[case]]
+name = 'CTRL-F on a line that begins with a range, the line runs'
+keys = 'Vj:<C-f>ad<CR>'
+
+[[case]]
+name = 'CTRL-F on a search line'
+keys = '/two<CR>gg/thr<C-f>'
+
+[[case]]
+name = 'CTRL-F on a backward search line'
+keys = '/two<CR>G?thr<C-f>'
+
+[[case]]
+name = 'CTRL-F on a search line, the line is finished and runs'
+keys = '/se<C-f>aven<CR>'
+
+[[case]]
+name = 'CTRL-F on a backward search line, the line runs'
+cursor = [3, 0]
+keys = '?tw<C-f>ao<CR>'
+
+[[case]]
+name = 'CTRL-F on a search line, an older line runs'
+keys = '/six<CR>gg/tw<C-f>k<CR>'
+
+[[case]]
+name = 'CTRL-F on a search line, the window is closed'
+keys = '/six<C-f>:q<CR>'
+
+[[case]]
+name = 'CTRL-F on a search line in Visual mode, the line runs'
+keys = 'v/six<C-f><CR>'
+
+[[case]]
+name = 'CTRL-F after wide characters'
+keys = ':s/한글<C-f>'
+
+[[case]]
+name = 'CTRL-F in front of a wide character'
+keys = ':s/한글<Left><C-f>'
+
+# ----- closing the window -----------------------------------------------------
+
+[[case]]
+name = ':q closes the window'
+keys = ':2<CR>q::q<CR>'
+
+[[case]]
+name = ':quit closes the window'
+keys = ':2<CR>q::quit<CR>'
+
+[[case]]
+name = ':q! closes the window'
+keys = ':2<CR>q::q!<CR>'
+
+[[case]]
+name = ':close closes the window'
+keys = ':2<CR>q::close<CR>'
+
+[[case]]
+name = ':x closes the window'
+keys = ':2<CR>q::x<CR>'
+
+[[case]]
+name = ':exit closes the window'
+keys = ':2<CR>q::exit<CR>'
+
+[[case]]
+name = 'CTRL-W c closes the window'
+keys = ':2<CR>q:<C-w>c'
+
+[[case]]
+name = 'CTRL-W q closes the window'
+keys = ':2<CR>q:<C-w>q'
+
+[[case]]
+name = 'CTRL-\ CTRL-N closes the window'
+keys = ':2<CR>q:<C-\><C-n>'
+
+[[case]]
+name = ':q after a line was typed runs nothing'
+keys = 'q:is/one/1/<Esc>:q<CR>'
+
+[[case]]
+name = ':q closes the window of the searches'
+keys = '/six<CR>ggq/k:q<CR>'
+
+[[case]]
+name = ':q, and the next command is typed in the buffer'
+keys = 'q::q<CR>jdd'
+
+[[case]]
+name = 'what was typed in the window is repeated in the buffer'
+keys = 'q:ione <Esc>:q<CR>j.'
+
+[[case]]
+name = 'what was deleted in the window is put in the buffer'
+keys = ':s/one/1/<CR>q:kyy:q<CR>p'
+
+[[case]]
+name = 'the window can be opened again'
+keys = ':2<CR>q::q<CR>q:'
+
+# ----- what is refused: E11 ---------------------------------------------------
+
+[[case]]
+name = 'CTRL-W k stays'
+keys = ':2<CR>q:<C-w>k'
+
+[[case]]
+name = 'CTRL-W w stays'
+keys = ':2<CR>q:<C-w>w'
+
+[[case]]
+name = 'CTRL-W p stays'
+keys = ':2<CR>q:<C-w>p'
+
+[[case]]
+name = 'CTRL-W t stays'
+keys = ':2<CR>q:<C-w>t'
+
+[[case]]
+name = 'CTRL-W s does not split'
+keys = ':2<CR>q:<C-w>s'
+
+[[case]]
+name = 'CTRL-W v does not split'
+keys = ':2<CR>q:<C-w>v'
+
+[[case]]
+name = 'CTRL-W n does not split'
+keys = ':2<CR>q:<C-w>n'
+
+[[case]]
+name = 'CTRL-W o closes no window'
+keys = ':2<CR>q:<C-w>o'
+
+[[case]]
+name = 'CTRL-W r does not rotate'
+keys = ':2<CR>q:<C-w>r'
+
+[[case]]
+name = 'CTRL-W x does not exchange'
+keys = ':2<CR>q:<C-w>x'
+
+[[case]]
+name = 'CTRL-W K does not move the window'
+keys = ':2<CR>q:<C-w>K'
+
+[[case]]
+name = 'CTRL-W T makes no tab page'
+keys = ':2<CR>q:<C-w>T'
+
+[[case]]
+name = 'gt stays'
+keys = ':tabnew<CR>q:gt'
+
+[[case]]
+name = ':split does not split'
+keys = 'q::split<CR>'
+
+[[case]]
+name = ':vsplit does not split'
+keys = 'q::vsplit<CR>'
+
+[[case]]
+name = ':new does not split'
+keys = 'q::new<CR>'
+
+[[case]]
+name = ':only closes no window'
+keys = 'q::only<CR>'
+
+[[case]]
+name = ':tabnew makes no tab page'
+keys = 'q::tabnew<CR>'
+
+[[case]]
+name = ':tabnext stays'
+keys = ':tabnew<CR>q::tabnext<CR>'
+
+[[case]]
+name = 'q: in the window opens no other'
+keys = ':2<CR>q:kq:'
+
+[[case]]
+name = 'q/ in the window opens no other'
+keys = ':2<CR>q:kq/'
+
+[[case]]
+name = 'CTRL-F on a command line of the window opens no other'
+keys = ':2<CR>q::s/2<C-f><Esc>'
+
+[[case]]
+name = 'after what was refused the window still runs its line'
+keys = ':2<CR>ggq:<C-w>kk<CR>'

@@ -1,0 +1,203 @@
+# `iw aw iW aW` after `d`, `c` and `y`: plain, with a count and at a boundary
+# (blanks, punctuation, the indent, the end of a line, an empty line, the end
+# of the buffer, wide characters).
+
+[defaults]
+buffer = """
+one two  three, four.five six
+  indented words here   
+x
+
+last-line of_the buffer
+가나 다라 abc한글 끝
+"""
+
+# ----- every Operator -----
+
+[[product]]
+name = '{op}{object} on a word'
+keys = '{op}{object}{finish}'
+cursor = [1, 4]
+axes = [
+  [{ op = 'd', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = 'y', finish = '' }],
+  [{ object = 'iw' }, { object = 'aw' }, { object = 'iW' }, { object = 'aW' }, { object = '2iw' }, { object = '2aw' }, { object = '3iW' }, { object = '3aW' }],
+]
+
+[[product]]
+name = '{op}{object} on the last word of a line'
+keys = '{op}{object}{finish}'
+cursor = [1, 27]
+axes = [
+  [{ op = 'd', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = 'y', finish = '' }],
+  [{ object = 'iw' }, { object = 'aw' }, { object = 'iW' }, { object = 'aW' }, { object = '2iw' }, { object = '2aw' }],
+]
+
+[[product]]
+name = '{op}{object} on an empty line'
+keys = '{op}{object}{finish}'
+cursor = [4, 0]
+axes = [
+  [{ op = 'd', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = 'y', finish = '' }],
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '2aw' }],
+]
+
+[[product]]
+name = '{op}{object} on the last word of the buffer'
+keys = '{op}{object}{finish}'
+cursor = [6, 24]
+axes = [
+  [{ op = 'd', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = 'y', finish = '' }],
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '2aw' }],
+]
+
+# ----- blanks and punctuation -----
+
+[[product]]
+name = 'd{object} on the blanks between two words'
+keys = 'd{object}'
+cursor = [1, 8]
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = 'iW' }, { object = 'aW' }, { object = '2iw' }, { object = '2aw' }, { object = '3iw' }, { object = '3aw' }],
+]
+
+[[product]]
+name = 'd{object} on punctuation after a word'
+keys = 'd{object}'
+cursor = [1, 14]
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = 'iW' }, { object = 'aW' }, { object = '2iw' }, { object = '2aw' }],
+]
+
+[[product]]
+name = 'd{object} in a word that punctuation joins to the next'
+keys = 'd{object}'
+cursor = [1, 17]
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = 'iW' }, { object = 'aW' }, { object = '3iw' }, { object = '2aW' }],
+]
+
+# ----- the end of a line -----
+
+[[product]]
+name = 'd{object} with a count that passes the end of a line'
+keys = 'd{object}'
+cursor = [1, 22]
+axes = [
+  [{ object = '2iw' }, { object = '3iw' }, { object = '2aw' }, { object = '3aw' }, { object = '4aw' }, { object = '2aW' }],
+]
+
+[[product]]
+name = 'd{object} on the blanks that end a line'
+keys = 'd{object}'
+cursor = [2, 22]
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '2aw' }, { object = '3aw' }],
+]
+
+[[product]]
+name = 'd{object} on the last word before blanks that end a line'
+keys = 'd{object}'
+cursor = [2, 18]
+axes = [
+  [{ object = 'aw' }, { object = '2aw' }, { object = '2iw' }],
+]
+
+# ----- the indent -----
+
+[[product]]
+name = 'd{object} in the indent'
+keys = 'd{object}'
+cursor = [2, 1]
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '2aw' }, { object = '3aw' }],
+]
+
+[[product]]
+name = 'd{object} on the first word after the indent'
+keys = 'd{object}'
+cursor = [2, 4]
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2aw' }, { object = '6iw' }],
+]
+
+# ----- short lines and the end of the buffer -----
+
+[[product]]
+name = 'd{object} on a line of one character'
+keys = 'd{object}'
+cursor = [3, 0]
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '2aw' }],
+]
+
+[[product]]
+name = 'd{object} with a count that passes the end of the buffer'
+keys = 'd{object}'
+cursor = [5, 12]
+axes = [
+  [{ object = '9iw' }, { object = '9aw' }, { object = '9aW' }],
+]
+
+[[product]]
+name = 'd{object} in a buffer of one word'
+keys = 'd{object}'
+buffer = "word\n"
+cursor = [1, 2]
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2aw' }],
+]
+
+[[product]]
+name = 'd{object} in a buffer of one empty line'
+keys = 'd{object}'
+buffer = ""
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }],
+]
+
+# ----- wide characters and tabs -----
+
+[[product]]
+name = 'd{object} on a word of wide characters'
+keys = 'd{object}'
+cursor = [6, 10]
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = 'iW' }, { object = 'aW' }, { object = '2aw' }],
+]
+
+[[product]]
+name = 'd{object} where two scripts meet in a WORD'
+keys = 'd{object}'
+cursor = [6, 15]
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = 'iW' }, { object = 'aW' }],
+]
+
+[[product]]
+name = 'd{object} between tabs'
+keys = 'd{object}'
+buffer = "a\tbb \t cc\t\n\tdd\n"
+cursor = [1, 2]
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '3aw' }],
+]
+
+# ----- registers, counts, repeating and undoing -----
+
+[[case]]
+name = 'daw into a named register'
+cursor = [1, 4]
+keys = '"qdaw'
+
+[[case]]
+name = 'a count before the Operator and one before the object multiply'
+keys = '2d2aw'
+
+[[product]]
+name = '{keys} then {then}'
+keys = '{keys}{then}'
+cursor = [1, 4]
+axes = [
+  [{ keys = 'daw' }, { keys = 'diw' }, { keys = 'd2aW' }],
+  [{ then = '.' }, { then = 'u' }, { then = '3.' }],
+]

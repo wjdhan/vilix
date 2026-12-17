@@ -1,0 +1,11 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"inner tag ending in a line break","input":"e2f94cf7adea5a5c","text":"<ab> </A><a><a>\n</A>\n","cursor":[1,14],"registers":{"\"":{"text":"\n","type":"charwise"},"0":{"text":"\n","type":"charwise"}},"marks":{"'":[2,0],"[":[1,15],"]":[1,14]}},
+    {"name":"delete a tag that occupies the whole buffer","input":"14ac411ee026fb18","text":"\n","cursor":[1,0],"registers":{"\"":{"text":"<A x=\"1\">\n<ab></A>\n","type":"linewise"},"1":{"text":"<A x=\"1\">\n<ab></A>\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"change a tag over a line break","input":"37825f1e36eb69f5","text":"X\n","cursor":[1,0],"registers":{"\"":{"text":"<a><b>\nx</A>","type":"charwise"},".":{"text":"X","type":"charwise"},"1":{"text":"<a><b>\nx</A>","type":"charwise"}},"marks":{"'":[1,4],".":[1,0],"[":[1,0],"]":[1,1],"^":[1,1]}},
+    {"name":"counted yank to the outer tag ending in a line break","input":"cf89261bd0cfffe0","text":"<a>\n<b>value</b>\n</a>\n","cursor":[1,2],"registers":{"\"":{"text":"\n<b>value</b>\n","type":"charwise"},"0":{"text":"\n<b>value</b>\n","type":"charwise"}},"marks":{"'":[2,4],"[":[1,3],"]":[2,11]}},
+    {"name":"whole line delete forgets the explicit context mark","input":"308aae6cc79bdbf0","text":"\n","cursor":[1,0],"registers":{"\"":{"text":"only\n","type":"linewise"},"1":{"text":"only\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,1],"]":[1,1]}},
+    {"name":"whole buffer delete with a file mark in a deleted column","input":"103bd5c5746a3e3d","text":"\n","cursor":[1,0],"registers":{"\"":{"text":"one\ntwo\nthree\n","type":"linewise"},"1":{"text":"one\ntwo\nthree\n","type":"linewise"}},"marks":{".":[1,0],"Z":[1,4],"[":[1,2],"]":[1,2]}}
+  ]
+}

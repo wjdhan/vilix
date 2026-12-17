@@ -1,0 +1,25 @@
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = '4Gl<C-v>kl:<C-u>echo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl<C-v>kl:<C-u>echo<CR>'
+
+[[case]]
+name = '6G<C-v>kl:<C-u>echo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G<C-v>kl:<C-u>echo<CR>'
+
+[[case]]
+name = '9G<C-v>kl:<C-u>echo<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G<C-v>kl:<C-u>echo<CR>'

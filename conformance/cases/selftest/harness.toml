@@ -1,0 +1,42 @@
+# Self-test of the generator and the replay harness. They pin the plumbing
+# (formats, digests, option pinning, the compact form), not any Oracle binding,
+# so no Conformance matrix entry refers to them.
+
+[defaults]
+buffer = """
+hello world
+second line
+"""
+
+[[case]]
+name = 'no keys'
+
+[[case]]
+name = 'no keys, cursor placed'
+cursor = [2, 7]
+
+[[case]]
+name = 'no keys, wide characters'
+buffer = "한글 text\n"
+cursor = [1, 3]
+
+[[case]]
+name = 'no keys, empty buffer'
+buffer = ""
+
+[[case]]
+name = 'no keys, option pinned'
+options = { scrolloff = 3 }
+
+# Typing text and leaving Insert mode.
+[[case]]
+name = 'insert text'
+keys = 'iwell, <Esc>'
+
+[[product]]
+name = 'insert {text} on {where}'
+keys = '{move}i{text}<Esc>'
+axes = [
+  [{ where = 'line 1', move = '' }, { where = 'line 2', move = 'j' }],
+  [{ text = 'a' }, { text = '{braces}' }, { text = '<lt>tag>' }, { text = '가나' }],
+]

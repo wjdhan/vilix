@@ -130,47 +130,45 @@ impl ActiveSnippet {
         replaced || self.ranges.iter().all(|range| range.end <= range.start)
     }
 
+    /// The selection of the next tabstop that can be gone to, and whether
+    /// it is the last one of the snippet.
     pub fn next_tabstop(&mut self, current_selection: &Selection) -> (Selection, bool) {
         let primary_idx = self.primary_idx(current_selection);
         while self.current_tabstop.0 + 1 < self.tabstops.len() {
             self.current_tabstop.0 += 1;
             if self.activate_tabstop() {
-                let selection = self.tabstop_selection(primary_idx, Direction::Forward);
+                let selection = self.tabstop_selection(primary_idx);
                 return (selection, self.current_tabstop.0 + 1 == self.tabstops.len());
             }
         }
 
-        (
-            self.tabstop_selection(primary_idx, Direction::Forward),
-            true,
-        )
+        (self.tabstop_selection(primary_idx), true)
     }
 
+    /// The selection of the tabstop before the current one, if there is one.
     pub fn prev_tabstop(&mut self, current_selection: &Selection) -> Option<Selection> {
         let primary_idx = self.primary_idx(current_selection);
         while self.current_tabstop.0 != 0 {
             self.current_tabstop.0 -= 1;
             if self.activate_tabstop() {
-                return Some(self.tabstop_selection(primary_idx, Direction::Forward));
+                return Some(self.tabstop_selection(primary_idx));
             }
         }
         None
     }
-    /// Computes the primary index adjusted for the number of cursors in the current tabstop.
-    /// We allow for the selection range to 1 over the end to avoid issues with tabstops
-    /// at the very end of snippets.
+
+    /// The snippet the primary cursor is in. The range may end one past the
+    /// snippet: a tabstop at its very end is there.
     fn primary_idx(&self, current_selection: &Selection) -> usize {
         let primary: Range = current_selection.primary().into();
-        let res = self
-            .ranges
+        self.ranges
             .iter()
-            .position(|&range| range.start <= primary.start && primary.end <= range.end + 1);
-        res.unwrap_or_else(|| {
-            unreachable!(
-                "active snippet must be valid {current_selection:?} {:?}",
-                self.ranges
-            )
-        })
+            .position(|&range| range.start <= primary.start && primary.end <= range.end + 1)
+            .unwrap_or(0)
+    }
+
+    fn tabstop_selection(&self, primary_idx: usize) -> Selection {
+        self[self.current_tabstop].selection(Direction::Forward, primary_idx, self.ranges.len())
     }
 
     fn activate_tabstop(&mut self) -> bool {
@@ -195,11 +193,6 @@ impl ActiveSnippet {
         // a subselection (like with s) of the tabstops and so the selection
         // removal was just temporary. Potentially this could have some sort of
         // separate keymap
-    }
-
-    pub fn tabstop_selection(&self, primary_idx: usize, direction: Direction) -> Selection {
-        let tabstop = &self[self.current_tabstop];
-        tabstop.selection(direction, primary_idx, self.ranges.len())
     }
 
     pub fn insert_subsnippet(mut self, snippet: RenderedSnippet) -> Option<Self> {

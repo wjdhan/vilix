@@ -1,0 +1,17 @@
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = '5Gc2wX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>5Gc2wX<Esc>'

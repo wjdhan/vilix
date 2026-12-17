@@ -1,0 +1,15 @@
+# Move away from the edit, explicitly keeping a different column, before
+# executing the Ex command. Follow it with a vertical Motion to see where
+# that Motion aims, rather than just where the undo leaves the cursor.
+[defaults]
+buffer = "first long line\nabc\nlast long line\n"
+cursor = [2, 1]
+
+[[product]]
+name = '{before}{command} then {motion}'
+keys = '{before}{command}<CR>{motion}'
+axes = [
+  [{before='xG$'}, {before='xG8|k'}, {before='xuG$'}],
+  [{command=':undo'}, {command=':redo'}, {command=':undo 0'}],
+  [{motion='k'}, {motion='2j'}]
+]

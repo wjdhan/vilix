@@ -1,0 +1,331 @@
+# Cut cases of ticket 90: `search/visual-match-wide.toml`, the cases that still differ.
+[[case]]
+name = "?$ then vgn from gg0"
+keys = "gg0?$<CR>vgn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then vgngn from gg0"
+keys = "gg0?$<CR>vgngn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then vgn<Esc> from gg0"
+keys = "gg0?$<CR>vgn<Esc>"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then vgnd from gg0"
+keys = "gg0?$<CR>vgnd"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then v2gn from gg0"
+keys = "gg0?$<CR>v2gn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then vlgngn from gg0"
+keys = "gg0?$<CR>vlgngn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then Vgn from gg0"
+keys = "gg0?$<CR>Vgn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then Vgngn from gg0"
+keys = "gg0?$<CR>Vgngn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then Vgn<Esc> from gg0"
+keys = "gg0?$<CR>Vgn<Esc>"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then Vgnd from gg0"
+keys = "gg0?$<CR>Vgnd"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then V2gn from gg0"
+keys = "gg0?$<CR>V2gn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then <C-v>gn from gg0"
+keys = "gg0?$<CR><C-v>gn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then <C-v>gngn from gg0"
+keys = "gg0?$<CR><C-v>gngn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then <C-v>gn<Esc> from gg0"
+keys = "gg0?$<CR><C-v>gn<Esc>"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then <C-v>gnd from gg0"
+keys = "gg0?$<CR><C-v>gnd"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then <C-v>2gn from gg0"
+keys = "gg0?$<CR><C-v>2gn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then vjgn from gg0"
+keys = "gg0?$<CR>vjgn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then vjgngn from gg0"
+keys = "gg0?$<CR>vjgngn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then vjgn<Esc> from gg0"
+keys = "gg0?$<CR>vjgn<Esc>"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then vjgnd from gg0"
+keys = "gg0?$<CR>vjgnd"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then vj2gn from gg0"
+keys = "gg0?$<CR>vj2gn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n\\zs then vhgn from gg0"
+keys = "gg0?\\n\\zs<CR>vhgn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n\\zs then vhgn<Esc> from gg0"
+keys = "gg0?\\n\\zs<CR>vhgn<Esc>"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n\\zs then vhgnd from gg0"
+keys = "gg0?\\n\\zs<CR>vhgnd"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "/\\n\\zs then vhgn from G$"
+keys = "G$/\\n\\zs<CR>vhgn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "/\\n\\zs then vhgn<Esc> from G$"
+keys = "G$/\\n\\zs<CR>vhgn<Esc>"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "/\\n\\zs then vhgnd from G$"
+keys = "G$/\\n\\zs<CR>vhgnd"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then vgngn from G$"
+keys = "G$?$<CR>vgngn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then vlgngn from G$"
+keys = "G$?$<CR>vlgngn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then Vgngn from G$"
+keys = "G$?$<CR>Vgngn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then <C-v>gngn from G$"
+keys = "G$?$<CR><C-v>gngn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then vjgngn from G$"
+keys = "G$?$<CR>vjgngn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then vhgngn from G$"
+keys = "G$?$<CR>vhgngn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "/$ then vjgngn from j0w"
+keys = "j0w/$<CR>vjgngn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then dgn from gg0 and the marks of the region"
+keys = "gg0?$<CR>dgn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then dgN from gg0 and the marks of the region"
+keys = "gg0?$<CR>dgN"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then dgNgv from gg0 and the marks of the region"
+keys = "gg0?$<CR>dgNgv"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then ygn from gg0 and the marks of the region"
+keys = "gg0?$<CR>ygn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then cgnX<Esc> from gg0 and the marks of the region"
+keys = "gg0?$<CR>cgnX<Esc>"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then dgn. from gg0 and the marks of the region"
+keys = "gg0?$<CR>dgn."
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then dgnu from gg0 and the marks of the region"
+keys = "gg0?$<CR>dgnu"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then dgn from gg0 and the marks of the region"
+keys = "gg0?\\n<CR>dgn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then dgN from gg0 and the marks of the region"
+keys = "gg0?\\n<CR>dgN"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then dgNgv from gg0 and the marks of the region"
+keys = "gg0?\\n<CR>dgNgv"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then ygn from gg0 and the marks of the region"
+keys = "gg0?\\n<CR>ygn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then cgnX<Esc> from gg0 and the marks of the region"
+keys = "gg0?\\n<CR>cgnX<Esc>"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then dgn. from gg0 and the marks of the region"
+keys = "gg0?\\n<CR>dgn."
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then dgnu from gg0 and the marks of the region"
+keys = "gg0?\\n<CR>dgnu"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then dgn from G$ and the marks of the region"
+keys = "G$?$<CR>dgn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then dgN from G$ and the marks of the region"
+keys = "G$?$<CR>dgN"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then dgngv from G$ and the marks of the region"
+keys = "G$?$<CR>dgngv"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then dgNgv from G$ and the marks of the region"
+keys = "G$?$<CR>dgNgv"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then dgn. from G$ and the marks of the region"
+keys = "G$?$<CR>dgn."
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then dgnu from G$ and the marks of the region"
+keys = "G$?$<CR>dgnu"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?$ then d2gn from G$ and the marks of the region"
+keys = "G$?$<CR>d2gn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then dgn from G$ and the marks of the region"
+keys = "G$?\\n<CR>dgn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then dgN from G$ and the marks of the region"
+keys = "G$?\\n<CR>dgN"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then dgngv from G$ and the marks of the region"
+keys = "G$?\\n<CR>dgngv"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then dgNgv from G$ and the marks of the region"
+keys = "G$?\\n<CR>dgNgv"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then dgn. from G$ and the marks of the region"
+keys = "G$?\\n<CR>dgn."
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then dgnu from G$ and the marks of the region"
+keys = "G$?\\n<CR>dgnu"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "?\\n then d2gn from G$ and the marks of the region"
+keys = "G$?\\n<CR>d2gn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "/$ then dgnu from j0w and the marks of the region"
+keys = "j0w/$<CR>dgnu"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "/$ then d2gn from j0w and the marks of the region"
+keys = "j0w/$<CR>d2gn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "/\\n then dgnu from j0w and the marks of the region"
+keys = "j0w/\\n<CR>dgnu"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+
+[[case]]
+name = "/\\n then d2gn from j0w and the marks of the region"
+keys = "j0w/\\n<CR>d2gn"
+buffer = "foo bar\nbar foo\n\nbaz foo\n"
+

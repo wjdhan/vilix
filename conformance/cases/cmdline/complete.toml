@@ -1,0 +1,464 @@
+# Command-line completion: <Tab> (the 'wildchar', also typed CTRL-I),
+# <S-Tab>, CTRL-D, CTRL-A and CTRL-L complete the pattern in front of the
+# cursor.
+#
+# A command line itself is not in a Golden: each case runs the line, and the
+# Register `:` and the text of the buffer show what was completed. The cases
+# complete names that vilix and the Oracle have the same matches for: the
+# options that begin with `so` (`scrolloff`, `softtabstop`, `startofline`,
+# the last two by their short names), `shi` (`shiftround`, `shiftwidth`),
+# `sid` and `winm`, the boolean ones after `nowra` (`wrap`, `wrapscan`) and
+# `invh` (`hidden`, `hlsearch`), and the commands that begin with `mar`
+# (`:mark`, `:marks`) and `map` (`:map`, `:mapclear`). The names of files and
+# of buffers, the popup menu and the listing of CTRL-D are pinned by
+# Hand-written tests.
+
+[defaults]
+buffer = """
+one two three
+four five
+"""
+
+# <Tab>: the first match, then the next ones, then what was typed.
+
+[[case]]
+name = 'Tab completes the only match'
+keys = ':set shiftw<Tab>=3<CR>'
+
+[[case]]
+name = 'Tab on the only match again'
+keys = ':set shiftw<Tab><Tab>=3<CR>'
+
+[[case]]
+name = 'Tab inserts the first of several'
+keys = ':set so<Tab>=5<CR>'
+
+[[case]]
+name = 'Tab twice'
+keys = ':set so<Tab><Tab>=5<CR>'
+
+[[case]]
+name = 'Tab three times'
+keys = ':set so<Tab><Tab><Tab><CR>'
+
+[[case]]
+name = 'Tab after the last match is what was typed'
+keys = ':set so<Tab><Tab><Tab><Tab>=5<CR>'
+
+[[case]]
+name = 'Tab begins again with the first match'
+keys = ':set so<Tab><Tab><Tab><Tab><Tab>=5<CR>'
+
+[[case]]
+name = 'Tab with no match'
+keys = ':set zzz<Tab><BS><BS><BS>sw=3<CR>'
+
+[[case]]
+name = 'Tab on the second argument'
+keys = ':set sw=3 so<Tab>=5<CR>'
+
+[[case]]
+name = 'Tab on an empty second argument of two matches'
+keys = ':set nowra<Tab> shi<Tab><Tab>=3<CR>'
+
+[[case]]
+name = 'Tab after no'
+keys = ':set nowra<Tab><CR>'
+
+[[case]]
+name = 'Tab twice after no'
+keys = ':set nowra<Tab><Tab><CR>'
+
+[[case]]
+name = 'Tab around after no'
+keys = ':set nowra<Tab><Tab><Tab><Tab><CR>'
+
+[[case]]
+name = 'Tab after inv'
+keys = ':set invh<Tab><Tab><CR>'
+
+[[case]]
+name = 'Tab after = is the value'
+keys = ':set sw=<Tab><CR>'
+
+[[case]]
+name = 'Tab after = and a digit typed'
+keys = ':set sw=<Tab>0<CR>'
+
+[[case]]
+name = 'Tab after = is the value that was set'
+keys = ':set ts=3<CR>:set ts=<Tab>0<CR>'
+
+[[case]]
+name = 'Tab after += is the value'
+keys = ':set sw+=<Tab><CR>'
+
+[[case]]
+name = 'Tab after : is the value'
+keys = ':set sw:<Tab><CR>'
+
+[[case]]
+name = 'Tab in the middle of the line'
+keys = ':set so=5<C-b><Right><Right><Right><Right><Right><Right><Tab><CR>'
+
+[[case]]
+name = 'Tab in the middle of the line twice'
+keys = ':set so=5<C-b><Right><Right><Right><Right><Right><Right><Tab><Tab><CR>'
+
+[[case]]
+name = 'Tab after a bar'
+keys = ':2|set so<Tab>=5<CR>'
+
+[[case]]
+name = 'Tab completes the name of a command'
+keys = ':mar<Tab> a<CR>'
+
+[[case]]
+name = 'Tab completes the name of a command after a line number'
+keys = ':2mar<Tab> a<CR>'
+
+[[case]]
+name = 'Tab completes the name of a command after a range'
+keys = ':1,2mar<Tab> a<CR>'
+
+[[case]]
+name = 'Tab around the names of commands'
+keys = ':mar<Tab><Tab><Tab> b<CR>'
+
+[[case]]
+name = 'Tab around the names of commands and on'
+keys = ':mar<Tab><Tab><Tab><Tab> b<CR>'
+
+[[case]]
+name = 'Tab completes the only command'
+keys = ':jo<Tab><CR>'
+
+[[case]]
+name = 'Tab completes the only command with a count after it'
+keys = ':jo<Tab> 2<CR>'
+
+[[case]]
+name = 'Tab completes a command that maps'
+keys = ':map<Tab> Q x<CR>Q'
+
+[[case]]
+name = 'Tab completes a command after a bar'
+keys = ':2|dele<Tab><CR>'
+
+# CTRL-I is <Tab>.
+
+[[case]]
+name = 'CTRL-I completes the only match'
+keys = ':set shiftw<C-i>=3<CR>'
+
+[[case]]
+name = 'CTRL-I twice'
+keys = ':set so<C-i><C-i>=5<CR>'
+
+[[case]]
+name = 'CTRL-I around'
+keys = ':set so<C-i><C-i><C-i><C-i>=5<CR>'
+
+[[case]]
+name = 'CTRL-I with no match'
+keys = ':set zzz<C-i><BS><BS><BS>sw=3<CR>'
+
+[[case]]
+name = 'CTRL-I after Tab'
+keys = ':set so<Tab><C-i>=5<CR>'
+
+# <S-Tab>: the last match, then the ones before it.
+
+[[case]]
+name = 'S-Tab completes the only match'
+keys = ':set shiftw<S-Tab>=3<CR>'
+
+[[case]]
+name = 'S-Tab inserts the last of several'
+keys = ':set so<S-Tab><CR>'
+
+[[case]]
+name = 'S-Tab twice'
+keys = ':set so<S-Tab><S-Tab>=5<CR>'
+
+[[case]]
+name = 'S-Tab three times'
+keys = ':set so<S-Tab><S-Tab><S-Tab>=5<CR>'
+
+[[case]]
+name = 'S-Tab before the first match is what was typed'
+keys = ':set so<S-Tab><S-Tab><S-Tab><S-Tab>=5<CR>'
+
+[[case]]
+name = 'S-Tab begins again with the last match'
+keys = ':set so<S-Tab><S-Tab><S-Tab><S-Tab><S-Tab><CR>'
+
+[[case]]
+name = 'S-Tab after Tab is what was typed'
+keys = ':set so<Tab><S-Tab>=5<CR>'
+
+[[case]]
+name = 'S-Tab after two Tab'
+keys = ':set so<Tab><Tab><S-Tab>=5<CR>'
+
+[[case]]
+name = 'Tab after S-Tab is what was typed'
+keys = ':set so<S-Tab><Tab>=5<CR>'
+
+[[case]]
+name = 'S-Tab with no match'
+keys = ':set zzz<S-Tab><BS><BS><BS>sw=3<CR>'
+
+[[case]]
+name = 'S-Tab completes the name of a command'
+keys = ':mar<S-Tab><S-Tab> a<CR>'
+
+[[case]]
+name = 'S-Tab after no'
+keys = ':set nowra<S-Tab><CR>'
+
+# CTRL-N and CTRL-P go on from the match <Tab> inserted.
+
+[[case]]
+name = 'CTRL-N after Tab'
+keys = ':set so<Tab><C-n>=5<CR>'
+
+[[case]]
+name = 'CTRL-N twice after Tab'
+keys = ':set so<Tab><C-n><C-n><CR>'
+
+[[case]]
+name = 'CTRL-N around'
+keys = ':set so<Tab><C-n><C-n><C-n>=5<CR>'
+
+[[case]]
+name = 'CTRL-P after Tab is what was typed'
+keys = ':set so<Tab><C-p>=5<CR>'
+
+[[case]]
+name = 'CTRL-P twice after Tab'
+keys = ':set so<Tab><C-p><C-p><CR>'
+
+[[case]]
+name = 'CTRL-P after S-Tab'
+keys = ':set so<S-Tab><C-p>=5<CR>'
+
+[[case]]
+name = 'CTRL-N after S-Tab is what was typed'
+keys = ':set so<S-Tab><C-n>=5<CR>'
+
+[[case]]
+name = 'CTRL-N after the only match recalls a line'
+keys = ':set sw=3<CR>:set shiftw<Tab><C-n>=4<CR>'
+
+[[case]]
+name = 'CTRL-P after the only match recalls a line'
+keys = ':set sw=3<CR>:set shiftr<Tab><C-p><CR>'
+
+# CTRL-A: all matches.
+
+[[case]]
+name = 'CTRL-A inserts all matches'
+keys = ':set nowra<C-a><CR>'
+
+[[case]]
+name = 'CTRL-A inserts all matches after inv'
+keys = ':set invh<C-a><CR>'
+
+[[case]]
+name = 'CTRL-A inserts the only match'
+keys = ':set shiftw<C-a>=3<CR>'
+
+[[case]]
+name = 'CTRL-A with no match'
+keys = ':set zzz<C-a><BS><BS><BS>sw=3<CR>'
+
+[[case]]
+name = 'CTRL-A on the second argument'
+keys = ':set sw=3 nowra<C-a><CR>'
+
+[[case]]
+name = 'CTRL-A in the middle of the line'
+keys = ':set nowra sw=3<C-b><Right><Right><Right><Right><Right><Right><Right><Right><Right><C-a><CR>'
+
+[[case]]
+name = 'CTRL-A after Tab'
+keys = ':set nowra<Tab><C-a><CR>'
+
+[[case]]
+name = 'CTRL-A after two Tab'
+keys = ':set nowra<Tab><Tab><C-a><CR>'
+
+[[case]]
+name = 'CTRL-A after Tab around'
+keys = ':set nowra<Tab><Tab><Tab><C-a><CR>'
+
+[[case]]
+name = 'CTRL-A and a character typed'
+keys = ':set shi<C-a><C-w>sw=3<CR>'
+
+# CTRL-L: what all matches begin with.
+
+[[case]]
+name = 'CTRL-L inserts the common part'
+keys = ':set sid<C-l>=1<CR>'
+
+[[case]]
+name = 'CTRL-L and the rest typed'
+keys = ':set shi<C-l>w<Tab>=3<CR>'
+
+[[case]]
+name = 'CTRL-L twice'
+keys = ':set winm<C-l><C-l>h<Tab>=2<CR>'
+
+[[case]]
+name = 'CTRL-L inserts the only match'
+keys = ':set shiftw<C-l>=3<CR>'
+
+[[case]]
+name = 'CTRL-L with a common part shorter than what is typed'
+keys = ':set so<C-l>=5<CR>'
+
+[[case]]
+name = 'CTRL-L with no match'
+keys = ':set zzz<C-l><BS><BS><BS>sw=3<CR>'
+
+[[case]]
+name = 'CTRL-L after no'
+keys = ':set nowra<C-l><CR>'
+
+[[case]]
+name = 'CTRL-L on the second argument'
+keys = ':set sw=3 sid<C-l>=1<CR>'
+
+[[case]]
+name = 'CTRL-L completes the name of a command'
+keys = ':mar<C-l> a<CR>'
+
+[[case]]
+name = 'CTRL-L completes the only command'
+keys = ':jo<C-l><CR>'
+
+# CTRL-D lists the matches and leaves the line.
+
+[[case]]
+name = 'CTRL-D leaves the line'
+keys = ':set so<C-d>=5<CR>'
+
+[[case]]
+name = 'CTRL-D and Tab'
+keys = ':set so<C-d><Tab>=5<CR>'
+
+[[case]]
+name = 'CTRL-D twice'
+keys = ':set so<C-d><C-d>=5<CR>'
+
+[[case]]
+name = 'CTRL-D on the only match'
+keys = ':set shiftw<C-d>=3<CR>'
+
+[[case]]
+name = 'CTRL-D with no match'
+keys = ':set zzz<C-d><BS><BS><BS>sw=3<CR>'
+
+[[case]]
+name = 'CTRL-D on the name of a command'
+keys = ':mar<C-d>k a<CR>'
+
+[[case]]
+name = 'CTRL-D after Tab'
+keys = ':set so<Tab><C-d>=5<CR>'
+
+# Where nothing is completed the keys are typed: in the pattern and the
+# string of `:s`, and on a search line.
+
+[[case]]
+name = 'Tab is typed in a substitute string'
+keys = ':s/one/a<Tab>b/<CR>'
+
+[[case]]
+name = 'Tab is typed in a pattern'
+keys = ':s/<Tab>/X/<CR>'
+buffer = "one\ttwo <S-Tab> three\n\u0001 four \u0004 five\n"
+
+[[case]]
+name = 'S-Tab is typed by its name'
+keys = ':s/one/<S-Tab>/<CR>'
+
+[[case]]
+name = 'S-Tab is typed by its name in a pattern'
+keys = ':s/<S-Tab>/X/<CR>'
+buffer = "one\ttwo <S-Tab> three\n\u0001 four \u0004 five\n"
+
+[[case]]
+name = 'CTRL-A is typed in a substitute string'
+keys = ':s/one/<C-a>/<CR>'
+
+[[case]]
+name = 'CTRL-A is typed in a pattern'
+keys = ':2s/<C-a>/X/<CR>'
+buffer = "one\ttwo <S-Tab> three\n\u0001 four \u0004 five\n"
+
+[[case]]
+name = 'CTRL-D is typed in a substitute string'
+keys = ':s/one/<C-d>/<CR>'
+
+[[case]]
+name = 'CTRL-D is typed in a pattern'
+keys = ':2s/<C-d>/X/<CR>'
+buffer = "one\ttwo <S-Tab> three\n\u0001 four \u0004 five\n"
+
+[[case]]
+name = 'CTRL-L is typed in a substitute string without incsearch'
+keys = ':s/one/<C-l>/<CR>'
+options = { incsearch = false }
+
+[[case]]
+name = 'CTRL-L is no character where the match of a pattern is shown'
+keys = ':s/one/<C-l>/<CR>'
+
+[[case]]
+name = 'CTRL-L is typed after an argument'
+keys = ':mark a<C-l><BS><CR>'
+
+[[case]]
+name = 'Tab after a name that is no command types nothing'
+keys = ':zzz a<Tab><C-u>s/one/1/<CR>'
+
+[[case]]
+name = 'CTRL-A after a name that is no command types nothing'
+keys = ':zzz a<C-a><C-u>s/one/1/<CR>'
+
+[[case]]
+name = 'Tab is typed after a value'
+keys = ':s/one/1/<CR>:set sw=2<Tab><BS><CR>'
+
+[[case]]
+name = 'Tab is typed on a search line'
+keys = '/<Tab><CR>'
+buffer = "one\ttwo <S-Tab> three\n\u0001 four \u0004 five\n"
+
+[[case]]
+name = 'Tab is typed on a backward search line'
+keys = '$?<Tab><CR>'
+buffer = "one\ttwo <S-Tab> three\n\u0001 four \u0004 five\n"
+
+[[case]]
+name = 'S-Tab is typed on a search line'
+keys = '/<S-Tab><CR>'
+buffer = "one\ttwo <S-Tab> three\n\u0001 four \u0004 five\n"
+
+[[case]]
+name = 'CTRL-A is typed on a search line'
+keys = '/<C-a><CR>'
+buffer = "one\ttwo <S-Tab> three\n\u0001 four \u0004 five\n"
+
+[[case]]
+name = 'CTRL-D is typed on a search line'
+keys = '/<C-d><CR>'
+buffer = "one\ttwo <S-Tab> three\n\u0001 four \u0004 five\n"
+
+[[case]]
+name = 'CTRL-D is typed on a backward search line'
+keys = 'G$?<C-d><CR>'
+buffer = "one\ttwo <S-Tab> three\n\u0001 four \u0004 five\n"

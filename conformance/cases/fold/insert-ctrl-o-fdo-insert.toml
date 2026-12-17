@@ -1,0 +1,86 @@
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+options = { foldopen = "insert" }
+
+[[case]]
+name = '9GA<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-o>jX<Esc>'
+
+[[case]]
+name = '9GA<C-o>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-o>j<Esc>'
+
+[[case]]
+name = '9GA<C-o>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-o>j'
+
+[[case]]
+name = '1GA<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<C-o>jX<Esc>'
+
+[[case]]
+name = '1GA<C-o>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<C-o>j<Esc>'
+
+[[case]]
+name = '1GA<C-o>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<C-o>j'
+
+[[case]]
+name = '4GA<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-o>kX<Esc>'
+
+[[case]]
+name = '4GA<C-o>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-o>k<Esc>'
+
+[[case]]
+name = '4GA<C-o>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-o>k'
+
+[[case]]
+name = '4GA<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-o>jX<Esc>'
+
+[[case]]
+name = '4GA<C-o>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-o>j<Esc>'
+
+[[case]]
+name = '4GA<C-o>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-o>j'
+
+[[case]]
+name = '7GA<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-o>kX<Esc>'
+
+[[case]]
+name = '7GA<C-o>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-o>k<Esc>'
+
+[[case]]
+name = '7GA<C-o>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-o>k'
+
+[[case]]
+name = '7GA<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-o>jX<Esc>'
+
+[[case]]
+name = '7GA<C-o>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-o>j<Esc>'
+
+[[case]]
+name = '7GA<C-o>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-o>j'

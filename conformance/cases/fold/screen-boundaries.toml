@@ -1,0 +1,23 @@
+[defaults]
+buffer = "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\n"
+options = { foldopen = "" }
+
+[[case]]
+name = "counted screen motion crosses two closed folds"
+keys = ":2,4fold<CR>:6,8fold<CR>gg4gj"
+
+[[case]]
+name = "counted screen motion reaches the first fold"
+keys = ":1,3fold<CR>:6,8fold<CR>G9gk"
+
+[[case]]
+name = "middle counts a fold at the bottom as one line"
+keys = ":6,10fold<CR>ggM"
+
+[[case]]
+name = "counted top alignment inside final fold"
+keys = ":7,10fold<CR>gg9zt"
+
+[[case]]
+name = "top alignment inside first fold"
+keys = ":1,4fold<CR>3Gz<CR>"

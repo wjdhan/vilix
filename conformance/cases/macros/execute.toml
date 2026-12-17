@@ -1,0 +1,219 @@
+# `@{reg}` types the text of a register, `@@` that of the register executed
+# last, `Q` that of the register recorded last; each as often as its count.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+ten
+"""
+
+[[case]]
+name = '@a executes a recording'
+keys = 'qaxq@a'
+
+[[case]]
+name = '@a with a count'
+keys = 'qaxq3@a'
+
+[[case]]
+name = '@a with a count multiplies no count in the register'
+keys = 'qa2xq3@a'
+
+[[case]]
+name = '@a at the end of the line'
+keys = 'qaxq$@a'
+buffer = "ab\n"
+
+[[case]]
+name = '@a with a count larger than the line'
+keys = 'qaxq10@a'
+buffer = "abc\ndef\n"
+
+[[case]]
+name = '@a of a recording of several commands'
+keys = 'qadwjq@a'
+
+[[case]]
+name = '@A executes register a'
+keys = 'qaxq@A'
+
+[[case]]
+name = '@a of an empty register'
+keys = '@ax'
+
+[[case]]
+name = '@a of a register emptied'
+keys = 'qaxqqaq@ax'
+
+[[case]]
+name = '@- executes the small delete register'
+keys = 'qaxq@-x'
+
+[[case]]
+name = '@ with no register name'
+keys = 'qaxq@_x'
+
+[[case]]
+name = '@ with a key that is no character'
+keys = 'qaxq@<Down>x'
+
+[[case]]
+name = '@ given up'
+keys = 'qaxq@<Esc>x'
+
+[[case]]
+name = '@a that inserts'
+keys = 'qaifoo <Esc>q@a'
+
+[[case]]
+name = '@a that inserts, with a count'
+keys = 'qaA!<Esc>q3@a'
+
+[[case]]
+name = '@a that leaves Insert mode on'
+keys = 'Oifoo<Esc>0"ay$dd@a'
+
+[[case]]
+name = '@a that leaves an Operator waiting'
+keys = 'Od<Esc>0"ay$dd@aw'
+
+[[case]]
+name = '@a that leaves a count'
+keys = 'O2<Esc>0"ay$dd@ax'
+
+[[case]]
+name = '@a with an Ex command'
+keys = 'qa:s/e/E/<CR>jq@a'
+
+[[case]]
+name = '@a with a search'
+keys = 'qa/e<CR>xq@a'
+
+[[case]]
+name = '@a of a yanked word'
+keys = 'yiw@0'
+buffer = "x two\nthree\n"
+
+[[case]]
+name = '@" executes the unnamed register'
+keys = 'yiwj@"'
+buffer = "dw two\nthree four\n"
+
+[[case]]
+name = 'a yanked line is executed with its line break'
+keys = '"ayy@a'
+buffer = "dw two\nthree four\nfive six\n"
+
+[[case]]
+name = 'two yanked lines are executed'
+keys = '"ay2jG@a'
+buffer = "dw\nx\n\nthree four\nfive six\nseven\n"
+
+[[case]]
+name = '@. executes the text inserted last'
+keys = 'ix<Esc>u@.'
+
+[[case]]
+name = '@1 executes a deleted line'
+keys = 'ddj@1'
+buffer = "dw\nthree four\nfive six\nseven\n"
+
+[[case]]
+name = '@@ executes the register again'
+keys = 'qaxq@a@@'
+
+[[case]]
+name = '@@ with a count'
+keys = 'qaxq@a3@@'
+
+[[case]]
+name = '@@ after a count keeps no count'
+keys = 'qaxq3@a@@'
+
+[[case]]
+name = '@@ twice'
+keys = 'qaxq@a@@@@'
+
+[[case]]
+name = '@@ with nothing executed'
+keys = '@@x'
+
+[[case]]
+name = '@@ after a recording alone'
+keys = 'qaxq@@'
+
+[[case]]
+name = '@@ is the register executed last'
+keys = 'qaxqqbdwq@b@a@@'
+
+[[case]]
+name = '@@ after Q'
+keys = 'qaxqqbdwq@aQ@@'
+
+[[case]]
+name = '@@ after an empty register was executed'
+keys = 'qaxq@a@b@@'
+
+[[case]]
+name = '@@ at the end of the line'
+keys = 'qaxq$@a@@@@'
+buffer = "ab\n"
+
+[[case]]
+name = 'Q executes the recording'
+keys = 'qaxqQ'
+
+[[case]]
+name = 'Q with a count'
+keys = 'qaxq3Q'
+
+[[case]]
+name = 'Q with nothing recorded'
+keys = 'Qx'
+
+[[case]]
+name = 'Q is the register recorded last'
+keys = 'qaxqqbdwq@aQ'
+
+[[case]]
+name = 'Q after an appending recording'
+keys = 'qaxqqAlqQ'
+
+[[case]]
+name = 'Q at the end of the line'
+keys = 'qaxq$QQ'
+buffer = "ab\n"
+
+[[case]]
+name = 'Q with a count larger than the buffer'
+keys = 'qaddq9Q'
+
+[[case]]
+name = 'Q after a recording of nothing'
+keys = 'qaxqqbqQ'
+
+[[case]]
+name = 'executing applies mappings'
+keys = 'qa<C-k>q:nmap <lt>C-k> x<CR>@a'
+
+[[case]]
+name = 'executing applies the mappings of now'
+keys = ':nmap Z x<CR>qaZq:nmap Z dw<CR>@a'
+
+[[case]]
+name = 'executing applies Insert-mode mappings'
+keys = ':imap jk <lt>Esc><CR>qaifoojkq@a'
+
+[[case]]
+name = 'executing applies a mapping to another register'
+keys = 'qaxq:nmap Z @a<CR>qbZlq@b'
+
+[[case]]
+name = 'a mapping executes a register with a count'
+keys = 'qaxq:nmap Z 2@a<CR>Z'
+
+[[case]]
+name = 'a mapping goes on after the register it executed'
+keys = 'qaxq:nmap Z @aj<CR>Z'

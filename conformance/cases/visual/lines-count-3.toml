@@ -1,0 +1,2817 @@
+# A Text object, plain and with a count, on a Visual region of two lines
+# (`Vj`, `Vk`). A quote object only works within one line: it fails there
+# and leaves the region.
+
+[[case]]
+name = "Vj3i{<Esc> at 1,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [1, 0]
+keys = "Vj3i{<Esc>"
+
+[[case]]
+name = "Vji<lt><Esc> at 1,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [1, 0]
+keys = "Vji<lt><Esc>"
+
+[[case]]
+name = "Vj2a><Esc> at 1,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [1, 0]
+keys = "Vj2a><Esc>"
+
+[[case]]
+name = "Vj3it<Esc> at 1,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [1, 0]
+keys = "Vj3it<Esc>"
+
+[[case]]
+name = "Vji\"<Esc> at 1,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [1, 0]
+keys = "Vji\"<Esc>"
+
+[[case]]
+name = "Vj2a\"<Esc> at 1,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [1, 0]
+keys = "Vj2a\"<Esc>"
+
+[[case]]
+name = "Vj3i'<Esc> at 1,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [1, 0]
+keys = "Vj3i'<Esc>"
+
+[[case]]
+name = "Vji`<Esc> at 1,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [1, 0]
+keys = "Vji`<Esc>"
+
+[[case]]
+name = "Vj2a`<Esc> at 1,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [1, 0]
+keys = "Vj2a`<Esc>"
+
+[[case]]
+name = "Vj3iw<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vj3iw<Esc>"
+
+[[case]]
+name = "Vjaw<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vjaw<Esc>"
+
+[[case]]
+name = "Vk2aw<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vk2aw<Esc>"
+
+[[case]]
+name = "Vj3iW<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vj3iW<Esc>"
+
+[[case]]
+name = "VjaW<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "VjaW<Esc>"
+
+[[case]]
+name = "Vk2aW<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vk2aW<Esc>"
+
+[[case]]
+name = "Vj3is<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vj3is<Esc>"
+
+[[case]]
+name = "Vjas<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vjas<Esc>"
+
+[[case]]
+name = "Vk2as<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vk2as<Esc>"
+
+[[case]]
+name = "Vj3ip<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vj3ip<Esc>"
+
+[[case]]
+name = "Vjap<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vjap<Esc>"
+
+[[case]]
+name = "Vk2ap<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vk2ap<Esc>"
+
+[[case]]
+name = "Vj3i(<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vj3i(<Esc>"
+
+[[case]]
+name = "Vja(<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vja(<Esc>"
+
+[[case]]
+name = "Vk2a(<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vk2a(<Esc>"
+
+[[case]]
+name = "Vj3ib<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vj3ib<Esc>"
+
+[[case]]
+name = "Vji[<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vji[<Esc>"
+
+[[case]]
+name = "Vk2i[<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vk2i[<Esc>"
+
+[[case]]
+name = "Vj3a]<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vj3a]<Esc>"
+
+[[case]]
+name = "Vji{<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vji{<Esc>"
+
+[[case]]
+name = "Vk2i{<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vk2i{<Esc>"
+
+[[case]]
+name = "Vj3aB<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vj3aB<Esc>"
+
+[[case]]
+name = "Vji<lt><Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vji<lt><Esc>"
+
+[[case]]
+name = "Vk2i<lt><Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vk2i<lt><Esc>"
+
+[[case]]
+name = "Vj3a><Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vj3a><Esc>"
+
+[[case]]
+name = "Vjit<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vjit<Esc>"
+
+[[case]]
+name = "Vk2it<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vk2it<Esc>"
+
+[[case]]
+name = "Vj3at<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vj3at<Esc>"
+
+[[case]]
+name = "Vji\"<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vji\"<Esc>"
+
+[[case]]
+name = "Vk2i\"<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vk2i\"<Esc>"
+
+[[case]]
+name = "Vj3a\"<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vj3a\"<Esc>"
+
+[[case]]
+name = "Vji'<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vji'<Esc>"
+
+[[case]]
+name = "Vk2i'<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vk2i'<Esc>"
+
+[[case]]
+name = "Vj3a'<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vj3a'<Esc>"
+
+[[case]]
+name = "Vji`<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vji`<Esc>"
+
+[[case]]
+name = "Vk2i`<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vk2i`<Esc>"
+
+[[case]]
+name = "Vj3a`<Esc> at 2,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 0]
+keys = "Vj3a`<Esc>"
+
+[[case]]
+name = "Vjiw<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vjiw<Esc>"
+
+[[case]]
+name = "Vk2iw<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vk2iw<Esc>"
+
+[[case]]
+name = "Vj3aw<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vj3aw<Esc>"
+
+[[case]]
+name = "VjiW<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "VjiW<Esc>"
+
+[[case]]
+name = "Vk2iW<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vk2iW<Esc>"
+
+[[case]]
+name = "Vj3aW<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vj3aW<Esc>"
+
+[[case]]
+name = "Vjis<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vjis<Esc>"
+
+[[case]]
+name = "Vk2is<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vk2is<Esc>"
+
+[[case]]
+name = "Vj3as<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vj3as<Esc>"
+
+[[case]]
+name = "Vjip<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vjip<Esc>"
+
+[[case]]
+name = "Vk2ip<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vk2ip<Esc>"
+
+[[case]]
+name = "Vj3ap<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vj3ap<Esc>"
+
+[[case]]
+name = "Vji(<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vji(<Esc>"
+
+[[case]]
+name = "Vk2i(<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vk2i(<Esc>"
+
+[[case]]
+name = "Vj3a(<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vj3a(<Esc>"
+
+[[case]]
+name = "Vjib<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vjib<Esc>"
+
+[[case]]
+name = "Vk2ib<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vk2ib<Esc>"
+
+[[case]]
+name = "Vj3i[<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vj3i[<Esc>"
+
+[[case]]
+name = "Vja]<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vja]<Esc>"
+
+[[case]]
+name = "Vk2a]<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vk2a]<Esc>"
+
+[[case]]
+name = "Vj3i{<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vj3i{<Esc>"
+
+[[case]]
+name = "VjaB<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "VjaB<Esc>"
+
+[[case]]
+name = "Vk2aB<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vk2aB<Esc>"
+
+[[case]]
+name = "Vj3i<lt><Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vj3i<lt><Esc>"
+
+[[case]]
+name = "Vja><Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vja><Esc>"
+
+[[case]]
+name = "Vk2a><Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vk2a><Esc>"
+
+[[case]]
+name = "Vj3it<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vj3it<Esc>"
+
+[[case]]
+name = "Vjat<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vjat<Esc>"
+
+[[case]]
+name = "Vk2at<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vk2at<Esc>"
+
+[[case]]
+name = "Vj3i\"<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vj3i\"<Esc>"
+
+[[case]]
+name = "Vja\"<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vja\"<Esc>"
+
+[[case]]
+name = "Vk2a\"<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vk2a\"<Esc>"
+
+[[case]]
+name = "Vj3i'<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vj3i'<Esc>"
+
+[[case]]
+name = "Vja'<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vja'<Esc>"
+
+[[case]]
+name = "Vk2a'<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vk2a'<Esc>"
+
+[[case]]
+name = "Vj3i`<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vj3i`<Esc>"
+
+[[case]]
+name = "Vja`<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vja`<Esc>"
+
+[[case]]
+name = "Vk2a`<Esc> at 2,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 2]
+keys = "Vk2a`<Esc>"
+
+[[case]]
+name = "Vj3iw<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vj3iw<Esc>"
+
+[[case]]
+name = "Vjaw<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vjaw<Esc>"
+
+[[case]]
+name = "Vk2aw<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vk2aw<Esc>"
+
+[[case]]
+name = "Vj3iW<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vj3iW<Esc>"
+
+[[case]]
+name = "VjaW<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "VjaW<Esc>"
+
+[[case]]
+name = "Vk2aW<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vk2aW<Esc>"
+
+[[case]]
+name = "Vj3is<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vj3is<Esc>"
+
+[[case]]
+name = "Vjas<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vjas<Esc>"
+
+[[case]]
+name = "Vk2as<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vk2as<Esc>"
+
+[[case]]
+name = "Vj3ip<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vj3ip<Esc>"
+
+[[case]]
+name = "Vjap<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vjap<Esc>"
+
+[[case]]
+name = "Vk2ap<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vk2ap<Esc>"
+
+[[case]]
+name = "Vj3i(<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vj3i(<Esc>"
+
+[[case]]
+name = "Vja(<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vja(<Esc>"
+
+[[case]]
+name = "Vk2a(<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vk2a(<Esc>"
+
+[[case]]
+name = "Vj3ib<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vj3ib<Esc>"
+
+[[case]]
+name = "Vji[<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vji[<Esc>"
+
+[[case]]
+name = "Vk2i[<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vk2i[<Esc>"
+
+[[case]]
+name = "Vj3a]<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vj3a]<Esc>"
+
+[[case]]
+name = "Vji{<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vji{<Esc>"
+
+[[case]]
+name = "Vk2i{<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vk2i{<Esc>"
+
+[[case]]
+name = "Vj3aB<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vj3aB<Esc>"
+
+[[case]]
+name = "Vji<lt><Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vji<lt><Esc>"
+
+[[case]]
+name = "Vk2i<lt><Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vk2i<lt><Esc>"
+
+[[case]]
+name = "Vj3a><Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vj3a><Esc>"
+
+[[case]]
+name = "Vjit<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vjit<Esc>"
+
+[[case]]
+name = "Vk2it<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vk2it<Esc>"
+
+[[case]]
+name = "Vj3at<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vj3at<Esc>"
+
+[[case]]
+name = "Vji\"<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vji\"<Esc>"
+
+[[case]]
+name = "Vk2i\"<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vk2i\"<Esc>"
+
+[[case]]
+name = "Vj3a\"<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vj3a\"<Esc>"
+
+[[case]]
+name = "Vji'<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vji'<Esc>"
+
+[[case]]
+name = "Vk2i'<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vk2i'<Esc>"
+
+[[case]]
+name = "Vj3a'<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vj3a'<Esc>"
+
+[[case]]
+name = "Vji`<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vji`<Esc>"
+
+[[case]]
+name = "Vk2i`<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vk2i`<Esc>"
+
+[[case]]
+name = "Vj3a`<Esc> at 2,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [2, 4]
+keys = "Vj3a`<Esc>"
+
+[[case]]
+name = "Vjiw<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vjiw<Esc>"
+
+[[case]]
+name = "Vk2iw<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vk2iw<Esc>"
+
+[[case]]
+name = "Vj3aw<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj3aw<Esc>"
+
+[[case]]
+name = "VjiW<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "VjiW<Esc>"
+
+[[case]]
+name = "Vk2iW<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vk2iW<Esc>"
+
+[[case]]
+name = "Vj3aW<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj3aW<Esc>"
+
+[[case]]
+name = "Vjis<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vjis<Esc>"
+
+[[case]]
+name = "Vk2is<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vk2is<Esc>"
+
+[[case]]
+name = "Vj3as<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj3as<Esc>"
+
+[[case]]
+name = "Vjip<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vjip<Esc>"
+
+[[case]]
+name = "Vk2ip<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vk2ip<Esc>"
+
+[[case]]
+name = "Vj3ap<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj3ap<Esc>"
+
+[[case]]
+name = "Vji(<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vji(<Esc>"
+
+[[case]]
+name = "Vk2i(<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vk2i(<Esc>"
+
+[[case]]
+name = "Vj3a(<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj3a(<Esc>"
+
+[[case]]
+name = "Vjib<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vjib<Esc>"
+
+[[case]]
+name = "Vk2ib<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vk2ib<Esc>"
+
+[[case]]
+name = "Vj3i[<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj3i[<Esc>"
+
+[[case]]
+name = "Vja]<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vja]<Esc>"
+
+[[case]]
+name = "Vk2a]<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vk2a]<Esc>"
+
+[[case]]
+name = "Vj3i{<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj3i{<Esc>"
+
+[[case]]
+name = "VjaB<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "VjaB<Esc>"
+
+[[case]]
+name = "Vk2aB<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vk2aB<Esc>"
+
+[[case]]
+name = "Vj3i<lt><Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj3i<lt><Esc>"
+
+[[case]]
+name = "Vja><Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vja><Esc>"
+
+[[case]]
+name = "Vk2a><Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vk2a><Esc>"
+
+[[case]]
+name = "Vj3it<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj3it<Esc>"
+
+[[case]]
+name = "Vjat<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vjat<Esc>"
+
+[[case]]
+name = "Vk2at<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vk2at<Esc>"
+
+[[case]]
+name = "Vji\"<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vji\"<Esc>"
+
+[[case]]
+name = "Vj2i\"<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj2i\"<Esc>"
+
+[[case]]
+name = "Vj3i\"<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj3i\"<Esc>"
+
+[[case]]
+name = "Vja\"<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vja\"<Esc>"
+
+[[case]]
+name = "Vj2a\"<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj2a\"<Esc>"
+
+[[case]]
+name = "Vj3a\"<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj3a\"<Esc>"
+
+[[case]]
+name = "Vk2a\"<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vk2a\"<Esc>"
+
+[[case]]
+name = "Vj3i'<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj3i'<Esc>"
+
+[[case]]
+name = "Vja'<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vja'<Esc>"
+
+[[case]]
+name = "Vk2a'<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vk2a'<Esc>"
+
+[[case]]
+name = "Vj3i`<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vj3i`<Esc>"
+
+[[case]]
+name = "Vja`<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vja`<Esc>"
+
+[[case]]
+name = "Vk2a`<Esc> at 3,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 0]
+keys = "Vk2a`<Esc>"
+
+[[case]]
+name = "Vj3iw<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3iw<Esc>"
+
+[[case]]
+name = "Vjaw<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vjaw<Esc>"
+
+[[case]]
+name = "Vk2aw<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vk2aw<Esc>"
+
+[[case]]
+name = "Vj3iW<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3iW<Esc>"
+
+[[case]]
+name = "VjaW<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "VjaW<Esc>"
+
+[[case]]
+name = "Vk2aW<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vk2aW<Esc>"
+
+[[case]]
+name = "Vj3is<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3is<Esc>"
+
+[[case]]
+name = "Vjas<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vjas<Esc>"
+
+[[case]]
+name = "Vk2as<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vk2as<Esc>"
+
+[[case]]
+name = "Vj3ip<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3ip<Esc>"
+
+[[case]]
+name = "Vjap<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vjap<Esc>"
+
+[[case]]
+name = "Vk2ap<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vk2ap<Esc>"
+
+[[case]]
+name = "Vj3i(<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3i(<Esc>"
+
+[[case]]
+name = "Vja(<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vja(<Esc>"
+
+[[case]]
+name = "Vk2a(<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vk2a(<Esc>"
+
+[[case]]
+name = "Vj3ib<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3ib<Esc>"
+
+[[case]]
+name = "Vji[<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vji[<Esc>"
+
+[[case]]
+name = "Vk2i[<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vk2i[<Esc>"
+
+[[case]]
+name = "Vj3a]<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3a]<Esc>"
+
+[[case]]
+name = "Vji{<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vji{<Esc>"
+
+[[case]]
+name = "Vk2i{<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vk2i{<Esc>"
+
+[[case]]
+name = "Vj3aB<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3aB<Esc>"
+
+[[case]]
+name = "Vji<lt><Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vji<lt><Esc>"
+
+[[case]]
+name = "Vk2i<lt><Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vk2i<lt><Esc>"
+
+[[case]]
+name = "Vj3a><Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3a><Esc>"
+
+[[case]]
+name = "Vjit<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vjit<Esc>"
+
+[[case]]
+name = "Vk2it<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vk2it<Esc>"
+
+[[case]]
+name = "Vj3at<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3at<Esc>"
+
+[[case]]
+name = "Vji\"<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vji\"<Esc>"
+
+[[case]]
+name = "Vj2i\"<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj2i\"<Esc>"
+
+[[case]]
+name = "Vj3i\"<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3i\"<Esc>"
+
+[[case]]
+name = "Vk2i\"<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vk2i\"<Esc>"
+
+[[case]]
+name = "Vja\"<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vja\"<Esc>"
+
+[[case]]
+name = "Vj2a\"<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj2a\"<Esc>"
+
+[[case]]
+name = "Vj3a\"<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3a\"<Esc>"
+
+[[case]]
+name = "Vji'<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vji'<Esc>"
+
+[[case]]
+name = "Vk2i'<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vk2i'<Esc>"
+
+[[case]]
+name = "Vj3a'<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3a'<Esc>"
+
+[[case]]
+name = "Vji`<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vji`<Esc>"
+
+[[case]]
+name = "Vk2i`<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vk2i`<Esc>"
+
+[[case]]
+name = "Vj3a`<Esc> at 3,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [3, 2]
+keys = "Vj3a`<Esc>"
+
+[[case]]
+name = "Vjiw<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vjiw<Esc>"
+
+[[case]]
+name = "Vj2aw<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vj2aw<Esc>"
+
+[[case]]
+name = "Vj3iW<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vj3iW<Esc>"
+
+[[case]]
+name = "Vjis<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vjis<Esc>"
+
+[[case]]
+name = "Vj2as<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vj2as<Esc>"
+
+[[case]]
+name = "Vj3ip<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vj3ip<Esc>"
+
+[[case]]
+name = "Vji(<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vji(<Esc>"
+
+[[case]]
+name = "Vj2a(<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vj2a(<Esc>"
+
+[[case]]
+name = "Vj3ib<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vj3ib<Esc>"
+
+[[case]]
+name = "Vja]<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vja]<Esc>"
+
+[[case]]
+name = "Vj2i{<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vj2i{<Esc>"
+
+[[case]]
+name = "Vj3aB<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vj3aB<Esc>"
+
+[[case]]
+name = "Vja><Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vja><Esc>"
+
+[[case]]
+name = "Vj2it<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vj2it<Esc>"
+
+[[case]]
+name = "Vj3at<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vj3at<Esc>"
+
+[[case]]
+name = "Vja\"<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vja\"<Esc>"
+
+[[case]]
+name = "Vj2i'<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vj2i'<Esc>"
+
+[[case]]
+name = "Vj3a'<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vj3a'<Esc>"
+
+[[case]]
+name = "Vja`<Esc> at 4,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 0]
+keys = "Vja`<Esc>"
+
+[[case]]
+name = "Vj2iw<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vj2iw<Esc>"
+
+[[case]]
+name = "Vj3aw<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vj3aw<Esc>"
+
+[[case]]
+name = "VjaW<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "VjaW<Esc>"
+
+[[case]]
+name = "Vj2is<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vj2is<Esc>"
+
+[[case]]
+name = "Vj3as<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vj3as<Esc>"
+
+[[case]]
+name = "Vjap<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vjap<Esc>"
+
+[[case]]
+name = "Vj2i(<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vj2i(<Esc>"
+
+[[case]]
+name = "Vj3a(<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vj3a(<Esc>"
+
+[[case]]
+name = "Vji[<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vji[<Esc>"
+
+[[case]]
+name = "Vj2a]<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vj2a]<Esc>"
+
+[[case]]
+name = "Vj3i{<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vj3i{<Esc>"
+
+[[case]]
+name = "Vji<lt><Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vji<lt><Esc>"
+
+[[case]]
+name = "Vj2a><Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vj2a><Esc>"
+
+[[case]]
+name = "Vj3it<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vj3it<Esc>"
+
+[[case]]
+name = "Vji\"<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vji\"<Esc>"
+
+[[case]]
+name = "Vj2a\"<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vj2a\"<Esc>"
+
+[[case]]
+name = "Vj3i'<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vj3i'<Esc>"
+
+[[case]]
+name = "Vji`<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vji`<Esc>"
+
+[[case]]
+name = "Vj2a`<Esc> at 4,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 2]
+keys = "Vj2a`<Esc>"
+
+[[case]]
+name = "Vj3iw<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vj3iw<Esc>"
+
+[[case]]
+name = "VjiW<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "VjiW<Esc>"
+
+[[case]]
+name = "Vj2aW<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vj2aW<Esc>"
+
+[[case]]
+name = "Vj3is<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vj3is<Esc>"
+
+[[case]]
+name = "Vjip<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vjip<Esc>"
+
+[[case]]
+name = "Vj2ap<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vj2ap<Esc>"
+
+[[case]]
+name = "Vj3i(<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vj3i(<Esc>"
+
+[[case]]
+name = "Vjib<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vjib<Esc>"
+
+[[case]]
+name = "Vj2i[<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vj2i[<Esc>"
+
+[[case]]
+name = "Vj3a]<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vj3a]<Esc>"
+
+[[case]]
+name = "VjaB<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "VjaB<Esc>"
+
+[[case]]
+name = "Vj2i<lt><Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vj2i<lt><Esc>"
+
+[[case]]
+name = "Vj3a><Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vj3a><Esc>"
+
+[[case]]
+name = "Vjat<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vjat<Esc>"
+
+[[case]]
+name = "Vj2i\"<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vj2i\"<Esc>"
+
+[[case]]
+name = "Vj3a\"<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vj3a\"<Esc>"
+
+[[case]]
+name = "Vja'<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vja'<Esc>"
+
+[[case]]
+name = "Vj2i`<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vj2i`<Esc>"
+
+[[case]]
+name = "Vj3a`<Esc> at 4,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 4]
+keys = "Vj3a`<Esc>"
+
+[[case]]
+name = "Vjaw<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vjaw<Esc>"
+
+[[case]]
+name = "Vj2iW<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vj2iW<Esc>"
+
+[[case]]
+name = "Vj3aW<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vj3aW<Esc>"
+
+[[case]]
+name = "Vjas<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vjas<Esc>"
+
+[[case]]
+name = "Vj2ip<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vj2ip<Esc>"
+
+[[case]]
+name = "Vj3ap<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vj3ap<Esc>"
+
+[[case]]
+name = "Vja(<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vja(<Esc>"
+
+[[case]]
+name = "Vj2ib<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vj2ib<Esc>"
+
+[[case]]
+name = "Vj3i[<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vj3i[<Esc>"
+
+[[case]]
+name = "Vji{<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vji{<Esc>"
+
+[[case]]
+name = "Vj2aB<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vj2aB<Esc>"
+
+[[case]]
+name = "Vj3i<lt><Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vj3i<lt><Esc>"
+
+[[case]]
+name = "Vjit<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vjit<Esc>"
+
+[[case]]
+name = "Vj2at<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vj2at<Esc>"
+
+[[case]]
+name = "Vj3i\"<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vj3i\"<Esc>"
+
+[[case]]
+name = "Vji'<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vji'<Esc>"
+
+[[case]]
+name = "Vj2a'<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vj2a'<Esc>"
+
+[[case]]
+name = "Vj3i`<Esc> at 4,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 6]
+keys = "Vj3i`<Esc>"
+
+[[case]]
+name = "Vjiw<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vjiw<Esc>"
+
+[[case]]
+name = "Vj2aw<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vj2aw<Esc>"
+
+[[case]]
+name = "Vj3iW<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vj3iW<Esc>"
+
+[[case]]
+name = "Vjis<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vjis<Esc>"
+
+[[case]]
+name = "Vj2as<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vj2as<Esc>"
+
+[[case]]
+name = "Vj3ip<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vj3ip<Esc>"
+
+[[case]]
+name = "Vji(<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vji(<Esc>"
+
+[[case]]
+name = "Vj2a(<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vj2a(<Esc>"
+
+[[case]]
+name = "Vj3ib<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vj3ib<Esc>"
+
+[[case]]
+name = "Vja]<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vja]<Esc>"
+
+[[case]]
+name = "Vj2i{<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vj2i{<Esc>"
+
+[[case]]
+name = "Vj3aB<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vj3aB<Esc>"
+
+[[case]]
+name = "Vja><Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vja><Esc>"
+
+[[case]]
+name = "Vj2it<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vj2it<Esc>"
+
+[[case]]
+name = "Vj3at<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vj3at<Esc>"
+
+[[case]]
+name = "Vja\"<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vja\"<Esc>"
+
+[[case]]
+name = "Vj2i'<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vj2i'<Esc>"
+
+[[case]]
+name = "Vj3a'<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vj3a'<Esc>"
+
+[[case]]
+name = "Vja`<Esc> at 4,8 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [4, 8]
+keys = "Vja`<Esc>"
+
+[[case]]
+name = "Vj2iw<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vj2iw<Esc>"
+
+[[case]]
+name = "Vj3aw<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vj3aw<Esc>"
+
+[[case]]
+name = "VjaW<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "VjaW<Esc>"
+
+[[case]]
+name = "Vj2is<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vj2is<Esc>"
+
+[[case]]
+name = "Vj3as<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vj3as<Esc>"
+
+[[case]]
+name = "Vjap<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vjap<Esc>"
+
+[[case]]
+name = "Vj2i(<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vj2i(<Esc>"
+
+[[case]]
+name = "Vj3a(<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vj3a(<Esc>"
+
+[[case]]
+name = "Vji[<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vji[<Esc>"
+
+[[case]]
+name = "Vj2a]<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vj2a]<Esc>"
+
+[[case]]
+name = "Vj3i{<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vj3i{<Esc>"
+
+[[case]]
+name = "Vji<lt><Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vji<lt><Esc>"
+
+[[case]]
+name = "Vj2a><Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vj2a><Esc>"
+
+[[case]]
+name = "Vj3it<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vj3it<Esc>"
+
+[[case]]
+name = "Vji\"<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vji\"<Esc>"
+
+[[case]]
+name = "Vj2a\"<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vj2a\"<Esc>"
+
+[[case]]
+name = "Vj3i'<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vj3i'<Esc>"
+
+[[case]]
+name = "Vji`<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vji`<Esc>"
+
+[[case]]
+name = "Vj2a`<Esc> at 5,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [5, 0]
+keys = "Vj2a`<Esc>"
+
+[[case]]
+name = "Vj3iw<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vj3iw<Esc>"
+
+[[case]]
+name = "VjiW<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "VjiW<Esc>"
+
+[[case]]
+name = "Vj2aW<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vj2aW<Esc>"
+
+[[case]]
+name = "Vj3is<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vj3is<Esc>"
+
+[[case]]
+name = "Vjip<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vjip<Esc>"
+
+[[case]]
+name = "Vj2ap<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vj2ap<Esc>"
+
+[[case]]
+name = "Vj3i(<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vj3i(<Esc>"
+
+[[case]]
+name = "Vjib<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vjib<Esc>"
+
+[[case]]
+name = "Vj2i[<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vj2i[<Esc>"
+
+[[case]]
+name = "Vj3a]<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vj3a]<Esc>"
+
+[[case]]
+name = "VjaB<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "VjaB<Esc>"
+
+[[case]]
+name = "Vj2i<lt><Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vj2i<lt><Esc>"
+
+[[case]]
+name = "Vj3a><Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vj3a><Esc>"
+
+[[case]]
+name = "Vjat<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vjat<Esc>"
+
+[[case]]
+name = "Vj2i\"<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vj2i\"<Esc>"
+
+[[case]]
+name = "Vj3a\"<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vj3a\"<Esc>"
+
+[[case]]
+name = "Vja'<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vja'<Esc>"
+
+[[case]]
+name = "Vj2i`<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vj2i`<Esc>"
+
+[[case]]
+name = "Vj3a`<Esc> at 6,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [6, 0]
+keys = "Vj3a`<Esc>"
+
+[[case]]
+name = "Vjaw<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vjaw<Esc>"
+
+[[case]]
+name = "Vj2iW<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vj2iW<Esc>"
+
+[[case]]
+name = "Vj3aW<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vj3aW<Esc>"
+
+[[case]]
+name = "Vjas<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vjas<Esc>"
+
+[[case]]
+name = "Vj2ip<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vj2ip<Esc>"
+
+[[case]]
+name = "Vj3ap<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vj3ap<Esc>"
+
+[[case]]
+name = "Vja(<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vja(<Esc>"
+
+[[case]]
+name = "Vj2ib<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vj2ib<Esc>"
+
+[[case]]
+name = "Vj3i[<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vj3i[<Esc>"
+
+[[case]]
+name = "Vji{<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vji{<Esc>"
+
+[[case]]
+name = "Vj2aB<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vj2aB<Esc>"
+
+[[case]]
+name = "Vj3i<lt><Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vj3i<lt><Esc>"
+
+[[case]]
+name = "Vjit<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vjit<Esc>"
+
+[[case]]
+name = "Vj2at<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vj2at<Esc>"
+
+[[case]]
+name = "Vj3i\"<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vj3i\"<Esc>"
+
+[[case]]
+name = "Vji'<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vji'<Esc>"
+
+[[case]]
+name = "Vj2a'<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vj2a'<Esc>"
+
+[[case]]
+name = "Vj3i`<Esc> at 7,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [7, 0]
+keys = "Vj3i`<Esc>"
+
+[[case]]
+name = "Vjiw<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vjiw<Esc>"
+
+[[case]]
+name = "Vj2aw<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vj2aw<Esc>"
+
+[[case]]
+name = "Vj3iW<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vj3iW<Esc>"
+
+[[case]]
+name = "Vjis<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vjis<Esc>"
+
+[[case]]
+name = "Vj2as<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vj2as<Esc>"
+
+[[case]]
+name = "Vj3ip<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vj3ip<Esc>"
+
+[[case]]
+name = "Vji(<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vji(<Esc>"
+
+[[case]]
+name = "Vj2a(<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vj2a(<Esc>"
+
+[[case]]
+name = "Vj3ib<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vj3ib<Esc>"
+
+[[case]]
+name = "Vja]<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vja]<Esc>"
+
+[[case]]
+name = "Vj2i{<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vj2i{<Esc>"
+
+[[case]]
+name = "Vj3aB<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vj3aB<Esc>"
+
+[[case]]
+name = "Vja><Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vja><Esc>"
+
+[[case]]
+name = "Vj2it<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vj2it<Esc>"
+
+[[case]]
+name = "Vj3at<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vj3at<Esc>"
+
+[[case]]
+name = "Vja\"<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vja\"<Esc>"
+
+[[case]]
+name = "Vj2i'<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vj2i'<Esc>"
+
+[[case]]
+name = "Vj3a'<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vj3a'<Esc>"
+
+[[case]]
+name = "Vja`<Esc> at 8,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 0]
+keys = "Vja`<Esc>"
+
+[[case]]
+name = "Vj2iw<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vj2iw<Esc>"
+
+[[case]]
+name = "Vj3aw<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vj3aw<Esc>"
+
+[[case]]
+name = "VjaW<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "VjaW<Esc>"
+
+[[case]]
+name = "Vj2is<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vj2is<Esc>"
+
+[[case]]
+name = "Vj3as<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vj3as<Esc>"
+
+[[case]]
+name = "Vjap<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vjap<Esc>"
+
+[[case]]
+name = "Vj2i(<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vj2i(<Esc>"
+
+[[case]]
+name = "Vj3a(<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vj3a(<Esc>"
+
+[[case]]
+name = "Vji[<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vji[<Esc>"
+
+[[case]]
+name = "Vj2a]<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vj2a]<Esc>"
+
+[[case]]
+name = "Vj3i{<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vj3i{<Esc>"
+
+[[case]]
+name = "Vji<lt><Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vji<lt><Esc>"
+
+[[case]]
+name = "Vj2a><Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vj2a><Esc>"
+
+[[case]]
+name = "Vj3it<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vj3it<Esc>"
+
+[[case]]
+name = "Vji\"<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vji\"<Esc>"
+
+[[case]]
+name = "Vj2a\"<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vj2a\"<Esc>"
+
+[[case]]
+name = "Vj3i'<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vj3i'<Esc>"
+
+[[case]]
+name = "Vji`<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vji`<Esc>"
+
+[[case]]
+name = "Vj2a`<Esc> at 8,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [8, 2]
+keys = "Vj2a`<Esc>"
+
+[[case]]
+name = "Vj3iw<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vj3iw<Esc>"
+
+[[case]]
+name = "VjiW<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "VjiW<Esc>"
+
+[[case]]
+name = "Vj2aW<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vj2aW<Esc>"
+
+[[case]]
+name = "Vj3is<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vj3is<Esc>"
+
+[[case]]
+name = "Vjip<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vjip<Esc>"
+
+[[case]]
+name = "Vj2ap<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vj2ap<Esc>"
+
+[[case]]
+name = "Vj3i(<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vj3i(<Esc>"
+
+[[case]]
+name = "Vjib<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vjib<Esc>"
+
+[[case]]
+name = "Vj2i[<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vj2i[<Esc>"
+
+[[case]]
+name = "Vj3a]<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vj3a]<Esc>"
+
+[[case]]
+name = "VjaB<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "VjaB<Esc>"
+
+[[case]]
+name = "Vj2i<lt><Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vj2i<lt><Esc>"
+
+[[case]]
+name = "Vj3a><Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vj3a><Esc>"
+
+[[case]]
+name = "Vjat<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vjat<Esc>"
+
+[[case]]
+name = "Vj2i\"<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vj2i\"<Esc>"
+
+[[case]]
+name = "Vj3a\"<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vj3a\"<Esc>"
+
+[[case]]
+name = "Vja'<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vja'<Esc>"
+
+[[case]]
+name = "Vj2i`<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vj2i`<Esc>"
+
+[[case]]
+name = "Vj3a`<Esc> at 9,0 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 0]
+keys = "Vj3a`<Esc>"
+
+[[case]]
+name = "Vjaw<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vjaw<Esc>"
+
+[[case]]
+name = "Vj2iW<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vj2iW<Esc>"
+
+[[case]]
+name = "Vj3aW<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vj3aW<Esc>"
+
+[[case]]
+name = "Vjas<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vjas<Esc>"
+
+[[case]]
+name = "Vj2ip<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vj2ip<Esc>"
+
+[[case]]
+name = "Vj3ap<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vj3ap<Esc>"
+
+[[case]]
+name = "Vja(<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vja(<Esc>"
+
+[[case]]
+name = "Vj2ib<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vj2ib<Esc>"
+
+[[case]]
+name = "Vj3i[<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vj3i[<Esc>"
+
+[[case]]
+name = "Vji{<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vji{<Esc>"
+
+[[case]]
+name = "Vj2aB<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vj2aB<Esc>"
+
+[[case]]
+name = "Vj3i<lt><Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vj3i<lt><Esc>"
+
+[[case]]
+name = "Vjit<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vjit<Esc>"
+
+[[case]]
+name = "Vj2it<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vj2it<Esc>"
+
+[[case]]
+name = "Vjat<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vjat<Esc>"
+
+[[case]]
+name = "Vj2at<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vj2at<Esc>"
+
+[[case]]
+name = "Vj3i\"<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vj3i\"<Esc>"
+
+[[case]]
+name = "Vji'<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vji'<Esc>"
+
+[[case]]
+name = "Vj2a'<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vj2a'<Esc>"
+
+[[case]]
+name = "Vj3i`<Esc> at 9,2 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 2]
+keys = "Vj3i`<Esc>"
+
+[[case]]
+name = "Vjiw<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vjiw<Esc>"
+
+[[case]]
+name = "Vj2aw<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vj2aw<Esc>"
+
+[[case]]
+name = "Vj3iW<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vj3iW<Esc>"
+
+[[case]]
+name = "Vjis<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vjis<Esc>"
+
+[[case]]
+name = "Vj2as<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vj2as<Esc>"
+
+[[case]]
+name = "Vj3ip<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vj3ip<Esc>"
+
+[[case]]
+name = "Vji(<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vji(<Esc>"
+
+[[case]]
+name = "Vj2a(<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vj2a(<Esc>"
+
+[[case]]
+name = "Vj3ib<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vj3ib<Esc>"
+
+[[case]]
+name = "Vja]<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vja]<Esc>"
+
+[[case]]
+name = "Vj2i{<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vj2i{<Esc>"
+
+[[case]]
+name = "Vj3aB<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vj3aB<Esc>"
+
+[[case]]
+name = "Vja><Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vja><Esc>"
+
+[[case]]
+name = "Vj2it<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vj2it<Esc>"
+
+[[case]]
+name = "Vj3at<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vj3at<Esc>"
+
+[[case]]
+name = "Vja\"<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vja\"<Esc>"
+
+[[case]]
+name = "Vj2i'<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vj2i'<Esc>"
+
+[[case]]
+name = "Vj3a'<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vj3a'<Esc>"
+
+[[case]]
+name = "Vja`<Esc> at 9,4 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 4]
+keys = "Vja`<Esc>"
+
+[[case]]
+name = "Vj2iw<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vj2iw<Esc>"
+
+[[case]]
+name = "Vj3aw<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vj3aw<Esc>"
+
+[[case]]
+name = "VjaW<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "VjaW<Esc>"
+
+[[case]]
+name = "Vj2is<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vj2is<Esc>"
+
+[[case]]
+name = "Vj3as<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vj3as<Esc>"
+
+[[case]]
+name = "Vjap<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vjap<Esc>"
+
+[[case]]
+name = "Vj2i(<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vj2i(<Esc>"
+
+[[case]]
+name = "Vj3a(<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vj3a(<Esc>"
+
+[[case]]
+name = "Vji[<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vji[<Esc>"
+
+[[case]]
+name = "Vj2a]<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vj2a]<Esc>"
+
+[[case]]
+name = "Vj3i{<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vj3i{<Esc>"
+
+[[case]]
+name = "Vji<lt><Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vji<lt><Esc>"
+
+[[case]]
+name = "Vj2a><Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vj2a><Esc>"
+
+[[case]]
+name = "Vj3it<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vj3it<Esc>"
+
+[[case]]
+name = "Vji\"<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vji\"<Esc>"
+
+[[case]]
+name = "Vj2a\"<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vj2a\"<Esc>"
+
+[[case]]
+name = "Vj3i'<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vj3i'<Esc>"
+
+[[case]]
+name = "Vji`<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vji`<Esc>"
+
+[[case]]
+name = "Vj2a`<Esc> at 9,6 in (\\n  [ {\\n  <x\\n  y> \\\"s\\\" }\\n ]\\n)\\n\\n<p>\\n<q>t</q>\\n</p>"
+buffer = "(\n  [ {\n  <x\n  y> \"s\" }\n ]\n)\n\n<p>\n<q>t</q>\n</p>"
+cursor = [9, 6]
+keys = "Vj2a`<Esc>"

@@ -1,0 +1,15 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"q:ZZ","input":"fb41aa6b5adcfecd","text":"\n","cursor":[1,0],"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":"q:ZQ","input":"fb419f6b5adcec1c","text":"\n","cursor":[1,0],"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":":abc<C-f>ZZ","input":"2d0caece054db5ec","text":"abc\n","cursor":[1,3],"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":":abc<C-f>ZQ","input":"2d0cb9ce054dc89d","text":"abc\n","cursor":[1,3],"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":"q::tabclose<CR>","input":"a44d2da8a665f0f1","text":"one two\nthree four\nfive\n","cursor":[1,0],"mode":"cmdline","registers":{":":{"text":"tabclose","type":"charwise"}}},
+    {"name":"q::tabonly<CR>","input":"d075bda59bab3453","text":"one two\nthree four\nfive\n","cursor":[1,0],"mode":"cmdline","registers":{":":{"text":"tabonly","type":"charwise"}}},
+    {"name":":abc<C-f>:tabclose<CR>","input":"b2d1f891683f6a2a","text":"one two\nthree four\nfive\n","cursor":[1,0],"mode":"cmdline","registers":{":":{"text":"tabclose","type":"charwise"}}},
+    {"name":":abc<C-f>:tabonly<CR>","input":"861dba0935a4f64e","text":"one two\nthree four\nfive\n","cursor":[1,0],"mode":"cmdline","registers":{":":{"text":"tabonly","type":"charwise"}}},
+    {"name":"tabclose with a count leaves both tabs intact","input":"36500b35665935fd","text":"\n","cursor":[1,0],"mode":"cmdline","registers":{":":{"text":"1tabclose","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":0,"windows":[[1,0,80,21]]},"tabs":[2,2]},
+    {"name":"tabonly with a count leaves both tabs intact","input":"57226aba0c49fc54","text":"\n","cursor":[1,0],"mode":"cmdline","registers":{":":{"text":"2tabonly","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":0,"windows":[[1,0,80,21]]},"tabs":[2,2]}
+  ]
+}

@@ -1,0 +1,8015 @@
+# `:m` (`:help :move`) at folds: the folds go with the lines they start in.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = 'A: 1G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m0<CR>'
+
+[[case]]
+name = 'A: 1G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m1<CR>'
+
+[[case]]
+name = 'A: 1G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m2<CR>'
+
+[[case]]
+name = 'A: 1G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m3<CR>'
+
+[[case]]
+name = 'A: 1G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m4<CR>'
+
+[[case]]
+name = 'A: 1G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m5<CR>'
+
+[[case]]
+name = 'A: 1G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m6<CR>'
+
+[[case]]
+name = 'A: 1G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m7<CR>'
+
+[[case]]
+name = 'A: 1G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m8<CR>'
+
+[[case]]
+name = 'A: 1G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m9<CR>'
+
+[[case]]
+name = 'A: 1G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m10<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m0<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m1<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m2<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m3<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m4<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m5<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m6<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m7<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m8<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m9<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m10<CR>'
+
+[[case]]
+name = 'A: 1G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:-1,.m0<CR>'
+
+[[case]]
+name = 'A: 1G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:-1,.m1<CR>'
+
+[[case]]
+name = 'A: 1G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:-1,.m2<CR>'
+
+[[case]]
+name = 'A: 1G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:-1,.m3<CR>'
+
+[[case]]
+name = 'A: 1G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:-1,.m4<CR>'
+
+[[case]]
+name = 'A: 1G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:-1,.m5<CR>'
+
+[[case]]
+name = 'A: 1G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:-1,.m6<CR>'
+
+[[case]]
+name = 'A: 1G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:-1,.m7<CR>'
+
+[[case]]
+name = 'A: 1G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:-1,.m8<CR>'
+
+[[case]]
+name = 'A: 1G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:-1,.m9<CR>'
+
+[[case]]
+name = 'A: 1G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:-1,.m10<CR>'
+
+[[case]]
+name = 'A: 2G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:m0<CR>'
+
+[[case]]
+name = 'A: 2G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:m1<CR>'
+
+[[case]]
+name = 'A: 2G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:m2<CR>'
+
+[[case]]
+name = 'A: 2G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:m3<CR>'
+
+[[case]]
+name = 'A: 2G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:m4<CR>'
+
+[[case]]
+name = 'A: 2G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:m5<CR>'
+
+[[case]]
+name = 'A: 2G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:m6<CR>'
+
+[[case]]
+name = 'A: 2G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:m7<CR>'
+
+[[case]]
+name = 'A: 2G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:m8<CR>'
+
+[[case]]
+name = 'A: 2G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:m9<CR>'
+
+[[case]]
+name = 'A: 2G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:m10<CR>'
+
+[[case]]
+name = 'A: 2G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:.,+1m0<CR>'
+
+[[case]]
+name = 'A: 2G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:.,+1m1<CR>'
+
+[[case]]
+name = 'A: 2G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:.,+1m2<CR>'
+
+[[case]]
+name = 'A: 2G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:.,+1m3<CR>'
+
+[[case]]
+name = 'A: 2G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:.,+1m4<CR>'
+
+[[case]]
+name = 'A: 2G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:.,+1m5<CR>'
+
+[[case]]
+name = 'A: 2G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:.,+1m6<CR>'
+
+[[case]]
+name = 'A: 2G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:.,+1m7<CR>'
+
+[[case]]
+name = 'A: 2G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:.,+1m8<CR>'
+
+[[case]]
+name = 'A: 2G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:.,+1m9<CR>'
+
+[[case]]
+name = 'A: 2G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:.,+1m10<CR>'
+
+[[case]]
+name = 'A: 2G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:-1,.m0<CR>'
+
+[[case]]
+name = 'A: 2G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:-1,.m1<CR>'
+
+[[case]]
+name = 'A: 2G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:-1,.m2<CR>'
+
+[[case]]
+name = 'A: 2G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:-1,.m3<CR>'
+
+[[case]]
+name = 'A: 2G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:-1,.m4<CR>'
+
+[[case]]
+name = 'A: 2G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:-1,.m5<CR>'
+
+[[case]]
+name = 'A: 2G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:-1,.m6<CR>'
+
+[[case]]
+name = 'A: 2G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:-1,.m7<CR>'
+
+[[case]]
+name = 'A: 2G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:-1,.m8<CR>'
+
+[[case]]
+name = 'A: 2G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:-1,.m9<CR>'
+
+[[case]]
+name = 'A: 2G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>2G:-1,.m10<CR>'
+
+[[case]]
+name = 'A: 3G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:m0<CR>'
+
+[[case]]
+name = 'A: 3G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:m1<CR>'
+
+[[case]]
+name = 'A: 3G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:m2<CR>'
+
+[[case]]
+name = 'A: 3G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:m3<CR>'
+
+[[case]]
+name = 'A: 3G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:m4<CR>'
+
+[[case]]
+name = 'A: 3G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:m5<CR>'
+
+[[case]]
+name = 'A: 3G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:m6<CR>'
+
+[[case]]
+name = 'A: 3G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:m7<CR>'
+
+[[case]]
+name = 'A: 3G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:m8<CR>'
+
+[[case]]
+name = 'A: 3G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:m9<CR>'
+
+[[case]]
+name = 'A: 3G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:m10<CR>'
+
+[[case]]
+name = 'A: 3G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:.,+1m0<CR>'
+
+[[case]]
+name = 'A: 3G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:.,+1m1<CR>'
+
+[[case]]
+name = 'A: 3G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:.,+1m2<CR>'
+
+[[case]]
+name = 'A: 3G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:.,+1m3<CR>'
+
+[[case]]
+name = 'A: 3G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:.,+1m4<CR>'
+
+[[case]]
+name = 'A: 3G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:.,+1m5<CR>'
+
+[[case]]
+name = 'A: 3G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:.,+1m6<CR>'
+
+[[case]]
+name = 'A: 3G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:.,+1m7<CR>'
+
+[[case]]
+name = 'A: 3G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:.,+1m8<CR>'
+
+[[case]]
+name = 'A: 3G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:.,+1m9<CR>'
+
+[[case]]
+name = 'A: 3G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:.,+1m10<CR>'
+
+[[case]]
+name = 'A: 3G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:-1,.m0<CR>'
+
+[[case]]
+name = 'A: 3G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:-1,.m1<CR>'
+
+[[case]]
+name = 'A: 3G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:-1,.m2<CR>'
+
+[[case]]
+name = 'A: 3G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:-1,.m3<CR>'
+
+[[case]]
+name = 'A: 3G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:-1,.m4<CR>'
+
+[[case]]
+name = 'A: 3G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:-1,.m5<CR>'
+
+[[case]]
+name = 'A: 3G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:-1,.m6<CR>'
+
+[[case]]
+name = 'A: 3G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:-1,.m7<CR>'
+
+[[case]]
+name = 'A: 3G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:-1,.m8<CR>'
+
+[[case]]
+name = 'A: 3G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:-1,.m9<CR>'
+
+[[case]]
+name = 'A: 3G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G:-1,.m10<CR>'
+
+[[case]]
+name = 'A: 4G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m0<CR>'
+
+[[case]]
+name = 'A: 4G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m1<CR>'
+
+[[case]]
+name = 'A: 4G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m2<CR>'
+
+[[case]]
+name = 'A: 4G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m3<CR>'
+
+[[case]]
+name = 'A: 4G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m4<CR>'
+
+[[case]]
+name = 'A: 4G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m5<CR>'
+
+[[case]]
+name = 'A: 4G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m6<CR>'
+
+[[case]]
+name = 'A: 4G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m7<CR>'
+
+[[case]]
+name = 'A: 4G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m8<CR>'
+
+[[case]]
+name = 'A: 4G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m9<CR>'
+
+[[case]]
+name = 'A: 4G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m10<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m0<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m1<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m2<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m3<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m4<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m5<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m6<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m7<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m8<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m9<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m10<CR>'
+
+[[case]]
+name = 'A: 4G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:-1,.m0<CR>'
+
+[[case]]
+name = 'A: 4G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:-1,.m1<CR>'
+
+[[case]]
+name = 'A: 4G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:-1,.m2<CR>'
+
+[[case]]
+name = 'A: 4G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:-1,.m3<CR>'
+
+[[case]]
+name = 'A: 4G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:-1,.m4<CR>'
+
+[[case]]
+name = 'A: 4G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:-1,.m5<CR>'
+
+[[case]]
+name = 'A: 4G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:-1,.m6<CR>'
+
+[[case]]
+name = 'A: 4G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:-1,.m7<CR>'
+
+[[case]]
+name = 'A: 4G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:-1,.m8<CR>'
+
+[[case]]
+name = 'A: 4G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:-1,.m9<CR>'
+
+[[case]]
+name = 'A: 4G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:-1,.m10<CR>'
+
+[[case]]
+name = 'A: 5G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:m0<CR>'
+
+[[case]]
+name = 'A: 5G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:m1<CR>'
+
+[[case]]
+name = 'A: 5G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:m2<CR>'
+
+[[case]]
+name = 'A: 5G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:m3<CR>'
+
+[[case]]
+name = 'A: 5G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:m4<CR>'
+
+[[case]]
+name = 'A: 5G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:m5<CR>'
+
+[[case]]
+name = 'A: 5G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:m6<CR>'
+
+[[case]]
+name = 'A: 5G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:m7<CR>'
+
+[[case]]
+name = 'A: 5G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:m8<CR>'
+
+[[case]]
+name = 'A: 5G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:m9<CR>'
+
+[[case]]
+name = 'A: 5G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:m10<CR>'
+
+[[case]]
+name = 'A: 5G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:.,+1m0<CR>'
+
+[[case]]
+name = 'A: 5G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:.,+1m1<CR>'
+
+[[case]]
+name = 'A: 5G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:.,+1m2<CR>'
+
+[[case]]
+name = 'A: 5G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:.,+1m3<CR>'
+
+[[case]]
+name = 'A: 5G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:.,+1m4<CR>'
+
+[[case]]
+name = 'A: 5G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:.,+1m5<CR>'
+
+[[case]]
+name = 'A: 5G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:.,+1m6<CR>'
+
+[[case]]
+name = 'A: 5G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:.,+1m7<CR>'
+
+[[case]]
+name = 'A: 5G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:.,+1m8<CR>'
+
+[[case]]
+name = 'A: 5G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:.,+1m9<CR>'
+
+[[case]]
+name = 'A: 5G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:.,+1m10<CR>'
+
+[[case]]
+name = 'A: 5G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:-1,.m0<CR>'
+
+[[case]]
+name = 'A: 5G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:-1,.m1<CR>'
+
+[[case]]
+name = 'A: 5G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:-1,.m2<CR>'
+
+[[case]]
+name = 'A: 5G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:-1,.m3<CR>'
+
+[[case]]
+name = 'A: 5G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:-1,.m4<CR>'
+
+[[case]]
+name = 'A: 5G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:-1,.m5<CR>'
+
+[[case]]
+name = 'A: 5G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:-1,.m6<CR>'
+
+[[case]]
+name = 'A: 5G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:-1,.m7<CR>'
+
+[[case]]
+name = 'A: 5G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:-1,.m8<CR>'
+
+[[case]]
+name = 'A: 5G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:-1,.m9<CR>'
+
+[[case]]
+name = 'A: 5G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G:-1,.m10<CR>'
+
+[[case]]
+name = 'A: 6G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m0<CR>'
+
+[[case]]
+name = 'A: 6G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m1<CR>'
+
+[[case]]
+name = 'A: 6G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m2<CR>'
+
+[[case]]
+name = 'A: 6G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m3<CR>'
+
+[[case]]
+name = 'A: 6G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m4<CR>'
+
+[[case]]
+name = 'A: 6G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m5<CR>'
+
+[[case]]
+name = 'A: 6G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m6<CR>'
+
+[[case]]
+name = 'A: 6G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m7<CR>'
+
+[[case]]
+name = 'A: 6G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m8<CR>'
+
+[[case]]
+name = 'A: 6G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m9<CR>'
+
+[[case]]
+name = 'A: 6G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m10<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m0<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m1<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m2<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m3<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m4<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m5<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m6<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m7<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m8<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m9<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m10<CR>'
+
+[[case]]
+name = 'A: 6G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:-1,.m0<CR>'
+
+[[case]]
+name = 'A: 6G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:-1,.m1<CR>'
+
+[[case]]
+name = 'A: 6G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:-1,.m2<CR>'
+
+[[case]]
+name = 'A: 6G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:-1,.m3<CR>'
+
+[[case]]
+name = 'A: 6G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:-1,.m4<CR>'
+
+[[case]]
+name = 'A: 6G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:-1,.m5<CR>'
+
+[[case]]
+name = 'A: 6G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:-1,.m6<CR>'
+
+[[case]]
+name = 'A: 6G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:-1,.m7<CR>'
+
+[[case]]
+name = 'A: 6G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:-1,.m8<CR>'
+
+[[case]]
+name = 'A: 6G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:-1,.m9<CR>'
+
+[[case]]
+name = 'A: 6G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:-1,.m10<CR>'
+
+[[case]]
+name = 'A: 7G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:m0<CR>'
+
+[[case]]
+name = 'A: 7G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:m1<CR>'
+
+[[case]]
+name = 'A: 7G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:m2<CR>'
+
+[[case]]
+name = 'A: 7G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:m3<CR>'
+
+[[case]]
+name = 'A: 7G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:m4<CR>'
+
+[[case]]
+name = 'A: 7G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:m5<CR>'
+
+[[case]]
+name = 'A: 7G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:m6<CR>'
+
+[[case]]
+name = 'A: 7G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:m7<CR>'
+
+[[case]]
+name = 'A: 7G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:m8<CR>'
+
+[[case]]
+name = 'A: 7G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:m9<CR>'
+
+[[case]]
+name = 'A: 7G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:m10<CR>'
+
+[[case]]
+name = 'A: 7G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:.,+1m0<CR>'
+
+[[case]]
+name = 'A: 7G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:.,+1m1<CR>'
+
+[[case]]
+name = 'A: 7G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:.,+1m2<CR>'
+
+[[case]]
+name = 'A: 7G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:.,+1m3<CR>'
+
+[[case]]
+name = 'A: 7G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:.,+1m4<CR>'
+
+[[case]]
+name = 'A: 7G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:.,+1m5<CR>'
+
+[[case]]
+name = 'A: 7G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:.,+1m6<CR>'
+
+[[case]]
+name = 'A: 7G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:.,+1m7<CR>'
+
+[[case]]
+name = 'A: 7G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:.,+1m8<CR>'
+
+[[case]]
+name = 'A: 7G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:.,+1m9<CR>'
+
+[[case]]
+name = 'A: 7G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:.,+1m10<CR>'
+
+[[case]]
+name = 'A: 7G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:-1,.m0<CR>'
+
+[[case]]
+name = 'A: 7G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:-1,.m1<CR>'
+
+[[case]]
+name = 'A: 7G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:-1,.m2<CR>'
+
+[[case]]
+name = 'A: 7G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:-1,.m3<CR>'
+
+[[case]]
+name = 'A: 7G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:-1,.m4<CR>'
+
+[[case]]
+name = 'A: 7G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:-1,.m5<CR>'
+
+[[case]]
+name = 'A: 7G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:-1,.m6<CR>'
+
+[[case]]
+name = 'A: 7G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:-1,.m7<CR>'
+
+[[case]]
+name = 'A: 7G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:-1,.m8<CR>'
+
+[[case]]
+name = 'A: 7G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:-1,.m9<CR>'
+
+[[case]]
+name = 'A: 7G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G:-1,.m10<CR>'
+
+[[case]]
+name = 'A: 8G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m0<CR>'
+
+[[case]]
+name = 'A: 8G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m1<CR>'
+
+[[case]]
+name = 'A: 8G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m2<CR>'
+
+[[case]]
+name = 'A: 8G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m3<CR>'
+
+[[case]]
+name = 'A: 8G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m4<CR>'
+
+[[case]]
+name = 'A: 8G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m5<CR>'
+
+[[case]]
+name = 'A: 8G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m6<CR>'
+
+[[case]]
+name = 'A: 8G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m7<CR>'
+
+[[case]]
+name = 'A: 8G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m8<CR>'
+
+[[case]]
+name = 'A: 8G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m9<CR>'
+
+[[case]]
+name = 'A: 8G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m10<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m0<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m1<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m2<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m3<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m4<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m5<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m6<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m7<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m8<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m9<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m10<CR>'
+
+[[case]]
+name = 'A: 8G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:-1,.m0<CR>'
+
+[[case]]
+name = 'A: 8G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:-1,.m1<CR>'
+
+[[case]]
+name = 'A: 8G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:-1,.m2<CR>'
+
+[[case]]
+name = 'A: 8G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:-1,.m3<CR>'
+
+[[case]]
+name = 'A: 8G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:-1,.m4<CR>'
+
+[[case]]
+name = 'A: 8G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:-1,.m5<CR>'
+
+[[case]]
+name = 'A: 8G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:-1,.m6<CR>'
+
+[[case]]
+name = 'A: 8G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:-1,.m7<CR>'
+
+[[case]]
+name = 'A: 8G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:-1,.m8<CR>'
+
+[[case]]
+name = 'A: 8G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:-1,.m9<CR>'
+
+[[case]]
+name = 'A: 8G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:-1,.m10<CR>'
+
+[[case]]
+name = 'A: 9G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:m0<CR>'
+
+[[case]]
+name = 'A: 9G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:m1<CR>'
+
+[[case]]
+name = 'A: 9G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:m2<CR>'
+
+[[case]]
+name = 'A: 9G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:m3<CR>'
+
+[[case]]
+name = 'A: 9G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:m4<CR>'
+
+[[case]]
+name = 'A: 9G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:m5<CR>'
+
+[[case]]
+name = 'A: 9G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:m6<CR>'
+
+[[case]]
+name = 'A: 9G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:m7<CR>'
+
+[[case]]
+name = 'A: 9G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:m8<CR>'
+
+[[case]]
+name = 'A: 9G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:m9<CR>'
+
+[[case]]
+name = 'A: 9G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:m10<CR>'
+
+[[case]]
+name = 'A: 9G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:.,+1m0<CR>'
+
+[[case]]
+name = 'A: 9G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:.,+1m1<CR>'
+
+[[case]]
+name = 'A: 9G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:.,+1m2<CR>'
+
+[[case]]
+name = 'A: 9G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:.,+1m3<CR>'
+
+[[case]]
+name = 'A: 9G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:.,+1m4<CR>'
+
+[[case]]
+name = 'A: 9G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:.,+1m5<CR>'
+
+[[case]]
+name = 'A: 9G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:.,+1m6<CR>'
+
+[[case]]
+name = 'A: 9G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:.,+1m7<CR>'
+
+[[case]]
+name = 'A: 9G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:.,+1m8<CR>'
+
+[[case]]
+name = 'A: 9G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:.,+1m9<CR>'
+
+[[case]]
+name = 'A: 9G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:.,+1m10<CR>'
+
+[[case]]
+name = 'A: 9G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:-1,.m0<CR>'
+
+[[case]]
+name = 'A: 9G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:-1,.m1<CR>'
+
+[[case]]
+name = 'A: 9G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:-1,.m2<CR>'
+
+[[case]]
+name = 'A: 9G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:-1,.m3<CR>'
+
+[[case]]
+name = 'A: 9G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:-1,.m4<CR>'
+
+[[case]]
+name = 'A: 9G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:-1,.m5<CR>'
+
+[[case]]
+name = 'A: 9G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:-1,.m6<CR>'
+
+[[case]]
+name = 'A: 9G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:-1,.m7<CR>'
+
+[[case]]
+name = 'A: 9G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:-1,.m8<CR>'
+
+[[case]]
+name = 'A: 9G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:-1,.m9<CR>'
+
+[[case]]
+name = 'A: 9G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>9G:-1,.m10<CR>'
+
+[[case]]
+name = 'A: 10G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m0<CR>'
+
+[[case]]
+name = 'A: 10G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m1<CR>'
+
+[[case]]
+name = 'A: 10G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m2<CR>'
+
+[[case]]
+name = 'A: 10G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m3<CR>'
+
+[[case]]
+name = 'A: 10G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m4<CR>'
+
+[[case]]
+name = 'A: 10G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m5<CR>'
+
+[[case]]
+name = 'A: 10G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m6<CR>'
+
+[[case]]
+name = 'A: 10G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m7<CR>'
+
+[[case]]
+name = 'A: 10G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m8<CR>'
+
+[[case]]
+name = 'A: 10G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m9<CR>'
+
+[[case]]
+name = 'A: 10G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m10<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m0<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m1<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m2<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m3<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m4<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m5<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m6<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m7<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m8<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m9<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m10<CR>'
+
+[[case]]
+name = 'A: 10G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:-1,.m0<CR>'
+
+[[case]]
+name = 'A: 10G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:-1,.m1<CR>'
+
+[[case]]
+name = 'A: 10G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:-1,.m2<CR>'
+
+[[case]]
+name = 'A: 10G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:-1,.m3<CR>'
+
+[[case]]
+name = 'A: 10G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:-1,.m4<CR>'
+
+[[case]]
+name = 'A: 10G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:-1,.m5<CR>'
+
+[[case]]
+name = 'A: 10G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:-1,.m6<CR>'
+
+[[case]]
+name = 'A: 10G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:-1,.m7<CR>'
+
+[[case]]
+name = 'A: 10G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:-1,.m8<CR>'
+
+[[case]]
+name = 'A: 10G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:-1,.m9<CR>'
+
+[[case]]
+name = 'A: 10G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:-1,.m10<CR>'
+
+[[case]]
+name = 'A: :3,5m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:3,5m0<CR>'
+
+[[case]]
+name = 'A: :3,5m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:3,5m1<CR>'
+
+[[case]]
+name = 'A: :3,5m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:3,5m2<CR>'
+
+[[case]]
+name = 'A: :3,5m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:3,5m3<CR>'
+
+[[case]]
+name = 'A: :3,5m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:3,5m4<CR>'
+
+[[case]]
+name = 'A: :3,5m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:3,5m5<CR>'
+
+[[case]]
+name = 'A: :3,5m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:3,5m6<CR>'
+
+[[case]]
+name = 'A: :3,5m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:3,5m7<CR>'
+
+[[case]]
+name = 'A: :3,5m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:3,5m8<CR>'
+
+[[case]]
+name = 'A: :3,5m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:3,5m9<CR>'
+
+[[case]]
+name = 'A: :3,5m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:3,5m10<CR>'
+
+[[case]]
+name = 'A: :4m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:4m0<CR>'
+
+[[case]]
+name = 'A: :4m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:4m1<CR>'
+
+[[case]]
+name = 'A: :4m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:4m2<CR>'
+
+[[case]]
+name = 'A: :4m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:4m3<CR>'
+
+[[case]]
+name = 'A: :4m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:4m4<CR>'
+
+[[case]]
+name = 'A: :4m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:4m5<CR>'
+
+[[case]]
+name = 'A: :4m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:4m6<CR>'
+
+[[case]]
+name = 'A: :4m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:4m7<CR>'
+
+[[case]]
+name = 'A: :4m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:4m8<CR>'
+
+[[case]]
+name = 'A: :4m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:4m9<CR>'
+
+[[case]]
+name = 'A: :4m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:4m10<CR>'
+
+[[case]]
+name = 'A: :2,3m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,3m0<CR>'
+
+[[case]]
+name = 'A: :2,3m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,3m1<CR>'
+
+[[case]]
+name = 'A: :2,3m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,3m2<CR>'
+
+[[case]]
+name = 'A: :2,3m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,3m3<CR>'
+
+[[case]]
+name = 'A: :2,3m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,3m4<CR>'
+
+[[case]]
+name = 'A: :2,3m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,3m5<CR>'
+
+[[case]]
+name = 'A: :2,3m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,3m6<CR>'
+
+[[case]]
+name = 'A: :2,3m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,3m7<CR>'
+
+[[case]]
+name = 'A: :2,3m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,3m8<CR>'
+
+[[case]]
+name = 'A: :2,3m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,3m9<CR>'
+
+[[case]]
+name = 'A: :2,3m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,3m10<CR>'
+
+[[case]]
+name = 'A: :5,6m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:5,6m0<CR>'
+
+[[case]]
+name = 'A: :5,6m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:5,6m1<CR>'
+
+[[case]]
+name = 'A: :5,6m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:5,6m2<CR>'
+
+[[case]]
+name = 'A: :5,6m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:5,6m3<CR>'
+
+[[case]]
+name = 'A: :5,6m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:5,6m4<CR>'
+
+[[case]]
+name = 'A: :5,6m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:5,6m5<CR>'
+
+[[case]]
+name = 'A: :5,6m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:5,6m6<CR>'
+
+[[case]]
+name = 'A: :5,6m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:5,6m7<CR>'
+
+[[case]]
+name = 'A: :5,6m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:5,6m8<CR>'
+
+[[case]]
+name = 'A: :5,6m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:5,6m9<CR>'
+
+[[case]]
+name = 'A: :5,6m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:5,6m10<CR>'
+
+[[case]]
+name = 'A: :7,8m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:7,8m0<CR>'
+
+[[case]]
+name = 'A: :7,8m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:7,8m1<CR>'
+
+[[case]]
+name = 'A: :7,8m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:7,8m2<CR>'
+
+[[case]]
+name = 'A: :7,8m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:7,8m3<CR>'
+
+[[case]]
+name = 'A: :7,8m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:7,8m4<CR>'
+
+[[case]]
+name = 'A: :7,8m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:7,8m5<CR>'
+
+[[case]]
+name = 'A: :7,8m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:7,8m6<CR>'
+
+[[case]]
+name = 'A: :7,8m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:7,8m7<CR>'
+
+[[case]]
+name = 'A: :7,8m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:7,8m8<CR>'
+
+[[case]]
+name = 'A: :7,8m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:7,8m9<CR>'
+
+[[case]]
+name = 'A: :7,8m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:7,8m10<CR>'
+
+[[case]]
+name = 'A: :1,2m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:1,2m0<CR>'
+
+[[case]]
+name = 'A: :1,2m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:1,2m1<CR>'
+
+[[case]]
+name = 'A: :1,2m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:1,2m2<CR>'
+
+[[case]]
+name = 'A: :1,2m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:1,2m3<CR>'
+
+[[case]]
+name = 'A: :1,2m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:1,2m4<CR>'
+
+[[case]]
+name = 'A: :1,2m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:1,2m5<CR>'
+
+[[case]]
+name = 'A: :1,2m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:1,2m6<CR>'
+
+[[case]]
+name = 'A: :1,2m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:1,2m7<CR>'
+
+[[case]]
+name = 'A: :1,2m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:1,2m8<CR>'
+
+[[case]]
+name = 'A: :1,2m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:1,2m9<CR>'
+
+[[case]]
+name = 'A: :1,2m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:1,2m10<CR>'
+
+[[case]]
+name = 'A: :9,10m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:9,10m0<CR>'
+
+[[case]]
+name = 'A: :9,10m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:9,10m1<CR>'
+
+[[case]]
+name = 'A: :9,10m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:9,10m2<CR>'
+
+[[case]]
+name = 'A: :9,10m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:9,10m3<CR>'
+
+[[case]]
+name = 'A: :9,10m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:9,10m4<CR>'
+
+[[case]]
+name = 'A: :9,10m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:9,10m5<CR>'
+
+[[case]]
+name = 'A: :9,10m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:9,10m6<CR>'
+
+[[case]]
+name = 'A: :9,10m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:9,10m7<CR>'
+
+[[case]]
+name = 'A: :9,10m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:9,10m8<CR>'
+
+[[case]]
+name = 'A: :9,10m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:9,10m9<CR>'
+
+[[case]]
+name = 'A: :9,10m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:9,10m10<CR>'
+
+[[case]]
+name = 'A: :2,9m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9m0<CR>'
+
+[[case]]
+name = 'A: :2,9m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9m1<CR>'
+
+[[case]]
+name = 'A: :2,9m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9m2<CR>'
+
+[[case]]
+name = 'A: :2,9m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9m3<CR>'
+
+[[case]]
+name = 'A: :2,9m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9m4<CR>'
+
+[[case]]
+name = 'A: :2,9m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9m5<CR>'
+
+[[case]]
+name = 'A: :2,9m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9m6<CR>'
+
+[[case]]
+name = 'A: :2,9m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9m7<CR>'
+
+[[case]]
+name = 'A: :2,9m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9m8<CR>'
+
+[[case]]
+name = 'A: :2,9m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9m9<CR>'
+
+[[case]]
+name = 'A: :2,9m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9m10<CR>'
+
+[[case]]
+name = 'A: 1G:m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m.<CR>'
+
+[[case]]
+name = 'A: 1G:m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m$<CR>'
+
+[[case]]
+name = 'A: 1G:m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m+1<CR>'
+
+[[case]]
+name = 'A: 1G:m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m-2<CR>'
+
+[[case]]
+name = 'A: 1G:m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:m+2<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m.<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m$<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m+1<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m-2<CR>'
+
+[[case]]
+name = 'A: 1G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:.,+1m+2<CR>'
+
+[[case]]
+name = 'A: 4G:m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m.<CR>'
+
+[[case]]
+name = 'A: 4G:m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m$<CR>'
+
+[[case]]
+name = 'A: 4G:m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m+1<CR>'
+
+[[case]]
+name = 'A: 4G:m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m-2<CR>'
+
+[[case]]
+name = 'A: 4G:m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:m+2<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m.<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m$<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m+1<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m-2<CR>'
+
+[[case]]
+name = 'A: 4G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:.,+1m+2<CR>'
+
+[[case]]
+name = 'A: 6G:m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m.<CR>'
+
+[[case]]
+name = 'A: 6G:m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m$<CR>'
+
+[[case]]
+name = 'A: 6G:m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m+1<CR>'
+
+[[case]]
+name = 'A: 6G:m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m-2<CR>'
+
+[[case]]
+name = 'A: 6G:m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:m+2<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m.<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m$<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m+1<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m-2<CR>'
+
+[[case]]
+name = 'A: 6G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>6G:.,+1m+2<CR>'
+
+[[case]]
+name = 'A: 8G:m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m.<CR>'
+
+[[case]]
+name = 'A: 8G:m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m$<CR>'
+
+[[case]]
+name = 'A: 8G:m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m+1<CR>'
+
+[[case]]
+name = 'A: 8G:m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m-2<CR>'
+
+[[case]]
+name = 'A: 8G:m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:m+2<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m.<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m$<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m+1<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m-2<CR>'
+
+[[case]]
+name = 'A: 8G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G:.,+1m+2<CR>'
+
+[[case]]
+name = 'A: 10G:m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m.<CR>'
+
+[[case]]
+name = 'A: 10G:m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m$<CR>'
+
+[[case]]
+name = 'A: 10G:m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m+1<CR>'
+
+[[case]]
+name = 'A: 10G:m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m-2<CR>'
+
+[[case]]
+name = 'A: 10G:m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:m+2<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m.<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m$<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m+1<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m-2<CR>'
+
+[[case]]
+name = 'A: 10G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>10G:.,+1m+2<CR>'
+
+[[case]]
+name = 'B: 1G:m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m0<CR>'
+
+[[case]]
+name = 'B: 1G:m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m1<CR>'
+
+[[case]]
+name = 'B: 1G:m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m2<CR>'
+
+[[case]]
+name = 'B: 1G:m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m3<CR>'
+
+[[case]]
+name = 'B: 1G:m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m4<CR>'
+
+[[case]]
+name = 'B: 1G:m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m5<CR>'
+
+[[case]]
+name = 'B: 1G:m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m6<CR>'
+
+[[case]]
+name = 'B: 1G:m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m7<CR>'
+
+[[case]]
+name = 'B: 1G:m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m8<CR>'
+
+[[case]]
+name = 'B: 1G:m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m9<CR>'
+
+[[case]]
+name = 'B: 1G:m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m10<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m0<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m1<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m2<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m3<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m4<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m5<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m6<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m7<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m8<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m9<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m10<CR>'
+
+[[case]]
+name = 'B: 1G:-1,.m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:-1,.m0<CR>'
+
+[[case]]
+name = 'B: 1G:-1,.m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:-1,.m1<CR>'
+
+[[case]]
+name = 'B: 1G:-1,.m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:-1,.m2<CR>'
+
+[[case]]
+name = 'B: 1G:-1,.m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:-1,.m3<CR>'
+
+[[case]]
+name = 'B: 1G:-1,.m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:-1,.m4<CR>'
+
+[[case]]
+name = 'B: 1G:-1,.m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:-1,.m5<CR>'
+
+[[case]]
+name = 'B: 1G:-1,.m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:-1,.m6<CR>'
+
+[[case]]
+name = 'B: 1G:-1,.m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:-1,.m7<CR>'
+
+[[case]]
+name = 'B: 1G:-1,.m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:-1,.m8<CR>'
+
+[[case]]
+name = 'B: 1G:-1,.m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:-1,.m9<CR>'
+
+[[case]]
+name = 'B: 1G:-1,.m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:-1,.m10<CR>'
+
+[[case]]
+name = 'B: 2G:m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:m0<CR>'
+
+[[case]]
+name = 'B: 2G:m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:m1<CR>'
+
+[[case]]
+name = 'B: 2G:m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:m2<CR>'
+
+[[case]]
+name = 'B: 2G:m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:m3<CR>'
+
+[[case]]
+name = 'B: 2G:m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:m4<CR>'
+
+[[case]]
+name = 'B: 2G:m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:m5<CR>'
+
+[[case]]
+name = 'B: 2G:m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:m6<CR>'
+
+[[case]]
+name = 'B: 2G:m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:m7<CR>'
+
+[[case]]
+name = 'B: 2G:m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:m8<CR>'
+
+[[case]]
+name = 'B: 2G:m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:m9<CR>'
+
+[[case]]
+name = 'B: 2G:m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:m10<CR>'
+
+[[case]]
+name = 'B: 2G:.,+1m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:.,+1m0<CR>'
+
+[[case]]
+name = 'B: 2G:.,+1m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:.,+1m1<CR>'
+
+[[case]]
+name = 'B: 2G:.,+1m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:.,+1m2<CR>'
+
+[[case]]
+name = 'B: 2G:.,+1m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:.,+1m3<CR>'
+
+[[case]]
+name = 'B: 2G:.,+1m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:.,+1m4<CR>'
+
+[[case]]
+name = 'B: 2G:.,+1m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:.,+1m5<CR>'
+
+[[case]]
+name = 'B: 2G:.,+1m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:.,+1m6<CR>'
+
+[[case]]
+name = 'B: 2G:.,+1m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:.,+1m7<CR>'
+
+[[case]]
+name = 'B: 2G:.,+1m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:.,+1m8<CR>'
+
+[[case]]
+name = 'B: 2G:.,+1m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:.,+1m9<CR>'
+
+[[case]]
+name = 'B: 2G:.,+1m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:.,+1m10<CR>'
+
+[[case]]
+name = 'B: 2G:-1,.m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:-1,.m0<CR>'
+
+[[case]]
+name = 'B: 2G:-1,.m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:-1,.m1<CR>'
+
+[[case]]
+name = 'B: 2G:-1,.m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:-1,.m2<CR>'
+
+[[case]]
+name = 'B: 2G:-1,.m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:-1,.m3<CR>'
+
+[[case]]
+name = 'B: 2G:-1,.m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:-1,.m4<CR>'
+
+[[case]]
+name = 'B: 2G:-1,.m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:-1,.m5<CR>'
+
+[[case]]
+name = 'B: 2G:-1,.m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:-1,.m6<CR>'
+
+[[case]]
+name = 'B: 2G:-1,.m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:-1,.m7<CR>'
+
+[[case]]
+name = 'B: 2G:-1,.m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:-1,.m8<CR>'
+
+[[case]]
+name = 'B: 2G:-1,.m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:-1,.m9<CR>'
+
+[[case]]
+name = 'B: 2G:-1,.m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>2G:-1,.m10<CR>'
+
+[[case]]
+name = 'B: 3G:m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:m0<CR>'
+
+[[case]]
+name = 'B: 3G:m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:m1<CR>'
+
+[[case]]
+name = 'B: 3G:m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:m2<CR>'
+
+[[case]]
+name = 'B: 3G:m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:m3<CR>'
+
+[[case]]
+name = 'B: 3G:m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:m4<CR>'
+
+[[case]]
+name = 'B: 3G:m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:m5<CR>'
+
+[[case]]
+name = 'B: 3G:m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:m6<CR>'
+
+[[case]]
+name = 'B: 3G:m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:m7<CR>'
+
+[[case]]
+name = 'B: 3G:m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:m8<CR>'
+
+[[case]]
+name = 'B: 3G:m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:m9<CR>'
+
+[[case]]
+name = 'B: 3G:m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:m10<CR>'
+
+[[case]]
+name = 'B: 3G:.,+1m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:.,+1m0<CR>'
+
+[[case]]
+name = 'B: 3G:.,+1m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:.,+1m1<CR>'
+
+[[case]]
+name = 'B: 3G:.,+1m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:.,+1m2<CR>'
+
+[[case]]
+name = 'B: 3G:.,+1m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:.,+1m3<CR>'
+
+[[case]]
+name = 'B: 3G:.,+1m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:.,+1m4<CR>'
+
+[[case]]
+name = 'B: 3G:.,+1m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:.,+1m5<CR>'
+
+[[case]]
+name = 'B: 3G:.,+1m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:.,+1m6<CR>'
+
+[[case]]
+name = 'B: 3G:.,+1m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:.,+1m7<CR>'
+
+[[case]]
+name = 'B: 3G:.,+1m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:.,+1m8<CR>'
+
+[[case]]
+name = 'B: 3G:.,+1m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:.,+1m9<CR>'
+
+[[case]]
+name = 'B: 3G:.,+1m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:.,+1m10<CR>'
+
+[[case]]
+name = 'B: 3G:-1,.m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:-1,.m0<CR>'
+
+[[case]]
+name = 'B: 3G:-1,.m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:-1,.m1<CR>'
+
+[[case]]
+name = 'B: 3G:-1,.m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:-1,.m2<CR>'
+
+[[case]]
+name = 'B: 3G:-1,.m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:-1,.m3<CR>'
+
+[[case]]
+name = 'B: 3G:-1,.m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:-1,.m4<CR>'
+
+[[case]]
+name = 'B: 3G:-1,.m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:-1,.m5<CR>'
+
+[[case]]
+name = 'B: 3G:-1,.m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:-1,.m6<CR>'
+
+[[case]]
+name = 'B: 3G:-1,.m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:-1,.m7<CR>'
+
+[[case]]
+name = 'B: 3G:-1,.m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:-1,.m8<CR>'
+
+[[case]]
+name = 'B: 3G:-1,.m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:-1,.m9<CR>'
+
+[[case]]
+name = 'B: 3G:-1,.m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>3G:-1,.m10<CR>'
+
+[[case]]
+name = 'B: 4G:m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m0<CR>'
+
+[[case]]
+name = 'B: 4G:m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m1<CR>'
+
+[[case]]
+name = 'B: 4G:m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m2<CR>'
+
+[[case]]
+name = 'B: 4G:m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m3<CR>'
+
+[[case]]
+name = 'B: 4G:m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m4<CR>'
+
+[[case]]
+name = 'B: 4G:m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m5<CR>'
+
+[[case]]
+name = 'B: 4G:m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m6<CR>'
+
+[[case]]
+name = 'B: 4G:m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m7<CR>'
+
+[[case]]
+name = 'B: 4G:m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m8<CR>'
+
+[[case]]
+name = 'B: 4G:m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m9<CR>'
+
+[[case]]
+name = 'B: 4G:m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m10<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m0<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m1<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m2<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m3<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m4<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m5<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m6<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m7<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m8<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m9<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m10<CR>'
+
+[[case]]
+name = 'B: 4G:-1,.m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:-1,.m0<CR>'
+
+[[case]]
+name = 'B: 4G:-1,.m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:-1,.m1<CR>'
+
+[[case]]
+name = 'B: 4G:-1,.m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:-1,.m2<CR>'
+
+[[case]]
+name = 'B: 4G:-1,.m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:-1,.m3<CR>'
+
+[[case]]
+name = 'B: 4G:-1,.m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:-1,.m4<CR>'
+
+[[case]]
+name = 'B: 4G:-1,.m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:-1,.m5<CR>'
+
+[[case]]
+name = 'B: 4G:-1,.m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:-1,.m6<CR>'
+
+[[case]]
+name = 'B: 4G:-1,.m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:-1,.m7<CR>'
+
+[[case]]
+name = 'B: 4G:-1,.m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:-1,.m8<CR>'
+
+[[case]]
+name = 'B: 4G:-1,.m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:-1,.m9<CR>'
+
+[[case]]
+name = 'B: 4G:-1,.m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:-1,.m10<CR>'
+
+[[case]]
+name = 'B: 5G:m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:m0<CR>'
+
+[[case]]
+name = 'B: 5G:m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:m1<CR>'
+
+[[case]]
+name = 'B: 5G:m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:m2<CR>'
+
+[[case]]
+name = 'B: 5G:m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:m3<CR>'
+
+[[case]]
+name = 'B: 5G:m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:m4<CR>'
+
+[[case]]
+name = 'B: 5G:m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:m5<CR>'
+
+[[case]]
+name = 'B: 5G:m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:m6<CR>'
+
+[[case]]
+name = 'B: 5G:m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:m7<CR>'
+
+[[case]]
+name = 'B: 5G:m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:m8<CR>'
+
+[[case]]
+name = 'B: 5G:m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:m9<CR>'
+
+[[case]]
+name = 'B: 5G:m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:m10<CR>'
+
+[[case]]
+name = 'B: 5G:.,+1m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:.,+1m0<CR>'
+
+[[case]]
+name = 'B: 5G:.,+1m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:.,+1m1<CR>'
+
+[[case]]
+name = 'B: 5G:.,+1m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:.,+1m2<CR>'
+
+[[case]]
+name = 'B: 5G:.,+1m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:.,+1m3<CR>'
+
+[[case]]
+name = 'B: 5G:.,+1m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:.,+1m4<CR>'
+
+[[case]]
+name = 'B: 5G:.,+1m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:.,+1m5<CR>'
+
+[[case]]
+name = 'B: 5G:.,+1m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:.,+1m6<CR>'
+
+[[case]]
+name = 'B: 5G:.,+1m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:.,+1m7<CR>'
+
+[[case]]
+name = 'B: 5G:.,+1m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:.,+1m8<CR>'
+
+[[case]]
+name = 'B: 5G:.,+1m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:.,+1m9<CR>'
+
+[[case]]
+name = 'B: 5G:.,+1m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:.,+1m10<CR>'
+
+[[case]]
+name = 'B: 5G:-1,.m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:-1,.m0<CR>'
+
+[[case]]
+name = 'B: 5G:-1,.m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:-1,.m1<CR>'
+
+[[case]]
+name = 'B: 5G:-1,.m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:-1,.m2<CR>'
+
+[[case]]
+name = 'B: 5G:-1,.m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:-1,.m3<CR>'
+
+[[case]]
+name = 'B: 5G:-1,.m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:-1,.m4<CR>'
+
+[[case]]
+name = 'B: 5G:-1,.m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:-1,.m5<CR>'
+
+[[case]]
+name = 'B: 5G:-1,.m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:-1,.m6<CR>'
+
+[[case]]
+name = 'B: 5G:-1,.m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:-1,.m7<CR>'
+
+[[case]]
+name = 'B: 5G:-1,.m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:-1,.m8<CR>'
+
+[[case]]
+name = 'B: 5G:-1,.m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:-1,.m9<CR>'
+
+[[case]]
+name = 'B: 5G:-1,.m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>5G:-1,.m10<CR>'
+
+[[case]]
+name = 'B: 6G:m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m0<CR>'
+
+[[case]]
+name = 'B: 6G:m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m1<CR>'
+
+[[case]]
+name = 'B: 6G:m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m2<CR>'
+
+[[case]]
+name = 'B: 6G:m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m3<CR>'
+
+[[case]]
+name = 'B: 6G:m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m4<CR>'
+
+[[case]]
+name = 'B: 6G:m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m5<CR>'
+
+[[case]]
+name = 'B: 6G:m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m6<CR>'
+
+[[case]]
+name = 'B: 6G:m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m7<CR>'
+
+[[case]]
+name = 'B: 6G:m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m8<CR>'
+
+[[case]]
+name = 'B: 6G:m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m9<CR>'
+
+[[case]]
+name = 'B: 6G:m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m10<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m0<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m1<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m2<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m3<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m4<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m5<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m6<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m7<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m8<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m9<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m10<CR>'
+
+[[case]]
+name = 'B: 6G:-1,.m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:-1,.m0<CR>'
+
+[[case]]
+name = 'B: 6G:-1,.m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:-1,.m1<CR>'
+
+[[case]]
+name = 'B: 6G:-1,.m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:-1,.m2<CR>'
+
+[[case]]
+name = 'B: 6G:-1,.m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:-1,.m3<CR>'
+
+[[case]]
+name = 'B: 6G:-1,.m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:-1,.m4<CR>'
+
+[[case]]
+name = 'B: 6G:-1,.m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:-1,.m5<CR>'
+
+[[case]]
+name = 'B: 6G:-1,.m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:-1,.m6<CR>'
+
+[[case]]
+name = 'B: 6G:-1,.m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:-1,.m7<CR>'
+
+[[case]]
+name = 'B: 6G:-1,.m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:-1,.m8<CR>'
+
+[[case]]
+name = 'B: 6G:-1,.m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:-1,.m9<CR>'
+
+[[case]]
+name = 'B: 6G:-1,.m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:-1,.m10<CR>'
+
+[[case]]
+name = 'B: 7G:m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:m0<CR>'
+
+[[case]]
+name = 'B: 7G:m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:m1<CR>'
+
+[[case]]
+name = 'B: 7G:m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:m2<CR>'
+
+[[case]]
+name = 'B: 7G:m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:m3<CR>'
+
+[[case]]
+name = 'B: 7G:m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:m4<CR>'
+
+[[case]]
+name = 'B: 7G:m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:m5<CR>'
+
+[[case]]
+name = 'B: 7G:m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:m6<CR>'
+
+[[case]]
+name = 'B: 7G:m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:m7<CR>'
+
+[[case]]
+name = 'B: 7G:m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:m8<CR>'
+
+[[case]]
+name = 'B: 7G:m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:m9<CR>'
+
+[[case]]
+name = 'B: 7G:m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:m10<CR>'
+
+[[case]]
+name = 'B: 7G:.,+1m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:.,+1m0<CR>'
+
+[[case]]
+name = 'B: 7G:.,+1m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:.,+1m1<CR>'
+
+[[case]]
+name = 'B: 7G:.,+1m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:.,+1m2<CR>'
+
+[[case]]
+name = 'B: 7G:.,+1m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:.,+1m3<CR>'
+
+[[case]]
+name = 'B: 7G:.,+1m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:.,+1m4<CR>'
+
+[[case]]
+name = 'B: 7G:.,+1m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:.,+1m5<CR>'
+
+[[case]]
+name = 'B: 7G:.,+1m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:.,+1m6<CR>'
+
+[[case]]
+name = 'B: 7G:.,+1m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:.,+1m7<CR>'
+
+[[case]]
+name = 'B: 7G:.,+1m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:.,+1m8<CR>'
+
+[[case]]
+name = 'B: 7G:.,+1m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:.,+1m9<CR>'
+
+[[case]]
+name = 'B: 7G:.,+1m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:.,+1m10<CR>'
+
+[[case]]
+name = 'B: 7G:-1,.m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:-1,.m0<CR>'
+
+[[case]]
+name = 'B: 7G:-1,.m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:-1,.m1<CR>'
+
+[[case]]
+name = 'B: 7G:-1,.m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:-1,.m2<CR>'
+
+[[case]]
+name = 'B: 7G:-1,.m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:-1,.m3<CR>'
+
+[[case]]
+name = 'B: 7G:-1,.m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:-1,.m4<CR>'
+
+[[case]]
+name = 'B: 7G:-1,.m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:-1,.m5<CR>'
+
+[[case]]
+name = 'B: 7G:-1,.m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:-1,.m6<CR>'
+
+[[case]]
+name = 'B: 7G:-1,.m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:-1,.m7<CR>'
+
+[[case]]
+name = 'B: 7G:-1,.m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:-1,.m8<CR>'
+
+[[case]]
+name = 'B: 7G:-1,.m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:-1,.m9<CR>'
+
+[[case]]
+name = 'B: 7G:-1,.m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>7G:-1,.m10<CR>'
+
+[[case]]
+name = 'B: 8G:m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m0<CR>'
+
+[[case]]
+name = 'B: 8G:m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m1<CR>'
+
+[[case]]
+name = 'B: 8G:m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m2<CR>'
+
+[[case]]
+name = 'B: 8G:m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m3<CR>'
+
+[[case]]
+name = 'B: 8G:m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m4<CR>'
+
+[[case]]
+name = 'B: 8G:m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m5<CR>'
+
+[[case]]
+name = 'B: 8G:m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m6<CR>'
+
+[[case]]
+name = 'B: 8G:m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m7<CR>'
+
+[[case]]
+name = 'B: 8G:m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m8<CR>'
+
+[[case]]
+name = 'B: 8G:m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m9<CR>'
+
+[[case]]
+name = 'B: 8G:m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m10<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m0<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m1<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m2<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m3<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m4<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m5<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m6<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m7<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m8<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m9<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m10<CR>'
+
+[[case]]
+name = 'B: 8G:-1,.m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:-1,.m0<CR>'
+
+[[case]]
+name = 'B: 8G:-1,.m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:-1,.m1<CR>'
+
+[[case]]
+name = 'B: 8G:-1,.m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:-1,.m2<CR>'
+
+[[case]]
+name = 'B: 8G:-1,.m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:-1,.m3<CR>'
+
+[[case]]
+name = 'B: 8G:-1,.m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:-1,.m4<CR>'
+
+[[case]]
+name = 'B: 8G:-1,.m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:-1,.m5<CR>'
+
+[[case]]
+name = 'B: 8G:-1,.m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:-1,.m6<CR>'
+
+[[case]]
+name = 'B: 8G:-1,.m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:-1,.m7<CR>'
+
+[[case]]
+name = 'B: 8G:-1,.m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:-1,.m8<CR>'
+
+[[case]]
+name = 'B: 8G:-1,.m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:-1,.m9<CR>'
+
+[[case]]
+name = 'B: 8G:-1,.m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:-1,.m10<CR>'
+
+[[case]]
+name = 'B: 9G:m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:m0<CR>'
+
+[[case]]
+name = 'B: 9G:m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:m1<CR>'
+
+[[case]]
+name = 'B: 9G:m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:m2<CR>'
+
+[[case]]
+name = 'B: 9G:m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:m3<CR>'
+
+[[case]]
+name = 'B: 9G:m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:m4<CR>'
+
+[[case]]
+name = 'B: 9G:m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:m5<CR>'
+
+[[case]]
+name = 'B: 9G:m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:m6<CR>'
+
+[[case]]
+name = 'B: 9G:m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:m7<CR>'
+
+[[case]]
+name = 'B: 9G:m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:m8<CR>'
+
+[[case]]
+name = 'B: 9G:m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:m9<CR>'
+
+[[case]]
+name = 'B: 9G:m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:m10<CR>'
+
+[[case]]
+name = 'B: 9G:.,+1m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:.,+1m0<CR>'
+
+[[case]]
+name = 'B: 9G:.,+1m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:.,+1m1<CR>'
+
+[[case]]
+name = 'B: 9G:.,+1m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:.,+1m2<CR>'
+
+[[case]]
+name = 'B: 9G:.,+1m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:.,+1m3<CR>'
+
+[[case]]
+name = 'B: 9G:.,+1m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:.,+1m4<CR>'
+
+[[case]]
+name = 'B: 9G:.,+1m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:.,+1m5<CR>'
+
+[[case]]
+name = 'B: 9G:.,+1m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:.,+1m6<CR>'
+
+[[case]]
+name = 'B: 9G:.,+1m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:.,+1m7<CR>'
+
+[[case]]
+name = 'B: 9G:.,+1m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:.,+1m8<CR>'
+
+[[case]]
+name = 'B: 9G:.,+1m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:.,+1m9<CR>'
+
+[[case]]
+name = 'B: 9G:.,+1m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:.,+1m10<CR>'
+
+[[case]]
+name = 'B: 9G:-1,.m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:-1,.m0<CR>'
+
+[[case]]
+name = 'B: 9G:-1,.m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:-1,.m1<CR>'
+
+[[case]]
+name = 'B: 9G:-1,.m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:-1,.m2<CR>'
+
+[[case]]
+name = 'B: 9G:-1,.m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:-1,.m3<CR>'
+
+[[case]]
+name = 'B: 9G:-1,.m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:-1,.m4<CR>'
+
+[[case]]
+name = 'B: 9G:-1,.m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:-1,.m5<CR>'
+
+[[case]]
+name = 'B: 9G:-1,.m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:-1,.m6<CR>'
+
+[[case]]
+name = 'B: 9G:-1,.m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:-1,.m7<CR>'
+
+[[case]]
+name = 'B: 9G:-1,.m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:-1,.m8<CR>'
+
+[[case]]
+name = 'B: 9G:-1,.m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:-1,.m9<CR>'
+
+[[case]]
+name = 'B: 9G:-1,.m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>9G:-1,.m10<CR>'
+
+[[case]]
+name = 'B: 10G:m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m0<CR>'
+
+[[case]]
+name = 'B: 10G:m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m1<CR>'
+
+[[case]]
+name = 'B: 10G:m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m2<CR>'
+
+[[case]]
+name = 'B: 10G:m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m3<CR>'
+
+[[case]]
+name = 'B: 10G:m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m4<CR>'
+
+[[case]]
+name = 'B: 10G:m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m5<CR>'
+
+[[case]]
+name = 'B: 10G:m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m6<CR>'
+
+[[case]]
+name = 'B: 10G:m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m7<CR>'
+
+[[case]]
+name = 'B: 10G:m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m8<CR>'
+
+[[case]]
+name = 'B: 10G:m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m9<CR>'
+
+[[case]]
+name = 'B: 10G:m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m10<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m0<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m1<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m2<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m3<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m4<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m5<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m6<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m7<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m8<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m9<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m10<CR>'
+
+[[case]]
+name = 'B: 10G:-1,.m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:-1,.m0<CR>'
+
+[[case]]
+name = 'B: 10G:-1,.m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:-1,.m1<CR>'
+
+[[case]]
+name = 'B: 10G:-1,.m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:-1,.m2<CR>'
+
+[[case]]
+name = 'B: 10G:-1,.m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:-1,.m3<CR>'
+
+[[case]]
+name = 'B: 10G:-1,.m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:-1,.m4<CR>'
+
+[[case]]
+name = 'B: 10G:-1,.m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:-1,.m5<CR>'
+
+[[case]]
+name = 'B: 10G:-1,.m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:-1,.m6<CR>'
+
+[[case]]
+name = 'B: 10G:-1,.m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:-1,.m7<CR>'
+
+[[case]]
+name = 'B: 10G:-1,.m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:-1,.m8<CR>'
+
+[[case]]
+name = 'B: 10G:-1,.m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:-1,.m9<CR>'
+
+[[case]]
+name = 'B: 10G:-1,.m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:-1,.m10<CR>'
+
+[[case]]
+name = 'B: :3,5m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:3,5m0<CR>'
+
+[[case]]
+name = 'B: :3,5m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:3,5m1<CR>'
+
+[[case]]
+name = 'B: :3,5m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:3,5m2<CR>'
+
+[[case]]
+name = 'B: :3,5m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:3,5m3<CR>'
+
+[[case]]
+name = 'B: :3,5m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:3,5m4<CR>'
+
+[[case]]
+name = 'B: :3,5m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:3,5m5<CR>'
+
+[[case]]
+name = 'B: :3,5m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:3,5m6<CR>'
+
+[[case]]
+name = 'B: :3,5m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:3,5m7<CR>'
+
+[[case]]
+name = 'B: :3,5m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:3,5m8<CR>'
+
+[[case]]
+name = 'B: :3,5m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:3,5m9<CR>'
+
+[[case]]
+name = 'B: :3,5m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:3,5m10<CR>'
+
+[[case]]
+name = 'B: :4m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:4m0<CR>'
+
+[[case]]
+name = 'B: :4m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:4m1<CR>'
+
+[[case]]
+name = 'B: :4m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:4m2<CR>'
+
+[[case]]
+name = 'B: :4m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:4m3<CR>'
+
+[[case]]
+name = 'B: :4m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:4m4<CR>'
+
+[[case]]
+name = 'B: :4m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:4m5<CR>'
+
+[[case]]
+name = 'B: :4m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:4m6<CR>'
+
+[[case]]
+name = 'B: :4m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:4m7<CR>'
+
+[[case]]
+name = 'B: :4m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:4m8<CR>'
+
+[[case]]
+name = 'B: :4m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:4m9<CR>'
+
+[[case]]
+name = 'B: :4m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:4m10<CR>'
+
+[[case]]
+name = 'B: :2,3m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,3m0<CR>'
+
+[[case]]
+name = 'B: :2,3m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,3m1<CR>'
+
+[[case]]
+name = 'B: :2,3m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,3m2<CR>'
+
+[[case]]
+name = 'B: :2,3m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,3m3<CR>'
+
+[[case]]
+name = 'B: :2,3m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,3m4<CR>'
+
+[[case]]
+name = 'B: :2,3m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,3m5<CR>'
+
+[[case]]
+name = 'B: :2,3m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,3m6<CR>'
+
+[[case]]
+name = 'B: :2,3m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,3m7<CR>'
+
+[[case]]
+name = 'B: :2,3m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,3m8<CR>'
+
+[[case]]
+name = 'B: :2,3m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,3m9<CR>'
+
+[[case]]
+name = 'B: :2,3m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,3m10<CR>'
+
+[[case]]
+name = 'B: :5,6m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:5,6m0<CR>'
+
+[[case]]
+name = 'B: :5,6m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:5,6m1<CR>'
+
+[[case]]
+name = 'B: :5,6m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:5,6m2<CR>'
+
+[[case]]
+name = 'B: :5,6m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:5,6m3<CR>'
+
+[[case]]
+name = 'B: :5,6m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:5,6m4<CR>'
+
+[[case]]
+name = 'B: :5,6m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:5,6m5<CR>'
+
+[[case]]
+name = 'B: :5,6m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:5,6m6<CR>'
+
+[[case]]
+name = 'B: :5,6m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:5,6m7<CR>'
+
+[[case]]
+name = 'B: :5,6m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:5,6m8<CR>'
+
+[[case]]
+name = 'B: :5,6m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:5,6m9<CR>'
+
+[[case]]
+name = 'B: :5,6m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:5,6m10<CR>'
+
+[[case]]
+name = 'B: :7,8m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:7,8m0<CR>'
+
+[[case]]
+name = 'B: :7,8m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:7,8m1<CR>'
+
+[[case]]
+name = 'B: :7,8m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:7,8m2<CR>'
+
+[[case]]
+name = 'B: :7,8m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:7,8m3<CR>'
+
+[[case]]
+name = 'B: :7,8m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:7,8m4<CR>'
+
+[[case]]
+name = 'B: :7,8m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:7,8m5<CR>'
+
+[[case]]
+name = 'B: :7,8m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:7,8m6<CR>'
+
+[[case]]
+name = 'B: :7,8m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:7,8m7<CR>'
+
+[[case]]
+name = 'B: :7,8m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:7,8m8<CR>'
+
+[[case]]
+name = 'B: :7,8m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:7,8m9<CR>'
+
+[[case]]
+name = 'B: :7,8m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:7,8m10<CR>'
+
+[[case]]
+name = 'B: :1,2m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:1,2m0<CR>'
+
+[[case]]
+name = 'B: :1,2m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:1,2m1<CR>'
+
+[[case]]
+name = 'B: :1,2m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:1,2m2<CR>'
+
+[[case]]
+name = 'B: :1,2m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:1,2m3<CR>'
+
+[[case]]
+name = 'B: :1,2m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:1,2m4<CR>'
+
+[[case]]
+name = 'B: :1,2m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:1,2m5<CR>'
+
+[[case]]
+name = 'B: :1,2m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:1,2m6<CR>'
+
+[[case]]
+name = 'B: :1,2m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:1,2m7<CR>'
+
+[[case]]
+name = 'B: :1,2m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:1,2m8<CR>'
+
+[[case]]
+name = 'B: :1,2m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:1,2m9<CR>'
+
+[[case]]
+name = 'B: :1,2m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:1,2m10<CR>'
+
+[[case]]
+name = 'B: :9,10m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:9,10m0<CR>'
+
+[[case]]
+name = 'B: :9,10m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:9,10m1<CR>'
+
+[[case]]
+name = 'B: :9,10m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:9,10m2<CR>'
+
+[[case]]
+name = 'B: :9,10m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:9,10m3<CR>'
+
+[[case]]
+name = 'B: :9,10m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:9,10m4<CR>'
+
+[[case]]
+name = 'B: :9,10m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:9,10m5<CR>'
+
+[[case]]
+name = 'B: :9,10m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:9,10m6<CR>'
+
+[[case]]
+name = 'B: :9,10m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:9,10m7<CR>'
+
+[[case]]
+name = 'B: :9,10m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:9,10m8<CR>'
+
+[[case]]
+name = 'B: :9,10m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:9,10m9<CR>'
+
+[[case]]
+name = 'B: :9,10m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:9,10m10<CR>'
+
+[[case]]
+name = 'B: :2,9m0<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,9m0<CR>'
+
+[[case]]
+name = 'B: :2,9m1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,9m1<CR>'
+
+[[case]]
+name = 'B: :2,9m2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,9m2<CR>'
+
+[[case]]
+name = 'B: :2,9m3<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,9m3<CR>'
+
+[[case]]
+name = 'B: :2,9m4<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,9m4<CR>'
+
+[[case]]
+name = 'B: :2,9m5<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,9m5<CR>'
+
+[[case]]
+name = 'B: :2,9m6<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,9m6<CR>'
+
+[[case]]
+name = 'B: :2,9m7<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,9m7<CR>'
+
+[[case]]
+name = 'B: :2,9m8<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,9m8<CR>'
+
+[[case]]
+name = 'B: :2,9m9<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,9m9<CR>'
+
+[[case]]
+name = 'B: :2,9m10<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>:2,9m10<CR>'
+
+[[case]]
+name = 'B: 1G:m.<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m.<CR>'
+
+[[case]]
+name = 'B: 1G:m$<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m$<CR>'
+
+[[case]]
+name = 'B: 1G:m+1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m+1<CR>'
+
+[[case]]
+name = 'B: 1G:m-2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m-2<CR>'
+
+[[case]]
+name = 'B: 1G:m+2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:m+2<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m.<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m.<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m$<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m$<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m+1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m+1<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m-2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m-2<CR>'
+
+[[case]]
+name = 'B: 1G:.,+1m+2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>1G:.,+1m+2<CR>'
+
+[[case]]
+name = 'B: 4G:m.<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m.<CR>'
+
+[[case]]
+name = 'B: 4G:m$<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m$<CR>'
+
+[[case]]
+name = 'B: 4G:m+1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m+1<CR>'
+
+[[case]]
+name = 'B: 4G:m-2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m-2<CR>'
+
+[[case]]
+name = 'B: 4G:m+2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:m+2<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m.<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m.<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m$<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m$<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m+1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m+1<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m-2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m-2<CR>'
+
+[[case]]
+name = 'B: 4G:.,+1m+2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>4G:.,+1m+2<CR>'
+
+[[case]]
+name = 'B: 6G:m.<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m.<CR>'
+
+[[case]]
+name = 'B: 6G:m$<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m$<CR>'
+
+[[case]]
+name = 'B: 6G:m+1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m+1<CR>'
+
+[[case]]
+name = 'B: 6G:m-2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m-2<CR>'
+
+[[case]]
+name = 'B: 6G:m+2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:m+2<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m.<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m.<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m$<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m$<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m+1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m+1<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m-2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m-2<CR>'
+
+[[case]]
+name = 'B: 6G:.,+1m+2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>6G:.,+1m+2<CR>'
+
+[[case]]
+name = 'B: 8G:m.<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m.<CR>'
+
+[[case]]
+name = 'B: 8G:m$<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m$<CR>'
+
+[[case]]
+name = 'B: 8G:m+1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m+1<CR>'
+
+[[case]]
+name = 'B: 8G:m-2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m-2<CR>'
+
+[[case]]
+name = 'B: 8G:m+2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:m+2<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m.<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m.<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m$<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m$<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m+1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m+1<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m-2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m-2<CR>'
+
+[[case]]
+name = 'B: 8G:.,+1m+2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>8G:.,+1m+2<CR>'
+
+[[case]]
+name = 'B: 10G:m.<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m.<CR>'
+
+[[case]]
+name = 'B: 10G:m$<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m$<CR>'
+
+[[case]]
+name = 'B: 10G:m+1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m+1<CR>'
+
+[[case]]
+name = 'B: 10G:m-2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m-2<CR>'
+
+[[case]]
+name = 'B: 10G:m+2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:m+2<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m.<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m.<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m$<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m$<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m+1<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m+1<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m-2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m-2<CR>'
+
+[[case]]
+name = 'B: 10G:.,+1m+2<CR>'
+keys = ':3,7fold<CR>:4,5fold<CR>10G:.,+1m+2<CR>'
+
+[[case]]
+name = 'C: 1G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m0<CR>'
+
+[[case]]
+name = 'C: 1G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m1<CR>'
+
+[[case]]
+name = 'C: 1G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m2<CR>'
+
+[[case]]
+name = 'C: 1G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m3<CR>'
+
+[[case]]
+name = 'C: 1G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m4<CR>'
+
+[[case]]
+name = 'C: 1G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m5<CR>'
+
+[[case]]
+name = 'C: 1G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m6<CR>'
+
+[[case]]
+name = 'C: 1G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m7<CR>'
+
+[[case]]
+name = 'C: 1G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m8<CR>'
+
+[[case]]
+name = 'C: 1G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m9<CR>'
+
+[[case]]
+name = 'C: 1G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m10<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m0<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m1<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m2<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m3<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m4<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m5<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m6<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m7<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m8<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m9<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m10<CR>'
+
+[[case]]
+name = 'C: 1G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:-1,.m0<CR>'
+
+[[case]]
+name = 'C: 1G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:-1,.m1<CR>'
+
+[[case]]
+name = 'C: 1G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:-1,.m2<CR>'
+
+[[case]]
+name = 'C: 1G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:-1,.m3<CR>'
+
+[[case]]
+name = 'C: 1G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:-1,.m4<CR>'
+
+[[case]]
+name = 'C: 1G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:-1,.m5<CR>'
+
+[[case]]
+name = 'C: 1G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:-1,.m6<CR>'
+
+[[case]]
+name = 'C: 1G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:-1,.m7<CR>'
+
+[[case]]
+name = 'C: 1G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:-1,.m8<CR>'
+
+[[case]]
+name = 'C: 1G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:-1,.m9<CR>'
+
+[[case]]
+name = 'C: 1G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:-1,.m10<CR>'
+
+[[case]]
+name = 'C: 2G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:m0<CR>'
+
+[[case]]
+name = 'C: 2G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:m1<CR>'
+
+[[case]]
+name = 'C: 2G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:m2<CR>'
+
+[[case]]
+name = 'C: 2G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:m3<CR>'
+
+[[case]]
+name = 'C: 2G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:m4<CR>'
+
+[[case]]
+name = 'C: 2G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:m5<CR>'
+
+[[case]]
+name = 'C: 2G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:m6<CR>'
+
+[[case]]
+name = 'C: 2G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:m7<CR>'
+
+[[case]]
+name = 'C: 2G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:m8<CR>'
+
+[[case]]
+name = 'C: 2G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:m9<CR>'
+
+[[case]]
+name = 'C: 2G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:m10<CR>'
+
+[[case]]
+name = 'C: 2G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:.,+1m0<CR>'
+
+[[case]]
+name = 'C: 2G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:.,+1m1<CR>'
+
+[[case]]
+name = 'C: 2G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:.,+1m2<CR>'
+
+[[case]]
+name = 'C: 2G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:.,+1m3<CR>'
+
+[[case]]
+name = 'C: 2G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:.,+1m4<CR>'
+
+[[case]]
+name = 'C: 2G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:.,+1m5<CR>'
+
+[[case]]
+name = 'C: 2G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:.,+1m6<CR>'
+
+[[case]]
+name = 'C: 2G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:.,+1m7<CR>'
+
+[[case]]
+name = 'C: 2G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:.,+1m8<CR>'
+
+[[case]]
+name = 'C: 2G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:.,+1m9<CR>'
+
+[[case]]
+name = 'C: 2G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:.,+1m10<CR>'
+
+[[case]]
+name = 'C: 2G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:-1,.m0<CR>'
+
+[[case]]
+name = 'C: 2G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:-1,.m1<CR>'
+
+[[case]]
+name = 'C: 2G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:-1,.m2<CR>'
+
+[[case]]
+name = 'C: 2G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:-1,.m3<CR>'
+
+[[case]]
+name = 'C: 2G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:-1,.m4<CR>'
+
+[[case]]
+name = 'C: 2G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:-1,.m5<CR>'
+
+[[case]]
+name = 'C: 2G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:-1,.m6<CR>'
+
+[[case]]
+name = 'C: 2G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:-1,.m7<CR>'
+
+[[case]]
+name = 'C: 2G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:-1,.m8<CR>'
+
+[[case]]
+name = 'C: 2G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:-1,.m9<CR>'
+
+[[case]]
+name = 'C: 2G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:-1,.m10<CR>'
+
+[[case]]
+name = 'C: 3G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:m0<CR>'
+
+[[case]]
+name = 'C: 3G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:m1<CR>'
+
+[[case]]
+name = 'C: 3G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:m2<CR>'
+
+[[case]]
+name = 'C: 3G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:m3<CR>'
+
+[[case]]
+name = 'C: 3G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:m4<CR>'
+
+[[case]]
+name = 'C: 3G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:m5<CR>'
+
+[[case]]
+name = 'C: 3G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:m6<CR>'
+
+[[case]]
+name = 'C: 3G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:m7<CR>'
+
+[[case]]
+name = 'C: 3G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:m8<CR>'
+
+[[case]]
+name = 'C: 3G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:m9<CR>'
+
+[[case]]
+name = 'C: 3G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:m10<CR>'
+
+[[case]]
+name = 'C: 3G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:.,+1m0<CR>'
+
+[[case]]
+name = 'C: 3G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:.,+1m1<CR>'
+
+[[case]]
+name = 'C: 3G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:.,+1m2<CR>'
+
+[[case]]
+name = 'C: 3G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:.,+1m3<CR>'
+
+[[case]]
+name = 'C: 3G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:.,+1m4<CR>'
+
+[[case]]
+name = 'C: 3G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:.,+1m5<CR>'
+
+[[case]]
+name = 'C: 3G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:.,+1m6<CR>'
+
+[[case]]
+name = 'C: 3G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:.,+1m7<CR>'
+
+[[case]]
+name = 'C: 3G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:.,+1m8<CR>'
+
+[[case]]
+name = 'C: 3G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:.,+1m9<CR>'
+
+[[case]]
+name = 'C: 3G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:.,+1m10<CR>'
+
+[[case]]
+name = 'C: 3G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:-1,.m0<CR>'
+
+[[case]]
+name = 'C: 3G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:-1,.m1<CR>'
+
+[[case]]
+name = 'C: 3G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:-1,.m2<CR>'
+
+[[case]]
+name = 'C: 3G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:-1,.m3<CR>'
+
+[[case]]
+name = 'C: 3G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:-1,.m4<CR>'
+
+[[case]]
+name = 'C: 3G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:-1,.m5<CR>'
+
+[[case]]
+name = 'C: 3G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:-1,.m6<CR>'
+
+[[case]]
+name = 'C: 3G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:-1,.m7<CR>'
+
+[[case]]
+name = 'C: 3G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:-1,.m8<CR>'
+
+[[case]]
+name = 'C: 3G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:-1,.m9<CR>'
+
+[[case]]
+name = 'C: 3G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>3G:-1,.m10<CR>'
+
+[[case]]
+name = 'C: 4G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m0<CR>'
+
+[[case]]
+name = 'C: 4G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m1<CR>'
+
+[[case]]
+name = 'C: 4G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m2<CR>'
+
+[[case]]
+name = 'C: 4G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m3<CR>'
+
+[[case]]
+name = 'C: 4G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m4<CR>'
+
+[[case]]
+name = 'C: 4G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m5<CR>'
+
+[[case]]
+name = 'C: 4G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m6<CR>'
+
+[[case]]
+name = 'C: 4G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m7<CR>'
+
+[[case]]
+name = 'C: 4G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m8<CR>'
+
+[[case]]
+name = 'C: 4G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m9<CR>'
+
+[[case]]
+name = 'C: 4G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m10<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m0<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m1<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m2<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m3<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m4<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m5<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m6<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m7<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m8<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m9<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m10<CR>'
+
+[[case]]
+name = 'C: 4G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:-1,.m0<CR>'
+
+[[case]]
+name = 'C: 4G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:-1,.m1<CR>'
+
+[[case]]
+name = 'C: 4G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:-1,.m2<CR>'
+
+[[case]]
+name = 'C: 4G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:-1,.m3<CR>'
+
+[[case]]
+name = 'C: 4G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:-1,.m4<CR>'
+
+[[case]]
+name = 'C: 4G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:-1,.m5<CR>'
+
+[[case]]
+name = 'C: 4G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:-1,.m6<CR>'
+
+[[case]]
+name = 'C: 4G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:-1,.m7<CR>'
+
+[[case]]
+name = 'C: 4G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:-1,.m8<CR>'
+
+[[case]]
+name = 'C: 4G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:-1,.m9<CR>'
+
+[[case]]
+name = 'C: 4G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:-1,.m10<CR>'
+
+[[case]]
+name = 'C: 5G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:m0<CR>'
+
+[[case]]
+name = 'C: 5G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:m1<CR>'
+
+[[case]]
+name = 'C: 5G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:m2<CR>'
+
+[[case]]
+name = 'C: 5G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:m3<CR>'
+
+[[case]]
+name = 'C: 5G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:m4<CR>'
+
+[[case]]
+name = 'C: 5G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:m5<CR>'
+
+[[case]]
+name = 'C: 5G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:m6<CR>'
+
+[[case]]
+name = 'C: 5G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:m7<CR>'
+
+[[case]]
+name = 'C: 5G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:m8<CR>'
+
+[[case]]
+name = 'C: 5G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:m9<CR>'
+
+[[case]]
+name = 'C: 5G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:m10<CR>'
+
+[[case]]
+name = 'C: 5G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:.,+1m0<CR>'
+
+[[case]]
+name = 'C: 5G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:.,+1m1<CR>'
+
+[[case]]
+name = 'C: 5G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:.,+1m2<CR>'
+
+[[case]]
+name = 'C: 5G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:.,+1m3<CR>'
+
+[[case]]
+name = 'C: 5G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:.,+1m4<CR>'
+
+[[case]]
+name = 'C: 5G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:.,+1m5<CR>'
+
+[[case]]
+name = 'C: 5G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:.,+1m6<CR>'
+
+[[case]]
+name = 'C: 5G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:.,+1m7<CR>'
+
+[[case]]
+name = 'C: 5G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:.,+1m8<CR>'
+
+[[case]]
+name = 'C: 5G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:.,+1m9<CR>'
+
+[[case]]
+name = 'C: 5G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:.,+1m10<CR>'
+
+[[case]]
+name = 'C: 5G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:-1,.m0<CR>'
+
+[[case]]
+name = 'C: 5G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:-1,.m1<CR>'
+
+[[case]]
+name = 'C: 5G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:-1,.m2<CR>'
+
+[[case]]
+name = 'C: 5G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:-1,.m3<CR>'
+
+[[case]]
+name = 'C: 5G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:-1,.m4<CR>'
+
+[[case]]
+name = 'C: 5G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:-1,.m5<CR>'
+
+[[case]]
+name = 'C: 5G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:-1,.m6<CR>'
+
+[[case]]
+name = 'C: 5G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:-1,.m7<CR>'
+
+[[case]]
+name = 'C: 5G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:-1,.m8<CR>'
+
+[[case]]
+name = 'C: 5G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:-1,.m9<CR>'
+
+[[case]]
+name = 'C: 5G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>5G:-1,.m10<CR>'
+
+[[case]]
+name = 'C: 6G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m0<CR>'
+
+[[case]]
+name = 'C: 6G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m1<CR>'
+
+[[case]]
+name = 'C: 6G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m2<CR>'
+
+[[case]]
+name = 'C: 6G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m3<CR>'
+
+[[case]]
+name = 'C: 6G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m4<CR>'
+
+[[case]]
+name = 'C: 6G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m5<CR>'
+
+[[case]]
+name = 'C: 6G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m6<CR>'
+
+[[case]]
+name = 'C: 6G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m7<CR>'
+
+[[case]]
+name = 'C: 6G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m8<CR>'
+
+[[case]]
+name = 'C: 6G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m9<CR>'
+
+[[case]]
+name = 'C: 6G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m10<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m0<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m1<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m2<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m3<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m4<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m5<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m6<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m7<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m8<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m9<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m10<CR>'
+
+[[case]]
+name = 'C: 6G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:-1,.m0<CR>'
+
+[[case]]
+name = 'C: 6G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:-1,.m1<CR>'
+
+[[case]]
+name = 'C: 6G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:-1,.m2<CR>'
+
+[[case]]
+name = 'C: 6G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:-1,.m3<CR>'
+
+[[case]]
+name = 'C: 6G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:-1,.m4<CR>'
+
+[[case]]
+name = 'C: 6G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:-1,.m5<CR>'
+
+[[case]]
+name = 'C: 6G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:-1,.m6<CR>'
+
+[[case]]
+name = 'C: 6G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:-1,.m7<CR>'
+
+[[case]]
+name = 'C: 6G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:-1,.m8<CR>'
+
+[[case]]
+name = 'C: 6G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:-1,.m9<CR>'
+
+[[case]]
+name = 'C: 6G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:-1,.m10<CR>'
+
+[[case]]
+name = 'C: 7G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:m0<CR>'
+
+[[case]]
+name = 'C: 7G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:m1<CR>'
+
+[[case]]
+name = 'C: 7G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:m2<CR>'
+
+[[case]]
+name = 'C: 7G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:m3<CR>'
+
+[[case]]
+name = 'C: 7G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:m4<CR>'
+
+[[case]]
+name = 'C: 7G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:m5<CR>'
+
+[[case]]
+name = 'C: 7G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:m6<CR>'
+
+[[case]]
+name = 'C: 7G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:m7<CR>'
+
+[[case]]
+name = 'C: 7G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:m8<CR>'
+
+[[case]]
+name = 'C: 7G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:m9<CR>'
+
+[[case]]
+name = 'C: 7G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:m10<CR>'
+
+[[case]]
+name = 'C: 7G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:.,+1m0<CR>'
+
+[[case]]
+name = 'C: 7G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:.,+1m1<CR>'
+
+[[case]]
+name = 'C: 7G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:.,+1m2<CR>'
+
+[[case]]
+name = 'C: 7G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:.,+1m3<CR>'
+
+[[case]]
+name = 'C: 7G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:.,+1m4<CR>'
+
+[[case]]
+name = 'C: 7G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:.,+1m5<CR>'
+
+[[case]]
+name = 'C: 7G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:.,+1m6<CR>'
+
+[[case]]
+name = 'C: 7G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:.,+1m7<CR>'
+
+[[case]]
+name = 'C: 7G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:.,+1m8<CR>'
+
+[[case]]
+name = 'C: 7G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:.,+1m9<CR>'
+
+[[case]]
+name = 'C: 7G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:.,+1m10<CR>'
+
+[[case]]
+name = 'C: 7G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:-1,.m0<CR>'
+
+[[case]]
+name = 'C: 7G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:-1,.m1<CR>'
+
+[[case]]
+name = 'C: 7G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:-1,.m2<CR>'
+
+[[case]]
+name = 'C: 7G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:-1,.m3<CR>'
+
+[[case]]
+name = 'C: 7G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:-1,.m4<CR>'
+
+[[case]]
+name = 'C: 7G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:-1,.m5<CR>'
+
+[[case]]
+name = 'C: 7G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:-1,.m6<CR>'
+
+[[case]]
+name = 'C: 7G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:-1,.m7<CR>'
+
+[[case]]
+name = 'C: 7G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:-1,.m8<CR>'
+
+[[case]]
+name = 'C: 7G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:-1,.m9<CR>'
+
+[[case]]
+name = 'C: 7G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G:-1,.m10<CR>'
+
+[[case]]
+name = 'C: 8G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m0<CR>'
+
+[[case]]
+name = 'C: 8G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m1<CR>'
+
+[[case]]
+name = 'C: 8G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m2<CR>'
+
+[[case]]
+name = 'C: 8G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m3<CR>'
+
+[[case]]
+name = 'C: 8G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m4<CR>'
+
+[[case]]
+name = 'C: 8G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m5<CR>'
+
+[[case]]
+name = 'C: 8G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m6<CR>'
+
+[[case]]
+name = 'C: 8G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m7<CR>'
+
+[[case]]
+name = 'C: 8G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m8<CR>'
+
+[[case]]
+name = 'C: 8G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m9<CR>'
+
+[[case]]
+name = 'C: 8G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m10<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m0<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m1<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m2<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m3<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m4<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m5<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m6<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m7<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m8<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m9<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m10<CR>'
+
+[[case]]
+name = 'C: 8G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:-1,.m0<CR>'
+
+[[case]]
+name = 'C: 8G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:-1,.m1<CR>'
+
+[[case]]
+name = 'C: 8G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:-1,.m2<CR>'
+
+[[case]]
+name = 'C: 8G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:-1,.m3<CR>'
+
+[[case]]
+name = 'C: 8G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:-1,.m4<CR>'
+
+[[case]]
+name = 'C: 8G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:-1,.m5<CR>'
+
+[[case]]
+name = 'C: 8G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:-1,.m6<CR>'
+
+[[case]]
+name = 'C: 8G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:-1,.m7<CR>'
+
+[[case]]
+name = 'C: 8G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:-1,.m8<CR>'
+
+[[case]]
+name = 'C: 8G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:-1,.m9<CR>'
+
+[[case]]
+name = 'C: 8G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:-1,.m10<CR>'
+
+[[case]]
+name = 'C: 9G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:m0<CR>'
+
+[[case]]
+name = 'C: 9G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:m1<CR>'
+
+[[case]]
+name = 'C: 9G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:m2<CR>'
+
+[[case]]
+name = 'C: 9G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:m3<CR>'
+
+[[case]]
+name = 'C: 9G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:m4<CR>'
+
+[[case]]
+name = 'C: 9G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:m5<CR>'
+
+[[case]]
+name = 'C: 9G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:m6<CR>'
+
+[[case]]
+name = 'C: 9G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:m7<CR>'
+
+[[case]]
+name = 'C: 9G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:m8<CR>'
+
+[[case]]
+name = 'C: 9G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:m9<CR>'
+
+[[case]]
+name = 'C: 9G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:m10<CR>'
+
+[[case]]
+name = 'C: 9G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:.,+1m0<CR>'
+
+[[case]]
+name = 'C: 9G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:.,+1m1<CR>'
+
+[[case]]
+name = 'C: 9G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:.,+1m2<CR>'
+
+[[case]]
+name = 'C: 9G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:.,+1m3<CR>'
+
+[[case]]
+name = 'C: 9G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:.,+1m4<CR>'
+
+[[case]]
+name = 'C: 9G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:.,+1m5<CR>'
+
+[[case]]
+name = 'C: 9G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:.,+1m6<CR>'
+
+[[case]]
+name = 'C: 9G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:.,+1m7<CR>'
+
+[[case]]
+name = 'C: 9G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:.,+1m8<CR>'
+
+[[case]]
+name = 'C: 9G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:.,+1m9<CR>'
+
+[[case]]
+name = 'C: 9G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:.,+1m10<CR>'
+
+[[case]]
+name = 'C: 9G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:-1,.m0<CR>'
+
+[[case]]
+name = 'C: 9G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:-1,.m1<CR>'
+
+[[case]]
+name = 'C: 9G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:-1,.m2<CR>'
+
+[[case]]
+name = 'C: 9G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:-1,.m3<CR>'
+
+[[case]]
+name = 'C: 9G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:-1,.m4<CR>'
+
+[[case]]
+name = 'C: 9G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:-1,.m5<CR>'
+
+[[case]]
+name = 'C: 9G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:-1,.m6<CR>'
+
+[[case]]
+name = 'C: 9G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:-1,.m7<CR>'
+
+[[case]]
+name = 'C: 9G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:-1,.m8<CR>'
+
+[[case]]
+name = 'C: 9G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:-1,.m9<CR>'
+
+[[case]]
+name = 'C: 9G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G:-1,.m10<CR>'
+
+[[case]]
+name = 'C: 10G:m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m0<CR>'
+
+[[case]]
+name = 'C: 10G:m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m1<CR>'
+
+[[case]]
+name = 'C: 10G:m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m2<CR>'
+
+[[case]]
+name = 'C: 10G:m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m3<CR>'
+
+[[case]]
+name = 'C: 10G:m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m4<CR>'
+
+[[case]]
+name = 'C: 10G:m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m5<CR>'
+
+[[case]]
+name = 'C: 10G:m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m6<CR>'
+
+[[case]]
+name = 'C: 10G:m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m7<CR>'
+
+[[case]]
+name = 'C: 10G:m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m8<CR>'
+
+[[case]]
+name = 'C: 10G:m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m9<CR>'
+
+[[case]]
+name = 'C: 10G:m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m10<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m0<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m1<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m2<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m3<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m4<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m5<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m6<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m7<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m8<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m9<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m10<CR>'
+
+[[case]]
+name = 'C: 10G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:-1,.m0<CR>'
+
+[[case]]
+name = 'C: 10G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:-1,.m1<CR>'
+
+[[case]]
+name = 'C: 10G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:-1,.m2<CR>'
+
+[[case]]
+name = 'C: 10G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:-1,.m3<CR>'
+
+[[case]]
+name = 'C: 10G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:-1,.m4<CR>'
+
+[[case]]
+name = 'C: 10G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:-1,.m5<CR>'
+
+[[case]]
+name = 'C: 10G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:-1,.m6<CR>'
+
+[[case]]
+name = 'C: 10G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:-1,.m7<CR>'
+
+[[case]]
+name = 'C: 10G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:-1,.m8<CR>'
+
+[[case]]
+name = 'C: 10G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:-1,.m9<CR>'
+
+[[case]]
+name = 'C: 10G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:-1,.m10<CR>'
+
+[[case]]
+name = 'C: :3,5m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:3,5m0<CR>'
+
+[[case]]
+name = 'C: :3,5m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:3,5m1<CR>'
+
+[[case]]
+name = 'C: :3,5m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:3,5m2<CR>'
+
+[[case]]
+name = 'C: :3,5m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:3,5m3<CR>'
+
+[[case]]
+name = 'C: :3,5m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:3,5m4<CR>'
+
+[[case]]
+name = 'C: :3,5m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:3,5m5<CR>'
+
+[[case]]
+name = 'C: :3,5m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:3,5m6<CR>'
+
+[[case]]
+name = 'C: :3,5m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:3,5m7<CR>'
+
+[[case]]
+name = 'C: :3,5m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:3,5m8<CR>'
+
+[[case]]
+name = 'C: :3,5m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:3,5m9<CR>'
+
+[[case]]
+name = 'C: :3,5m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:3,5m10<CR>'
+
+[[case]]
+name = 'C: :4m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:4m0<CR>'
+
+[[case]]
+name = 'C: :4m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:4m1<CR>'
+
+[[case]]
+name = 'C: :4m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:4m2<CR>'
+
+[[case]]
+name = 'C: :4m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:4m3<CR>'
+
+[[case]]
+name = 'C: :4m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:4m4<CR>'
+
+[[case]]
+name = 'C: :4m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:4m5<CR>'
+
+[[case]]
+name = 'C: :4m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:4m6<CR>'
+
+[[case]]
+name = 'C: :4m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:4m7<CR>'
+
+[[case]]
+name = 'C: :4m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:4m8<CR>'
+
+[[case]]
+name = 'C: :4m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:4m9<CR>'
+
+[[case]]
+name = 'C: :4m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:4m10<CR>'
+
+[[case]]
+name = 'C: :2,3m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,3m0<CR>'
+
+[[case]]
+name = 'C: :2,3m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,3m1<CR>'
+
+[[case]]
+name = 'C: :2,3m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,3m2<CR>'
+
+[[case]]
+name = 'C: :2,3m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,3m3<CR>'
+
+[[case]]
+name = 'C: :2,3m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,3m4<CR>'
+
+[[case]]
+name = 'C: :2,3m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,3m5<CR>'
+
+[[case]]
+name = 'C: :2,3m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,3m6<CR>'
+
+[[case]]
+name = 'C: :2,3m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,3m7<CR>'
+
+[[case]]
+name = 'C: :2,3m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,3m8<CR>'
+
+[[case]]
+name = 'C: :2,3m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,3m9<CR>'
+
+[[case]]
+name = 'C: :2,3m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,3m10<CR>'
+
+[[case]]
+name = 'C: :5,6m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:5,6m0<CR>'
+
+[[case]]
+name = 'C: :5,6m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:5,6m1<CR>'
+
+[[case]]
+name = 'C: :5,6m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:5,6m2<CR>'
+
+[[case]]
+name = 'C: :5,6m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:5,6m3<CR>'
+
+[[case]]
+name = 'C: :5,6m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:5,6m4<CR>'
+
+[[case]]
+name = 'C: :5,6m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:5,6m5<CR>'
+
+[[case]]
+name = 'C: :5,6m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:5,6m6<CR>'
+
+[[case]]
+name = 'C: :5,6m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:5,6m7<CR>'
+
+[[case]]
+name = 'C: :5,6m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:5,6m8<CR>'
+
+[[case]]
+name = 'C: :5,6m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:5,6m9<CR>'
+
+[[case]]
+name = 'C: :5,6m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:5,6m10<CR>'
+
+[[case]]
+name = 'C: :7,8m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:7,8m0<CR>'
+
+[[case]]
+name = 'C: :7,8m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:7,8m1<CR>'
+
+[[case]]
+name = 'C: :7,8m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:7,8m2<CR>'
+
+[[case]]
+name = 'C: :7,8m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:7,8m3<CR>'
+
+[[case]]
+name = 'C: :7,8m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:7,8m4<CR>'
+
+[[case]]
+name = 'C: :7,8m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:7,8m5<CR>'
+
+[[case]]
+name = 'C: :7,8m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:7,8m6<CR>'
+
+[[case]]
+name = 'C: :7,8m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:7,8m7<CR>'
+
+[[case]]
+name = 'C: :7,8m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:7,8m8<CR>'
+
+[[case]]
+name = 'C: :7,8m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:7,8m9<CR>'
+
+[[case]]
+name = 'C: :7,8m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:7,8m10<CR>'
+
+[[case]]
+name = 'C: :1,2m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:1,2m0<CR>'
+
+[[case]]
+name = 'C: :1,2m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:1,2m1<CR>'
+
+[[case]]
+name = 'C: :1,2m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:1,2m2<CR>'
+
+[[case]]
+name = 'C: :1,2m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:1,2m3<CR>'
+
+[[case]]
+name = 'C: :1,2m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:1,2m4<CR>'
+
+[[case]]
+name = 'C: :1,2m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:1,2m5<CR>'
+
+[[case]]
+name = 'C: :1,2m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:1,2m6<CR>'
+
+[[case]]
+name = 'C: :1,2m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:1,2m7<CR>'
+
+[[case]]
+name = 'C: :1,2m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:1,2m8<CR>'
+
+[[case]]
+name = 'C: :1,2m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:1,2m9<CR>'
+
+[[case]]
+name = 'C: :1,2m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:1,2m10<CR>'
+
+[[case]]
+name = 'C: :9,10m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:9,10m0<CR>'
+
+[[case]]
+name = 'C: :9,10m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:9,10m1<CR>'
+
+[[case]]
+name = 'C: :9,10m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:9,10m2<CR>'
+
+[[case]]
+name = 'C: :9,10m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:9,10m3<CR>'
+
+[[case]]
+name = 'C: :9,10m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:9,10m4<CR>'
+
+[[case]]
+name = 'C: :9,10m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:9,10m5<CR>'
+
+[[case]]
+name = 'C: :9,10m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:9,10m6<CR>'
+
+[[case]]
+name = 'C: :9,10m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:9,10m7<CR>'
+
+[[case]]
+name = 'C: :9,10m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:9,10m8<CR>'
+
+[[case]]
+name = 'C: :9,10m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:9,10m9<CR>'
+
+[[case]]
+name = 'C: :9,10m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:9,10m10<CR>'
+
+[[case]]
+name = 'C: :2,9m0<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,9m0<CR>'
+
+[[case]]
+name = 'C: :2,9m1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,9m1<CR>'
+
+[[case]]
+name = 'C: :2,9m2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,9m2<CR>'
+
+[[case]]
+name = 'C: :2,9m3<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,9m3<CR>'
+
+[[case]]
+name = 'C: :2,9m4<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,9m4<CR>'
+
+[[case]]
+name = 'C: :2,9m5<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,9m5<CR>'
+
+[[case]]
+name = 'C: :2,9m6<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,9m6<CR>'
+
+[[case]]
+name = 'C: :2,9m7<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,9m7<CR>'
+
+[[case]]
+name = 'C: :2,9m8<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,9m8<CR>'
+
+[[case]]
+name = 'C: :2,9m9<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,9m9<CR>'
+
+[[case]]
+name = 'C: :2,9m10<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>:2,9m10<CR>'
+
+[[case]]
+name = 'C: 1G:m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m.<CR>'
+
+[[case]]
+name = 'C: 1G:m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m$<CR>'
+
+[[case]]
+name = 'C: 1G:m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m+1<CR>'
+
+[[case]]
+name = 'C: 1G:m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m-2<CR>'
+
+[[case]]
+name = 'C: 1G:m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:m+2<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m.<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m$<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m+1<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m-2<CR>'
+
+[[case]]
+name = 'C: 1G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1m+2<CR>'
+
+[[case]]
+name = 'C: 4G:m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m.<CR>'
+
+[[case]]
+name = 'C: 4G:m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m$<CR>'
+
+[[case]]
+name = 'C: 4G:m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m+1<CR>'
+
+[[case]]
+name = 'C: 4G:m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m-2<CR>'
+
+[[case]]
+name = 'C: 4G:m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:m+2<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m.<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m$<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m+1<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m-2<CR>'
+
+[[case]]
+name = 'C: 4G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G:.,+1m+2<CR>'
+
+[[case]]
+name = 'C: 6G:m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m.<CR>'
+
+[[case]]
+name = 'C: 6G:m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m$<CR>'
+
+[[case]]
+name = 'C: 6G:m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m+1<CR>'
+
+[[case]]
+name = 'C: 6G:m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m-2<CR>'
+
+[[case]]
+name = 'C: 6G:m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:m+2<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m.<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m$<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m+1<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m-2<CR>'
+
+[[case]]
+name = 'C: 6G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G:.,+1m+2<CR>'
+
+[[case]]
+name = 'C: 8G:m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m.<CR>'
+
+[[case]]
+name = 'C: 8G:m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m$<CR>'
+
+[[case]]
+name = 'C: 8G:m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m+1<CR>'
+
+[[case]]
+name = 'C: 8G:m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m-2<CR>'
+
+[[case]]
+name = 'C: 8G:m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:m+2<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m.<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m$<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m+1<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m-2<CR>'
+
+[[case]]
+name = 'C: 8G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>8G:.,+1m+2<CR>'
+
+[[case]]
+name = 'C: 10G:m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m.<CR>'
+
+[[case]]
+name = 'C: 10G:m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m$<CR>'
+
+[[case]]
+name = 'C: 10G:m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m+1<CR>'
+
+[[case]]
+name = 'C: 10G:m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m-2<CR>'
+
+[[case]]
+name = 'C: 10G:m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:m+2<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m.<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m$<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m+1<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m-2<CR>'
+
+[[case]]
+name = 'C: 10G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G:.,+1m+2<CR>'
+
+[[case]]
+name = 'D: 1G:m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m0<CR>'
+
+[[case]]
+name = 'D: 1G:m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m1<CR>'
+
+[[case]]
+name = 'D: 1G:m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m2<CR>'
+
+[[case]]
+name = 'D: 1G:m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m3<CR>'
+
+[[case]]
+name = 'D: 1G:m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m4<CR>'
+
+[[case]]
+name = 'D: 1G:m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m5<CR>'
+
+[[case]]
+name = 'D: 1G:m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m6<CR>'
+
+[[case]]
+name = 'D: 1G:m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m7<CR>'
+
+[[case]]
+name = 'D: 1G:m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m8<CR>'
+
+[[case]]
+name = 'D: 1G:m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m9<CR>'
+
+[[case]]
+name = 'D: 1G:m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m10<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m0<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m1<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m2<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m3<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m4<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m5<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m6<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m7<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m8<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m9<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m10<CR>'
+
+[[case]]
+name = 'D: 1G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:-1,.m0<CR>'
+
+[[case]]
+name = 'D: 1G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:-1,.m1<CR>'
+
+[[case]]
+name = 'D: 1G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:-1,.m2<CR>'
+
+[[case]]
+name = 'D: 1G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:-1,.m3<CR>'
+
+[[case]]
+name = 'D: 1G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:-1,.m4<CR>'
+
+[[case]]
+name = 'D: 1G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:-1,.m5<CR>'
+
+[[case]]
+name = 'D: 1G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:-1,.m6<CR>'
+
+[[case]]
+name = 'D: 1G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:-1,.m7<CR>'
+
+[[case]]
+name = 'D: 1G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:-1,.m8<CR>'
+
+[[case]]
+name = 'D: 1G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:-1,.m9<CR>'
+
+[[case]]
+name = 'D: 1G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:-1,.m10<CR>'
+
+[[case]]
+name = 'D: 2G:m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:m0<CR>'
+
+[[case]]
+name = 'D: 2G:m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:m1<CR>'
+
+[[case]]
+name = 'D: 2G:m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:m2<CR>'
+
+[[case]]
+name = 'D: 2G:m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:m3<CR>'
+
+[[case]]
+name = 'D: 2G:m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:m4<CR>'
+
+[[case]]
+name = 'D: 2G:m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:m5<CR>'
+
+[[case]]
+name = 'D: 2G:m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:m6<CR>'
+
+[[case]]
+name = 'D: 2G:m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:m7<CR>'
+
+[[case]]
+name = 'D: 2G:m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:m8<CR>'
+
+[[case]]
+name = 'D: 2G:m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:m9<CR>'
+
+[[case]]
+name = 'D: 2G:m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:m10<CR>'
+
+[[case]]
+name = 'D: 2G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:.,+1m0<CR>'
+
+[[case]]
+name = 'D: 2G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:.,+1m1<CR>'
+
+[[case]]
+name = 'D: 2G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:.,+1m2<CR>'
+
+[[case]]
+name = 'D: 2G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:.,+1m3<CR>'
+
+[[case]]
+name = 'D: 2G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:.,+1m4<CR>'
+
+[[case]]
+name = 'D: 2G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:.,+1m5<CR>'
+
+[[case]]
+name = 'D: 2G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:.,+1m6<CR>'
+
+[[case]]
+name = 'D: 2G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:.,+1m7<CR>'
+
+[[case]]
+name = 'D: 2G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:.,+1m8<CR>'
+
+[[case]]
+name = 'D: 2G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:.,+1m9<CR>'
+
+[[case]]
+name = 'D: 2G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:.,+1m10<CR>'
+
+[[case]]
+name = 'D: 2G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:-1,.m0<CR>'
+
+[[case]]
+name = 'D: 2G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:-1,.m1<CR>'
+
+[[case]]
+name = 'D: 2G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:-1,.m2<CR>'
+
+[[case]]
+name = 'D: 2G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:-1,.m3<CR>'
+
+[[case]]
+name = 'D: 2G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:-1,.m4<CR>'
+
+[[case]]
+name = 'D: 2G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:-1,.m5<CR>'
+
+[[case]]
+name = 'D: 2G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:-1,.m6<CR>'
+
+[[case]]
+name = 'D: 2G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:-1,.m7<CR>'
+
+[[case]]
+name = 'D: 2G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:-1,.m8<CR>'
+
+[[case]]
+name = 'D: 2G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:-1,.m9<CR>'
+
+[[case]]
+name = 'D: 2G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>2G:-1,.m10<CR>'
+
+[[case]]
+name = 'D: 3G:m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:m0<CR>'
+
+[[case]]
+name = 'D: 3G:m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:m1<CR>'
+
+[[case]]
+name = 'D: 3G:m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:m2<CR>'
+
+[[case]]
+name = 'D: 3G:m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:m3<CR>'
+
+[[case]]
+name = 'D: 3G:m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:m4<CR>'
+
+[[case]]
+name = 'D: 3G:m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:m5<CR>'
+
+[[case]]
+name = 'D: 3G:m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:m6<CR>'
+
+[[case]]
+name = 'D: 3G:m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:m7<CR>'
+
+[[case]]
+name = 'D: 3G:m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:m8<CR>'
+
+[[case]]
+name = 'D: 3G:m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:m9<CR>'
+
+[[case]]
+name = 'D: 3G:m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:m10<CR>'
+
+[[case]]
+name = 'D: 3G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:.,+1m0<CR>'
+
+[[case]]
+name = 'D: 3G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:.,+1m1<CR>'
+
+[[case]]
+name = 'D: 3G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:.,+1m2<CR>'
+
+[[case]]
+name = 'D: 3G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:.,+1m3<CR>'
+
+[[case]]
+name = 'D: 3G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:.,+1m4<CR>'
+
+[[case]]
+name = 'D: 3G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:.,+1m5<CR>'
+
+[[case]]
+name = 'D: 3G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:.,+1m6<CR>'
+
+[[case]]
+name = 'D: 3G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:.,+1m7<CR>'
+
+[[case]]
+name = 'D: 3G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:.,+1m8<CR>'
+
+[[case]]
+name = 'D: 3G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:.,+1m9<CR>'
+
+[[case]]
+name = 'D: 3G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:.,+1m10<CR>'
+
+[[case]]
+name = 'D: 3G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:-1,.m0<CR>'
+
+[[case]]
+name = 'D: 3G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:-1,.m1<CR>'
+
+[[case]]
+name = 'D: 3G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:-1,.m2<CR>'
+
+[[case]]
+name = 'D: 3G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:-1,.m3<CR>'
+
+[[case]]
+name = 'D: 3G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:-1,.m4<CR>'
+
+[[case]]
+name = 'D: 3G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:-1,.m5<CR>'
+
+[[case]]
+name = 'D: 3G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:-1,.m6<CR>'
+
+[[case]]
+name = 'D: 3G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:-1,.m7<CR>'
+
+[[case]]
+name = 'D: 3G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:-1,.m8<CR>'
+
+[[case]]
+name = 'D: 3G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:-1,.m9<CR>'
+
+[[case]]
+name = 'D: 3G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>3G:-1,.m10<CR>'
+
+[[case]]
+name = 'D: 4G:m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m0<CR>'
+
+[[case]]
+name = 'D: 4G:m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m1<CR>'
+
+[[case]]
+name = 'D: 4G:m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m2<CR>'
+
+[[case]]
+name = 'D: 4G:m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m3<CR>'
+
+[[case]]
+name = 'D: 4G:m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m4<CR>'
+
+[[case]]
+name = 'D: 4G:m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m5<CR>'
+
+[[case]]
+name = 'D: 4G:m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m6<CR>'
+
+[[case]]
+name = 'D: 4G:m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m7<CR>'
+
+[[case]]
+name = 'D: 4G:m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m8<CR>'
+
+[[case]]
+name = 'D: 4G:m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m9<CR>'
+
+[[case]]
+name = 'D: 4G:m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m10<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m0<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m1<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m2<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m3<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m4<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m5<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m6<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m7<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m8<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m9<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m10<CR>'
+
+[[case]]
+name = 'D: 4G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:-1,.m0<CR>'
+
+[[case]]
+name = 'D: 4G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:-1,.m1<CR>'
+
+[[case]]
+name = 'D: 4G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:-1,.m2<CR>'
+
+[[case]]
+name = 'D: 4G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:-1,.m3<CR>'
+
+[[case]]
+name = 'D: 4G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:-1,.m4<CR>'
+
+[[case]]
+name = 'D: 4G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:-1,.m5<CR>'
+
+[[case]]
+name = 'D: 4G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:-1,.m6<CR>'
+
+[[case]]
+name = 'D: 4G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:-1,.m7<CR>'
+
+[[case]]
+name = 'D: 4G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:-1,.m8<CR>'
+
+[[case]]
+name = 'D: 4G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:-1,.m9<CR>'
+
+[[case]]
+name = 'D: 4G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:-1,.m10<CR>'
+
+[[case]]
+name = 'D: 5G:m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:m0<CR>'
+
+[[case]]
+name = 'D: 5G:m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:m1<CR>'
+
+[[case]]
+name = 'D: 5G:m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:m2<CR>'
+
+[[case]]
+name = 'D: 5G:m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:m3<CR>'
+
+[[case]]
+name = 'D: 5G:m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:m4<CR>'
+
+[[case]]
+name = 'D: 5G:m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:m5<CR>'
+
+[[case]]
+name = 'D: 5G:m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:m6<CR>'
+
+[[case]]
+name = 'D: 5G:m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:m7<CR>'
+
+[[case]]
+name = 'D: 5G:m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:m8<CR>'
+
+[[case]]
+name = 'D: 5G:m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:m9<CR>'
+
+[[case]]
+name = 'D: 5G:m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:m10<CR>'
+
+[[case]]
+name = 'D: 5G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:.,+1m0<CR>'
+
+[[case]]
+name = 'D: 5G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:.,+1m1<CR>'
+
+[[case]]
+name = 'D: 5G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:.,+1m2<CR>'
+
+[[case]]
+name = 'D: 5G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:.,+1m3<CR>'
+
+[[case]]
+name = 'D: 5G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:.,+1m4<CR>'
+
+[[case]]
+name = 'D: 5G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:.,+1m5<CR>'
+
+[[case]]
+name = 'D: 5G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:.,+1m6<CR>'
+
+[[case]]
+name = 'D: 5G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:.,+1m7<CR>'
+
+[[case]]
+name = 'D: 5G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:.,+1m8<CR>'
+
+[[case]]
+name = 'D: 5G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:.,+1m9<CR>'
+
+[[case]]
+name = 'D: 5G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:.,+1m10<CR>'
+
+[[case]]
+name = 'D: 5G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:-1,.m0<CR>'
+
+[[case]]
+name = 'D: 5G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:-1,.m1<CR>'
+
+[[case]]
+name = 'D: 5G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:-1,.m2<CR>'
+
+[[case]]
+name = 'D: 5G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:-1,.m3<CR>'
+
+[[case]]
+name = 'D: 5G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:-1,.m4<CR>'
+
+[[case]]
+name = 'D: 5G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:-1,.m5<CR>'
+
+[[case]]
+name = 'D: 5G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:-1,.m6<CR>'
+
+[[case]]
+name = 'D: 5G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:-1,.m7<CR>'
+
+[[case]]
+name = 'D: 5G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:-1,.m8<CR>'
+
+[[case]]
+name = 'D: 5G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:-1,.m9<CR>'
+
+[[case]]
+name = 'D: 5G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>5G:-1,.m10<CR>'
+
+[[case]]
+name = 'D: 6G:m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m0<CR>'
+
+[[case]]
+name = 'D: 6G:m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m1<CR>'
+
+[[case]]
+name = 'D: 6G:m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m2<CR>'
+
+[[case]]
+name = 'D: 6G:m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m3<CR>'
+
+[[case]]
+name = 'D: 6G:m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m4<CR>'
+
+[[case]]
+name = 'D: 6G:m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m5<CR>'
+
+[[case]]
+name = 'D: 6G:m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m6<CR>'
+
+[[case]]
+name = 'D: 6G:m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m7<CR>'
+
+[[case]]
+name = 'D: 6G:m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m8<CR>'
+
+[[case]]
+name = 'D: 6G:m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m9<CR>'
+
+[[case]]
+name = 'D: 6G:m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m10<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m0<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m1<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m2<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m3<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m4<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m5<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m6<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m7<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m8<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m9<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m10<CR>'
+
+[[case]]
+name = 'D: 6G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:-1,.m0<CR>'
+
+[[case]]
+name = 'D: 6G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:-1,.m1<CR>'
+
+[[case]]
+name = 'D: 6G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:-1,.m2<CR>'
+
+[[case]]
+name = 'D: 6G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:-1,.m3<CR>'
+
+[[case]]
+name = 'D: 6G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:-1,.m4<CR>'
+
+[[case]]
+name = 'D: 6G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:-1,.m5<CR>'
+
+[[case]]
+name = 'D: 6G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:-1,.m6<CR>'
+
+[[case]]
+name = 'D: 6G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:-1,.m7<CR>'
+
+[[case]]
+name = 'D: 6G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:-1,.m8<CR>'
+
+[[case]]
+name = 'D: 6G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:-1,.m9<CR>'
+
+[[case]]
+name = 'D: 6G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:-1,.m10<CR>'
+
+[[case]]
+name = 'D: 7G:m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:m0<CR>'
+
+[[case]]
+name = 'D: 7G:m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:m1<CR>'
+
+[[case]]
+name = 'D: 7G:m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:m2<CR>'
+
+[[case]]
+name = 'D: 7G:m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:m3<CR>'
+
+[[case]]
+name = 'D: 7G:m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:m4<CR>'
+
+[[case]]
+name = 'D: 7G:m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:m5<CR>'
+
+[[case]]
+name = 'D: 7G:m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:m6<CR>'
+
+[[case]]
+name = 'D: 7G:m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:m7<CR>'
+
+[[case]]
+name = 'D: 7G:m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:m8<CR>'
+
+[[case]]
+name = 'D: 7G:m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:m9<CR>'
+
+[[case]]
+name = 'D: 7G:m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:m10<CR>'
+
+[[case]]
+name = 'D: 7G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:.,+1m0<CR>'
+
+[[case]]
+name = 'D: 7G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:.,+1m1<CR>'
+
+[[case]]
+name = 'D: 7G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:.,+1m2<CR>'
+
+[[case]]
+name = 'D: 7G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:.,+1m3<CR>'
+
+[[case]]
+name = 'D: 7G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:.,+1m4<CR>'
+
+[[case]]
+name = 'D: 7G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:.,+1m5<CR>'
+
+[[case]]
+name = 'D: 7G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:.,+1m6<CR>'
+
+[[case]]
+name = 'D: 7G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:.,+1m7<CR>'
+
+[[case]]
+name = 'D: 7G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:.,+1m8<CR>'
+
+[[case]]
+name = 'D: 7G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:.,+1m9<CR>'
+
+[[case]]
+name = 'D: 7G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:.,+1m10<CR>'
+
+[[case]]
+name = 'D: 7G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:-1,.m0<CR>'
+
+[[case]]
+name = 'D: 7G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:-1,.m1<CR>'
+
+[[case]]
+name = 'D: 7G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:-1,.m2<CR>'
+
+[[case]]
+name = 'D: 7G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:-1,.m3<CR>'
+
+[[case]]
+name = 'D: 7G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:-1,.m4<CR>'
+
+[[case]]
+name = 'D: 7G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:-1,.m5<CR>'
+
+[[case]]
+name = 'D: 7G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:-1,.m6<CR>'
+
+[[case]]
+name = 'D: 7G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:-1,.m7<CR>'
+
+[[case]]
+name = 'D: 7G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:-1,.m8<CR>'
+
+[[case]]
+name = 'D: 7G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:-1,.m9<CR>'
+
+[[case]]
+name = 'D: 7G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>7G:-1,.m10<CR>'
+
+[[case]]
+name = 'D: 8G:m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m0<CR>'
+
+[[case]]
+name = 'D: 8G:m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m1<CR>'
+
+[[case]]
+name = 'D: 8G:m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m2<CR>'
+
+[[case]]
+name = 'D: 8G:m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m3<CR>'
+
+[[case]]
+name = 'D: 8G:m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m4<CR>'
+
+[[case]]
+name = 'D: 8G:m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m5<CR>'
+
+[[case]]
+name = 'D: 8G:m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m6<CR>'
+
+[[case]]
+name = 'D: 8G:m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m7<CR>'
+
+[[case]]
+name = 'D: 8G:m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m8<CR>'
+
+[[case]]
+name = 'D: 8G:m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m9<CR>'
+
+[[case]]
+name = 'D: 8G:m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m10<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m0<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m1<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m2<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m3<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m4<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m5<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m6<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m7<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m8<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m9<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m10<CR>'
+
+[[case]]
+name = 'D: 8G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:-1,.m0<CR>'
+
+[[case]]
+name = 'D: 8G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:-1,.m1<CR>'
+
+[[case]]
+name = 'D: 8G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:-1,.m2<CR>'
+
+[[case]]
+name = 'D: 8G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:-1,.m3<CR>'
+
+[[case]]
+name = 'D: 8G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:-1,.m4<CR>'
+
+[[case]]
+name = 'D: 8G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:-1,.m5<CR>'
+
+[[case]]
+name = 'D: 8G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:-1,.m6<CR>'
+
+[[case]]
+name = 'D: 8G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:-1,.m7<CR>'
+
+[[case]]
+name = 'D: 8G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:-1,.m8<CR>'
+
+[[case]]
+name = 'D: 8G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:-1,.m9<CR>'
+
+[[case]]
+name = 'D: 8G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:-1,.m10<CR>'
+
+[[case]]
+name = 'D: 9G:m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:m0<CR>'
+
+[[case]]
+name = 'D: 9G:m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:m1<CR>'
+
+[[case]]
+name = 'D: 9G:m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:m2<CR>'
+
+[[case]]
+name = 'D: 9G:m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:m3<CR>'
+
+[[case]]
+name = 'D: 9G:m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:m4<CR>'
+
+[[case]]
+name = 'D: 9G:m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:m5<CR>'
+
+[[case]]
+name = 'D: 9G:m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:m6<CR>'
+
+[[case]]
+name = 'D: 9G:m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:m7<CR>'
+
+[[case]]
+name = 'D: 9G:m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:m8<CR>'
+
+[[case]]
+name = 'D: 9G:m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:m9<CR>'
+
+[[case]]
+name = 'D: 9G:m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:m10<CR>'
+
+[[case]]
+name = 'D: 9G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:.,+1m0<CR>'
+
+[[case]]
+name = 'D: 9G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:.,+1m1<CR>'
+
+[[case]]
+name = 'D: 9G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:.,+1m2<CR>'
+
+[[case]]
+name = 'D: 9G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:.,+1m3<CR>'
+
+[[case]]
+name = 'D: 9G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:.,+1m4<CR>'
+
+[[case]]
+name = 'D: 9G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:.,+1m5<CR>'
+
+[[case]]
+name = 'D: 9G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:.,+1m6<CR>'
+
+[[case]]
+name = 'D: 9G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:.,+1m7<CR>'
+
+[[case]]
+name = 'D: 9G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:.,+1m8<CR>'
+
+[[case]]
+name = 'D: 9G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:.,+1m9<CR>'
+
+[[case]]
+name = 'D: 9G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:.,+1m10<CR>'
+
+[[case]]
+name = 'D: 9G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:-1,.m0<CR>'
+
+[[case]]
+name = 'D: 9G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:-1,.m1<CR>'
+
+[[case]]
+name = 'D: 9G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:-1,.m2<CR>'
+
+[[case]]
+name = 'D: 9G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:-1,.m3<CR>'
+
+[[case]]
+name = 'D: 9G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:-1,.m4<CR>'
+
+[[case]]
+name = 'D: 9G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:-1,.m5<CR>'
+
+[[case]]
+name = 'D: 9G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:-1,.m6<CR>'
+
+[[case]]
+name = 'D: 9G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:-1,.m7<CR>'
+
+[[case]]
+name = 'D: 9G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:-1,.m8<CR>'
+
+[[case]]
+name = 'D: 9G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:-1,.m9<CR>'
+
+[[case]]
+name = 'D: 9G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>9G:-1,.m10<CR>'
+
+[[case]]
+name = 'D: 10G:m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m0<CR>'
+
+[[case]]
+name = 'D: 10G:m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m1<CR>'
+
+[[case]]
+name = 'D: 10G:m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m2<CR>'
+
+[[case]]
+name = 'D: 10G:m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m3<CR>'
+
+[[case]]
+name = 'D: 10G:m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m4<CR>'
+
+[[case]]
+name = 'D: 10G:m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m5<CR>'
+
+[[case]]
+name = 'D: 10G:m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m6<CR>'
+
+[[case]]
+name = 'D: 10G:m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m7<CR>'
+
+[[case]]
+name = 'D: 10G:m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m8<CR>'
+
+[[case]]
+name = 'D: 10G:m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m9<CR>'
+
+[[case]]
+name = 'D: 10G:m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m10<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m0<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m1<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m2<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m3<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m4<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m5<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m6<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m7<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m8<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m9<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m10<CR>'
+
+[[case]]
+name = 'D: 10G:-1,.m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:-1,.m0<CR>'
+
+[[case]]
+name = 'D: 10G:-1,.m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:-1,.m1<CR>'
+
+[[case]]
+name = 'D: 10G:-1,.m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:-1,.m2<CR>'
+
+[[case]]
+name = 'D: 10G:-1,.m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:-1,.m3<CR>'
+
+[[case]]
+name = 'D: 10G:-1,.m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:-1,.m4<CR>'
+
+[[case]]
+name = 'D: 10G:-1,.m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:-1,.m5<CR>'
+
+[[case]]
+name = 'D: 10G:-1,.m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:-1,.m6<CR>'
+
+[[case]]
+name = 'D: 10G:-1,.m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:-1,.m7<CR>'
+
+[[case]]
+name = 'D: 10G:-1,.m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:-1,.m8<CR>'
+
+[[case]]
+name = 'D: 10G:-1,.m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:-1,.m9<CR>'
+
+[[case]]
+name = 'D: 10G:-1,.m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:-1,.m10<CR>'
+
+[[case]]
+name = 'D: :3,5m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:3,5m0<CR>'
+
+[[case]]
+name = 'D: :3,5m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:3,5m1<CR>'
+
+[[case]]
+name = 'D: :3,5m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:3,5m2<CR>'
+
+[[case]]
+name = 'D: :3,5m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:3,5m3<CR>'
+
+[[case]]
+name = 'D: :3,5m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:3,5m4<CR>'
+
+[[case]]
+name = 'D: :3,5m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:3,5m5<CR>'
+
+[[case]]
+name = 'D: :3,5m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:3,5m6<CR>'
+
+[[case]]
+name = 'D: :3,5m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:3,5m7<CR>'
+
+[[case]]
+name = 'D: :3,5m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:3,5m8<CR>'
+
+[[case]]
+name = 'D: :3,5m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:3,5m9<CR>'
+
+[[case]]
+name = 'D: :3,5m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:3,5m10<CR>'
+
+[[case]]
+name = 'D: :4m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:4m0<CR>'
+
+[[case]]
+name = 'D: :4m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:4m1<CR>'
+
+[[case]]
+name = 'D: :4m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:4m2<CR>'
+
+[[case]]
+name = 'D: :4m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:4m3<CR>'
+
+[[case]]
+name = 'D: :4m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:4m4<CR>'
+
+[[case]]
+name = 'D: :4m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:4m5<CR>'
+
+[[case]]
+name = 'D: :4m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:4m6<CR>'
+
+[[case]]
+name = 'D: :4m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:4m7<CR>'
+
+[[case]]
+name = 'D: :4m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:4m8<CR>'
+
+[[case]]
+name = 'D: :4m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:4m9<CR>'
+
+[[case]]
+name = 'D: :4m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:4m10<CR>'
+
+[[case]]
+name = 'D: :2,3m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,3m0<CR>'
+
+[[case]]
+name = 'D: :2,3m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,3m1<CR>'
+
+[[case]]
+name = 'D: :2,3m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,3m2<CR>'
+
+[[case]]
+name = 'D: :2,3m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,3m3<CR>'
+
+[[case]]
+name = 'D: :2,3m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,3m4<CR>'
+
+[[case]]
+name = 'D: :2,3m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,3m5<CR>'
+
+[[case]]
+name = 'D: :2,3m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,3m6<CR>'
+
+[[case]]
+name = 'D: :2,3m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,3m7<CR>'
+
+[[case]]
+name = 'D: :2,3m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,3m8<CR>'
+
+[[case]]
+name = 'D: :2,3m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,3m9<CR>'
+
+[[case]]
+name = 'D: :2,3m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,3m10<CR>'
+
+[[case]]
+name = 'D: :5,6m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:5,6m0<CR>'
+
+[[case]]
+name = 'D: :5,6m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:5,6m1<CR>'
+
+[[case]]
+name = 'D: :5,6m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:5,6m2<CR>'
+
+[[case]]
+name = 'D: :5,6m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:5,6m3<CR>'
+
+[[case]]
+name = 'D: :5,6m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:5,6m4<CR>'
+
+[[case]]
+name = 'D: :5,6m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:5,6m5<CR>'
+
+[[case]]
+name = 'D: :5,6m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:5,6m6<CR>'
+
+[[case]]
+name = 'D: :5,6m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:5,6m7<CR>'
+
+[[case]]
+name = 'D: :5,6m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:5,6m8<CR>'
+
+[[case]]
+name = 'D: :5,6m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:5,6m9<CR>'
+
+[[case]]
+name = 'D: :5,6m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:5,6m10<CR>'
+
+[[case]]
+name = 'D: :7,8m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:7,8m0<CR>'
+
+[[case]]
+name = 'D: :7,8m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:7,8m1<CR>'
+
+[[case]]
+name = 'D: :7,8m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:7,8m2<CR>'
+
+[[case]]
+name = 'D: :7,8m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:7,8m3<CR>'
+
+[[case]]
+name = 'D: :7,8m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:7,8m4<CR>'
+
+[[case]]
+name = 'D: :7,8m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:7,8m5<CR>'
+
+[[case]]
+name = 'D: :7,8m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:7,8m6<CR>'
+
+[[case]]
+name = 'D: :7,8m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:7,8m7<CR>'
+
+[[case]]
+name = 'D: :7,8m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:7,8m8<CR>'
+
+[[case]]
+name = 'D: :7,8m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:7,8m9<CR>'
+
+[[case]]
+name = 'D: :7,8m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:7,8m10<CR>'
+
+[[case]]
+name = 'D: :1,2m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:1,2m0<CR>'
+
+[[case]]
+name = 'D: :1,2m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:1,2m1<CR>'
+
+[[case]]
+name = 'D: :1,2m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:1,2m2<CR>'
+
+[[case]]
+name = 'D: :1,2m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:1,2m3<CR>'
+
+[[case]]
+name = 'D: :1,2m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:1,2m4<CR>'
+
+[[case]]
+name = 'D: :1,2m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:1,2m5<CR>'
+
+[[case]]
+name = 'D: :1,2m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:1,2m6<CR>'
+
+[[case]]
+name = 'D: :1,2m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:1,2m7<CR>'
+
+[[case]]
+name = 'D: :1,2m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:1,2m8<CR>'
+
+[[case]]
+name = 'D: :1,2m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:1,2m9<CR>'
+
+[[case]]
+name = 'D: :1,2m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:1,2m10<CR>'
+
+[[case]]
+name = 'D: :9,10m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:9,10m0<CR>'
+
+[[case]]
+name = 'D: :9,10m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:9,10m1<CR>'
+
+[[case]]
+name = 'D: :9,10m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:9,10m2<CR>'
+
+[[case]]
+name = 'D: :9,10m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:9,10m3<CR>'
+
+[[case]]
+name = 'D: :9,10m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:9,10m4<CR>'
+
+[[case]]
+name = 'D: :9,10m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:9,10m5<CR>'
+
+[[case]]
+name = 'D: :9,10m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:9,10m6<CR>'
+
+[[case]]
+name = 'D: :9,10m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:9,10m7<CR>'
+
+[[case]]
+name = 'D: :9,10m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:9,10m8<CR>'
+
+[[case]]
+name = 'D: :9,10m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:9,10m9<CR>'
+
+[[case]]
+name = 'D: :9,10m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:9,10m10<CR>'
+
+[[case]]
+name = 'D: :2,9m0<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,9m0<CR>'
+
+[[case]]
+name = 'D: :2,9m1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,9m1<CR>'
+
+[[case]]
+name = 'D: :2,9m2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,9m2<CR>'
+
+[[case]]
+name = 'D: :2,9m3<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,9m3<CR>'
+
+[[case]]
+name = 'D: :2,9m4<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,9m4<CR>'
+
+[[case]]
+name = 'D: :2,9m5<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,9m5<CR>'
+
+[[case]]
+name = 'D: :2,9m6<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,9m6<CR>'
+
+[[case]]
+name = 'D: :2,9m7<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,9m7<CR>'
+
+[[case]]
+name = 'D: :2,9m8<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,9m8<CR>'
+
+[[case]]
+name = 'D: :2,9m9<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,9m9<CR>'
+
+[[case]]
+name = 'D: :2,9m10<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>:2,9m10<CR>'
+
+[[case]]
+name = 'D: 1G:m.<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m.<CR>'
+
+[[case]]
+name = 'D: 1G:m$<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m$<CR>'
+
+[[case]]
+name = 'D: 1G:m+1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m+1<CR>'
+
+[[case]]
+name = 'D: 1G:m-2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m-2<CR>'
+
+[[case]]
+name = 'D: 1G:m+2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:m+2<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m.<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m$<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m+1<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m-2<CR>'
+
+[[case]]
+name = 'D: 1G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>1G:.,+1m+2<CR>'
+
+[[case]]
+name = 'D: 4G:m.<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m.<CR>'
+
+[[case]]
+name = 'D: 4G:m$<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m$<CR>'
+
+[[case]]
+name = 'D: 4G:m+1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m+1<CR>'
+
+[[case]]
+name = 'D: 4G:m-2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m-2<CR>'
+
+[[case]]
+name = 'D: 4G:m+2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:m+2<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m.<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m$<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m+1<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m-2<CR>'
+
+[[case]]
+name = 'D: 4G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>4G:.,+1m+2<CR>'
+
+[[case]]
+name = 'D: 6G:m.<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m.<CR>'
+
+[[case]]
+name = 'D: 6G:m$<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m$<CR>'
+
+[[case]]
+name = 'D: 6G:m+1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m+1<CR>'
+
+[[case]]
+name = 'D: 6G:m-2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m-2<CR>'
+
+[[case]]
+name = 'D: 6G:m+2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:m+2<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m.<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m$<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m+1<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m-2<CR>'
+
+[[case]]
+name = 'D: 6G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>6G:.,+1m+2<CR>'
+
+[[case]]
+name = 'D: 8G:m.<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m.<CR>'
+
+[[case]]
+name = 'D: 8G:m$<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m$<CR>'
+
+[[case]]
+name = 'D: 8G:m+1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m+1<CR>'
+
+[[case]]
+name = 'D: 8G:m-2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m-2<CR>'
+
+[[case]]
+name = 'D: 8G:m+2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:m+2<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m.<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m$<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m+1<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m-2<CR>'
+
+[[case]]
+name = 'D: 8G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>8G:.,+1m+2<CR>'
+
+[[case]]
+name = 'D: 10G:m.<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m.<CR>'
+
+[[case]]
+name = 'D: 10G:m$<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m$<CR>'
+
+[[case]]
+name = 'D: 10G:m+1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m+1<CR>'
+
+[[case]]
+name = 'D: 10G:m-2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m-2<CR>'
+
+[[case]]
+name = 'D: 10G:m+2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:m+2<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m.<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m.<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m$<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m$<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m+1<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m+1<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m-2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m-2<CR>'
+
+[[case]]
+name = 'D: 10G:.,+1m+2<CR>'
+keys = ':3,5fold<CR>:8,10fold<CR>10G:.,+1m+2<CR>'
+
+[[case]]
+name = 'E: 1G:m0<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:m0<CR>'
+
+[[case]]
+name = 'E: 1G:m1<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:m1<CR>'
+
+[[case]]
+name = 'E: 1G:m2<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:m2<CR>'
+
+[[case]]
+name = 'E: 1G:m3<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:m3<CR>'
+
+[[case]]
+name = 'E: 1G:m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:m4<CR>'
+
+[[case]]
+name = 'E: 1G:m5<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:m5<CR>'
+
+[[case]]
+name = 'E: 1G:m6<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:m6<CR>'
+
+[[case]]
+name = 'E: 1G:m7<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:m7<CR>'
+
+[[case]]
+name = 'E: 1G:m8<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:m8<CR>'
+
+[[case]]
+name = 'E: 1G:m9<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:m9<CR>'
+
+[[case]]
+name = 'E: 1G:m10<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:m10<CR>'
+
+[[case]]
+name = 'E: 1G:.,+1m0<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:.,+1m0<CR>'
+
+[[case]]
+name = 'E: 1G:.,+1m1<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:.,+1m1<CR>'
+
+[[case]]
+name = 'E: 1G:.,+1m2<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:.,+1m2<CR>'
+
+[[case]]
+name = 'E: 1G:.,+1m3<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:.,+1m3<CR>'
+
+[[case]]
+name = 'E: 1G:.,+1m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:.,+1m4<CR>'
+
+[[case]]
+name = 'E: 1G:.,+1m5<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:.,+1m5<CR>'
+
+[[case]]
+name = 'E: 1G:.,+1m6<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:.,+1m6<CR>'
+
+[[case]]
+name = 'E: 1G:.,+1m7<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:.,+1m7<CR>'
+
+[[case]]
+name = 'E: 1G:.,+1m8<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:.,+1m8<CR>'
+
+[[case]]
+name = 'E: 1G:.,+1m9<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:.,+1m9<CR>'
+
+[[case]]
+name = 'E: 1G:.,+1m10<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:.,+1m10<CR>'
+
+[[case]]
+name = 'E: 1G:-1,.m0<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:-1,.m0<CR>'
+
+[[case]]
+name = 'E: 1G:-1,.m1<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:-1,.m1<CR>'
+
+[[case]]
+name = 'E: 1G:-1,.m2<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:-1,.m2<CR>'
+
+[[case]]
+name = 'E: 1G:-1,.m3<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:-1,.m3<CR>'
+
+[[case]]
+name = 'E: 1G:-1,.m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:-1,.m4<CR>'
+
+[[case]]
+name = 'E: 1G:-1,.m5<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:-1,.m5<CR>'
+
+[[case]]
+name = 'E: 1G:-1,.m6<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:-1,.m6<CR>'
+
+[[case]]
+name = 'E: 1G:-1,.m7<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:-1,.m7<CR>'
+
+[[case]]
+name = 'E: 1G:-1,.m8<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:-1,.m8<CR>'
+
+[[case]]
+name = 'E: 1G:-1,.m9<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:-1,.m9<CR>'
+
+[[case]]
+name = 'E: 1G:-1,.m10<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo1G:-1,.m10<CR>'
+
+[[case]]
+name = 'E: 2G:m0<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:m0<CR>'
+
+[[case]]
+name = 'E: 2G:m1<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:m1<CR>'
+
+[[case]]
+name = 'E: 2G:m2<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:m2<CR>'
+
+[[case]]
+name = 'E: 2G:m3<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:m3<CR>'
+
+[[case]]
+name = 'E: 2G:m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:m4<CR>'
+
+[[case]]
+name = 'E: 2G:m5<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:m5<CR>'
+
+[[case]]
+name = 'E: 2G:m6<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:m6<CR>'
+
+[[case]]
+name = 'E: 2G:m7<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:m7<CR>'
+
+[[case]]
+name = 'E: 2G:m8<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:m8<CR>'
+
+[[case]]
+name = 'E: 2G:m9<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:m9<CR>'
+
+[[case]]
+name = 'E: 2G:m10<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:m10<CR>'
+
+[[case]]
+name = 'E: 2G:.,+1m0<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:.,+1m0<CR>'
+
+[[case]]
+name = 'E: 2G:.,+1m1<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:.,+1m1<CR>'
+
+[[case]]
+name = 'E: 2G:.,+1m2<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:.,+1m2<CR>'
+
+[[case]]
+name = 'E: 2G:.,+1m3<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:.,+1m3<CR>'
+
+[[case]]
+name = 'E: 2G:.,+1m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:.,+1m4<CR>'
+
+[[case]]
+name = 'E: 2G:.,+1m5<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:.,+1m5<CR>'
+
+[[case]]
+name = 'E: 2G:.,+1m6<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:.,+1m6<CR>'
+
+[[case]]
+name = 'E: 2G:.,+1m7<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:.,+1m7<CR>'
+
+[[case]]
+name = 'E: 2G:.,+1m8<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:.,+1m8<CR>'
+
+[[case]]
+name = 'E: 2G:.,+1m9<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:.,+1m9<CR>'
+
+[[case]]
+name = 'E: 2G:.,+1m10<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:.,+1m10<CR>'
+
+[[case]]
+name = 'E: 2G:-1,.m0<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:-1,.m0<CR>'
+
+[[case]]
+name = 'E: 2G:-1,.m1<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:-1,.m1<CR>'
+
+[[case]]
+name = 'E: 2G:-1,.m2<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:-1,.m2<CR>'
+
+[[case]]
+name = 'E: 2G:-1,.m3<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:-1,.m3<CR>'
+
+[[case]]
+name = 'E: 2G:-1,.m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:-1,.m4<CR>'
+
+[[case]]
+name = 'E: 2G:-1,.m5<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:-1,.m5<CR>'
+
+[[case]]
+name = 'E: 2G:-1,.m6<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:-1,.m6<CR>'
+
+[[case]]
+name = 'E: 2G:-1,.m7<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:-1,.m7<CR>'
+
+[[case]]
+name = 'E: 2G:-1,.m8<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:-1,.m8<CR>'
+
+[[case]]
+name = 'E: 2G:-1,.m9<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:-1,.m9<CR>'
+
+[[case]]
+name = 'E: 2G:-1,.m10<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo2G:-1,.m10<CR>'
+
+[[case]]
+name = 'E: 3G:m0<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:m0<CR>'
+
+[[case]]
+name = 'E: 3G:m1<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:m1<CR>'
+
+[[case]]
+name = 'E: 3G:m2<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:m2<CR>'
+
+[[case]]
+name = 'E: 3G:m3<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:m3<CR>'
+
+[[case]]
+name = 'E: 3G:m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:m4<CR>'
+
+[[case]]
+name = 'E: 3G:m5<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:m5<CR>'
+
+[[case]]
+name = 'E: 3G:m6<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:m6<CR>'
+
+[[case]]
+name = 'E: 3G:m7<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:m7<CR>'
+
+[[case]]
+name = 'E: 3G:m8<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:m8<CR>'
+
+[[case]]
+name = 'E: 3G:m9<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:m9<CR>'
+
+[[case]]
+name = 'E: 3G:m10<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:m10<CR>'
+
+[[case]]
+name = 'E: 3G:.,+1m0<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:.,+1m0<CR>'
+
+[[case]]
+name = 'E: 3G:.,+1m1<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:.,+1m1<CR>'
+
+[[case]]
+name = 'E: 3G:.,+1m2<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:.,+1m2<CR>'
+
+[[case]]
+name = 'E: 3G:.,+1m3<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:.,+1m3<CR>'
+
+[[case]]
+name = 'E: 3G:.,+1m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:.,+1m4<CR>'
+
+[[case]]
+name = 'E: 3G:.,+1m5<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:.,+1m5<CR>'
+
+[[case]]
+name = 'E: 3G:.,+1m6<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:.,+1m6<CR>'
+
+[[case]]
+name = 'E: 3G:.,+1m7<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:.,+1m7<CR>'
+
+[[case]]
+name = 'E: 3G:.,+1m8<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:.,+1m8<CR>'
+
+[[case]]
+name = 'E: 3G:.,+1m9<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:.,+1m9<CR>'
+
+[[case]]
+name = 'E: 3G:.,+1m10<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:.,+1m10<CR>'
+
+[[case]]
+name = 'E: 3G:-1,.m0<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:-1,.m0<CR>'
+
+[[case]]
+name = 'E: 3G:-1,.m1<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:-1,.m1<CR>'
+
+[[case]]
+name = 'E: 3G:-1,.m2<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:-1,.m2<CR>'
+
+[[case]]
+name = 'E: 3G:-1,.m3<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:-1,.m3<CR>'
+
+[[case]]
+name = 'E: 3G:-1,.m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:-1,.m4<CR>'
+
+[[case]]
+name = 'E: 3G:-1,.m5<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:-1,.m5<CR>'
+
+[[case]]
+name = 'E: 3G:-1,.m6<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:-1,.m6<CR>'
+
+[[case]]
+name = 'E: 3G:-1,.m7<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:-1,.m7<CR>'
+
+[[case]]
+name = 'E: 3G:-1,.m8<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:-1,.m8<CR>'
+
+[[case]]
+name = 'E: 3G:-1,.m9<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:-1,.m9<CR>'
+
+[[case]]
+name = 'E: 3G:-1,.m10<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo3G:-1,.m10<CR>'
+
+[[case]]
+name = 'E: 4G:m0<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:m0<CR>'
+
+[[case]]
+name = 'E: 4G:m1<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:m1<CR>'
+
+[[case]]
+name = 'E: 4G:m2<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:m2<CR>'
+
+[[case]]
+name = 'E: 4G:m3<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:m3<CR>'
+
+[[case]]
+name = 'E: 4G:m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:m4<CR>'
+
+[[case]]
+name = 'E: 4G:m5<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:m5<CR>'
+
+[[case]]
+name = 'E: 4G:m6<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:m6<CR>'
+
+[[case]]
+name = 'E: 4G:m7<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:m7<CR>'
+
+[[case]]
+name = 'E: 4G:m8<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:m8<CR>'
+
+[[case]]
+name = 'E: 4G:m9<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:m9<CR>'
+
+[[case]]
+name = 'E: 4G:m10<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:m10<CR>'
+
+[[case]]
+name = 'E: 4G:.,+1m0<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:.,+1m0<CR>'
+
+[[case]]
+name = 'E: 4G:.,+1m1<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:.,+1m1<CR>'
+
+[[case]]
+name = 'E: 4G:.,+1m2<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:.,+1m2<CR>'
+
+[[case]]
+name = 'E: 4G:.,+1m3<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:.,+1m3<CR>'
+
+[[case]]
+name = 'E: 4G:.,+1m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:.,+1m4<CR>'
+
+[[case]]
+name = 'E: 4G:.,+1m5<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:.,+1m5<CR>'
+
+[[case]]
+name = 'E: 4G:.,+1m6<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:.,+1m6<CR>'
+
+[[case]]
+name = 'E: 4G:.,+1m7<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:.,+1m7<CR>'
+
+[[case]]
+name = 'E: 4G:.,+1m8<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:.,+1m8<CR>'
+
+[[case]]
+name = 'E: 4G:.,+1m9<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:.,+1m9<CR>'
+
+[[case]]
+name = 'E: 4G:.,+1m10<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:.,+1m10<CR>'
+
+[[case]]
+name = 'E: 4G:-1,.m0<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:-1,.m0<CR>'
+
+[[case]]
+name = 'E: 4G:-1,.m1<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:-1,.m1<CR>'
+
+[[case]]
+name = 'E: 4G:-1,.m2<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:-1,.m2<CR>'
+
+[[case]]
+name = 'E: 4G:-1,.m3<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:-1,.m3<CR>'
+
+[[case]]
+name = 'E: 4G:-1,.m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:-1,.m4<CR>'
+
+[[case]]
+name = 'E: 4G:-1,.m5<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:-1,.m5<CR>'
+
+[[case]]
+name = 'E: 4G:-1,.m6<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo4G:-1,.m6<CR>'

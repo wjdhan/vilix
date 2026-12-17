@@ -1,0 +1,459 @@
+# Literal insert: `CTRL-V`, `CTRL-Q` and the two with SHIFT in Insert mode,
+# and `CTRL-V` in the argument of `r`. The next key is inserted as it is, or
+# the character whose value is typed in decimal, octal (`o`) or hexadecimal
+# (`x`, `u`, `U`).
+
+[defaults]
+buffer = """
+one two
+three
+"""
+
+# ----- the next key as it is -----
+
+[[case]]
+name = 'CTRL-V and a letter'
+keys = 'i<C-v>a<Esc>'
+
+[[case]]
+name = 'CTRL-V <Tab> is a tab with expandtab'
+keys = 'i<C-v><Tab><Esc>'
+options = { expandtab = true }
+
+[[case]]
+name = 'CTRL-V <Esc> is the character'
+keys = 'i<C-v><Esc>x<Esc>'
+
+[[case]]
+name = 'CTRL-V <CR> is a carriage return'
+keys = 'i<C-v><CR>x<Esc>'
+
+[[case]]
+name = 'CTRL-V CTRL-A'
+keys = 'i<C-v><C-a>x<Esc>'
+
+[[case]]
+name = 'CTRL-V CTRL-J is NUL'
+keys = 'i<C-v><C-j>x<Esc>'
+
+[[case]]
+name = 'CTRL-V CTRL-V'
+keys = 'i<C-v><C-v>x<Esc>'
+
+[[case]]
+name = 'CTRL-V <Space>'
+keys = 'i<C-v><Space>x<Esc>'
+
+[[case]]
+name = 'CTRL-V and a wide character'
+keys = 'i<C-v>한x<Esc>'
+
+[[case]]
+name = 'CTRL-V at the end of a line'
+keys = 'A<C-v><Tab><C-v>!<Esc>'
+
+[[case]]
+name = 'CTRL-V in an empty buffer'
+buffer = ""
+keys = 'i<C-v><C-a><Esc>'
+
+[[case]]
+name = 'CTRL-Q is CTRL-V'
+keys = 'i<C-q><Tab><C-q>u00e9<Esc>'
+options = { expandtab = true }
+
+[[case]]
+name = 'CTRL-Q with a count'
+keys = '3i<C-q>065<Esc>'
+
+[[case]]
+name = 'CTRL-Q at the end of a line'
+keys = 'A<C-q><Esc><C-q>x41<Esc>'
+
+[[case]]
+name = 'CTRL-Q on an empty line'
+buffer = "\n\n"
+keys = 'ji<C-q><C-a><Esc>'
+
+# ----- keys with no character form -----
+
+[[case]]
+name = 'CTRL-V <BS> is the name of the key'
+keys = 'i<C-v><BS>x<Esc>'
+
+[[case]]
+name = 'CTRL-V <Up>'
+keys = 'i<C-v><Up>x<Esc>'
+
+[[case]]
+name = 'CTRL-V <Del>'
+keys = 'i<C-v><Del>x<Esc>'
+
+[[case]]
+name = 'CTRL-V <F5>'
+keys = 'i<C-v><F5>x<Esc>'
+
+[[case]]
+name = 'CTRL-V <C-Left>'
+keys = 'i<C-v><C-Left>x<Esc>'
+
+[[case]]
+name = 'CTRL-V <S-Tab>'
+keys = 'i<C-v><S-Tab>x<Esc>'
+
+[[case]]
+name = 'CTRL-V <M-x>'
+keys = 'i<C-v><M-x>x<Esc>'
+
+# ----- by value: decimal -----
+
+[[case]]
+name = 'three decimal digits'
+keys = 'i<C-v>065x<Esc>'
+
+[[case]]
+name = 'two digits and a key that is none: x chooses hexadecimal and is no text'
+keys = 'i<C-v>65x<Esc>'
+
+[[case]]
+name = 'one digit ended by a letter'
+keys = 'i<C-v>6yz<Esc>'
+
+[[case]]
+name = 'one digit ended by a blank'
+keys = 'i<C-v>1 x<Esc>'
+
+[[case]]
+name = 'decimal 255'
+keys = 'i<C-v>255x<Esc>'
+
+[[case]]
+name = 'decimal 256 is 255'
+keys = 'i<C-v>256x<Esc>'
+
+[[case]]
+name = 'decimal 999 is 255'
+keys = 'i<C-v>999x<Esc>'
+
+[[case]]
+name = 'decimal 000 is NUL'
+keys = 'i<C-v>000x<Esc>'
+
+[[case]]
+name = 'decimal 010 is NUL'
+keys = 'i<C-v>010x<Esc>'
+
+[[case]]
+name = 'decimal 013'
+keys = 'i<C-v>013x<Esc>'
+
+[[case]]
+name = 'a digit ended by <Esc>'
+keys = 'i<C-v>6<Esc>x'
+
+[[case]]
+name = 'a digit ended by CTRL-V'
+keys = 'i<C-v>6<C-v>7y<Esc>'
+
+[[case]]
+name = 'a digit ended by <Up>'
+keys = 'jli<C-v>1<Up>x<Esc>'
+
+# ----- by value: octal -----
+
+[[case]]
+name = 'octal with o'
+keys = 'i<C-v>o101x<Esc>'
+
+[[case]]
+name = 'octal with O'
+keys = 'i<C-v>O101x<Esc>'
+
+[[case]]
+name = 'octal 377'
+keys = 'i<C-v>o377x<Esc>'
+
+[[case]]
+name = 'octal 400 is 255'
+keys = 'i<C-v>o400x<Esc>'
+
+[[case]]
+name = 'octal ended by 8'
+keys = 'i<C-v>o18x<Esc>'
+
+[[case]]
+name = 'o and no octal digit'
+keys = 'i<C-v>o9x<Esc>'
+
+[[case]]
+name = 'a decimal digit, then octal'
+keys = 'i<C-v>6o1z<Esc>'
+
+# ----- by value: hexadecimal -----
+
+[[case]]
+name = 'hexadecimal with x'
+keys = 'i<C-v>x41x<Esc>'
+
+[[case]]
+name = 'hexadecimal with X, ended by g'
+keys = 'i<C-v>X4gx<Esc>'
+
+[[case]]
+name = 'x and no hexadecimal digit'
+keys = 'i<C-v>xgx<Esc>'
+
+[[case]]
+name = 'hexadecimal ff'
+keys = 'i<C-v>xffx<Esc>'
+
+[[case]]
+name = 'a decimal digit, then hexadecimal'
+keys = 'i<C-v>6x4z<Esc>'
+
+[[case]]
+name = 'two decimal digits, then x: the number is complete'
+keys = 'i<C-v>12x1z<Esc>'
+
+[[case]]
+name = 'u with four digits'
+keys = 'i<C-v>u20acx<Esc>'
+
+[[case]]
+name = 'u with two digits'
+keys = 'i<C-v>u20zx<Esc>'
+
+[[case]]
+name = 'u and no digit'
+keys = 'i<C-v>uzx<Esc>'
+
+[[case]]
+name = 'u with a wide character'
+keys = 'i<C-v>ud55cx<Esc>'
+
+[[case]]
+name = 'u with a combining character'
+keys = 'ie<C-v>u0301x<Esc>'
+
+[[case]]
+name = 'U with eight digits'
+keys = 'i<C-v>U0001f600x<Esc>'
+
+[[case]]
+name = 'U with five digits'
+keys = 'i<C-v>U1f600zx<Esc>'
+
+[[case]]
+name = 'u, then x: two digits'
+keys = 'i<C-v>u1x1234z<Esc>'
+
+[[case]]
+name = 'x, then u: two digits'
+keys = 'i<C-v>x1u1234z<Esc>'
+
+[[case]]
+name = 'U, then u: four digits'
+keys = 'i<C-v>U1u1234z<Esc>'
+
+[[case]]
+name = 'u0000 is NUL'
+keys = 'i<C-v>u0000x<Esc>'
+
+[[case]]
+name = 'u000a is NUL'
+keys = 'i<C-v>u000ax<Esc>'
+
+[[case]]
+name = 'a number ended by <CR>'
+keys = 'i<C-v>u2<CR>x<Esc>'
+
+# ----- CTRL-SHIFT-V and CTRL-SHIFT-Q -----
+
+[[case]]
+name = 'CTRL-SHIFT-V with a number'
+keys = 'i<C-S-v>u00e9<Esc>'
+
+[[case]]
+name = 'CTRL-SHIFT-Q with a number'
+keys = 'i<C-S-q>065<Esc>'
+
+[[case]]
+name = 'CTRL-SHIFT-V CTRL-A is the name of the key'
+keys = 'i<C-S-v><C-a>x<Esc>'
+
+[[case]]
+name = 'CTRL-SHIFT-Q CTRL-A is the name of the key'
+keys = 'i<C-S-q><C-a>x<Esc>'
+
+[[case]]
+name = 'CTRL-SHIFT-V <Tab>'
+keys = 'i<C-S-v><Tab>x<Esc>'
+options = { expandtab = true }
+
+[[case]]
+name = 'CTRL-SHIFT-Q <Tab> at the end of a line'
+keys = 'A<C-S-q><Tab>x<Esc>'
+options = { expandtab = true }
+
+[[case]]
+name = 'CTRL-SHIFT-V <Esc>'
+keys = 'i<C-S-v><Esc>x<Esc>'
+
+[[case]]
+name = 'CTRL-SHIFT-V <Up>'
+keys = 'i<C-S-v><Up>x<Esc>'
+
+[[case]]
+name = 'CTRL-SHIFT-V <CR>'
+keys = 'i<C-S-v><CR>x<Esc>'
+
+[[case]]
+name = 'CTRL-SHIFT-Q with a count'
+keys = '3i<C-S-q>x41<Esc>'
+
+[[case]]
+name = 'CTRL-V CTRL-SHIFT-V is the name of the key'
+keys = 'i<C-v><C-S-v>x<Esc>'
+
+[[case]]
+name = 'CTRL-SHIFT-V in Normal mode is CTRL-V'
+keys = '<C-S-v>jld'
+
+[[case]]
+name = 'CTRL-SHIFT-V in Visual mode is CTRL-V'
+keys = 'v<C-S-v>jd'
+
+[[case]]
+name = 'r CTRL-SHIFT-V CTRL-A is the control character'
+keys = 'r<C-S-v><C-a>'
+
+[[case]]
+name = 'r CTRL-SHIFT-Q <Tab>'
+keys = 'r<C-S-q><Tab>'
+
+[[case]]
+name = 'r CTRL-SHIFT-V with a number'
+keys = '2r<C-S-v>065'
+
+[[case]]
+name = 'CTRL-SHIFT-V with a count at the end of a line'
+keys = '2A<C-S-v><C-a><Esc>'
+
+# ----- counts, the dot command, what is typed again -----
+
+[[case]]
+name = 'a count repeats the character'
+keys = '3i<C-v>u00e9<Esc>'
+
+[[case]]
+name = 'a count repeats a tab'
+keys = '2a<C-v><Tab>x<Esc>'
+options = { expandtab = true }
+
+[[case]]
+name = 'the dot command'
+keys = 'i<C-v>065<C-v><Tab><Esc>j.'
+options = { expandtab = true }
+
+[[case]]
+name = 'the dot command with <Esc> as text'
+keys = 'i<C-v><Esc>y<Esc>$.'
+
+[[case]]
+name = 'a digit typed by its value is typed again by its value'
+keys = 'i<C-v>05433<Esc>j.'
+
+[[case]]
+name = 'x typed by its value begins a number when typed again'
+keys = 'i<C-v>12041<Esc>j.'
+
+[[case]]
+name = 'CTRL-A types it again'
+keys = 'i<C-v>u00e9<C-v><Tab><Esc>ja<C-a><Esc>'
+
+[[case]]
+name = 'CTRL-R . types it again'
+keys = 'i<C-v>x41<Esc>A<C-r>.<Esc>'
+
+# ----- options -----
+
+[[case]]
+name = 'a literal character breaks a line at textwidth'
+keys = 'A<C-v>u00e9 <C-v>065 <C-v>x41<Esc>'
+options = { textwidth = 8 }
+
+[[case]]
+name = 'a literal blank is where a line breaks'
+keys = 'Aab<C-v><Space>cd<C-v><Space>ef<Esc>'
+options = { textwidth = 8 }
+
+[[case]]
+name = 'a literal blank expands no abbreviation'
+keys = ':iab ab XX<CR>iab<C-v> ab <Esc>'
+
+[[case]]
+name = 'a blank by its value expands no abbreviation'
+keys = ':iab ab XX<CR>iab<C-v>032ab<C-v>u0020<Esc>'
+
+[[case]]
+name = 'CTRL-V where modifiable is off'
+keys = ':set noma<CR>i<C-v>065<Esc>'
+
+# ----- the argument of r -----
+
+[[case]]
+name = 'r CTRL-V with a decimal number'
+keys = 'r<C-v>065'
+
+[[case]]
+name = 'r CTRL-V with u'
+keys = 'r<C-v>u00e9'
+
+[[case]]
+name = 'r CTRL-Q'
+keys = 'r<C-q>x41'
+
+[[case]]
+name = 'r CTRL-V <CR> is a carriage return'
+keys = 'r<C-v><CR>'
+
+[[case]]
+name = 'r CTRL-V <Tab> is a tab'
+keys = 'r<C-v><Tab>'
+options = { expandtab = true }
+
+[[case]]
+name = 'r CTRL-V <Esc>'
+keys = 'r<C-v><Esc>'
+
+[[case]]
+name = 'r CTRL-V CTRL-J is NUL'
+keys = 'r<C-v><C-j>'
+
+[[case]]
+name = 'r CTRL-V and a number ended by a Motion'
+keys = 'r<C-v>6l'
+
+[[case]]
+name = 'r CTRL-V <Up> replaces nothing'
+keys = 'jr<C-v><Up>'
+
+[[case]]
+name = 'r CTRL-V with a count and the dot command'
+keys = '2r<C-v>u00e9j.'
+
+[[case]]
+name = 'r CTRL-V with a count too large'
+keys = '$3r<C-v>065'
+
+[[case]]
+name = 'r CTRL-V at the end of a line, undone'
+keys = '$r<C-v>u20acu'
+
+[[case]]
+name = 'Visual r CTRL-V'
+keys = 'vlr<C-v>065'
+
+[[case]]
+name = 'blockwise Visual r CTRL-V'
+keys = '<C-v>jlr<C-v>u00e9'

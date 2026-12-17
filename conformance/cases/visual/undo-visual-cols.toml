@@ -1,0 +1,12 @@
+# Scan the whole selected lines, but undo and redo at the upper endpoint.
+[defaults]
+buffer = "abcdef\nxyz\n"
+
+[[product]]
+name = '{start}{operator}{walk}'
+keys = '{start}{operator}{walk}'
+axes = [
+  [{ start = '2GlVk' }, { start = '2G$Vk' }, { start = '2G$Vkh' }],
+  [{ operator = '>' }, { operator = '<lt>' }, { operator = '=' }, { operator = 'rx' }, { operator = '<C-a>' }],
+  [{ walk = 'u' }, { walk = 'u<C-r>' }],
+]

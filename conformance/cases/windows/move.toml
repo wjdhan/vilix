@@ -1,0 +1,372 @@
+# Moving windows: `CTRL-W r R x` and `CTRL-W H J K L`, with counts, in a
+# single window, and where a neighbour is split.
+
+[defaults]
+buffer = """
+one
+two
+three
+"""
+
+# CTRL-W r, CTRL-W CTRL-R, CTRL-W R: rotate the windows of a row or column
+[[case]]
+name = 'r'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w>r'
+
+[[case]]
+name = 'r with a count'
+keys = '<C-w>s<C-w>n<C-w>5_2<C-w>r'
+
+[[case]]
+name = 'r with the count after CTRL-W'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w>2r'
+
+[[case]]
+name = 'r with a count of the number of windows: as before'
+keys = '<C-w>s<C-w>n<C-w>5_3<C-w>r'
+
+[[case]]
+name = 'r from the last window: it becomes the first'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w>b<C-w>r'
+
+[[case]]
+name = 'r in the only window'
+keys = '<C-w>r'
+
+[[case]]
+name = 'r when a neighbour is split fails'
+keys = '<C-w>s<C-w>j<C-w>v<C-w>k<C-w>r'
+
+[[case]]
+name = 'r in a row'
+keys = '<C-w>v<C-w>n<C-w>r'
+
+[[case]]
+name = 'CTRL-R'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w><C-r>'
+
+[[case]]
+name = 'CTRL-R with a count'
+keys = '<C-w>s<C-w>n<C-w>5_2<C-w><C-r>'
+
+[[case]]
+name = 'CTRL-R with the count after CTRL-W'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w>2<C-r>'
+
+[[case]]
+name = 'CTRL-R with a count of the number of windows: as before'
+keys = '<C-w>s<C-w>n<C-w>5_3<C-w><C-r>'
+
+[[case]]
+name = 'CTRL-R from the last window: it becomes the first'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w>b<C-w><C-r>'
+
+[[case]]
+name = 'CTRL-R in the only window'
+keys = '<C-w><C-r>'
+
+[[case]]
+name = 'CTRL-R when a neighbour is split fails'
+keys = '<C-w>s<C-w>j<C-w>v<C-w>k<C-w><C-r>'
+
+[[case]]
+name = 'CTRL-R in a row'
+keys = '<C-w>v<C-w>n<C-w><C-r>'
+
+[[case]]
+name = 'R'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w>R'
+
+[[case]]
+name = 'R with a count'
+keys = '<C-w>s<C-w>n<C-w>5_2<C-w>R'
+
+[[case]]
+name = 'R with the count after CTRL-W'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w>2R'
+
+[[case]]
+name = 'R with a count larger than the number of windows'
+keys = '<C-w>s<C-w>n<C-w>5_4<C-w>R'
+
+[[case]]
+name = 'R from the first window: it becomes the last'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w>R<C-w>R<C-w>R'
+
+[[case]]
+name = 'R in the only window'
+keys = '<C-w>R'
+
+[[case]]
+name = 'R when a neighbour is split fails'
+keys = '<C-w>s<C-w>j<C-w>v<C-w>k<C-w>R'
+
+[[case]]
+name = 'R in a nested row rotates that row only'
+keys = '<C-w>s<C-w>v<C-w>n<C-w>R'
+
+[[case]]
+name = 'r keeps the width of each window'
+keys = '<C-w>v<C-w>10|<C-w>r'
+options = { winwidth = 1 }
+
+# CTRL-W x, CTRL-W CTRL-X: exchange two windows
+[[case]]
+name = 'x: with the next window'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w>x'
+
+[[case]]
+name = 'x with a count: with the window of that number'
+keys = '<C-w>s<C-w>n<C-w>5_3<C-w>x'
+
+[[case]]
+name = 'x with the count after CTRL-W'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w>2x'
+
+[[case]]
+name = 'x with the number of the current window'
+keys = '<C-w>s<C-w>n<C-w>5_1<C-w>x'
+
+[[case]]
+name = 'x with a count larger than the number of windows'
+keys = '<C-w>s<C-w>n<C-w>5_9<C-w>x'
+
+[[case]]
+name = 'x in the last window: with the one before'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w>b<C-w>x'
+
+[[case]]
+name = 'x in the only window'
+keys = '<C-w>x'
+
+[[case]]
+name = 'x when the next window is split'
+keys = '<C-w>s<C-w>j<C-w>v<C-w>k<C-w>x'
+
+[[case]]
+name = 'CTRL-X: with the next window'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w><C-x>'
+
+[[case]]
+name = 'CTRL-X with a count: with the window of that number'
+keys = '<C-w>s<C-w>n<C-w>5_3<C-w><C-x>'
+
+[[case]]
+name = 'CTRL-X with the count after CTRL-W'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w>2<C-x>'
+
+[[case]]
+name = 'CTRL-X with the number of the current window'
+keys = '<C-w>s<C-w>n<C-w>5_1<C-w><C-x>'
+
+[[case]]
+name = 'CTRL-X with a count larger than the number of windows'
+keys = '<C-w>s<C-w>n<C-w>5_9<C-w><C-x>'
+
+[[case]]
+name = 'CTRL-X in the last window: with the one before'
+keys = '<C-w>s<C-w>n<C-w>5_<C-w>b<C-w><C-x>'
+
+[[case]]
+name = 'CTRL-X in the only window'
+keys = '<C-w><C-x>'
+
+[[case]]
+name = 'CTRL-X when the next window is split'
+keys = '<C-w>s<C-w>j<C-w>v<C-w>k<C-w><C-x>'
+
+[[case]]
+name = 'x in a row'
+keys = '<C-w>v<C-w>n<C-w>x'
+
+[[case]]
+name = 'x keeps the height of each window'
+keys = '<C-w>s<C-w>5_<C-w>x'
+
+[[case]]
+name = 'x into a window lower than winheight makes it winheight lines high'
+keys = '<C-w>s<C-w>_<C-w>x'
+options = { winheight = 8 }
+
+# CTRL-W H J K L: move the window to an edge of the screen
+[[case]]
+name = 'H: to the far left'
+keys = '<C-w>s<C-w>v<C-w>H'
+
+[[case]]
+name = 'H from the window below'
+keys = '<C-w>s<C-w>v<C-w>j<C-w>H'
+
+[[case]]
+name = 'H with a count'
+keys = '<C-w>s<C-w>v8<C-w>H'
+
+[[case]]
+name = 'H with the count after CTRL-W'
+keys = '<C-w>s<C-w>v<C-w>30H'
+
+[[case]]
+name = 'H in the only window'
+keys = '<C-w>H'
+
+[[case]]
+name = 'H twice'
+keys = '<C-w>s<C-w>v<C-w>H<C-w>H'
+
+[[case]]
+name = 'H without equalalways'
+keys = '<C-w>s<C-w>v<C-w>H'
+options = { equalalways = false }
+
+[[case]]
+name = 'H of a window that was made small'
+keys = '<C-w>s<C-w>v<C-w>5_<C-w>10|<C-w>H'
+options = { winwidth = 1 }
+
+[[case]]
+name = 'H of a window that was made small, without equalalways'
+keys = '<C-w>s<C-w>v<C-w>5_<C-w>10|<C-w>H'
+options = { winwidth = 1, equalalways = false }
+
+[[case]]
+name = 'J: to the very bottom'
+keys = '<C-w>s<C-w>v<C-w>J'
+
+[[case]]
+name = 'J from the window below'
+keys = '<C-w>s<C-w>v<C-w>j<C-w>J'
+
+[[case]]
+name = 'J with a count'
+keys = '<C-w>s<C-w>v8<C-w>J'
+
+[[case]]
+name = 'J with the count after CTRL-W'
+keys = '<C-w>s<C-w>v<C-w>30J'
+
+[[case]]
+name = 'J in the only window'
+keys = '<C-w>J'
+
+[[case]]
+name = 'J twice'
+keys = '<C-w>s<C-w>v<C-w>J<C-w>J'
+
+[[case]]
+name = 'J without equalalways'
+keys = '<C-w>s<C-w>v<C-w>J'
+options = { equalalways = false }
+
+[[case]]
+name = 'J of a window that was made small'
+keys = '<C-w>s<C-w>v<C-w>5_<C-w>10|<C-w>J'
+options = { winwidth = 1 }
+
+[[case]]
+name = 'J of a window that was made small, without equalalways'
+keys = '<C-w>s<C-w>v<C-w>5_<C-w>10|<C-w>J'
+options = { winwidth = 1, equalalways = false }
+
+[[case]]
+name = 'K: to the very top'
+keys = '<C-w>s<C-w>v<C-w>K'
+
+[[case]]
+name = 'K from the window below'
+keys = '<C-w>s<C-w>v<C-w>j<C-w>K'
+
+[[case]]
+name = 'K with a count'
+keys = '<C-w>s<C-w>v8<C-w>K'
+
+[[case]]
+name = 'K with the count after CTRL-W'
+keys = '<C-w>s<C-w>v<C-w>30K'
+
+[[case]]
+name = 'K in the only window'
+keys = '<C-w>K'
+
+[[case]]
+name = 'K twice'
+keys = '<C-w>s<C-w>v<C-w>K<C-w>K'
+
+[[case]]
+name = 'K without equalalways'
+keys = '<C-w>s<C-w>v<C-w>K'
+options = { equalalways = false }
+
+[[case]]
+name = 'K of a window that was made small'
+keys = '<C-w>s<C-w>v<C-w>5_<C-w>10|<C-w>K'
+options = { winwidth = 1 }
+
+[[case]]
+name = 'K of a window that was made small, without equalalways'
+keys = '<C-w>s<C-w>v<C-w>5_<C-w>10|<C-w>K'
+options = { winwidth = 1, equalalways = false }
+
+[[case]]
+name = 'L: to the far right'
+keys = '<C-w>s<C-w>v<C-w>L'
+
+[[case]]
+name = 'L from the window below'
+keys = '<C-w>s<C-w>v<C-w>j<C-w>L'
+
+[[case]]
+name = 'L with a count'
+keys = '<C-w>s<C-w>v8<C-w>L'
+
+[[case]]
+name = 'L with the count after CTRL-W'
+keys = '<C-w>s<C-w>v<C-w>30L'
+
+[[case]]
+name = 'L in the only window'
+keys = '<C-w>L'
+
+[[case]]
+name = 'L twice'
+keys = '<C-w>s<C-w>v<C-w>L<C-w>L'
+
+[[case]]
+name = 'L without equalalways'
+keys = '<C-w>s<C-w>v<C-w>L'
+options = { equalalways = false }
+
+[[case]]
+name = 'L of a window that was made small'
+keys = '<C-w>s<C-w>v<C-w>5_<C-w>10|<C-w>L'
+options = { winwidth = 1 }
+
+[[case]]
+name = 'L of a window that was made small, without equalalways'
+keys = '<C-w>s<C-w>v<C-w>5_<C-w>10|<C-w>L'
+options = { winwidth = 1, equalalways = false }
+
+[[case]]
+name = 'K then H then J then L'
+keys = '<C-w>s<C-w>v<C-w>K<C-w>H<C-w>J<C-w>L'
+
+[[case]]
+name = 'K of the middle of three windows'
+keys = '<C-w>s<C-w>s<C-w>j<C-w>K'
+
+[[case]]
+name = 'J of the first of three windows keeps its height without equalalways'
+keys = '<C-w>s<C-w>s<C-w>5_<C-w>J'
+options = { equalalways = false }
+
+[[case]]
+name = 'K when the windows are too low to be one above the other fails'
+keys = '<C-w>v20<C-w>-<C-w>K'
+
+[[case]]
+name = 'J when the windows are too low to be one above the other fails'
+keys = '<C-w>v20<C-w>-<C-w>J'
+
+[[case]]
+name = 'L with winminwidth 0'
+keys = '<C-w>v<C-w>v<C-w>L'
+options = { winminwidth = 0 }

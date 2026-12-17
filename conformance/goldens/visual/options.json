@@ -1,0 +1,14 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"inclusive end of line includes newline","input":"102291e4e60e403c","text":"abc\nxyz\n","cursor":[1,2],"registers":{"\"":{"text":"c\n","type":"charwise"},"0":{"text":"c\n","type":"charwise"}},"marks":{"<":[1,2],">":[1,3],"[":[1,2],"]":[1,2]}},
+    {"name":"exclusive l","input":"6705955846ed0b96","text":"one two\n","cursor":[1,2],"registers":{"\"":{"text":"e","type":"charwise"},"0":{"text":"e","type":"charwise"}},"marks":{"<":[1,2],">":[1,3],"[":[1,2],"]":[1,2]}},
+    {"name":"exclusive 2h","input":"ab45ccb257e0d42c","text":"one two\n","cursor":[1,0],"registers":{"\"":{"text":"on","type":"charwise"},"0":{"text":"on","type":"charwise"}},"marks":{"<":[1,2],">":[1,0],"[":[1,0],"]":[1,1]}},
+    {"name":"exclusive $","input":"892fbe6d1322c37e","text":"one two\n","cursor":[1,2],"registers":{"\"":{"text":"e two","type":"charwise"},"0":{"text":"e two","type":"charwise"}},"marks":{"<":[1,2],">":[1,7],"[":[1,2],"]":[1,6]}},
+    {"name":"exclusive ","input":"2e3936fb65f2692e","text":"one two\n","cursor":[1,2],"registers":{"\"":{"text":"e","type":"charwise"},"0":{"text":"e","type":"charwise"}},"marks":{"<":[1,2],">":[1,2],"[":[1,2],"]":[1,2]}},
+    {"name":"old l","input":"8e7bb41cb17b5ca3","text":"one two\n","cursor":[1,2],"registers":{"\"":{"text":"e ","type":"charwise"},"0":{"text":"e ","type":"charwise"}},"marks":{"<":[1,2],">":[1,3],"[":[1,2],"]":[1,3]}},
+    {"name":"old 2h","input":"5123622adb280dd9","text":"one two\n","cursor":[1,0],"registers":{"\"":{"text":"one","type":"charwise"},"0":{"text":"one","type":"charwise"}},"marks":{"<":[1,2],">":[1,0],"[":[1,0],"]":[1,2]}},
+    {"name":"old $","input":"5cbec7fa4566295b","text":"one two\n","cursor":[1,2],"registers":{"\"":{"text":"e two","type":"charwise"},"0":{"text":"e two","type":"charwise"}},"marks":{"<":[1,2],">":[1,6],"[":[1,2],"]":[1,6]}},
+    {"name":"old ","input":"f0bb196628864a8b","text":"one two\n","cursor":[1,2],"registers":{"\"":{"text":"e","type":"charwise"},"0":{"text":"e","type":"charwise"}},"marks":{"<":[1,2],">":[1,2],"[":[1,2],"]":[1,2]}}
+  ]
+}

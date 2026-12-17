@@ -1,0 +1,469 @@
+# `foldmethod=indent` (`:help fold-indent`): the folds are those of the
+# indent of the lines, in units of `shiftwidth`. They are opened and closed
+# as other folds are; the commands that make and delete folds fail.
+
+[defaults]
+buffer = "a\n  b\n    c\n      d\n\n    e\n# x\n  f\n\t\tg\n \t h\ni\n   j\n     k\n\n\nl\n"
+
+# the level of a line is its indent by shiftwidth; an empty line and one that
+# starts with # has the lower level of the lines around it
+[[product]]
+name = 'shiftwidth 2: {keys}'
+keys = '{keys}'
+options = { foldmethod = 'indent', shiftwidth = 2 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = 'zM' },
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3zr' },
+    { keys = 'zRzm' },
+    { keys = 'zR2zm' },
+    { keys = '3Gzo' },
+    { keys = '3Gzozo' },
+    { keys = '3G2zo' },
+    { keys = '3GzO' },
+    { keys = '3GzOzc' },
+    { keys = '3GzOzC' },
+    { keys = '3Gza' },
+    { keys = '3GzA' },
+    { keys = '3Gzv' },
+    { keys = '4Gzv' },
+    { keys = '9Gzv' },
+    { keys = '12Gzo' },
+    { keys = '13GzO' },
+    { keys = '1Gzo' },
+    { keys = 'Gzo' },
+    { keys = '14Gzo' },
+    { keys = '3Gzx' },
+    { keys = '3GzOzX' },
+    { keys = 'zn' },
+    { keys = 'znzN' },
+    { keys = 'zi' },
+    { keys = ':3foldopen<CR>' },
+    { keys = ':3foldopen!<CR>' },
+    { keys = ':%foldopen<CR>' },
+    { keys = ':%foldopen!<CR>' },
+    { keys = 'zR:3foldclose<CR>' },
+    { keys = 'zR:%foldclose<CR>' },
+    { keys = 'zR:4foldclose!<CR>' },
+    { keys = ':folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoopen s/$/!/<CR>' },
+    { keys = 'zR:folddoclosed s/$/!/<CR>' },
+    { keys = 'zR9Gzc' },
+    { keys = 'zR9G2zc' },
+    { keys = 'zR9G3zc' },
+    { keys = 'zR9GzC' },
+    { keys = 'zR5Gzc' },
+    { keys = 'zR7Gzc' },
+    { keys = 'zR14Gzc' },
+    { keys = 'zR15Gzc' },
+    { keys = 'zR16Gzc' },
+  ],
+]
+
+[[product]]
+name = 'shiftwidth 4: {keys}'
+keys = '{keys}'
+options = { foldmethod = 'indent', shiftwidth = 4 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3Gzo' },
+    { keys = '3GzO' },
+    { keys = '9Gzv' },
+    { keys = '9GzO' },
+    { keys = '12Gzo' },
+    { keys = 'zR9Gzc' },
+    { keys = 'zR3Gzc' },
+    { keys = ':%foldopen<CR>' },
+  ],
+]
+
+[[product]]
+name = 'shiftwidth 1: {keys}'
+keys = '{keys}'
+options = { foldmethod = 'indent', shiftwidth = 1 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3Gzo' },
+    { keys = '3GzO' },
+    { keys = '9Gzv' },
+    { keys = '9GzO' },
+    { keys = '12Gzo' },
+    { keys = 'zR9Gzc' },
+    { keys = 'zR3Gzc' },
+    { keys = ':%foldopen<CR>' },
+  ],
+]
+
+[[product]]
+name = 'shiftwidth 8: {keys}'
+keys = '{keys}'
+options = { foldmethod = 'indent', shiftwidth = 8 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3Gzo' },
+    { keys = '3GzO' },
+    { keys = '9Gzv' },
+    { keys = '9GzO' },
+    { keys = '12Gzo' },
+    { keys = 'zR9Gzc' },
+    { keys = 'zR3Gzc' },
+    { keys = ':%foldopen<CR>' },
+  ],
+]
+
+# shiftwidth 0 is tabstop
+[[product]]
+name = 'shiftwidth 0, tabstop 4: {keys}'
+keys = '{keys}'
+options = { foldmethod = 'indent', shiftwidth = 0, tabstop = 4 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3Gzo' },
+    { keys = '3GzO' },
+    { keys = '9Gzv' },
+    { keys = '9GzO' },
+    { keys = '12Gzo' },
+    { keys = 'zR9Gzc' },
+    { keys = 'zR3Gzc' },
+    { keys = ':%foldopen<CR>' },
+  ],
+]
+
+[[product]]
+name = 'shiftwidth 0: {keys}'
+keys = '{keys}'
+options = { foldmethod = 'indent', shiftwidth = 0 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3Gzo' },
+    { keys = '3GzO' },
+    { keys = '9Gzv' },
+    { keys = '9GzO' },
+    { keys = '12Gzo' },
+    { keys = 'zR9Gzc' },
+    { keys = 'zR3Gzc' },
+    { keys = ':%foldopen<CR>' },
+  ],
+]
+
+[[product]]
+name = 'shiftwidth 2, tabstop 3: {keys}'
+keys = '{keys}'
+options = { foldmethod = 'indent', shiftwidth = 2, tabstop = 3 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3Gzo' },
+    { keys = '3GzO' },
+    { keys = '9Gzv' },
+    { keys = '9GzO' },
+    { keys = '12Gzo' },
+    { keys = 'zR9Gzc' },
+    { keys = 'zR3Gzc' },
+    { keys = ':%foldopen<CR>' },
+  ],
+]
+
+[[product]]
+name = 'pinned foldlevel {keys}'
+keys = '{keys}'
+options = { foldmethod = 'indent', shiftwidth = 2, foldlevel = 2 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3Gzo' },
+    { keys = '3GzO' },
+    { keys = '9Gzv' },
+    { keys = '9GzO' },
+    { keys = '12Gzo' },
+    { keys = 'zR9Gzc' },
+    { keys = 'zR3Gzc' },
+    { keys = ':%foldopen<CR>' },
+  ],
+]
+
+[[product]]
+name = 'pinned foldminlines {keys}'
+keys = '{keys}'
+options = { foldmethod = 'indent', shiftwidth = 2, foldminlines = 3 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3Gzo' },
+    { keys = '3GzO' },
+    { keys = '9Gzv' },
+    { keys = '9GzO' },
+    { keys = '12Gzo' },
+    { keys = 'zR9Gzc' },
+    { keys = 'zR3Gzc' },
+    { keys = ':%foldopen<CR>' },
+  ],
+]
+
+[[product]]
+name = 'pinned nofoldenable {keys}'
+keys = '{keys}'
+options = { foldmethod = 'indent', shiftwidth = 2, foldenable = false }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3Gzo' },
+    { keys = '3GzO' },
+    { keys = '9Gzv' },
+    { keys = '9GzO' },
+    { keys = '12Gzo' },
+    { keys = 'zR9Gzc' },
+    { keys = 'zR3Gzc' },
+    { keys = ':%foldopen<CR>' },
+    { keys = 'zN' },
+    { keys = 'zi' },
+    { keys = '3Gzc' },
+  ],
+]
+
+# the option is set by a command: the folds are made then, and again when
+# shiftwidth or tabstop changes
+[[product]]
+name = 'set: {keys}'
+keys = '{keys}'
+axes = [
+  [
+    { keys = ':set fdm=indent<CR>' },
+    { keys = ':set sw=2 fdm=indent<CR>' },
+    { keys = ':set fdm=indent<CR>:set sw=2<CR>' },
+    { keys = ':set fdm=indent<CR>zR:set sw=2<CR>' },
+    { keys = ':set fdm=indent sw=2<CR>zR:set sw=4<CR>' },
+    { keys = ':set fdm=indent sw=0<CR>zR:set ts=4<CR>' },
+    { keys = ':set sw=2<CR>:setlocal fdm=indent<CR>zR' },
+    { keys = ':set fdm=indent sw=2<CR>:set fdl=1<CR>' },
+    { keys = ':set fdm=indent sw=2<CR>:set fdl=2<CR>' },
+    { keys = ':set fdm=indent sw=2 fdl=3<CR>' },
+    { keys = ':set fdm=indent sw=2 fml=3<CR>' },
+    { keys = ':set fdm=indent sw=2 nofen<CR>' },
+    { keys = ':set fdm=xyz<CR>' },
+    { keys = ':set fdm=indent sw=2<CR>:set fdm&<CR>' },
+  ],
+]
+
+# back to manual the folds stay, and are made by hand again; indent makes its
+# own again
+[[product]]
+name = 'manual again: {keys}'
+keys = ':set sw=2 fdm=indent<CR>{keys}'
+axes = [
+  [
+    { keys = '3GzO:set fdm=manual<CR>' },
+    { keys = '3GzO:set fdm=manual<CR>zd' },
+    { keys = '3GzO:set fdm=manual<CR>zD' },
+    { keys = 'zR:set fdm=manual<CR>zE' },
+    { keys = 'zR:set fdm=manual<CR>zE:1,2fold<CR>' },
+    { keys = '3GzO:set fdm=manual<CR>:set fdm=indent<CR>' },
+    { keys = '3GzO:set fdm=manual<CR>zd:set fdm=indent<CR>' },
+    { keys = 'zR:set fdm=manual<CR>zE:set fdm=indent<CR>' },
+    { keys = '3GzO:set fdm=indent<CR>' },
+  ],
+]
+
+[[product]]
+name = 'manual folds go: {keys}'
+keys = '{keys}'
+axes = [
+  [
+    { keys = ':1,2fold<CR>:set fdm=indent<CR>' },
+    { keys = ':1,2fold<CR>:set fdm=indent sw=2<CR>' },
+    { keys = ':1,2fold<CR>zo:set fdm=indent sw=2<CR>zR' },
+  ],
+]
+
+# the commands that make and delete folds fail (E350, E351, E352); zf gives up
+# as soon as it is typed, so the keys after it are commands of their own
+[[product]]
+name = 'refused, {state}: {keys}'
+keys = '{state}{keys}'
+options = { foldmethod = 'indent', shiftwidth = 2 }
+axes = [
+  [
+    { state = '' },
+    { state = 'zR' },
+  ],
+  [
+    { keys = 'zfG' },
+    { keys = 'Gzfgg' },
+    { keys = 'zf2G' },
+    { keys = 'zfzf' },
+    { keys = '2zfzf' },
+    { keys = 'zF' },
+    { keys = '3zF' },
+    { keys = 'GzF' },
+    { keys = ':3,4fold<CR>' },
+    { keys = ':fold<CR>' },
+    { keys = '3Gzd' },
+    { keys = '3GzD' },
+    { keys = 'zE' },
+    { keys = '3GzE' },
+    { keys = 'zR3Gzd' },
+    { keys = 'zfx' },
+    { keys = 'Gzfx' },
+    { keys = 'zR3GzFx' },
+  ],
+]
+
+[[product]]
+name = 'refused in Visual mode: {keys}'
+keys = 'zR{keys}'
+options = { foldmethod = 'indent', shiftwidth = 2 }
+axes = [
+  [
+    { keys = '3GVzf' },
+    { keys = '3GV4Gzf' },
+    { keys = '3Gv4Gzf' },
+    { keys = '3GVzd' },
+    { keys = '3GV4GzD' },
+    { keys = '3GVzE' },
+    { keys = '3GVzf<Esc>' },
+    { keys = '3GV4Gzdd' },
+  ],
+]
+
+[[product]]
+name = 'refused with nofoldenable: {keys}'
+keys = '{keys}'
+options = { foldmethod = 'indent', shiftwidth = 2, foldenable = false }
+axes = [
+  [
+    { keys = 'zfG' },
+    { keys = 'zF' },
+    { keys = '3GVzf<Esc>' },
+    { keys = 'zd' },
+    { keys = 'zE' },
+    { keys = ':fold<CR>' },
+  ],
+]
+
+# the folds follow the text
+[[product]]
+name = 'edits: {keys} then {then}'
+keys = 'zR{keys}{then}'
+options = { foldmethod = 'indent', shiftwidth = 2 }
+axes = [
+  [
+    { keys = '11G>>' },
+    { keys = '11G2>>' },
+    { keys = '1G>>' },
+    { keys = '8G>>' },
+    { keys = '8G<lt><lt>' },
+    { keys = '3G<lt><lt>' },
+    { keys = '1Gdd' },
+    { keys = '11Gdd' },
+    { keys = '2Gdd' },
+    { keys = ':2,10d<CR>' },
+    { keys = ':11,13d<CR>' },
+    { keys = ':5,8d<CR>' },
+    { keys = '1GO<Esc>' },
+    { keys = 'Go  x<Esc>' },
+    { keys = 'Go  x<CR>y<Esc>' },
+    { keys = '11GO      x<Esc>' },
+    { keys = '11Gox<Esc>' },
+    { keys = '1Gix<Esc>' },
+    { keys = '11G>>u' },
+    { keys = ':%s/^/  /<CR>' },
+    { keys = ':%s/^ *//<CR>' },
+    { keys = ':11s/^/    /<CR>' },
+    { keys = '4GJ' },
+    { keys = '11Gyyp' },
+    { keys = '3GyyGp' },
+  ],
+  [
+    { then = '' },
+    { then = 'zM' },
+    { then = ':set fdl=1<CR>' },
+    { then = 'zX' },
+  ],
+]
+
+[[product]]
+name = 'boundary: {keys}'
+keys = '{keys}'
+buffer = ""
+options = { foldmethod = 'indent', shiftwidth = 2 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = 'zo' },
+    { keys = 'zc' },
+    { keys = 'zMzo' },
+  ],
+]
+
+[[product]]
+name = 'one fold over the buffer: {keys}'
+keys = '{keys}'
+buffer = "  a\n    b\n  c\n"
+options = { foldmethod = 'indent', shiftwidth = 2 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = 'zo' },
+    { keys = 'zozc' },
+    { keys = 'Gzo' },
+    { keys = '2Gzo' },
+    { keys = '2GzO' },
+    { keys = 'zr' },
+  ],
+]
+
+[[product]]
+name = 'blank and # lines: {keys}'
+keys = '{keys}'
+buffer = "  #b\n   \n\t\n  c\n#\n     d\n  \t  e\n\n"
+options = { foldmethod = 'indent', shiftwidth = 2 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zR' },
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3Gzo' },
+    { keys = '4GzO' },
+    { keys = 'zR4Gzc' },
+    { keys = 'zR5Gzc' },
+  ],
+]

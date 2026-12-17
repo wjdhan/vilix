@@ -1,0 +1,70 @@
+[defaults]
+buffer = "one two\n  three four\nfive x\nsix y\n  seven eight\nnine ten\neleven\n  twelve\nthirteen\nlast line\n"
+
+[[case]]
+name = "linewise repeat on a folded line retains the original goal column"
+keys = ":3,5fold<CR>:7,8fold<CR>4GlVd6G."
+
+[[case]]
+name = "linewise repeat starting on an unfolded line"
+keys = ":3,5fold<CR>:7,8fold<CR>4GlVd5G."
+
+[[case]]
+name = "goal before the repeat inside the second fold"
+keys = ":3,5fold<CR>:7,8fold<CR>4GlVd6G"
+
+[[case]]
+name = "cursor after the first Visual delete"
+keys = ":3,5fold<CR>:7,8fold<CR>4GlVd"
+
+[[case]]
+name = "folds after deleting a single folded Visual character region"
+keys = ":3,5fold<CR>:7,8fold<CR>3Gvd"
+
+[[case]]
+name = "fold state just before repeating the deletion"
+keys = ":3,5fold<CR>:7,8fold<CR>3Gvdgg"
+
+[[case]]
+name = "inactive cursor in a whole deleted line outside folds"
+keys = "4G:split<CR>4Gdd<C-w>w"
+
+[[case]]
+name = "inactive cursor inside counted delete goes to column zero"
+keys = "5G3l:split<CR>3G3dd<C-w>w"
+
+[[case]]
+name = "inactive cursor at the end of a counted tail delete"
+keys = "G4l:split<CR>8G3dd<C-w>w"
+
+[[case]]
+name = "inactive context mark inside deleted lines"
+keys = "5G2l7G:split<CR>4G3dd<C-w>w"
+
+[[case]]
+name = "inactive context mark below deleted lines"
+keys = "7G2l8G:split<CR>4G3dd<C-w>w"
+
+[[case]]
+name = "change word on indent in the final line of a fold"
+keys = ":3,5fold<CR>5GcwX<Esc>"
+
+[[case]]
+name = "counted change word out of a fold at EOF"
+keys = ":8,10fold<CR>8Gc2wX<Esc>"
+
+[[case]]
+name = "counted block motion back into the first fold before colon"
+keys = ":1,3fold<CR>5G<C-v>2kl:<C-u>echo<CR>"
+
+[[case]]
+name = "repeat substitution with count and move up from the last fold"
+keys = ":8,10fold<CR>/last<CR>zc2g&k"
+
+[[case]]
+name = "inactive cursor after deleting the entire folded buffer"
+keys = ":3,5fold<CR>5G:split<CR>ggdG<C-w>w"
+
+[[case]]
+name = "inactive cursor in first deleted line"
+keys = "gg:split<CR>2dd<C-w>w"

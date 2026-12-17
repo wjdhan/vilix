@@ -1,0 +1,33 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"vl<Esc>","input":"6072ac1785cd6a09","text":"one two\nthree four\nfive\n","cursor":[1,1],"marks":{"<":[1,0],">":[1,1]}},
+    {"name":"vl<C-c>","input":"10042e06d04b45c1","text":"one two\nthree four\nfive\n","cursor":[1,1],"marks":{"<":[1,0],">":[1,1]}},
+    {"name":"vlo","input":"0bc473ad20e49281","text":"one two\nthree four\nfive\n","cursor":[1,0],"mode":"visual"},
+    {"name":"vlV","input":"0bc43aad20e431a6","text":"one two\nthree four\nfive\n","cursor":[1,1],"mode":"visual-line"},
+    {"name":"vlv","input":"0bc45aad20e46806","text":"one two\nthree four\nfive\n","cursor":[1,1],"marks":{"<":[1,0],">":[1,1]}},
+    {"name":"vl<Esc>gv","input":"90d6fd0468211114","text":"one two\nthree four\nfive\n","cursor":[1,1],"mode":"visual","marks":{"<":[1,0],">":[1,1]}},
+    {"name":"vl<Esc>02v","input":"7482e57bed3169c7","text":"one two\nthree four\nfive\n","cursor":[1,1],"mode":"visual","marks":{"<":[1,0],">":[1,1]}},
+    {"name":"v3l<Esc>","input":"a91f5d6438ad8514","text":"one two\nthree four\nfive\n","cursor":[1,3],"marks":{"<":[1,0],">":[1,3]}},
+    {"name":"v3l<C-c>","input":"3aeea351bf122a00","text":"one two\nthree four\nfive\n","cursor":[1,3],"marks":{"<":[1,0],">":[1,3]}},
+    {"name":"v3lo","input":"335cbc2fa22befa0","text":"one two\nthree four\nfive\n","cursor":[1,0],"mode":"visual"},
+    {"name":"v3lV","input":"335cb52fa22be3bb","text":"one two\nthree four\nfive\n","cursor":[1,3],"mode":"visual-line"},
+    {"name":"v3lv","input":"335cd52fa22c1a1b","text":"one two\nthree four\nfive\n","cursor":[1,3],"marks":{"<":[1,0],">":[1,3]}},
+    {"name":"v3l<Esc>gv","input":"5422cca9fc04daad","text":"one two\nthree four\nfive\n","cursor":[1,3],"mode":"visual","marks":{"<":[1,0],">":[1,3]}},
+    {"name":"v3l<Esc>02v","input":"507af6d5b9547fe4","text":"one two\nthree four\nfive\n","cursor":[1,1],"mode":"visual","marks":{"<":[1,0],">":[1,3]}},
+    {"name":"Vj<Esc>","input":"632cb41c9641ad2b","text":"one two\nthree four\nfive\n","cursor":[2,0],"marks":{"<":[1,0],">":[2,0]}},
+    {"name":"Vj<C-c>","input":"a01f122cb035fd53","text":"one two\nthree four\nfive\n","cursor":[2,0],"marks":{"<":[1,0],">":[2,0]}},
+    {"name":"Vjo","input":"21c673adbe9749d3","text":"one two\nthree four\nfive\n","cursor":[1,0],"mode":"visual-line"},
+    {"name":"VjV","input":"21c66aadbe973a88","text":"one two\nthree four\nfive\n","cursor":[2,0],"marks":{"<":[1,0],">":[2,0]}},
+    {"name":"Vjv","input":"21c68aadbe9770e8","text":"one two\nthree four\nfive\n","cursor":[2,0],"mode":"visual"},
+    {"name":"Vj<Esc>gv","input":"2107d453a7c77356","text":"one two\nthree four\nfive\n","cursor":[2,0],"mode":"visual-line","marks":{"<":[1,0],">":[2,0]}},
+    {"name":"Vj<Esc>02v","input":"3e85232526d4c74d","text":"one two\nthree four\nfive\n","cursor":[2,1],"mode":"visual","marks":{"<":[1,0],">":[2,0]}},
+    {"name":"GV<Esc>","input":"b9d20e216e6f8184","text":"one two\nthree four\nfive\n","cursor":[3,0],"marks":{"'":[1,0],"<":[3,0],">":[3,0]}},
+    {"name":"GV<C-c>","input":"3672340e57d4bdd0","text":"one two\nthree four\nfive\n","cursor":[3,0],"marks":{"'":[1,0],"<":[3,0],">":[3,0]}},
+    {"name":"GVo","input":"9f192cad745c6330","text":"one two\nthree four\nfive\n","cursor":[3,0],"mode":"visual-line","marks":{"'":[1,0]}},
+    {"name":"GVV","input":"9f1945ad745c8dab","text":"one two\nthree four\nfive\n","cursor":[3,0],"marks":{"'":[1,0],"<":[3,0],">":[3,0]}},
+    {"name":"GVv","input":"9f1925ad745c574b","text":"one two\nthree four\nfive\n","cursor":[3,0],"mode":"visual","marks":{"'":[1,0]}},
+    {"name":"GV<Esc>gv","input":"14d84d2693ce3bbd","text":"one two\nthree four\nfive\n","cursor":[3,0],"mode":"visual-line","marks":{"'":[1,0],"<":[3,0],">":[3,0]}},
+    {"name":"GV<Esc>02v","input":"a29b5a8c40cbaf94","text":"one two\nthree four\nfive\n","cursor":[3,1],"mode":"visual","marks":{"'":[1,0],"<":[3,0],">":[3,0]}}
+  ]
+}

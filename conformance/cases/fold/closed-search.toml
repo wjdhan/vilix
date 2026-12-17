@@ -1,0 +1,367 @@
+# A search that starts in a closed fold finds nothing in it: it goes on from
+# its end, or from its start. Each case makes closed folds of the lines 3 to 5
+# and 7 to 8 first.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight x
+nine ten
+eleven x
+  twelve y
+thirteen
+last line y
+"""
+
+[[case]]
+name = '/x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>'
+
+[[case]]
+name = '/x<CR>n'
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>n'
+
+[[case]]
+name = '/x<CR>nn'
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>nn'
+
+[[case]]
+name = '/x<CR>N'
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>N'
+
+[[case]]
+name = '?x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>?x<CR>'
+
+[[case]]
+name = '?x<CR>n'
+keys = ':3,5fold<CR>:7,8fold<CR>?x<CR>n'
+
+[[case]]
+name = '?x<CR>N'
+keys = ':3,5fold<CR>:7,8fold<CR>?x<CR>N'
+
+[[case]]
+name = '4G/x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G/x<CR>'
+
+[[case]]
+name = '4G?x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G?x<CR>'
+
+[[case]]
+name = '4G/y<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G/y<CR>'
+
+[[case]]
+name = '4G?y<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G?y<CR>'
+
+[[case]]
+name = '/y<CR>n'
+keys = ':3,5fold<CR>:7,8fold<CR>/y<CR>n'
+
+[[case]]
+name = '/y<CR>2n'
+keys = ':3,5fold<CR>:7,8fold<CR>/y<CR>2n'
+
+[[case]]
+name = 'G?y<CR>n'
+keys = ':3,5fold<CR>:7,8fold<CR>G?y<CR>n'
+
+[[case]]
+name = 'G?y<CR>N'
+keys = ':3,5fold<CR>:7,8fold<CR>G?y<CR>N'
+
+[[case]]
+name = '4G/five<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G/five<CR>'
+
+[[case]]
+name = '4G/six<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G/six<CR>'
+
+[[case]]
+name = '8G/y<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G/y<CR>'
+
+[[case]]
+name = '8G?x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G?x<CR>'
+
+[[case]]
+name = '4G2/x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G2/x<CR>'
+
+[[case]]
+name = '/x<CR>3n'
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>3n'
+
+[[case]]
+name = '4G/x<CR>N'
+keys = ':3,5fold<CR>:7,8fold<CR>4G/x<CR>N'
+
+[[case]]
+name = '4Gd/x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd/x<CR>'
+
+[[case]]
+name = '4Gy/x<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gy/x<CR>'
+
+[[case]]
+name = '4Gd?two<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd?two<CR>'
+
+[[case]]
+name = '/x<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '/x<CR>n with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>n'
+options = { foldopen = "" }
+
+[[case]]
+name = '/x<CR>nn with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>nn'
+options = { foldopen = "" }
+
+[[case]]
+name = '/x<CR>N with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>N'
+options = { foldopen = "" }
+
+[[case]]
+name = '?x<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>?x<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '?x<CR>n with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>?x<CR>n'
+options = { foldopen = "" }
+
+[[case]]
+name = '?x<CR>N with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>?x<CR>N'
+options = { foldopen = "" }
+
+[[case]]
+name = '4G/x<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>4G/x<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '4G?x<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>4G?x<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '4G/y<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>4G/y<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '4G?y<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>4G?y<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '/y<CR>n with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>/y<CR>n'
+options = { foldopen = "" }
+
+[[case]]
+name = '/y<CR>2n with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>/y<CR>2n'
+options = { foldopen = "" }
+
+[[case]]
+name = 'G?y<CR>n with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>G?y<CR>n'
+options = { foldopen = "" }
+
+[[case]]
+name = 'G?y<CR>N with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>G?y<CR>N'
+options = { foldopen = "" }
+
+[[case]]
+name = '4G/five<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>4G/five<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '4G/six<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>4G/six<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '8G/y<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>8G/y<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '8G?x<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>8G?x<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '4G2/x<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>4G2/x<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '/x<CR>3n with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>3n'
+options = { foldopen = "" }
+
+[[case]]
+name = '4G/x<CR>N with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>4G/x<CR>N'
+options = { foldopen = "" }
+
+[[case]]
+name = '4Gd/x<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd/x<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '4Gy/x<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>4Gy/x<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '4Gd?two<CR> with foldopen='
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd?two<CR>'
+options = { foldopen = "" }
+
+[[case]]
+name = '/x<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>'
+options = { foldopen = "search" }
+
+[[case]]
+name = '/x<CR>n with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>n'
+options = { foldopen = "search" }
+
+[[case]]
+name = '/x<CR>nn with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>nn'
+options = { foldopen = "search" }
+
+[[case]]
+name = '/x<CR>N with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>N'
+options = { foldopen = "search" }
+
+[[case]]
+name = '?x<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>?x<CR>'
+options = { foldopen = "search" }
+
+[[case]]
+name = '?x<CR>n with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>?x<CR>n'
+options = { foldopen = "search" }
+
+[[case]]
+name = '?x<CR>N with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>?x<CR>N'
+options = { foldopen = "search" }
+
+[[case]]
+name = '4G/x<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>4G/x<CR>'
+options = { foldopen = "search" }
+
+[[case]]
+name = '4G?x<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>4G?x<CR>'
+options = { foldopen = "search" }
+
+[[case]]
+name = '4G/y<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>4G/y<CR>'
+options = { foldopen = "search" }
+
+[[case]]
+name = '4G?y<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>4G?y<CR>'
+options = { foldopen = "search" }
+
+[[case]]
+name = '/y<CR>n with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>/y<CR>n'
+options = { foldopen = "search" }
+
+[[case]]
+name = '/y<CR>2n with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>/y<CR>2n'
+options = { foldopen = "search" }
+
+[[case]]
+name = 'G?y<CR>n with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>G?y<CR>n'
+options = { foldopen = "search" }
+
+[[case]]
+name = 'G?y<CR>N with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>G?y<CR>N'
+options = { foldopen = "search" }
+
+[[case]]
+name = '4G/five<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>4G/five<CR>'
+options = { foldopen = "search" }
+
+[[case]]
+name = '4G/six<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>4G/six<CR>'
+options = { foldopen = "search" }
+
+[[case]]
+name = '8G/y<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>8G/y<CR>'
+options = { foldopen = "search" }
+
+[[case]]
+name = '8G?x<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>8G?x<CR>'
+options = { foldopen = "search" }
+
+[[case]]
+name = '4G2/x<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>4G2/x<CR>'
+options = { foldopen = "search" }
+
+[[case]]
+name = '/x<CR>3n with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>3n'
+options = { foldopen = "search" }
+
+[[case]]
+name = '4G/x<CR>N with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>4G/x<CR>N'
+options = { foldopen = "search" }
+
+[[case]]
+name = '4Gd/x<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd/x<CR>'
+options = { foldopen = "search" }
+
+[[case]]
+name = '4Gy/x<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gy/x<CR>'
+options = { foldopen = "search" }
+
+[[case]]
+name = '4Gd?two<CR> with foldopen=search'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd?two<CR>'
+options = { foldopen = "search" }

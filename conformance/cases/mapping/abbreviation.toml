@@ -1,0 +1,166 @@
+# Abbreviations in Insert mode: `CTRL-]` and the characters that expand one,
+# vim's three types, and the commands that define and remove them.
+
+[defaults]
+buffer = """
+one teh two
+"""
+
+[[case]]
+name = 'CTRL-]'
+keys = ':iab teh the<CR>iteh<C-]><Esc>'
+
+[[case]]
+name = 'CTRL-] and typing goes on'
+keys = ':iab teh the<CR>iteh<C-]>re <Esc>'
+
+[[case]]
+name = 'CTRL-] with a count on the insert'
+keys = ':iab teh the<CR>3iteh<C-]><Esc>'
+
+[[case]]
+name = 'CTRL-] with no abbreviation before the cursor'
+keys = ':iab teh the<CR>ihte<C-]>x<Esc>'
+
+[[case]]
+name = 'CTRL-] with nothing typed'
+keys = ':iab teh the<CR>i<C-]>x<Esc>'
+
+[[case]]
+name = 'CTRL-] on an empty line'
+buffer = ''
+keys = ':iab teh the<CR>i<C-]>teh<C-]><Esc>'
+
+[[case]]
+name = 'CTRL-] at the end of a line'
+cursor = [1, 10]
+keys = ':iab teh the<CR>a teh<C-]><Esc>'
+
+[[case]]
+name = 'CTRL-] after text that was there before the insert'
+cursor = [1, 6]
+keys = ':iab teh the<CR>a<C-]>x<Esc>'
+
+[[case]]
+name = 'CTRL-] after an abbreviation that is half typed'
+cursor = [1, 5]
+keys = ':iab teh the<CR>ah<C-]>x<Esc>'
+
+[[case]]
+name = 'a space expands'
+keys = ':iab teh the<CR>iteh <Esc>'
+
+[[case]]
+name = 'punctuation expands'
+keys = ':iab teh the<CR>iteh, teh.<Esc>'
+
+[[case]]
+name = 'CR expands'
+keys = ':iab teh the<CR>iteh<CR>x<Esc>'
+
+[[case]]
+name = 'Esc expands'
+keys = ':iab teh the<CR>iteh<Esc>'
+
+[[case]]
+name = 'iskeyword decides whether the typed character ends the abbreviation'
+options = { iskeyword = '@,48-57,_,-' }
+keys = ':iab teh the<CR>iteh-x teh <Esc>'
+
+[[case]]
+name = 'a keyword character does not expand'
+keys = ':iab teh the<CR>itehx tehé <Esc>'
+
+[[case]]
+name = 'an abbreviation with a count on the insert'
+keys = ':iab teh the<CR>2iteh <Esc>'
+
+[[case]]
+name = 'an abbreviation after a keyword character is none'
+keys = ':iab teh the<CR>ixteh ateh <Esc>'
+
+[[case]]
+name = 'an abbreviation after a character that is no keyword character'
+keys = ':iab teh the<CR>i(teh) -teh <Esc>'
+
+[[case]]
+name = 'CTRL-V before the character keeps the abbreviation'
+keys = ':iab teh the<CR>iteh<C-v> teh <Esc>'
+
+[[case]]
+name = 'an abbreviation of one character'
+keys = ':iab x axe<CR>ix a x <Esc>'
+
+[[case]]
+name = 'an abbreviation that ends in a keyword character after others'
+keys = ':iab #i include<CR>i#i a#i ##i <Esc>'
+
+# The Oracle takes the text that is typed ahead of it in one go, and looks
+# for an abbreviation only where a keyword character is followed by another
+# character. Keys in a case are all typed ahead, so an abbreviation that ends
+# in a character that is no keyword character is expanded here by the keys
+# that are no text. Typed by hand, a space expands it too: that is in the
+# Hand-written tests.
+[[case]]
+name = 'an abbreviation that ends in a character that is no keyword character'
+keys = ':iab def# define<CR>idef#<C-]> xdef#<C-]> x.def#<C-]> def#<C-]><Esc>'
+
+[[case]]
+name = 'CR expands an abbreviation that ends in a character that is no keyword character'
+keys = ':iab ;; semi<CR>ia ;;<CR>;;<Esc>'
+
+[[case]]
+name = 'an abbreviation for several words'
+keys = ':iab sig yours truly<CR>isig.<Esc>'
+
+[[case]]
+name = 'an abbreviation with keys in it'
+keys = ':iab two a<lt>CR>b<CR>itwo <Esc>'
+
+[[case]]
+name = 'the text of an abbreviation is mapped'
+keys = ':imap e E<CR>:iab ab the<CR>iab <Esc>'
+
+[[case]]
+name = 'the text of a noreabbrev abbreviation is not mapped'
+keys = ':imap e E<CR>:inoreabbrev ab the<CR>iab <Esc>'
+
+[[case]]
+name = 'the text of an abbreviation is not abbreviated'
+keys = ':iab ab cd ef<CR>:iab cd xx<CR>iab cd <Esc>'
+
+[[case]]
+name = 'ab is for Insert mode'
+keys = ':ab teh the<CR>iteh <Esc>'
+
+[[case]]
+name = 'cab is not for Insert mode'
+keys = ':cab teh the<CR>iteh <Esc>'
+
+[[case]]
+name = 'an abbreviation replaces the one of the same name'
+keys = ':iab teh the<CR>:iab teh ten<CR>iteh <Esc>'
+
+[[case]]
+name = 'iunabbrev'
+keys = ':iab teh the<CR>:iunabbrev teh<CR>iteh <Esc>'
+
+[[case]]
+name = 'unabbreviate'
+keys = ':ab teh the<CR>:una teh<CR>iteh <Esc>'
+
+[[case]]
+name = 'iabclear'
+keys = ':iab teh the<CR>:iab x y<CR>:iabclear<CR>iteh x <Esc>'
+
+[[case]]
+name = 'abclear'
+keys = ':ab teh the<CR>:abc<CR>iteh <Esc>'
+
+[[case]]
+name = 'the short names of the abbreviation commands'
+keys = ':ia teh the<CR>:inorea x y<CR>iteh x <Esc>:iuna x<CR>:norea z w<CR>ax z <Esc>'
+
+[[case]]
+name = 'the dot command repeats the expanded text'
+keys = ':iab teh the<CR>iteh <Esc>:iabc<CR>w.'

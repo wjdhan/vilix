@@ -1,0 +1,181 @@
+[defaults]
+buffer = "  AbC deF\nTwo\nEnd\n"
+cursor = [1, 2]
+
+[[case]]
+name = 'guw'
+keys = 'guw'
+
+[[case]]
+name = '2guw'
+keys = '2guw'
+
+[[case]]
+name = 'guu'
+keys = 'guu'
+
+[[case]]
+name = '2guu'
+keys = '2guu'
+
+[[case]]
+name = 'gUw'
+keys = 'gUw'
+
+[[case]]
+name = '2gUw'
+keys = '2gUw'
+
+[[case]]
+name = 'gUU'
+keys = 'gUU'
+
+[[case]]
+name = 'g~w'
+keys = 'g~w'
+
+[[case]]
+name = '2g~w'
+keys = '2g~w'
+
+[[case]]
+name = 'g~~'
+keys = 'g~~'
+
+[[case]]
+name = 'g?w'
+keys = 'g?w'
+
+[[case]]
+name = '2g?w'
+keys = '2g?w'
+
+[[case]]
+name = 'g??'
+keys = 'g??'
+
+[[case]]
+name = '2g??'
+keys = '2g??'
+
+[[case]]
+name = 'g?g?'
+keys = 'g?g?'
+
+[[case]]
+name = '2g?g?'
+keys = '2g?g?'
+
+[[case]]
+name = '~'
+keys = '~'
+
+[[case]]
+name = '2~'
+keys = '2~'
+
+[[case]]
+name = '~w'
+keys = '~w'
+options = { tildeop = true }
+
+[[case]]
+name = '2~w'
+keys = '2~w'
+options = { tildeop = true }
+
+[[case]]
+name = '~~'
+keys = '~~'
+options = { tildeop = true }
+
+[[case]]
+name = 'g?w at boundary'
+keys = 'g?w'
+buffer = ''
+cursor = [1, 0]
+
+[[case]]
+name = 'gUu'
+keys = 'gUu'
+buffer = ''
+cursor = [1, 0]
+
+[[case]]
+name = 'gUU at boundary'
+keys = 'gUU'
+buffer = ''
+cursor = [1, 0]
+
+[[case]]
+name = 'guu at boundary'
+keys = 'guu'
+buffer = ''
+cursor = [1, 0]
+
+[[case]]
+name = 'g~~ at boundary'
+keys = 'g~~'
+buffer = ''
+cursor = [1, 0]
+
+[[case]]
+name = 'g?? at boundary'
+keys = 'g??'
+buffer = ''
+cursor = [1, 0]
+
+[[case]]
+name = 'g?g? at boundary'
+keys = 'g?g?'
+buffer = ''
+cursor = [1, 0]
+
+[[case]]
+name = '~ at boundary'
+keys = '~'
+buffer = ''
+cursor = [1, 0]
+
+[[case]]
+name = '~w at boundary'
+keys = '~w'
+options = { tildeop = true }
+buffer = ''
+cursor = [1, 0]
+
+[[case]]
+name = "count across lowercase lines"
+buffer = "  Abc\n  def\n"
+keys = "2gUU"
+cursor = [1,3]
+
+[[case]]
+name = "ROT13 preserves non-ASCII"
+buffer = "Ü aaa Íyz\n"
+keys = "g??"
+cursor = [1,0]
+
+[[case]]
+name = "toggle unicode under cursor"
+buffer = "éZ\n"
+keys = "~"
+cursor = [1,0]
+
+[[case]]
+name = "uppercase at final character"
+buffer = "aÄé\n"
+keys = "gU$"
+cursor = [1,3]
+
+[[case]]
+name = "uppercase a sharp s"
+buffer = "éß ab\n"
+keys = "gUw"
+cursor = [1,0]
+
+[[case]]
+name = "count plain tilde to end of line"
+buffer = "abÄ\ncd\n"
+keys = "8~"
+cursor = [1,0]

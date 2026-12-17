@@ -1,0 +1,14 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"rX","input":"e2a0c9fe8a4999b0","text":"Xello\nworld\n","cursor":[1,0],"registers":{".":{"text":"X","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"3rZ","input":"94c750863ac263a3","text":"ZZZlo\nworld\n","cursor":[1,2],"registers":{".":{"text":"Z","type":"charwise"}},"marks":{".":[1,2],"[":[1,0],"]":[1,2]}},
+    {"name":"9rQ","input":"62224f861e7336f0","text":"hello\nworld\n","cursor":[1,0]},
+    {"name":"2r<CR>","input":"230762385941a81b","text":"\nllo\nworld\n","cursor":[2,0],"registers":{".":{"text":"\n","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[2,0],"^":[2,0]}},
+    {"name":"r<CR>","input":"3c5b2f4ec8a70729","text":"\nello\nworld\n","cursor":[2,0],"registers":{".":{"text":"\n","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[2,0],"^":[2,0]}},
+    {"name":"replace wide character and combining cluster","input":"1b4e972966ec47b6","text":"ååx\n","cursor":[1,2],"registers":{".":{"text":"å","type":"charwise"}},"marks":{".":[1,2],"[":[1,0],"]":[1,2]}},
+    {"name":"split keeps indentation","input":"54b664ccfd35360b","text":"    \n    rd\n","cursor":[2,3],"registers":{".":{"text":"\n","type":"charwise"}},"marks":{".":[1,4],"[":[1,4],"]":[2,4],"^":[2,4]}},
+    {"name":"replace by tab with expandtab","input":"61916d931377ed96","text":"h       lo\nworld\n","cursor":[1,7],"registers":{".":{"text":"\t","type":"charwise"}},"marks":{".":[1,7],"[":[1,1],"]":[1,8],"^":[1,8]}},
+    {"name":"replace by literal tab","input":"84508926ac53dace","text":"\t\t\t\tllo\nworld\n","cursor":[1,3],"registers":{".":{"text":"\t","type":"charwise"}},"marks":{".":[1,2],"[":[1,0],"]":[1,4],"^":[1,4]}}
+  ]
+}

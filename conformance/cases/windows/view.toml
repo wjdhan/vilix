@@ -1,0 +1,305 @@
+# What a window shows when its height changes: the text scrolls so that the
+# cursor line is as far down the window, in proportion, as it was. `topline`
+# in the Golden is the first line the current window shows.
+
+[defaults]
+buffer = """
+line 1
+line 2
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+line 30
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+line 51
+line 52
+line 53
+line 54
+line 55
+line 56
+line 57
+line 58
+line 59
+line 60
+"""
+options = { wrap = false }
+
+# A split shows the cursor line as far down both windows as it was
+[[case]]
+name = 's with the cursor in the first line'
+keys = '<C-w>s'
+
+[[case]]
+name = 's with the cursor in line 10'
+keys = '<C-w>s'
+cursor = [10, 0]
+
+[[case]]
+name = 's with the cursor in the last line of the window'
+keys = '<C-w>s'
+cursor = [22, 0]
+
+[[case]]
+name = 's with the cursor in line 10: the old window'
+keys = '<C-w>s<C-w>j'
+cursor = [10, 0]
+
+[[case]]
+name = 's twice'
+keys = '<C-w>s<C-w>s'
+cursor = [15, 0]
+
+[[case]]
+name = 's twice: the middle window'
+keys = '<C-w>s<C-w>s<C-w>j'
+cursor = [15, 0]
+
+[[case]]
+name = 's with a count'
+keys = '5<C-w>s'
+cursor = [15, 0]
+
+[[case]]
+name = 's further down the buffer'
+keys = '<C-w>s'
+cursor = [40, 0]
+
+[[case]]
+name = 's at the end of the buffer'
+keys = '<C-w>s'
+cursor = [60, 0]
+
+[[case]]
+name = 's after zt'
+keys = 'zt<C-w>s'
+cursor = [30, 0]
+
+[[case]]
+name = 's after zb'
+keys = 'zb<C-w>s'
+cursor = [30, 0]
+
+[[case]]
+name = 'v does not scroll'
+keys = '<C-w>v'
+cursor = [30, 0]
+
+[[case]]
+name = 'n: the old window'
+keys = '<C-w>n<C-w>j'
+cursor = [15, 0]
+
+# A window whose height changes keeps the cursor line in proportion
+[[case]]
+name = '- in the only window'
+keys = '5<C-w>-'
+cursor = [15, 0]
+
+[[case]]
+name = '- with the cursor in the last line of the window'
+keys = '5<C-w>-'
+cursor = [22, 0]
+
+[[case]]
+name = '- then +: the rounding does not add up'
+keys = '5<C-w>-5<C-w>+'
+cursor = [15, 0]
+
+[[case]]
+name = '_ with a count in the upper window'
+keys = '<C-w>s5<C-w>_'
+cursor = [15, 0]
+
+[[case]]
+name = '_ in the lower window: the upper one'
+keys = '<C-w>s<C-w>j<C-w>_<C-w>k'
+cursor = [15, 0]
+
+[[case]]
+name = '_ in the upper window: the lower one grows again'
+keys = '<C-w>s<C-w>_<C-w>='
+cursor = [15, 0]
+
+[[case]]
+name = '_ to one line'
+keys = '<C-w>s1<C-w>_'
+cursor = [15, 0]
+
+[[case]]
+name = '_ to one line and back: the window remembers where the line was'
+keys = '<C-w>s1<C-w>_<C-w>='
+cursor = [15, 0]
+
+[[case]]
+name = 'c: the window that gets the lines'
+keys = '<C-w>s<C-w>c'
+cursor = [15, 0]
+
+[[case]]
+name = 'c of the upper window after moving in the lower one'
+keys = '<C-w>s<C-w>j5j<C-w>k<C-w>c'
+cursor = [15, 0]
+
+[[case]]
+name = 'o'
+keys = '<C-w>s<C-w>s<C-w>o'
+cursor = [15, 0]
+
+[[case]]
+name = 'z{height}<CR>'
+keys = '<C-w>sz5<CR>'
+cursor = [15, 0]
+
+[[case]]
+name = 'a window that shows the whole buffer from its first line does not scroll'
+keys = '<C-w>s<C-w>5_'
+buffer = """
+one
+two
+three
+"""
+
+[[case]]
+name = '- after zt: the place of the line before zt counts'
+keys = '<C-w>szt<C-w>-'
+cursor = [30, 0]
+
+[[case]]
+name = '- after zt in a window that changed its height before'
+keys = '<C-w>s<C-w>-zt<C-w>-'
+cursor = [30, 0]
+
+[[case]]
+name = '- after zt and a motion'
+keys = '<C-w>sztj<C-w>-'
+cursor = [30, 0]
+
+[[case]]
+name = '- after zz and zt'
+keys = '<C-w>szzzt<C-w>-'
+cursor = [30, 0]
+
+# A window that moves is split off the window at that edge
+[[case]]
+name = 'K'
+keys = '<C-w>s<C-w>j<C-w>K'
+cursor = [15, 0]
+
+[[case]]
+name = 'J'
+keys = '<C-w>s<C-w>J'
+cursor = [15, 0]
+
+[[case]]
+name = 'K with a count'
+keys = '<C-w>s<C-w>j4<C-w>K'
+cursor = [15, 0]
+
+[[case]]
+name = 'H'
+keys = '<C-w>s<C-w>H'
+cursor = [15, 0]
+
+[[case]]
+name = 'L of a low window'
+keys = '<C-w>s5<C-w>_<C-w>L'
+cursor = [15, 0]
+
+[[case]]
+name = 'J of a window beside a high one'
+keys = '<C-w>v<C-w>s<C-w>J'
+cursor = [15, 0]
+
+[[case]]
+name = 'x'
+keys = '<C-w>s5<C-w>_<C-w>x'
+cursor = [15, 0]
+
+[[case]]
+name = 'r'
+keys = '<C-w>s5<C-w>_<C-w>r'
+cursor = [15, 0]
+
+# The cursor is followed into a window that is small
+[[case]]
+name = 'j below a window of five lines by one'
+keys = '<C-w>s5<C-w>_zbj'
+cursor = [30, 0]
+
+[[case]]
+name = 'j below a window of five lines by three'
+keys = '<C-w>s5<C-w>_zb3j'
+cursor = [30, 0]
+
+[[case]]
+name = 'j below a window of five lines by four'
+keys = '<C-w>s5<C-w>_zb4j'
+cursor = [30, 0]
+
+[[case]]
+name = 'j below a window of five lines by seven'
+keys = '<C-w>s5<C-w>_zb7j'
+cursor = [30, 0]
+
+[[case]]
+name = 'k above a window of five lines by one'
+keys = '<C-w>s5<C-w>_ztk'
+cursor = [30, 0]
+
+[[case]]
+name = 'k above a window of five lines by two'
+keys = '<C-w>s5<C-w>_zt2k'
+cursor = [30, 0]
+
+[[case]]
+name = 'j below a window of seven lines by four'
+keys = '<C-w>s7<C-w>_zb4j'
+cursor = [30, 0]
+
+[[case]]
+name = 'j below a window of seven lines by five'
+keys = '<C-w>s7<C-w>_zb5j'
+cursor = [30, 0]

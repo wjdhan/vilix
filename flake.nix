@@ -1,5 +1,5 @@
 {
-  description = "A post-modern text editor.";
+  description = "Vilix: a hard fork of Helix with complete Vim key bindings.";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -25,7 +25,7 @@
           localSystem.system = system;
           overlays = [
             (import rust-overlay)
-            self.overlays.helix
+            self.overlays.vilix
           ];
         }
       );
@@ -33,9 +33,9 @@
     in
     {
       packages = eachSystem (system: {
-        inherit (pkgsFor.${system}) helix;
+        inherit (pkgsFor.${system}) vilix;
         /*
-          The default Helix build. Uses the latest stable Rust toolchain, and unstable
+          The default vilix build. Uses the latest stable Rust toolchain, and unstable
           nixpkgs.
 
           The build inputs can be overridden with the following:
@@ -46,12 +46,12 @@
 
           packages.${system}.default.overrideAttrs { buildType = "debug"; };
         */
-        default = self.packages.${system}.helix;
+        default = self.packages.${system}.vilix;
       });
       checks = lib.mapAttrs (
         system: pkgs:
         let
-          # Get Helix's MSRV toolchain to build with by default.
+          # Get the MSRV toolchain to build with by default.
           msrvToolchain = pkgs.pkgsBuildHost.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
           msrvPlatform = pkgs.makeRustPlatform {
             cargo = msrvToolchain;
@@ -59,7 +59,7 @@
           };
         in
         {
-          helix = self.packages.${system}.helix.override {
+          vilix = self.packages.${system}.vilix.override {
             rustPlatform = msrvPlatform;
           };
         }
@@ -74,7 +74,7 @@
           in
           pkgs.mkShell {
             inputsFrom = [
-              (self.checks.${system}.helix.override {
+              (self.checks.${system}.vilix.override {
                 includeGrammarIf = _: false;
               }).unwrapped
             ];
@@ -96,11 +96,11 @@
       }) pkgsFor;
 
       overlays = {
-        helix = final: prev: {
-          helix = final.callPackage ./default.nix { inherit gitRev; };
+        vilix = final: prev: {
+          vilix = final.callPackage ./default.nix { inherit gitRev; };
         };
 
-        default = self.overlays.helix;
+        default = self.overlays.vilix;
       };
     };
   nixConfig = {

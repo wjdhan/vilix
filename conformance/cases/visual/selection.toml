@@ -1,0 +1,17 @@
+[defaults]
+buffer="first row\nsecond row\nthird"
+
+[[product]]
+name='{sel}{exit}'
+keys='{sel}{exit}'
+axes=[[{sel='vl'},{sel='v2w'},{sel='GV'}],[{exit='<C-\><C-n>'},{exit='<C-\><C-g>'},{exit='!cat<CR>'}]]
+
+[[product]]
+name='swap previous selection {sel}'
+keys='vlyj{sel}gvygv'
+axes=[[{sel='vl'},{sel='v2l'},{sel='GV'}]]
+
+[[product]]
+name='counted selection after yank {sel}'
+keys='{sel}y02v'
+axes=[[{sel='vl'},{sel='Vj'},{sel='GV'}]]

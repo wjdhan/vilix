@@ -1,0 +1,12 @@
+# A register changes two lines in descending order. Undo finishes at the
+# oldest saved line; redo finishes at the newest.
+[defaults]
+buffer = "one two\nthree four\nfive six\n"
+
+[[case]]
+name = 'undo register changing the lower line first'
+keys = 'qa:2<CR>xkxq@au'
+
+[[case]]
+name = 'redo register changing the lower line first'
+keys = 'qa:2<CR>xkxq@au<C-r>'

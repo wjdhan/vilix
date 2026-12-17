@@ -1,0 +1,15 @@
+# `G` and `gg` in Visual mode to a line shorter than the column they keep: the cursor stops
+# after the last character of that line, as it may in Visual mode.
+
+[defaults]
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[product]]
+name = '{at}{select}{motion}{action}'
+keys = '{at}{select}{motion}{action}'
+axes = [
+    [{ at = '5G3l' }, { at = '5G$' }, { at = '5G16l' }, { at = '4G5l' }, { at = 'gg8l' }, { at = 'G' }, { at = 'Gl' }],
+    [{ select = 'v' }, { select = 'V' }],
+    [{ motion = 'G' }, { motion = 'gg' }, { motion = '2G' }, { motion = '3G' }, { motion = '4G' }, { motion = '2gg' }, { motion = '<C-End>' }, { motion = '<C-Home>' }, { motion = '50%' }, { motion = 'j' }, { motion = 'k' }, { motion = '3k' }, { motion = 'Go' }, { motion = 'ggo' }, { motion = 'Gh' }, { motion = 'Gl' }, { motion = 'ggl' }, { motion = 'ggh' }, { motion = 'Gk' }, { motion = 'ggj' }, { motion = 'G$' }, { motion = 'G0' }],
+    [{ action = '<Esc>' }, { action = 'y' }, { action = 'd' }, { action = '<Esc>j' }, { action = '<Esc>k' }, { action = '<Esc>gv<Esc>' }, { action = '~' }, { action = 'rx' }],
+]

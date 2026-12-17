@@ -1,0 +1,29 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"2l over wide and joined graphemes","input":"76ada7a56111fbd4","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[1,4]},
+    {"name":"3l over wide and joined graphemes","input":"76b08da56114057d","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[1,7]},
+    {"name":"4l over wide and joined graphemes","input":"76c18ba56122754a","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[1,10]},
+    {"name":"5l over wide and joined graphemes","input":"76c5a9a56126911b","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[1,21]},
+    {"name":"6l over wide and joined graphemes","input":"76baa7a5611c8630","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[1,29]},
+    {"name":"7l over wide and joined graphemes","input":"76be8da5612042d9","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[1,37]},
+    {"name":"$3h over wide and joined graphemes","input":"6334fe03bf72b4a1","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[1,10]},
+    {"name":"5| over wide and joined graphemes","input":"76c599a5612675eb","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[1,7]},
+    {"name":"8| over wide and joined graphemes","input":"76cf9ba5612ecdd6","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[1,10]},
+    {"name":"10| over wide and joined graphemes","input":"d51a07040052f305","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[1,21]},
+    {"name":"14| over wide and joined graphemes","input":"d5270704005d7d61","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[1,37]},
+    {"name":"gm over wide and joined graphemes","input":"7761aca561aad8d6","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[1,37]},
+    {"name":"4l with virtualedit=all","input":"5cdc412ad345a84c","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[2,1]},
+    {"name":"4lj with virtualedit=all","input":"cceada007f002b3c","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[3,4]},
+    {"name":"4lhj with virtualedit=all","input":"0c685aad211cad9e","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[3,3]},
+    {"name":"9|j with virtualedit=all","input":"c04207ddbcbbef6f","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[3,8]},
+    {"name":"j8|kk with virtualedit=all","input":"11ea9ab652064676","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[1,10]},
+    {"name":"j8|khj with virtualedit=all","input":"22477b2008f10f31","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[3,6]},
+    {"name":"$j with virtualedit=all","input":"904649b27c6ae352","text":"a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n","cursor":[3,0]},
+    {"name":"l in a tab with virtualedit=all","input":"74ab331fa4fa552c","text":"\ta\n0123456789\n","cursor":[1,0]},
+    {"name":"3lj in a tab with virtualedit=all","input":"20fea0f0996f33b3","text":"\ta\n0123456789\n","cursor":[2,3]},
+    {"name":"8lj in a tab with virtualedit=all","input":"0f5aa12627d21296","text":"\ta\n0123456789\n","cursor":[2,8]},
+    {"name":"6|j in a tab with virtualedit=all","input":"134d73da09504bc0","text":"\ta\n0123456789\n","cursor":[2,5]},
+    {"name":"7|hj in a tab with virtualedit=all","input":"69047f66c67accaf","text":"\ta\n0123456789\n","cursor":[2,5]}
+  ]
+}

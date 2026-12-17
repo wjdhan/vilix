@@ -1,0 +1,75 @@
+# Location lists and windows: every window has its own lists, a window
+# that is split off another gets a copy of them, and `<CR>` in the window
+# of a list finds a window to show the entry in. The list has six entries
+# in three buffers (`zza`: 1 to 3, `zzb`: 4 and 5, `zzc`: 6).
+#
+# Not here, because vilix differs from the Oracle in them (see the answer
+# of ticket 28): the heights of the windows where a window of a list is
+# above or below a window that is opened or closed (the Oracle's windows
+# of lists keep their height, `winfixheight`), and the mark `"` of a
+# buffer whose window was closed.
+
+[[product]]
+name = '{keys}'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>:e zzc<CR>ic two<Esc>:lvimgrep /two/g zza zzb zzc<CR>{keys}'
+axes = [
+  [
+    { keys = '<C-w>s:lnext<CR><C-w>j:ll<CR>' },
+    { keys = '<C-w>s:lnext<CR><C-w>j:lnext<CR>:lnext<CR><C-w>k:ll<CR>' },
+    { keys = ':new<CR>:ll 2<CR>' },
+    { keys = ':vnew<CR>:ll 2<CR>' },
+    { keys = ':tabnew<CR>:ll 2<CR>' },
+    { keys = ':tab split<CR>:ll 4<CR>' },
+    { keys = ':tabnew<CR>:lnext<CR>:tabclose<CR>:ll<CR>' },
+    { keys = '<C-w>s:lvimgrep /b/ zzb<CR><C-w>j:lopen<CR>' },
+    { keys = '<C-w>s:lvimgrep /b/ zzb<CR>:lopen<CR>' },
+    { keys = '<C-w>v:lopen<CR><C-w>l:lopen<CR>' },
+    { keys = '<C-w>v:lopen<CR><C-w>l:lopen<CR>:lnext<CR>' },
+    { keys = '<C-w>v:lopen<CR><C-w>l:lopen<CR>jj<CR>' },
+    { keys = '<C-w>v:lopen<CR><C-w>l:lopen<CR><C-w>t:lnext<CR><C-w>j' },
+    { keys = '<C-w>v:lopen<CR><C-w>l:lopen<CR><C-w>t:lclose<CR>' },
+    { keys = '<C-w>v:lopen<CR><C-w>l:lopen<CR>:lclose<CR>' },
+    { keys = '<C-w>v:lopen<CR><C-w>l:lopen<CR><C-w>k:lclose<CR>' },
+    { keys = ':lopen<CR><C-w>k:q<CR>' },
+    { keys = ':lopen<CR><C-w>k:q<CR>4G<CR>' },
+    { keys = ':lopen<CR><C-w>k:q<CR>:ll 4<CR>' },
+    { keys = ':lopen<CR><C-w>k:q<CR>:ll 4<CR><C-w>j:lnext<CR>' },
+    { keys = ':lopen<CR><C-w>k:e zzz<CR><C-w>j4G<CR>' },
+    { keys = ':lopen<CR><C-w>k:e zzz<CR>:ll 5<CR>' },
+    { keys = ':lopen<CR><C-w>o' },
+    { keys = ':lopen<CR><C-w>o4G<CR>' },
+    { keys = ':lopen<CR><C-w>o:ll 5<CR>' },
+    { keys = ':lopen<CR><C-w>o:ll 4<CR>:lnext<CR>' },
+    { keys = ':lopen<CR><C-w>o:lvimgrep /b/ zzb<CR>' },
+    { keys = ':lopen<CR>:lvimgrep /b/ zzb<CR>' },
+    { keys = ':lopen<CR>:lvimgrep /b/ zzb<CR><C-w>j:lolder<CR>' },
+    { keys = ':lopen<CR>:lopen<CR>' },
+    { keys = ':lopen<CR>:vimgrep /b/ zzb<CR>' },
+    { keys = ':vimgrep /b/g zzb<CR>:copen<CR>:lopen<CR>' },
+    { keys = '<C-w>v:llast<CR><C-w>l:ll<CR><C-w>h:ll<CR>' },
+    { keys = '<C-w>v:lopen<CR><C-w>l:vimgrep /b/g zzb<CR>:copen<CR>' },
+    { keys = '<C-w>v:lopen<CR><C-w>l:vimgrep /b/g zzb<CR>:copen<CR>j<CR>' },
+    { keys = '<C-w>v:lopen<CR><C-w>l:vimgrep /b/g zzb<CR>:copen<CR>:lclose<CR>' },
+  ],
+]
+
+[[product]]
+name = 'another window, {keys}'
+keys = ':e zzz<CR><C-w>v:e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>:e zzc<CR>ic two<Esc>:lvimgrep /two/g zza zzb zzc<CR>{keys}'
+axes = [
+  [
+    { keys = ':lopen<CR>' },
+    { keys = '<C-w>l:lopen<CR>' },
+    { keys = '<C-w>l:lnext<CR>' },
+    { keys = '<C-w>l]l' },
+    { keys = ':lopen<CR><C-w>k:q<CR><C-w>t5G<CR>' },
+    { keys = ':lopen<CR><C-w>k:q<CR><C-w>t4G<CR>' },
+    { keys = ':lopen<CR><C-w>k:q<CR><C-w>t4G<CR>:lnext<CR>' },
+    { keys = ':lopen<CR><C-w>k:q<CR><C-w>t4G<CR><C-w>k:lnext<CR>' },
+    { keys = ':lopen<CR><C-w>k:q<CR><C-w>t:llast<CR>' },
+    { keys = ':lopen<CR><C-w>k:q<CR><C-w>b:e zzb<CR><C-w>t4G<CR>' },
+    { keys = ':lopen<CR><C-w>b:e zzb<CR><C-w>t<C-w>j4G<CR>' },
+    { keys = ':lopen<CR><C-w>b:lvimgrep /b/ zzb<CR><C-w>k:lnext<CR>' },
+    { keys = ':lopen<CR><C-w>b:lvimgrep /b/ zzb<CR><C-w>t:q<CR><C-w>t4G<CR>' },
+  ],
+]

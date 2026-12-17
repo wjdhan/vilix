@@ -1,0 +1,46 @@
+# `modifiable` under a non-default value (review finding P5): no command
+# changes the text of the buffer; what changes nothing still works.
+
+[defaults]
+buffer = """
+one two three
+  four five
+six
+"""
+options = { modifiable = false }
+
+[[product]]
+name = 'nomodifiable: {keys}'
+keys = '{keys}'
+axes = [
+  [
+    { keys = 'x' }, { keys = 'X' }, { keys = 'dw' }, { keys = 'dd' }, { keys = '2dd' },
+    { keys = 'D' }, { keys = 'J' }, { keys = '~' }, { keys = 'g~w' }, { keys = 'gUU' },
+    { keys = 'rx' }, { keys = '>>' }, { keys = '<C-a>' }, { keys = 'yyp' }, { keys = 'ywP' },
+    { keys = 'vjd' }, { keys = 'Vd' }, { keys = '<C-v>jld' }, { keys = 'vly' }, { keys = 'yiw' },
+    { keys = 'wmaw' }, { keys = 'ddj' }, { keys = 'xu' }, { keys = 'x.' }, { keys = 'dwwyw' },
+    { keys = 'jlvkd' }, { keys = 'lvjlx' }, { keys = 'jVkd' }, { keys = 'wvjJ' }, { keys = 'wvj~' },
+    { keys = 'wvjp' }, { keys = 'jl<C-v>kld' }, { keys = 'wvj>' }, { keys = 'wvjrx' }, { keys = 'wvjd.' },
+    { keys = 'wvjdgv' }, { keys = 'wd<C-v>j' }, { keys = 'wdvj' }, { keys = 'wdj' }, { keys = 'wd3j' },
+    { keys = 'jddk' }, { keys = 'jd3jk' }, { keys = '2jdjk' }, { keys = '<C-x>' }, { keys = 'P' },
+    { keys = '&' }, { keys = 'wvjyP' }, { keys = 'gJ' }, { keys = 'gqq' }, { keys = '==' },
+    { keys = 'wgUiw' }, { keys = '"add"ayy' }, { keys = 'wde' }, { keys = 'wd$' }, { keys = 'wdiw' },
+    { keys = 'jdip' }, { keys = 'wdfe' }, { keys = 'wdfz' }, { keys = 'wdfzl' },
+    { keys = 'yyjp' }, { keys = 'yiwwP' }, { keys = 'yywgp' }, { keys = 'jlVkd' }, { keys = 'wvjpy' },
+    { keys = 'wvjpo<Esc>' }, { keys = 'wvjP' }, { keys = 'wVjp' }, { keys = 'w<C-v>jlp' }, { keys = 'jwvkp' },
+    { keys = 'wvjp<Esc>' }, { keys = 'wvjc' }, { keys = 'wvjs' }, { keys = 'jlVkJ' }, { keys = 'jwVk>' },
+    { keys = 'jw<C-v>kl~' }, { keys = 'yiwjwvkpy' }, { keys = 'wvjpjy' }, { keys = 'yyj]p' }, { keys = 'wvjgJ' },
+    { keys = 'wvjU' }, { keys = 'wvj<C-a>' }, { keys = 'wvjgq' }, { keys = 'wvj=' }, { keys = 'jwVkp' },
+    { keys = 'yiwjwvkp' }, { keys = 'yyjVjp' }, { keys = 'yiwj<C-v>jlp' }, { keys = 'yiwjwvkP' }, { keys = 'jwvkgq' },
+    { keys = 'wVjgq' }, { keys = 'jVkgq' }, { keys = 'wvjgw' }, { keys = 'wvjg?' }, { keys = 'gqj' },
+    { keys = 'jgqk' }, { keys = 'gwj' }, { keys = 'wgqip' }, { keys = 'yiwjwvkp<Esc>' }, { keys = 'wvjgqgv' },
+    { keys = 'jwdk' }, { keys = 'jwdip' }, { keys = 'jwgUk' }, { keys = 'jw>k' }, { keys = 'wd0' },
+    { keys = '$dFt' }, { keys = 'jwgqk' }, { keys = 'jwgJ' }, { keys = 'jwckx' }, { keys = 'ix<Esc>' },
+    { keys = 'ox<Esc>' }, { keys = 'Ax<Esc>' }, { keys = 'cwx<Esc>' }, { keys = 'sx<Esc>' },
+    { keys = 'wdd' }, { keys = 'w>>' }, { keys = 'wgqq' }, { keys = 'jwdd' }, { keys = 'j$dk' },
+    { keys = '$jdk' }, { keys = 'wguu' }, { keys = 'w2dd' }, { keys = 'wcc' },
+    { keys = 'wgUU' }, { keys = 'wg~~' }, { keys = 'w==' }, { keys = 'w<lt><lt>' },
+    { keys = 'jw2cc' }, { keys = 'jwgUgU' }, { keys = 'jw2guu' }, { keys = 'jwcj' }, { keys = 'jw=k' },
+    { keys = '$jgUk' }, { keys = '$j>k' }, { keys = 'j$d2k' }, { keys = '$jwdip' }, { keys = 'jwS' },
+  ],
+]

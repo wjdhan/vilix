@@ -1,0 +1,100 @@
+# Mappings and abbreviations in Command-line mode. A command line leaves no
+# trace in a Golden, so each case types one that defines a Normal-mode
+# mapping and then uses that mapping.
+
+[defaults]
+buffer = """
+one two three four
+"""
+
+[[case]]
+name = 'CTRL-]'
+keys = ':cab W nmap x dw<CR>:W<C-]><CR>x'
+
+[[case]]
+name = 'CTRL-] and typing goes on'
+keys = ':cab W nmap x<CR>:W<C-]> dw<CR>x'
+
+[[case]]
+name = 'CTRL-] with no abbreviation before the cursor'
+keys = ':cab W nmap x dw<CR>:nmap x w<C-]><CR>x'
+
+[[case]]
+name = 'CTRL-] on an empty command line'
+keys = ':cab W nmap x dw<CR>:<C-]>W<C-]><CR>x'
+
+[[case]]
+name = 'CTRL-] after the second word of a command line'
+keys = ':cab W dw<CR>:nmap x W<C-]><CR>x'
+
+[[case]]
+name = 'a space expands in a command line'
+keys = ':cab W nmap<CR>:W x dw<CR>x'
+
+[[case]]
+name = 'CR expands in a command line'
+keys = ':cab W nmap x dw<CR>:W<CR>x'
+
+[[case]]
+name = 'CTRL-V before the character keeps the abbreviation in a command line'
+keys = ':cab W nmap<CR>:W<C-v> x dw<CR>x'
+
+[[case]]
+name = 'ab is for Command-line mode'
+keys = ':ab W nmap x dw<CR>:W<CR>x'
+
+[[case]]
+name = 'iab is not for Command-line mode'
+keys = ':iab W nmap x dw<CR>:W<CR>x'
+
+[[case]]
+name = 'cunabbrev'
+keys = ':cab W nmap x dw<CR>:cunabbrev W<CR>:W<CR>x'
+
+[[case]]
+name = 'cabclear'
+keys = ':cab W nmap x dw<CR>:cabclear<CR>:W<CR>x'
+
+[[case]]
+name = 'cnoreabbrev'
+keys = ':cnoreabbrev W nmap x dw<CR>:cmap d l<CR>:W<CR>x'
+
+[[case]]
+name = 'cmap'
+keys = ':cmap W nmap x dw<CR>:W<CR>x'
+
+[[case]]
+name = 'cmap of several keys'
+keys = ':cmap ;n nmap<CR>:;n x dw<CR>x'
+
+[[case]]
+name = 'keys that begin a cmap and do not go on are typed'
+keys = ':cmap WW e<CR>:nmap W dw<CR>W'
+
+[[case]]
+name = 'the keys of a cmap are mapped again'
+keys = ':cmap W Q<CR>:cmap Q nmap x dw<CR>:W<CR>x'
+
+[[case]]
+name = 'the keys of a cnoremap are not mapped again'
+keys = ':cmap Q E<CR>:cnoremap W nmap x Q<CR>:W<CR>:nmap Q dw<CR>x'
+
+[[case]]
+name = 'cmap is not for Normal mode'
+keys = ':cmap x w<CR>x'
+
+[[case]]
+name = 'nmap is not for Command-line mode'
+keys = ':nmap w b<CR>:nmap x dw<CR>x'
+
+[[case]]
+name = 'map! is for Command-line mode'
+keys = ':map! W nmap x dw<CR>:W<CR>x'
+
+[[case]]
+name = 'cunmap'
+keys = ':cmap W nmap x dw<CR>:cunmap W<CR>:W<CR>x'
+
+[[case]]
+name = 'cmapclear'
+keys = ':cmap W nmap x dw<CR>:cmapclear<CR>:W<CR>x'

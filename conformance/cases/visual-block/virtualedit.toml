@@ -1,0 +1,13 @@
+# With `virtualedit=block` the block reaches past the ends of lines.
+
+[defaults]
+buffer = "abcdefgh\nijklmnop\nqr\nstuvwxyz\n\nABCDEFGH\na\tb\n"
+options = { virtualedit = 'block' }
+
+[[product]]
+name = '{select}{op}'
+keys = '{select}{op}'
+axes = [
+  [{ select = '4l<C-v>jj' }, { select = 'jj<C-v>5lj' }, { select = 'jjl<C-v>4lkk' }, { select = '<C-v>$jj' }, { select = '4j<C-v>3l' }, { select = '6l<C-v>4j3l' }, { select = '6j<C-v>3lk' }, { select = '$<C-v>5l2j' }, { select = 'jj<C-v>4ljO' }],
+  [{ op = '' }, { op = 'd' }, { op = 'y' }, { op = 'IX<Esc>' }, { op = 'AX<Esc>' }, { op = 'cX<Esc>' }, { op = 'rx' }, { op = '~' }, { op = 'o' }, { op = 'O' }, { op = '<Esc>' }, { op = 'od' }, { op = 'yGp' }],
+]

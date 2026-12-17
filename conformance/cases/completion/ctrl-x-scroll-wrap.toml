@@ -1,0 +1,61 @@
+# `CTRL-X CTRL-E` and `CTRL-X CTRL-Y` where lines are longer than the window
+# is wide (ticket 98; ticket 61 probed them with short lines only): the
+# window scrolls by one line of the buffer or by one line of the screen as
+# the Oracle does, and the cursor stays in its line unless it has to move.
+
+[defaults]
+buffer = """
+one 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 end
+two
+three 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 end
+four
+five
+six
+seven 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 end
+eight
+nine
+ten
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+"""
+
+[[product]]
+name = '{at} {keys}{end} wrap={wrap}'
+keys = '{at}A<C-x>{keys}{end}'
+axes = [
+  [{ at = 'gg' }, { at = '2G' }, { at = '3G' }, { at = '7G' }, { at = '12G' }, { at = 'G' }, { at = '20Gzt' }, { at = '7Gzb' }],
+  [
+    { keys = '<C-e>' }, { keys = '<C-e><C-e>' }, { keys = '<C-e><C-e><C-e><C-e>' }, { keys = '<C-y>' },
+    { keys = '<C-y><C-y>' }, { keys = '<C-e><C-y>' }, { keys = '<C-e><C-e><C-e><C-y>' },
+  ],
+  [{ end = '' }, { end = 'X<Esc>' }],
+  [{ wrap = 'on' }],
+]
+
+[[product]]
+name = '{at} {keys}{end} nowrap'
+keys = '{at}A<C-x>{keys}{end}'
+options = { wrap = false }
+axes = [
+  [{ at = 'gg' }, { at = '7G' }, { at = '20Gzt' }],
+  [{ keys = '<C-e>' }, { keys = '<C-e><C-e><C-e>' }, { keys = '<C-y>' }, { keys = '<C-e><C-y>' }],
+  [{ end = '' }, { end = 'X<Esc>' }],
+]

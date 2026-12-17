@@ -1,0 +1,154 @@
+# A 22-row window, cursor in the text (not at the first nonblank).
+
+[defaults]
+buffer = """
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+"""
+
+[[product]]
+name = 'middle {keys}'
+keys = '{keys}'
+cursor = [40, 5]
+axes = [
+  [{ keys = 'zt' }, { keys = 'zb' }, { keys = 'zz' }, { keys = 'z+' }, { keys = 'z^' }, { keys = 'z.' }, { keys = 'z-' }, { keys = 'z<CR>' }],
+]
+
+[[product]]
+name = 'count {keys}'
+keys = '32{keys}'
+cursor = [40, 5]
+axes = [
+  [{ keys = 'zt' }, { keys = 'zb' }, { keys = 'zz' }, { keys = 'z+' }, { keys = 'z^' }, { keys = 'z.' }, { keys = 'z-' }, { keys = 'z<CR>' }],
+]
+
+[[product]]
+name = 'boundary {keys}'
+keys = '{keys}'
+cursor = [1, 0]
+buffer = """
+
+"""
+axes = [
+  [{ keys = 'zt' }, { keys = 'zb' }, { keys = 'zz' }, { keys = 'z+' }, { keys = 'z^' }, { keys = 'z.' }, { keys = 'z-' }, { keys = 'z<CR>' }],
+]
+
+[[case]]
+name = 'margin: z+z^'
+keys = 'z+z^'
+cursor = [79, 5]
+options = { scrolloff = 999 }
+
+[[case]]
+name = 'margin: z^z+'
+keys = 'z^z+'
+cursor = [79, 5]
+options = { scrolloff = 999 }
+
+[[case]]
+name = 'margin: zz'
+keys = 'zz'
+cursor = [79, 5]
+options = { scrolloff = 999 }
+
+[[case]]
+name = 'margin: z.'
+keys = 'z.'
+cursor = [79, 5]
+options = { scrolloff = 999 }
+
+[[case]]
+name = 'margin: zb'
+keys = 'zb'
+cursor = [79, 5]
+options = { scrolloff = 999 }
+
+[[case]]
+name = 'margin: zt'
+keys = 'zt'
+cursor = [79, 5]
+options = { scrolloff = 999 }
+
+[[case]]
+name = 'margin: 50z^'
+keys = '50z^'
+cursor = [79, 5]
+options = { scrolloff = 999 }

@@ -1,0 +1,16 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"i` inside","input":"1d8a07c9fac36a23","text":"x ``  y\n","cursor":[1,3],"registers":{"\"":{"text":"one\\` two","type":"charwise"},"-":{"text":"one\\` two","type":"charwise"}},"marks":{".":[1,3],"[":[1,3],"]":[1,3]}},
+    {"name":"i` with count","input":"fd6ab6436f552773","text":"x X  y\n","cursor":[1,2],"registers":{"\"":{"text":"`one\\` two`","type":"charwise"},"-":{"text":"`one\\` two`","type":"charwise"},".":{"text":"X","type":"charwise"}},"marks":{".":[1,2],"[":[1,2],"]":[1,3],"^":[1,3]}},
+    {"name":"i` on opening delimiter","input":"864fdef6d769c659","text":"x `one\\` two`  y\n","cursor":[1,3],"registers":{"\"":{"text":"one\\` two","type":"charwise"},"0":{"text":"one\\` two","type":"charwise"}},"marks":{"[":[1,3],"]":[1,11]}},
+    {"name":"i` without closing delimiter","input":"adf8004c26f631de","text":"x `only\n","cursor":[1,3]},
+    {"name":"a` inside","input":"1d6f17c9faacbd9b","text":"x y\n","cursor":[1,2],"registers":{"\"":{"text":"`one\\` two`  ","type":"charwise"},"-":{"text":"`one\\` two`  ","type":"charwise"}},"marks":{".":[1,2],"[":[1,2],"]":[1,2]}},
+    {"name":"a` with count","input":"4e367fbcb9e8f17b","text":"x Xy\n","cursor":[1,2],"registers":{"\"":{"text":"`one\\` two`  ","type":"charwise"},"-":{"text":"`one\\` two`  ","type":"charwise"},".":{"text":"X","type":"charwise"}},"marks":{".":[1,2],"[":[1,2],"]":[1,3],"^":[1,3]}},
+    {"name":"a` on opening delimiter","input":"866b0ef6d780dfa1","text":"x `one\\` two`  y\n","cursor":[1,2],"registers":{"\"":{"text":"`one\\` two`  ","type":"charwise"},"0":{"text":"`one\\` two`  ","type":"charwise"}},"marks":{"[":[1,2],"]":[1,14]}},
+    {"name":"a` without closing delimiter","input":"addd104c26df8556","text":"x `only\n","cursor":[1,3]},
+    {"name":"before first string","input":"9a876868903efce0","text":"next\n","cursor":[1,3],"registers":{"\"":{"text":" `one`","type":"charwise"},"-":{"text":" `one`","type":"charwise"}},"marks":{".":[1,4],"[":[1,4],"]":[1,4]}},
+    {"name":"no trailing blanks","input":"e405f86b53f78b5a","text":"a\n","cursor":[1,0],"registers":{"\"":{"text":"   `one`","type":"charwise"},"-":{"text":"   `one`","type":"charwise"}},"marks":{".":[1,1],"[":[1,1],"]":[1,1]}},
+    {"name":"between strings","input":"4cc5c51f3926caf1","text":"`ab`\n","cursor":[1,2],"registers":{"\"":{"text":"` `","type":"charwise"},"-":{"text":"` `","type":"charwise"}},"marks":{".":[1,2],"[":[1,2],"]":[1,2]}}
+  ]
+}

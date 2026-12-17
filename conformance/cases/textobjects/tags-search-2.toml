@@ -1,0 +1,1203 @@
+# Tag objects after an Operator: tags that pair up whatever their case,
+# opening tags with no closing tag, stray closing tags, tags that are none,
+# counts, and the cursor inside a tag or in the indent before one.
+
+[[case]]
+name = "y3at at 3,19 in \\n\\n</A></A></a-b><b></a>"
+buffer = "\n\n</A></A></a-b><b></a>"
+cursor = [3, 19]
+keys = "y3at"
+
+[[case]]
+name = "y3at at 1,4 in <ab></ab><a><A></a>x"
+buffer = "<ab></ab><a><A></a>x"
+cursor = [1, 4]
+keys = "y3at"
+
+[[case]]
+name = "y2at at 1,8 in </a><b x>"
+buffer = "</a><b x>"
+cursor = [1, 8]
+keys = "y2at"
+
+[[case]]
+name = "y2it at 1,4 in  <ab/></ab>\\nx"
+buffer = " <ab/></ab>\nx"
+cursor = [1, 4]
+keys = "y2it"
+
+[[case]]
+name = "y2at at 2,5 in <a><ab x>< /a>\\n<ab/></ab><A><ab/>"
+buffer = "<a><ab x>< /a>\n<ab/></ab><A><ab/>"
+cursor = [2, 5]
+keys = "y2at"
+
+[[case]]
+name = "yat at 1,1 in <a>"
+buffer = "<a>"
+cursor = [1, 1]
+keys = "yat"
+
+[[case]]
+name = "yit at 3,12 in \\n\\n</a></a></b><a x>"
+buffer = "\n\n</a></a></b><a x>"
+cursor = [3, 12]
+keys = "yit"
+
+[[case]]
+name = "yit at 2,19 in <b/>\\n</ab></b></A><a></a>xy"
+buffer = "<b/>\n</ab></b></A><a></a>xy"
+cursor = [2, 19]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,14 in <ab x><ab x><b></a>xyxy</a>"
+buffer = "<ab x><ab x><b></a>xyxy</a>"
+cursor = [1, 14]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,22 in x</b></A><b x></A></ab>x y<a>"
+buffer = "x</b></A><b x></A></ab>x y<a>"
+cursor = [1, 22]
+keys = "yit"
+
+[[case]]
+name = "y3at at 2,2 in xy\\n</ab><A></ab>\\n</a>"
+buffer = "xy\n</ab><A></ab>\n</a>"
+cursor = [2, 2]
+keys = "y3at"
+
+[[case]]
+name = "yat at 1,16 in </a></b><></A><a><A></a\\n><ab>"
+buffer = "</a></b><></A><a><A></a\n><ab>"
+cursor = [1, 16]
+keys = "yat"
+
+[[case]]
+name = "y3at at 1,3 in  </a><ab><b><A></a><A/></b>"
+buffer = " </a><ab><b><A></a><A/></b>"
+cursor = [1, 3]
+keys = "y3at"
+
+[[case]]
+name = "yit at 1,2 in <A/>< a>"
+buffer = "<A/>< a>"
+cursor = [1, 2]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,4 in <b></b>"
+buffer = "<b></b>"
+cursor = [1, 4]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,4 in </a><A><b><A/> </ab>"
+buffer = "</a><A><b><A/> </ab>"
+cursor = [1, 4]
+keys = "yat"
+
+[[case]]
+name = "y2at at 1,3 in <b><A><A></ab>"
+buffer = "<b><A><A></ab>"
+cursor = [1, 3]
+keys = "y2at"
+
+[[case]]
+name = "yit at 1,6 in </a><a>"
+buffer = "</a><a>"
+cursor = [1, 6]
+keys = "yit"
+
+[[case]]
+name = "yat at 2,1 in \\n<a><b><A><b><"
+buffer = "\n<a><b><A><b><"
+cursor = [2, 1]
+keys = "yat"
+
+[[case]]
+name = "y3at at 1,7 in </a >x<a>"
+buffer = "</a >x<a>"
+cursor = [1, 7]
+keys = "y3at"
+
+[[case]]
+name = "yat at 1,0 in x y</ab></ab></b><b/><ab>"
+buffer = "x y</ab></ab></b><b/><ab>"
+cursor = [1, 0]
+keys = "yat"
+
+[[case]]
+name = "yit at 2,3 in <a>x\\n<ab><ab></b><A>"
+buffer = "<a>x\n<ab><ab></b><A>"
+cursor = [2, 3]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,4 in <A>x yx y\\n<ab></A>"
+buffer = "<A>x yx y\n<ab></A>"
+cursor = [1, 4]
+keys = "yat"
+
+[[case]]
+name = "y2it at 2,4 in \\n</ab>"
+buffer = "\n</ab>"
+cursor = [2, 4]
+keys = "y2it"
+
+[[case]]
+name = "yat at 2,13 in <A>\\n</a><b><ab><A>"
+buffer = "<A>\n</a><b><ab><A>"
+cursor = [2, 13]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,1 in <b><a><A>x y<b x><b x>xy"
+buffer = "<b><a><A>x y<b x><b x>xy"
+cursor = [1, 1]
+keys = "y2it"
+
+[[case]]
+name = "y2it at 1,10 in </ab></a><a>"
+buffer = "</ab></a><a>"
+cursor = [1, 10]
+keys = "y2it"
+
+[[case]]
+name = "y2it at 1,10 in <a><ab><A>xy</b></a></ab>x"
+buffer = "<a><ab><A>xy</b></a></ab>x"
+cursor = [1, 10]
+keys = "y2it"
+
+[[case]]
+name = "y2it at 1,6 in x yx y<ab>x"
+buffer = "x yx y<ab>x"
+cursor = [1, 6]
+keys = "y2it"
+
+[[case]]
+name = "yit at 1,4 in <A/><A></b>"
+buffer = "<A/><A></b>"
+cursor = [1, 4]
+keys = "yit"
+
+[[case]]
+name = "y2at at 1,7 in <a><a></a><"
+buffer = "<a><a></a><"
+cursor = [1, 7]
+keys = "y2at"
+
+[[case]]
+name = "yit at 1,29 in </ab><ab>x y<a /><b></ab></A><"
+buffer = "</ab><ab>x y<a /><b></ab></A><"
+cursor = [1, 29]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,0 in x y<ab/>xy</a></a\\n><x y"
+buffer = "x y<ab/>xy</a></a\n><x y"
+cursor = [1, 0]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,15 in <b><b></a></b><A>"
+buffer = "<b><b></a></b><A>"
+cursor = [1, 15]
+keys = "yat"
+
+[[case]]
+name = "y2at at 1,8 in  </b></ab>"
+buffer = " </b></ab>"
+cursor = [1, 8]
+keys = "y2at"
+
+[[case]]
+name = "yit at 1,9 in <ab>xyx<b> </a>x y<A>"
+buffer = "<ab>xyx<b> </a>x y<A>"
+cursor = [1, 9]
+keys = "yit"
+
+[[case]]
+name = "y3at at 1,1 in <A><b><a>>"
+buffer = "<A><b><a>>"
+cursor = [1, 1]
+keys = "y3at"
+
+[[case]]
+name = "yat at 1,10 in </a></A></a><A></</A><<A>"
+buffer = "</a></A></a><A></</A><<A>"
+cursor = [1, 10]
+keys = "yat"
+
+[[case]]
+name = "y3at at 1,10 in <ab></ab>x y<1> <b>"
+buffer = "<ab></ab>x y<1> <b>"
+cursor = [1, 10]
+keys = "y3at"
+
+[[case]]
+name = "yit at 1,9 in <ab></a><A>x</A></A>\\n<b>"
+buffer = "<ab></a><A>x</A></A>\n<b>"
+cursor = [1, 9]
+keys = "yit"
+
+[[case]]
+name = "y3at at 1,16 in <A><a x><b/><ab></ab>\\n</A>"
+buffer = "<A><a x><b/><ab></ab>\n</A>"
+cursor = [1, 16]
+keys = "y3at"
+
+[[case]]
+name = "y3at at 1,3 in </A><a><b><a> x y"
+buffer = "</A><a><b><a> x y"
+cursor = [1, 3]
+keys = "y3at"
+
+[[case]]
+name = "yit at 1,17 in </A><b></a><a>>x y<a-b>"
+buffer = "</A><b></a><a>>x y<a-b>"
+cursor = [1, 17]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,2 in <ab>"
+buffer = "<ab>"
+cursor = [1, 2]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,0 in x y<ab x><b/>x<ab>"
+buffer = "x y<ab x><b/>x<ab>"
+cursor = [1, 0]
+keys = "yat"
+
+[[case]]
+name = "yat at 2,4 in <b>< /a></a\\n><ab>xy"
+buffer = "<b>< /a></a\n><ab>xy"
+cursor = [2, 4]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,0 in </a></b><></A><a><A></a\\n><ab>"
+buffer = "</a></b><></A><a><A></a\n><ab>"
+cursor = [1, 0]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,14 in <A><a></ab><A x>xy</b><A>"
+buffer = "<A><a></ab><A x>xy</b><A>"
+cursor = [1, 14]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,1 in <A></A>"
+buffer = "<A></A>"
+cursor = [1, 1]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,21 in <b><a><A>x y<b x><b x>xy"
+buffer = "<b><a><A>x y<b x><b x>xy"
+cursor = [1, 21]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,5 in <ab><a></a></ab>"
+buffer = "<ab><a></a></ab>"
+cursor = [1, 5]
+keys = "y2it"
+
+[[case]]
+name = "y2at at 1,17 in </a></A><A></a><a><A>"
+buffer = "</a></A><A></a><a><A>"
+cursor = [1, 17]
+keys = "y2at"
+
+[[case]]
+name = "yat at 1,16 in </a><A><b><A/> </ab>"
+buffer = "</a><A><b><A/> </ab>"
+cursor = [1, 16]
+keys = "yat"
+
+[[case]]
+name = "yit at 2,6 in xy</ab>x y</ab><a\\n><a>x<ab/>"
+buffer = "xy</ab>x y</ab><a\n><a>x<ab/>"
+cursor = [2, 6]
+keys = "yit"
+
+[[case]]
+name = "y3at at 2,3 in \\nxy</A></A>"
+buffer = "\nxy</A></A>"
+cursor = [2, 3]
+keys = "y3at"
+
+[[case]]
+name = "y3at at 1,4 in <A><b>\\n</a></A>"
+buffer = "<A><b>\n</a></A>"
+cursor = [1, 4]
+keys = "y3at"
+
+[[case]]
+name = "yat at 1,3 in </A>"
+buffer = "</A>"
+cursor = [1, 3]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,12 in </b> </b><ab>x</b>xy"
+buffer = "</b> </b><ab>x</b>xy"
+cursor = [1, 12]
+keys = "yat"
+
+[[case]]
+name = "y2at at 1,25 in </ab><a x><ab></b></b><ab/><a></A>"
+buffer = "</ab><a x><ab></b></b><ab/><a></A>"
+cursor = [1, 25]
+keys = "y2at"
+
+[[case]]
+name = "yat at 1,3 in <ab></a><A>x</A></A>\\n<b>"
+buffer = "<ab></a><A>x</A></A>\n<b>"
+cursor = [1, 3]
+keys = "yat"
+
+[[case]]
+name = "dit at 1,0 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 0]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,0 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 0]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,0 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 0]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,1 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 1]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,1 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 1]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,1 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 1]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,2 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 2]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,2 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 2]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,2 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 2]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,3 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 3]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,3 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 3]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,3 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 3]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,4 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 4]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,4 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 4]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,4 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 4]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,5 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 5]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,5 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 5]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,5 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 5]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,6 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 6]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,6 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 6]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,6 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 6]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,7 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 7]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,7 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 7]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,7 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 7]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,8 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 8]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,8 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 8]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,8 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 8]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,9 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 9]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,9 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 9]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,9 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 9]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,10 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 10]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,10 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 10]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,10 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 10]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,11 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 11]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,11 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 11]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,11 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 11]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,12 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 12]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,12 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 12]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,12 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 12]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,13 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 13]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,13 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 13]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,13 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 13]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,14 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 14]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,14 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 14]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,14 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 14]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,15 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 15]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,15 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 15]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,15 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 15]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,16 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 16]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,16 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 16]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,16 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 16]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,17 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 17]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,17 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 17]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,17 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 17]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,18 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 18]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,18 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 18]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,18 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 18]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,19 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 19]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,19 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 19]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,19 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 19]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,20 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 20]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,20 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 20]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,20 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 20]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,21 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 21]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,21 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 21]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,21 in <a attr=\\\"x>y\\\">text</a>"
+buffer = "<a attr=\"x>y\">text</a>"
+cursor = [1, 21]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,0 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 0]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,0 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 0]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,0 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 0]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,1 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 1]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,1 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 1]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,1 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 1]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,2 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 2]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,2 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 2]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,2 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 2]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,3 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 3]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,3 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 3]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,3 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 3]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,4 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 4]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,4 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 4]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,4 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 4]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,5 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 5]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,5 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 5]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,5 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 5]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,6 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 6]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,6 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 6]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,6 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 6]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,7 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 7]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,7 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 7]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,7 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 7]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,8 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 8]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,8 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 8]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,8 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 8]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,9 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 9]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,9 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 9]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,9 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 9]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,10 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 10]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,10 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 10]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,10 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 10]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,11 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 11]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,11 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 11]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,11 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 11]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,12 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 12]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,12 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 12]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,12 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 12]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,13 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 13]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,13 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 13]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,13 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 13]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,14 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 14]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,14 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 14]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,14 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 14]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,15 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 15]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,15 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 15]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,15 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 15]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,16 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 16]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,16 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 16]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,16 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 16]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,17 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 17]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,17 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 17]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,17 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 17]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,18 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 18]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,18 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 18]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,18 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 18]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,19 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 19]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,19 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 19]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,19 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 19]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,20 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 20]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,20 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 20]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,20 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 20]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,21 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 21]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,21 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 21]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,21 in <a attr='x>y'>text</a>"
+buffer = "<a attr='x>y'>text</a>"
+cursor = [1, 21]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,0 in <b>\\n <A></A>"
+buffer = "<b>\n <A></A>"
+cursor = [1, 0]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,0 in <b>\\n <A></A>"
+buffer = "<b>\n <A></A>"
+cursor = [1, 0]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,0 in <b>\\n <A></A>"
+buffer = "<b>\n <A></A>"
+cursor = [1, 0]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,1 in <b>\\n <A></A>"
+buffer = "<b>\n <A></A>"
+cursor = [1, 1]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,1 in <b>\\n <A></A>"
+buffer = "<b>\n <A></A>"
+cursor = [1, 1]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,1 in <b>\\n <A></A>"
+buffer = "<b>\n <A></A>"
+cursor = [1, 1]
+keys = "y2it"
+
+[[case]]
+name = "dit at 1,2 in <b>\\n <A></A>"
+buffer = "<b>\n <A></A>"
+cursor = [1, 2]
+keys = "dit"
+
+[[case]]
+name = "yat at 1,2 in <b>\\n <A></A>"
+buffer = "<b>\n <A></A>"
+cursor = [1, 2]
+keys = "yat"

@@ -1,0 +1,107 @@
+# The marks after a Visual `c` that reaches the end of the buffer, and after `.`, `u` and `gv` then.# Cut by ticket 85: these differed from the Oracle when it ended. Keys, buffers and
+# Goldens are as probed.
+
+[[case]]
+name = "two lines: VGc<Esc>gv<Esc>"
+keys = "VGc<Esc>gv<Esc>"
+buffer = "one\ntwo\n"
+
+[[case]]
+name = "two lines: vG$c<Esc>."
+keys = "vG$c<Esc>."
+buffer = "one\ntwo\n"
+
+[[case]]
+name = "three lines: VGc<Esc>gv<Esc>"
+keys = "VGc<Esc>gv<Esc>"
+buffer = "one\ntwo\nthree\n"
+
+[[case]]
+name = "three lines: vG$c<Esc>."
+keys = "vG$c<Esc>."
+buffer = "one\ntwo\nthree\n"
+
+[[case]]
+name = "one line: vG$c<Esc>."
+keys = "vG$c<Esc>."
+buffer = "one\n"
+
+[[case]]
+name = "an empty last line: VGc<Esc>u"
+keys = "VGc<Esc>u"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: VGc<Esc>gv<Esc>"
+keys = "VGc<Esc>gv<Esc>"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: vG$c<Esc>"
+keys = "vG$c<Esc>"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: vG$c<Esc>u"
+keys = "vG$c<Esc>u"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: vG$c<Esc>."
+keys = "vG$c<Esc>."
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: vG$c<Esc>gv<Esc>"
+keys = "vG$c<Esc>gv<Esc>"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty line between: VGc<Esc>gv<Esc>"
+keys = "VGc<Esc>gv<Esc>"
+buffer = "one\n\ntwo\n"
+
+[[case]]
+name = "an empty line between: vG$c<Esc>."
+keys = "vG$c<Esc>."
+buffer = "one\n\ntwo\n"
+
+[[case]]
+name = "only empty lines: VGc<Esc>"
+keys = "VGc<Esc>"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: VGc<Esc>u"
+keys = "VGc<Esc>u"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: VGc<Esc>."
+keys = "VGc<Esc>."
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: VGc<Esc>gv<Esc>"
+keys = "VGc<Esc>gv<Esc>"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: vG$c<Esc>"
+keys = "vG$c<Esc>"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: vG$c<Esc>u"
+keys = "vG$c<Esc>u"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: vG$c<Esc>."
+keys = "vG$c<Esc>."
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: vG$c<Esc>gv<Esc>"
+keys = "vG$c<Esc>gv<Esc>"
+buffer = "\n\n"

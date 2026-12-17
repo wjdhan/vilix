@@ -1,0 +1,210 @@
+# `CTRL-X CTRL-E` and `CTRL-X CTRL-Y`: scrolling the window from Insert mode.
+
+[defaults]
+buffer = """
+line 1
+line 2
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+line 30
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+line 51
+line 52
+line 53
+line 54
+line 55
+line 56
+line 57
+line 58
+line 59
+line 60
+"""
+cursor = [30, 0]
+
+[[case]]
+name = 'CTRL-X CTRL-E'
+keys = 'zzi<C-x><C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-Y'
+keys = 'zzi<C-x><C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-E then CTRL-E twice'
+keys = 'zzi<C-x><C-e><C-e><C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-Y then CTRL-Y twice'
+keys = 'zzi<C-x><C-y><C-y><C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-E then CTRL-Y'
+keys = 'zzi<C-x><C-e><C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-Y then CTRL-E twice'
+keys = 'zzi<C-x><C-y><C-e><C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-E then CTRL-X CTRL-E'
+keys = 'zzi<C-x><C-e><C-x><C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-E then CTRL-X CTRL-Y twice'
+keys = 'zzi<C-x><C-e><C-x><C-y><C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-E then text'
+keys = 'zzi<C-x><C-e>a'
+
+[[case]]
+name = 'CTRL-X CTRL-E then text then CTRL-E'
+keys = 'zzi<C-x><C-e>a<C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-Y then text then CTRL-Y'
+keys = 'zzi<C-x><C-y>a<C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-E then Esc'
+keys = 'zzi<C-x><C-e><C-e><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-Y between text'
+keys = 'zzia<C-x><C-y><C-y>b<Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-E is not repeated by the dot command'
+keys = 'zzia<C-x><C-e><C-e><Esc>j.'
+
+[[case]]
+name = 'CTRL-X CTRL-Y with a count'
+keys = 'zz3ia<C-x><C-y><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-E with the cursor in the top line'
+keys = 'zti<C-x><C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-Y with the cursor in the top line'
+keys = 'zti<C-x><C-y><C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-E with the cursor in the bottom line'
+keys = 'zbi<C-x><C-e><C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-Y with the cursor in the bottom line'
+keys = 'zbi<C-x><C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-Y, CTRL-E to the cursor and no further'
+keys = 'zbi<C-x><C-y><C-e><C-e><C-e><C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-E as far as the cursor allows'
+keys = 'zzi<C-x><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-Y as far as the cursor allows'
+keys = 'zzi<C-x><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-Y at the first line of the buffer'
+keys = 'ggi<C-x><C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-E at the first line of the buffer'
+keys = 'ggi<C-x><C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-E at the last line of the buffer'
+keys = 'Gi<C-x><C-e><C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-Y at the last line of the buffer'
+keys = 'Gi<C-x><C-y><C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-E then CTRL-N completes'
+keys = 'zzi<C-x><C-e><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-E then CTRL-X CTRL-N'
+keys = 'zzili<C-x><C-e><C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-E after a completion'
+keys = 'zzili<C-x><C-n><C-x><C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-Y after a completion'
+keys = 'zzili<C-x><C-n><C-x><C-y><C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-E in Replace mode'
+keys = 'zzR<C-x><C-e>a<Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-E with scrolloff'
+keys = 'zzi<C-x><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e><C-e>'
+options = { scrolloff = 3 }
+
+[[case]]
+name = 'CTRL-X CTRL-Y with scrolloff'
+keys = 'zzi<C-x><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y><C-y>'
+options = { scrolloff = 3 }
+
+[[case]]
+name = 'CTRL-X CTRL-E with scrolloff and the cursor at the top'
+keys = 'zti<C-x><C-e>'
+options = { scrolloff = 3 }
+
+[[case]]
+name = 'CTRL-X CTRL-Y with scrolloff and the cursor at the bottom'
+keys = 'zbi<C-x><C-y>'
+options = { scrolloff = 3 }

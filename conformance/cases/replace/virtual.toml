@@ -1,0 +1,427 @@
+# Virtual Replace mode, `gR`: what is typed takes the place of the screen
+# columns it fills, so the text after the cursor stays where it is. A tab
+# gives way until it is one column wide; `<CR>` goes on in the next line.
+
+[defaults]
+buffer = """
+one two three
+four
+	tab	bed
+a	b
+"""
+
+[[case]]
+name = 'gR overwrites'
+keys = 'gRab<Esc>'
+
+[[case]]
+name = 'gR stays in Virtual Replace mode'
+keys = 'gRab'
+
+[[case]]
+name = 'a character before a tab takes none of it'
+cursor = [3, 0]
+keys = 'gRab'
+
+[[case]]
+name = 'seven characters before a tab'
+cursor = [3, 0]
+keys = 'gRabcdefg'
+
+[[case]]
+name = 'the eighth character takes the tab'
+cursor = [3, 0]
+keys = 'gRabcdefgh'
+
+[[case]]
+name = 'the ninth character takes the character after the tab'
+cursor = [3, 0]
+keys = 'gRabcdefghi'
+
+[[case]]
+name = 'BS puts the tab back'
+cursor = [3, 0]
+keys = 'gRabcdefgh<BS>'
+
+[[case]]
+name = 'BS twice puts the tab back'
+cursor = [3, 0]
+keys = 'gRabcdefghi<BS><BS>'
+
+[[case]]
+name = 'BS puts all back before a tab'
+cursor = [3, 0]
+keys = 'gRabcdefghi<BS><BS><BS><BS><BS><BS><BS><BS><BS>'
+
+[[case]]
+name = 'a tab takes the characters it covers'
+keys = 'gR<Tab>'
+
+[[case]]
+name = 'a tab and a character'
+keys = 'gR<Tab>x'
+
+[[case]]
+name = 'BS puts back what a tab covered'
+keys = 'gR<Tab><BS>'
+
+[[case]]
+name = 'a tab in the middle of a tab stop'
+cursor = [1, 5]
+keys = 'gR<Tab>x'
+
+[[case]]
+name = 'a tab in the middle of a tab stop, BS'
+cursor = [1, 5]
+keys = 'gR<Tab>x<BS><BS>'
+
+[[case]]
+name = 'a tab that reaches past the end of the line'
+cursor = [2, 1]
+keys = 'gR<Tab>x'
+
+[[case]]
+name = 'a tab past the end of the line, BS'
+cursor = [2, 1]
+keys = 'gR<Tab>x<BS><BS>'
+
+[[case]]
+name = 'a tab takes a character and a tab'
+cursor = [4, 0]
+keys = 'gR<Tab>x'
+
+[[case]]
+name = 'a tab takes a tab'
+cursor = [4, 1]
+keys = 'gR<Tab>x'
+
+[[case]]
+name = 'a tab takes characters and the tab after them'
+buffer = "abc\tdef\tg\n"
+cursor = [1, 1]
+keys = 'gR<Tab>x'
+
+[[case]]
+name = 'a wide character takes two characters'
+keys = 'gR한'
+
+[[case]]
+name = 'two wide characters, BS'
+keys = 'gR한글<BS>'
+
+[[case]]
+name = 'a character takes a wide one and leaves a blank'
+buffer = "한글 text\n"
+keys = 'gRa'
+
+[[case]]
+name = 'two characters take a wide one'
+buffer = "한글 text\n"
+keys = 'gRab'
+
+[[case]]
+name = 'BS puts a wide character back'
+buffer = "한글 text\n"
+keys = 'gRa<BS>'
+
+[[case]]
+name = 'BS puts the second wide character back'
+buffer = "한글 text\n"
+keys = 'gRabc<BS>'
+
+[[case]]
+name = 'a wide character before a tab'
+cursor = [3, 0]
+keys = 'gR한'
+
+[[case]]
+name = 'a wide character takes a character and a tab of one column'
+buffer = "abcdefg\tx\n"
+cursor = [1, 6]
+keys = 'gR한'
+
+[[case]]
+name = 'BS puts a character and a tab back'
+buffer = "abcdefg\tx\n"
+cursor = [1, 6]
+keys = 'gR한<BS>'
+
+[[case]]
+name = 'CR takes the rest of the line and goes to the next'
+cursor = [1, 4]
+keys = 'gRa<CR>b'
+
+[[case]]
+name = 'CR, a character and Esc'
+cursor = [1, 4]
+keys = 'gRa<CR>b<Esc>'
+
+[[case]]
+name = 'BS after CR'
+cursor = [1, 4]
+keys = 'gRa<CR>b<BS>'
+
+[[case]]
+name = 'BS over CR puts the rest of the line back'
+cursor = [1, 4]
+keys = 'gRa<CR>b<BS><BS>'
+
+[[case]]
+name = 'BS over CR and on'
+cursor = [1, 4]
+keys = 'gRa<CR>b<BS><BS><BS>'
+
+[[case]]
+name = 'CR in the last line adds a line'
+cursor = [4, 0]
+keys = 'gRx<CR>y'
+
+[[case]]
+name = 'BS takes the added line back'
+cursor = [4, 0]
+keys = 'gRx<CR>y<BS><BS>'
+
+[[case]]
+name = 'CR twice'
+cursor = [1, 4]
+keys = 'gR<CR><CR>x'
+
+[[case]]
+name = 'CR with autoindent goes after the indent'
+buffer = "    one two\n    three four\nlast\n"
+cursor = [1, 8]
+keys = 'gR<CR>x'
+options = { autoindent = true }
+
+[[case]]
+name = 'BS in the indent after CR'
+buffer = "    one two\n    three four\nlast\n"
+cursor = [1, 8]
+keys = 'gR<CR>x<BS><BS><BS>'
+options = { autoindent = true, smarttab = false }
+
+[[case]]
+name = 'typing after the end of the line, BS'
+cursor = [2, 3]
+keys = 'gRabc<BS><BS>'
+
+[[case]]
+name = 'gR with a count'
+keys = '3gRab<Esc>'
+
+[[case]]
+name = 'gR with a count before a tab'
+cursor = [3, 0]
+keys = '3gRab<Esc>'
+
+[[case]]
+name = 'the dot command repeats gR'
+keys = 'gRab<Esc>jj0.'
+
+[[case]]
+name = 'BS before the start only moves'
+cursor = [1, 4]
+keys = 'gRa<BS><BS>x'
+
+[[case]]
+name = 'BS in the first column goes to the line above'
+cursor = [2, 0]
+keys = 'gR<BS>x'
+
+[[case]]
+name = 'CTRL-W puts a word back'
+cursor = [1, 4]
+keys = 'gRab cd<C-w>'
+
+[[case]]
+name = 'CTRL-U puts all back'
+cursor = [3, 0]
+keys = 'gRab cd<C-u>'
+
+[[case]]
+name = 'Del deletes the character under the cursor'
+cursor = [1, 4]
+keys = 'gRa<Del>b'
+
+[[case]]
+name = 'expandtab: Tab types blanks over the characters'
+cursor = [1, 1]
+keys = 'gR<Tab>x'
+options = { expandtab = true }
+
+[[case]]
+name = 'expandtab: BS after Tab'
+cursor = [1, 1]
+keys = 'gR<Tab>x<BS><BS>'
+options = { expandtab = true }
+
+[[case]]
+name = 'expandtab: BS puts all back'
+cursor = [1, 1]
+keys = 'gR<Tab>x<BS><BS><BS><BS><BS><BS><BS><BS>'
+options = { expandtab = true }
+
+[[case]]
+name = 'softtabstop: Tab'
+cursor = [1, 1]
+keys = 'gR<Tab>x'
+options = { softtabstop = 4 }
+
+[[case]]
+name = 'softtabstop: two Tabs become a tab'
+cursor = [1, 1]
+keys = 'gR<Tab><Tab>x'
+options = { softtabstop = 4 }
+
+[[case]]
+name = 'softtabstop: BS over the tab'
+cursor = [1, 1]
+keys = 'gR<Tab><Tab><BS>'
+options = { softtabstop = 4 }
+
+[[case]]
+name = 'CTRL-T hides what the line is shifted over'
+cursor = [1, 4]
+keys = 'gRa<C-t>b'
+
+[[case]]
+name = 'BS after CTRL-T'
+cursor = [1, 4]
+keys = 'gRa<C-t>b<BS><BS>'
+
+[[case]]
+name = 'CTRL-D shows it again'
+buffer = "\t\tone two\n"
+cursor = [1, 4]
+keys = 'gRa<C-d>b'
+
+[[case]]
+name = 'Insert twice goes back to Virtual Replace mode'
+keys = 'gRa<Insert>b<Insert>c'
+
+[[case]]
+name = 'textwidth: the break goes on in the next line'
+buffer = "aaa bbb ccc ddd eee fff\nnext\n"
+keys = 'gRxxx yyy zzz www'
+options = { textwidth = 10 }
+
+[[case]]
+name = 'textwidth: the break in a short line'
+buffer = "aaa bbb\nnext\n"
+keys = 'gRxxx yyy zzz www'
+options = { textwidth = 10 }
+
+[[case]]
+name = 'undo after CR'
+cursor = [1, 4]
+keys = 'gRa<CR>b<Esc>u'
+
+[[case]]
+name = 'gR with a count and CR'
+cursor = [1, 4]
+keys = '2gRa<CR>b<Esc>'
+
+[[case]]
+name = 'CTRL-V and a tab'
+keys = 'gR<C-v><Tab>x<Esc>'
+
+[[case]]
+name = 'a digraph, BS and a digraph'
+keys = 'gR<C-k>a:<BS><C-k>Eu<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CTRL-R types a register'
+keys = 'yiwjgR<C-r>0<Esc>'
+
+[[case]]
+name = 'CTRL-E copies from below'
+keys = 'gR<C-e><C-e><C-e><C-e><C-e><Esc>'
+
+[[case]]
+name = 'CTRL-Y copies a tab from above'
+cursor = [4, 0]
+keys = 'gR<C-y><C-y><Esc>'
+
+[[case]]
+name = 'Left starts anew: BS puts nothing back'
+cursor = [1, 4]
+keys = 'gRabc<Left><BS>x<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'the dot command repeats gR with a count'
+keys = 'gRab<Esc>jj03.'
+
+[[case]]
+name = 'CTRL-O runs one command'
+keys = 'gRab<C-o>$cd<Esc>'
+
+[[case]]
+name = 'CTRL-C leaves without the repeats'
+keys = '3gRab<C-c>'
+
+[[case]]
+name = 'gR on an empty line'
+buffer = "\nnext\n"
+keys = 'gRab<Esc>'
+
+[[case]]
+name = 'CTRL-T before anything is typed'
+keys = 'gR<C-t>x<Esc>'
+
+[[case]]
+name = 'CTRL-T twice, BS twice'
+cursor = [1, 4]
+keys = 'gR<C-t><C-t><BS><BS>'
+
+[[case]]
+name = 'BS after CTRL-D'
+buffer = "\t\tone two\n"
+cursor = [1, 4]
+keys = 'gRa<C-d>b<BS><BS><BS>'
+
+[[case]]
+name = 'BS after Insert switched twice'
+keys = 'gRab<Insert>cd<Insert>ef<BS><BS><BS><BS><BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CR with autoindent types the indent over the next line'
+buffer = "    one two\nthree four\nlast\n"
+cursor = [1, 8]
+keys = 'gR<CR>x'
+options = { autoindent = true }
+
+[[case]]
+name = 'CR, BS and a character'
+cursor = [1, 4]
+keys = 'gR<CR><BS>x'
+
+[[case]]
+name = 'textwidth: BS over the break'
+buffer = "aaa bbb ccc ddd eee fff\nnext\n"
+keys = 'gRxxx yyy zzz<BS><BS><BS><BS>'
+options = { textwidth = 10 }
+
+[[case]]
+name = 'textwidth: BS over the break and on'
+buffer = "aaa bbb ccc ddd eee fff\nnext\n"
+keys = 'gRxxx yyy zzz<BS><BS><BS><BS><BS>'
+options = { textwidth = 10 }
+
+[[case]]
+name = 'textwidth: the break in the last line adds a line'
+buffer = "aaa bbb ccc ddd eee fff\n"
+keys = 'gRxxx yyy zzz www<Esc>'
+options = { textwidth = 10 }
+
+[[case]]
+name = 'textwidth with autoindent'
+buffer = "  aaa bbb ccc ddd eee fff\nnext line here\n"
+cursor = [1, 2]
+keys = 'gRxxx yyy zzz<Esc>'
+options = { textwidth = 10, autoindent = true }

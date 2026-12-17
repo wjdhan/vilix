@@ -1,0 +1,89 @@
+# `iw aw iW aW`, `is as` and `ip ap` selected anew in Visual mode, where the
+# first run left gaps (ticket 68): on an empty line, with a count the buffer
+# cannot satisfy, on the first line of a paragraph, and the mark `'` after a
+# sentence object. The cases end in `<Esc>` so that the marks `<` and `>`
+# show both ends of the region; a failed object leaves `>` on the stop after
+# the last character of a line.
+
+
+[defaults]
+buffer = """
+one two  three, four.five
+  six seven 
+
+eight nine
+  
+end
+"""
+
+[[product]]
+name = '{mode}{object} on an empty line'
+keys = '{mode}{object}<Esc>'
+cursor = [3, 0]
+axes = [
+  [{ mode = 'v' }, { mode = 'V' }],
+  [{ object = 'iw' }, { object = 'aw' }, { object = 'iW' }, { object = 'aW' }, { object = '2iw' }, { object = '2aw' }, { object = '3iw' }, { object = '3aw' }],
+]
+
+[[product]]
+name = '{mode}{object} near the end of the buffer'
+keys = '{mode}{object}<Esc>'
+cursor = [4, 7]
+axes = [
+  [{ mode = 'v' }, { mode = 'V' }],
+  [{ object = 'aw' }, { object = '2aw' }, { object = '3aw' }, { object = '4aw' }, { object = '2iw' }, { object = '3iw' }, { object = '4iw' }, { object = '9aW' }],
+]
+
+[[product]]
+name = '{mode}{object} on the last word of the buffer'
+keys = '{mode}{object}<Esc>'
+cursor = [6, 1]
+axes = [
+  [{ mode = 'v' }, { mode = 'V' }],
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '2aw' }, { object = '3aw' }],
+]
+
+[[product]]
+name = 'v{object} on the blanks that end a line'
+keys = 'v{object}<Esc>'
+cursor = [2, 11]
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '2aw' }, { object = '3iw' }, { object = '3aw' }],
+]
+
+[[product]]
+name = 'v{object} on a line of blanks'
+keys = 'v{object}<Esc>'
+cursor = [5, 1]
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '2aw' }, { object = '3iw' }],
+]
+
+[[product]]
+name = '{mode}{object} on the empty line that ends {buffer}'
+keys = 'G{mode}{object}<Esc>'
+axes = [
+  [{ buffer = 'the buffer' }],
+  [{ mode = 'v' }, { mode = 'V' }],
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '3iw' }, { object = '2aw' }],
+]
+buffer = "ab cd\n\n\n"
+
+[[product]]
+name = '{mode}{object} on blanks that end the buffer'
+keys = '{mode}{object}<Esc>'
+buffer = "ab  \n"
+cursor = [1, 3]
+axes = [
+  [{ mode = 'v' }, { mode = 'V' }],
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '2aw' }],
+]
+
+[[product]]
+name = '{keys}: an Operator after an object the buffer cannot satisfy'
+keys = '{keys}'
+cursor = [4, 7]
+axes = [
+  [{ keys = 'v3awy' }, { keys = 'v4iwd' }, { keys = 'V3awy' }, { keys = 'V4awd' }, { keys = 'v3awawy' }, { keys = 'V9iwiwy' }],
+]
+

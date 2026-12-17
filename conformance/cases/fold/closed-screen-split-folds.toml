@@ -1,0 +1,313 @@
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = ':3split<CR>4G'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>4G'
+
+[[case]]
+name = ':3split<CR>jjj'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>jjj'
+
+[[case]]
+name = ':sp|sp<CR>Gkkk<C-w>wGkkk'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>:split<CR>Gkkk<C-w>wGkkk'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':3split<CR>4G nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>4G'
+
+[[case]]
+name = ':3split<CR>jjj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>jjj'
+
+[[case]]
+name = ':sp|sp<CR>jjj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>jjj'
+
+[[case]]
+name = ':sp|sp<CR><C-w>wjjj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR><C-w>wjjj'
+
+[[case]]
+name = ':split<CR>:split<CR>jjj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>jjj'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>wjjj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR><C-w>wjjj'
+
+[[case]]
+name = ':split<CR>3Gdd<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>3Gdd<C-w>w'
+
+[[case]]
+name = '<C-w>s3Gdd<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s3Gdd<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gdd<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>3Gdd<C-w>w'
+
+[[case]]
+name = '<C-w>v3Gdd<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>v3Gdd<C-w>w'
+
+[[case]]
+name = ':3split<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>'
+
+[[case]]
+name = ':3split<CR>4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>4G'
+
+[[case]]
+name = ':3split<CR>zE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>zE'
+
+[[case]]
+name = ':3split<CR>:1,2fold<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>:1,2fold<CR>'
+
+[[case]]
+name = ':3split<CR>3Gdd<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>3Gdd<C-w>w'
+
+[[case]]
+name = ':3split<CR>zR cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>zR'
+
+[[case]]
+name = ':3split<CR>jjj cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>jjj'
+
+[[case]]
+name = ':3split<CR>gt cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>gt'
+
+[[case]]
+name = ':3split<CR>gtzE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>gtzE'
+
+[[case]]
+name = ':3split<CR>gtzEgt cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>gtzEgt'
+
+[[case]]
+name = ':sp|sp<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>'
+
+[[case]]
+name = ':sp|sp<CR>4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>4G'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>3Gzo'
+
+[[case]]
+name = ':sp|sp<CR>zE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>zE'
+
+[[case]]
+name = ':sp|sp<CR>:1,2fold<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>:1,2fold<CR>'
+
+[[case]]
+name = ':sp|sp<CR>3Gdd<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>3Gdd<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gdd cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>3Gdd'
+
+[[case]]
+name = ':sp|sp<CR>zR cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>zR'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>jjj cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>jjj'
+
+[[case]]
+name = ':sp|sp<CR><C-w>wjjj cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR><C-w>wjjj'
+
+[[case]]
+name = ':sp|sp<CR>Gkkk<C-w>wGkkk cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':sp|sp<CR>gt cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>gt'
+
+[[case]]
+name = ':sp|sp<CR>gtzE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>gtzE'
+
+[[case]]
+name = ':sp|sp<CR>gtzEgt cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>gtzEgt'
+
+[[case]]
+name = ':split<CR>:split<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR>4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>4G'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR>:split<CR>zE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>zE'
+
+[[case]]
+name = ':split<CR>:split<CR>:1,2fold<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>:1,2fold<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gdd<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>3Gdd<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gdd cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>:split<CR>zR cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>zR'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>jjj cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>jjj'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>wjjj cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR><C-w>wjjj'
+
+[[case]]
+name = ':split<CR>:split<CR>Gkkk<C-w>wGkkk cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>:split<CR>gt cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>gt'
+
+[[case]]
+name = ':split<CR>:split<CR>gtzE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>gtzE'
+
+[[case]]
+name = ':split<CR>:split<CR>gtzEgt cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>gtzEgt'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gdd<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>v3Gdd<C-w>w'
+
+[[case]]
+name = ':split<CR>3Gdd<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>3Gdd<C-w>w'
+
+[[case]]
+name = '<C-w>s3Gdd<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s3Gdd<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gdd<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>3Gdd<C-w>w'
+
+[[case]]
+name = '<C-w>v3Gdd<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>v3Gdd<C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gdd<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>3Gdd<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gdd<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>3Gdd<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gdd<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>3Gdd<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gdd<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>v3Gdd<C-w>w'
+
+[[case]]
+name = ':split<CR>3Gdd<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>3Gdd<C-w>w'
+
+[[case]]
+name = '<C-w>s3Gdd<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s3Gdd<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gdd<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>3Gdd<C-w>w'
+
+[[case]]
+name = '<C-w>v3Gdd<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>v3Gdd<C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gdd<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>3Gdd<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gdd<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>3Gdd<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>Gkkk<C-w>wGkkk open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gdd<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>3Gdd<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>Gkkk<C-w>wGkkk open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gdd<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>v3Gdd<C-w>w'

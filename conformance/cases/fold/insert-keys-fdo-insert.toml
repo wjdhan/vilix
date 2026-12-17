@@ -1,0 +1,6027 @@
+# The keys of Insert and Replace mode that move the cursor, at closed folds, with
+# `foldopen=insert`: `<Up>` comes into a closed fold at its last line, `<Down>` at
+# its first, and both leave the fold the cursor is in as one line
+# (ticket 88, item 4). Each case makes closed folds of the lines 3 to 5 and 7 to 8 first.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+options = { foldopen = "insert" }
+
+[[case]]
+name = '2Gi<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up>X<Esc>'
+
+[[case]]
+name = '2Gi<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><Esc>'
+
+[[case]]
+name = '2Gi<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up>'
+
+[[case]]
+name = '2Gi<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Down>X<Esc>'
+
+[[case]]
+name = '2Gi<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Down><Esc>'
+
+[[case]]
+name = '2Gi<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Down>'
+
+[[case]]
+name = '2Gi<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><Up>X<Esc>'
+
+[[case]]
+name = '2Gi<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><Up><Esc>'
+
+[[case]]
+name = '2Gi<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><Up>'
+
+[[case]]
+name = '2Gi<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Down><Down>X<Esc>'
+
+[[case]]
+name = '2Gi<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Down><Down><Esc>'
+
+[[case]]
+name = '2Gi<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Down><Down>'
+
+[[case]]
+name = '2Gi<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<C-g>kX<Esc>'
+
+[[case]]
+name = '2Gi<C-g>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<C-g>k'
+
+[[case]]
+name = '2Gi<C-g>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<C-g>j<Esc>'
+
+[[case]]
+name = '2Gi<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><Down>X<Esc>'
+
+[[case]]
+name = '2Gi<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><Down><Esc>'
+
+[[case]]
+name = '2Gi<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><Down>'
+
+[[case]]
+name = '2Gi<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Down><Up>X<Esc>'
+
+[[case]]
+name = '2Gi<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Down><Up><Esc>'
+
+[[case]]
+name = '2Gi<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Down><Up>'
+
+[[case]]
+name = '2Gi<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<C-o>kX<Esc>'
+
+[[case]]
+name = '2Gi<C-o>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<C-o>k'
+
+[[case]]
+name = '2Gi<C-o>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<C-o>j<Esc>'
+
+[[case]]
+name = '2Gi<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Left>X<Esc>'
+
+[[case]]
+name = '2Gi<Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Left>'
+
+[[case]]
+name = '2Gi<Right><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Right><Esc>'
+
+[[case]]
+name = '2Gi<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Home>X<Esc>'
+
+[[case]]
+name = '2Gi<Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Home>'
+
+[[case]]
+name = '2Gi<End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<End><Esc>'
+
+[[case]]
+name = '2Gi<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<PageUp>X<Esc>'
+
+[[case]]
+name = '2Gi<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<PageUp><Esc>'
+
+[[case]]
+name = '2Gi<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<PageUp>'
+
+[[case]]
+name = '2Gi<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<PageDown>X<Esc>'
+
+[[case]]
+name = '2Gi<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<PageDown><Esc>'
+
+[[case]]
+name = '2Gi<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<PageDown>'
+
+[[case]]
+name = '2Gi<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<S-Up>X<Esc>'
+
+[[case]]
+name = '2Gi<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<S-Up><Esc>'
+
+[[case]]
+name = '2Gi<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<S-Up>'
+
+[[case]]
+name = '2Gi<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<S-Down>X<Esc>'
+
+[[case]]
+name = '2Gi<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<S-Down><Esc>'
+
+[[case]]
+name = '2Gi<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<S-Down>'
+
+[[case]]
+name = '2Gi<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<C-Home>X<Esc>'
+
+[[case]]
+name = '2Gi<C-Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<C-Home>'
+
+[[case]]
+name = '2Gi<C-End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<C-End><Esc>'
+
+[[case]]
+name = '2Gi<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><Left>X<Esc>'
+
+[[case]]
+name = '2Gi<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><Left><Esc>'
+
+[[case]]
+name = '2Gi<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><Left>'
+
+[[case]]
+name = '2Gi<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><End>X<Esc>'
+
+[[case]]
+name = '2Gi<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><End><Esc>'
+
+[[case]]
+name = '2Gi<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><End>'
+
+[[case]]
+name = '2Gi<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '2Gi<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><Up><Up><Esc>'
+
+[[case]]
+name = '2Gi<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gi<Up><Up><Up>'
+
+[[case]]
+name = '2GA<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up>X<Esc>'
+
+[[case]]
+name = '2GA<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><Esc>'
+
+[[case]]
+name = '2GA<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up>'
+
+[[case]]
+name = '2GA<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Down>X<Esc>'
+
+[[case]]
+name = '2GA<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Down><Esc>'
+
+[[case]]
+name = '2GA<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Down>'
+
+[[case]]
+name = '2GA<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><Up>X<Esc>'
+
+[[case]]
+name = '2GA<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><Up><Esc>'
+
+[[case]]
+name = '2GA<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><Up>'
+
+[[case]]
+name = '2GA<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Down><Down>X<Esc>'
+
+[[case]]
+name = '2GA<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Down><Down><Esc>'
+
+[[case]]
+name = '2GA<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Down><Down>'
+
+[[case]]
+name = '2GA<C-g>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<C-g>k<Esc>'
+
+[[case]]
+name = '2GA<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<C-g>jX<Esc>'
+
+[[case]]
+name = '2GA<C-g>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<C-g>j'
+
+[[case]]
+name = '2GA<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><Down>X<Esc>'
+
+[[case]]
+name = '2GA<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><Down><Esc>'
+
+[[case]]
+name = '2GA<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><Down>'
+
+[[case]]
+name = '2GA<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Down><Up>X<Esc>'
+
+[[case]]
+name = '2GA<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Down><Up><Esc>'
+
+[[case]]
+name = '2GA<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Down><Up>'
+
+[[case]]
+name = '2GA<C-o>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<C-o>k<Esc>'
+
+[[case]]
+name = '2GA<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<C-o>jX<Esc>'
+
+[[case]]
+name = '2GA<C-o>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<C-o>j'
+
+[[case]]
+name = '2GA<Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Left><Esc>'
+
+[[case]]
+name = '2GA<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Right>X<Esc>'
+
+[[case]]
+name = '2GA<Right> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Right>'
+
+[[case]]
+name = '2GA<Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Home><Esc>'
+
+[[case]]
+name = '2GA<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<End>X<Esc>'
+
+[[case]]
+name = '2GA<End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<End>'
+
+[[case]]
+name = '2GA<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<PageUp>X<Esc>'
+
+[[case]]
+name = '2GA<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<PageUp><Esc>'
+
+[[case]]
+name = '2GA<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<PageUp>'
+
+[[case]]
+name = '2GA<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<PageDown>X<Esc>'
+
+[[case]]
+name = '2GA<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<PageDown><Esc>'
+
+[[case]]
+name = '2GA<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<PageDown>'
+
+[[case]]
+name = '2GA<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<S-Up>X<Esc>'
+
+[[case]]
+name = '2GA<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<S-Up><Esc>'
+
+[[case]]
+name = '2GA<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<S-Up>'
+
+[[case]]
+name = '2GA<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<S-Down>X<Esc>'
+
+[[case]]
+name = '2GA<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<S-Down><Esc>'
+
+[[case]]
+name = '2GA<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<S-Down>'
+
+[[case]]
+name = '2GA<C-Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<C-Home><Esc>'
+
+[[case]]
+name = '2GA<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<C-End>X<Esc>'
+
+[[case]]
+name = '2GA<C-End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<C-End>'
+
+[[case]]
+name = '2GA<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><Left>X<Esc>'
+
+[[case]]
+name = '2GA<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><Left><Esc>'
+
+[[case]]
+name = '2GA<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><Left>'
+
+[[case]]
+name = '2GA<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><End>X<Esc>'
+
+[[case]]
+name = '2GA<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><End><Esc>'
+
+[[case]]
+name = '2GA<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><End>'
+
+[[case]]
+name = '2GA<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '2GA<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><Up><Up><Esc>'
+
+[[case]]
+name = '2GA<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Up><Up><Up>'
+
+[[case]]
+name = '2Ga<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Up>X<Esc>'
+
+[[case]]
+name = '2Ga<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Up><Esc>'
+
+[[case]]
+name = '2Ga<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Down>X<Esc>'
+
+[[case]]
+name = '2Ga<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Down><Esc>'
+
+[[case]]
+name = '2Ga<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Up><Up>X<Esc>'
+
+[[case]]
+name = '2Ga<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Up><Up><Esc>'
+
+[[case]]
+name = '2Ga<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Down><Down>X<Esc>'
+
+[[case]]
+name = '2Ga<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Down><Down><Esc>'
+
+[[case]]
+name = '2Ga<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<C-g>kX<Esc>'
+
+[[case]]
+name = '2Ga<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<C-g>jX<Esc>'
+
+[[case]]
+name = '2Ga<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Up><Down>X<Esc>'
+
+[[case]]
+name = '2Ga<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Up><Down><Esc>'
+
+[[case]]
+name = '2Ga<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Down><Up>X<Esc>'
+
+[[case]]
+name = '2Ga<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Down><Up><Esc>'
+
+[[case]]
+name = '2Ga<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<C-o>kX<Esc>'
+
+[[case]]
+name = '2Ga<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<C-o>jX<Esc>'
+
+[[case]]
+name = '2Ga<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Left>X<Esc>'
+
+[[case]]
+name = '2Ga<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Right>X<Esc>'
+
+[[case]]
+name = '2Ga<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Home>X<Esc>'
+
+[[case]]
+name = '2Ga<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<End>X<Esc>'
+
+[[case]]
+name = '2Ga<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<PageUp>X<Esc>'
+
+[[case]]
+name = '2Ga<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<PageUp><Esc>'
+
+[[case]]
+name = '2Ga<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<PageDown>X<Esc>'
+
+[[case]]
+name = '2Ga<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<PageDown><Esc>'
+
+[[case]]
+name = '2Ga<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<S-Up>X<Esc>'
+
+[[case]]
+name = '2Ga<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<S-Up><Esc>'
+
+[[case]]
+name = '2Ga<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<S-Down>X<Esc>'
+
+[[case]]
+name = '2Ga<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<S-Down><Esc>'
+
+[[case]]
+name = '2Ga<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<C-Home>X<Esc>'
+
+[[case]]
+name = '2Ga<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<C-End>X<Esc>'
+
+[[case]]
+name = '2Ga<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Up><Left>X<Esc>'
+
+[[case]]
+name = '2Ga<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Up><Left><Esc>'
+
+[[case]]
+name = '2Ga<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Up><End>X<Esc>'
+
+[[case]]
+name = '2Ga<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Up><End><Esc>'
+
+[[case]]
+name = '2Ga<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '2Ga<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ga<Up><Up><Up><Esc>'
+
+[[case]]
+name = '2GR<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Up>X<Esc>'
+
+[[case]]
+name = '2GR<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Up><Esc>'
+
+[[case]]
+name = '2GR<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Down>X<Esc>'
+
+[[case]]
+name = '2GR<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Down><Esc>'
+
+[[case]]
+name = '2GR<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Up><Up>X<Esc>'
+
+[[case]]
+name = '2GR<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Up><Up><Esc>'
+
+[[case]]
+name = '2GR<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Down><Down>X<Esc>'
+
+[[case]]
+name = '2GR<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Down><Down><Esc>'
+
+[[case]]
+name = '2GR<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<C-g>kX<Esc>'
+
+[[case]]
+name = '2GR<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<C-g>jX<Esc>'
+
+[[case]]
+name = '2GR<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Up><Down>X<Esc>'
+
+[[case]]
+name = '2GR<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Up><Down><Esc>'
+
+[[case]]
+name = '2GR<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Down><Up>X<Esc>'
+
+[[case]]
+name = '2GR<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Down><Up><Esc>'
+
+[[case]]
+name = '2GR<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<C-o>kX<Esc>'
+
+[[case]]
+name = '2GR<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<C-o>jX<Esc>'
+
+[[case]]
+name = '2GR<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Left>X<Esc>'
+
+[[case]]
+name = '2GR<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Right>X<Esc>'
+
+[[case]]
+name = '2GR<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Home>X<Esc>'
+
+[[case]]
+name = '2GR<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<End>X<Esc>'
+
+[[case]]
+name = '2GR<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<PageUp>X<Esc>'
+
+[[case]]
+name = '2GR<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<PageUp><Esc>'
+
+[[case]]
+name = '2GR<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<PageDown>X<Esc>'
+
+[[case]]
+name = '2GR<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<PageDown><Esc>'
+
+[[case]]
+name = '2GR<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<S-Up>X<Esc>'
+
+[[case]]
+name = '2GR<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<S-Up><Esc>'
+
+[[case]]
+name = '2GR<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<S-Down>X<Esc>'
+
+[[case]]
+name = '2GR<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<S-Down><Esc>'
+
+[[case]]
+name = '2GR<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<C-Home>X<Esc>'
+
+[[case]]
+name = '2GR<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<C-End>X<Esc>'
+
+[[case]]
+name = '2GR<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Up><Left>X<Esc>'
+
+[[case]]
+name = '2GR<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Up><Left><Esc>'
+
+[[case]]
+name = '2GR<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Up><End>X<Esc>'
+
+[[case]]
+name = '2GR<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Up><End><Esc>'
+
+[[case]]
+name = '2GR<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '2GR<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GR<Up><Up><Up><Esc>'
+
+[[case]]
+name = '2GI<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Up>X<Esc>'
+
+[[case]]
+name = '2GI<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Up><Esc>'
+
+[[case]]
+name = '2GI<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Down>X<Esc>'
+
+[[case]]
+name = '2GI<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Down><Esc>'
+
+[[case]]
+name = '2GI<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Up><Up>X<Esc>'
+
+[[case]]
+name = '2GI<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Up><Up><Esc>'
+
+[[case]]
+name = '2GI<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Down><Down>X<Esc>'
+
+[[case]]
+name = '2GI<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Down><Down><Esc>'
+
+[[case]]
+name = '2GI<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<C-g>kX<Esc>'
+
+[[case]]
+name = '2GI<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<C-g>jX<Esc>'
+
+[[case]]
+name = '2GI<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Up><Down>X<Esc>'
+
+[[case]]
+name = '2GI<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Up><Down><Esc>'
+
+[[case]]
+name = '2GI<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Down><Up>X<Esc>'
+
+[[case]]
+name = '2GI<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Down><Up><Esc>'
+
+[[case]]
+name = '2GI<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<C-o>kX<Esc>'
+
+[[case]]
+name = '2GI<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<C-o>jX<Esc>'
+
+[[case]]
+name = '2GI<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Left>X<Esc>'
+
+[[case]]
+name = '2GI<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Right>X<Esc>'
+
+[[case]]
+name = '2GI<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Home>X<Esc>'
+
+[[case]]
+name = '2GI<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<End>X<Esc>'
+
+[[case]]
+name = '2GI<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<PageUp>X<Esc>'
+
+[[case]]
+name = '2GI<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<PageUp><Esc>'
+
+[[case]]
+name = '2GI<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<PageDown>X<Esc>'
+
+[[case]]
+name = '2GI<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<PageDown><Esc>'
+
+[[case]]
+name = '2GI<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<S-Up>X<Esc>'
+
+[[case]]
+name = '2GI<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<S-Up><Esc>'
+
+[[case]]
+name = '2GI<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<S-Down>X<Esc>'
+
+[[case]]
+name = '2GI<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<S-Down><Esc>'
+
+[[case]]
+name = '2GI<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<C-Home>X<Esc>'
+
+[[case]]
+name = '2GI<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<C-End>X<Esc>'
+
+[[case]]
+name = '2GI<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Up><Left>X<Esc>'
+
+[[case]]
+name = '2GI<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Up><Left><Esc>'
+
+[[case]]
+name = '2GI<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Up><End>X<Esc>'
+
+[[case]]
+name = '2GI<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Up><End><Esc>'
+
+[[case]]
+name = '2GI<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '2GI<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>2GI<Up><Up><Up><Esc>'
+
+[[case]]
+name = '6Gi<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up>X<Esc>'
+
+[[case]]
+name = '6Gi<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><Esc>'
+
+[[case]]
+name = '6Gi<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up>'
+
+[[case]]
+name = '6Gi<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Down>X<Esc>'
+
+[[case]]
+name = '6Gi<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Down><Esc>'
+
+[[case]]
+name = '6Gi<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Down>'
+
+[[case]]
+name = '6Gi<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><Up>X<Esc>'
+
+[[case]]
+name = '6Gi<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><Up><Esc>'
+
+[[case]]
+name = '6Gi<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><Up>'
+
+[[case]]
+name = '6Gi<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Down><Down>X<Esc>'
+
+[[case]]
+name = '6Gi<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Down><Down><Esc>'
+
+[[case]]
+name = '6Gi<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Down><Down>'
+
+[[case]]
+name = '6Gi<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<C-g>kX<Esc>'
+
+[[case]]
+name = '6Gi<C-g>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<C-g>k'
+
+[[case]]
+name = '6Gi<C-g>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<C-g>j<Esc>'
+
+[[case]]
+name = '6Gi<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><Down>X<Esc>'
+
+[[case]]
+name = '6Gi<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><Down><Esc>'
+
+[[case]]
+name = '6Gi<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><Down>'
+
+[[case]]
+name = '6Gi<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Down><Up>X<Esc>'
+
+[[case]]
+name = '6Gi<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Down><Up><Esc>'
+
+[[case]]
+name = '6Gi<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Down><Up>'
+
+[[case]]
+name = '6Gi<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<C-o>kX<Esc>'
+
+[[case]]
+name = '6Gi<C-o>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<C-o>k'
+
+[[case]]
+name = '6Gi<C-o>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<C-o>j<Esc>'
+
+[[case]]
+name = '6Gi<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Left>X<Esc>'
+
+[[case]]
+name = '6Gi<Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Left>'
+
+[[case]]
+name = '6Gi<Right><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Right><Esc>'
+
+[[case]]
+name = '6Gi<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Home>X<Esc>'
+
+[[case]]
+name = '6Gi<Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Home>'
+
+[[case]]
+name = '6Gi<End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<End><Esc>'
+
+[[case]]
+name = '6Gi<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<PageUp>X<Esc>'
+
+[[case]]
+name = '6Gi<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<PageUp><Esc>'
+
+[[case]]
+name = '6Gi<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<PageUp>'
+
+[[case]]
+name = '6Gi<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<PageDown>X<Esc>'
+
+[[case]]
+name = '6Gi<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<PageDown><Esc>'
+
+[[case]]
+name = '6Gi<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<PageDown>'
+
+[[case]]
+name = '6Gi<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<S-Up>X<Esc>'
+
+[[case]]
+name = '6Gi<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<S-Up><Esc>'
+
+[[case]]
+name = '6Gi<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<S-Up>'
+
+[[case]]
+name = '6Gi<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<S-Down>X<Esc>'
+
+[[case]]
+name = '6Gi<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<S-Down><Esc>'
+
+[[case]]
+name = '6Gi<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<S-Down>'
+
+[[case]]
+name = '6Gi<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<C-Home>X<Esc>'
+
+[[case]]
+name = '6Gi<C-Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<C-Home>'
+
+[[case]]
+name = '6Gi<C-End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<C-End><Esc>'
+
+[[case]]
+name = '6Gi<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><Left>X<Esc>'
+
+[[case]]
+name = '6Gi<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><Left><Esc>'
+
+[[case]]
+name = '6Gi<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><Left>'
+
+[[case]]
+name = '6Gi<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><End>X<Esc>'
+
+[[case]]
+name = '6Gi<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><End><Esc>'
+
+[[case]]
+name = '6Gi<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><End>'
+
+[[case]]
+name = '6Gi<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '6Gi<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><Up><Up><Esc>'
+
+[[case]]
+name = '6Gi<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gi<Up><Up><Up>'
+
+[[case]]
+name = '6GA<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up>X<Esc>'
+
+[[case]]
+name = '6GA<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><Esc>'
+
+[[case]]
+name = '6GA<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up>'
+
+[[case]]
+name = '6GA<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Down>X<Esc>'
+
+[[case]]
+name = '6GA<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Down><Esc>'
+
+[[case]]
+name = '6GA<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Down>'
+
+[[case]]
+name = '6GA<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><Up>X<Esc>'
+
+[[case]]
+name = '6GA<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><Up><Esc>'
+
+[[case]]
+name = '6GA<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><Up>'
+
+[[case]]
+name = '6GA<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Down><Down>X<Esc>'
+
+[[case]]
+name = '6GA<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Down><Down><Esc>'
+
+[[case]]
+name = '6GA<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Down><Down>'
+
+[[case]]
+name = '6GA<C-g>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<C-g>k<Esc>'
+
+[[case]]
+name = '6GA<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<C-g>jX<Esc>'
+
+[[case]]
+name = '6GA<C-g>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<C-g>j'
+
+[[case]]
+name = '6GA<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><Down>X<Esc>'
+
+[[case]]
+name = '6GA<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><Down><Esc>'
+
+[[case]]
+name = '6GA<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><Down>'
+
+[[case]]
+name = '6GA<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Down><Up>X<Esc>'
+
+[[case]]
+name = '6GA<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Down><Up><Esc>'
+
+[[case]]
+name = '6GA<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Down><Up>'
+
+[[case]]
+name = '6GA<C-o>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<C-o>k<Esc>'
+
+[[case]]
+name = '6GA<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<C-o>jX<Esc>'
+
+[[case]]
+name = '6GA<C-o>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<C-o>j'
+
+[[case]]
+name = '6GA<Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Left><Esc>'
+
+[[case]]
+name = '6GA<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Right>X<Esc>'
+
+[[case]]
+name = '6GA<Right> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Right>'
+
+[[case]]
+name = '6GA<Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Home><Esc>'
+
+[[case]]
+name = '6GA<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<End>X<Esc>'
+
+[[case]]
+name = '6GA<End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<End>'
+
+[[case]]
+name = '6GA<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<PageUp>X<Esc>'
+
+[[case]]
+name = '6GA<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<PageUp><Esc>'
+
+[[case]]
+name = '6GA<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<PageUp>'
+
+[[case]]
+name = '6GA<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<PageDown>X<Esc>'
+
+[[case]]
+name = '6GA<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<PageDown><Esc>'
+
+[[case]]
+name = '6GA<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<PageDown>'
+
+[[case]]
+name = '6GA<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<S-Up>X<Esc>'
+
+[[case]]
+name = '6GA<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<S-Up><Esc>'
+
+[[case]]
+name = '6GA<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<S-Up>'
+
+[[case]]
+name = '6GA<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<S-Down>X<Esc>'
+
+[[case]]
+name = '6GA<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<S-Down><Esc>'
+
+[[case]]
+name = '6GA<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<S-Down>'
+
+[[case]]
+name = '6GA<C-Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<C-Home><Esc>'
+
+[[case]]
+name = '6GA<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<C-End>X<Esc>'
+
+[[case]]
+name = '6GA<C-End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<C-End>'
+
+[[case]]
+name = '6GA<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><Left>X<Esc>'
+
+[[case]]
+name = '6GA<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><Left><Esc>'
+
+[[case]]
+name = '6GA<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><Left>'
+
+[[case]]
+name = '6GA<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><End>X<Esc>'
+
+[[case]]
+name = '6GA<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><End><Esc>'
+
+[[case]]
+name = '6GA<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><End>'
+
+[[case]]
+name = '6GA<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '6GA<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><Up><Up><Esc>'
+
+[[case]]
+name = '6GA<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up><Up><Up>'
+
+[[case]]
+name = '6Ga<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Up>X<Esc>'
+
+[[case]]
+name = '6Ga<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Up><Esc>'
+
+[[case]]
+name = '6Ga<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Down>X<Esc>'
+
+[[case]]
+name = '6Ga<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Down><Esc>'
+
+[[case]]
+name = '6Ga<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Up><Up>X<Esc>'
+
+[[case]]
+name = '6Ga<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Up><Up><Esc>'
+
+[[case]]
+name = '6Ga<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Down><Down>X<Esc>'
+
+[[case]]
+name = '6Ga<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Down><Down><Esc>'
+
+[[case]]
+name = '6Ga<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<C-g>kX<Esc>'
+
+[[case]]
+name = '6Ga<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<C-g>jX<Esc>'
+
+[[case]]
+name = '6Ga<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Up><Down>X<Esc>'
+
+[[case]]
+name = '6Ga<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Up><Down><Esc>'
+
+[[case]]
+name = '6Ga<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Down><Up>X<Esc>'
+
+[[case]]
+name = '6Ga<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Down><Up><Esc>'
+
+[[case]]
+name = '6Ga<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<C-o>kX<Esc>'
+
+[[case]]
+name = '6Ga<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<C-o>jX<Esc>'
+
+[[case]]
+name = '6Ga<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Left>X<Esc>'
+
+[[case]]
+name = '6Ga<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Right>X<Esc>'
+
+[[case]]
+name = '6Ga<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Home>X<Esc>'
+
+[[case]]
+name = '6Ga<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<End>X<Esc>'
+
+[[case]]
+name = '6Ga<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<PageUp>X<Esc>'
+
+[[case]]
+name = '6Ga<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<PageUp><Esc>'
+
+[[case]]
+name = '6Ga<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<PageDown>X<Esc>'
+
+[[case]]
+name = '6Ga<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<PageDown><Esc>'
+
+[[case]]
+name = '6Ga<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<S-Up>X<Esc>'
+
+[[case]]
+name = '6Ga<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<S-Up><Esc>'
+
+[[case]]
+name = '6Ga<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<S-Down>X<Esc>'
+
+[[case]]
+name = '6Ga<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<S-Down><Esc>'
+
+[[case]]
+name = '6Ga<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<C-Home>X<Esc>'
+
+[[case]]
+name = '6Ga<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<C-End>X<Esc>'
+
+[[case]]
+name = '6Ga<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Up><Left>X<Esc>'
+
+[[case]]
+name = '6Ga<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Up><Left><Esc>'
+
+[[case]]
+name = '6Ga<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Up><End>X<Esc>'
+
+[[case]]
+name = '6Ga<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Up><End><Esc>'
+
+[[case]]
+name = '6Ga<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '6Ga<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6Ga<Up><Up><Up><Esc>'
+
+[[case]]
+name = '6GR<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Up>X<Esc>'
+
+[[case]]
+name = '6GR<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Up><Esc>'
+
+[[case]]
+name = '6GR<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Down>X<Esc>'
+
+[[case]]
+name = '6GR<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Down><Esc>'
+
+[[case]]
+name = '6GR<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Up><Up>X<Esc>'
+
+[[case]]
+name = '6GR<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Up><Up><Esc>'
+
+[[case]]
+name = '6GR<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Down><Down>X<Esc>'
+
+[[case]]
+name = '6GR<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Down><Down><Esc>'
+
+[[case]]
+name = '6GR<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<C-g>kX<Esc>'
+
+[[case]]
+name = '6GR<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<C-g>jX<Esc>'
+
+[[case]]
+name = '6GR<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Up><Down>X<Esc>'
+
+[[case]]
+name = '6GR<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Up><Down><Esc>'
+
+[[case]]
+name = '6GR<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Down><Up>X<Esc>'
+
+[[case]]
+name = '6GR<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Down><Up><Esc>'
+
+[[case]]
+name = '6GR<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<C-o>kX<Esc>'
+
+[[case]]
+name = '6GR<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<C-o>jX<Esc>'
+
+[[case]]
+name = '6GR<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Left>X<Esc>'
+
+[[case]]
+name = '6GR<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Right>X<Esc>'
+
+[[case]]
+name = '6GR<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Home>X<Esc>'
+
+[[case]]
+name = '6GR<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<End>X<Esc>'
+
+[[case]]
+name = '6GR<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<PageUp>X<Esc>'
+
+[[case]]
+name = '6GR<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<PageUp><Esc>'
+
+[[case]]
+name = '6GR<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<PageDown>X<Esc>'
+
+[[case]]
+name = '6GR<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<PageDown><Esc>'
+
+[[case]]
+name = '6GR<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<S-Up>X<Esc>'
+
+[[case]]
+name = '6GR<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<S-Up><Esc>'
+
+[[case]]
+name = '6GR<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<S-Down>X<Esc>'
+
+[[case]]
+name = '6GR<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<S-Down><Esc>'
+
+[[case]]
+name = '6GR<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<C-Home>X<Esc>'
+
+[[case]]
+name = '6GR<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<C-End>X<Esc>'
+
+[[case]]
+name = '6GR<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Up><Left>X<Esc>'
+
+[[case]]
+name = '6GR<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Up><Left><Esc>'
+
+[[case]]
+name = '6GR<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Up><End>X<Esc>'
+
+[[case]]
+name = '6GR<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Up><End><Esc>'
+
+[[case]]
+name = '6GR<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '6GR<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GR<Up><Up><Up><Esc>'
+
+[[case]]
+name = '6GI<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Up>X<Esc>'
+
+[[case]]
+name = '6GI<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Up><Esc>'
+
+[[case]]
+name = '6GI<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Down>X<Esc>'
+
+[[case]]
+name = '6GI<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Down><Esc>'
+
+[[case]]
+name = '6GI<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Up><Up>X<Esc>'
+
+[[case]]
+name = '6GI<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Up><Up><Esc>'
+
+[[case]]
+name = '6GI<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Down><Down>X<Esc>'
+
+[[case]]
+name = '6GI<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Down><Down><Esc>'
+
+[[case]]
+name = '6GI<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<C-g>kX<Esc>'
+
+[[case]]
+name = '6GI<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<C-g>jX<Esc>'
+
+[[case]]
+name = '6GI<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Up><Down>X<Esc>'
+
+[[case]]
+name = '6GI<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Up><Down><Esc>'
+
+[[case]]
+name = '6GI<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Down><Up>X<Esc>'
+
+[[case]]
+name = '6GI<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Down><Up><Esc>'
+
+[[case]]
+name = '6GI<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<C-o>kX<Esc>'
+
+[[case]]
+name = '6GI<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<C-o>jX<Esc>'
+
+[[case]]
+name = '6GI<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Left>X<Esc>'
+
+[[case]]
+name = '6GI<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Right>X<Esc>'
+
+[[case]]
+name = '6GI<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Home>X<Esc>'
+
+[[case]]
+name = '6GI<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<End>X<Esc>'
+
+[[case]]
+name = '6GI<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<PageUp>X<Esc>'
+
+[[case]]
+name = '6GI<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<PageUp><Esc>'
+
+[[case]]
+name = '6GI<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<PageDown>X<Esc>'
+
+[[case]]
+name = '6GI<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<PageDown><Esc>'
+
+[[case]]
+name = '6GI<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<S-Up>X<Esc>'
+
+[[case]]
+name = '6GI<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<S-Up><Esc>'
+
+[[case]]
+name = '6GI<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<S-Down>X<Esc>'
+
+[[case]]
+name = '6GI<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<S-Down><Esc>'
+
+[[case]]
+name = '6GI<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<C-Home>X<Esc>'
+
+[[case]]
+name = '6GI<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<C-End>X<Esc>'
+
+[[case]]
+name = '6GI<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Up><Left>X<Esc>'
+
+[[case]]
+name = '6GI<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Up><Left><Esc>'
+
+[[case]]
+name = '6GI<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Up><End>X<Esc>'
+
+[[case]]
+name = '6GI<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Up><End><Esc>'
+
+[[case]]
+name = '6GI<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '6GI<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>6GI<Up><Up><Up><Esc>'
+
+[[case]]
+name = '9Gi<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up>X<Esc>'
+
+[[case]]
+name = '9Gi<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><Esc>'
+
+[[case]]
+name = '9Gi<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up>'
+
+[[case]]
+name = '9Gi<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Down>X<Esc>'
+
+[[case]]
+name = '9Gi<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Down><Esc>'
+
+[[case]]
+name = '9Gi<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Down>'
+
+[[case]]
+name = '9Gi<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><Up>X<Esc>'
+
+[[case]]
+name = '9Gi<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><Up><Esc>'
+
+[[case]]
+name = '9Gi<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><Up>'
+
+[[case]]
+name = '9Gi<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Down><Down>X<Esc>'
+
+[[case]]
+name = '9Gi<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Down><Down><Esc>'
+
+[[case]]
+name = '9Gi<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Down><Down>'
+
+[[case]]
+name = '9Gi<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<C-g>kX<Esc>'
+
+[[case]]
+name = '9Gi<C-g>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<C-g>k'
+
+[[case]]
+name = '9Gi<C-g>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<C-g>j<Esc>'
+
+[[case]]
+name = '9Gi<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><Down>X<Esc>'
+
+[[case]]
+name = '9Gi<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><Down><Esc>'
+
+[[case]]
+name = '9Gi<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><Down>'
+
+[[case]]
+name = '9Gi<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Down><Up>X<Esc>'
+
+[[case]]
+name = '9Gi<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Down><Up><Esc>'
+
+[[case]]
+name = '9Gi<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Down><Up>'
+
+[[case]]
+name = '9Gi<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<C-o>kX<Esc>'
+
+[[case]]
+name = '9Gi<C-o>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<C-o>k'
+
+[[case]]
+name = '9Gi<C-o>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<C-o>j<Esc>'
+
+[[case]]
+name = '9Gi<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Left>X<Esc>'
+
+[[case]]
+name = '9Gi<Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Left>'
+
+[[case]]
+name = '9Gi<Right><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Right><Esc>'
+
+[[case]]
+name = '9Gi<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Home>X<Esc>'
+
+[[case]]
+name = '9Gi<Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Home>'
+
+[[case]]
+name = '9Gi<End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<End><Esc>'
+
+[[case]]
+name = '9Gi<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<PageUp>X<Esc>'
+
+[[case]]
+name = '9Gi<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<PageUp><Esc>'
+
+[[case]]
+name = '9Gi<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<PageUp>'
+
+[[case]]
+name = '9Gi<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<PageDown>X<Esc>'
+
+[[case]]
+name = '9Gi<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<PageDown><Esc>'
+
+[[case]]
+name = '9Gi<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<PageDown>'
+
+[[case]]
+name = '9Gi<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<S-Up>X<Esc>'
+
+[[case]]
+name = '9Gi<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<S-Up><Esc>'
+
+[[case]]
+name = '9Gi<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<S-Up>'
+
+[[case]]
+name = '9Gi<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<S-Down>X<Esc>'
+
+[[case]]
+name = '9Gi<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<S-Down><Esc>'
+
+[[case]]
+name = '9Gi<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<S-Down>'
+
+[[case]]
+name = '9Gi<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<C-Home>X<Esc>'
+
+[[case]]
+name = '9Gi<C-Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<C-Home>'
+
+[[case]]
+name = '9Gi<C-End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<C-End><Esc>'
+
+[[case]]
+name = '9Gi<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><Left>X<Esc>'
+
+[[case]]
+name = '9Gi<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><Left><Esc>'
+
+[[case]]
+name = '9Gi<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><Left>'
+
+[[case]]
+name = '9Gi<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><End>X<Esc>'
+
+[[case]]
+name = '9Gi<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><End><Esc>'
+
+[[case]]
+name = '9Gi<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><End>'
+
+[[case]]
+name = '9Gi<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '9Gi<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><Up><Up><Esc>'
+
+[[case]]
+name = '9Gi<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gi<Up><Up><Up>'
+
+[[case]]
+name = '9GA<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up>X<Esc>'
+
+[[case]]
+name = '9GA<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><Esc>'
+
+[[case]]
+name = '9GA<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up>'
+
+[[case]]
+name = '9GA<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Down>X<Esc>'
+
+[[case]]
+name = '9GA<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Down><Esc>'
+
+[[case]]
+name = '9GA<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Down>'
+
+[[case]]
+name = '9GA<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><Up>X<Esc>'
+
+[[case]]
+name = '9GA<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><Up><Esc>'
+
+[[case]]
+name = '9GA<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><Up>'
+
+[[case]]
+name = '9GA<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Down><Down>X<Esc>'
+
+[[case]]
+name = '9GA<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Down><Down><Esc>'
+
+[[case]]
+name = '9GA<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Down><Down>'
+
+[[case]]
+name = '9GA<C-g>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-g>k<Esc>'
+
+[[case]]
+name = '9GA<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-g>jX<Esc>'
+
+[[case]]
+name = '9GA<C-g>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-g>j'
+
+[[case]]
+name = '9GA<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><Down>X<Esc>'
+
+[[case]]
+name = '9GA<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><Down><Esc>'
+
+[[case]]
+name = '9GA<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><Down>'
+
+[[case]]
+name = '9GA<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Down><Up>X<Esc>'
+
+[[case]]
+name = '9GA<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Down><Up><Esc>'
+
+[[case]]
+name = '9GA<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Down><Up>'
+
+[[case]]
+name = '9GA<C-o>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-o>k<Esc>'
+
+[[case]]
+name = '9GA<Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Left><Esc>'
+
+[[case]]
+name = '9GA<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Right>X<Esc>'
+
+[[case]]
+name = '9GA<Right> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Right>'
+
+[[case]]
+name = '9GA<Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Home><Esc>'
+
+[[case]]
+name = '9GA<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<End>X<Esc>'
+
+[[case]]
+name = '9GA<End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<End>'
+
+[[case]]
+name = '9GA<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<PageUp>X<Esc>'
+
+[[case]]
+name = '9GA<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<PageUp><Esc>'
+
+[[case]]
+name = '9GA<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<PageUp>'
+
+[[case]]
+name = '9GA<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<PageDown>X<Esc>'
+
+[[case]]
+name = '9GA<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<PageDown><Esc>'
+
+[[case]]
+name = '9GA<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<PageDown>'
+
+[[case]]
+name = '9GA<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<S-Up>X<Esc>'
+
+[[case]]
+name = '9GA<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<S-Up><Esc>'
+
+[[case]]
+name = '9GA<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<S-Up>'
+
+[[case]]
+name = '9GA<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<S-Down>X<Esc>'
+
+[[case]]
+name = '9GA<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<S-Down><Esc>'
+
+[[case]]
+name = '9GA<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<S-Down>'
+
+[[case]]
+name = '9GA<C-Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-Home><Esc>'
+
+[[case]]
+name = '9GA<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-End>X<Esc>'
+
+[[case]]
+name = '9GA<C-End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<C-End>'
+
+[[case]]
+name = '9GA<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><Left>X<Esc>'
+
+[[case]]
+name = '9GA<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><Left><Esc>'
+
+[[case]]
+name = '9GA<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><Left>'
+
+[[case]]
+name = '9GA<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><End>X<Esc>'
+
+[[case]]
+name = '9GA<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><End><Esc>'
+
+[[case]]
+name = '9GA<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><End>'
+
+[[case]]
+name = '9GA<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '9GA<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><Up><Up><Esc>'
+
+[[case]]
+name = '9GA<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GA<Up><Up><Up>'
+
+[[case]]
+name = '9Ga<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Up>X<Esc>'
+
+[[case]]
+name = '9Ga<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Up><Esc>'
+
+[[case]]
+name = '9Ga<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Down>X<Esc>'
+
+[[case]]
+name = '9Ga<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Down><Esc>'
+
+[[case]]
+name = '9Ga<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Up><Up>X<Esc>'
+
+[[case]]
+name = '9Ga<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Up><Up><Esc>'
+
+[[case]]
+name = '9Ga<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Down><Down>X<Esc>'
+
+[[case]]
+name = '9Ga<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Down><Down><Esc>'
+
+[[case]]
+name = '9Ga<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<C-g>kX<Esc>'
+
+[[case]]
+name = '9Ga<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<C-g>jX<Esc>'
+
+[[case]]
+name = '9Ga<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Up><Down>X<Esc>'
+
+[[case]]
+name = '9Ga<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Up><Down><Esc>'
+
+[[case]]
+name = '9Ga<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Down><Up>X<Esc>'
+
+[[case]]
+name = '9Ga<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Down><Up><Esc>'
+
+[[case]]
+name = '9Ga<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<C-o>kX<Esc>'
+
+[[case]]
+name = '9Ga<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<C-o>jX<Esc>'
+
+[[case]]
+name = '9Ga<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Left>X<Esc>'
+
+[[case]]
+name = '9Ga<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Right>X<Esc>'
+
+[[case]]
+name = '9Ga<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Home>X<Esc>'
+
+[[case]]
+name = '9Ga<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<End>X<Esc>'
+
+[[case]]
+name = '9Ga<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<PageUp>X<Esc>'
+
+[[case]]
+name = '9Ga<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<PageUp><Esc>'
+
+[[case]]
+name = '9Ga<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<PageDown>X<Esc>'
+
+[[case]]
+name = '9Ga<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<PageDown><Esc>'
+
+[[case]]
+name = '9Ga<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<S-Up>X<Esc>'
+
+[[case]]
+name = '9Ga<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<S-Up><Esc>'
+
+[[case]]
+name = '9Ga<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<S-Down>X<Esc>'
+
+[[case]]
+name = '9Ga<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<S-Down><Esc>'
+
+[[case]]
+name = '9Ga<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<C-Home>X<Esc>'
+
+[[case]]
+name = '9Ga<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<C-End>X<Esc>'
+
+[[case]]
+name = '9Ga<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Up><Left>X<Esc>'
+
+[[case]]
+name = '9Ga<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Up><Left><Esc>'
+
+[[case]]
+name = '9Ga<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Up><End>X<Esc>'
+
+[[case]]
+name = '9Ga<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Up><End><Esc>'
+
+[[case]]
+name = '9Ga<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '9Ga<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9Ga<Up><Up><Up><Esc>'
+
+[[case]]
+name = '9GR<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Up>X<Esc>'
+
+[[case]]
+name = '9GR<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Up><Esc>'
+
+[[case]]
+name = '9GR<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Down>X<Esc>'
+
+[[case]]
+name = '9GR<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Down><Esc>'
+
+[[case]]
+name = '9GR<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Up><Up>X<Esc>'
+
+[[case]]
+name = '9GR<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Up><Up><Esc>'
+
+[[case]]
+name = '9GR<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Down><Down>X<Esc>'
+
+[[case]]
+name = '9GR<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Down><Down><Esc>'
+
+[[case]]
+name = '9GR<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<C-g>kX<Esc>'
+
+[[case]]
+name = '9GR<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<C-g>jX<Esc>'
+
+[[case]]
+name = '9GR<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Up><Down>X<Esc>'
+
+[[case]]
+name = '9GR<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Up><Down><Esc>'
+
+[[case]]
+name = '9GR<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Down><Up>X<Esc>'
+
+[[case]]
+name = '9GR<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Down><Up><Esc>'
+
+[[case]]
+name = '9GR<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<C-o>kX<Esc>'
+
+[[case]]
+name = '9GR<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<C-o>jX<Esc>'
+
+[[case]]
+name = '9GR<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Left>X<Esc>'
+
+[[case]]
+name = '9GR<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Right>X<Esc>'
+
+[[case]]
+name = '9GR<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Home>X<Esc>'
+
+[[case]]
+name = '9GR<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<End>X<Esc>'
+
+[[case]]
+name = '9GR<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<PageUp>X<Esc>'
+
+[[case]]
+name = '9GR<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<PageUp><Esc>'
+
+[[case]]
+name = '9GR<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<PageDown>X<Esc>'
+
+[[case]]
+name = '9GR<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<PageDown><Esc>'
+
+[[case]]
+name = '9GR<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<S-Up>X<Esc>'
+
+[[case]]
+name = '9GR<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<S-Up><Esc>'
+
+[[case]]
+name = '9GR<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<S-Down>X<Esc>'
+
+[[case]]
+name = '9GR<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<S-Down><Esc>'
+
+[[case]]
+name = '9GR<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<C-Home>X<Esc>'
+
+[[case]]
+name = '9GR<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<C-End>X<Esc>'
+
+[[case]]
+name = '9GR<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Up><Left>X<Esc>'
+
+[[case]]
+name = '9GR<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Up><Left><Esc>'
+
+[[case]]
+name = '9GR<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Up><End>X<Esc>'
+
+[[case]]
+name = '9GR<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Up><End><Esc>'
+
+[[case]]
+name = '9GR<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '9GR<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GR<Up><Up><Up><Esc>'
+
+[[case]]
+name = '9GI<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Up>X<Esc>'
+
+[[case]]
+name = '9GI<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Up><Esc>'
+
+[[case]]
+name = '9GI<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Down>X<Esc>'
+
+[[case]]
+name = '9GI<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Down><Esc>'
+
+[[case]]
+name = '9GI<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Up><Up>X<Esc>'
+
+[[case]]
+name = '9GI<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Up><Up><Esc>'
+
+[[case]]
+name = '9GI<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Down><Down>X<Esc>'
+
+[[case]]
+name = '9GI<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Down><Down><Esc>'
+
+[[case]]
+name = '9GI<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<C-g>kX<Esc>'
+
+[[case]]
+name = '9GI<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<C-g>jX<Esc>'
+
+[[case]]
+name = '9GI<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Up><Down>X<Esc>'
+
+[[case]]
+name = '9GI<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Up><Down><Esc>'
+
+[[case]]
+name = '9GI<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Down><Up>X<Esc>'
+
+[[case]]
+name = '9GI<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Down><Up><Esc>'
+
+[[case]]
+name = '9GI<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<C-o>kX<Esc>'
+
+[[case]]
+name = '9GI<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<C-o>jX<Esc>'
+
+[[case]]
+name = '9GI<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Left>X<Esc>'
+
+[[case]]
+name = '9GI<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Right>X<Esc>'
+
+[[case]]
+name = '9GI<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Home>X<Esc>'
+
+[[case]]
+name = '9GI<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<End>X<Esc>'
+
+[[case]]
+name = '9GI<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<PageUp>X<Esc>'
+
+[[case]]
+name = '9GI<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<PageUp><Esc>'
+
+[[case]]
+name = '9GI<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<PageDown>X<Esc>'
+
+[[case]]
+name = '9GI<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<PageDown><Esc>'
+
+[[case]]
+name = '9GI<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<S-Up>X<Esc>'
+
+[[case]]
+name = '9GI<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<S-Up><Esc>'
+
+[[case]]
+name = '9GI<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<S-Down>X<Esc>'
+
+[[case]]
+name = '9GI<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<S-Down><Esc>'
+
+[[case]]
+name = '9GI<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<C-Home>X<Esc>'
+
+[[case]]
+name = '9GI<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<C-End>X<Esc>'
+
+[[case]]
+name = '9GI<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Up><Left>X<Esc>'
+
+[[case]]
+name = '9GI<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Up><Left><Esc>'
+
+[[case]]
+name = '9GI<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Up><End>X<Esc>'
+
+[[case]]
+name = '9GI<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Up><End><Esc>'
+
+[[case]]
+name = '9GI<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '9GI<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>9GI<Up><Up><Up><Esc>'
+
+[[case]]
+name = '1Gi<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up>X<Esc>'
+
+[[case]]
+name = '1Gi<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><Esc>'
+
+[[case]]
+name = '1Gi<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up>'
+
+[[case]]
+name = '1Gi<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Down>X<Esc>'
+
+[[case]]
+name = '1Gi<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Down><Esc>'
+
+[[case]]
+name = '1Gi<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Down>'
+
+[[case]]
+name = '1Gi<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><Up>X<Esc>'
+
+[[case]]
+name = '1Gi<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><Up><Esc>'
+
+[[case]]
+name = '1Gi<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><Up>'
+
+[[case]]
+name = '1Gi<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Down><Down>X<Esc>'
+
+[[case]]
+name = '1Gi<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Down><Down><Esc>'
+
+[[case]]
+name = '1Gi<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Down><Down>'
+
+[[case]]
+name = '1Gi<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<C-g>kX<Esc>'
+
+[[case]]
+name = '1Gi<C-g>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<C-g>k'
+
+[[case]]
+name = '1Gi<C-g>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<C-g>j<Esc>'
+
+[[case]]
+name = '1Gi<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><Down>X<Esc>'
+
+[[case]]
+name = '1Gi<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><Down><Esc>'
+
+[[case]]
+name = '1Gi<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><Down>'
+
+[[case]]
+name = '1Gi<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Down><Up>X<Esc>'
+
+[[case]]
+name = '1Gi<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Down><Up><Esc>'
+
+[[case]]
+name = '1Gi<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Down><Up>'
+
+[[case]]
+name = '1Gi<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<C-o>kX<Esc>'
+
+[[case]]
+name = '1Gi<C-o>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<C-o>k'
+
+[[case]]
+name = '1Gi<C-o>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<C-o>j<Esc>'
+
+[[case]]
+name = '1Gi<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Left>X<Esc>'
+
+[[case]]
+name = '1Gi<Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Left>'
+
+[[case]]
+name = '1Gi<Right><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Right><Esc>'
+
+[[case]]
+name = '1Gi<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Home>X<Esc>'
+
+[[case]]
+name = '1Gi<Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Home>'
+
+[[case]]
+name = '1Gi<End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<End><Esc>'
+
+[[case]]
+name = '1Gi<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<PageUp>X<Esc>'
+
+[[case]]
+name = '1Gi<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<PageUp><Esc>'
+
+[[case]]
+name = '1Gi<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<PageUp>'
+
+[[case]]
+name = '1Gi<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<PageDown>X<Esc>'
+
+[[case]]
+name = '1Gi<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<PageDown><Esc>'
+
+[[case]]
+name = '1Gi<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<PageDown>'
+
+[[case]]
+name = '1Gi<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<S-Up>X<Esc>'
+
+[[case]]
+name = '1Gi<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<S-Up><Esc>'
+
+[[case]]
+name = '1Gi<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<S-Up>'
+
+[[case]]
+name = '1Gi<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<S-Down>X<Esc>'
+
+[[case]]
+name = '1Gi<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<S-Down><Esc>'
+
+[[case]]
+name = '1Gi<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<S-Down>'
+
+[[case]]
+name = '1Gi<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<C-Home>X<Esc>'
+
+[[case]]
+name = '1Gi<C-Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<C-Home>'
+
+[[case]]
+name = '1Gi<C-End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<C-End><Esc>'
+
+[[case]]
+name = '1Gi<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><Left>X<Esc>'
+
+[[case]]
+name = '1Gi<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><Left><Esc>'
+
+[[case]]
+name = '1Gi<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><Left>'
+
+[[case]]
+name = '1Gi<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><End>X<Esc>'
+
+[[case]]
+name = '1Gi<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><End><Esc>'
+
+[[case]]
+name = '1Gi<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><End>'
+
+[[case]]
+name = '1Gi<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '1Gi<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><Up><Up><Esc>'
+
+[[case]]
+name = '1Gi<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gi<Up><Up><Up>'
+
+[[case]]
+name = '1GA<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up>X<Esc>'
+
+[[case]]
+name = '1GA<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><Esc>'
+
+[[case]]
+name = '1GA<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up>'
+
+[[case]]
+name = '1GA<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Down>X<Esc>'
+
+[[case]]
+name = '1GA<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Down><Esc>'
+
+[[case]]
+name = '1GA<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Down>'
+
+[[case]]
+name = '1GA<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><Up>X<Esc>'
+
+[[case]]
+name = '1GA<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><Up><Esc>'
+
+[[case]]
+name = '1GA<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><Up>'
+
+[[case]]
+name = '1GA<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Down><Down>X<Esc>'
+
+[[case]]
+name = '1GA<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Down><Down><Esc>'
+
+[[case]]
+name = '1GA<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Down><Down>'
+
+[[case]]
+name = '1GA<C-g>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<C-g>k<Esc>'
+
+[[case]]
+name = '1GA<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<C-g>jX<Esc>'
+
+[[case]]
+name = '1GA<C-g>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<C-g>j'
+
+[[case]]
+name = '1GA<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><Down>X<Esc>'
+
+[[case]]
+name = '1GA<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><Down><Esc>'
+
+[[case]]
+name = '1GA<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><Down>'
+
+[[case]]
+name = '1GA<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Down><Up>X<Esc>'
+
+[[case]]
+name = '1GA<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Down><Up><Esc>'
+
+[[case]]
+name = '1GA<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Down><Up>'
+
+[[case]]
+name = '1GA<C-o>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<C-o>k<Esc>'
+
+[[case]]
+name = '1GA<Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Left><Esc>'
+
+[[case]]
+name = '1GA<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Right>X<Esc>'
+
+[[case]]
+name = '1GA<Right> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Right>'
+
+[[case]]
+name = '1GA<Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Home><Esc>'
+
+[[case]]
+name = '1GA<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<End>X<Esc>'
+
+[[case]]
+name = '1GA<End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<End>'
+
+[[case]]
+name = '1GA<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<PageUp>X<Esc>'
+
+[[case]]
+name = '1GA<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<PageUp><Esc>'
+
+[[case]]
+name = '1GA<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<PageUp>'
+
+[[case]]
+name = '1GA<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<PageDown>X<Esc>'
+
+[[case]]
+name = '1GA<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<PageDown><Esc>'
+
+[[case]]
+name = '1GA<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<PageDown>'
+
+[[case]]
+name = '1GA<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<S-Up>X<Esc>'
+
+[[case]]
+name = '1GA<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<S-Up><Esc>'
+
+[[case]]
+name = '1GA<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<S-Up>'
+
+[[case]]
+name = '1GA<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<S-Down>X<Esc>'
+
+[[case]]
+name = '1GA<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<S-Down><Esc>'
+
+[[case]]
+name = '1GA<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<S-Down>'
+
+[[case]]
+name = '1GA<C-Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<C-Home><Esc>'
+
+[[case]]
+name = '1GA<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<C-End>X<Esc>'
+
+[[case]]
+name = '1GA<C-End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<C-End>'
+
+[[case]]
+name = '1GA<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><Left>X<Esc>'
+
+[[case]]
+name = '1GA<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><Left><Esc>'
+
+[[case]]
+name = '1GA<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><Left>'
+
+[[case]]
+name = '1GA<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><End>X<Esc>'
+
+[[case]]
+name = '1GA<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><End><Esc>'
+
+[[case]]
+name = '1GA<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><End>'
+
+[[case]]
+name = '1GA<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '1GA<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><Up><Up><Esc>'
+
+[[case]]
+name = '1GA<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GA<Up><Up><Up>'
+
+[[case]]
+name = '1Ga<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Up>X<Esc>'
+
+[[case]]
+name = '1Ga<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Up><Esc>'
+
+[[case]]
+name = '1Ga<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Down>X<Esc>'
+
+[[case]]
+name = '1Ga<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Down><Esc>'
+
+[[case]]
+name = '1Ga<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Up><Up>X<Esc>'
+
+[[case]]
+name = '1Ga<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Up><Up><Esc>'
+
+[[case]]
+name = '1Ga<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Down><Down>X<Esc>'
+
+[[case]]
+name = '1Ga<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Down><Down><Esc>'
+
+[[case]]
+name = '1Ga<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<C-g>kX<Esc>'
+
+[[case]]
+name = '1Ga<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<C-g>jX<Esc>'
+
+[[case]]
+name = '1Ga<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Up><Down>X<Esc>'
+
+[[case]]
+name = '1Ga<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Up><Down><Esc>'
+
+[[case]]
+name = '1Ga<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Down><Up>X<Esc>'
+
+[[case]]
+name = '1Ga<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Down><Up><Esc>'
+
+[[case]]
+name = '1Ga<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<C-o>kX<Esc>'
+
+[[case]]
+name = '1Ga<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<C-o>jX<Esc>'
+
+[[case]]
+name = '1Ga<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Left>X<Esc>'
+
+[[case]]
+name = '1Ga<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Right>X<Esc>'
+
+[[case]]
+name = '1Ga<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Home>X<Esc>'
+
+[[case]]
+name = '1Ga<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<End>X<Esc>'
+
+[[case]]
+name = '1Ga<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<PageUp>X<Esc>'
+
+[[case]]
+name = '1Ga<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<PageUp><Esc>'
+
+[[case]]
+name = '1Ga<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<PageDown>X<Esc>'
+
+[[case]]
+name = '1Ga<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<PageDown><Esc>'
+
+[[case]]
+name = '1Ga<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<S-Up>X<Esc>'
+
+[[case]]
+name = '1Ga<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<S-Up><Esc>'
+
+[[case]]
+name = '1Ga<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<S-Down>X<Esc>'
+
+[[case]]
+name = '1Ga<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<S-Down><Esc>'
+
+[[case]]
+name = '1Ga<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<C-Home>X<Esc>'
+
+[[case]]
+name = '1Ga<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<C-End>X<Esc>'
+
+[[case]]
+name = '1Ga<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Up><Left>X<Esc>'
+
+[[case]]
+name = '1Ga<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Up><Left><Esc>'
+
+[[case]]
+name = '1Ga<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Up><End>X<Esc>'
+
+[[case]]
+name = '1Ga<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Up><End><Esc>'
+
+[[case]]
+name = '1Ga<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '1Ga<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1Ga<Up><Up><Up><Esc>'
+
+[[case]]
+name = '1GR<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Up>X<Esc>'
+
+[[case]]
+name = '1GR<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Up><Esc>'
+
+[[case]]
+name = '1GR<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Down>X<Esc>'
+
+[[case]]
+name = '1GR<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Down><Esc>'
+
+[[case]]
+name = '1GR<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Up><Up>X<Esc>'
+
+[[case]]
+name = '1GR<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Up><Up><Esc>'
+
+[[case]]
+name = '1GR<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Down><Down>X<Esc>'
+
+[[case]]
+name = '1GR<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Down><Down><Esc>'
+
+[[case]]
+name = '1GR<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<C-g>kX<Esc>'
+
+[[case]]
+name = '1GR<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<C-g>jX<Esc>'
+
+[[case]]
+name = '1GR<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Up><Down>X<Esc>'
+
+[[case]]
+name = '1GR<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Up><Down><Esc>'
+
+[[case]]
+name = '1GR<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Down><Up>X<Esc>'
+
+[[case]]
+name = '1GR<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Down><Up><Esc>'
+
+[[case]]
+name = '1GR<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<C-o>kX<Esc>'
+
+[[case]]
+name = '1GR<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<C-o>jX<Esc>'
+
+[[case]]
+name = '1GR<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Left>X<Esc>'
+
+[[case]]
+name = '1GR<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Right>X<Esc>'
+
+[[case]]
+name = '1GR<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Home>X<Esc>'
+
+[[case]]
+name = '1GR<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<End>X<Esc>'
+
+[[case]]
+name = '1GR<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<PageUp>X<Esc>'
+
+[[case]]
+name = '1GR<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<PageUp><Esc>'
+
+[[case]]
+name = '1GR<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<PageDown>X<Esc>'
+
+[[case]]
+name = '1GR<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<PageDown><Esc>'
+
+[[case]]
+name = '1GR<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<S-Up>X<Esc>'
+
+[[case]]
+name = '1GR<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<S-Up><Esc>'
+
+[[case]]
+name = '1GR<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<S-Down>X<Esc>'
+
+[[case]]
+name = '1GR<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<S-Down><Esc>'
+
+[[case]]
+name = '1GR<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<C-Home>X<Esc>'
+
+[[case]]
+name = '1GR<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<C-End>X<Esc>'
+
+[[case]]
+name = '1GR<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Up><Left>X<Esc>'
+
+[[case]]
+name = '1GR<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Up><Left><Esc>'
+
+[[case]]
+name = '1GR<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Up><End>X<Esc>'
+
+[[case]]
+name = '1GR<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Up><End><Esc>'
+
+[[case]]
+name = '1GR<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '1GR<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GR<Up><Up><Up><Esc>'
+
+[[case]]
+name = '1GI<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Up>X<Esc>'
+
+[[case]]
+name = '1GI<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Up><Esc>'
+
+[[case]]
+name = '1GI<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Down>X<Esc>'
+
+[[case]]
+name = '1GI<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Down><Esc>'
+
+[[case]]
+name = '1GI<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Up><Up>X<Esc>'
+
+[[case]]
+name = '1GI<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Up><Up><Esc>'
+
+[[case]]
+name = '1GI<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Down><Down>X<Esc>'
+
+[[case]]
+name = '1GI<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Down><Down><Esc>'
+
+[[case]]
+name = '1GI<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<C-g>kX<Esc>'
+
+[[case]]
+name = '1GI<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<C-g>jX<Esc>'
+
+[[case]]
+name = '1GI<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Up><Down>X<Esc>'
+
+[[case]]
+name = '1GI<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Up><Down><Esc>'
+
+[[case]]
+name = '1GI<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Down><Up>X<Esc>'
+
+[[case]]
+name = '1GI<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Down><Up><Esc>'
+
+[[case]]
+name = '1GI<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<C-o>kX<Esc>'
+
+[[case]]
+name = '1GI<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<C-o>jX<Esc>'
+
+[[case]]
+name = '1GI<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Left>X<Esc>'
+
+[[case]]
+name = '1GI<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Right>X<Esc>'
+
+[[case]]
+name = '1GI<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Home>X<Esc>'
+
+[[case]]
+name = '1GI<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<End>X<Esc>'
+
+[[case]]
+name = '1GI<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<PageUp>X<Esc>'
+
+[[case]]
+name = '1GI<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<PageUp><Esc>'
+
+[[case]]
+name = '1GI<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<PageDown>X<Esc>'
+
+[[case]]
+name = '1GI<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<PageDown><Esc>'
+
+[[case]]
+name = '1GI<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<S-Up>X<Esc>'
+
+[[case]]
+name = '1GI<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<S-Up><Esc>'
+
+[[case]]
+name = '1GI<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<S-Down>X<Esc>'
+
+[[case]]
+name = '1GI<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<S-Down><Esc>'
+
+[[case]]
+name = '1GI<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<C-Home>X<Esc>'
+
+[[case]]
+name = '1GI<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<C-End>X<Esc>'
+
+[[case]]
+name = '1GI<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Up><Left>X<Esc>'
+
+[[case]]
+name = '1GI<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Up><Left><Esc>'
+
+[[case]]
+name = '1GI<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Up><End>X<Esc>'
+
+[[case]]
+name = '1GI<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Up><End><Esc>'
+
+[[case]]
+name = '1GI<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '1GI<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>1GI<Up><Up><Up><Esc>'
+
+[[case]]
+name = '10Gi<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up>X<Esc>'
+
+[[case]]
+name = '10Gi<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><Esc>'
+
+[[case]]
+name = '10Gi<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up>'
+
+[[case]]
+name = '10Gi<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Down>X<Esc>'
+
+[[case]]
+name = '10Gi<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Down><Esc>'
+
+[[case]]
+name = '10Gi<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Down>'
+
+[[case]]
+name = '10Gi<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><Up>X<Esc>'
+
+[[case]]
+name = '10Gi<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><Up><Esc>'
+
+[[case]]
+name = '10Gi<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><Up>'
+
+[[case]]
+name = '10Gi<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Down><Down>X<Esc>'
+
+[[case]]
+name = '10Gi<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Down><Down><Esc>'
+
+[[case]]
+name = '10Gi<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Down><Down>'
+
+[[case]]
+name = '10Gi<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<C-g>kX<Esc>'
+
+[[case]]
+name = '10Gi<C-g>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<C-g>k'
+
+[[case]]
+name = '10Gi<C-g>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<C-g>j<Esc>'
+
+[[case]]
+name = '10Gi<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><Down>X<Esc>'
+
+[[case]]
+name = '10Gi<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><Down><Esc>'
+
+[[case]]
+name = '10Gi<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><Down>'
+
+[[case]]
+name = '10Gi<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Down><Up>X<Esc>'
+
+[[case]]
+name = '10Gi<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Down><Up><Esc>'
+
+[[case]]
+name = '10Gi<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Down><Up>'
+
+[[case]]
+name = '10Gi<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<C-o>kX<Esc>'
+
+[[case]]
+name = '10Gi<C-o>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<C-o>k'
+
+[[case]]
+name = '10Gi<C-o>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<C-o>j<Esc>'
+
+[[case]]
+name = '10Gi<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Left>X<Esc>'
+
+[[case]]
+name = '10Gi<Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Left>'
+
+[[case]]
+name = '10Gi<Right><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Right><Esc>'
+
+[[case]]
+name = '10Gi<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Home>X<Esc>'
+
+[[case]]
+name = '10Gi<Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Home>'
+
+[[case]]
+name = '10Gi<End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<End><Esc>'
+
+[[case]]
+name = '10Gi<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<PageUp>X<Esc>'
+
+[[case]]
+name = '10Gi<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<PageUp><Esc>'
+
+[[case]]
+name = '10Gi<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<PageUp>'
+
+[[case]]
+name = '10Gi<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<PageDown>X<Esc>'
+
+[[case]]
+name = '10Gi<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<PageDown><Esc>'
+
+[[case]]
+name = '10Gi<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<PageDown>'
+
+[[case]]
+name = '10Gi<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<S-Up>X<Esc>'
+
+[[case]]
+name = '10Gi<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<S-Up><Esc>'
+
+[[case]]
+name = '10Gi<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<S-Up>'
+
+[[case]]
+name = '10Gi<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<S-Down>X<Esc>'
+
+[[case]]
+name = '10Gi<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<S-Down><Esc>'
+
+[[case]]
+name = '10Gi<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<S-Down>'
+
+[[case]]
+name = '10Gi<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<C-Home>X<Esc>'
+
+[[case]]
+name = '10Gi<C-Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<C-Home>'
+
+[[case]]
+name = '10Gi<C-End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<C-End><Esc>'
+
+[[case]]
+name = '10Gi<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><Left>X<Esc>'
+
+[[case]]
+name = '10Gi<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><Left><Esc>'
+
+[[case]]
+name = '10Gi<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><Left>'
+
+[[case]]
+name = '10Gi<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><End>X<Esc>'
+
+[[case]]
+name = '10Gi<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><End><Esc>'
+
+[[case]]
+name = '10Gi<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><End>'
+
+[[case]]
+name = '10Gi<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '10Gi<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><Up><Up><Esc>'
+
+[[case]]
+name = '10Gi<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gi<Up><Up><Up>'
+
+[[case]]
+name = '10GA<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up>X<Esc>'
+
+[[case]]
+name = '10GA<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><Esc>'
+
+[[case]]
+name = '10GA<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up>'
+
+[[case]]
+name = '10GA<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Down>X<Esc>'
+
+[[case]]
+name = '10GA<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Down><Esc>'
+
+[[case]]
+name = '10GA<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Down>'
+
+[[case]]
+name = '10GA<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><Up>X<Esc>'
+
+[[case]]
+name = '10GA<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><Up><Esc>'
+
+[[case]]
+name = '10GA<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><Up>'
+
+[[case]]
+name = '10GA<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Down><Down>X<Esc>'
+
+[[case]]
+name = '10GA<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Down><Down><Esc>'
+
+[[case]]
+name = '10GA<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Down><Down>'
+
+[[case]]
+name = '10GA<C-g>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<C-g>k<Esc>'
+
+[[case]]
+name = '10GA<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<C-g>jX<Esc>'
+
+[[case]]
+name = '10GA<C-g>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<C-g>j'
+
+[[case]]
+name = '10GA<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><Down>X<Esc>'
+
+[[case]]
+name = '10GA<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><Down><Esc>'
+
+[[case]]
+name = '10GA<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><Down>'
+
+[[case]]
+name = '10GA<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Down><Up>X<Esc>'
+
+[[case]]
+name = '10GA<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Down><Up><Esc>'
+
+[[case]]
+name = '10GA<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Down><Up>'
+
+[[case]]
+name = '10GA<C-o>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<C-o>k<Esc>'
+
+[[case]]
+name = '10GA<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<C-o>jX<Esc>'
+
+[[case]]
+name = '10GA<C-o>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<C-o>j'
+
+[[case]]
+name = '10GA<Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Left><Esc>'
+
+[[case]]
+name = '10GA<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Right>X<Esc>'
+
+[[case]]
+name = '10GA<Right> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Right>'
+
+[[case]]
+name = '10GA<Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Home><Esc>'
+
+[[case]]
+name = '10GA<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<End>X<Esc>'
+
+[[case]]
+name = '10GA<End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<End>'
+
+[[case]]
+name = '10GA<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<PageUp>X<Esc>'
+
+[[case]]
+name = '10GA<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<PageUp><Esc>'
+
+[[case]]
+name = '10GA<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<PageUp>'
+
+[[case]]
+name = '10GA<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<PageDown>X<Esc>'
+
+[[case]]
+name = '10GA<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<PageDown><Esc>'
+
+[[case]]
+name = '10GA<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<PageDown>'
+
+[[case]]
+name = '10GA<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<S-Up>X<Esc>'
+
+[[case]]
+name = '10GA<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<S-Up><Esc>'
+
+[[case]]
+name = '10GA<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<S-Up>'
+
+[[case]]
+name = '10GA<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<S-Down>X<Esc>'
+
+[[case]]
+name = '10GA<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<S-Down><Esc>'
+
+[[case]]
+name = '10GA<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<S-Down>'
+
+[[case]]
+name = '10GA<C-Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<C-Home><Esc>'
+
+[[case]]
+name = '10GA<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<C-End>X<Esc>'
+
+[[case]]
+name = '10GA<C-End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<C-End>'
+
+[[case]]
+name = '10GA<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><Left>X<Esc>'
+
+[[case]]
+name = '10GA<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><Left><Esc>'
+
+[[case]]
+name = '10GA<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><Left>'
+
+[[case]]
+name = '10GA<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><End>X<Esc>'
+
+[[case]]
+name = '10GA<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><End><Esc>'
+
+[[case]]
+name = '10GA<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><End>'
+
+[[case]]
+name = '10GA<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '10GA<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><Up><Up><Esc>'
+
+[[case]]
+name = '10GA<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GA<Up><Up><Up>'
+
+[[case]]
+name = '10Ga<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Up>X<Esc>'
+
+[[case]]
+name = '10Ga<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Up><Esc>'
+
+[[case]]
+name = '10Ga<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Down>X<Esc>'
+
+[[case]]
+name = '10Ga<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Down><Esc>'
+
+[[case]]
+name = '10Ga<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Up><Up>X<Esc>'
+
+[[case]]
+name = '10Ga<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Up><Up><Esc>'
+
+[[case]]
+name = '10Ga<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Down><Down>X<Esc>'
+
+[[case]]
+name = '10Ga<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Down><Down><Esc>'
+
+[[case]]
+name = '10Ga<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<C-g>kX<Esc>'
+
+[[case]]
+name = '10Ga<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<C-g>jX<Esc>'
+
+[[case]]
+name = '10Ga<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Up><Down>X<Esc>'
+
+[[case]]
+name = '10Ga<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Up><Down><Esc>'
+
+[[case]]
+name = '10Ga<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Down><Up>X<Esc>'
+
+[[case]]
+name = '10Ga<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Down><Up><Esc>'
+
+[[case]]
+name = '10Ga<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<C-o>kX<Esc>'
+
+[[case]]
+name = '10Ga<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<C-o>jX<Esc>'
+
+[[case]]
+name = '10Ga<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Left>X<Esc>'
+
+[[case]]
+name = '10Ga<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Right>X<Esc>'
+
+[[case]]
+name = '10Ga<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Home>X<Esc>'
+
+[[case]]
+name = '10Ga<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<End>X<Esc>'
+
+[[case]]
+name = '10Ga<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<PageUp>X<Esc>'
+
+[[case]]
+name = '10Ga<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<PageUp><Esc>'
+
+[[case]]
+name = '10Ga<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<PageDown>X<Esc>'
+
+[[case]]
+name = '10Ga<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<PageDown><Esc>'
+
+[[case]]
+name = '10Ga<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<S-Up>X<Esc>'
+
+[[case]]
+name = '10Ga<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<S-Up><Esc>'
+
+[[case]]
+name = '10Ga<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<S-Down>X<Esc>'
+
+[[case]]
+name = '10Ga<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<S-Down><Esc>'
+
+[[case]]
+name = '10Ga<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<C-Home>X<Esc>'
+
+[[case]]
+name = '10Ga<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<C-End>X<Esc>'
+
+[[case]]
+name = '10Ga<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Up><Left>X<Esc>'
+
+[[case]]
+name = '10Ga<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Up><Left><Esc>'
+
+[[case]]
+name = '10Ga<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Up><End>X<Esc>'
+
+[[case]]
+name = '10Ga<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Up><End><Esc>'
+
+[[case]]
+name = '10Ga<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '10Ga<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10Ga<Up><Up><Up><Esc>'
+
+[[case]]
+name = '10GR<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Up>X<Esc>'
+
+[[case]]
+name = '10GR<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Up><Esc>'
+
+[[case]]
+name = '10GR<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Down>X<Esc>'
+
+[[case]]
+name = '10GR<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Down><Esc>'
+
+[[case]]
+name = '10GR<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Up><Up>X<Esc>'
+
+[[case]]
+name = '10GR<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Up><Up><Esc>'
+
+[[case]]
+name = '10GR<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Down><Down>X<Esc>'
+
+[[case]]
+name = '10GR<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Down><Down><Esc>'
+
+[[case]]
+name = '10GR<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<C-g>kX<Esc>'
+
+[[case]]
+name = '10GR<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<C-g>jX<Esc>'
+
+[[case]]
+name = '10GR<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Up><Down>X<Esc>'
+
+[[case]]
+name = '10GR<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Up><Down><Esc>'
+
+[[case]]
+name = '10GR<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Down><Up>X<Esc>'
+
+[[case]]
+name = '10GR<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Down><Up><Esc>'
+
+[[case]]
+name = '10GR<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<C-o>kX<Esc>'
+
+[[case]]
+name = '10GR<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<C-o>jX<Esc>'
+
+[[case]]
+name = '10GR<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Left>X<Esc>'
+
+[[case]]
+name = '10GR<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Right>X<Esc>'
+
+[[case]]
+name = '10GR<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Home>X<Esc>'
+
+[[case]]
+name = '10GR<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<End>X<Esc>'
+
+[[case]]
+name = '10GR<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<PageUp>X<Esc>'
+
+[[case]]
+name = '10GR<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<PageUp><Esc>'
+
+[[case]]
+name = '10GR<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<PageDown>X<Esc>'
+
+[[case]]
+name = '10GR<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<PageDown><Esc>'
+
+[[case]]
+name = '10GR<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<S-Up>X<Esc>'
+
+[[case]]
+name = '10GR<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<S-Up><Esc>'
+
+[[case]]
+name = '10GR<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<S-Down>X<Esc>'
+
+[[case]]
+name = '10GR<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<S-Down><Esc>'
+
+[[case]]
+name = '10GR<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<C-Home>X<Esc>'
+
+[[case]]
+name = '10GR<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<C-End>X<Esc>'
+
+[[case]]
+name = '10GR<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Up><Left>X<Esc>'
+
+[[case]]
+name = '10GR<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Up><Left><Esc>'
+
+[[case]]
+name = '10GR<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Up><End>X<Esc>'
+
+[[case]]
+name = '10GR<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Up><End><Esc>'
+
+[[case]]
+name = '10GR<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '10GR<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GR<Up><Up><Up><Esc>'
+
+[[case]]
+name = '10GI<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Up>X<Esc>'
+
+[[case]]
+name = '10GI<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Up><Esc>'
+
+[[case]]
+name = '10GI<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Down>X<Esc>'
+
+[[case]]
+name = '10GI<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Down><Esc>'
+
+[[case]]
+name = '10GI<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Up><Up>X<Esc>'
+
+[[case]]
+name = '10GI<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Up><Up><Esc>'
+
+[[case]]
+name = '10GI<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Down><Down>X<Esc>'
+
+[[case]]
+name = '10GI<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Down><Down><Esc>'
+
+[[case]]
+name = '10GI<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<C-g>kX<Esc>'
+
+[[case]]
+name = '10GI<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<C-g>jX<Esc>'
+
+[[case]]
+name = '10GI<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Up><Down>X<Esc>'
+
+[[case]]
+name = '10GI<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Up><Down><Esc>'
+
+[[case]]
+name = '10GI<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Down><Up>X<Esc>'
+
+[[case]]
+name = '10GI<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Down><Up><Esc>'
+
+[[case]]
+name = '10GI<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<C-o>kX<Esc>'
+
+[[case]]
+name = '10GI<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<C-o>jX<Esc>'
+
+[[case]]
+name = '10GI<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Left>X<Esc>'
+
+[[case]]
+name = '10GI<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Right>X<Esc>'
+
+[[case]]
+name = '10GI<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Home>X<Esc>'
+
+[[case]]
+name = '10GI<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<End>X<Esc>'
+
+[[case]]
+name = '10GI<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<PageUp>X<Esc>'
+
+[[case]]
+name = '10GI<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<PageUp><Esc>'
+
+[[case]]
+name = '10GI<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<PageDown>X<Esc>'
+
+[[case]]
+name = '10GI<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<PageDown><Esc>'
+
+[[case]]
+name = '10GI<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<S-Up>X<Esc>'
+
+[[case]]
+name = '10GI<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<S-Up><Esc>'
+
+[[case]]
+name = '10GI<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<S-Down>X<Esc>'
+
+[[case]]
+name = '10GI<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<S-Down><Esc>'
+
+[[case]]
+name = '10GI<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<C-Home>X<Esc>'
+
+[[case]]
+name = '10GI<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<C-End>X<Esc>'
+
+[[case]]
+name = '10GI<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Up><Left>X<Esc>'
+
+[[case]]
+name = '10GI<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Up><Left><Esc>'
+
+[[case]]
+name = '10GI<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Up><End>X<Esc>'
+
+[[case]]
+name = '10GI<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Up><End><Esc>'
+
+[[case]]
+name = '10GI<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '10GI<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>10GI<Up><Up><Up><Esc>'
+
+[[case]]
+name = '4Gi<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up>X<Esc>'
+
+[[case]]
+name = '4Gi<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><Esc>'
+
+[[case]]
+name = '4Gi<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up>'
+
+[[case]]
+name = '4Gi<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Down>X<Esc>'
+
+[[case]]
+name = '4Gi<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Down><Esc>'
+
+[[case]]
+name = '4Gi<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Down>'
+
+[[case]]
+name = '4Gi<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><Up>X<Esc>'
+
+[[case]]
+name = '4Gi<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><Up><Esc>'
+
+[[case]]
+name = '4Gi<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><Up>'
+
+[[case]]
+name = '4Gi<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Down><Down>X<Esc>'
+
+[[case]]
+name = '4Gi<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Down><Down><Esc>'
+
+[[case]]
+name = '4Gi<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Down><Down>'
+
+[[case]]
+name = '4Gi<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<C-g>kX<Esc>'
+
+[[case]]
+name = '4Gi<C-g>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<C-g>k'
+
+[[case]]
+name = '4Gi<C-g>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<C-g>j<Esc>'
+
+[[case]]
+name = '4Gi<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><Down>X<Esc>'
+
+[[case]]
+name = '4Gi<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><Down><Esc>'
+
+[[case]]
+name = '4Gi<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><Down>'
+
+[[case]]
+name = '4Gi<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Down><Up>X<Esc>'
+
+[[case]]
+name = '4Gi<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Down><Up><Esc>'
+
+[[case]]
+name = '4Gi<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Down><Up>'
+
+[[case]]
+name = '4Gi<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<C-o>kX<Esc>'
+
+[[case]]
+name = '4Gi<C-o>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<C-o>k'
+
+[[case]]
+name = '4Gi<C-o>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<C-o>j<Esc>'
+
+[[case]]
+name = '4Gi<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Left>X<Esc>'
+
+[[case]]
+name = '4Gi<Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Left>'
+
+[[case]]
+name = '4Gi<Right><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Right><Esc>'
+
+[[case]]
+name = '4Gi<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Home>X<Esc>'
+
+[[case]]
+name = '4Gi<Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Home>'
+
+[[case]]
+name = '4Gi<End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<End><Esc>'
+
+[[case]]
+name = '4Gi<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<PageUp>X<Esc>'
+
+[[case]]
+name = '4Gi<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<PageUp><Esc>'
+
+[[case]]
+name = '4Gi<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<PageUp>'
+
+[[case]]
+name = '4Gi<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<PageDown>X<Esc>'
+
+[[case]]
+name = '4Gi<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<PageDown><Esc>'
+
+[[case]]
+name = '4Gi<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<PageDown>'
+
+[[case]]
+name = '4Gi<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<S-Up>X<Esc>'
+
+[[case]]
+name = '4Gi<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<S-Up><Esc>'
+
+[[case]]
+name = '4Gi<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<S-Up>'
+
+[[case]]
+name = '4Gi<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<S-Down>X<Esc>'
+
+[[case]]
+name = '4Gi<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<S-Down><Esc>'
+
+[[case]]
+name = '4Gi<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<S-Down>'
+
+[[case]]
+name = '4Gi<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<C-Home>X<Esc>'
+
+[[case]]
+name = '4Gi<C-Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<C-Home>'
+
+[[case]]
+name = '4Gi<C-End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<C-End><Esc>'
+
+[[case]]
+name = '4Gi<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><Left>X<Esc>'
+
+[[case]]
+name = '4Gi<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><Left><Esc>'
+
+[[case]]
+name = '4Gi<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><Left>'
+
+[[case]]
+name = '4Gi<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><End>X<Esc>'
+
+[[case]]
+name = '4Gi<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><End><Esc>'
+
+[[case]]
+name = '4Gi<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><End>'
+
+[[case]]
+name = '4Gi<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '4Gi<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><Up><Up><Esc>'
+
+[[case]]
+name = '4Gi<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi<Up><Up><Up>'
+
+[[case]]
+name = '4GA<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up>X<Esc>'
+
+[[case]]
+name = '4GA<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><Esc>'
+
+[[case]]
+name = '4GA<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up>'
+
+[[case]]
+name = '4GA<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Down>X<Esc>'
+
+[[case]]
+name = '4GA<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Down><Esc>'
+
+[[case]]
+name = '4GA<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Down>'
+
+[[case]]
+name = '4GA<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><Up>X<Esc>'
+
+[[case]]
+name = '4GA<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><Up><Esc>'
+
+[[case]]
+name = '4GA<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><Up>'
+
+[[case]]
+name = '4GA<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Down><Down>X<Esc>'
+
+[[case]]
+name = '4GA<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Down><Down><Esc>'
+
+[[case]]
+name = '4GA<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Down><Down>'
+
+[[case]]
+name = '4GA<C-g>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-g>k<Esc>'
+
+[[case]]
+name = '4GA<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-g>jX<Esc>'
+
+[[case]]
+name = '4GA<C-g>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-g>j'
+
+[[case]]
+name = '4GA<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><Down>X<Esc>'
+
+[[case]]
+name = '4GA<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><Down><Esc>'
+
+[[case]]
+name = '4GA<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><Down>'
+
+[[case]]
+name = '4GA<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Down><Up>X<Esc>'
+
+[[case]]
+name = '4GA<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Down><Up><Esc>'
+
+[[case]]
+name = '4GA<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Down><Up>'
+
+[[case]]
+name = '4GA<Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Left><Esc>'
+
+[[case]]
+name = '4GA<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Right>X<Esc>'
+
+[[case]]
+name = '4GA<Right> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Right>'
+
+[[case]]
+name = '4GA<Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Home><Esc>'
+
+[[case]]
+name = '4GA<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<End>X<Esc>'
+
+[[case]]
+name = '4GA<End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<End>'
+
+[[case]]
+name = '4GA<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<PageUp>X<Esc>'
+
+[[case]]
+name = '4GA<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<PageUp><Esc>'
+
+[[case]]
+name = '4GA<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<PageUp>'
+
+[[case]]
+name = '4GA<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<PageDown>X<Esc>'
+
+[[case]]
+name = '4GA<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<PageDown><Esc>'
+
+[[case]]
+name = '4GA<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<PageDown>'
+
+[[case]]
+name = '4GA<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<S-Up>X<Esc>'
+
+[[case]]
+name = '4GA<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<S-Up><Esc>'
+
+[[case]]
+name = '4GA<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<S-Up>'
+
+[[case]]
+name = '4GA<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<S-Down>X<Esc>'
+
+[[case]]
+name = '4GA<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<S-Down><Esc>'
+
+[[case]]
+name = '4GA<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<S-Down>'
+
+[[case]]
+name = '4GA<C-Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-Home><Esc>'
+
+[[case]]
+name = '4GA<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-End>X<Esc>'
+
+[[case]]
+name = '4GA<C-End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<C-End>'
+
+[[case]]
+name = '4GA<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><Left>X<Esc>'
+
+[[case]]
+name = '4GA<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><Left><Esc>'
+
+[[case]]
+name = '4GA<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><Left>'
+
+[[case]]
+name = '4GA<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><End>X<Esc>'
+
+[[case]]
+name = '4GA<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><End><Esc>'
+
+[[case]]
+name = '4GA<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><End>'
+
+[[case]]
+name = '4GA<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '4GA<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><Up><Up><Esc>'
+
+[[case]]
+name = '4GA<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GA<Up><Up><Up>'
+
+[[case]]
+name = '4Ga<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Up>X<Esc>'
+
+[[case]]
+name = '4Ga<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Up><Esc>'
+
+[[case]]
+name = '4Ga<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Down>X<Esc>'
+
+[[case]]
+name = '4Ga<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Down><Esc>'
+
+[[case]]
+name = '4Ga<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Up><Up>X<Esc>'
+
+[[case]]
+name = '4Ga<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Up><Up><Esc>'
+
+[[case]]
+name = '4Ga<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Down><Down>X<Esc>'
+
+[[case]]
+name = '4Ga<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Down><Down><Esc>'
+
+[[case]]
+name = '4Ga<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<C-g>kX<Esc>'
+
+[[case]]
+name = '4Ga<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<C-g>jX<Esc>'
+
+[[case]]
+name = '4Ga<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Up><Down>X<Esc>'
+
+[[case]]
+name = '4Ga<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Up><Down><Esc>'
+
+[[case]]
+name = '4Ga<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Down><Up>X<Esc>'
+
+[[case]]
+name = '4Ga<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Down><Up><Esc>'
+
+[[case]]
+name = '4Ga<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<C-o>kX<Esc>'
+
+[[case]]
+name = '4Ga<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<C-o>jX<Esc>'
+
+[[case]]
+name = '4Ga<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Left>X<Esc>'
+
+[[case]]
+name = '4Ga<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Right>X<Esc>'
+
+[[case]]
+name = '4Ga<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Home>X<Esc>'
+
+[[case]]
+name = '4Ga<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<End>X<Esc>'
+
+[[case]]
+name = '4Ga<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<PageUp>X<Esc>'
+
+[[case]]
+name = '4Ga<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<PageUp><Esc>'
+
+[[case]]
+name = '4Ga<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<PageDown>X<Esc>'
+
+[[case]]
+name = '4Ga<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<PageDown><Esc>'
+
+[[case]]
+name = '4Ga<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<S-Up>X<Esc>'
+
+[[case]]
+name = '4Ga<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<S-Up><Esc>'
+
+[[case]]
+name = '4Ga<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<S-Down>X<Esc>'
+
+[[case]]
+name = '4Ga<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<S-Down><Esc>'
+
+[[case]]
+name = '4Ga<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<C-Home>X<Esc>'
+
+[[case]]
+name = '4Ga<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<C-End>X<Esc>'
+
+[[case]]
+name = '4Ga<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Up><Left>X<Esc>'
+
+[[case]]
+name = '4Ga<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Up><Left><Esc>'
+
+[[case]]
+name = '4Ga<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Up><End>X<Esc>'
+
+[[case]]
+name = '4Ga<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Up><End><Esc>'
+
+[[case]]
+name = '4Ga<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '4Ga<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga<Up><Up><Up><Esc>'
+
+[[case]]
+name = '4GR<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Up>X<Esc>'
+
+[[case]]
+name = '4GR<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Up><Esc>'
+
+[[case]]
+name = '4GR<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Down>X<Esc>'
+
+[[case]]
+name = '4GR<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Down><Esc>'
+
+[[case]]
+name = '4GR<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Up><Up>X<Esc>'
+
+[[case]]
+name = '4GR<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Up><Up><Esc>'
+
+[[case]]
+name = '4GR<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Down><Down>X<Esc>'
+
+[[case]]
+name = '4GR<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Down><Down><Esc>'
+
+[[case]]
+name = '4GR<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<C-g>kX<Esc>'
+
+[[case]]
+name = '4GR<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<C-g>jX<Esc>'
+
+[[case]]
+name = '4GR<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Up><Down>X<Esc>'
+
+[[case]]
+name = '4GR<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Up><Down><Esc>'
+
+[[case]]
+name = '4GR<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Down><Up>X<Esc>'
+
+[[case]]
+name = '4GR<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Down><Up><Esc>'
+
+[[case]]
+name = '4GR<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<C-o>kX<Esc>'
+
+[[case]]
+name = '4GR<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<C-o>jX<Esc>'
+
+[[case]]
+name = '4GR<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Left>X<Esc>'
+
+[[case]]
+name = '4GR<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Right>X<Esc>'
+
+[[case]]
+name = '4GR<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Home>X<Esc>'
+
+[[case]]
+name = '4GR<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<End>X<Esc>'
+
+[[case]]
+name = '4GR<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<PageUp>X<Esc>'
+
+[[case]]
+name = '4GR<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<PageUp><Esc>'
+
+[[case]]
+name = '4GR<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<PageDown>X<Esc>'
+
+[[case]]
+name = '4GR<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<PageDown><Esc>'
+
+[[case]]
+name = '4GR<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<S-Up>X<Esc>'
+
+[[case]]
+name = '4GR<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<S-Up><Esc>'
+
+[[case]]
+name = '4GR<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<S-Down>X<Esc>'
+
+[[case]]
+name = '4GR<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<S-Down><Esc>'
+
+[[case]]
+name = '4GR<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<C-Home>X<Esc>'
+
+[[case]]
+name = '4GR<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<C-End>X<Esc>'
+
+[[case]]
+name = '4GR<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Up><Left>X<Esc>'
+
+[[case]]
+name = '4GR<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Up><Left><Esc>'
+
+[[case]]
+name = '4GR<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Up><End>X<Esc>'
+
+[[case]]
+name = '4GR<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Up><End><Esc>'
+
+[[case]]
+name = '4GR<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '4GR<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR<Up><Up><Up><Esc>'
+
+[[case]]
+name = '4GI<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Up>X<Esc>'
+
+[[case]]
+name = '4GI<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Up><Esc>'
+
+[[case]]
+name = '4GI<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Down>X<Esc>'
+
+[[case]]
+name = '4GI<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Down><Esc>'
+
+[[case]]
+name = '4GI<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Up><Up>X<Esc>'
+
+[[case]]
+name = '4GI<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Up><Up><Esc>'
+
+[[case]]
+name = '4GI<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Down><Down>X<Esc>'
+
+[[case]]
+name = '4GI<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Down><Down><Esc>'
+
+[[case]]
+name = '4GI<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<C-g>kX<Esc>'
+
+[[case]]
+name = '4GI<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<C-g>jX<Esc>'
+
+[[case]]
+name = '4GI<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Up><Down>X<Esc>'
+
+[[case]]
+name = '4GI<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Up><Down><Esc>'
+
+[[case]]
+name = '4GI<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Down><Up>X<Esc>'
+
+[[case]]
+name = '4GI<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Down><Up><Esc>'
+
+[[case]]
+name = '4GI<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<C-o>kX<Esc>'
+
+[[case]]
+name = '4GI<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<C-o>jX<Esc>'
+
+[[case]]
+name = '4GI<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Left>X<Esc>'
+
+[[case]]
+name = '4GI<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Right>X<Esc>'
+
+[[case]]
+name = '4GI<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Home>X<Esc>'
+
+[[case]]
+name = '4GI<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<End>X<Esc>'
+
+[[case]]
+name = '4GI<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<PageUp>X<Esc>'
+
+[[case]]
+name = '4GI<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<PageUp><Esc>'
+
+[[case]]
+name = '4GI<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<PageDown>X<Esc>'
+
+[[case]]
+name = '4GI<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<PageDown><Esc>'
+
+[[case]]
+name = '4GI<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<S-Up>X<Esc>'
+
+[[case]]
+name = '4GI<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<S-Up><Esc>'
+
+[[case]]
+name = '4GI<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<S-Down>X<Esc>'
+
+[[case]]
+name = '4GI<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<S-Down><Esc>'
+
+[[case]]
+name = '4GI<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<C-Home>X<Esc>'
+
+[[case]]
+name = '4GI<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<C-End>X<Esc>'
+
+[[case]]
+name = '4GI<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Up><Left>X<Esc>'
+
+[[case]]
+name = '4GI<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Up><Left><Esc>'
+
+[[case]]
+name = '4GI<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Up><End>X<Esc>'
+
+[[case]]
+name = '4GI<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Up><End><Esc>'
+
+[[case]]
+name = '4GI<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '4GI<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>4GI<Up><Up><Up><Esc>'
+
+[[case]]
+name = '7Gi<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up>X<Esc>'
+
+[[case]]
+name = '7Gi<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><Esc>'
+
+[[case]]
+name = '7Gi<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up>'
+
+[[case]]
+name = '7Gi<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Down>X<Esc>'
+
+[[case]]
+name = '7Gi<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Down><Esc>'
+
+[[case]]
+name = '7Gi<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Down>'
+
+[[case]]
+name = '7Gi<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><Up>X<Esc>'
+
+[[case]]
+name = '7Gi<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><Up><Esc>'
+
+[[case]]
+name = '7Gi<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><Up>'
+
+[[case]]
+name = '7Gi<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Down><Down>X<Esc>'
+
+[[case]]
+name = '7Gi<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Down><Down><Esc>'
+
+[[case]]
+name = '7Gi<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Down><Down>'
+
+[[case]]
+name = '7Gi<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<C-g>kX<Esc>'
+
+[[case]]
+name = '7Gi<C-g>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<C-g>k'
+
+[[case]]
+name = '7Gi<C-g>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<C-g>j<Esc>'
+
+[[case]]
+name = '7Gi<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><Down>X<Esc>'
+
+[[case]]
+name = '7Gi<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><Down><Esc>'
+
+[[case]]
+name = '7Gi<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><Down>'
+
+[[case]]
+name = '7Gi<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Down><Up>X<Esc>'
+
+[[case]]
+name = '7Gi<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Down><Up><Esc>'
+
+[[case]]
+name = '7Gi<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Down><Up>'
+
+[[case]]
+name = '7Gi<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<C-o>kX<Esc>'
+
+[[case]]
+name = '7Gi<C-o>k fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<C-o>k'
+
+[[case]]
+name = '7Gi<C-o>j<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<C-o>j<Esc>'
+
+[[case]]
+name = '7Gi<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Left>X<Esc>'
+
+[[case]]
+name = '7Gi<Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Left>'
+
+[[case]]
+name = '7Gi<Right><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Right><Esc>'
+
+[[case]]
+name = '7Gi<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Home>X<Esc>'
+
+[[case]]
+name = '7Gi<Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Home>'
+
+[[case]]
+name = '7Gi<End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<End><Esc>'
+
+[[case]]
+name = '7Gi<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<PageUp>X<Esc>'
+
+[[case]]
+name = '7Gi<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<PageUp><Esc>'
+
+[[case]]
+name = '7Gi<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<PageUp>'
+
+[[case]]
+name = '7Gi<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<PageDown>X<Esc>'
+
+[[case]]
+name = '7Gi<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<PageDown><Esc>'
+
+[[case]]
+name = '7Gi<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<PageDown>'
+
+[[case]]
+name = '7Gi<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<S-Up>X<Esc>'
+
+[[case]]
+name = '7Gi<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<S-Up><Esc>'
+
+[[case]]
+name = '7Gi<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<S-Up>'
+
+[[case]]
+name = '7Gi<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<S-Down>X<Esc>'
+
+[[case]]
+name = '7Gi<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<S-Down><Esc>'
+
+[[case]]
+name = '7Gi<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<S-Down>'
+
+[[case]]
+name = '7Gi<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<C-Home>X<Esc>'
+
+[[case]]
+name = '7Gi<C-Home> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<C-Home>'
+
+[[case]]
+name = '7Gi<C-End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<C-End><Esc>'
+
+[[case]]
+name = '7Gi<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><Left>X<Esc>'
+
+[[case]]
+name = '7Gi<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><Left><Esc>'
+
+[[case]]
+name = '7Gi<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><Left>'
+
+[[case]]
+name = '7Gi<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><End>X<Esc>'
+
+[[case]]
+name = '7Gi<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><End><Esc>'
+
+[[case]]
+name = '7Gi<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><End>'
+
+[[case]]
+name = '7Gi<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '7Gi<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><Up><Up><Esc>'
+
+[[case]]
+name = '7Gi<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gi<Up><Up><Up>'
+
+[[case]]
+name = '7GA<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up>X<Esc>'
+
+[[case]]
+name = '7GA<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><Esc>'
+
+[[case]]
+name = '7GA<Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up>'
+
+[[case]]
+name = '7GA<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Down>X<Esc>'
+
+[[case]]
+name = '7GA<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Down><Esc>'
+
+[[case]]
+name = '7GA<Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Down>'
+
+[[case]]
+name = '7GA<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><Up>X<Esc>'
+
+[[case]]
+name = '7GA<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><Up><Esc>'
+
+[[case]]
+name = '7GA<Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><Up>'
+
+[[case]]
+name = '7GA<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Down><Down>X<Esc>'
+
+[[case]]
+name = '7GA<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Down><Down><Esc>'
+
+[[case]]
+name = '7GA<Down><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Down><Down>'
+
+[[case]]
+name = '7GA<C-g>k<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-g>k<Esc>'
+
+[[case]]
+name = '7GA<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-g>jX<Esc>'
+
+[[case]]
+name = '7GA<C-g>j fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-g>j'
+
+[[case]]
+name = '7GA<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><Down>X<Esc>'
+
+[[case]]
+name = '7GA<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><Down><Esc>'
+
+[[case]]
+name = '7GA<Up><Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><Down>'
+
+[[case]]
+name = '7GA<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Down><Up>X<Esc>'
+
+[[case]]
+name = '7GA<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Down><Up><Esc>'
+
+[[case]]
+name = '7GA<Down><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Down><Up>'
+
+[[case]]
+name = '7GA<Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Left><Esc>'
+
+[[case]]
+name = '7GA<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Right>X<Esc>'
+
+[[case]]
+name = '7GA<Right> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Right>'
+
+[[case]]
+name = '7GA<Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Home><Esc>'
+
+[[case]]
+name = '7GA<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<End>X<Esc>'
+
+[[case]]
+name = '7GA<End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<End>'
+
+[[case]]
+name = '7GA<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<PageUp>X<Esc>'
+
+[[case]]
+name = '7GA<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<PageUp><Esc>'
+
+[[case]]
+name = '7GA<PageUp> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<PageUp>'
+
+[[case]]
+name = '7GA<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<PageDown>X<Esc>'
+
+[[case]]
+name = '7GA<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<PageDown><Esc>'
+
+[[case]]
+name = '7GA<PageDown> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<PageDown>'
+
+[[case]]
+name = '7GA<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<S-Up>X<Esc>'
+
+[[case]]
+name = '7GA<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<S-Up><Esc>'
+
+[[case]]
+name = '7GA<S-Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<S-Up>'
+
+[[case]]
+name = '7GA<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<S-Down>X<Esc>'
+
+[[case]]
+name = '7GA<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<S-Down><Esc>'
+
+[[case]]
+name = '7GA<S-Down> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<S-Down>'
+
+[[case]]
+name = '7GA<C-Home><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-Home><Esc>'
+
+[[case]]
+name = '7GA<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-End>X<Esc>'
+
+[[case]]
+name = '7GA<C-End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<C-End>'
+
+[[case]]
+name = '7GA<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><Left>X<Esc>'
+
+[[case]]
+name = '7GA<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><Left><Esc>'
+
+[[case]]
+name = '7GA<Up><Left> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><Left>'
+
+[[case]]
+name = '7GA<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><End>X<Esc>'
+
+[[case]]
+name = '7GA<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><End><Esc>'
+
+[[case]]
+name = '7GA<Up><End> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><End>'
+
+[[case]]
+name = '7GA<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '7GA<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><Up><Up><Esc>'
+
+[[case]]
+name = '7GA<Up><Up><Up> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GA<Up><Up><Up>'
+
+[[case]]
+name = '7Ga<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Up>X<Esc>'
+
+[[case]]
+name = '7Ga<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Up><Esc>'
+
+[[case]]
+name = '7Ga<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Down>X<Esc>'
+
+[[case]]
+name = '7Ga<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Down><Esc>'
+
+[[case]]
+name = '7Ga<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Up><Up>X<Esc>'
+
+[[case]]
+name = '7Ga<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Up><Up><Esc>'
+
+[[case]]
+name = '7Ga<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Down><Down>X<Esc>'
+
+[[case]]
+name = '7Ga<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Down><Down><Esc>'
+
+[[case]]
+name = '7Ga<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<C-g>kX<Esc>'
+
+[[case]]
+name = '7Ga<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<C-g>jX<Esc>'
+
+[[case]]
+name = '7Ga<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Up><Down>X<Esc>'
+
+[[case]]
+name = '7Ga<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Up><Down><Esc>'
+
+[[case]]
+name = '7Ga<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Down><Up>X<Esc>'
+
+[[case]]
+name = '7Ga<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Down><Up><Esc>'
+
+[[case]]
+name = '7Ga<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<C-o>kX<Esc>'
+
+[[case]]
+name = '7Ga<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<C-o>jX<Esc>'
+
+[[case]]
+name = '7Ga<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Left>X<Esc>'
+
+[[case]]
+name = '7Ga<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Right>X<Esc>'
+
+[[case]]
+name = '7Ga<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Home>X<Esc>'
+
+[[case]]
+name = '7Ga<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<End>X<Esc>'
+
+[[case]]
+name = '7Ga<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<PageUp>X<Esc>'
+
+[[case]]
+name = '7Ga<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<PageUp><Esc>'
+
+[[case]]
+name = '7Ga<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<PageDown>X<Esc>'
+
+[[case]]
+name = '7Ga<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<PageDown><Esc>'
+
+[[case]]
+name = '7Ga<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<S-Up>X<Esc>'
+
+[[case]]
+name = '7Ga<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<S-Up><Esc>'
+
+[[case]]
+name = '7Ga<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<S-Down>X<Esc>'
+
+[[case]]
+name = '7Ga<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<S-Down><Esc>'
+
+[[case]]
+name = '7Ga<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<C-Home>X<Esc>'
+
+[[case]]
+name = '7Ga<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<C-End>X<Esc>'
+
+[[case]]
+name = '7Ga<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Up><Left>X<Esc>'
+
+[[case]]
+name = '7Ga<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Up><Left><Esc>'
+
+[[case]]
+name = '7Ga<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Up><End>X<Esc>'
+
+[[case]]
+name = '7Ga<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Up><End><Esc>'
+
+[[case]]
+name = '7Ga<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '7Ga<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7Ga<Up><Up><Up><Esc>'
+
+[[case]]
+name = '7GR<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Up>X<Esc>'
+
+[[case]]
+name = '7GR<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Up><Esc>'
+
+[[case]]
+name = '7GR<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Down>X<Esc>'
+
+[[case]]
+name = '7GR<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Down><Esc>'
+
+[[case]]
+name = '7GR<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Up><Up>X<Esc>'
+
+[[case]]
+name = '7GR<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Up><Up><Esc>'
+
+[[case]]
+name = '7GR<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Down><Down>X<Esc>'
+
+[[case]]
+name = '7GR<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Down><Down><Esc>'
+
+[[case]]
+name = '7GR<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<C-g>kX<Esc>'
+
+[[case]]
+name = '7GR<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<C-g>jX<Esc>'
+
+[[case]]
+name = '7GR<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Up><Down>X<Esc>'
+
+[[case]]
+name = '7GR<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Up><Down><Esc>'
+
+[[case]]
+name = '7GR<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Down><Up>X<Esc>'
+
+[[case]]
+name = '7GR<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Down><Up><Esc>'
+
+[[case]]
+name = '7GR<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<C-o>kX<Esc>'
+
+[[case]]
+name = '7GR<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<C-o>jX<Esc>'
+
+[[case]]
+name = '7GR<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Left>X<Esc>'
+
+[[case]]
+name = '7GR<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Right>X<Esc>'
+
+[[case]]
+name = '7GR<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Home>X<Esc>'
+
+[[case]]
+name = '7GR<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<End>X<Esc>'
+
+[[case]]
+name = '7GR<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<PageUp>X<Esc>'
+
+[[case]]
+name = '7GR<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<PageUp><Esc>'
+
+[[case]]
+name = '7GR<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<PageDown>X<Esc>'
+
+[[case]]
+name = '7GR<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<PageDown><Esc>'
+
+[[case]]
+name = '7GR<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<S-Up>X<Esc>'
+
+[[case]]
+name = '7GR<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<S-Up><Esc>'
+
+[[case]]
+name = '7GR<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<S-Down>X<Esc>'
+
+[[case]]
+name = '7GR<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<S-Down><Esc>'
+
+[[case]]
+name = '7GR<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<C-Home>X<Esc>'
+
+[[case]]
+name = '7GR<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<C-End>X<Esc>'
+
+[[case]]
+name = '7GR<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Up><Left>X<Esc>'
+
+[[case]]
+name = '7GR<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Up><Left><Esc>'
+
+[[case]]
+name = '7GR<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Up><End>X<Esc>'
+
+[[case]]
+name = '7GR<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Up><End><Esc>'
+
+[[case]]
+name = '7GR<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '7GR<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GR<Up><Up><Up><Esc>'
+
+[[case]]
+name = '7GI<Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Up>X<Esc>'
+
+[[case]]
+name = '7GI<Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Up><Esc>'
+
+[[case]]
+name = '7GI<Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Down>X<Esc>'
+
+[[case]]
+name = '7GI<Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Down><Esc>'
+
+[[case]]
+name = '7GI<Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Up><Up>X<Esc>'
+
+[[case]]
+name = '7GI<Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Up><Up><Esc>'
+
+[[case]]
+name = '7GI<Down><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Down><Down>X<Esc>'
+
+[[case]]
+name = '7GI<Down><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Down><Down><Esc>'
+
+[[case]]
+name = '7GI<C-g>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<C-g>kX<Esc>'
+
+[[case]]
+name = '7GI<C-g>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<C-g>jX<Esc>'
+
+[[case]]
+name = '7GI<Up><Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Up><Down>X<Esc>'
+
+[[case]]
+name = '7GI<Up><Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Up><Down><Esc>'
+
+[[case]]
+name = '7GI<Down><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Down><Up>X<Esc>'
+
+[[case]]
+name = '7GI<Down><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Down><Up><Esc>'
+
+[[case]]
+name = '7GI<C-o>kX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<C-o>kX<Esc>'
+
+[[case]]
+name = '7GI<C-o>jX<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<C-o>jX<Esc>'
+
+[[case]]
+name = '7GI<Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Left>X<Esc>'
+
+[[case]]
+name = '7GI<Right>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Right>X<Esc>'
+
+[[case]]
+name = '7GI<Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Home>X<Esc>'
+
+[[case]]
+name = '7GI<End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<End>X<Esc>'
+
+[[case]]
+name = '7GI<PageUp>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<PageUp>X<Esc>'
+
+[[case]]
+name = '7GI<PageUp><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<PageUp><Esc>'
+
+[[case]]
+name = '7GI<PageDown>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<PageDown>X<Esc>'
+
+[[case]]
+name = '7GI<PageDown><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<PageDown><Esc>'
+
+[[case]]
+name = '7GI<S-Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<S-Up>X<Esc>'
+
+[[case]]
+name = '7GI<S-Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<S-Up><Esc>'
+
+[[case]]
+name = '7GI<S-Down>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<S-Down>X<Esc>'
+
+[[case]]
+name = '7GI<S-Down><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<S-Down><Esc>'
+
+[[case]]
+name = '7GI<C-Home>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<C-Home>X<Esc>'
+
+[[case]]
+name = '7GI<C-End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<C-End>X<Esc>'
+
+[[case]]
+name = '7GI<Up><Left>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Up><Left>X<Esc>'
+
+[[case]]
+name = '7GI<Up><Left><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Up><Left><Esc>'
+
+[[case]]
+name = '7GI<Up><End>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Up><End>X<Esc>'
+
+[[case]]
+name = '7GI<Up><End><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Up><End><Esc>'
+
+[[case]]
+name = '7GI<Up><Up><Up>X<Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Up><Up><Up>X<Esc>'
+
+[[case]]
+name = '7GI<Up><Up><Up><Esc> fdo=insert'
+keys = ':3,5fold<CR>:7,8fold<CR>7GI<Up><Up><Up><Esc>'

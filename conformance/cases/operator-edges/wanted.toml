@@ -1,0 +1,39 @@
+[[case]]
+name = "G$wgg on 'a long first line\\nx\\nend'"
+keys = "G$wgg"
+buffer = "a long first line\nx\nend"
+
+[[case]]
+name = "Gwgg on 'a long first line\\nx\\nend'"
+keys = "Gwgg"
+buffer = "a long first line\nx\nend"
+
+[[case]]
+name = "G2wgg on 'a long first line\\nx\\nend'"
+keys = "G2wgg"
+buffer = "a long first line\nx\nend"
+
+[[case]]
+name = "G$w2k on 'a long first line\\nx\\nend'"
+keys = "G$w2k"
+buffer = "a long first line\nx\nend"
+
+[[case]]
+name = "$jx:undo<CR>k on 'a long first line\\nx\\nend'"
+keys = "$jx:undo<CR>k"
+buffer = "a long first line\nx\nend"
+
+[[case]]
+name = "$jx:undo<CR>2k on 'a long first line\\nx\\nend'"
+keys = "$jx:undo<CR>2k"
+buffer = "a long first line\nx\nend"
+
+[[case]]
+name = "5ljx:undo<CR>k on 'a long first line\\nx\\nend'"
+keys = "5ljx:undo<CR>k"
+buffer = "a long first line\nx\nend"
+
+[[case]]
+name = "5ljx:undo<CR>:redo<CR>k on 'a long first line\\nx\\nend'"
+keys = "5ljx:undo<CR>:redo<CR>k"
+buffer = "a long first line\nx\nend"

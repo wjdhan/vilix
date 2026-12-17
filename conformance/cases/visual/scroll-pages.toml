@@ -1,0 +1,86 @@
+# There are lines above and below the window, including lines shorter than
+# the desired column. Observe both the viewport and what is selected.
+[defaults]
+buffer = """
+a
+    line 2
+    line 3
+a
+    line 5
+    line 6
+a
+    line 8
+    line 9
+a
+    line 11
+    line 12
+a
+    line 14
+    line 15
+a
+    line 17
+    line 18
+a
+    line 20
+    line 21
+a
+    line 23
+    line 24
+a
+    line 26
+    line 27
+a
+    line 29
+    line 30
+a
+    line 32
+    line 33
+a
+    line 35
+    line 36
+a
+    line 38
+    line 39
+a
+    line 41
+    line 42
+a
+    line 44
+    line 45
+a
+    line 47
+    line 48
+a
+    line 50
+    line 51
+a
+    line 53
+    line 54
+a
+    line 56
+    line 57
+a
+    line 59
+    line 60
+"""
+cursor = [32, 6]
+
+[[product]]
+name = "{mode}{count}{scroll}{after} between pages"
+keys = "{mode}{count}{scroll}{after}"
+axes = [
+    [{mode = "v"}, {mode = "V"}, {mode = "<C-v>"}],
+    [{count = ""}, {count = "2"}],
+    [{scroll = "<C-e>"}, {scroll = "<C-y>"}, {scroll = "<C-d>"}, {scroll = "<C-u>"}, {scroll = "<C-f>"}, {scroll = "<C-b>"}, {scroll = "<PageDown>"}, {scroll = "<PageUp>"}],
+    [{after = ""}, {after = "x"}],
+]
+
+# The deletion takes the displayed top line with it. A short move back to
+# the start of the selection scrolls to that line, a long one recenters.
+[[product]]
+name = "{mode}{n}jztx deletes the old top"
+keys = "{mode}{n}jztx"
+axes = [
+    [{mode = "v"}, {mode = "V"}],
+    [{n = "5"}, {n = "9"}, {n = "10"}, {n = "11"}, {n = "16"}, {n = "19"}, {n = "24"}],
+]

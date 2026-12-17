@@ -1,0 +1,8 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"forgetting the preferred branch exposes its most recently visited sibling","input":"209bbffee33cbdcc","text":"Bbcdef\n","cursor":[1,0],"registers":{"\"":{"text":"a","type":"charwise"},"-":{"text":"a","type":"charwise"},".":{"text":"D","type":"charwise"},":":{"text":"undo!","type":"charwise"}},"marks":{"'":[1,0],".":[1,0],"[":[1,0],"]":[1,0],"^":[1,1]}},
+    {"name":"limit discards least recently visited alternate at the oldest fork","input":"d6448588612c2f11","text":"Bbcdef\n","cursor":[1,0],"registers":{"\"":{"text":"c","type":"charwise"},"-":{"text":"c","type":"charwise"},".":{"text":"D","type":"charwise"},":":{"text":"undo 3","type":"charwise"}},"marks":{"'":[1,0],".":[1,0],"[":[1,0],"]":[1,0],"^":[1,1]}},
+    {"name":"a reused change number does not restore marks of a forgotten put","input":"4f1619ce1e503dfc","text":"abcdef\n","cursor":[1,0],"registers":{"\"":{"text":"a","type":"charwise"},"-":{"text":"a","type":"charwise"},"0":{"text":"abcdef\n","type":"linewise"},":":{"text":"undo!","type":"charwise"}},"marks":{"'":[1,0],".":[1,0],"[":[1,0],"]":[1,0]}}
+  ]
+}

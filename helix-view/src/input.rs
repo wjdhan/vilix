@@ -139,6 +139,8 @@ pub(crate) mod keys {
     pub(crate) const PRINT_SCREEN: &str = "printscreen";
     pub(crate) const PAUSE: &str = "pause";
     pub(crate) const MENU: &str = "menu";
+    pub(crate) const UNDO: &str = "undo";
+    pub(crate) const HELP: &str = "help";
     pub(crate) const KEYPAD_BEGIN: &str = "keypadbegin";
     pub(crate) const PLAY: &str = "play";
     pub(crate) const PAUSE_MEDIA: &str = "pausemedia";
@@ -222,6 +224,8 @@ impl fmt::Display for KeyEvent {
             KeyCode::PrintScreen => f.write_str(keys::PRINT_SCREEN)?,
             KeyCode::Pause => f.write_str(keys::PAUSE)?,
             KeyCode::Menu => f.write_str(keys::MENU)?,
+            KeyCode::Undo => f.write_str(keys::UNDO)?,
+            KeyCode::Help => f.write_str(keys::HELP)?,
             KeyCode::KeypadBegin => f.write_str(keys::KEYPAD_BEGIN)?,
             KeyCode::Media(MediaKeyCode::Play) => f.write_str(keys::PLAY)?,
             KeyCode::Media(MediaKeyCode::Pause) => f.write_str(keys::PAUSE_MEDIA)?,
@@ -289,6 +293,8 @@ impl UnicodeWidthStr for KeyEvent {
             KeyCode::PrintScreen => keys::PRINT_SCREEN.len(),
             KeyCode::Pause => keys::PAUSE.len(),
             KeyCode::Menu => keys::MENU.len(),
+            KeyCode::Undo => keys::UNDO.len(),
+            KeyCode::Help => keys::HELP.len(),
             KeyCode::KeypadBegin => keys::KEYPAD_BEGIN.len(),
             KeyCode::Media(MediaKeyCode::Play) => keys::PLAY.len(),
             KeyCode::Media(MediaKeyCode::Pause) => keys::PAUSE_MEDIA.len(),
@@ -370,6 +376,8 @@ impl std::str::FromStr for KeyEvent {
             keys::PRINT_SCREEN => KeyCode::PrintScreen,
             keys::PAUSE => KeyCode::Pause,
             keys::MENU => KeyCode::Menu,
+            keys::UNDO => KeyCode::Undo,
+            keys::HELP => KeyCode::Help,
             keys::KEYPAD_BEGIN => KeyCode::KeypadBegin,
             keys::PLAY => KeyCode::Media(MediaKeyCode::Play),
             keys::PAUSE_MEDIA => KeyCode::Media(MediaKeyCode::Pause),

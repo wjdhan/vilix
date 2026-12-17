@@ -1,0 +1,226 @@
+# The lines of a closed fold are one line to `j`, `k` and the other Motions
+# over lines, and to their counts. Each case makes closed folds of the lines 3 to 5 and 8 to 9 first.
+
+[defaults]
+buffer = """
+l1 a
+l2 a
+l3 a
+l4 a
+l5 a
+l6 a
+l7 a
+l8 a
+l9 a
+l10 a
+l11 a
+l12 a
+"""
+
+[[case]]
+name = 'j'
+keys = ':3,5fold<CR>:8,9fold<CR>j'
+
+[[case]]
+name = '2j'
+keys = ':3,5fold<CR>:8,9fold<CR>2j'
+
+[[case]]
+name = '3j'
+keys = ':3,5fold<CR>:8,9fold<CR>3j'
+
+[[case]]
+name = '5j'
+keys = ':3,5fold<CR>:8,9fold<CR>5j'
+
+[[case]]
+name = '6j'
+keys = ':3,5fold<CR>:8,9fold<CR>6j'
+
+[[case]]
+name = '20j'
+keys = ':3,5fold<CR>:8,9fold<CR>20j'
+
+[[case]]
+name = 'Gk'
+keys = ':3,5fold<CR>:8,9fold<CR>Gk'
+
+[[case]]
+name = 'G3k'
+keys = ':3,5fold<CR>:8,9fold<CR>G3k'
+
+[[case]]
+name = 'G4k'
+keys = ':3,5fold<CR>:8,9fold<CR>G4k'
+
+[[case]]
+name = 'G6k'
+keys = ':3,5fold<CR>:8,9fold<CR>G6k'
+
+[[case]]
+name = 'G7k'
+keys = ':3,5fold<CR>:8,9fold<CR>G7k'
+
+[[case]]
+name = 'G20k'
+keys = ':3,5fold<CR>:8,9fold<CR>G20k'
+
+[[case]]
+name = '+'
+keys = ':3,5fold<CR>:8,9fold<CR>+'
+
+[[case]]
+name = '3+'
+keys = ':3,5fold<CR>:8,9fold<CR>3+'
+
+[[case]]
+name = 'G-'
+keys = ':3,5fold<CR>:8,9fold<CR>G-'
+
+[[case]]
+name = 'G4-'
+keys = ':3,5fold<CR>:8,9fold<CR>G4-'
+
+[[case]]
+name = '<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR><CR>'
+
+[[case]]
+name = '3<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>3<CR>'
+
+[[case]]
+name = '3_'
+keys = ':3,5fold<CR>:8,9fold<CR>3_'
+
+[[case]]
+name = '4_'
+keys = ':3,5fold<CR>:8,9fold<CR>4_'
+
+[[case]]
+name = 'd3_'
+keys = ':3,5fold<CR>:8,9fold<CR>d3_'
+
+[[case]]
+name = 'jd3_'
+keys = ':3,5fold<CR>:8,9fold<CR>jd3_'
+
+[[case]]
+name = 'y3_'
+keys = ':3,5fold<CR>:8,9fold<CR>y3_'
+
+[[case]]
+name = '4G'
+keys = ':3,5fold<CR>:8,9fold<CR>4G'
+
+[[case]]
+name = '4Gj'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gj'
+
+[[case]]
+name = '4Gk'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gk'
+
+[[case]]
+name = '4G2j'
+keys = ':3,5fold<CR>:8,9fold<CR>4G2j'
+
+[[case]]
+name = '4G2k'
+keys = ':3,5fold<CR>:8,9fold<CR>4G2k'
+
+[[case]]
+name = '4G+'
+keys = ':3,5fold<CR>:8,9fold<CR>4G+'
+
+[[case]]
+name = '4G-'
+keys = ':3,5fold<CR>:8,9fold<CR>4G-'
+
+[[case]]
+name = '4G_'
+keys = ':3,5fold<CR>:8,9fold<CR>4G_'
+
+[[case]]
+name = '<Down>'
+keys = ':3,5fold<CR>:8,9fold<CR><Down>'
+
+[[case]]
+name = '2<Down>'
+keys = ':3,5fold<CR>:8,9fold<CR>2<Down>'
+
+[[case]]
+name = 'G3<Up>'
+keys = ':3,5fold<CR>:8,9fold<CR>G3<Up>'
+
+[[case]]
+name = '<C-n>'
+keys = ':3,5fold<CR>:8,9fold<CR><C-n>'
+
+[[case]]
+name = 'G<C-p>'
+keys = ':3,5fold<CR>:8,9fold<CR>G<C-p>'
+
+[[case]]
+name = '<C-j>'
+keys = ':3,5fold<CR>:8,9fold<CR><C-j>'
+
+[[case]]
+name = 'j with nofoldenable'
+keys = ':3,5fold<CR>:8,9fold<CR>j'
+options = { foldenable = false }
+
+[[case]]
+name = 'j with foldminlines=2'
+keys = ':3,5fold<CR>:8,9fold<CR>j'
+options = { foldminlines = 2 }
+
+[[case]]
+name = 'j with foldminlines=3'
+keys = ':3,5fold<CR>:8,9fold<CR>j'
+options = { foldminlines = 3 }
+
+[[case]]
+name = '3j with nofoldenable'
+keys = ':3,5fold<CR>:8,9fold<CR>3j'
+options = { foldenable = false }
+
+[[case]]
+name = '3j with foldminlines=2'
+keys = ':3,5fold<CR>:8,9fold<CR>3j'
+options = { foldminlines = 2 }
+
+[[case]]
+name = '3j with foldminlines=3'
+keys = ':3,5fold<CR>:8,9fold<CR>3j'
+options = { foldminlines = 3 }
+
+[[case]]
+name = 'Gk with nofoldenable'
+keys = ':3,5fold<CR>:8,9fold<CR>Gk'
+options = { foldenable = false }
+
+[[case]]
+name = 'Gk with foldminlines=2'
+keys = ':3,5fold<CR>:8,9fold<CR>Gk'
+options = { foldminlines = 2 }
+
+[[case]]
+name = 'Gk with foldminlines=3'
+keys = ':3,5fold<CR>:8,9fold<CR>Gk'
+options = { foldminlines = 3 }
+
+[[case]]
+name = 'G4k with nofoldenable'
+keys = ':3,5fold<CR>:8,9fold<CR>G4k'
+options = { foldenable = false }
+
+[[case]]
+name = 'G4k with foldminlines=2'
+keys = ':3,5fold<CR>:8,9fold<CR>G4k'
+options = { foldminlines = 2 }
+
+[[case]]
+name = 'G4k with foldminlines=3'
+keys = ':3,5fold<CR>:8,9fold<CR>G4k'
+options = { foldminlines = 3 }

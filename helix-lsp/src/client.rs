@@ -781,7 +781,7 @@ impl Client {
             },
             trace: None,
             client_info: Some(lsp::ClientInfo {
-                name: String::from("helix"),
+                name: String::from("vilix"),
                 version: Some(String::from(VERSION_AND_GIT_HASH)),
             }),
             locale: None, // TODO

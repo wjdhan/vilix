@@ -20,6 +20,9 @@ pub struct Args {
     pub config_file: Option<PathBuf>,
     pub files: IndexMap<PathBuf, Vec<Position>>,
     pub working_directory: Option<PathBuf>,
+    /// The vilix data directory, where it is not the one of the platform.
+    /// No flag of the command line sets it: the tests give a temporary one.
+    pub data_directory: Option<PathBuf>,
 }
 
 impl Args {
@@ -48,8 +51,8 @@ impl Args {
                 "--" => break, // stop parsing at this point treat the remaining as files
                 "--version" => args.display_version = true,
                 "--help" => args.display_help = true,
-                "--strict" => args.strict = true,
                 "--tutor" => args.load_tutor = true,
+                "--strict" => args.strict = true,
                 "--vsplit" => match args.split {
                     Some(_) => anyhow::bail!("can only set a split once of a specific type"),
                     None => args.split = Some(Layout::Vertical),

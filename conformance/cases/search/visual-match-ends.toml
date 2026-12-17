@@ -1,0 +1,75 @@
+# Where `gn` and `gN` put the cursor of a Visual area, by where the area
+# starts and where its cursor is; and what Visual `*` and `#` search for.
+
+[defaults]
+buffer = "a foo b foo c\n"
+
+[[product]]
+name = 'area from {anchor} cursor at {cursor} then {count}{match}'
+keys = '/foo<CR>{anchor}|v{cursor}|{count}{match}<Esc>'
+axes = [
+  [{anchor='1'}, {anchor='5'}, {anchor='6'}, {anchor='9'}, {anchor='12'}],
+  [{cursor='1'}, {cursor='2'}, {cursor='4'}, {cursor='5'}, {cursor='8'}, {cursor='11'}, {cursor='13'}],
+  [{count=''}, {count='2'}],
+  [{match='gn'}, {match='gN'}],
+]
+
+[[product]]
+name = '{visual} becomes charwise with {match}'
+buffer = "a foo b foo c\nd foo end\n"
+keys = '/foo<CR>{visual}{match}'
+axes = [
+  [{visual='V'}, {visual='<C-v>'}, {visual='jV'}, {visual='G$<C-v>'}],
+  [{match='gn'}, {match='gN'}],
+]
+
+[[product]]
+name = '{match} twice from Normal mode, {second}'
+buffer = "a foo b foo c\nd foo end\n"
+keys = '/foo<CR>{match}{second}<Esc>'
+axes = [
+  [{match='gn'}, {match='gN'}],
+  [{second='gn'}, {second='gN'}],
+]
+
+[[product]]
+name = 'nowrapscan {keys}'
+buffer = "a foo b foo c\nd foo end\n"
+options = { wrapscan = false }
+keys = '/foo<CR>{keys}'
+axes = [[{keys='G$gn'}, {keys='G$vgn'}, {keys='gg0gN'}, {keys='gg0vgN'}, {keys='ggvgn<Esc>'}, {keys='G$vgN<Esc>'}]]
+
+[[case]]
+name = 'gn with no pattern'
+keys = 'gn'
+
+[[case]]
+name = 'gn with no match'
+keys = '/zzz<CR>gn'
+
+[[product]]
+name = 'selected {what} {direction}'
+buffer = "a/b a\\b a?b a/b\na\\b a?b\n"
+keys = '{what}{direction}'
+axes = [
+  [{what='0v2l'}, {what='4|v2l'}, {what='8|v2l'}, {what='$v2h'}, {what='$vj0'}],
+  [{direction='*'}, {direction='#'}, {direction='2*'}, {direction='*n'}, {direction='#n'}, {direction='*N'}],
+]
+
+[[product]]
+name = 'selected lines {what} {direction}'
+buffer = "ab\ncd ab\nab\ncd\nb\nb\nx\n"
+keys = '{what}{direction}'
+axes = [
+  [{what='V'}, {what='Vj'}, {what='jjVj'}, {what='l<C-v>j'}, {what='4j<C-v>j'}],
+  [{direction='*'}, {direction='#'}],
+]
+
+[[product]]
+name = 'selected text with {options} {direction}'
+buffer = "Abc abc ABC a.c\n"
+keys = '{keys}{direction}'
+axes = [
+  [{options='ignorecase', keys=':set ic<CR>0v2l'}, {options='smartcase', keys=':set ic scs<CR>0v2l'}, {options='nowrapscan', keys=':set nows<CR>0v2l'}, {options='nomagic', keys=':set nomagic<CR>$v2h'}],
+  [{direction='*'}, {direction='#'}],
+]

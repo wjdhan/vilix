@@ -1,0 +1,479 @@
+# Window sizes: `CTRL-W + - < > = _ |` with counts, `z{height}<CR>`, and the
+# options `winheight`, `winwidth`, `winminheight`, `winminwidth` and
+# `equalalways` under default and other values. A window that fills the
+# height of the screen can be made lower: the Oracle gives the lines to its
+# command line, here they stay unused below the windows.
+
+[defaults]
+buffer = """
+one
+two
+three
+"""
+
+# CTRL-W + and CTRL-W -: the height of the current window
+[[case]]
+name = '+'
+keys = '<C-w>s<C-w>+'
+
+[[case]]
+name = '+ with a count'
+keys = '<C-w>s5<C-w>+'
+
+[[case]]
+name = '+ with the count after CTRL-W'
+keys = '<C-w>s<C-w>5+'
+
+[[case]]
+name = '+ with a count before and after CTRL-W: the counts multiply'
+keys = '<C-w>s2<C-w>3+'
+
+[[case]]
+name = '+ with a count larger than the room: the other window keeps one line'
+keys = '<C-w>s99<C-w>+'
+
+[[case]]
+name = '+ takes from the windows below first, then from those above'
+keys = '<C-w>s<C-w>s<C-w>j8<C-w>+'
+
+[[case]]
+name = '+ in the lower of two windows takes from the upper one'
+keys = '<C-w>s<C-w>j5<C-w>+'
+
+[[case]]
+name = '+ in a row makes the whole row higher'
+keys = '<C-w>s<C-w>v5<C-w>+'
+
+[[case]]
+name = '+ in a column beside a window: the column cannot grow'
+keys = '<C-w>v<C-w>s<C-w>s5<C-w>+'
+
+[[case]]
+name = '+ in the only window does nothing'
+keys = '5<C-w>+'
+
+[[case]]
+name = '+ with winminheight 0: the other window is only a status line'
+keys = '<C-w>s99<C-w>+'
+options = { winminheight = 0 }
+
+[[case]]
+name = '+ with winminheight 3'
+keys = '<C-w>s99<C-w>+'
+options = { winminheight = 3, winheight = 3 }
+
+[[case]]
+name = '-'
+keys = '<C-w>s<C-w>-'
+
+[[case]]
+name = '- with a count'
+keys = '<C-w>s5<C-w>-'
+
+[[case]]
+name = '- with the count after CTRL-W'
+keys = '<C-w>s<C-w>5-'
+
+[[case]]
+name = '- with a count larger than the height: one line stays'
+keys = '<C-w>s99<C-w>-'
+
+[[case]]
+name = '- gives the lines to the window below'
+keys = '<C-w>s<C-w>s<C-w>j3<C-w>-'
+
+[[case]]
+name = '- in the last window gives the lines to the window above'
+keys = '<C-w>s<C-w>s<C-w>b3<C-w>-'
+
+[[case]]
+name = '- in the only window: the lines are left unused'
+keys = '5<C-w>-'
+
+[[case]]
+name = '- then + in the only window: the lines are used again'
+keys = '5<C-w>-3<C-w>+'
+
+[[case]]
+name = '- in a row that fills the height: the lines are left unused'
+keys = '<C-w>v4<C-w>-'
+
+[[case]]
+name = '- with winminheight 0 keeps one line for the current window'
+keys = '<C-w>s99<C-w>-'
+options = { winminheight = 0 }
+
+[[case]]
+name = '- with winminheight 3'
+keys = '<C-w>s99<C-w>-'
+options = { winminheight = 3, winheight = 3 }
+
+# CTRL-W _ and CTRL-W CTRL-_: set the height
+[[case]]
+name = '_: as high as possible'
+keys = '<C-w>s<C-w>s<C-w>_'
+
+[[case]]
+name = '_ with a count'
+keys = '<C-w>s5<C-w>_'
+
+[[case]]
+name = '_ with the count after CTRL-W'
+keys = '<C-w>s<C-w>15_'
+
+[[case]]
+name = '_ with a count larger than the room'
+keys = '<C-w>s99<C-w>_'
+
+[[case]]
+name = '_ with the count 1'
+keys = '<C-w>s1<C-w>_'
+
+[[case]]
+name = '_ in the middle of three windows'
+keys = '<C-w>s<C-w>s<C-w>j<C-w>_'
+
+[[case]]
+name = '_ in the only window with a count: the lines are left unused'
+keys = '10<C-w>_'
+
+[[case]]
+name = '_ in the only window uses the unused lines again'
+keys = '10<C-w>_<C-w>_'
+
+[[case]]
+name = 'CTRL-_: as high as possible'
+keys = '<C-w>s<C-w>s<C-w><C-_>'
+
+[[case]]
+name = 'CTRL-_ with a count'
+keys = '<C-w>s5<C-w><C-_>'
+
+[[case]]
+name = 'CTRL-_ with the count after CTRL-W'
+keys = '<C-w>s<C-w>15<C-_>'
+
+[[case]]
+name = 'CTRL-_ with a count larger than the room'
+keys = '<C-w>s99<C-w><C-_>'
+
+[[case]]
+name = 'CTRL-_ with the count 1'
+keys = '<C-w>s1<C-w><C-_>'
+
+[[case]]
+name = 'CTRL-_ in the middle of three windows'
+keys = '<C-w>s<C-w>s<C-w>j<C-w><C-_>'
+
+[[case]]
+name = 'CTRL-_ in the only window with a count: the lines are left unused'
+keys = '10<C-w><C-_>'
+
+[[case]]
+name = 'CTRL-_ in the only window uses the unused lines again'
+keys = '10<C-w>_<C-w><C-_>'
+
+[[case]]
+name = '_ in a column beside a window takes the lines of its column'
+keys = '<C-w>v<C-w>s<C-w>_'
+
+[[case]]
+name = '_ with winminheight 0'
+keys = '<C-w>s<C-w>s<C-w>_'
+options = { winminheight = 0 }
+
+[[case]]
+name = '_ with winminheight 0, then to a window that is only a status line'
+keys = '<C-w>s<C-w>_<C-w>j'
+options = { winminheight = 0 }
+
+[[case]]
+name = '_ after the layout gave up lines: a column does not take them back'
+keys = '5<C-w>-<C-w>s<C-w>_'
+
+# CTRL-W > and CTRL-W <: the width of the current window
+[[case]]
+name = '>'
+keys = '<C-w>v<C-w>>'
+
+[[case]]
+name = '> with a count'
+keys = '<C-w>v5<C-w>>'
+
+[[case]]
+name = '> with the count after CTRL-W'
+keys = '<C-w>v<C-w>5>'
+
+[[case]]
+name = '> with a count larger than the room: the other window keeps one column'
+keys = '<C-w>v999<C-w>>'
+
+[[case]]
+name = '> takes from the windows right first, then from those left'
+keys = '<C-w>v<C-w>v<C-w>l60<C-w>>'
+options = { winwidth = 1 }
+
+[[case]]
+name = '> in the right of two windows takes from the left one'
+keys = '<C-w>v<C-w>l5<C-w>>'
+
+[[case]]
+name = '> in a column makes the whole column wider'
+keys = '<C-w>v<C-w>s5<C-w>>'
+
+[[case]]
+name = '> in a row above a window: the row cannot grow'
+keys = '<C-w>s<C-w>v<C-w>v5<C-w>>'
+
+[[case]]
+name = '> in the only window does nothing'
+keys = '5<C-w>>'
+
+[[case]]
+name = '> with winminwidth 0: the other window is only a separator'
+keys = '<C-w>v999<C-w>>'
+options = { winminwidth = 0 }
+
+[[case]]
+name = '> with winminwidth 10'
+keys = '<C-w>v999<C-w>>'
+options = { winminwidth = 10 }
+
+[[case]]
+name = '<'
+keys = '<C-w>v<C-w><lt>'
+
+[[case]]
+name = '< with a count'
+keys = '<C-w>v5<C-w><lt>'
+
+[[case]]
+name = '< with the count after CTRL-W'
+keys = '<C-w>v<C-w>5<lt>'
+
+[[case]]
+name = '< with a count larger than the width: one column stays'
+keys = '<C-w>v999<C-w><lt>'
+
+[[case]]
+name = '< gives the columns to the window right of it'
+keys = '<C-w>v<C-w>v<C-w>l3<C-w><lt>'
+options = { winwidth = 1 }
+
+[[case]]
+name = '< in the last window gives the columns to the window left of it'
+keys = '<C-w>v<C-w>v<C-w>b3<C-w><lt>'
+options = { winwidth = 1 }
+
+[[case]]
+name = '< in the only window does nothing'
+keys = '5<C-w><lt>'
+
+[[case]]
+name = '< with winminwidth 0 keeps one column for the current window'
+keys = '<C-w>v999<C-w><lt>'
+options = { winminwidth = 0 }
+
+[[case]]
+name = '< with winminwidth 10'
+keys = '<C-w>v999<C-w><lt>'
+options = { winminwidth = 10 }
+
+# CTRL-W |: set the width
+[[case]]
+name = '|: as wide as possible'
+keys = '<C-w>v<C-w>v<C-w>|'
+
+[[case]]
+name = '| with a count'
+keys = '<C-w>v10<C-w>|'
+
+[[case]]
+name = '| with the count after CTRL-W'
+keys = '<C-w>v<C-w>60|'
+
+[[case]]
+name = '| with a count larger than the room'
+keys = '<C-w>v999<C-w>|'
+
+[[case]]
+name = '| with the count 1'
+keys = '<C-w>v1<C-w>|'
+
+[[case]]
+name = '| in the middle of three windows'
+keys = '<C-w>v<C-w>v<C-w>l<C-w>|'
+
+[[case]]
+name = '| in the only window does nothing'
+keys = '10<C-w>|'
+
+[[case]]
+name = '| in a row above a window takes the columns of its row'
+keys = '<C-w>s<C-w>v<C-w>|'
+
+[[case]]
+name = '| with winminwidth 0'
+keys = '<C-w>v<C-w>v<C-w>|'
+options = { winminwidth = 0 }
+
+[[case]]
+name = '| to 5 columns, away and back: the window gets winwidth columns'
+keys = '<C-w>v5<C-w>|<C-w>l<C-w>h'
+
+[[case]]
+name = '| to 5 columns, away and back with winwidth 1'
+keys = '<C-w>v5<C-w>|<C-w>l<C-w>h'
+options = { winwidth = 1 }
+
+# CTRL-W =: all windows equally high and wide
+[[case]]
+name = '= after a window was made high'
+keys = '<C-w>s<C-w>s<C-w>_<C-w>='
+
+[[case]]
+name = '= after a window was made wide'
+keys = '<C-w>v<C-w>v<C-w>|<C-w>='
+
+[[case]]
+name = '= in both directions'
+keys = '<C-w>s<C-w>v<C-w>_<C-w>|<C-w>='
+
+[[case]]
+name = '= in the only window'
+keys = '<C-w>='
+
+[[case]]
+name = '= with a count: the count does nothing'
+keys = '<C-w>s<C-w>_3<C-w>='
+
+[[case]]
+name = '= with four windows in 23 lines: the current one gets the line that is left'
+keys = '<C-w>s<C-w>s<C-w>s<C-w>j<C-w>='
+
+[[case]]
+name = '= in a nested layout: every window counts'
+keys = '<C-w>s<C-w>v<C-w>s<C-w>s<C-w>_<C-w>='
+
+[[case]]
+name = '= with winheight 15: the current window gets 15 lines'
+keys = '<C-w>s<C-w>s<C-w>='
+options = { winheight = 15 }
+
+[[case]]
+name = '= with winwidth 50: the current window gets 50 columns'
+keys = '<C-w>v<C-w>v<C-w>='
+options = { winwidth = 50 }
+
+[[case]]
+name = '= with winminheight 3'
+keys = '<C-w>s<C-w>s<C-w>s<C-w>_<C-w>='
+options = { winminheight = 3, winheight = 3 }
+
+[[case]]
+name = '= does not use the lines the layout gave up'
+keys = '5<C-w>-<C-w>s<C-w>='
+
+[[case]]
+name = '= without equalalways'
+keys = '<C-w>s<C-w>s<C-w>='
+options = { equalalways = false }
+
+# z{height}<CR>: set the height
+[[case]]
+name = 'z{height}<CR>'
+keys = '<C-w>sz5<CR>'
+
+[[case]]
+name = 'z{height}<CR> with two digits'
+keys = '<C-w>sz15<CR>'
+
+[[case]]
+name = 'z{height}<CR> with a height larger than the room'
+keys = '<C-w>sz99<CR>'
+
+[[case]]
+name = 'z{height}<CR> with the height 1'
+keys = '<C-w>sz1<CR>'
+
+[[case]]
+name = 'z{height}<CR> in the lower window'
+keys = '<C-w>s<C-w>jz3<CR>'
+
+[[case]]
+name = 'z{height}<CR> in the only window: the lines are left unused'
+keys = 'z10<CR>'
+
+[[case]]
+name = 'z{height}<CR> with a count before z'
+keys = '<C-w>s3z5<CR>'
+
+# The options act when they are set
+[[case]]
+name = 'set winheight: the current window grows'
+keys = '<C-w>s<C-w>s:set winheight=15<CR>'
+
+[[case]]
+name = 'set winheight in the only window'
+keys = ':set wh=15<CR>'
+
+[[case]]
+name = 'set winheight below the height changes nothing'
+keys = '<C-w>s:set wh=5<CR>'
+
+[[case]]
+name = 'set winwidth: the current window grows'
+keys = '<C-w>v<C-w>v:set winwidth=60<CR>'
+
+[[case]]
+name = 'set winwidth to its value: a narrower window grows'
+keys = '<C-w>v5<C-w>|:set wiw=20<CR>'
+
+[[case]]
+name = 'set winminheight above winheight is an error'
+keys = ':set wmh=5<CR><C-w>s<C-w>_'
+
+[[case]]
+name = 'set winminheight with winheight'
+keys = ':set wh=5 wmh=5<CR><C-w>s<C-w>_'
+
+[[case]]
+name = 'set winminheight to 0'
+keys = ':set wmh=0<CR><C-w>s<C-w>_'
+
+[[case]]
+name = 'set winheight below winminheight is an error'
+keys = ':set wh=0<CR><C-w>s'
+
+[[case]]
+name = 'set winminwidth above winwidth is an error'
+keys = ':set wmw=30<CR><C-w>v<C-w>|'
+
+[[case]]
+name = 'set winminwidth'
+keys = ':set wmw=15<CR><C-w>v<C-w>|'
+
+[[case]]
+name = 'set winminwidth to 0'
+keys = ':set wmw=0<CR><C-w>v<C-w>|'
+
+[[case]]
+name = 'set winwidth below winminwidth is an error'
+keys = ':set wmw=10<CR>:set wiw=5<CR><C-w>v<C-w>v'
+
+[[case]]
+name = 'set equalalways makes the windows equal'
+keys = '<C-w>s<C-w>s:set ea<CR>'
+options = { equalalways = false }
+
+[[case]]
+name = 'set noequalalways changes no size'
+keys = '<C-w>s<C-w>_:set noea<CR>'
+
+[[case]]
+name = 'set splitbelow'
+keys = ':set sb<CR><C-w>s'
+
+[[case]]
+name = 'set splitright'
+keys = ':set spr<CR><C-w>v'

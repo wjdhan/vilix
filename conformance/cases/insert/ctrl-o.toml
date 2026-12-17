@@ -1,0 +1,199 @@
+# `CTRL-O {command}`: one Normal-mode command, then Insert mode again.
+
+[defaults]
+buffer = """
+one two three
+four five
+six
+"""
+
+[[case]]
+name = 'CTRL-O with a Motion'
+keys = 'ia<C-o>wb<Esc>'
+
+[[case]]
+name = 'CTRL-O with a count and a Motion'
+keys = 'ia<C-o>2wb<Esc>'
+
+[[case]]
+name = 'CTRL-O with a Motion that fails'
+keys = 'ia<C-o>kb<Esc>'
+
+[[case]]
+name = 'CTRL-O goes back to Insert mode'
+keys = 'ia<C-o>w'
+
+[[case]]
+name = 'CTRL-O and <Esc> goes back to Insert mode'
+keys = 'ia<C-o><Esc>b'
+
+[[case]]
+name = 'CTRL-O with x'
+cursor = [1, 4]
+keys = 'ia<C-o>xb<Esc>'
+
+[[case]]
+name = 'CTRL-O with a counted x'
+cursor = [1, 4]
+keys = 'ia<C-o>2xb<Esc>'
+
+[[case]]
+name = 'CTRL-O with an Operator and a Motion'
+cursor = [1, 4]
+keys = 'ia<C-o>dwb<Esc>'
+
+[[case]]
+name = 'CTRL-O with a register, an Operator and a Motion'
+cursor = [1, 4]
+keys = 'ia<C-o>"qywb<C-o>"qP<Esc>'
+
+[[case]]
+name = 'CTRL-O with dd'
+cursor = [1, 4]
+keys = 'ia<C-o>ddb<Esc>'
+
+[[case]]
+name = 'CTRL-O with p'
+keys = 'ywA <C-o>p!<Esc>'
+
+[[case]]
+name = 'CTRL-O with u undoes what was typed before'
+cursor = [1, 4]
+keys = 'iab<C-o>uc<Esc>'
+
+[[case]]
+name = 'CTRL-O with a command that starts Insert mode'
+cursor = [1, 4]
+keys = 'ia<C-o>Ab<Esc>'
+
+[[case]]
+name = 'CTRL-O with a change'
+cursor = [1, 4]
+keys = 'ia<C-o>cwb<Esc>'
+
+[[case]]
+name = 'CTRL-O does not repeat for a count'
+cursor = [1, 4]
+keys = '3ia<C-o>lb<Esc>'
+
+[[case]]
+name = 'CTRL-O at the end of a line stays after the end'
+keys = 'A<C-o>0<C-o>$!<Esc>'
+
+[[case]]
+name = 'CTRL-O at the end of a line with a command that moves nothing'
+keys = 'A<C-o>ylx<Esc>'
+
+[[case]]
+name = 'CTRL-O at the end of a line sees the last character'
+keys = 'A<C-o>x!<Esc>'
+
+[[case]]
+name = 'CTRL-O at the end of a line and a Motion to another line'
+keys = 'A<C-o>j!<Esc>'
+
+[[case]]
+name = 'CTRL-O at the end of a line and a Motion in the line'
+keys = 'A<C-o>h!<Esc>'
+
+[[case]]
+name = 'CTRL-O at the end of a line and a Motion to its last character'
+keys = 'A<C-o>0<C-o>3e!<Esc>'
+
+[[case]]
+name = 'CTRL-O $ goes after the end of the line'
+cursor = [1, 4]
+keys = 'i<C-o>$!<Esc>'
+
+[[case]]
+name = 'CTRL-O on an empty line'
+buffer = "\none\n"
+keys = 'i<C-o>jx<Esc>'
+
+[[case]]
+name = 'CTRL-O in the first column'
+keys = 'i<C-o>lx<Esc>'
+
+[[case]]
+name = 'CTRL-O after an indent nothing was typed after'
+buffer = "    one\ntwo\n"
+keys = 'o<C-o>kx<Esc>'
+
+[[case]]
+name = 'the dot command after CTRL-O repeats what was typed after it'
+cursor = [1, 4]
+keys = 'ia<C-o>lb<Esc>j.'
+
+[[case]]
+name = 'the dot command after CTRL-O and nothing typed repeats the command'
+cursor = [1, 4]
+keys = 'ia<C-o>x<Esc>j.'
+
+[[case]]
+name = 'the dot command as the command of CTRL-O'
+cursor = [1, 4]
+keys = 'ix<Esc>wia<C-o>.b<Esc>'
+
+[[case]]
+name = 'undo after CTRL-O takes what was typed after it'
+cursor = [1, 4]
+keys = 'ia<C-o>lb<Esc>u'
+
+[[case]]
+name = 'two undos after CTRL-O'
+cursor = [1, 4]
+keys = 'ia<C-o>lb<Esc>uu'
+
+[[case]]
+name = 'the register . after CTRL-O and nothing typed'
+cursor = [1, 4]
+keys = 'iab<C-o>l<Esc>'
+
+[[case]]
+name = 'CTRL-O twice'
+cursor = [1, 4]
+keys = 'ia<C-o>l<C-o>lb<Esc>'
+
+[[case]]
+name = 'CTRL-O with P goes on after the text'
+cursor = [1, 4]
+keys = 'ywi<C-o>Px<Esc>'
+
+[[case]]
+name = 'CTRL-O with p goes on after the text'
+cursor = [1, 4]
+keys = 'ywi<C-o>px<Esc>'
+
+[[case]]
+name = 'CTRL-O with a counted P goes on after the text'
+cursor = [1, 4]
+keys = 'ywi<C-o>2Px<Esc>'
+
+[[case]]
+name = 'CTRL-O with p before the last character'
+keys = 'yw$i<C-o>px<Esc>'
+
+[[case]]
+name = 'CTRL-O with P and a line goes on in the line'
+cursor = [1, 4]
+keys = 'yyi<C-o>Px<Esc>'
+
+[[case]]
+name = 'CTRL-O with p and a line goes on in the line'
+cursor = [1, 4]
+keys = 'yyi<C-o>px<Esc>'
+
+[[case]]
+name = 'CTRL-O with P and text of several lines'
+cursor = [1, 8]
+keys = 'y3w0i<C-o>Px<Esc>'
+
+[[case]]
+name = '<Down> after CTRL-O $ stays at the end of the line'
+cursor = [1, 4]
+keys = 'i<C-o>$<Down>x<Esc>'
+
+[[case]]
+name = '<Down> after CTRL-O with a Motion aims for its column'
+cursor = [1, 4]
+keys = 'i<C-o>3l<Down><Down>x<Esc>'

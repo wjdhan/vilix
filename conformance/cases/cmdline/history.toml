@@ -1,0 +1,464 @@
+# The history of the command line: <Up> and <Down> recall a line that begins
+# as the command line does in front of the cursor; CTRL-P, CTRL-N, <S-Up>,
+# <S-Down>, <PageUp> and <PageDown> recall the next line whatever it is.
+#
+# A command line itself is not in a Golden: each case runs the line it
+# recalled, and the text of the buffer and the registers `:` and `/` show
+# which line that was. The listing of `:history` is pinned by a Hand-written
+# test.
+
+[defaults]
+buffer = """
+one two three four
+five six seven
+one two three four
+"""
+
+# Three lines are in the history: `s/one/1/`, `s/two/2/` and `2`.
+
+[[case]]
+name = 'CTRL-P once'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<C-p><CR>'
+
+[[case]]
+name = 'CTRL-P twice'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<C-p><C-p><CR>'
+
+[[case]]
+name = 'CTRL-P three times'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<C-p><C-p><C-p><CR>'
+
+[[case]]
+name = 'CTRL-P stays on the oldest line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<C-p><C-p><C-p><C-p><C-p><CR>'
+
+[[case]]
+name = 'CTRL-P and a character typed after the line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<C-p><C-p><C-e>g<CR>'
+
+[[case]]
+name = 'S-Up once'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<S-Up><CR>'
+
+[[case]]
+name = 'S-Up twice'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<S-Up><S-Up><CR>'
+
+[[case]]
+name = 'S-Up three times'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<S-Up><S-Up><S-Up><CR>'
+
+[[case]]
+name = 'S-Up stays on the oldest line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<S-Up><S-Up><S-Up><S-Up><S-Up><CR>'
+
+[[case]]
+name = 'S-Up and a character typed after the line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<S-Up><S-Up><C-e>g<CR>'
+
+[[case]]
+name = 'PageUp once'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<PageUp><CR>'
+
+[[case]]
+name = 'PageUp twice'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<PageUp><PageUp><CR>'
+
+[[case]]
+name = 'PageUp three times'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<PageUp><PageUp><PageUp><CR>'
+
+[[case]]
+name = 'PageUp stays on the oldest line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<PageUp><PageUp><PageUp><PageUp><PageUp><CR>'
+
+[[case]]
+name = 'PageUp and a character typed after the line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<PageUp><PageUp><C-e>g<CR>'
+
+[[case]]
+name = 'Up once'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<Up><CR>'
+
+[[case]]
+name = 'Up twice'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<Up><Up><CR>'
+
+[[case]]
+name = 'Up three times'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<Up><Up><Up><CR>'
+
+[[case]]
+name = 'Up stays on the oldest line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<Up><Up><Up><Up><Up><CR>'
+
+[[case]]
+name = 'Up and a character typed after the line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<Up><Up><C-e>g<CR>'
+
+[[case]]
+name = 'CTRL-P and CTRL-N: back one line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<C-p><C-p><C-p><C-n><CR>'
+
+[[case]]
+name = 'CTRL-P and CTRL-N: back two lines'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<C-p><C-p><C-p><C-n><C-n><CR>'
+
+[[case]]
+name = 'CTRL-P and CTRL-N: back to the typed line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:3<C-p><C-p><C-n><C-n><CR>'
+
+[[case]]
+name = 'CTRL-P and CTRL-N: stays on the typed line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:3<C-p><C-n><C-n><C-n><CR>'
+
+[[case]]
+name = 'CTRL-P and CTRL-N: newer first does nothing'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:3<C-n><CR>'
+
+[[case]]
+name = 'CTRL-P and CTRL-N: newer first, then older'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<C-n><C-n><C-p><C-p><CR>'
+
+[[case]]
+name = 'CTRL-P and CTRL-N: up again from the typed line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<C-p><C-p><C-n><C-n><C-p><C-p><CR>'
+
+[[case]]
+name = 'S-Up and S-Down: back one line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<S-Up><S-Up><S-Up><S-Down><CR>'
+
+[[case]]
+name = 'S-Up and S-Down: back two lines'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<S-Up><S-Up><S-Up><S-Down><S-Down><CR>'
+
+[[case]]
+name = 'S-Up and S-Down: back to the typed line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:3<S-Up><S-Up><S-Down><S-Down><CR>'
+
+[[case]]
+name = 'S-Up and S-Down: stays on the typed line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:3<S-Up><S-Down><S-Down><S-Down><CR>'
+
+[[case]]
+name = 'S-Up and S-Down: newer first does nothing'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:3<S-Down><CR>'
+
+[[case]]
+name = 'S-Up and S-Down: newer first, then older'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<S-Down><S-Down><S-Up><S-Up><CR>'
+
+[[case]]
+name = 'S-Up and S-Down: up again from the typed line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<S-Up><S-Up><S-Down><S-Down><S-Up><S-Up><CR>'
+
+[[case]]
+name = 'PageUp and PageDown: back one line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<PageUp><PageUp><PageUp><PageDown><CR>'
+
+[[case]]
+name = 'PageUp and PageDown: back two lines'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<PageUp><PageUp><PageUp><PageDown><PageDown><CR>'
+
+[[case]]
+name = 'PageUp and PageDown: back to the typed line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:3<PageUp><PageUp><PageDown><PageDown><CR>'
+
+[[case]]
+name = 'PageUp and PageDown: stays on the typed line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:3<PageUp><PageDown><PageDown><PageDown><CR>'
+
+[[case]]
+name = 'PageUp and PageDown: newer first does nothing'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:3<PageDown><CR>'
+
+[[case]]
+name = 'PageUp and PageDown: newer first, then older'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<PageDown><PageDown><PageUp><PageUp><CR>'
+
+[[case]]
+name = 'PageUp and PageDown: up again from the typed line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<PageUp><PageUp><PageDown><PageDown><PageUp><PageUp><CR>'
+
+[[case]]
+name = 'Up and Down: back one line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<Up><Up><Up><Down><CR>'
+
+[[case]]
+name = 'Up and Down: back two lines'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<Up><Up><Up><Down><Down><CR>'
+
+[[case]]
+name = 'Up and Down: back to the typed line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:3<Up><Up><Down><Down><CR>'
+
+[[case]]
+name = 'Up and Down: stays on the typed line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:3<Up><Down><Down><Down><CR>'
+
+[[case]]
+name = 'Up and Down: newer first does nothing'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:3<Down><CR>'
+
+[[case]]
+name = 'Up and Down: newer first, then older'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<Down><Down><Up><Up><CR>'
+
+[[case]]
+name = 'Up and Down: up again from the typed line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:<Up><Up><Down><Down><Up><Up><CR>'
+
+# ----- <Up> and <Down>: lines that begin as the typed one ---------------------
+
+[[case]]
+name = 'Up: the newest line that begins as the typed one'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:s<Up><CR>'
+
+[[case]]
+name = 'Up twice: the line before it that begins so'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:s<Up><Up><CR>'
+
+[[case]]
+name = 'Up: stays on the oldest line that begins so'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:s/<Up><Up><Up><Up><CR>'
+
+[[case]]
+name = 'Up: a longer begin'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:s/o<Up><CR>'
+
+[[case]]
+name = 'Up: no line begins as the typed one'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:s/t<Up><BS>hree/3/<CR>'
+
+[[case]]
+name = 'Up: the whole line is typed'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:s/two/2/<Up><CR>'
+
+[[case]]
+name = 'Up with the cursor in the line: what is in front of the cursor counts'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:s/x<Left><Up><CR>'
+
+[[case]]
+name = 'Up with the cursor at the begin: any line'
+keys = ':s/one/1/<CR>:s/two/2/<CR>:2<CR>:s/x<C-b><Up><Up><CR>'
+
+[[case]]
+name = 'Up and Down: the newer line that begins so'
+keys = ':s/one/1/<CR>:2<CR>:s/two/2/<CR>:3<CR>:s<Up><Up><Down><CR>'
+
+[[case]]
+name = 'Up and Down with a typed begin: back to the typed line'
+keys = ':s/one/1/<CR>:2<CR>:s/two/2/<CR>:3<CR>:s<Up><Up><Down><Down>/three/3/<CR>'
+
+[[case]]
+name = 'Down past the newest line: what was in front of the cursor'
+keys = ':s/one/1/<CR>:s/three/3/zz<Left><Left><Up><Down><CR>'
+
+[[case]]
+name = 'S-Up and Down: what was in front of the cursor is on the line again'
+keys = ':s/one/1/<CR>:s/three/3/zz<Left><Left><S-Up><Down><CR>'
+
+[[case]]
+name = 'Up after CTRL-P goes on from the line it recalled'
+keys = ':s/one/1/<CR>:2<CR>:s/two/2/<CR>:3<CR>:s<C-p><Up><CR>'
+
+[[case]]
+name = 'CTRL-P after Up goes on from the line it recalled'
+keys = ':s/one/1/<CR>:2<CR>:s/two/2/<CR>:3<CR>:s<Up><C-p><CR>'
+
+[[case]]
+name = 'Up, CTRL-P, Down: the begin is still the typed one'
+keys = ':s/one/1/<CR>:2<CR>:s/two/2/<CR>:3<CR>:s<Up><C-p><C-p><Down><CR>'
+
+[[case]]
+name = 'Up on an empty history'
+keys = ':s/one/1/<Up><CR>'
+
+[[case]]
+name = 'CTRL-P on an empty history with the cursor in the line'
+keys = ':s/one/1/x<Left><C-p><Del><CR>'
+
+# ----- what a key between two recalls does to the begin -----------------------
+
+# The history is `s/one/1/`, `2`, `s/two/2/`. `:s<Up>` recalls `s/two/2/`.
+[[product]]
+name = 'Up, {what}, Up'
+keys = ':s/one/1/<CR>:2<CR>:s/two/2/<CR>:s<Up>{key}<Up><CR>'
+axes = [
+  [
+    { what = 'Left: the begin stays', key = '<Left>' },
+    { what = 'Right: the begin stays', key = '<Right>' },
+    { what = 'Home: any line', key = '<Home>' },
+    { what = 'CTRL-B: any line', key = '<C-b>' },
+    { what = 'End: the whole line', key = '<End>' },
+    { what = 'CTRL-E: the whole line', key = '<C-e>' },
+    { what = 'S-Left: up to the cursor', key = '<S-Left>' },
+    { what = 'Insert: the whole line', key = '<Insert>' },
+    { what = 'a typed character: no line begins so', key = 'g' },
+    { what = 'BS: a longer begin', key = '<BS><BS><BS><BS><BS><BS>' },
+    { what = 'CTRL-W: a longer begin', key = '<C-w><C-w><C-w><C-w>' },
+    { what = 'CTRL-U: any line', key = '<C-u>' },
+    { what = 'CTRL-R with an empty register: the whole line', key = '<C-r>z' },
+    { what = 'S-Up: the begin stays', key = '<S-Up>' },
+  ],
+]
+
+[[case]]
+name = 'an edited line that was recalled: recalling goes on from its place'
+keys = ':s/one/1/<CR>:2<CR>:s/two/2/<CR>:<C-p><C-p><C-u><C-p><CR>'
+
+[[case]]
+name = 'an edited line that was recalled: newer from its place'
+keys = ':s/one/1/<CR>:2<CR>:s/two/2/<CR>:<C-p><C-p><C-p><C-u><C-n><C-n><CR>'
+
+# ----- what goes into the history ---------------------------------------------
+
+[[case]]
+name = 'a line entered again moves to the end'
+keys = ':s/one/1/<CR>:2<CR>:s/one/1/<CR>:<C-p><C-p><C-p><C-p><CR>'
+
+[[case]]
+name = 'a line recalled and entered moves to the end'
+keys = ':s/one/1/<CR>:2<CR>:3<CR>:<C-p><C-p><CR>:<C-p><C-p><C-p><C-p><CR>'
+
+[[case]]
+name = 'an empty line is not in the history'
+keys = ':2<CR>:<CR>:<C-p><C-p>s/five/5/<CR>'
+
+[[case]]
+name = 'blanks around a line stay in the history'
+keys = ':  s/one/1/ <CR>u:<C-p><CR>'
+
+[[case]]
+name = 'a line given up with Esc is in the history'
+keys = ':s/one/1/<Esc>:<C-p><CR>'
+
+[[case]]
+name = 'a line given up with Esc is not the register of the command line'
+keys = ':2<CR>:s/one/1/<Esc>'
+
+[[case]]
+name = 'a line given up with CTRL-[ is in the history'
+keys = ':s/one/1/<C-[>:<C-p><CR>'
+
+[[case]]
+name = 'a line given up with BS is not in the history: it is empty'
+keys = ':2<CR>:s<BS><BS>:<C-p><C-p>3<CR>'
+
+[[case]]
+name = 'a line of blanks given up is in the history'
+keys = ':2<CR>:  <Esc>:<C-p>3<CR>'
+
+[[case]]
+name = 'a recalled line given up moves to the end'
+keys = ':s/one/1/<CR>:2<CR>:3<CR>:<C-p><C-p><C-p><Esc>:<C-p><CR>'
+
+[[case]]
+name = 'a line that fails is in the history'
+keys = ':s/zzz/1/<CR>:<C-p><BS><BS><BS><BS><BS><BS>one/1/<CR>'
+
+[[case]]
+name = 'the history holds many lines'
+keys = ':1<CR>:2<CR>:3<CR>:s/one/1/<CR>:s/two/2/<CR>:s/three/3/<CR>:s/four/4/<CR>:<C-p><C-p><C-p><C-p><C-p><C-p><CR>'
+
+# ----- the search history is another one --------------------------------------
+
+[[case]]
+name = 'search: Up recalls the last search line'
+keys = '/two<CR>/five<CR>gg/<Up><Up><CR>'
+
+[[case]]
+name = 'search: CTRL-P and CTRL-N'
+keys = '/two<CR>/five<CR>/three<CR>gg/<C-p><C-p><C-p><C-n><CR>'
+
+[[case]]
+name = 'search: S-Up and S-Down'
+keys = '/two<CR>/five<CR>/three<CR>gg/<S-Up><S-Up><S-Up><S-Down><S-Down><CR>'
+
+[[case]]
+name = 'search: PageUp and PageDown'
+keys = '/two<CR>/five<CR>/three<CR>gg/<PageUp><PageUp><PageDown><CR>'
+
+[[case]]
+name = 'search: Up with a typed begin'
+keys = '/two<CR>/three<CR>/five<CR>gg/t<Up><Up><CR>'
+
+[[case]]
+name = 'search: Up and Down with a typed begin'
+keys = '/two<CR>/five<CR>/three<CR>/six<CR>gg/t<Up><Up><Down><CR>'
+
+[[case]]
+name = 'search: Down back to the typed line'
+keys = '/two<CR>/five<CR>gg/s<C-p><C-p><C-n><C-n>ix<CR>'
+
+[[case]]
+name = 'search: a backward search has the same history'
+keys = '/two<CR>/five<CR>G?<Up><Up><CR>'
+
+[[case]]
+name = 'search: a line of a backward search is recalled forward'
+keys = '?five<CR>gg/<Up><CR>'
+
+[[case]]
+name = 'search: the line is recalled with its offset'
+keys = '/two/e<CR>/five<CR>gg/<Up><Up><CR>'
+
+[[case]]
+name = 'search: a pattern entered again moves to the end'
+keys = '/two<CR>/five<CR>/two<CR>gg/<C-p><C-p><C-p><CR>'
+
+[[case]]
+name = 'search: a line given up is in the history'
+keys = '/five<Esc>/<Up><CR>'
+
+[[case]]
+name = 'search: an empty line is not in the history'
+keys = '/five<CR>/<CR>gg/<Up><Up><CR>'
+
+[[case]]
+name = 'search: the pattern of * is in the history'
+keys = 'w*gg/<Up><CR>'
+
+[[case]]
+name = 'search: the pattern of # is in the history'
+keys = 'w#gg/<Up><CR>'
+
+[[case]]
+name = 'search: n adds nothing to the history'
+keys = '/two<CR>/five<CR>nngg/<Up><Up><CR>'
+
+[[case]]
+name = 'search: the pattern of a substitute is in the history'
+keys = ':s/three/3/<CR>/five<CR>gg/<Up><Up><CR>'
+
+[[case]]
+name = 'search: the pattern of an address is in the history'
+keys = ':/five/<CR>gg/<Up><CR>'
+
+[[case]]
+name = 'search: of the patterns of one Ex line the last one is in the history'
+keys = '/four<CR>:/five/;/three/s/two/2/<CR>gg/<Up><Up><CR>'
+
+[[case]]
+name = 'search: an operator with a search'
+keys = 'd/three<CR>/<Up><CR>'
+
+[[case]]
+name = 'search: Up does not recall Ex lines'
+keys = ':2<CR>gg/<Up>five<CR>'
+
+[[case]]
+name = 'Ex: Up does not recall search lines'
+keys = '/five<CR>:<Up>1<CR>'
+
+[[case]]
+name = 'Ex and search lines are recalled side by side'
+keys = ':s/one/1/<CR>/five<CR>gg:2<CR>:<Up><Up><CR>/<Up><CR>'
+
+[[case]]
+name = 'search: Up on an empty history'
+keys = '/five<Up><CR>'
+
+[[case]]
+name = 'search: Up, a typed character, Up'
+keys = '/two<CR>/three<CR>/five<CR>gg/t<Up><BS><BS><BS><BS><Up><CR>'

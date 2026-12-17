@@ -1,0 +1,163 @@
+# parentheses Text objects after an Operator.
+
+[[case]]
+name = "i( inside"
+buffer = "x (a (item) c)  y"
+cursor = [1, 6]
+keys = "di("
+
+[[case]]
+name = "i( with count"
+buffer = "x (a (item) c)  y"
+cursor = [1, 6]
+keys = "c2i(X<Esc>"
+
+[[case]]
+name = "i( on opening delimiter"
+buffer = "x (a (item) c)  y"
+cursor = [1, 2]
+keys = "yi("
+
+[[case]]
+name = "i( without closing delimiter"
+buffer = "x (only"
+cursor = [1, 3]
+keys = "di("
+
+[[case]]
+name = "a( inside"
+buffer = "x (a (item) c)  y"
+cursor = [1, 6]
+keys = "da("
+
+[[case]]
+name = "a( with count"
+buffer = "x (a (item) c)  y"
+cursor = [1, 6]
+keys = "c2a(X<Esc>"
+
+[[case]]
+name = "a( on opening delimiter"
+buffer = "x (a (item) c)  y"
+cursor = [1, 2]
+keys = "ya("
+
+[[case]]
+name = "a( without closing delimiter"
+buffer = "x (only"
+cursor = [1, 3]
+keys = "da("
+
+[[case]]
+name = "i) inside"
+buffer = "x (a (item) c)  y"
+cursor = [1, 6]
+keys = "di)"
+
+[[case]]
+name = "i) with count"
+buffer = "x (a (item) c)  y"
+cursor = [1, 6]
+keys = "c2i)X<Esc>"
+
+[[case]]
+name = "i) on opening delimiter"
+buffer = "x (a (item) c)  y"
+cursor = [1, 2]
+keys = "yi)"
+
+[[case]]
+name = "i) without closing delimiter"
+buffer = "x (only"
+cursor = [1, 3]
+keys = "di)"
+
+[[case]]
+name = "a) inside"
+buffer = "x (a (item) c)  y"
+cursor = [1, 6]
+keys = "da)"
+
+[[case]]
+name = "a) with count"
+buffer = "x (a (item) c)  y"
+cursor = [1, 6]
+keys = "c2a)X<Esc>"
+
+[[case]]
+name = "a) on opening delimiter"
+buffer = "x (a (item) c)  y"
+cursor = [1, 2]
+keys = "ya)"
+
+[[case]]
+name = "a) without closing delimiter"
+buffer = "x (only"
+cursor = [1, 3]
+keys = "da)"
+
+[[case]]
+name = "ib inside"
+buffer = "x (a (item) c)  y"
+cursor = [1, 6]
+keys = "dib"
+
+[[case]]
+name = "ib with count"
+buffer = "x (a (item) c)  y"
+cursor = [1, 6]
+keys = "c2ibX<Esc>"
+
+[[case]]
+name = "ib on opening delimiter"
+buffer = "x (a (item) c)  y"
+cursor = [1, 2]
+keys = "yib"
+
+[[case]]
+name = "ib without closing delimiter"
+buffer = "x (only"
+cursor = [1, 3]
+keys = "dib"
+
+[[case]]
+name = "ab inside"
+buffer = "x (a (item) c)  y"
+cursor = [1, 6]
+keys = "dab"
+
+[[case]]
+name = "ab with count"
+buffer = "x (a (item) c)  y"
+cursor = [1, 6]
+keys = "c2abX<Esc>"
+
+[[case]]
+name = "ab on opening delimiter"
+buffer = "x (a (item) c)  y"
+cursor = [1, 2]
+keys = "yab"
+
+[[case]]
+name = "ab without closing delimiter"
+buffer = "x (only"
+cursor = [1, 3]
+keys = "dab"
+
+[[case]]
+name = "before opening delimiter"
+buffer = "x (abc)"
+cursor = [1, 0]
+keys = "di("
+
+[[case]]
+name = "at closing delimiter"
+buffer = "(abc)"
+cursor = [1, 4]
+keys = "di("
+
+[[case]]
+name = "whole inner lines"
+buffer = "prefix (\n  first\n  second\n  ) end"
+cursor = [2, 3]
+keys = "di("

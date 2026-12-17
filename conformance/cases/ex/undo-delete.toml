@@ -1,0 +1,70 @@
+# Undo and redo of `:delete`: where the cursor and the marks are left, from
+# the cursor in three lines.
+
+[defaults]
+buffer = """
+one
+  two
+three four
+    five
+six
+
+eight
+"""
+
+[[product]]
+name = 'from 1: {line}{then}'
+keys = ':{line}<CR>{then}'
+cursor = [1, 2]
+axes = [
+  [
+    { line = '1,1d' },
+    { line = '2,3d' },
+    { line = '3,3d' },
+    { line = '4,6d' },
+    { line = '7,7d' },
+    { line = '5,7d' },
+    { line = 'd' },
+    { line = 'd 2' },
+    { line = 'd 9' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]
+
+[[product]]
+name = 'from 3: {line}{then}'
+keys = ':{line}<CR>{then}'
+cursor = [3, 6]
+axes = [
+  [
+    { line = '1,1d' },
+    { line = '2,3d' },
+    { line = '3,3d' },
+    { line = '4,6d' },
+    { line = '7,7d' },
+    { line = '5,7d' },
+    { line = 'd' },
+    { line = 'd 2' },
+    { line = 'd 9' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]
+
+[[product]]
+name = 'from 6: {line}{then}'
+keys = ':{line}<CR>{then}'
+cursor = [6, 0]
+axes = [
+  [
+    { line = '1,1d' },
+    { line = '2,3d' },
+    { line = '3,3d' },
+    { line = '4,6d' },
+    { line = '7,7d' },
+    { line = '5,7d' },
+    { line = 'd' },
+    { line = 'd 2' },
+    { line = 'd 9' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]

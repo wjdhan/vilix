@@ -1,0 +1,96 @@
+# `@:` typed by `:normal`: the register `:` holds the line it ran again.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+"""
+cursor = [2, 3]
+
+[[case]]
+name = ':d<CR>:normal @:x<CR>u'
+keys = ':d<CR>:normal @:x<CR>u'
+
+[[case]]
+name = ':d<CR>:normal :d<C-v><CR>@:<CR>u'
+keys = ':d<CR>:normal :d<C-v><CR>@:<CR>u'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:<CR>u'
+keys = ':s/e/E/<CR>:normal @:<CR>u'
+
+[[case]]
+name = ':s/e/E/<CR>:normal 2@:<CR>u'
+keys = ':s/e/E/<CR>:normal 2@:<CR>u'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:@:<CR>u'
+keys = ':s/e/E/<CR>:normal @:@:<CR>u'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:@@<CR>u'
+keys = ':s/e/E/<CR>:normal @:@@<CR>u'
+
+[[case]]
+name = ':s/e/E/<CR>:normal j@:<CR>u'
+keys = ':s/e/E/<CR>:normal j@:<CR>u'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:x<CR>u'
+keys = ':s/e/E/<CR>:normal @:x<CR>u'
+
+[[case]]
+name = ':s/e/E/<CR>:normal :d<C-v><CR>@:<CR>u'
+keys = ':s/e/E/<CR>:normal :d<C-v><CR>@:<CR>u'
+
+[[case]]
+name = ':><CR>:normal @:<CR>u'
+keys = ':><CR>:normal @:<CR>u'
+
+[[case]]
+name = ':><CR>:normal 2@:<CR>u'
+keys = ':><CR>:normal 2@:<CR>u'
+
+[[case]]
+name = ':><CR>:normal @:@:<CR>u'
+keys = ':><CR>:normal @:@:<CR>u'
+
+[[case]]
+name = ':><CR>:normal @:@@<CR>u'
+keys = ':><CR>:normal @:@@<CR>u'
+
+[[case]]
+name = ':><CR>:normal @:x<CR>u'
+keys = ':><CR>:normal @:x<CR>u'
+
+[[case]]
+name = ':><CR>:normal :d<C-v><CR>@:<CR>u'
+keys = ':><CR>:normal :d<C-v><CR>@:<CR>u'
+
+[[case]]
+name = ':3<CR>:normal :d<C-v><CR>@:<CR>u'
+keys = ':3<CR>:normal :d<C-v><CR>@:<CR>u'
+
+[[case]]
+name = ':d|d<CR>:normal 2@:<CR>u'
+keys = ':d|d<CR>:normal 2@:<CR>u'
+
+[[case]]
+name = ':d|d<CR>:normal @:@:<CR>u'
+keys = ':d|d<CR>:normal @:@:<CR>u'
+
+[[case]]
+name = ':d|d<CR>:normal @:@@<CR>u'
+keys = ':d|d<CR>:normal @:@@<CR>u'
+
+[[case]]
+name = ':d|d<CR>:normal @:x<CR>u'
+keys = ':d|d<CR>:normal @:x<CR>u'
+
+[[case]]
+name = ':d|d<CR>:normal :d<C-v><CR>@:<CR>u'
+keys = ':d|d<CR>:normal :d<C-v><CR>@:<CR>u'

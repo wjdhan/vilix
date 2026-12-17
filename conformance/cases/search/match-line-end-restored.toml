@@ -1,0 +1,321 @@
+# Cut cases of ticket 90: `search/match-line-end.toml`, the cases that still differ.
+[[case]]
+name = "/^$ then dgn from gg0"
+keys = "gg0/^$<CR>dgn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then dgN from gg0"
+keys = "gg0/^$<CR>dgN"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then d2gn from gg0"
+keys = "gg0/^$<CR>d2gn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then dgn. from gg0"
+keys = "gg0/^$<CR>dgn."
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then dgnu from gg0"
+keys = "gg0/^$<CR>dgnu"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?$ then dgn from gg0"
+keys = "gg0?$<CR>dgn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?$ then dgN from gg0"
+keys = "gg0?$<CR>dgN"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?$ then ygn from gg0"
+keys = "gg0?$<CR>ygn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?$ then cgnX<Esc> from gg0"
+keys = "gg0?$<CR>cgnX<Esc>"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?$ then dgn. from gg0"
+keys = "gg0?$<CR>dgn."
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?$ then dgnu from gg0"
+keys = "gg0?$<CR>dgnu"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?$ then gnd from gg0"
+keys = "gg0?$<CR>gnd"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?\\n then dgn from gg0"
+keys = "gg0?\\n<CR>dgn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?\\n then dgN from gg0"
+keys = "gg0?\\n<CR>dgN"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?\\n then ygn from gg0"
+keys = "gg0?\\n<CR>ygn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?\\n then cgnX<Esc> from gg0"
+keys = "gg0?\\n<CR>cgnX<Esc>"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?\\n then dgn. from gg0"
+keys = "gg0?\\n<CR>dgn."
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?\\n then dgnu from gg0"
+keys = "gg0?\\n<CR>dgnu"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?\\n then gnd from gg0"
+keys = "gg0?\\n<CR>gnd"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then dgn from gg0"
+keys = "gg0?^$<CR>dgn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then dgN from gg0"
+keys = "gg0?^$<CR>dgN"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then d2gn from gg0"
+keys = "gg0?^$<CR>d2gn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then dgn. from gg0"
+keys = "gg0?^$<CR>dgn."
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then dgnu from gg0"
+keys = "gg0?^$<CR>dgnu"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then dgn from G$"
+keys = "G$/^$<CR>dgn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then dgN from G$"
+keys = "G$/^$<CR>dgN"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then d2gn from G$"
+keys = "G$/^$<CR>d2gn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then dgn. from G$"
+keys = "G$/^$<CR>dgn."
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then dgnu from G$"
+keys = "G$/^$<CR>dgnu"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?$ then dgn from G$"
+keys = "G$?$<CR>dgn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?$ then dgN from G$"
+keys = "G$?$<CR>dgN"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?$ then d2gn from G$"
+keys = "G$?$<CR>d2gn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?$ then dgn. from G$"
+keys = "G$?$<CR>dgn."
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?$ then dgnu from G$"
+keys = "G$?$<CR>dgnu"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?\\n then dgn from G$"
+keys = "G$?\\n<CR>dgn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?\\n then dgN from G$"
+keys = "G$?\\n<CR>dgN"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?\\n then d2gn from G$"
+keys = "G$?\\n<CR>d2gn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?\\n then dgn. from G$"
+keys = "G$?\\n<CR>dgn."
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?\\n then dgnu from G$"
+keys = "G$?\\n<CR>dgnu"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then dgn from G$"
+keys = "G$?^$<CR>dgn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then dgN from G$"
+keys = "G$?^$<CR>dgN"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then d2gn from G$"
+keys = "G$?^$<CR>d2gn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then dgn. from G$"
+keys = "G$?^$<CR>dgn."
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then dgnu from G$"
+keys = "G$?^$<CR>dgnu"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/$ then dgn from j$"
+keys = "j$/$<CR>dgn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/$ then dgN from j$"
+keys = "j$/$<CR>dgN"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/$ then d2gn from j$"
+keys = "j$/$<CR>d2gn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/$ then dgn. from j$"
+keys = "j$/$<CR>dgn."
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/$ then dgnu from j$"
+keys = "j$/$<CR>dgnu"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/\\n then dgn from j$"
+keys = "j$/\\n<CR>dgn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/\\n then dgN from j$"
+keys = "j$/\\n<CR>dgN"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/\\n then d2gn from j$"
+keys = "j$/\\n<CR>d2gn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/\\n then dgn. from j$"
+keys = "j$/\\n<CR>dgn."
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/\\n then dgnu from j$"
+keys = "j$/\\n<CR>dgnu"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then dgn from j$"
+keys = "j$/^$<CR>dgn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then dgN from j$"
+keys = "j$/^$<CR>dgN"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then d2gn from j$"
+keys = "j$/^$<CR>d2gn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then dgn. from j$"
+keys = "j$/^$<CR>dgn."
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "/^$ then dgnu from j$"
+keys = "j$/^$<CR>dgnu"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then dgn from j$"
+keys = "j$?^$<CR>dgn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then dgN from j$"
+keys = "j$?^$<CR>dgN"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then d2gn from j$"
+keys = "j$?^$<CR>d2gn"
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then dgn. from j$"
+keys = "j$?^$<CR>dgn."
+buffer = "foo\nbar\n\nbaz qr\n"
+
+[[case]]
+name = "?^$ then dgnu from j$"
+keys = "j$?^$<CR>dgnu"
+buffer = "foo\nbar\n\nbaz qr\n"
+

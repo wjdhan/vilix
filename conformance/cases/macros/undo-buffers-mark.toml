@@ -1,0 +1,153 @@
+# What an executed register or a mapping changes in a second buffer is one
+# undo step of that buffer, made when the run leaves the buffer or ends.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+"""
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@au'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@axuu'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@au<C-r>'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Qu<C-w>wuu'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wu'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wxuu'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Qu<C-w>wu'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Qu<C-w>wuu'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Quu<C-w>wu'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wu<C-r>'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR>u<C-w>wuu'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR><C-w>wu'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR><C-w>wxuu'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR>u<C-w>wu'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR>u<C-w>wuu'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR>uu<C-w>wu'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR><C-w>wu<C-r>'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Qu<C-w>wuu'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR>u<C-w>wuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@au'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@axuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@au<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Qu<C-w>wuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wxuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Qu<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Qu<C-w>wuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Quu<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wu<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR>u<C-w>wuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR><C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR><C-w>wxuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR>u<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR>u<C-w>wuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR>uu<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR><C-w>wu<C-r>'

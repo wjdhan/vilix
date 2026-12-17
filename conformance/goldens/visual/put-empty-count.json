@@ -1,0 +1,9 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"counted put from a missing register deletes the characters once","input":"e48c94db1b639e74","text":"pha beta\n  delta\nomega\n","cursor":[1,0],"registers":{"\"":{"text":"al","type":"charwise"},"-":{"text":"al","type":"charwise"},"0":{"text":"alpha","type":"charwise"}},"marks":{".":[1,0],"<":[1,0],">":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"counted preserving put deletes the last line once","input":"98730b01b124eaf6","text":"alpha beta\n  delta\n","cursor":[2,0],"registers":{"\"":{"text":"alpha","type":"charwise"},"0":{"text":"alpha","type":"charwise"}},"marks":{"'":[1,0],".":[3,0],"<":[2,0],">":[2,0],"[":[2,0],"]":[2,0]}},
+    {"name":"reselect after a missing put at the end of a line","input":"d2403d6e9ad1331c","text":"alpha bet\n  delta\nomega\n","cursor":[1,8],"mode":"visual","registers":{"\"":{"text":"a","type":"charwise"},"-":{"text":"a","type":"charwise"},"0":{"text":"alpha","type":"charwise"}},"marks":{".":[1,9],"<":[1,8],">":[1,8],"[":[1,8],"]":[1,8]}},
+    {"name":"reselect after a missing put over an indented line","input":"86f828de50b2da21","text":"alpha beta\nomega\n","cursor":[2,0],"mode":"visual-line","registers":{"\"":{"text":"alpha","type":"charwise"},"0":{"text":"alpha","type":"charwise"}},"marks":{".":[2,0],"<":[2,0],">":[2,0],"[":[2,0],"]":[2,0]}}
+  ]
+}

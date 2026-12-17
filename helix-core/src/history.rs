@@ -1,6 +1,6 @@
-use crate::{Assoc, ChangeSet, Range, Rope, Selection, Transaction};
+use crate::{ChangeSet, Rope, Selection, Transaction};
 use regex::Regex;
-use std::num::NonZeroUsize;
+use std::collections::BTreeMap;
 use std::sync::LazyLock;
 use std::time::{Duration, Instant};
 
@@ -51,13 +51,25 @@ pub struct State {
 pub struct History {
     revisions: Vec<Revision>,
     current: usize,
+    /// The oldest revision an undo still reaches: what is older was given
+    /// up to keep no more undo steps than `undolevels` allows.
+    floor: usize,
+    /// Vim change number -> stable revision ID. Forgetting a change can
+    /// release its number; its ID (also used for marks and writes) is never reused.
+    kept: BTreeMap<usize, usize>,
+    last_number: usize,
+    /// The last walk through the history was an undo. Where `undolevels`
+    /// is not positive, the next `u` then is a redo.
+    undone_last: bool,
 }
 
 /// A single point in history. See [History] for more information.
 #[derive(Debug, Clone)]
 struct Revision {
+    number: usize,
     parent: usize,
-    last_child: Option<NonZeroUsize>,
+    /// Surviving branches, least recently followed first. Redo uses the last.
+    children: Vec<usize>,
     transaction: Transaction,
     // We need an inversion for undos because delete transactions don't store
     // the deleted text.
@@ -70,18 +82,205 @@ impl Default for History {
         // Add a dummy root revision with empty transaction
         Self {
             revisions: vec![Revision {
+                number: 0,
                 parent: 0,
-                last_child: None,
+                children: Vec::new(),
                 transaction: Transaction::from(ChangeSet::new("".into())),
                 inversion: Transaction::from(ChangeSet::new("".into())),
                 timestamp: Instant::now(),
             }],
             current: 0,
+            floor: 0,
+            kept: BTreeMap::new(),
+            last_number: 0,
+            undone_last: false,
         }
     }
 }
 
+/// One step of a walk through the history.
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
+pub enum Step {
+    Undo,
+    Redo,
+}
+
 impl History {
+    /// The newest reachable revision (the floor if there is no change left).
+    pub fn newest_revision(&self) -> usize {
+        self.kept.last_key_value().map_or(self.floor, |(_, &id)| id)
+    }
+
+    /// Translate a number from `:undo {N}` into a stable revision ID.
+    pub fn numbered_revision(&self, number: usize) -> Option<usize> {
+        if number == 0 {
+            Some(self.floor)
+        } else {
+            self.kept.get(&number).copied()
+        }
+    }
+
+    fn reachable(&self, id: usize) -> bool {
+        id == self.floor
+            || self
+                .revisions
+                .get(id)
+                .is_some_and(|r| self.kept.get(&r.number) == Some(&id))
+    }
+
+    /// Whether an undo has a revision to go back to.
+    pub fn can_undo(&self) -> bool {
+        self.current != self.floor
+    }
+
+    /// Whether the last walk through the history was an undo.
+    pub fn undone_last(&self) -> bool {
+        self.undone_last
+    }
+
+    /// Keeps no more undo steps than `undolevels` allows, counted back
+    /// from the current revision: `levels + 1` of them, and none where
+    /// `levels` is negative.
+    pub fn limit(&mut self, levels: i64) {
+        let kept = usize::try_from(levels.saturating_add(1)).unwrap_or(0);
+        while self.kept.len() > kept {
+            // At the oldest fork discard an alternate branch as a whole,
+            // not individual changes interleaved by revision number.
+            let roots = &self.revisions[self.floor].children;
+            let first = roots[0];
+            if roots.len() > 1 {
+                self.remove_branch(first);
+            } else {
+                self.revisions[self.floor].children.clear();
+                self.kept.remove(&self.revisions[first].number);
+                self.floor = first;
+            }
+        }
+    }
+
+    /// The step that leads from the current revision towards `revision`,
+    /// if there is one to take: an undo up to their common ancestor, then
+    /// redos, which this makes follow the branch of `revision`. Revision 0
+    /// stands for all that can be undone on the current branch.
+    pub fn step_towards(&mut self, revision: usize) -> Option<Step> {
+        let revision = if revision == 0 { self.floor } else { revision };
+        if revision == self.current || !self.reachable(revision) {
+            return None;
+        }
+        let mut below = revision;
+        while self.revisions[below].parent > self.current {
+            below = self.revisions[below].parent;
+        }
+        if below > self.current && self.revisions[below].parent == self.current {
+            self.prefer_child(below);
+            Some(Step::Redo)
+        } else {
+            self.can_undo().then_some(Step::Undo)
+        }
+    }
+
+    /// Whether `revision` is the current revision or one it came from.
+    pub fn is_ancestor(&self, revision: usize) -> bool {
+        let mut up = self.current;
+        while up > revision {
+            up = self.revisions[up].parent;
+        }
+        up == revision
+    }
+
+    /// The changes that undo the revision `revision`, or that redo it.
+    pub fn changes_of(&self, revision: usize, undo: bool) -> Option<&ChangeSet> {
+        let revision = self.revisions.get(revision)?;
+        Some(if undo {
+            revision.inversion.changes()
+        } else {
+            revision.transaction.changes()
+        })
+    }
+
+    /// Removes a branch including every fork below it. The parent can
+    /// still redo down a surviving sibling.
+    fn remove_branch(&mut self, root: usize) {
+        let parent = self.revisions[root].parent;
+        self.revisions[parent]
+            .children
+            .retain(|&child| child != root);
+        let mut pending = vec![root];
+        while let Some(revision) = pending.pop() {
+            self.kept.remove(&self.revisions[revision].number);
+            pending.append(&mut self.revisions[revision].children);
+        }
+    }
+
+    fn prefer_child(&mut self, child: usize) {
+        let parent = self.revisions[child].parent;
+        let branches = &mut self.revisions[parent].children;
+        if branches.last() != Some(&child) {
+            branches.retain(|&r| r != child);
+            branches.push(child);
+        }
+    }
+
+    pub fn can_redo(&self) -> bool {
+        !self.revisions[self.current].children.is_empty()
+    }
+
+    /// Forget the branch just undone. Only removing the single last
+    /// numbered change releases its number for reuse.
+    pub fn forget_newer(&mut self) {
+        if let Some(&child) = self.revisions[self.current].children.last() {
+            self.remove_branch(child);
+            if self.revisions[child].number == self.last_number {
+                self.last_number -= 1;
+            }
+        }
+    }
+
+    /// Closest surviving change in the requested direction. A missing
+    /// number on an earlier walk selects the state *before* that change.
+    pub fn relative_revision(&self, count: usize, earlier: bool) -> usize {
+        let current = if self.current == self.floor {
+            0
+        } else {
+            self.revisions[self.current].number
+        };
+        let target = if earlier {
+            current.saturating_sub(count)
+        } else {
+            current.saturating_add(count)
+        };
+        if let Some(id) = self.numbered_revision(target) {
+            return id;
+        }
+        if earlier {
+            self.kept
+                .range(..=current)
+                .min_by_key(|(&number, _)| number.abs_diff(target))
+                .map_or(self.floor, |(_, &id)| self.revisions[id].parent)
+        } else {
+            self.kept
+                .range(current.saturating_add(1)..)
+                .min_by_key(|(&number, _)| number.abs_diff(target))
+                .map_or(self.current, |(_, &id)| id)
+        }
+    }
+
+    /// The revision that was current `duration` before the current one
+    /// was made, or after it.
+    pub fn revision_at(&self, duration: Duration, earlier: bool) -> usize {
+        let now = self.revisions[self.current].timestamp;
+        let instant = if earlier {
+            now.checked_sub(duration)
+        } else {
+            now.checked_add(duration)
+        };
+        match instant {
+            Some(instant) => self.revision_near(instant),
+            None if earlier => 0,
+            None => self.newest_revision(),
+        }
+    }
+
     pub fn commit_revision(&mut self, transaction: &Transaction, original: &State) {
         self.commit_revision_at_timestamp(transaction, original, Instant::now());
     }
@@ -98,15 +297,19 @@ impl History {
             .with_selection(original.selection.clone());
 
         let new_current = self.revisions.len();
-        self.revisions[self.current].last_child = NonZeroUsize::new(new_current);
+        self.revisions[self.current].children.push(new_current);
+        self.last_number += 1;
         self.revisions.push(Revision {
+            number: self.last_number,
             parent: self.current,
-            last_child: None,
+            children: Vec::new(),
             transaction: transaction.clone(),
             inversion,
             timestamp,
         });
+        self.kept.insert(self.last_number, new_current);
         self.current = new_current;
+        self.undone_last = false;
     }
 
     #[inline]
@@ -136,49 +339,25 @@ impl History {
 
     /// Undo the last edit.
     pub fn undo(&mut self) -> Option<&Transaction> {
-        if self.at_root() {
+        if !self.can_undo() {
             return None;
         }
 
+        self.undone_last = true;
         let previous = self.current;
         self.current = self.revisions[previous].parent;
-        self.revisions[self.current].last_child = NonZeroUsize::new(previous);
+        self.prefer_child(previous);
         Some(&self.revisions[previous].inversion)
     }
 
     /// Redo the last edit.
     pub fn redo(&mut self) -> Option<&Transaction> {
         let current_revision = &self.revisions[self.current];
-        let last_child = current_revision.last_child?;
-        self.current = last_child.get();
+        let &last_child = current_revision.children.last()?;
+        self.current = last_child;
+        self.undone_last = false;
 
-        Some(&self.revisions[last_child.get()].transaction)
-    }
-
-    // Get the position of last change
-    pub fn last_edit_pos(&self) -> Option<usize> {
-        if self.current == 0 {
-            return None;
-        }
-        let current_revision = &self.revisions[self.current];
-        let primary_selection = current_revision
-            .inversion
-            .selection()
-            .expect("inversion always contains a selection")
-            .primary();
-        let (_from, to, _fragment) = current_revision
-            .transaction
-            .changes_iter()
-            // find a change that matches the primary selection
-            .find(|(from, to, _fragment)| Range::new(*from, *to).overlaps(&primary_selection))
-            // or use the first change
-            .or_else(|| current_revision.transaction.changes_iter().next())
-            .unwrap();
-        let pos = current_revision
-            .transaction
-            .changes()
-            .map_pos(to, Assoc::After);
-        Some(pos)
+        Some(&self.revisions[last_child].transaction)
     }
 
     fn lowest_common_ancestor(&self, mut a: usize, mut b: usize) -> usize {
@@ -212,9 +391,16 @@ impl History {
 
     /// Create a [`Transaction`] that will jump to a specific revision in the history.
     fn jump_to(&mut self, to: usize) -> Vec<Transaction> {
+        let to = to.max(self.floor);
+        if !self.reachable(to) {
+            return Vec::new();
+        }
         let lca = self.lowest_common_ancestor(self.current, to);
         let up = self.path_up(self.current, lca);
         let down = self.path_up(to, lca);
+        for &child in up.iter().chain(down.iter().rev()) {
+            self.prefer_child(child);
+        }
         self.current = to;
         let up_txns = up.iter().map(|&n| self.revisions[n].inversion.clone());
         let down_txns = down
@@ -252,18 +438,23 @@ impl History {
     /// Creates a [`Transaction`] that will match a revision created at around
     /// `instant`.
     fn jump_instant(&mut self, instant: Instant) -> Vec<Transaction> {
+        let revision = self.revision_near(instant);
+        self.jump_to(revision)
+    }
+
+    /// The revision made closest to `instant`.
+    fn revision_near(&self, instant: Instant) -> usize {
         let search_result = self
             .revisions
             .binary_search_by(|rev| rev.timestamp.cmp(&instant));
-        let revision = match search_result {
+        match search_result {
             Ok(revision) => revision,
             Err(insert_point) => match insert_point {
                 0 => 0,
                 n if n == self.revisions.len() => n - 1,
                 i => self.revision_closer_to_instant(i, instant),
             },
-        };
-        self.jump_to(revision)
+        }
     }
 
     /// Creates a [`Transaction`] that will match a revision created `duration` ago

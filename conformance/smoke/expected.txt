@@ -1,0 +1,317 @@
+# Written by conformance/smoke/record.py from NVIM v0.11.5 (`nvim --clean`). Never edit by hand.
+# buffer: the file before; keys: one run of the editor; text, cursor: the file and
+# the cursor [line from 1, byte column from 0] after `:w` in the last run.
+
+case:an invalid register aborts the macro before deletion
+buffer:abcd
+keys:O@%x<Esc>0"ay$dd@a
+text:abcd
+cursor:1 0
+
+case:include completion finds a keyword in the current buffer
+buffer:alphabet
+buffer:al
+keys:GA<C-X><C-I><Esc>
+text:alphabet
+text:alphabet
+cursor:2 7
+
+case:command completion finds a known Ex command
+buffer:unused
+buffer:substitu
+keys:GA<C-X><C-V><Esc>
+text:unused
+text:substitute
+cursor:2 9
+
+case:a macro is recorded and executed
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:qaA!<Esc>jq@a
+text:one two three!
+text:four five six!
+text:seven eight nine
+text:ten eleven twelve
+text:last
+cursor:3 13
+
+case:a macro is executed again by @@
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:qaA!<Esc>jq@a@@
+text:one two three!
+text:four five six!
+text:seven eight nine!
+text:ten eleven twelve
+text:last
+cursor:4 16
+
+case:a macro is executed with a count
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:qaA!<Esc>jq3@a
+text:one two three!
+text:four five six!
+text:seven eight nine!
+text:ten eleven twelve!
+text:last
+cursor:5 3
+
+case:an uppercase register name appends to a macro
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:qaA!<Esc>qqAj0xq@a@a
+text:one two three!
+text:our five six!
+text:even eight nine!
+text:en eleven twelve
+text:last
+cursor:4 0
+
+case:a recursive macro stops at a Motion that fails
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:qaqqaA!<Esc>j@aq@a
+text:one two three!
+text:four five six!
+text:seven eight nine!
+text:ten eleven twelve!
+text:last!
+cursor:5 4
+
+case:a macro is put, edited, yanked and executed
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:qaA!<Esc>qo<Esc>"aphr?0"ay$ddk@a
+text:one two three!?
+text:four five six
+text:seven eight nine
+text:ten eleven twelve
+text:last
+cursor:1 14
+
+case:normal types keys in every line of a range
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys::2,4normal Ax<CR>:normal 0D<CR>
+text:one two three
+text:four five sixx
+text:seven eight ninex
+text:
+text:last
+cursor:4 0
+
+case:normal executes a macro in the lines of Visual mode
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:qaA!<Esc>qjVj:normal @a<CR>
+text:one two three!
+text:four five six!
+text:seven eight nine!
+text:ten eleven twelve
+text:last
+cursor:3 16
+
+case:the last Ex command line is executed again
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys::s/e/E/g<CR>j@:j@@
+text:onE two thrEE
+text:four fivE six
+text:sEvEn Eight ninE
+text:ten eleven twelve
+text:last
+cursor:3 0
+
+case:Q executes the macro recorded last
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:qaA!<Esc>jqQ2Q
+text:one two three!
+text:four five six!
+text:seven eight nine!
+text:ten eleven twelve!
+text:last
+cursor:5 3
+
+case:a change of a word is repeated
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:ciwfoo<Esc>w.
+text:foo foo three
+text:four five six
+text:seven eight nine
+text:ten eleven twelve
+text:last
+cursor:1 6
+
+case:a change is repeated with a count
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:x3.j.
+text:two three
+text:r five six
+text:seven eight nine
+text:ten eleven twelve
+text:last
+cursor:2 0
+
+case:an Operator of Visual mode is repeated
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:vlldj0.
+text: two three
+text:r five six
+text:seven eight nine
+text:ten eleven twelve
+text:last
+cursor:2 0
+
+case:an insert of blockwise Visual mode is repeated
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:<C-v>jI# <Esc>jj.
+text:# one two three
+text:# four five six
+text:# seven eight nine
+text:# ten eleven twelve
+text:last
+cursor:3 0
+
+case:a macro repeats a change
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:qacwX<Esc>w.jq@a
+text:X X three
+text:foX X six
+text:seven eight nine
+text:ten eleven twelve
+text:last
+cursor:3 4
+
+case:a repeated change is undone
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:ciwfoo<Esc>w.w.u
+text:foo foo three
+text:four five six
+text:seven eight nine
+text:ten eleven twelve
+text:last
+cursor:1 8
+
+case:a search and its repeats
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:/e\+ <CR>nxNrE?t\w*e<CR>~
+text:onE two three
+text:four fiv six
+text:seven eight nine
+text:ten eleven Twelve
+text:last
+cursor:4 12
+
+case:a substitute with groups
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys::2,$s/\(\a\+\) \(\a\+\)/\2 \1/<CR>:1s/[aeiou]/*/g<CR>
+text:*n* tw* thr**
+text:five four six
+text:eight seven nine
+text:eleven ten twelve
+text:last
+cursor:1 0
+
+case:a closed fold is one line
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys:jzfjggjddp
+text:one two three
+text:ten eleven twelve
+text:four five six
+text:seven eight nine
+text:last
+cursor:3 0
+
+case:a tab page keeps its own cursor
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:ten eleven twelve
+buffer:last
+keys::tab split<CR>Gddgtxgtx
+text:ne two three
+text:four five six
+text:seven eight nine
+text:en eleven twelve
+cursor:4 0
+
+case:a restart restores a register and a mark
+buffer:one two three
+buffer:four five six
+buffer:seven eight nine
+buffer:last
+keys:wmAjwmb"ayiw
+keys:G"ap`Ax`brX
+text:one wo three
+text:four Xive six
+text:seven eight nine
+text:lfiveast
+cursor:2 5

@@ -1,0 +1,20 @@
+# Conformance matrix, family `mapping`: the entries owned by ticket 17.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'insert'
+keys = 'CTRL-]'
+tag = 'i_CTRL-]'
+description = 'trigger abbreviation'
+ticket = 17
+status = "supported"
+cases = ["mapping/abbreviation.toml"]
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-]'
+tag = 'c_CTRL-]'
+description = 'trigger abbreviation'
+ticket = 17
+status = "supported"
+cases = ["mapping/cmdline.toml"]

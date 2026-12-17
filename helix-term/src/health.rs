@@ -10,7 +10,7 @@ use termina::{
     Terminal as _,
 };
 
-/// An untrusted `.helix/languages.toml` can name any grammar library, so respect trust here too.
+/// An untrusted `.vilix/languages.toml` can name any grammar library, so respect trust here too.
 fn workspace_trust() -> helix_loader::workspace_trust::WorkspaceTrust {
     let config = Config::load_default().unwrap_or_default();
     helix_loader::workspace_trust::WorkspaceTrust::new((&config.editor.workspace_trust).into())
@@ -77,6 +77,12 @@ pub fn general() -> std::io::Result<()> {
     let log_file = helix_loader::log_file();
     let rt_dirs = helix_loader::runtime_dirs();
 
+    writeln!(
+        stdout,
+        "{} {}",
+        helix_loader::APP_NAME,
+        helix_loader::VERSION_AND_GIT_HASH
+    )?;
     if config_file.exists() {
         writeln!(stdout, "Config file: {}", config_file.display())?;
     } else {

@@ -643,11 +643,19 @@ where
     })
 }
 
+/// The auto-pairs of a language: `None` if it says nothing, and then the
+/// ones of the editor apply. `false` is no pairs at all, which is not the
+/// same: a language can turn off what the editor has on.
 pub fn deserialize_auto_pairs<'de, D>(deserializer: D) -> Result<Option<AutoPairs>, D::Error>
 where
     D: serde::Deserializer<'de>,
 {
-    Ok(Option::<AutoPairConfig>::deserialize(deserializer)?.and_then(AutoPairConfig::into))
+    Ok(
+        Option::<AutoPairConfig>::deserialize(deserializer)?.map(|config| {
+            Option::<AutoPairs>::from(config)
+                .unwrap_or_else(|| AutoPairs::new(std::iter::empty::<&(char, char)>()))
+        }),
+    )
 }
 
 fn default_timeout() -> u64 {

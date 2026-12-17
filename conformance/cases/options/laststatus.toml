@@ -1,0 +1,517 @@
+# `laststatus`: which windows have a status line. A window at the bottom
+# without one is a line higher, which `L`, the scroll keys and the sizes of
+# split windows show. The buffer is 60 lines, the screen 24.
+
+[defaults]
+buffer = """
+line 1
+line 2
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+line 30
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+line 51
+line 52
+line 53
+line 54
+line 55
+line 56
+line 57
+line 58
+line 59
+line 60
+"""
+
+[[case]]
+name = 'ls=0: L'
+keys = 'L'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: CTRL-F'
+keys = '<C-f>'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: CTRL-D'
+keys = '<C-d>'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: split, L in the top window'
+keys = '<C-w>sL'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: split, L in the bottom window'
+keys = '<C-w>s<C-w>jL'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: split and close, L'
+keys = '<C-w>s<C-w>cL'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: vsplit, L'
+keys = '<C-w>vL'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: new tab page and back, L'
+keys = ':tabnew<CR>gtL'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=1: L'
+keys = 'L'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: CTRL-F'
+keys = '<C-f>'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: CTRL-D'
+keys = '<C-d>'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: split, L in the top window'
+keys = '<C-w>sL'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: split, L in the bottom window'
+keys = '<C-w>s<C-w>jL'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: split and close, L'
+keys = '<C-w>s<C-w>cL'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: vsplit, L'
+keys = '<C-w>vL'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: new tab page and back, L'
+keys = ':tabnew<CR>gtL'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=2: L'
+keys = 'L'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=2: CTRL-F'
+keys = '<C-f>'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=2: CTRL-D'
+keys = '<C-d>'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=2: split, L in the top window'
+keys = '<C-w>sL'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=2: split, L in the bottom window'
+keys = '<C-w>s<C-w>jL'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=2: split and close, L'
+keys = '<C-w>s<C-w>cL'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=2: vsplit, L'
+keys = '<C-w>vL'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=2: new tab page and back, L'
+keys = ':tabnew<CR>gtL'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=3: L'
+keys = 'L'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: CTRL-F'
+keys = '<C-f>'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: CTRL-D'
+keys = '<C-d>'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: split, L in the top window'
+keys = '<C-w>sL'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: split, L in the bottom window'
+keys = '<C-w>s<C-w>jL'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: split and close, L'
+keys = '<C-w>s<C-w>cL'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: vsplit, L'
+keys = '<C-w>vL'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: new tab page and back, L'
+keys = ':tabnew<CR>gtL'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=-1: L'
+keys = 'L'
+options = { laststatus = -1 }
+
+[[case]]
+name = 'ls=-1: CTRL-F'
+keys = '<C-f>'
+options = { laststatus = -1 }
+
+[[case]]
+name = 'ls=-1: CTRL-D'
+keys = '<C-d>'
+options = { laststatus = -1 }
+
+[[case]]
+name = 'ls=-1: split, L in the top window'
+keys = '<C-w>sL'
+options = { laststatus = -1 }
+
+[[case]]
+name = 'ls=-1: split, L in the bottom window'
+keys = '<C-w>s<C-w>jL'
+options = { laststatus = -1 }
+
+[[case]]
+name = 'ls=-1: split and close, L'
+keys = '<C-w>s<C-w>cL'
+options = { laststatus = -1 }
+
+[[case]]
+name = 'ls=-1: vsplit, L'
+keys = '<C-w>vL'
+options = { laststatus = -1 }
+
+[[case]]
+name = 'ls=-1: new tab page and back, L'
+keys = ':tabnew<CR>gtL'
+options = { laststatus = -1 }
+
+[[case]]
+name = 'ls=4: L'
+keys = 'L'
+options = { laststatus = 4 }
+
+[[case]]
+name = 'ls=4: CTRL-F'
+keys = '<C-f>'
+options = { laststatus = 4 }
+
+[[case]]
+name = 'ls=4: CTRL-D'
+keys = '<C-d>'
+options = { laststatus = 4 }
+
+[[case]]
+name = 'ls=4: split, L in the top window'
+keys = '<C-w>sL'
+options = { laststatus = 4 }
+
+[[case]]
+name = 'ls=4: split, L in the bottom window'
+keys = '<C-w>s<C-w>jL'
+options = { laststatus = 4 }
+
+[[case]]
+name = 'ls=4: split and close, L'
+keys = '<C-w>s<C-w>cL'
+options = { laststatus = 4 }
+
+[[case]]
+name = 'ls=4: vsplit, L'
+keys = '<C-w>vL'
+options = { laststatus = 4 }
+
+[[case]]
+name = 'ls=4: new tab page and back, L'
+keys = ':tabnew<CR>gtL'
+options = { laststatus = 4 }
+
+[[case]]
+name = 'ls=2: set ls=0, L'
+keys = ':set ls=0<CR>L'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=2: split, set ls=0, L in the bottom window'
+keys = '<C-w>s:set ls=0<CR><C-w>jL'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=2: split, set ls=0, L in the top window'
+keys = '<C-w>s:set ls=0<CR>L'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=0: set ls=2, L'
+keys = ':set ls=2<CR>L'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: split, set ls=2, L in the bottom window'
+keys = '<C-w>s:set ls=2<CR><C-w>jL'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: split, set ls=2, L in the top window'
+keys = '<C-w>s:set ls=2<CR>L'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=2: set ls=1, L'
+keys = ':set ls=1<CR>L'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=2: split, set ls=1, L in the bottom window'
+keys = '<C-w>s:set ls=1<CR><C-w>jL'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=2: split, set ls=1, L in the top window'
+keys = '<C-w>s:set ls=1<CR>L'
+options = { laststatus = 2 }
+
+[[case]]
+name = 'ls=1: set ls=3, L'
+keys = ':set ls=3<CR>L'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: split, set ls=3, L in the bottom window'
+keys = '<C-w>s:set ls=3<CR><C-w>jL'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: split, set ls=3, L in the top window'
+keys = '<C-w>s:set ls=3<CR>L'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=3: set ls=0, L'
+keys = ':set ls=0<CR>L'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: split, set ls=0, L in the bottom window'
+keys = '<C-w>s:set ls=0<CR><C-w>jL'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: split, set ls=0, L in the top window'
+keys = '<C-w>s:set ls=0<CR>L'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=1: split, new tab page'
+keys = '<C-w>s:tabnew<CR>'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: split, new tab page and back, L in the bottom window'
+keys = '<C-w>s:tabnew<CR>gt<C-w>jL'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: new tab page, split, and back, L'
+keys = ':tabnew<CR><C-w>sgtL'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: new tab page, split, back and there again'
+keys = ':tabnew<CR><C-w>sgtgt'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: split, the window made lower, L'
+keys = '<C-w>s5<C-w>_L'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: the window made lower, L'
+keys = '5<C-w>_L'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: three windows, the bottom one closed, L'
+keys = '<C-w>s<C-w>s<C-w>b<C-w>cL'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: split in two ways, L in the bottom right window'
+keys = '<C-w>s<C-w>v<C-w>bL'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=1: only, L'
+keys = '<C-w>s<C-w>v<C-w>oL'
+options = { laststatus = 1 }
+
+[[case]]
+name = 'ls=0: split, new tab page'
+keys = '<C-w>s:tabnew<CR>'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: split, new tab page and back, L in the bottom window'
+keys = '<C-w>s:tabnew<CR>gt<C-w>jL'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: new tab page, split, and back, L'
+keys = ':tabnew<CR><C-w>sgtL'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: new tab page, split, back and there again'
+keys = ':tabnew<CR><C-w>sgtgt'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: split, the window made lower, L'
+keys = '<C-w>s5<C-w>_L'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: the window made lower, L'
+keys = '5<C-w>_L'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: three windows, the bottom one closed, L'
+keys = '<C-w>s<C-w>s<C-w>b<C-w>cL'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: split in two ways, L in the bottom right window'
+keys = '<C-w>s<C-w>v<C-w>bL'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=0: only, L'
+keys = '<C-w>s<C-w>v<C-w>oL'
+options = { laststatus = 0 }
+
+[[case]]
+name = 'ls=3: split, new tab page'
+keys = '<C-w>s:tabnew<CR>'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: split, new tab page and back, L in the bottom window'
+keys = '<C-w>s:tabnew<CR>gt<C-w>jL'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: new tab page, split, and back, L'
+keys = ':tabnew<CR><C-w>sgtL'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: new tab page, split, back and there again'
+keys = ':tabnew<CR><C-w>sgtgt'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: split, the window made lower, L'
+keys = '<C-w>s5<C-w>_L'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: the window made lower, L'
+keys = '5<C-w>_L'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: three windows, the bottom one closed, L'
+keys = '<C-w>s<C-w>s<C-w>b<C-w>cL'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: split in two ways, L in the bottom right window'
+keys = '<C-w>s<C-w>v<C-w>bL'
+options = { laststatus = 3 }
+
+[[case]]
+name = 'ls=3: only, L'
+keys = '<C-w>s<C-w>v<C-w>oL'
+options = { laststatus = 3 }

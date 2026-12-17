@@ -1,0 +1,47 @@
+# `CTRL-\ CTRL-N` and `CTRL-\ CTRL-G` in Normal mode: they go to Normal mode,
+# which is where the editor is. A command being typed is given up without a
+# beep, so the keys that follow are still read.
+
+[defaults]
+buffer = """
+one two three
+four five
+"""
+
+[[product]]
+name = '{key}{then}'
+keys = '{key}{then}'
+axes = [
+  [{ key = '<C-\><C-n>' }, { key = '<C-\><C-g>' }],
+  [{ then = '' }, { then = 'x' }, { then = 'dw' }, { then = 'j' }],
+]
+
+[[product]]
+name = 'a count is forgotten: 3{key}x'
+keys = '3{key}x'
+axes = [[{ key = '<C-\><C-n>' }, { key = '<C-\><C-g>' }]]
+
+[[product]]
+name = 'an Operator is given up: {op}{key}x'
+keys = '{op}{key}x'
+axes = [
+  [{ op = 'd' }, { op = 'c' }, { op = '2d' }, { op = '"ay' }],
+  [{ key = '<C-\><C-n>' }, { key = '<C-\><C-g>' }],
+]
+
+[[product]]
+name = 'a register is forgotten: "a{key}x'
+keys = '"a{key}x'
+axes = [[{ key = '<C-\><C-n>' }, { key = '<C-\><C-g>' }]]
+
+[[product]]
+name = 'on the last character of the last line: {key}x'
+cursor = [2, 8]
+keys = '{key}x'
+axes = [[{ key = '<C-\><C-n>' }, { key = '<C-\><C-g>' }]]
+
+[[product]]
+name = 'in an empty buffer: {key}x'
+buffer = ""
+keys = '{key}x'
+axes = [[{ key = '<C-\><C-n>' }, { key = '<C-\><C-g>' }]]

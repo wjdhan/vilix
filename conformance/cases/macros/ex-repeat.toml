@@ -1,0 +1,65 @@
+# `@:` runs the Ex command line entered last again, as often as the count,
+# and `@@` after it does so once more. What a count repeats is one undo
+# step, and a line that fails ends the count.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+ten eleven
+twelve
+"""
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  # plain
+  { keys = ':s/e/E/<CR>j@:' },
+  { keys = ':d<CR>@:' },
+  { keys = ':2,3d<CR>@:' },
+  { keys = ':s/e/E/|d<CR>@:' },
+  { keys = ':2<CR>gg@:' },
+  { keys = ':normal x<CR>@:' },
+  # with a count
+  { keys = ':s/e/E/<CR>3@:' },
+  { keys = ':d<CR>2@:' },
+  { keys = ':normal x<CR>3@:' },
+  # at a boundary: more often than there are lines, no line entered yet,
+  # a line that fails
+  { keys = ':d<CR>9@:' },
+  { keys = '@:' },
+  { keys = '@:x' },
+  { keys = ':zzz<CR>@:x' },
+  { keys = ':s/two/2/<CR>j@:x' },
+  { keys = ':s/two/2/<CR>j3@:x' },
+  { keys = ':s/zzz/y/<CR>:d<CR>j@:' },
+  # `@@` after `@:`
+  { keys = ':s/e/E/<CR>j@:j@@' },
+  { keys = ':d<CR>2@:@@' },
+  { keys = ':d<CR>2@:3@@' },
+  { keys = 'qqxq:d<CR>@q@:@@' },
+  { keys = 'qqxq:d<CR>@:@q@@' },
+  # in a register
+  { keys = ':d<CR>qa@:q@a' },
+  { keys = ':d<CR>qa@:q2@a' },
+  # undo, the register `:` and the history
+  { keys = ':d<CR>@:u' },
+  { keys = ':d<CR>2@:u' },
+  { keys = ':d<CR>@:":p' },
+  { keys = ':d<CR>j@::<Up><Up><CR>' },
+  # in Visual mode: the line runs with the selected lines as its range,
+  # and without a range the times after that; in linewise Visual mode it
+  # runs at each selected line
+  { keys = ':d<CR>v@:' },
+  { keys = ':d<CR>vj@:' },
+  { keys = ':d<CR><C-v>j@:' },
+  { keys = ':d<CR>Vj@:' },
+  { keys = ':s/e/E/<CR>jVj@:' },
+  { keys = ':s/e/E/<CR>vjj@:' },
+  { keys = ':s/e/E/<CR>vjj@:gv' },
+  { keys = ':d<CR>vj2@:' },
+  { keys = ':s/e/E/<CR>jvj@:j@@' },
+  { keys = ':s/e/E/<CR>jvj@:jvj@@' },
+]]

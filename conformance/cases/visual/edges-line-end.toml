@@ -1,0 +1,15 @@
+# Motions in Visual mode from the stop after the last character of a line (`v$`), plain and
+# with a count.
+
+[defaults]
+buffer = "One two.  Three four.  Five\nsix.  Seven.\n\nEight nine.  Ten.\nlast\n"
+
+[[product]]
+name = '{at}v${count}{motion}{action}'
+keys = '{at}v${count}{motion}{action}'
+axes = [
+    [{ at = 'gg' }, { at = '2G' }, { at = '3G' }, { at = '4G' }, { at = 'G' }, { at = '2G4l' }],
+    [{ count = '' }, { count = '2' }, { count = '3' }],
+    [{ motion = ')' }, { motion = '(' }, { motion = '}' }, { motion = '{' }, { motion = 'w' }, { motion = 'W' }, { motion = 'e' }, { motion = 'b' }, { motion = 'ge' }, { motion = 'l' }, { motion = 'h' }, { motion = 'j' }, { motion = 'k' }, { motion = '<Space>' }, { motion = '<BS>' }, { motion = 'fe' }, { motion = 'tS' }, { motion = ';' }, { motion = '/i<CR>' }, { motion = 'G' }, { motion = '|' }],
+    [{ action = '<Esc>' }, { action = 'y' }, { action = 'd' }],
+]

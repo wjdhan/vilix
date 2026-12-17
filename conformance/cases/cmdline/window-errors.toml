@@ -1,0 +1,42 @@
+[defaults]
+buffer = "one two\nthree four\nfive\n"
+
+[[case]]
+name = "q:ZZ"
+keys = "q:ZZ"
+
+[[case]]
+name = "q:ZQ"
+keys = "q:ZQ"
+
+[[case]]
+name = ":abc<C-f>ZZ"
+keys = ":abc<C-f>ZZ"
+
+[[case]]
+name = ":abc<C-f>ZQ"
+keys = ":abc<C-f>ZQ"
+
+[[case]]
+name = "q::tabclose<CR>"
+keys = "q::tabclose<CR>"
+
+[[case]]
+name = "q::tabonly<CR>"
+keys = "q::tabonly<CR>"
+
+[[case]]
+name = ":abc<C-f>:tabclose<CR>"
+keys = ":abc<C-f>:tabclose<CR>"
+
+[[case]]
+name = ":abc<C-f>:tabonly<CR>"
+keys = ":abc<C-f>:tabonly<CR>"
+
+[[case]]
+name = 'tabclose with a count leaves both tabs intact'
+keys = ':tabnew<CR>:abc<C-f>:1tabclose<CR>'
+
+[[case]]
+name = 'tabonly with a count leaves both tabs intact'
+keys = ':tabnew<CR>:abc<C-f>:2tabonly<CR>'

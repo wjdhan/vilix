@@ -1,0 +1,4773 @@
+# A split, a new tab page and a new window at folds: the new window has the folds
+# of the old one, and each window keeps its own from then on (ticket 88, item 7).
+# The name of a case ends with what was folded before the split.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = ':split<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>'
+
+[[case]]
+name = ':split<CR>3Gzo'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>zE<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w4G'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:1,2fold<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>3Gdd'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>zR'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>zR'
+
+[[case]]
+name = ':split<CR>zi<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:q<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR><C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>jjj'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>jjj'
+
+[[case]]
+name = ':split<CR>Gkkk<C-w>wGkkk'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>3Gzo4GOx<Esc><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>gtzE'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>gtzE'
+
+[[case]]
+name = '<C-w>s'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s'
+
+[[case]]
+name = '<C-w>s3Gzo'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>w'
+
+[[case]]
+name = '<C-w>szE<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>szE<C-w>w'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w4G'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s:1,2fold<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s3Gdd'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s3Gdd'
+
+[[case]]
+name = '<C-w>szR'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>szR'
+
+[[case]]
+name = '<C-w>szi<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>szi<C-w>w'
+
+[[case]]
+name = '<C-w>s:q<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>sjjj'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>sjjj'
+
+[[case]]
+name = '<C-w>sGkkk<C-w>wGkkk'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>sGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s3Gzo4GOx<Esc><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>sgtzE'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>sgtzE'
+
+[[case]]
+name = ':vsplit<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>'
+
+[[case]]
+name = ':vsplit<CR>3Gzo'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>3Gzo'
+
+[[case]]
+name = ':vsplit<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>zE<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>zE<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w4G'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':vsplit<CR>:1,2fold<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gdd'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>3Gdd'
+
+[[case]]
+name = ':vsplit<CR>zR'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>zR'
+
+[[case]]
+name = ':vsplit<CR>zi<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>zi<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>:q<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>:q<CR>'
+
+[[case]]
+name = ':vsplit<CR><C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>jjj'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>jjj'
+
+[[case]]
+name = ':vsplit<CR>Gkkk<C-w>wGkkk'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':vsplit<CR>3Gzo4GOx<Esc><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>gtzE'
+keys = ':3,5fold<CR>:7,8fold<CR>:vsplit<CR>gtzE'
+
+[[case]]
+name = '<C-w>v'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>v'
+
+[[case]]
+name = '<C-w>v3Gzo'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>v<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>vzE<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w4G'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>v:1,2fold<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>v3Gdd'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>vzR'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>vzR'
+
+[[case]]
+name = '<C-w>vzi<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>v:q<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>v<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>vjjj'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>vjjj'
+
+[[case]]
+name = '<C-w>vGkkk<C-w>wGkkk'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>v3Gzo4GOx<Esc><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>vgtzE'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>vgtzE'
+
+[[case]]
+name = ':new<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR>'
+
+[[case]]
+name = ':new<CR>3Gzo'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR>3Gzo'
+
+[[case]]
+name = ':new<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zE<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR>zE<C-w>w'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w4G'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':new<CR>:1,2fold<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zR'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR>zR'
+
+[[case]]
+name = ':new<CR>zi<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR>zi<C-w>w'
+
+[[case]]
+name = ':new<CR>:q<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR>:q<CR>'
+
+[[case]]
+name = ':new<CR><C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>jjj'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR>jjj'
+
+[[case]]
+name = ':new<CR>Gkkk<C-w>wGkkk'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':new<CR>3Gzo4GOx<Esc><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':new<CR>gtzE'
+keys = ':3,5fold<CR>:7,8fold<CR>:new<CR>gtzE'
+
+[[case]]
+name = ':tab split<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>'
+
+[[case]]
+name = ':tab split<CR>3Gzo'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>3Gzo'
+
+[[case]]
+name = ':tab split<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>zE<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>zE<C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w4G'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tab split<CR>:1,2fold<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gdd'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>3Gdd'
+
+[[case]]
+name = ':tab split<CR>zR'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>zR'
+
+[[case]]
+name = ':tab split<CR>zi<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>zi<C-w>w'
+
+[[case]]
+name = ':tab split<CR>:q<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>:q<CR>'
+
+[[case]]
+name = ':tab split<CR><C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>jjj'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>jjj'
+
+[[case]]
+name = ':tab split<CR>Gkkk<C-w>wGkkk'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tab split<CR>3Gzo4GOx<Esc><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tab split<CR>gtzE'
+keys = ':3,5fold<CR>:7,8fold<CR>:tab split<CR>gtzE'
+
+[[case]]
+name = ':tabnew<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>'
+
+[[case]]
+name = ':tabnew<CR>3Gzo'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>3Gzo'
+
+[[case]]
+name = ':tabnew<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zE<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>zE<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w4G'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tabnew<CR>:1,2fold<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zR'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>zR'
+
+[[case]]
+name = ':tabnew<CR>zi<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>zi<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>:q<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>:q<CR>'
+
+[[case]]
+name = ':tabnew<CR><C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>jjj'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>jjj'
+
+[[case]]
+name = ':tabnew<CR>Gkkk<C-w>wGkkk'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tabnew<CR>gtzE'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>gtzE'
+
+[[case]]
+name = ':3split<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>'
+
+[[case]]
+name = ':3split<CR>3Gzo'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>3Gzo'
+
+[[case]]
+name = ':3split<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>zE<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>zE<C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w4G'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':3split<CR>:1,2fold<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gdd'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>3Gdd'
+
+[[case]]
+name = ':3split<CR>zR'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>zR'
+
+[[case]]
+name = ':3split<CR>zi<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>zi<C-w>w'
+
+[[case]]
+name = ':3split<CR>:q<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>:q<CR>'
+
+[[case]]
+name = ':3split<CR><C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>Gkkk<C-w>wGkkk'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':3split<CR>3Gzo4GOx<Esc><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':3split<CR>gtzE'
+keys = ':3,5fold<CR>:7,8fold<CR>:3split<CR>gtzE'
+
+[[case]]
+name = ':sp|sp<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>3Gzo'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>zE<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>zE<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w4G'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':sp|sp<CR>:1,2fold<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gdd'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>3Gdd'
+
+[[case]]
+name = ':sp|sp<CR>zR'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>zR'
+
+[[case]]
+name = ':sp|sp<CR>zi<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>zi<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>:q<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>:q<CR>'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>jjj'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>jjj'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo4GOx<Esc><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>gtzE'
+keys = ':3,5fold<CR>:7,8fold<CR>:sp|sp<CR>gtzE'
+
+[[case]]
+name = ':split<CR>:split<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>zE<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w4G'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:split<CR>:1,2fold<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gdd'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>:split<CR>zR'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>zR'
+
+[[case]]
+name = ':split<CR>:split<CR>zi<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>:q<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>jjj'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>jjj'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>gtzE'
+keys = ':3,5fold<CR>:7,8fold<CR>:split<CR>:split<CR>gtzE'
+
+[[case]]
+name = '<C-w>s<C-w>v'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>v'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vzE<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w4G'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s<C-w>v:1,2fold<CR><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gdd'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>s<C-w>vzR'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>vzR'
+
+[[case]]
+name = '<C-w>s<C-w>vzi<C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v:q<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w<C-w>c'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>vjjj'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>vjjj'
+
+[[case]]
+name = '<C-w>s<C-w>vGkkk<C-w>wGkkk'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vgtzE'
+keys = ':3,5fold<CR>:7,8fold<CR><C-w>s<C-w>vgtzE'
+
+[[case]]
+name = ':split<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>'
+
+[[case]]
+name = ':split<CR>3Gzo nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>zE<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w4G nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:1,2fold<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>3Gdd nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>zR nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>zR'
+
+[[case]]
+name = ':split<CR>zi<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:q<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR><C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>jjj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>jjj'
+
+[[case]]
+name = ':split<CR>Gkkk<C-w>wGkkk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>3Gzo4GOx<Esc><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>gtzE nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>gtzE'
+
+[[case]]
+name = '<C-w>s nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s'
+
+[[case]]
+name = '<C-w>s3Gzo nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>w'
+
+[[case]]
+name = '<C-w>szE<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>szE<C-w>w'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w4G nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s:1,2fold<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s3Gdd nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s3Gdd'
+
+[[case]]
+name = '<C-w>szR nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>szR'
+
+[[case]]
+name = '<C-w>szi<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>szi<C-w>w'
+
+[[case]]
+name = '<C-w>s:q<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>sjjj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>sjjj'
+
+[[case]]
+name = '<C-w>sGkkk<C-w>wGkkk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>sGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s3Gzo4GOx<Esc><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>sgtzE nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>sgtzE'
+
+[[case]]
+name = ':vsplit<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>'
+
+[[case]]
+name = ':vsplit<CR>3Gzo nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>3Gzo'
+
+[[case]]
+name = ':vsplit<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>zE<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>zE<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w4G nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':vsplit<CR>:1,2fold<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gdd nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>3Gdd'
+
+[[case]]
+name = ':vsplit<CR>zR nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>zR'
+
+[[case]]
+name = ':vsplit<CR>zi<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>zi<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>:q<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>:q<CR>'
+
+[[case]]
+name = ':vsplit<CR><C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>jjj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>jjj'
+
+[[case]]
+name = ':vsplit<CR>Gkkk<C-w>wGkkk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':vsplit<CR>3Gzo4GOx<Esc><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>gtzE nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:vsplit<CR>gtzE'
+
+[[case]]
+name = '<C-w>v nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>v'
+
+[[case]]
+name = '<C-w>v3Gzo nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>v<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>vzE<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w4G nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>v:1,2fold<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>v3Gdd nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>vzR nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>vzR'
+
+[[case]]
+name = '<C-w>vzi<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>v:q<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>v<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>vjjj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>vjjj'
+
+[[case]]
+name = '<C-w>vGkkk<C-w>wGkkk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>v3Gzo4GOx<Esc><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>vgtzE nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>vgtzE'
+
+[[case]]
+name = ':new<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR>'
+
+[[case]]
+name = ':new<CR>3Gzo nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR>3Gzo'
+
+[[case]]
+name = ':new<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zE<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR>zE<C-w>w'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w4G nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':new<CR>:1,2fold<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zR nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR>zR'
+
+[[case]]
+name = ':new<CR>zi<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR>zi<C-w>w'
+
+[[case]]
+name = ':new<CR>:q<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR>:q<CR>'
+
+[[case]]
+name = ':new<CR><C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>jjj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR>jjj'
+
+[[case]]
+name = ':new<CR>Gkkk<C-w>wGkkk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':new<CR>3Gzo4GOx<Esc><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':new<CR>gtzE nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:new<CR>gtzE'
+
+[[case]]
+name = ':tab split<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>'
+
+[[case]]
+name = ':tab split<CR>3Gzo nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>3Gzo'
+
+[[case]]
+name = ':tab split<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>zE<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>zE<C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w4G nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tab split<CR>:1,2fold<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gdd nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>3Gdd'
+
+[[case]]
+name = ':tab split<CR>zR nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>zR'
+
+[[case]]
+name = ':tab split<CR>zi<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>zi<C-w>w'
+
+[[case]]
+name = ':tab split<CR>:q<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>:q<CR>'
+
+[[case]]
+name = ':tab split<CR><C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>jjj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>jjj'
+
+[[case]]
+name = ':tab split<CR>Gkkk<C-w>wGkkk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tab split<CR>3Gzo4GOx<Esc><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tab split<CR>gtzE nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tab split<CR>gtzE'
+
+[[case]]
+name = ':tabnew<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>'
+
+[[case]]
+name = ':tabnew<CR>3Gzo nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>3Gzo'
+
+[[case]]
+name = ':tabnew<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zE<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>zE<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w4G nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tabnew<CR>:1,2fold<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zR nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>zR'
+
+[[case]]
+name = ':tabnew<CR>zi<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>zi<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>:q<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>:q<CR>'
+
+[[case]]
+name = ':tabnew<CR><C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>jjj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>jjj'
+
+[[case]]
+name = ':tabnew<CR>Gkkk<C-w>wGkkk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tabnew<CR>gtzE nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>gtzE'
+
+[[case]]
+name = ':3split<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>'
+
+[[case]]
+name = ':3split<CR>3Gzo nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>3Gzo'
+
+[[case]]
+name = ':3split<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>zE<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>zE<C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w4G nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':3split<CR>:1,2fold<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gdd nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>3Gdd'
+
+[[case]]
+name = ':3split<CR>zR nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>zR'
+
+[[case]]
+name = ':3split<CR>zi<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>zi<C-w>w'
+
+[[case]]
+name = ':3split<CR>:q<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>:q<CR>'
+
+[[case]]
+name = ':3split<CR><C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>Gkkk<C-w>wGkkk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':3split<CR>3Gzo4GOx<Esc><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':3split<CR>gtzE nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:3split<CR>gtzE'
+
+[[case]]
+name = ':sp|sp<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>3Gzo'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>zE<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>zE<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w4G nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':sp|sp<CR>:1,2fold<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gdd nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>3Gdd'
+
+[[case]]
+name = ':sp|sp<CR>zR nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>zR'
+
+[[case]]
+name = ':sp|sp<CR>zi<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>zi<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>:q<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>:q<CR>'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>Gkkk<C-w>wGkkk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo4GOx<Esc><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>gtzE nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:sp|sp<CR>gtzE'
+
+[[case]]
+name = ':split<CR>:split<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>zE<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w4G nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:split<CR>:1,2fold<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gdd nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>:split<CR>zR nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>zR'
+
+[[case]]
+name = ':split<CR>:split<CR>zi<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>:q<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>Gkkk<C-w>wGkkk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>gtzE nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:split<CR>:split<CR>gtzE'
+
+[[case]]
+name = '<C-w>s<C-w>v nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>v'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vzE<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w4G nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s<C-w>v:1,2fold<CR><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gdd nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>s<C-w>vzR nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>vzR'
+
+[[case]]
+name = '<C-w>s<C-w>vzi<C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v:q<CR> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w<C-w>c nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>vjjj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>vjjj'
+
+[[case]]
+name = '<C-w>s<C-w>vGkkk<C-w>wGkkk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vgtzE nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo<C-w>s<C-w>vgtzE'
+
+[[case]]
+name = ':split<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>'
+
+[[case]]
+name = ':split<CR>3Gzo cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>zE<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:1,2fold<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>3Gdd cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>zR cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>zR'
+
+[[case]]
+name = ':split<CR>zi<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:q<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR><C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>jjj cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>jjj'
+
+[[case]]
+name = ':split<CR>Gkkk<C-w>wGkkk cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>3Gzo4GOx<Esc><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>gtzE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>gtzE'
+
+[[case]]
+name = '<C-w>s cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s'
+
+[[case]]
+name = '<C-w>s3Gzo cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>w'
+
+[[case]]
+name = '<C-w>szE<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>szE<C-w>w'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s:1,2fold<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s3Gdd cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s3Gdd'
+
+[[case]]
+name = '<C-w>szR cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>szR'
+
+[[case]]
+name = '<C-w>szi<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>szi<C-w>w'
+
+[[case]]
+name = '<C-w>s:q<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>sjjj cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>sjjj'
+
+[[case]]
+name = '<C-w>sGkkk<C-w>wGkkk cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>sGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s3Gzo4GOx<Esc><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>sgtzE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>sgtzE'
+
+[[case]]
+name = ':vsplit<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>'
+
+[[case]]
+name = ':vsplit<CR>3Gzo cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>3Gzo'
+
+[[case]]
+name = ':vsplit<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>zE<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>zE<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':vsplit<CR>:1,2fold<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gdd cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>3Gdd'
+
+[[case]]
+name = ':vsplit<CR>zR cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>zR'
+
+[[case]]
+name = ':vsplit<CR>zi<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>zi<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>:q<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>:q<CR>'
+
+[[case]]
+name = ':vsplit<CR><C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>jjj cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>jjj'
+
+[[case]]
+name = ':vsplit<CR>Gkkk<C-w>wGkkk cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':vsplit<CR>3Gzo4GOx<Esc><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>gtzE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:vsplit<CR>gtzE'
+
+[[case]]
+name = '<C-w>v cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>v'
+
+[[case]]
+name = '<C-w>v3Gzo cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>v<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>vzE<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>v:1,2fold<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>v3Gdd cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>vzR cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>vzR'
+
+[[case]]
+name = '<C-w>vzi<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>v:q<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>v<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>vjjj cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>vjjj'
+
+[[case]]
+name = '<C-w>vGkkk<C-w>wGkkk cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>v3Gzo4GOx<Esc><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>vgtzE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>vgtzE'
+
+[[case]]
+name = ':new<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR>'
+
+[[case]]
+name = ':new<CR>3Gzo cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR>3Gzo'
+
+[[case]]
+name = ':new<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zE<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR>zE<C-w>w'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':new<CR>:1,2fold<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zR cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR>zR'
+
+[[case]]
+name = ':new<CR>zi<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR>zi<C-w>w'
+
+[[case]]
+name = ':new<CR>:q<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR>:q<CR>'
+
+[[case]]
+name = ':new<CR><C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>jjj cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR>jjj'
+
+[[case]]
+name = ':new<CR>Gkkk<C-w>wGkkk cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':new<CR>3Gzo4GOx<Esc><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':new<CR>gtzE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:new<CR>gtzE'
+
+[[case]]
+name = ':tab split<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>'
+
+[[case]]
+name = ':tab split<CR>3Gzo cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>3Gzo'
+
+[[case]]
+name = ':tab split<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>zE<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>zE<C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tab split<CR>:1,2fold<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gdd cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>3Gdd'
+
+[[case]]
+name = ':tab split<CR>zR cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>zR'
+
+[[case]]
+name = ':tab split<CR>zi<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>zi<C-w>w'
+
+[[case]]
+name = ':tab split<CR>:q<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>:q<CR>'
+
+[[case]]
+name = ':tab split<CR><C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>jjj cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>jjj'
+
+[[case]]
+name = ':tab split<CR>Gkkk<C-w>wGkkk cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tab split<CR>3Gzo4GOx<Esc><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tab split<CR>gtzE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tab split<CR>gtzE'
+
+[[case]]
+name = ':tabnew<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>'
+
+[[case]]
+name = ':tabnew<CR>3Gzo cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>3Gzo'
+
+[[case]]
+name = ':tabnew<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zE<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>zE<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tabnew<CR>:1,2fold<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zR cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>zR'
+
+[[case]]
+name = ':tabnew<CR>zi<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>zi<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>:q<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>:q<CR>'
+
+[[case]]
+name = ':tabnew<CR><C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>jjj cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>jjj'
+
+[[case]]
+name = ':tabnew<CR>Gkkk<C-w>wGkkk cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tabnew<CR>gtzE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>gtzE'
+
+[[case]]
+name = ':3split<CR>3Gzo cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>3Gzo'
+
+[[case]]
+name = ':3split<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>zE<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>zE<C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':3split<CR>:1,2fold<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gdd cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>3Gdd'
+
+[[case]]
+name = ':3split<CR>zi<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>zi<C-w>w'
+
+[[case]]
+name = ':3split<CR>:q<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>:q<CR>'
+
+[[case]]
+name = ':3split<CR><C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>Gkkk<C-w>wGkkk cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':3split<CR>3Gzo4GOx<Esc><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:3split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>zE<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>zE<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':sp|sp<CR>:1,2fold<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>zi<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>zi<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>:q<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>:q<CR>'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo4GOx<Esc><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:sp|sp<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>zE<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:split<CR>:1,2fold<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>zi<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>:q<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>v'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vzE<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w4G cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s<C-w>v:1,2fold<CR><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gdd cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>s<C-w>vzR cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>vzR'
+
+[[case]]
+name = '<C-w>s<C-w>vzi<C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v:q<CR> cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w<C-w>c cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>vjjj cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>vjjj'
+
+[[case]]
+name = '<C-w>s<C-w>vGkkk<C-w>wGkkk cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vgtzE cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<C-w>s<C-w>vgtzE'
+
+[[case]]
+name = ':split<CR> indent'
+keys = ':set fdm=indent<CR>:split<CR>'
+
+[[case]]
+name = ':split<CR>3Gzo indent'
+keys = ':set fdm=indent<CR>:split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>zE<C-w>w indent'
+keys = ':set fdm=indent<CR>:split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w4G indent'
+keys = ':set fdm=indent<CR>:split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:1,2fold<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>3Gdd indent'
+keys = ':set fdm=indent<CR>:split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>zR indent'
+keys = ':set fdm=indent<CR>:split<CR>zR'
+
+[[case]]
+name = ':split<CR>zi<C-w>w indent'
+keys = ':set fdm=indent<CR>:split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:q<CR> indent'
+keys = ':set fdm=indent<CR>:split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR><C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>jjj indent'
+keys = ':set fdm=indent<CR>:split<CR>jjj'
+
+[[case]]
+name = ':split<CR>Gkkk<C-w>wGkkk indent'
+keys = ':set fdm=indent<CR>:split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>3Gzo4GOx<Esc><C-w>w indent'
+keys = ':set fdm=indent<CR>:split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>gtzE indent'
+keys = ':set fdm=indent<CR>:split<CR>gtzE'
+
+[[case]]
+name = '<C-w>s indent'
+keys = ':set fdm=indent<CR><C-w>s'
+
+[[case]]
+name = '<C-w>s3Gzo indent'
+keys = ':set fdm=indent<CR><C-w>s3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>w'
+
+[[case]]
+name = '<C-w>szE<C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>szE<C-w>w'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w4G indent'
+keys = ':set fdm=indent<CR><C-w>s3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s:1,2fold<CR><C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>s:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s3Gdd indent'
+keys = ':set fdm=indent<CR><C-w>s3Gdd'
+
+[[case]]
+name = '<C-w>szR indent'
+keys = ':set fdm=indent<CR><C-w>szR'
+
+[[case]]
+name = '<C-w>szi<C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>szi<C-w>w'
+
+[[case]]
+name = '<C-w>s:q<CR> indent'
+keys = ':set fdm=indent<CR><C-w>s:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR><C-w>s3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>sjjj indent'
+keys = ':set fdm=indent<CR><C-w>sjjj'
+
+[[case]]
+name = '<C-w>sGkkk<C-w>wGkkk indent'
+keys = ':set fdm=indent<CR><C-w>sGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s3Gzo4GOx<Esc><C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>s3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>sgtzE indent'
+keys = ':set fdm=indent<CR><C-w>sgtzE'
+
+[[case]]
+name = ':vsplit<CR> indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>'
+
+[[case]]
+name = ':vsplit<CR>3Gzo indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>3Gzo'
+
+[[case]]
+name = ':vsplit<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:vsplit<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>zE<C-w>w indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>zE<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w4G indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':vsplit<CR>:1,2fold<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gdd indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>3Gdd'
+
+[[case]]
+name = ':vsplit<CR>zR indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>zR'
+
+[[case]]
+name = ':vsplit<CR>zi<C-w>w indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>zi<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>:q<CR> indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>:q<CR>'
+
+[[case]]
+name = ':vsplit<CR><C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:vsplit<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>jjj indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>jjj'
+
+[[case]]
+name = ':vsplit<CR>Gkkk<C-w>wGkkk indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':vsplit<CR>3Gzo4GOx<Esc><C-w>w indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>gtzE indent'
+keys = ':set fdm=indent<CR>:vsplit<CR>gtzE'
+
+[[case]]
+name = '<C-w>v indent'
+keys = ':set fdm=indent<CR><C-w>v'
+
+[[case]]
+name = '<C-w>v3Gzo indent'
+keys = ':set fdm=indent<CR><C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>v<C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>vzE<C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w4G indent'
+keys = ':set fdm=indent<CR><C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>v:1,2fold<CR><C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>v3Gdd indent'
+keys = ':set fdm=indent<CR><C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>vzR indent'
+keys = ':set fdm=indent<CR><C-w>vzR'
+
+[[case]]
+name = '<C-w>vzi<C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>v:q<CR> indent'
+keys = ':set fdm=indent<CR><C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>v<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR><C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR><C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>vjjj indent'
+keys = ':set fdm=indent<CR><C-w>vjjj'
+
+[[case]]
+name = '<C-w>vGkkk<C-w>wGkkk indent'
+keys = ':set fdm=indent<CR><C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>v3Gzo4GOx<Esc><C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>vgtzE indent'
+keys = ':set fdm=indent<CR><C-w>vgtzE'
+
+[[case]]
+name = ':new<CR> indent'
+keys = ':set fdm=indent<CR>:new<CR>'
+
+[[case]]
+name = ':new<CR>3Gzo indent'
+keys = ':set fdm=indent<CR>:new<CR>3Gzo'
+
+[[case]]
+name = ':new<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:new<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zE<C-w>w indent'
+keys = ':set fdm=indent<CR>:new<CR>zE<C-w>w'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w4G indent'
+keys = ':set fdm=indent<CR>:new<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':new<CR>:1,2fold<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:new<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zR indent'
+keys = ':set fdm=indent<CR>:new<CR>zR'
+
+[[case]]
+name = ':new<CR>zi<C-w>w indent'
+keys = ':set fdm=indent<CR>:new<CR>zi<C-w>w'
+
+[[case]]
+name = ':new<CR>:q<CR> indent'
+keys = ':set fdm=indent<CR>:new<CR>:q<CR>'
+
+[[case]]
+name = ':new<CR><C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:new<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:new<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>jjj indent'
+keys = ':set fdm=indent<CR>:new<CR>jjj'
+
+[[case]]
+name = ':new<CR>Gkkk<C-w>wGkkk indent'
+keys = ':set fdm=indent<CR>:new<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':new<CR>3Gzo4GOx<Esc><C-w>w indent'
+keys = ':set fdm=indent<CR>:new<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':new<CR>gtzE indent'
+keys = ':set fdm=indent<CR>:new<CR>gtzE'
+
+[[case]]
+name = ':tab split<CR> indent'
+keys = ':set fdm=indent<CR>:tab split<CR>'
+
+[[case]]
+name = ':tab split<CR>3Gzo indent'
+keys = ':set fdm=indent<CR>:tab split<CR>3Gzo'
+
+[[case]]
+name = ':tab split<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:tab split<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>zE<C-w>w indent'
+keys = ':set fdm=indent<CR>:tab split<CR>zE<C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w4G indent'
+keys = ':set fdm=indent<CR>:tab split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tab split<CR>:1,2fold<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:tab split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gdd indent'
+keys = ':set fdm=indent<CR>:tab split<CR>3Gdd'
+
+[[case]]
+name = ':tab split<CR>zR indent'
+keys = ':set fdm=indent<CR>:tab split<CR>zR'
+
+[[case]]
+name = ':tab split<CR>zi<C-w>w indent'
+keys = ':set fdm=indent<CR>:tab split<CR>zi<C-w>w'
+
+[[case]]
+name = ':tab split<CR>:q<CR> indent'
+keys = ':set fdm=indent<CR>:tab split<CR>:q<CR>'
+
+[[case]]
+name = ':tab split<CR><C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:tab split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:tab split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>jjj indent'
+keys = ':set fdm=indent<CR>:tab split<CR>jjj'
+
+[[case]]
+name = ':tab split<CR>Gkkk<C-w>wGkkk indent'
+keys = ':set fdm=indent<CR>:tab split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tab split<CR>3Gzo4GOx<Esc><C-w>w indent'
+keys = ':set fdm=indent<CR>:tab split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tab split<CR>gtzE indent'
+keys = ':set fdm=indent<CR>:tab split<CR>gtzE'
+
+[[case]]
+name = ':tabnew<CR> indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>'
+
+[[case]]
+name = ':tabnew<CR>3Gzo indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>3Gzo'
+
+[[case]]
+name = ':tabnew<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:tabnew<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zE<C-w>w indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>zE<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w4G indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tabnew<CR>:1,2fold<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zR indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>zR'
+
+[[case]]
+name = ':tabnew<CR>zi<C-w>w indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>zi<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>:q<CR> indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>:q<CR>'
+
+[[case]]
+name = ':tabnew<CR><C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:tabnew<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>jjj indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>jjj'
+
+[[case]]
+name = ':tabnew<CR>Gkkk<C-w>wGkkk indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tabnew<CR>gtzE indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>gtzE'
+
+[[case]]
+name = ':3split<CR> indent'
+keys = ':set fdm=indent<CR>:3split<CR>'
+
+[[case]]
+name = ':3split<CR>3Gzo indent'
+keys = ':set fdm=indent<CR>:3split<CR>3Gzo'
+
+[[case]]
+name = ':3split<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:3split<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>zE<C-w>w indent'
+keys = ':set fdm=indent<CR>:3split<CR>zE<C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w4G indent'
+keys = ':set fdm=indent<CR>:3split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':3split<CR>:1,2fold<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:3split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gdd indent'
+keys = ':set fdm=indent<CR>:3split<CR>3Gdd'
+
+[[case]]
+name = ':3split<CR>zR indent'
+keys = ':set fdm=indent<CR>:3split<CR>zR'
+
+[[case]]
+name = ':3split<CR>zi<C-w>w indent'
+keys = ':set fdm=indent<CR>:3split<CR>zi<C-w>w'
+
+[[case]]
+name = ':3split<CR>:q<CR> indent'
+keys = ':set fdm=indent<CR>:3split<CR>:q<CR>'
+
+[[case]]
+name = ':3split<CR><C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:3split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:3split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>jjj indent'
+keys = ':set fdm=indent<CR>:3split<CR>jjj'
+
+[[case]]
+name = ':3split<CR>Gkkk<C-w>wGkkk indent'
+keys = ':set fdm=indent<CR>:3split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':3split<CR>3Gzo4GOx<Esc><C-w>w indent'
+keys = ':set fdm=indent<CR>:3split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':3split<CR>gtzE indent'
+keys = ':set fdm=indent<CR>:3split<CR>gtzE'
+
+[[case]]
+name = ':sp|sp<CR> indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>3Gzo'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>zE<C-w>w indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>zE<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w4G indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':sp|sp<CR>:1,2fold<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gdd indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>3Gdd'
+
+[[case]]
+name = ':sp|sp<CR>zR indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>zR'
+
+[[case]]
+name = ':sp|sp<CR>zi<C-w>w indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>zi<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>:q<CR> indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>:q<CR>'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>jjj indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>jjj'
+
+[[case]]
+name = ':sp|sp<CR>Gkkk<C-w>wGkkk indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo4GOx<Esc><C-w>w indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>gtzE indent'
+keys = ':set fdm=indent<CR>:sp|sp<CR>gtzE'
+
+[[case]]
+name = ':split<CR>:split<CR> indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>zE<C-w>w indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w4G indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:split<CR>:1,2fold<CR><C-w>w indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gdd indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>:split<CR>zR indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>zR'
+
+[[case]]
+name = ':split<CR>:split<CR>zi<C-w>w indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>:q<CR> indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>jjj indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>jjj'
+
+[[case]]
+name = ':split<CR>:split<CR>Gkkk<C-w>wGkkk indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>gtzE indent'
+keys = ':set fdm=indent<CR>:split<CR>:split<CR>gtzE'
+
+[[case]]
+name = '<C-w>s<C-w>v indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>v'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vzE<C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w4G indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s<C-w>v:1,2fold<CR><C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gdd indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>s<C-w>vzR indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>vzR'
+
+[[case]]
+name = '<C-w>s<C-w>vzi<C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v:q<CR> indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w<C-w>c indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>vjjj indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>vjjj'
+
+[[case]]
+name = '<C-w>s<C-w>vGkkk<C-w>wGkkk indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vgtzE indent'
+keys = ':set fdm=indent<CR><C-w>s<C-w>vgtzE'
+
+[[case]]
+name = ':split<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>'
+
+[[case]]
+name = ':split<CR>3Gzo indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>zE<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w4G indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:1,2fold<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>3Gdd indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>zR indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>zR'
+
+[[case]]
+name = ':split<CR>zi<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:q<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR><C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>jjj indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>jjj'
+
+[[case]]
+name = ':split<CR>Gkkk<C-w>wGkkk indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>3Gzo4GOx<Esc><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>gtzE indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>gtzE'
+
+[[case]]
+name = '<C-w>s indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s'
+
+[[case]]
+name = '<C-w>s3Gzo indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>w'
+
+[[case]]
+name = '<C-w>szE<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>szE<C-w>w'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w4G indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s:1,2fold<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s3Gdd indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s3Gdd'
+
+[[case]]
+name = '<C-w>szR indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>szR'
+
+[[case]]
+name = '<C-w>szi<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>szi<C-w>w'
+
+[[case]]
+name = '<C-w>s:q<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>sjjj indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>sjjj'
+
+[[case]]
+name = '<C-w>sGkkk<C-w>wGkkk indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>sGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s3Gzo4GOx<Esc><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>sgtzE indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>sgtzE'
+
+[[case]]
+name = ':vsplit<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>'
+
+[[case]]
+name = ':vsplit<CR>3Gzo indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>3Gzo'
+
+[[case]]
+name = ':vsplit<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>zE<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>zE<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w4G indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':vsplit<CR>:1,2fold<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gdd indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>3Gdd'
+
+[[case]]
+name = ':vsplit<CR>zR indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>zR'
+
+[[case]]
+name = ':vsplit<CR>zi<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>zi<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>:q<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>:q<CR>'
+
+[[case]]
+name = ':vsplit<CR><C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>jjj indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>jjj'
+
+[[case]]
+name = ':vsplit<CR>Gkkk<C-w>wGkkk indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':vsplit<CR>3Gzo4GOx<Esc><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>gtzE indent opened'
+keys = ':set fdm=indent<CR>3Gzo:vsplit<CR>gtzE'
+
+[[case]]
+name = '<C-w>v indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>v'
+
+[[case]]
+name = '<C-w>v3Gzo indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>v<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>vzE<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w4G indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>v:1,2fold<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>v3Gdd indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>vzR indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>vzR'
+
+[[case]]
+name = '<C-w>vzi<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>v:q<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>v<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>vjjj indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>vjjj'
+
+[[case]]
+name = '<C-w>vGkkk<C-w>wGkkk indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>v3Gzo4GOx<Esc><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>vgtzE indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>vgtzE'
+
+[[case]]
+name = ':new<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR>'
+
+[[case]]
+name = ':new<CR>3Gzo indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR>3Gzo'
+
+[[case]]
+name = ':new<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zE<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR>zE<C-w>w'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w4G indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':new<CR>:1,2fold<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zR indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR>zR'
+
+[[case]]
+name = ':new<CR>zi<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR>zi<C-w>w'
+
+[[case]]
+name = ':new<CR>:q<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR>:q<CR>'
+
+[[case]]
+name = ':new<CR><C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>jjj indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR>jjj'
+
+[[case]]
+name = ':new<CR>Gkkk<C-w>wGkkk indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':new<CR>3Gzo4GOx<Esc><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':new<CR>gtzE indent opened'
+keys = ':set fdm=indent<CR>3Gzo:new<CR>gtzE'
+
+[[case]]
+name = ':tab split<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>'
+
+[[case]]
+name = ':tab split<CR>3Gzo indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>3Gzo'
+
+[[case]]
+name = ':tab split<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>zE<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>zE<C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w4G indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tab split<CR>:1,2fold<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gdd indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>3Gdd'
+
+[[case]]
+name = ':tab split<CR>zR indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>zR'
+
+[[case]]
+name = ':tab split<CR>zi<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>zi<C-w>w'
+
+[[case]]
+name = ':tab split<CR>:q<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>:q<CR>'
+
+[[case]]
+name = ':tab split<CR><C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>jjj indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>jjj'
+
+[[case]]
+name = ':tab split<CR>Gkkk<C-w>wGkkk indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tab split<CR>3Gzo4GOx<Esc><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tab split<CR>gtzE indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tab split<CR>gtzE'
+
+[[case]]
+name = ':tabnew<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>'
+
+[[case]]
+name = ':tabnew<CR>3Gzo indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>3Gzo'
+
+[[case]]
+name = ':tabnew<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zE<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>zE<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w4G indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tabnew<CR>:1,2fold<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zR indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>zR'
+
+[[case]]
+name = ':tabnew<CR>zi<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>zi<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>:q<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>:q<CR>'
+
+[[case]]
+name = ':tabnew<CR><C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>jjj indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>jjj'
+
+[[case]]
+name = ':tabnew<CR>Gkkk<C-w>wGkkk indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tabnew<CR>gtzE indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>gtzE'
+
+[[case]]
+name = ':3split<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>'
+
+[[case]]
+name = ':3split<CR>3Gzo indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>3Gzo'
+
+[[case]]
+name = ':3split<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>zE<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>zE<C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w4G indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':3split<CR>:1,2fold<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gdd indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>3Gdd'
+
+[[case]]
+name = ':3split<CR>zR indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>zR'
+
+[[case]]
+name = ':3split<CR>zi<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>zi<C-w>w'
+
+[[case]]
+name = ':3split<CR>:q<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>:q<CR>'
+
+[[case]]
+name = ':3split<CR><C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>jjj indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>jjj'
+
+[[case]]
+name = ':3split<CR>Gkkk<C-w>wGkkk indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':3split<CR>3Gzo4GOx<Esc><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':3split<CR>gtzE indent opened'
+keys = ':set fdm=indent<CR>3Gzo:3split<CR>gtzE'
+
+[[case]]
+name = ':sp|sp<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>3Gzo'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>zE<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>zE<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w4G indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':sp|sp<CR>:1,2fold<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gdd indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>3Gdd'
+
+[[case]]
+name = ':sp|sp<CR>zR indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>zR'
+
+[[case]]
+name = ':sp|sp<CR>zi<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>zi<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>:q<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>:q<CR>'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>jjj indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>jjj'
+
+[[case]]
+name = ':sp|sp<CR>Gkkk<C-w>wGkkk indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo4GOx<Esc><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>gtzE indent opened'
+keys = ':set fdm=indent<CR>3Gzo:sp|sp<CR>gtzE'
+
+[[case]]
+name = ':split<CR>:split<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>zE<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w4G indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:split<CR>:1,2fold<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gdd indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>:split<CR>zR indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>zR'
+
+[[case]]
+name = ':split<CR>:split<CR>zi<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>:q<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>jjj indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>jjj'
+
+[[case]]
+name = ':split<CR>:split<CR>Gkkk<C-w>wGkkk indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>gtzE indent opened'
+keys = ':set fdm=indent<CR>3Gzo:split<CR>:split<CR>gtzE'
+
+[[case]]
+name = '<C-w>s<C-w>v indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>v'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vzE<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w4G indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s<C-w>v:1,2fold<CR><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gdd indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>s<C-w>vzR indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>vzR'
+
+[[case]]
+name = '<C-w>s<C-w>vzi<C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v:q<CR> indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w<C-w>c indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>vjjj indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>vjjj'
+
+[[case]]
+name = '<C-w>s<C-w>vGkkk<C-w>wGkkk indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vgtzE indent opened'
+keys = ':set fdm=indent<CR>3Gzo<C-w>s<C-w>vgtzE'
+
+[[case]]
+name = ':split<CR> before'
+keys = ':split<CR>'
+
+[[case]]
+name = ':split<CR>3Gzo before'
+keys = ':split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR><C-w>w before'
+keys = ':split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>zE<C-w>w before'
+keys = ':split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w4G before'
+keys = ':split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:1,2fold<CR><C-w>w before'
+keys = ':split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>3Gdd before'
+keys = ':split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>zR before'
+keys = ':split<CR>zR'
+
+[[case]]
+name = ':split<CR>zi<C-w>w before'
+keys = ':split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:q<CR> before'
+keys = ':split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR><C-w>w<C-w>c before'
+keys = ':split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w<C-w>c before'
+keys = ':split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>jjj before'
+keys = ':split<CR>jjj'
+
+[[case]]
+name = ':split<CR>Gkkk<C-w>wGkkk before'
+keys = ':split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>3Gzo4GOx<Esc><C-w>w before'
+keys = ':split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>gtzE before'
+keys = ':split<CR>gtzE'
+
+[[case]]
+name = '<C-w>s before'
+keys = '<C-w>s'
+
+[[case]]
+name = '<C-w>s3Gzo before'
+keys = '<C-w>s3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>w before'
+keys = '<C-w>s<C-w>w'
+
+[[case]]
+name = '<C-w>szE<C-w>w before'
+keys = '<C-w>szE<C-w>w'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w4G before'
+keys = '<C-w>s3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s:1,2fold<CR><C-w>w before'
+keys = '<C-w>s:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s3Gdd before'
+keys = '<C-w>s3Gdd'
+
+[[case]]
+name = '<C-w>szR before'
+keys = '<C-w>szR'
+
+[[case]]
+name = '<C-w>szi<C-w>w before'
+keys = '<C-w>szi<C-w>w'
+
+[[case]]
+name = '<C-w>s:q<CR> before'
+keys = '<C-w>s:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>w<C-w>c before'
+keys = '<C-w>s<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w<C-w>c before'
+keys = '<C-w>s3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>sjjj before'
+keys = '<C-w>sjjj'
+
+[[case]]
+name = '<C-w>sGkkk<C-w>wGkkk before'
+keys = '<C-w>sGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s3Gzo4GOx<Esc><C-w>w before'
+keys = '<C-w>s3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>sgtzE before'
+keys = '<C-w>sgtzE'
+
+[[case]]
+name = ':vsplit<CR> before'
+keys = ':vsplit<CR>'
+
+[[case]]
+name = ':vsplit<CR>3Gzo before'
+keys = ':vsplit<CR>3Gzo'
+
+[[case]]
+name = ':vsplit<CR><C-w>w before'
+keys = ':vsplit<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>zE<C-w>w before'
+keys = ':vsplit<CR>zE<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w4G before'
+keys = ':vsplit<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':vsplit<CR>:1,2fold<CR><C-w>w before'
+keys = ':vsplit<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gdd before'
+keys = ':vsplit<CR>3Gdd'
+
+[[case]]
+name = ':vsplit<CR>zR before'
+keys = ':vsplit<CR>zR'
+
+[[case]]
+name = ':vsplit<CR>zi<C-w>w before'
+keys = ':vsplit<CR>zi<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>:q<CR> before'
+keys = ':vsplit<CR>:q<CR>'
+
+[[case]]
+name = ':vsplit<CR><C-w>w<C-w>c before'
+keys = ':vsplit<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w<C-w>c before'
+keys = ':vsplit<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>jjj before'
+keys = ':vsplit<CR>jjj'
+
+[[case]]
+name = ':vsplit<CR>Gkkk<C-w>wGkkk before'
+keys = ':vsplit<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':vsplit<CR>3Gzo4GOx<Esc><C-w>w before'
+keys = ':vsplit<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>gtzE before'
+keys = ':vsplit<CR>gtzE'
+
+[[case]]
+name = '<C-w>v before'
+keys = '<C-w>v'
+
+[[case]]
+name = '<C-w>v3Gzo before'
+keys = '<C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>v<C-w>w before'
+keys = '<C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>vzE<C-w>w before'
+keys = '<C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w4G before'
+keys = '<C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>v:1,2fold<CR><C-w>w before'
+keys = '<C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>v3Gdd before'
+keys = '<C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>vzR before'
+keys = '<C-w>vzR'
+
+[[case]]
+name = '<C-w>vzi<C-w>w before'
+keys = '<C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>v:q<CR> before'
+keys = '<C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>v<C-w>w<C-w>c before'
+keys = '<C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w<C-w>c before'
+keys = '<C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>vjjj before'
+keys = '<C-w>vjjj'
+
+[[case]]
+name = '<C-w>vGkkk<C-w>wGkkk before'
+keys = '<C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>v3Gzo4GOx<Esc><C-w>w before'
+keys = '<C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>vgtzE before'
+keys = '<C-w>vgtzE'
+
+[[case]]
+name = ':new<CR> before'
+keys = ':new<CR>'
+
+[[case]]
+name = ':new<CR>3Gzo before'
+keys = ':new<CR>3Gzo'
+
+[[case]]
+name = ':new<CR><C-w>w before'
+keys = ':new<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zE<C-w>w before'
+keys = ':new<CR>zE<C-w>w'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w4G before'
+keys = ':new<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':new<CR>:1,2fold<CR><C-w>w before'
+keys = ':new<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zR before'
+keys = ':new<CR>zR'
+
+[[case]]
+name = ':new<CR>zi<C-w>w before'
+keys = ':new<CR>zi<C-w>w'
+
+[[case]]
+name = ':new<CR>:q<CR> before'
+keys = ':new<CR>:q<CR>'
+
+[[case]]
+name = ':new<CR><C-w>w<C-w>c before'
+keys = ':new<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w<C-w>c before'
+keys = ':new<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>jjj before'
+keys = ':new<CR>jjj'
+
+[[case]]
+name = ':new<CR>Gkkk<C-w>wGkkk before'
+keys = ':new<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':new<CR>3Gzo4GOx<Esc><C-w>w before'
+keys = ':new<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':new<CR>gtzE before'
+keys = ':new<CR>gtzE'
+
+[[case]]
+name = ':tab split<CR> before'
+keys = ':tab split<CR>'
+
+[[case]]
+name = ':tab split<CR>3Gzo before'
+keys = ':tab split<CR>3Gzo'
+
+[[case]]
+name = ':tab split<CR><C-w>w before'
+keys = ':tab split<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>zE<C-w>w before'
+keys = ':tab split<CR>zE<C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w4G before'
+keys = ':tab split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tab split<CR>:1,2fold<CR><C-w>w before'
+keys = ':tab split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gdd before'
+keys = ':tab split<CR>3Gdd'
+
+[[case]]
+name = ':tab split<CR>zR before'
+keys = ':tab split<CR>zR'
+
+[[case]]
+name = ':tab split<CR>zi<C-w>w before'
+keys = ':tab split<CR>zi<C-w>w'
+
+[[case]]
+name = ':tab split<CR>:q<CR> before'
+keys = ':tab split<CR>:q<CR>'
+
+[[case]]
+name = ':tab split<CR><C-w>w<C-w>c before'
+keys = ':tab split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w<C-w>c before'
+keys = ':tab split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>jjj before'
+keys = ':tab split<CR>jjj'
+
+[[case]]
+name = ':tab split<CR>Gkkk<C-w>wGkkk before'
+keys = ':tab split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tab split<CR>3Gzo4GOx<Esc><C-w>w before'
+keys = ':tab split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tab split<CR>gtzE before'
+keys = ':tab split<CR>gtzE'
+
+[[case]]
+name = ':tabnew<CR> before'
+keys = ':tabnew<CR>'
+
+[[case]]
+name = ':tabnew<CR>3Gzo before'
+keys = ':tabnew<CR>3Gzo'
+
+[[case]]
+name = ':tabnew<CR><C-w>w before'
+keys = ':tabnew<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zE<C-w>w before'
+keys = ':tabnew<CR>zE<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w4G before'
+keys = ':tabnew<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tabnew<CR>:1,2fold<CR><C-w>w before'
+keys = ':tabnew<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zR before'
+keys = ':tabnew<CR>zR'
+
+[[case]]
+name = ':tabnew<CR>zi<C-w>w before'
+keys = ':tabnew<CR>zi<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>:q<CR> before'
+keys = ':tabnew<CR>:q<CR>'
+
+[[case]]
+name = ':tabnew<CR><C-w>w<C-w>c before'
+keys = ':tabnew<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w<C-w>c before'
+keys = ':tabnew<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>jjj before'
+keys = ':tabnew<CR>jjj'
+
+[[case]]
+name = ':tabnew<CR>Gkkk<C-w>wGkkk before'
+keys = ':tabnew<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tabnew<CR>gtzE before'
+keys = ':tabnew<CR>gtzE'
+
+[[case]]
+name = ':3split<CR> before'
+keys = ':3split<CR>'
+
+[[case]]
+name = ':3split<CR>3Gzo before'
+keys = ':3split<CR>3Gzo'
+
+[[case]]
+name = ':3split<CR><C-w>w before'
+keys = ':3split<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>zE<C-w>w before'
+keys = ':3split<CR>zE<C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w4G before'
+keys = ':3split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':3split<CR>:1,2fold<CR><C-w>w before'
+keys = ':3split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gdd before'
+keys = ':3split<CR>3Gdd'
+
+[[case]]
+name = ':3split<CR>zR before'
+keys = ':3split<CR>zR'
+
+[[case]]
+name = ':3split<CR>zi<C-w>w before'
+keys = ':3split<CR>zi<C-w>w'
+
+[[case]]
+name = ':3split<CR>:q<CR> before'
+keys = ':3split<CR>:q<CR>'
+
+[[case]]
+name = ':3split<CR><C-w>w<C-w>c before'
+keys = ':3split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w<C-w>c before'
+keys = ':3split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>jjj before'
+keys = ':3split<CR>jjj'
+
+[[case]]
+name = ':3split<CR>Gkkk<C-w>wGkkk before'
+keys = ':3split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':3split<CR>3Gzo4GOx<Esc><C-w>w before'
+keys = ':3split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':3split<CR>gtzE before'
+keys = ':3split<CR>gtzE'
+
+[[case]]
+name = ':sp|sp<CR> before'
+keys = ':sp|sp<CR>'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo before'
+keys = ':sp|sp<CR>3Gzo'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w before'
+keys = ':sp|sp<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>zE<C-w>w before'
+keys = ':sp|sp<CR>zE<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w4G before'
+keys = ':sp|sp<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':sp|sp<CR>:1,2fold<CR><C-w>w before'
+keys = ':sp|sp<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gdd before'
+keys = ':sp|sp<CR>3Gdd'
+
+[[case]]
+name = ':sp|sp<CR>zR before'
+keys = ':sp|sp<CR>zR'
+
+[[case]]
+name = ':sp|sp<CR>zi<C-w>w before'
+keys = ':sp|sp<CR>zi<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>:q<CR> before'
+keys = ':sp|sp<CR>:q<CR>'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w<C-w>c before'
+keys = ':sp|sp<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w<C-w>c before'
+keys = ':sp|sp<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>jjj before'
+keys = ':sp|sp<CR>jjj'
+
+[[case]]
+name = ':sp|sp<CR>Gkkk<C-w>wGkkk before'
+keys = ':sp|sp<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo4GOx<Esc><C-w>w before'
+keys = ':sp|sp<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>gtzE before'
+keys = ':sp|sp<CR>gtzE'
+
+[[case]]
+name = ':split<CR>:split<CR> before'
+keys = ':split<CR>:split<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo before'
+keys = ':split<CR>:split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w before'
+keys = ':split<CR>:split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>zE<C-w>w before'
+keys = ':split<CR>:split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w4G before'
+keys = ':split<CR>:split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:split<CR>:1,2fold<CR><C-w>w before'
+keys = ':split<CR>:split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gdd before'
+keys = ':split<CR>:split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>:split<CR>zR before'
+keys = ':split<CR>:split<CR>zR'
+
+[[case]]
+name = ':split<CR>:split<CR>zi<C-w>w before'
+keys = ':split<CR>:split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>:q<CR> before'
+keys = ':split<CR>:split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w<C-w>c before'
+keys = ':split<CR>:split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w<C-w>c before'
+keys = ':split<CR>:split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>jjj before'
+keys = ':split<CR>:split<CR>jjj'
+
+[[case]]
+name = ':split<CR>:split<CR>Gkkk<C-w>wGkkk before'
+keys = ':split<CR>:split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w before'
+keys = ':split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>gtzE before'
+keys = ':split<CR>:split<CR>gtzE'
+
+[[case]]
+name = '<C-w>s<C-w>v before'
+keys = '<C-w>s<C-w>v'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo before'
+keys = '<C-w>s<C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w before'
+keys = '<C-w>s<C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vzE<C-w>w before'
+keys = '<C-w>s<C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w4G before'
+keys = '<C-w>s<C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s<C-w>v:1,2fold<CR><C-w>w before'
+keys = '<C-w>s<C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gdd before'
+keys = '<C-w>s<C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>s<C-w>vzR before'
+keys = '<C-w>s<C-w>vzR'
+
+[[case]]
+name = '<C-w>s<C-w>vzi<C-w>w before'
+keys = '<C-w>s<C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v:q<CR> before'
+keys = '<C-w>s<C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w<C-w>c before'
+keys = '<C-w>s<C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w<C-w>c before'
+keys = '<C-w>s<C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>vjjj before'
+keys = '<C-w>s<C-w>vjjj'
+
+[[case]]
+name = '<C-w>s<C-w>vGkkk<C-w>wGkkk before'
+keys = '<C-w>s<C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w before'
+keys = '<C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vgtzE before'
+keys = '<C-w>s<C-w>vgtzE'
+
+[[case]]
+name = ':split<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>'
+
+[[case]]
+name = ':split<CR>3Gzo open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>zE<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w4G open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:1,2fold<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>3Gdd open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>zR open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>zR'
+
+[[case]]
+name = ':split<CR>zi<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:q<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR><C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>3Gzo<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>jjj open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>jjj'
+
+[[case]]
+name = ':split<CR>Gkkk<C-w>wGkkk open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':split<CR>3Gzo4GOx<Esc><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>gtzE open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>gtzE'
+
+[[case]]
+name = '<C-w>s open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s'
+
+[[case]]
+name = '<C-w>s3Gzo open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>w'
+
+[[case]]
+name = '<C-w>szE<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>szE<C-w>w'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w4G open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s:1,2fold<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s3Gdd open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s3Gdd'
+
+[[case]]
+name = '<C-w>szR open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>szR'
+
+[[case]]
+name = '<C-w>szi<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>szi<C-w>w'
+
+[[case]]
+name = '<C-w>s:q<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s3Gzo<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>sjjj open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>sjjj'
+
+[[case]]
+name = '<C-w>sGkkk<C-w>wGkkk open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>sGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s3Gzo4GOx<Esc><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>sgtzE open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>sgtzE'
+
+[[case]]
+name = ':vsplit<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>'
+
+[[case]]
+name = ':vsplit<CR>3Gzo open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>3Gzo'
+
+[[case]]
+name = ':vsplit<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>zE<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>zE<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w4G open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':vsplit<CR>:1,2fold<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>3Gdd open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>3Gdd'
+
+[[case]]
+name = ':vsplit<CR>zR open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>zR'
+
+[[case]]
+name = ':vsplit<CR>zi<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>zi<C-w>w'
+
+[[case]]
+name = ':vsplit<CR>:q<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>:q<CR>'
+
+[[case]]
+name = ':vsplit<CR><C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>3Gzo<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':vsplit<CR>jjj open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>jjj'
+
+[[case]]
+name = ':vsplit<CR>Gkkk<C-w>wGkkk open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':vsplit<CR>3Gzo4GOx<Esc><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':vsplit<CR>gtzE open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:vsplit<CR>gtzE'
+
+[[case]]
+name = '<C-w>v open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>v'
+
+[[case]]
+name = '<C-w>v3Gzo open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>v<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>vzE<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w4G open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>v:1,2fold<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>v3Gdd open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>vzR open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>vzR'
+
+[[case]]
+name = '<C-w>vzi<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>v:q<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>v<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>v3Gzo<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>vjjj open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>vjjj'
+
+[[case]]
+name = '<C-w>vGkkk<C-w>wGkkk open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>v3Gzo4GOx<Esc><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>vgtzE open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>vgtzE'
+
+[[case]]
+name = ':new<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR>'
+
+[[case]]
+name = ':new<CR>3Gzo open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR>3Gzo'
+
+[[case]]
+name = ':new<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zE<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR>zE<C-w>w'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w4G open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':new<CR>:1,2fold<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':new<CR>zR open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR>zR'
+
+[[case]]
+name = ':new<CR>zi<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR>zi<C-w>w'
+
+[[case]]
+name = ':new<CR>:q<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR>:q<CR>'
+
+[[case]]
+name = ':new<CR><C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>3Gzo<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':new<CR>jjj open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR>jjj'
+
+[[case]]
+name = ':new<CR>Gkkk<C-w>wGkkk open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':new<CR>3Gzo4GOx<Esc><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':new<CR>gtzE open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:new<CR>gtzE'
+
+[[case]]
+name = ':tab split<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>'
+
+[[case]]
+name = ':tab split<CR>3Gzo open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>3Gzo'
+
+[[case]]
+name = ':tab split<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>zE<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>zE<C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w4G open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tab split<CR>:1,2fold<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>3Gdd open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>3Gdd'
+
+[[case]]
+name = ':tab split<CR>zR open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>zR'
+
+[[case]]
+name = ':tab split<CR>zi<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>zi<C-w>w'
+
+[[case]]
+name = ':tab split<CR>:q<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>:q<CR>'
+
+[[case]]
+name = ':tab split<CR><C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>3Gzo<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tab split<CR>jjj open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>jjj'
+
+[[case]]
+name = ':tab split<CR>Gkkk<C-w>wGkkk open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tab split<CR>3Gzo4GOx<Esc><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tab split<CR>gtzE open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tab split<CR>gtzE'
+
+[[case]]
+name = ':tabnew<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>'
+
+[[case]]
+name = ':tabnew<CR>3Gzo open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>3Gzo'
+
+[[case]]
+name = ':tabnew<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zE<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>zE<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w4G open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':tabnew<CR>:1,2fold<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>zR open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>zR'
+
+[[case]]
+name = ':tabnew<CR>zi<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>zi<C-w>w'
+
+[[case]]
+name = ':tabnew<CR>:q<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>:q<CR>'
+
+[[case]]
+name = ':tabnew<CR><C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>3Gzo<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':tabnew<CR>jjj open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>jjj'
+
+[[case]]
+name = ':tabnew<CR>Gkkk<C-w>wGkkk open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':tabnew<CR>gtzE open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>gtzE'
+
+[[case]]
+name = ':3split<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>'
+
+[[case]]
+name = ':3split<CR>3Gzo open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>3Gzo'
+
+[[case]]
+name = ':3split<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>zE<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>zE<C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w4G open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':3split<CR>:1,2fold<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':3split<CR>3Gdd open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>3Gdd'
+
+[[case]]
+name = ':3split<CR>zR open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>zR'
+
+[[case]]
+name = ':3split<CR>zi<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>zi<C-w>w'
+
+[[case]]
+name = ':3split<CR>:q<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>:q<CR>'
+
+[[case]]
+name = ':3split<CR><C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>3Gzo<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':3split<CR>jjj open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>jjj'
+
+[[case]]
+name = ':3split<CR>Gkkk<C-w>wGkkk open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>Gkkk<C-w>wGkkk'
+
+[[case]]
+name = ':3split<CR>3Gzo4GOx<Esc><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':3split<CR>gtzE open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:3split<CR>gtzE'
+
+[[case]]
+name = ':sp|sp<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>3Gzo'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>zE<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>zE<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w4G open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':sp|sp<CR>:1,2fold<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>3Gdd open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>3Gdd'
+
+[[case]]
+name = ':sp|sp<CR>zR open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>zR'
+
+[[case]]
+name = ':sp|sp<CR>zi<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>zi<C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>:q<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>:q<CR>'
+
+[[case]]
+name = ':sp|sp<CR><C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':sp|sp<CR>jjj open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>jjj'
+
+[[case]]
+name = ':sp|sp<CR>3Gzo4GOx<Esc><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':sp|sp<CR>gtzE open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:sp|sp<CR>gtzE'
+
+[[case]]
+name = ':split<CR>:split<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>3Gzo'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>zE<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>zE<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w4G open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>3Gzo<C-w>w4G'
+
+[[case]]
+name = ':split<CR>:split<CR>:1,2fold<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>:1,2fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gdd open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>3Gdd'
+
+[[case]]
+name = ':split<CR>:split<CR>zR open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>zR'
+
+[[case]]
+name = ':split<CR>:split<CR>zi<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>zi<C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>:q<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>:q<CR>'
+
+[[case]]
+name = ':split<CR>:split<CR><C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR><C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = ':split<CR>:split<CR>jjj open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>jjj'
+
+[[case]]
+name = ':split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':split<CR>:split<CR>gtzE open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:split<CR>:split<CR>gtzE'
+
+[[case]]
+name = '<C-w>s<C-w>v open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>v'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>v3Gzo'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>v<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vzE<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>vzE<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w4G open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>v3Gzo<C-w>w4G'
+
+[[case]]
+name = '<C-w>s<C-w>v:1,2fold<CR><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>v:1,2fold<CR><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gdd open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>v3Gdd'
+
+[[case]]
+name = '<C-w>s<C-w>vzR open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>vzR'
+
+[[case]]
+name = '<C-w>s<C-w>vzi<C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>vzi<C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>v:q<CR> open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>v:q<CR>'
+
+[[case]]
+name = '<C-w>s<C-w>v<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>v<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo<C-w>w<C-w>c open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>v3Gzo<C-w>w<C-w>c'
+
+[[case]]
+name = '<C-w>s<C-w>vjjj open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>vjjj'
+
+[[case]]
+name = '<C-w>s<C-w>vGkkk<C-w>wGkkk open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>vGkkk<C-w>wGkkk'
+
+[[case]]
+name = '<C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>v3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = '<C-w>s<C-w>vgtzE open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo<C-w>s<C-w>vgtzE'
+
+[[case]]
+name = ':split<CR><C-w>w made after'
+keys = ':split<CR>:3,5fold<CR>:7,8fold<CR><C-w>w'
+
+[[case]]
+name = ':split<CR>gt made after'
+keys = ':split<CR>:3,5fold<CR>:7,8fold<CR>gt'
+
+[[case]]
+name = ':split<CR><C-w>wjjj made after'
+keys = ':split<CR>:3,5fold<CR>:7,8fold<CR><C-w>wjjj'
+
+[[case]]
+name = '<C-w>v made after'
+keys = '<C-w>v:3,5fold<CR>:7,8fold<CR>'
+
+[[case]]
+name = '<C-w>v<C-w>wzE<C-w>w made after'
+keys = '<C-w>v:3,5fold<CR>:7,8fold<CR><C-w>wzE<C-w>w'
+
+[[case]]
+name = ':tab split<CR><C-w>w made after'
+keys = ':tab split<CR>:3,5fold<CR>:7,8fold<CR><C-w>w'
+
+[[case]]
+name = ':tab split<CR>gt made after'
+keys = ':tab split<CR>:3,5fold<CR>:7,8fold<CR>gt'
+
+[[case]]
+name = ':tab split<CR><C-w>wjjj made after'
+keys = ':tab split<CR>:3,5fold<CR>:7,8fold<CR><C-w>wjjj'

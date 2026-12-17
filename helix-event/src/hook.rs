@@ -5,8 +5,8 @@
 //! pointer to a global (static) vtable entry which itself contains multiple other pointers
 //! (the various functions of the trait, drop, size and align). That makes dynamic
 //! dispatch pretty slow (double pointer indirections). However, we only have a single function
-//! in the hook trait and don't need a drop implementation (event system is global anyway
-//! and never dropped) so we can just store the entire vtable inline.
+//! in the hook trait besides its drop, so we can just store the entire vtable inline. A hook
+//! is dropped when its owner takes it out of the registry (see [`crate::remove_hooks`]).
 
 use anyhow::Result;
 use std::ptr::{self, NonNull};
@@ -25,6 +25,25 @@ struct Opaque(());
 pub(crate) struct ErasedHook {
     data: NonNull<Opaque>,
     call: unsafe fn(NonNull<Opaque>, NonNull<Opaque>, NonNull<Opaque>),
+    drop: unsafe fn(NonNull<Opaque>),
+}
+
+/// Frees a hook of the type `F` that [`ErasedHook`] boxed.
+///
+/// # Safety
+///
+/// `hook` is the pointer `Box::into_raw` gave for a `Box<F>`, and it is not
+/// used again.
+unsafe fn drop_hook<F>(hook: NonNull<Opaque>) {
+    drop(Box::from_raw(hook.cast::<F>().as_ptr()));
+}
+
+impl Drop for ErasedHook {
+    fn drop(&mut self) {
+        // safety: `data` was boxed with the type `drop` was made for, and
+        // nothing calls a hook that is being dropped
+        unsafe { (self.drop)(self.data) }
+    }
 }
 
 impl ErasedHook {
@@ -47,6 +66,7 @@ impl ErasedHook {
             ErasedHook {
                 data: NonNull::new_unchecked(Box::into_raw(Box::new(hook)) as *mut Opaque),
                 call: call::<H>,
+                drop: drop_hook::<H>,
             }
         }
     }
@@ -69,6 +89,7 @@ impl ErasedHook {
             ErasedHook {
                 data: NonNull::new_unchecked(Box::into_raw(Box::new(hook)) as *mut Opaque),
                 call: call::<E, F>,
+                drop: drop_hook::<F>,
             }
         }
     }

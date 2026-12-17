@@ -38,7 +38,7 @@ pub use redraw::{
     lock_frame, redraw_requested, redraw_requester, request_redraw, start_frame, RenderLockGuard,
     RequestRedrawOnDrop,
 };
-pub use registry::Event;
+pub use registry::{Event, HookOwner};
 
 mod cancel;
 mod debounce;
@@ -80,6 +80,26 @@ pub fn register_dynamic_hook(
     id: &str,
 ) -> Result<()> {
     registry::with_mut(|reg| reg.register_dynamic_hook(hook, id))
+}
+
+/// Begins the hooks of a new owner: every hook registered from now on is
+/// its, until this is called again. An application calls it before it
+/// registers its hooks, and gives the owner to [`remove_hooks`] when it
+/// closes.
+pub fn own_hooks() -> HookOwner {
+    registry::with_mut(|registry| registry.own_hooks())
+}
+
+/// Takes the hooks of `owner` out of the registry and drops them. The events
+/// stay registered, and so do the hooks of every other owner. It is not to
+/// be called from a hook.
+pub fn remove_hooks(owner: HookOwner) {
+    registry::with_mut(|registry| registry.remove_hooks(owner))
+}
+
+/// How many hooks are registered, of all events.
+pub fn hook_count() -> usize {
+    registry::with(|registry| registry.hook_count())
 }
 
 pub fn dispatch(e: impl Event) {

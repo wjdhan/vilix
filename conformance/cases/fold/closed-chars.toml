@@ -1,0 +1,1566 @@
+# `x`, `X`, `s`, `~` and their like in a closed fold that no command opened
+# (`foldopen` is empty): from the last character of a line and backward they take
+# no fold whole (ticket 88, items 1 and 2). Each case makes closed folds of the lines 3 to 5 and 7 to 8 first.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+options = { foldopen = "" }
+
+[[case]]
+name = '4G$x'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$x'
+
+[[case]]
+name = '4G$2x'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$2x'
+
+[[case]]
+name = '4G$9x'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$9x'
+
+[[case]]
+name = '4G$dl'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$dl'
+
+[[case]]
+name = '4G$d2l'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$d2l'
+
+[[case]]
+name = '4G$sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$sX<Esc>'
+
+[[case]]
+name = '4G$2sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$2sX<Esc>'
+
+[[case]]
+name = '4G$~'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$~'
+
+[[case]]
+name = '4G$2~'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$2~'
+
+[[case]]
+name = '4G$yl'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$yl'
+
+[[case]]
+name = '4G$y2l'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$y2l'
+
+[[case]]
+name = '4G$gUl'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$gUl'
+
+[[case]]
+name = '4G$d<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$d<Space>'
+
+[[case]]
+name = '4G$d2<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$d2<Space>'
+
+[[case]]
+name = '4G$cl<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$cl<Esc>'
+
+[[case]]
+name = '4G$X'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$X'
+
+[[case]]
+name = '4G$2X'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$2X'
+
+[[case]]
+name = '4G$dh'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$dh'
+
+[[case]]
+name = '4G$<Del>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$<Del>'
+
+[[case]]
+name = '4G$xx'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$xx'
+
+[[case]]
+name = '4G$xu'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$xu'
+
+[[case]]
+name = '4G$x.'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$x.'
+
+[[case]]
+name = '4G$d$'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$d$'
+
+[[case]]
+name = '4G$vd'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$vd'
+
+[[case]]
+name = '4G$y$'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$y$'
+
+[[case]]
+name = '4G$ylp'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$ylp'
+
+[[case]]
+name = '4G$xp'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$xp'
+
+[[case]]
+name = '4G$g~l'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$g~l'
+
+[[case]]
+name = '4G$3~'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$3~'
+
+[[case]]
+name = '4G$J'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$J'
+
+[[case]]
+name = '4G$gJ'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$gJ'
+
+[[case]]
+name = '4G$2J'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$2J'
+
+[[case]]
+name = '4G$Jx'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$Jx'
+
+[[case]]
+name = '4G$~x'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$~x'
+
+[[case]]
+name = '4G$rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$rQ'
+
+[[case]]
+name = '4G$2rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$2rQ'
+
+[[case]]
+name = '4G$rQx'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$rQx'
+
+[[case]]
+name = '4G$gMx'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$gMx'
+
+[[case]]
+name = '4G$gmx'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$gmx'
+
+[[case]]
+name = '4G$p'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$p'
+
+[[case]]
+name = '4G$P'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$P'
+
+[[case]]
+name = '4G$xP'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$xP'
+
+[[case]]
+name = '3G$x'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$x'
+
+[[case]]
+name = '3G$2x'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$2x'
+
+[[case]]
+name = '3G$9x'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$9x'
+
+[[case]]
+name = '3G$dl'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$dl'
+
+[[case]]
+name = '3G$d2l'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$d2l'
+
+[[case]]
+name = '3G$sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$sX<Esc>'
+
+[[case]]
+name = '3G$2sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$2sX<Esc>'
+
+[[case]]
+name = '3G$~'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$~'
+
+[[case]]
+name = '3G$2~'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$2~'
+
+[[case]]
+name = '3G$yl'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$yl'
+
+[[case]]
+name = '3G$y2l'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$y2l'
+
+[[case]]
+name = '3G$gUl'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$gUl'
+
+[[case]]
+name = '3G$d<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$d<Space>'
+
+[[case]]
+name = '3G$d2<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$d2<Space>'
+
+[[case]]
+name = '3G$cl<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$cl<Esc>'
+
+[[case]]
+name = '3G$X'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$X'
+
+[[case]]
+name = '3G$2X'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$2X'
+
+[[case]]
+name = '3G$dh'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$dh'
+
+[[case]]
+name = '3G$<Del>'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$<Del>'
+
+[[case]]
+name = '3G$xx'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$xx'
+
+[[case]]
+name = '3G$xu'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$xu'
+
+[[case]]
+name = '3G$x.'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$x.'
+
+[[case]]
+name = '3G$d$'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$d$'
+
+[[case]]
+name = '3G$vd'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$vd'
+
+[[case]]
+name = '3G$y$'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$y$'
+
+[[case]]
+name = '3G$ylp'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$ylp'
+
+[[case]]
+name = '3G$xp'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$xp'
+
+[[case]]
+name = '3G$g~l'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$g~l'
+
+[[case]]
+name = '3G$3~'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$3~'
+
+[[case]]
+name = '3G$J'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$J'
+
+[[case]]
+name = '3G$gJ'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$gJ'
+
+[[case]]
+name = '3G$2J'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$2J'
+
+[[case]]
+name = '3G$Jx'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$Jx'
+
+[[case]]
+name = '3G$~x'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$~x'
+
+[[case]]
+name = '3G$rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$rQ'
+
+[[case]]
+name = '3G$2rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$2rQ'
+
+[[case]]
+name = '3G$rQx'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$rQx'
+
+[[case]]
+name = '3G$gMx'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$gMx'
+
+[[case]]
+name = '3G$gmx'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$gmx'
+
+[[case]]
+name = '3G$p'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$p'
+
+[[case]]
+name = '3G$P'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$P'
+
+[[case]]
+name = '3G$xP'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$xP'
+
+[[case]]
+name = '5G$x'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$x'
+
+[[case]]
+name = '5G$2x'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$2x'
+
+[[case]]
+name = '5G$9x'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$9x'
+
+[[case]]
+name = '5G$dl'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$dl'
+
+[[case]]
+name = '5G$d2l'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$d2l'
+
+[[case]]
+name = '5G$sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$sX<Esc>'
+
+[[case]]
+name = '5G$2sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$2sX<Esc>'
+
+[[case]]
+name = '5G$~'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$~'
+
+[[case]]
+name = '5G$2~'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$2~'
+
+[[case]]
+name = '5G$d<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$d<Space>'
+
+[[case]]
+name = '5G$d2<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$d2<Space>'
+
+[[case]]
+name = '5G$cl<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$cl<Esc>'
+
+[[case]]
+name = '5G$X'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$X'
+
+[[case]]
+name = '5G$2X'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$2X'
+
+[[case]]
+name = '5G$dh'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$dh'
+
+[[case]]
+name = '5G$<Del>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$<Del>'
+
+[[case]]
+name = '5G$xx'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$xx'
+
+[[case]]
+name = '5G$xu'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$xu'
+
+[[case]]
+name = '5G$x.'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$x.'
+
+[[case]]
+name = '5G$d$'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$d$'
+
+[[case]]
+name = '5G$vd'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$vd'
+
+[[case]]
+name = '5G$ylp'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$ylp'
+
+[[case]]
+name = '5G$xp'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$xp'
+
+[[case]]
+name = '5G$3~'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$3~'
+
+[[case]]
+name = '5G$J'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$J'
+
+[[case]]
+name = '5G$gJ'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$gJ'
+
+[[case]]
+name = '5G$2J'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$2J'
+
+[[case]]
+name = '5G$Jx'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$Jx'
+
+[[case]]
+name = '5G$~x'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$~x'
+
+[[case]]
+name = '5G$rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$rQ'
+
+[[case]]
+name = '5G$2rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$2rQ'
+
+[[case]]
+name = '5G$rQx'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$rQx'
+
+[[case]]
+name = '5G$gMx'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$gMx'
+
+[[case]]
+name = '5G$gmx'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$gmx'
+
+[[case]]
+name = '5G$p'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$p'
+
+[[case]]
+name = '5G$P'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$P'
+
+[[case]]
+name = '5G$xP'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$xP'
+
+[[case]]
+name = '4Gx'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gx'
+
+[[case]]
+name = '4G2x'
+keys = ':3,5fold<CR>:7,8fold<CR>4G2x'
+
+[[case]]
+name = '4G9x'
+keys = ':3,5fold<CR>:7,8fold<CR>4G9x'
+
+[[case]]
+name = '4Gdl'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gdl'
+
+[[case]]
+name = '4Gd2l'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd2l'
+
+[[case]]
+name = '4GsX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4GsX<Esc>'
+
+[[case]]
+name = '4G2sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G2sX<Esc>'
+
+[[case]]
+name = '4G~'
+keys = ':3,5fold<CR>:7,8fold<CR>4G~'
+
+[[case]]
+name = '4G2~'
+keys = ':3,5fold<CR>:7,8fold<CR>4G2~'
+
+[[case]]
+name = '4Gyl'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gyl'
+
+[[case]]
+name = '4Gy2l'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gy2l'
+
+[[case]]
+name = '4GgUl'
+keys = ':3,5fold<CR>:7,8fold<CR>4GgUl'
+
+[[case]]
+name = '4Gd<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd<Space>'
+
+[[case]]
+name = '4Gd2<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd2<Space>'
+
+[[case]]
+name = '4Gcl<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gcl<Esc>'
+
+[[case]]
+name = '4GX'
+keys = ':3,5fold<CR>:7,8fold<CR>4GX'
+
+[[case]]
+name = '4G2X'
+keys = ':3,5fold<CR>:7,8fold<CR>4G2X'
+
+[[case]]
+name = '4Gdh'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gdh'
+
+[[case]]
+name = '4G<Del>'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<Del>'
+
+[[case]]
+name = '4Gxx'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gxx'
+
+[[case]]
+name = '4Gxu'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gxu'
+
+[[case]]
+name = '4Gx.'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gx.'
+
+[[case]]
+name = '4GD'
+keys = ':3,5fold<CR>:7,8fold<CR>4GD'
+
+[[case]]
+name = '4Gd$'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd$'
+
+[[case]]
+name = '4Gvd'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gvd'
+
+[[case]]
+name = '4Gy$'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gy$'
+
+[[case]]
+name = '4Gylp'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gylp'
+
+[[case]]
+name = '4Gxp'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gxp'
+
+[[case]]
+name = '4Gg~l'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gg~l'
+
+[[case]]
+name = '4G3~'
+keys = ':3,5fold<CR>:7,8fold<CR>4G3~'
+
+[[case]]
+name = '4GJ'
+keys = ':3,5fold<CR>:7,8fold<CR>4GJ'
+
+[[case]]
+name = '4GgJ'
+keys = ':3,5fold<CR>:7,8fold<CR>4GgJ'
+
+[[case]]
+name = '4G2J'
+keys = ':3,5fold<CR>:7,8fold<CR>4G2J'
+
+[[case]]
+name = '4GJx'
+keys = ':3,5fold<CR>:7,8fold<CR>4GJx'
+
+[[case]]
+name = '4G~x'
+keys = ':3,5fold<CR>:7,8fold<CR>4G~x'
+
+[[case]]
+name = '4GrQ'
+keys = ':3,5fold<CR>:7,8fold<CR>4GrQ'
+
+[[case]]
+name = '4G2rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>4G2rQ'
+
+[[case]]
+name = '4GrQx'
+keys = ':3,5fold<CR>:7,8fold<CR>4GrQx'
+
+[[case]]
+name = '4GgMx'
+keys = ':3,5fold<CR>:7,8fold<CR>4GgMx'
+
+[[case]]
+name = '4Ggmx'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ggmx'
+
+[[case]]
+name = '4Gp'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gp'
+
+[[case]]
+name = '4GP'
+keys = ':3,5fold<CR>:7,8fold<CR>4GP'
+
+[[case]]
+name = '4GxP'
+keys = ':3,5fold<CR>:7,8fold<CR>4GxP'
+
+[[case]]
+name = '4Glx'
+keys = ':3,5fold<CR>:7,8fold<CR>4Glx'
+
+[[case]]
+name = '4Gl2x'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl2x'
+
+[[case]]
+name = '4Gl9x'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl9x'
+
+[[case]]
+name = '4Gldl'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gldl'
+
+[[case]]
+name = '4Gld2l'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gld2l'
+
+[[case]]
+name = '4GlsX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4GlsX<Esc>'
+
+[[case]]
+name = '4Gl2sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl2sX<Esc>'
+
+[[case]]
+name = '4Gl~'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl~'
+
+[[case]]
+name = '4Gl2~'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl2~'
+
+[[case]]
+name = '4Glyl'
+keys = ':3,5fold<CR>:7,8fold<CR>4Glyl'
+
+[[case]]
+name = '4Gly2l'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gly2l'
+
+[[case]]
+name = '4GlgUl'
+keys = ':3,5fold<CR>:7,8fold<CR>4GlgUl'
+
+[[case]]
+name = '4Gld<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gld<Space>'
+
+[[case]]
+name = '4Gld2<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gld2<Space>'
+
+[[case]]
+name = '4Glcl<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Glcl<Esc>'
+
+[[case]]
+name = '4GlX'
+keys = ':3,5fold<CR>:7,8fold<CR>4GlX'
+
+[[case]]
+name = '4Gl2X'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl2X'
+
+[[case]]
+name = '4Gldh'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gldh'
+
+[[case]]
+name = '4Gl<Del>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl<Del>'
+
+[[case]]
+name = '4Glxx'
+keys = ':3,5fold<CR>:7,8fold<CR>4Glxx'
+
+[[case]]
+name = '4Glxu'
+keys = ':3,5fold<CR>:7,8fold<CR>4Glxu'
+
+[[case]]
+name = '4Glx.'
+keys = ':3,5fold<CR>:7,8fold<CR>4Glx.'
+
+[[case]]
+name = '4GlD'
+keys = ':3,5fold<CR>:7,8fold<CR>4GlD'
+
+[[case]]
+name = '4Gld$'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gld$'
+
+[[case]]
+name = '4Glvd'
+keys = ':3,5fold<CR>:7,8fold<CR>4Glvd'
+
+[[case]]
+name = '4Gly$'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gly$'
+
+[[case]]
+name = '4Glylp'
+keys = ':3,5fold<CR>:7,8fold<CR>4Glylp'
+
+[[case]]
+name = '4Glxp'
+keys = ':3,5fold<CR>:7,8fold<CR>4Glxp'
+
+[[case]]
+name = '4Glg~l'
+keys = ':3,5fold<CR>:7,8fold<CR>4Glg~l'
+
+[[case]]
+name = '4Gl3~'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl3~'
+
+[[case]]
+name = '4GlJ'
+keys = ':3,5fold<CR>:7,8fold<CR>4GlJ'
+
+[[case]]
+name = '4GlgJ'
+keys = ':3,5fold<CR>:7,8fold<CR>4GlgJ'
+
+[[case]]
+name = '4Gl2J'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl2J'
+
+[[case]]
+name = '4GlJx'
+keys = ':3,5fold<CR>:7,8fold<CR>4GlJx'
+
+[[case]]
+name = '4Gl~x'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl~x'
+
+[[case]]
+name = '4GlrQ'
+keys = ':3,5fold<CR>:7,8fold<CR>4GlrQ'
+
+[[case]]
+name = '4Gl2rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl2rQ'
+
+[[case]]
+name = '4GlrQx'
+keys = ':3,5fold<CR>:7,8fold<CR>4GlrQx'
+
+[[case]]
+name = '4GlgMx'
+keys = ':3,5fold<CR>:7,8fold<CR>4GlgMx'
+
+[[case]]
+name = '4Glgmx'
+keys = ':3,5fold<CR>:7,8fold<CR>4Glgmx'
+
+[[case]]
+name = '4Glp'
+keys = ':3,5fold<CR>:7,8fold<CR>4Glp'
+
+[[case]]
+name = '4GlP'
+keys = ':3,5fold<CR>:7,8fold<CR>4GlP'
+
+[[case]]
+name = '4GlxP'
+keys = ':3,5fold<CR>:7,8fold<CR>4GlxP'
+
+[[case]]
+name = '8G$x'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$x'
+
+[[case]]
+name = '8G$2x'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$2x'
+
+[[case]]
+name = '8G$9x'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$9x'
+
+[[case]]
+name = '8G$dl'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$dl'
+
+[[case]]
+name = '8G$d2l'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$d2l'
+
+[[case]]
+name = '8G$sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$sX<Esc>'
+
+[[case]]
+name = '8G$2sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$2sX<Esc>'
+
+[[case]]
+name = '8G$~'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$~'
+
+[[case]]
+name = '8G$2~'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$2~'
+
+[[case]]
+name = '8G$d<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$d<Space>'
+
+[[case]]
+name = '8G$d2<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$d2<Space>'
+
+[[case]]
+name = '8G$cl<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$cl<Esc>'
+
+[[case]]
+name = '8G$X'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$X'
+
+[[case]]
+name = '8G$2X'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$2X'
+
+[[case]]
+name = '8G$dh'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$dh'
+
+[[case]]
+name = '8G$<Del>'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$<Del>'
+
+[[case]]
+name = '8G$xx'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$xx'
+
+[[case]]
+name = '8G$xu'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$xu'
+
+[[case]]
+name = '8G$x.'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$x.'
+
+[[case]]
+name = '8G$d$'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$d$'
+
+[[case]]
+name = '8G$vd'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$vd'
+
+[[case]]
+name = '8G$ylp'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$ylp'
+
+[[case]]
+name = '8G$xp'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$xp'
+
+[[case]]
+name = '8G$3~'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$3~'
+
+[[case]]
+name = '8G$J'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$J'
+
+[[case]]
+name = '8G$gJ'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$gJ'
+
+[[case]]
+name = '8G$2J'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$2J'
+
+[[case]]
+name = '8G$Jx'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$Jx'
+
+[[case]]
+name = '8G$~x'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$~x'
+
+[[case]]
+name = '8G$rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$rQ'
+
+[[case]]
+name = '8G$2rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$2rQ'
+
+[[case]]
+name = '8G$rQx'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$rQx'
+
+[[case]]
+name = '8G$gMx'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$gMx'
+
+[[case]]
+name = '8G$gmx'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$gmx'
+
+[[case]]
+name = '8G$p'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$p'
+
+[[case]]
+name = '8G$P'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$P'
+
+[[case]]
+name = '8G$xP'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$xP'
+
+[[case]]
+name = '7G$x'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$x'
+
+[[case]]
+name = '7G$2x'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$2x'
+
+[[case]]
+name = '7G$9x'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$9x'
+
+[[case]]
+name = '7G$dl'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$dl'
+
+[[case]]
+name = '7G$d2l'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$d2l'
+
+[[case]]
+name = '7G$sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$sX<Esc>'
+
+[[case]]
+name = '7G$2sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$2sX<Esc>'
+
+[[case]]
+name = '7G$~'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$~'
+
+[[case]]
+name = '7G$2~'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$2~'
+
+[[case]]
+name = '7G$yl'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$yl'
+
+[[case]]
+name = '7G$y2l'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$y2l'
+
+[[case]]
+name = '7G$gUl'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$gUl'
+
+[[case]]
+name = '7G$d<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$d<Space>'
+
+[[case]]
+name = '7G$d2<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$d2<Space>'
+
+[[case]]
+name = '7G$cl<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$cl<Esc>'
+
+[[case]]
+name = '7G$X'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$X'
+
+[[case]]
+name = '7G$2X'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$2X'
+
+[[case]]
+name = '7G$dh'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$dh'
+
+[[case]]
+name = '7G$<Del>'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$<Del>'
+
+[[case]]
+name = '7G$xx'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$xx'
+
+[[case]]
+name = '7G$xu'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$xu'
+
+[[case]]
+name = '7G$x.'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$x.'
+
+[[case]]
+name = '7G$d$'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$d$'
+
+[[case]]
+name = '7G$vd'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$vd'
+
+[[case]]
+name = '7G$y$'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$y$'
+
+[[case]]
+name = '7G$ylp'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$ylp'
+
+[[case]]
+name = '7G$xp'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$xp'
+
+[[case]]
+name = '7G$g~l'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$g~l'
+
+[[case]]
+name = '7G$3~'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$3~'
+
+[[case]]
+name = '7G$J'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$J'
+
+[[case]]
+name = '7G$gJ'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$gJ'
+
+[[case]]
+name = '7G$2J'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$2J'
+
+[[case]]
+name = '7G$Jx'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$Jx'
+
+[[case]]
+name = '7G$~x'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$~x'
+
+[[case]]
+name = '7G$rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$rQ'
+
+[[case]]
+name = '7G$2rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$2rQ'
+
+[[case]]
+name = '7G$rQx'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$rQx'
+
+[[case]]
+name = '7G$gMx'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$gMx'
+
+[[case]]
+name = '7G$gmx'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$gmx'
+
+[[case]]
+name = '7G$p'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$p'
+
+[[case]]
+name = '7G$P'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$P'
+
+[[case]]
+name = '7G$xP'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$xP'
+
+[[case]]
+name = '5G$hx'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hx'
+
+[[case]]
+name = '5G$h2x'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$h2x'
+
+[[case]]
+name = '5G$h9x'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$h9x'
+
+[[case]]
+name = '5G$hdl'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hdl'
+
+[[case]]
+name = '5G$hd2l'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hd2l'
+
+[[case]]
+name = '5G$hsX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hsX<Esc>'
+
+[[case]]
+name = '5G$h2sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$h2sX<Esc>'
+
+[[case]]
+name = '5G$h~'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$h~'
+
+[[case]]
+name = '5G$h2~'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$h2~'
+
+[[case]]
+name = '5G$hyl'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hyl'
+
+[[case]]
+name = '5G$hy2l'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hy2l'
+
+[[case]]
+name = '5G$hgUl'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hgUl'
+
+[[case]]
+name = '5G$hd<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hd<Space>'
+
+[[case]]
+name = '5G$hd2<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hd2<Space>'
+
+[[case]]
+name = '5G$hcl<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hcl<Esc>'
+
+[[case]]
+name = '5G$hX'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hX'
+
+[[case]]
+name = '5G$h2X'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$h2X'
+
+[[case]]
+name = '5G$hdh'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hdh'
+
+[[case]]
+name = '5G$h<Del>'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$h<Del>'
+
+[[case]]
+name = '5G$hxx'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hxx'
+
+[[case]]
+name = '5G$hxu'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hxu'
+
+[[case]]
+name = '5G$hx.'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hx.'
+
+[[case]]
+name = '5G$hD'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hD'
+
+[[case]]
+name = '5G$hd$'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hd$'
+
+[[case]]
+name = '5G$hvd'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hvd'
+
+[[case]]
+name = '5G$hy$'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hy$'
+
+[[case]]
+name = '5G$hylp'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hylp'
+
+[[case]]
+name = '5G$hxp'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hxp'
+
+[[case]]
+name = '5G$hg~l'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hg~l'
+
+[[case]]
+name = '5G$h3~'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$h3~'
+
+[[case]]
+name = '5G$hJ'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hJ'
+
+[[case]]
+name = '5G$hgJ'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hgJ'
+
+[[case]]
+name = '5G$h2J'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$h2J'
+
+[[case]]
+name = '5G$hJx'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hJx'
+
+[[case]]
+name = '5G$h~x'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$h~x'
+
+[[case]]
+name = '5G$hrQ'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hrQ'
+
+[[case]]
+name = '5G$h2rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$h2rQ'
+
+[[case]]
+name = '5G$hrQx'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hrQx'
+
+[[case]]
+name = '5G$hgMx'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hgMx'
+
+[[case]]
+name = '5G$hgmx'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hgmx'
+
+[[case]]
+name = '5G$hp'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hp'
+
+[[case]]
+name = '5G$hP'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hP'
+
+[[case]]
+name = '5G$hxP'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$hxP'
+
+[[case]]
+name = '3Glx'
+keys = ':3,5fold<CR>:7,8fold<CR>3Glx'
+
+[[case]]
+name = '3Gl2x'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gl2x'
+
+[[case]]
+name = '3Gl9x'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gl9x'
+
+[[case]]
+name = '3Gldl'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gldl'
+
+[[case]]
+name = '3Gld2l'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gld2l'
+
+[[case]]
+name = '3GlsX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>3GlsX<Esc>'
+
+[[case]]
+name = '3Gl2sX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gl2sX<Esc>'
+
+[[case]]
+name = '3Gl~'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gl~'
+
+[[case]]
+name = '3Gl2~'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gl2~'
+
+[[case]]
+name = '3Glyl'
+keys = ':3,5fold<CR>:7,8fold<CR>3Glyl'
+
+[[case]]
+name = '3Gly2l'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gly2l'
+
+[[case]]
+name = '3GlgUl'
+keys = ':3,5fold<CR>:7,8fold<CR>3GlgUl'
+
+[[case]]
+name = '3Gld<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gld<Space>'
+
+[[case]]
+name = '3Gld2<Space>'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gld2<Space>'
+
+[[case]]
+name = '3Glcl<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>3Glcl<Esc>'
+
+[[case]]
+name = '3GlX'
+keys = ':3,5fold<CR>:7,8fold<CR>3GlX'
+
+[[case]]
+name = '3Gl2X'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gl2X'
+
+[[case]]
+name = '3Gldh'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gldh'
+
+[[case]]
+name = '3Gl<Del>'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gl<Del>'
+
+[[case]]
+name = '3Glxx'
+keys = ':3,5fold<CR>:7,8fold<CR>3Glxx'
+
+[[case]]
+name = '3Glxu'
+keys = ':3,5fold<CR>:7,8fold<CR>3Glxu'
+
+[[case]]
+name = '3Glx.'
+keys = ':3,5fold<CR>:7,8fold<CR>3Glx.'
+
+[[case]]
+name = '3GlD'
+keys = ':3,5fold<CR>:7,8fold<CR>3GlD'
+
+[[case]]
+name = '3Gld$'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gld$'
+
+[[case]]
+name = '3Glvd'
+keys = ':3,5fold<CR>:7,8fold<CR>3Glvd'
+
+[[case]]
+name = '3Gly$'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gly$'
+
+[[case]]
+name = '3Glylp'
+keys = ':3,5fold<CR>:7,8fold<CR>3Glylp'
+
+[[case]]
+name = '3Glxp'
+keys = ':3,5fold<CR>:7,8fold<CR>3Glxp'
+
+[[case]]
+name = '3Glg~l'
+keys = ':3,5fold<CR>:7,8fold<CR>3Glg~l'
+
+[[case]]
+name = '3Gl3~'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gl3~'
+
+[[case]]
+name = '3GlJ'
+keys = ':3,5fold<CR>:7,8fold<CR>3GlJ'
+
+[[case]]
+name = '3GlgJ'
+keys = ':3,5fold<CR>:7,8fold<CR>3GlgJ'
+
+[[case]]
+name = '3Gl2J'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gl2J'
+
+[[case]]
+name = '3GlJx'
+keys = ':3,5fold<CR>:7,8fold<CR>3GlJx'
+
+[[case]]
+name = '3Gl~x'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gl~x'
+
+[[case]]
+name = '3GlrQ'
+keys = ':3,5fold<CR>:7,8fold<CR>3GlrQ'
+
+[[case]]
+name = '3Gl2rQ'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gl2rQ'
+
+[[case]]
+name = '3GlrQx'
+keys = ':3,5fold<CR>:7,8fold<CR>3GlrQx'
+
+[[case]]
+name = '3GlgMx'
+keys = ':3,5fold<CR>:7,8fold<CR>3GlgMx'
+
+[[case]]
+name = '3Glgmx'
+keys = ':3,5fold<CR>:7,8fold<CR>3Glgmx'
+
+[[case]]
+name = '3Glp'
+keys = ':3,5fold<CR>:7,8fold<CR>3Glp'
+
+[[case]]
+name = '3GlP'
+keys = ':3,5fold<CR>:7,8fold<CR>3GlP'
+
+[[case]]
+name = '3GlxP'
+keys = ':3,5fold<CR>:7,8fold<CR>3GlxP'
+
+[[case]]
+name = '4G$D'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$D'
+
+[[case]]
+name = '3G$D'
+keys = ':3,5fold<CR>:7,8fold<CR>3G$D'
+
+[[case]]
+name = '5G$yl'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$yl'
+
+[[case]]
+name = '5G$y2l'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$y2l'
+
+[[case]]
+name = '5G$gUl'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$gUl'
+
+[[case]]
+name = '5G$D'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$D'
+
+[[case]]
+name = '5G$y$'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$y$'
+
+[[case]]
+name = '5G$g~l'
+keys = ':3,5fold<CR>:7,8fold<CR>5G$g~l'
+
+[[case]]
+name = '8G$yl'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$yl'
+
+[[case]]
+name = '8G$y2l'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$y2l'
+
+[[case]]
+name = '8G$gUl'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$gUl'
+
+[[case]]
+name = '8G$D'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$D'
+
+[[case]]
+name = '8G$y$'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$y$'
+
+[[case]]
+name = '8G$g~l'
+keys = ':3,5fold<CR>:7,8fold<CR>8G$g~l'
+
+[[case]]
+name = '7G$D'
+keys = ':3,5fold<CR>:7,8fold<CR>7G$D'

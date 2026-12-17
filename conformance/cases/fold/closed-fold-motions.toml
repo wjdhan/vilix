@@ -1,0 +1,5309 @@
+# The Operators with `zj`, `zk`, `[z` and `]z` from and onto closed folds
+# (ticket 88, item 3). The folds are the lines 3 to 5 and 7 to 8, closed; `nested`
+# and `nested closed` have a closed fold of the lines 2 to 9 around them.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = '1Gdzj'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gdzj'
+
+[[case]]
+name = '2Gdzj'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gdzj'
+
+[[case]]
+name = '4Gdzj'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gdzj'
+
+[[case]]
+name = '6Gdzj'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gdzj'
+
+[[case]]
+name = '7Gdzj'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gdzj'
+
+[[case]]
+name = '9Gdzj'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gdzj'
+
+[[case]]
+name = '10Gdzj'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gdzj'
+
+[[case]]
+name = '1Gdzk'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gdzk'
+
+[[case]]
+name = '2Gdzk'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gdzk'
+
+[[case]]
+name = '4Gdzk'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gdzk'
+
+[[case]]
+name = '6Gdzk'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gdzk'
+
+[[case]]
+name = '7Gdzk'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gdzk'
+
+[[case]]
+name = '9Gdzk'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gdzk'
+
+[[case]]
+name = '10Gdzk'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gdzk'
+
+[[case]]
+name = '1Gd[z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gd[z'
+
+[[case]]
+name = '2Gd[z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gd[z'
+
+[[case]]
+name = '4Gd[z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd[z'
+
+[[case]]
+name = '6Gd[z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gd[z'
+
+[[case]]
+name = '7Gd[z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gd[z'
+
+[[case]]
+name = '9Gd[z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gd[z'
+
+[[case]]
+name = '10Gd[z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gd[z'
+
+[[case]]
+name = '1Gd]z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gd]z'
+
+[[case]]
+name = '2Gd]z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gd]z'
+
+[[case]]
+name = '4Gd]z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd]z'
+
+[[case]]
+name = '6Gd]z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gd]z'
+
+[[case]]
+name = '7Gd]z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gd]z'
+
+[[case]]
+name = '9Gd]z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gd]z'
+
+[[case]]
+name = '10Gd]z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gd]z'
+
+[[case]]
+name = '1Gd2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gd2zj'
+
+[[case]]
+name = '2Gd2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gd2zj'
+
+[[case]]
+name = '4Gd2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd2zj'
+
+[[case]]
+name = '6Gd2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gd2zj'
+
+[[case]]
+name = '7Gd2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gd2zj'
+
+[[case]]
+name = '9Gd2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gd2zj'
+
+[[case]]
+name = '10Gd2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gd2zj'
+
+[[case]]
+name = '1Gd2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gd2zk'
+
+[[case]]
+name = '2Gd2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gd2zk'
+
+[[case]]
+name = '4Gd2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd2zk'
+
+[[case]]
+name = '6Gd2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gd2zk'
+
+[[case]]
+name = '7Gd2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gd2zk'
+
+[[case]]
+name = '9Gd2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gd2zk'
+
+[[case]]
+name = '10Gd2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gd2zk'
+
+[[case]]
+name = '1Gd2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gd2[z'
+
+[[case]]
+name = '2Gd2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gd2[z'
+
+[[case]]
+name = '4Gd2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd2[z'
+
+[[case]]
+name = '6Gd2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gd2[z'
+
+[[case]]
+name = '7Gd2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gd2[z'
+
+[[case]]
+name = '9Gd2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gd2[z'
+
+[[case]]
+name = '10Gd2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gd2[z'
+
+[[case]]
+name = '1Gd2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gd2]z'
+
+[[case]]
+name = '2Gd2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gd2]z'
+
+[[case]]
+name = '4Gd2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd2]z'
+
+[[case]]
+name = '6Gd2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gd2]z'
+
+[[case]]
+name = '7Gd2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gd2]z'
+
+[[case]]
+name = '9Gd2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gd2]z'
+
+[[case]]
+name = '10Gd2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gd2]z'
+
+[[case]]
+name = '1Gd3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gd3zj'
+
+[[case]]
+name = '2Gd3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gd3zj'
+
+[[case]]
+name = '4Gd3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gd3zj'
+
+[[case]]
+name = '6Gd3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gd3zj'
+
+[[case]]
+name = '7Gd3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gd3zj'
+
+[[case]]
+name = '9Gd3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gd3zj'
+
+[[case]]
+name = '10Gd3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gd3zj'
+
+[[case]]
+name = '1Gyzj'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gyzj'
+
+[[case]]
+name = '2Gyzj'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gyzj'
+
+[[case]]
+name = '4Gyzj'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gyzj'
+
+[[case]]
+name = '6Gyzj'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gyzj'
+
+[[case]]
+name = '7Gyzj'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gyzj'
+
+[[case]]
+name = '9Gyzj'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gyzj'
+
+[[case]]
+name = '10Gyzj'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gyzj'
+
+[[case]]
+name = '1Gyzk'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gyzk'
+
+[[case]]
+name = '2Gyzk'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gyzk'
+
+[[case]]
+name = '4Gyzk'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gyzk'
+
+[[case]]
+name = '6Gyzk'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gyzk'
+
+[[case]]
+name = '7Gyzk'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gyzk'
+
+[[case]]
+name = '9Gyzk'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gyzk'
+
+[[case]]
+name = '10Gyzk'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gyzk'
+
+[[case]]
+name = '1Gy[z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gy[z'
+
+[[case]]
+name = '2Gy[z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gy[z'
+
+[[case]]
+name = '4Gy[z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gy[z'
+
+[[case]]
+name = '6Gy[z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gy[z'
+
+[[case]]
+name = '7Gy[z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gy[z'
+
+[[case]]
+name = '9Gy[z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gy[z'
+
+[[case]]
+name = '10Gy[z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gy[z'
+
+[[case]]
+name = '1Gy]z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gy]z'
+
+[[case]]
+name = '2Gy]z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gy]z'
+
+[[case]]
+name = '4Gy]z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gy]z'
+
+[[case]]
+name = '6Gy]z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gy]z'
+
+[[case]]
+name = '7Gy]z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gy]z'
+
+[[case]]
+name = '9Gy]z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gy]z'
+
+[[case]]
+name = '10Gy]z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gy]z'
+
+[[case]]
+name = '1Gy2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gy2zj'
+
+[[case]]
+name = '2Gy2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gy2zj'
+
+[[case]]
+name = '4Gy2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gy2zj'
+
+[[case]]
+name = '6Gy2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gy2zj'
+
+[[case]]
+name = '7Gy2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gy2zj'
+
+[[case]]
+name = '9Gy2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gy2zj'
+
+[[case]]
+name = '10Gy2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gy2zj'
+
+[[case]]
+name = '1Gy2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gy2zk'
+
+[[case]]
+name = '2Gy2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gy2zk'
+
+[[case]]
+name = '4Gy2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gy2zk'
+
+[[case]]
+name = '6Gy2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gy2zk'
+
+[[case]]
+name = '7Gy2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gy2zk'
+
+[[case]]
+name = '9Gy2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gy2zk'
+
+[[case]]
+name = '10Gy2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gy2zk'
+
+[[case]]
+name = '1Gy2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gy2[z'
+
+[[case]]
+name = '2Gy2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gy2[z'
+
+[[case]]
+name = '4Gy2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gy2[z'
+
+[[case]]
+name = '6Gy2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gy2[z'
+
+[[case]]
+name = '7Gy2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gy2[z'
+
+[[case]]
+name = '9Gy2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gy2[z'
+
+[[case]]
+name = '10Gy2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gy2[z'
+
+[[case]]
+name = '1Gy2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gy2]z'
+
+[[case]]
+name = '2Gy2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gy2]z'
+
+[[case]]
+name = '4Gy2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gy2]z'
+
+[[case]]
+name = '6Gy2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gy2]z'
+
+[[case]]
+name = '7Gy2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gy2]z'
+
+[[case]]
+name = '9Gy2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gy2]z'
+
+[[case]]
+name = '10Gy2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gy2]z'
+
+[[case]]
+name = '1Gy3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gy3zj'
+
+[[case]]
+name = '2Gy3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gy3zj'
+
+[[case]]
+name = '4Gy3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gy3zj'
+
+[[case]]
+name = '6Gy3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gy3zj'
+
+[[case]]
+name = '7Gy3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gy3zj'
+
+[[case]]
+name = '9Gy3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gy3zj'
+
+[[case]]
+name = '10Gy3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gy3zj'
+
+[[case]]
+name = '1GgUzj'
+keys = ':3,5fold<CR>:7,8fold<CR>1GgUzj'
+
+[[case]]
+name = '2GgUzj'
+keys = ':3,5fold<CR>:7,8fold<CR>2GgUzj'
+
+[[case]]
+name = '4GgUzj'
+keys = ':3,5fold<CR>:7,8fold<CR>4GgUzj'
+
+[[case]]
+name = '6GgUzj'
+keys = ':3,5fold<CR>:7,8fold<CR>6GgUzj'
+
+[[case]]
+name = '7GgUzj'
+keys = ':3,5fold<CR>:7,8fold<CR>7GgUzj'
+
+[[case]]
+name = '9GgUzj'
+keys = ':3,5fold<CR>:7,8fold<CR>9GgUzj'
+
+[[case]]
+name = '10GgUzj'
+keys = ':3,5fold<CR>:7,8fold<CR>10GgUzj'
+
+[[case]]
+name = '1GgUzk'
+keys = ':3,5fold<CR>:7,8fold<CR>1GgUzk'
+
+[[case]]
+name = '2GgUzk'
+keys = ':3,5fold<CR>:7,8fold<CR>2GgUzk'
+
+[[case]]
+name = '4GgUzk'
+keys = ':3,5fold<CR>:7,8fold<CR>4GgUzk'
+
+[[case]]
+name = '6GgUzk'
+keys = ':3,5fold<CR>:7,8fold<CR>6GgUzk'
+
+[[case]]
+name = '7GgUzk'
+keys = ':3,5fold<CR>:7,8fold<CR>7GgUzk'
+
+[[case]]
+name = '9GgUzk'
+keys = ':3,5fold<CR>:7,8fold<CR>9GgUzk'
+
+[[case]]
+name = '10GgUzk'
+keys = ':3,5fold<CR>:7,8fold<CR>10GgUzk'
+
+[[case]]
+name = '1GgU[z'
+keys = ':3,5fold<CR>:7,8fold<CR>1GgU[z'
+
+[[case]]
+name = '2GgU[z'
+keys = ':3,5fold<CR>:7,8fold<CR>2GgU[z'
+
+[[case]]
+name = '4GgU[z'
+keys = ':3,5fold<CR>:7,8fold<CR>4GgU[z'
+
+[[case]]
+name = '6GgU[z'
+keys = ':3,5fold<CR>:7,8fold<CR>6GgU[z'
+
+[[case]]
+name = '7GgU[z'
+keys = ':3,5fold<CR>:7,8fold<CR>7GgU[z'
+
+[[case]]
+name = '9GgU[z'
+keys = ':3,5fold<CR>:7,8fold<CR>9GgU[z'
+
+[[case]]
+name = '10GgU[z'
+keys = ':3,5fold<CR>:7,8fold<CR>10GgU[z'
+
+[[case]]
+name = '1GgU]z'
+keys = ':3,5fold<CR>:7,8fold<CR>1GgU]z'
+
+[[case]]
+name = '2GgU]z'
+keys = ':3,5fold<CR>:7,8fold<CR>2GgU]z'
+
+[[case]]
+name = '4GgU]z'
+keys = ':3,5fold<CR>:7,8fold<CR>4GgU]z'
+
+[[case]]
+name = '6GgU]z'
+keys = ':3,5fold<CR>:7,8fold<CR>6GgU]z'
+
+[[case]]
+name = '7GgU]z'
+keys = ':3,5fold<CR>:7,8fold<CR>7GgU]z'
+
+[[case]]
+name = '9GgU]z'
+keys = ':3,5fold<CR>:7,8fold<CR>9GgU]z'
+
+[[case]]
+name = '10GgU]z'
+keys = ':3,5fold<CR>:7,8fold<CR>10GgU]z'
+
+[[case]]
+name = '1GgU2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1GgU2zj'
+
+[[case]]
+name = '2GgU2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2GgU2zj'
+
+[[case]]
+name = '4GgU2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4GgU2zj'
+
+[[case]]
+name = '6GgU2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6GgU2zj'
+
+[[case]]
+name = '7GgU2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7GgU2zj'
+
+[[case]]
+name = '9GgU2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9GgU2zj'
+
+[[case]]
+name = '10GgU2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10GgU2zj'
+
+[[case]]
+name = '1GgU2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>1GgU2zk'
+
+[[case]]
+name = '2GgU2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>2GgU2zk'
+
+[[case]]
+name = '4GgU2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>4GgU2zk'
+
+[[case]]
+name = '6GgU2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>6GgU2zk'
+
+[[case]]
+name = '7GgU2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>7GgU2zk'
+
+[[case]]
+name = '9GgU2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>9GgU2zk'
+
+[[case]]
+name = '10GgU2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>10GgU2zk'
+
+[[case]]
+name = '1GgU2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>1GgU2[z'
+
+[[case]]
+name = '2GgU2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>2GgU2[z'
+
+[[case]]
+name = '4GgU2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>4GgU2[z'
+
+[[case]]
+name = '6GgU2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>6GgU2[z'
+
+[[case]]
+name = '7GgU2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>7GgU2[z'
+
+[[case]]
+name = '9GgU2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>9GgU2[z'
+
+[[case]]
+name = '10GgU2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>10GgU2[z'
+
+[[case]]
+name = '1GgU2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>1GgU2]z'
+
+[[case]]
+name = '2GgU2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>2GgU2]z'
+
+[[case]]
+name = '4GgU2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>4GgU2]z'
+
+[[case]]
+name = '6GgU2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>6GgU2]z'
+
+[[case]]
+name = '7GgU2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>7GgU2]z'
+
+[[case]]
+name = '9GgU2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>9GgU2]z'
+
+[[case]]
+name = '10GgU2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>10GgU2]z'
+
+[[case]]
+name = '1GgU3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1GgU3zj'
+
+[[case]]
+name = '2GgU3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2GgU3zj'
+
+[[case]]
+name = '4GgU3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4GgU3zj'
+
+[[case]]
+name = '6GgU3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6GgU3zj'
+
+[[case]]
+name = '7GgU3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7GgU3zj'
+
+[[case]]
+name = '9GgU3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9GgU3zj'
+
+[[case]]
+name = '10GgU3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10GgU3zj'
+
+[[case]]
+name = '1G>zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1G>zj'
+
+[[case]]
+name = '2G>zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2G>zj'
+
+[[case]]
+name = '4G>zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4G>zj'
+
+[[case]]
+name = '6G>zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6G>zj'
+
+[[case]]
+name = '7G>zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7G>zj'
+
+[[case]]
+name = '9G>zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9G>zj'
+
+[[case]]
+name = '10G>zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10G>zj'
+
+[[case]]
+name = '1G>zk'
+keys = ':3,5fold<CR>:7,8fold<CR>1G>zk'
+
+[[case]]
+name = '2G>zk'
+keys = ':3,5fold<CR>:7,8fold<CR>2G>zk'
+
+[[case]]
+name = '4G>zk'
+keys = ':3,5fold<CR>:7,8fold<CR>4G>zk'
+
+[[case]]
+name = '6G>zk'
+keys = ':3,5fold<CR>:7,8fold<CR>6G>zk'
+
+[[case]]
+name = '7G>zk'
+keys = ':3,5fold<CR>:7,8fold<CR>7G>zk'
+
+[[case]]
+name = '9G>zk'
+keys = ':3,5fold<CR>:7,8fold<CR>9G>zk'
+
+[[case]]
+name = '10G>zk'
+keys = ':3,5fold<CR>:7,8fold<CR>10G>zk'
+
+[[case]]
+name = '1G>[z'
+keys = ':3,5fold<CR>:7,8fold<CR>1G>[z'
+
+[[case]]
+name = '2G>[z'
+keys = ':3,5fold<CR>:7,8fold<CR>2G>[z'
+
+[[case]]
+name = '4G>[z'
+keys = ':3,5fold<CR>:7,8fold<CR>4G>[z'
+
+[[case]]
+name = '6G>[z'
+keys = ':3,5fold<CR>:7,8fold<CR>6G>[z'
+
+[[case]]
+name = '7G>[z'
+keys = ':3,5fold<CR>:7,8fold<CR>7G>[z'
+
+[[case]]
+name = '9G>[z'
+keys = ':3,5fold<CR>:7,8fold<CR>9G>[z'
+
+[[case]]
+name = '10G>[z'
+keys = ':3,5fold<CR>:7,8fold<CR>10G>[z'
+
+[[case]]
+name = '1G>]z'
+keys = ':3,5fold<CR>:7,8fold<CR>1G>]z'
+
+[[case]]
+name = '2G>]z'
+keys = ':3,5fold<CR>:7,8fold<CR>2G>]z'
+
+[[case]]
+name = '4G>]z'
+keys = ':3,5fold<CR>:7,8fold<CR>4G>]z'
+
+[[case]]
+name = '6G>]z'
+keys = ':3,5fold<CR>:7,8fold<CR>6G>]z'
+
+[[case]]
+name = '7G>]z'
+keys = ':3,5fold<CR>:7,8fold<CR>7G>]z'
+
+[[case]]
+name = '9G>]z'
+keys = ':3,5fold<CR>:7,8fold<CR>9G>]z'
+
+[[case]]
+name = '10G>]z'
+keys = ':3,5fold<CR>:7,8fold<CR>10G>]z'
+
+[[case]]
+name = '1G>2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1G>2zj'
+
+[[case]]
+name = '2G>2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2G>2zj'
+
+[[case]]
+name = '4G>2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4G>2zj'
+
+[[case]]
+name = '6G>2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6G>2zj'
+
+[[case]]
+name = '7G>2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7G>2zj'
+
+[[case]]
+name = '9G>2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9G>2zj'
+
+[[case]]
+name = '10G>2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10G>2zj'
+
+[[case]]
+name = '1G>2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>1G>2zk'
+
+[[case]]
+name = '2G>2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>2G>2zk'
+
+[[case]]
+name = '4G>2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>4G>2zk'
+
+[[case]]
+name = '6G>2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>6G>2zk'
+
+[[case]]
+name = '7G>2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>7G>2zk'
+
+[[case]]
+name = '9G>2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>9G>2zk'
+
+[[case]]
+name = '10G>2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>10G>2zk'
+
+[[case]]
+name = '1G>2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>1G>2[z'
+
+[[case]]
+name = '2G>2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>2G>2[z'
+
+[[case]]
+name = '4G>2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>4G>2[z'
+
+[[case]]
+name = '6G>2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>6G>2[z'
+
+[[case]]
+name = '7G>2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>7G>2[z'
+
+[[case]]
+name = '9G>2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>9G>2[z'
+
+[[case]]
+name = '10G>2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>10G>2[z'
+
+[[case]]
+name = '1G>2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>1G>2]z'
+
+[[case]]
+name = '2G>2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>2G>2]z'
+
+[[case]]
+name = '4G>2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>4G>2]z'
+
+[[case]]
+name = '6G>2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>6G>2]z'
+
+[[case]]
+name = '7G>2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>7G>2]z'
+
+[[case]]
+name = '9G>2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>9G>2]z'
+
+[[case]]
+name = '10G>2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>10G>2]z'
+
+[[case]]
+name = '1G>3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1G>3zj'
+
+[[case]]
+name = '2G>3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2G>3zj'
+
+[[case]]
+name = '4G>3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4G>3zj'
+
+[[case]]
+name = '6G>3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6G>3zj'
+
+[[case]]
+name = '7G>3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7G>3zj'
+
+[[case]]
+name = '9G>3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9G>3zj'
+
+[[case]]
+name = '10G>3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10G>3zj'
+
+[[case]]
+name = '1GczjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>1GczjX<Esc>'
+
+[[case]]
+name = '2GczjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>2GczjX<Esc>'
+
+[[case]]
+name = '4GczjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4GczjX<Esc>'
+
+[[case]]
+name = '6GczjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>6GczjX<Esc>'
+
+[[case]]
+name = '7GczjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>7GczjX<Esc>'
+
+[[case]]
+name = '9GczjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>9GczjX<Esc>'
+
+[[case]]
+name = '10GczjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>10GczjX<Esc>'
+
+[[case]]
+name = '1GczkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>1GczkX<Esc>'
+
+[[case]]
+name = '2GczkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>2GczkX<Esc>'
+
+[[case]]
+name = '4GczkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4GczkX<Esc>'
+
+[[case]]
+name = '6GczkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>6GczkX<Esc>'
+
+[[case]]
+name = '7GczkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>7GczkX<Esc>'
+
+[[case]]
+name = '9GczkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>9GczkX<Esc>'
+
+[[case]]
+name = '10GczkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>10GczkX<Esc>'
+
+[[case]]
+name = '1Gc[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gc[zX<Esc>'
+
+[[case]]
+name = '2Gc[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gc[zX<Esc>'
+
+[[case]]
+name = '4Gc[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gc[zX<Esc>'
+
+[[case]]
+name = '6Gc[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gc[zX<Esc>'
+
+[[case]]
+name = '7Gc[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gc[zX<Esc>'
+
+[[case]]
+name = '9Gc[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gc[zX<Esc>'
+
+[[case]]
+name = '10Gc[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gc[zX<Esc>'
+
+[[case]]
+name = '1Gc]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gc]zX<Esc>'
+
+[[case]]
+name = '2Gc]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gc]zX<Esc>'
+
+[[case]]
+name = '4Gc]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gc]zX<Esc>'
+
+[[case]]
+name = '6Gc]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gc]zX<Esc>'
+
+[[case]]
+name = '7Gc]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gc]zX<Esc>'
+
+[[case]]
+name = '9Gc]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gc]zX<Esc>'
+
+[[case]]
+name = '10Gc]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gc]zX<Esc>'
+
+[[case]]
+name = '1Gc2zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gc2zjX<Esc>'
+
+[[case]]
+name = '2Gc2zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gc2zjX<Esc>'
+
+[[case]]
+name = '4Gc2zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gc2zjX<Esc>'
+
+[[case]]
+name = '6Gc2zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gc2zjX<Esc>'
+
+[[case]]
+name = '7Gc2zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gc2zjX<Esc>'
+
+[[case]]
+name = '9Gc2zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gc2zjX<Esc>'
+
+[[case]]
+name = '10Gc2zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gc2zjX<Esc>'
+
+[[case]]
+name = '1Gc2zkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gc2zkX<Esc>'
+
+[[case]]
+name = '2Gc2zkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gc2zkX<Esc>'
+
+[[case]]
+name = '4Gc2zkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gc2zkX<Esc>'
+
+[[case]]
+name = '6Gc2zkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gc2zkX<Esc>'
+
+[[case]]
+name = '7Gc2zkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gc2zkX<Esc>'
+
+[[case]]
+name = '9Gc2zkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gc2zkX<Esc>'
+
+[[case]]
+name = '10Gc2zkX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gc2zkX<Esc>'
+
+[[case]]
+name = '1Gc2[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gc2[zX<Esc>'
+
+[[case]]
+name = '2Gc2[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gc2[zX<Esc>'
+
+[[case]]
+name = '4Gc2[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gc2[zX<Esc>'
+
+[[case]]
+name = '6Gc2[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gc2[zX<Esc>'
+
+[[case]]
+name = '7Gc2[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gc2[zX<Esc>'
+
+[[case]]
+name = '9Gc2[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gc2[zX<Esc>'
+
+[[case]]
+name = '10Gc2[zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gc2[zX<Esc>'
+
+[[case]]
+name = '1Gc2]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gc2]zX<Esc>'
+
+[[case]]
+name = '2Gc2]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gc2]zX<Esc>'
+
+[[case]]
+name = '4Gc2]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gc2]zX<Esc>'
+
+[[case]]
+name = '6Gc2]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gc2]zX<Esc>'
+
+[[case]]
+name = '7Gc2]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gc2]zX<Esc>'
+
+[[case]]
+name = '9Gc2]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gc2]zX<Esc>'
+
+[[case]]
+name = '10Gc2]zX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gc2]zX<Esc>'
+
+[[case]]
+name = '1Gc3zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gc3zjX<Esc>'
+
+[[case]]
+name = '2Gc3zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gc3zjX<Esc>'
+
+[[case]]
+name = '4Gc3zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gc3zjX<Esc>'
+
+[[case]]
+name = '6Gc3zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gc3zjX<Esc>'
+
+[[case]]
+name = '7Gc3zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gc3zjX<Esc>'
+
+[[case]]
+name = '9Gc3zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gc3zjX<Esc>'
+
+[[case]]
+name = '10Gc3zjX<Esc>'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gc3zjX<Esc>'
+
+[[case]]
+name = '1Gg~zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gg~zj'
+
+[[case]]
+name = '2Gg~zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gg~zj'
+
+[[case]]
+name = '4Gg~zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gg~zj'
+
+[[case]]
+name = '6Gg~zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gg~zj'
+
+[[case]]
+name = '7Gg~zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gg~zj'
+
+[[case]]
+name = '9Gg~zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gg~zj'
+
+[[case]]
+name = '10Gg~zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gg~zj'
+
+[[case]]
+name = '1Gg~zk'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gg~zk'
+
+[[case]]
+name = '2Gg~zk'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gg~zk'
+
+[[case]]
+name = '4Gg~zk'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gg~zk'
+
+[[case]]
+name = '6Gg~zk'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gg~zk'
+
+[[case]]
+name = '7Gg~zk'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gg~zk'
+
+[[case]]
+name = '9Gg~zk'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gg~zk'
+
+[[case]]
+name = '10Gg~zk'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gg~zk'
+
+[[case]]
+name = '1Gg~[z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gg~[z'
+
+[[case]]
+name = '2Gg~[z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gg~[z'
+
+[[case]]
+name = '4Gg~[z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gg~[z'
+
+[[case]]
+name = '6Gg~[z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gg~[z'
+
+[[case]]
+name = '7Gg~[z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gg~[z'
+
+[[case]]
+name = '9Gg~[z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gg~[z'
+
+[[case]]
+name = '10Gg~[z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gg~[z'
+
+[[case]]
+name = '1Gg~]z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gg~]z'
+
+[[case]]
+name = '2Gg~]z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gg~]z'
+
+[[case]]
+name = '4Gg~]z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gg~]z'
+
+[[case]]
+name = '6Gg~]z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gg~]z'
+
+[[case]]
+name = '7Gg~]z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gg~]z'
+
+[[case]]
+name = '9Gg~]z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gg~]z'
+
+[[case]]
+name = '10Gg~]z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gg~]z'
+
+[[case]]
+name = '1Gg~2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gg~2zj'
+
+[[case]]
+name = '2Gg~2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gg~2zj'
+
+[[case]]
+name = '4Gg~2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gg~2zj'
+
+[[case]]
+name = '6Gg~2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gg~2zj'
+
+[[case]]
+name = '7Gg~2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gg~2zj'
+
+[[case]]
+name = '9Gg~2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gg~2zj'
+
+[[case]]
+name = '10Gg~2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gg~2zj'
+
+[[case]]
+name = '1Gg~2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gg~2zk'
+
+[[case]]
+name = '2Gg~2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gg~2zk'
+
+[[case]]
+name = '4Gg~2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gg~2zk'
+
+[[case]]
+name = '6Gg~2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gg~2zk'
+
+[[case]]
+name = '7Gg~2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gg~2zk'
+
+[[case]]
+name = '9Gg~2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gg~2zk'
+
+[[case]]
+name = '10Gg~2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gg~2zk'
+
+[[case]]
+name = '1Gg~2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gg~2[z'
+
+[[case]]
+name = '2Gg~2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gg~2[z'
+
+[[case]]
+name = '4Gg~2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gg~2[z'
+
+[[case]]
+name = '6Gg~2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gg~2[z'
+
+[[case]]
+name = '7Gg~2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gg~2[z'
+
+[[case]]
+name = '9Gg~2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gg~2[z'
+
+[[case]]
+name = '10Gg~2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gg~2[z'
+
+[[case]]
+name = '1Gg~2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gg~2]z'
+
+[[case]]
+name = '2Gg~2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gg~2]z'
+
+[[case]]
+name = '4Gg~2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gg~2]z'
+
+[[case]]
+name = '6Gg~2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gg~2]z'
+
+[[case]]
+name = '7Gg~2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gg~2]z'
+
+[[case]]
+name = '9Gg~2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gg~2]z'
+
+[[case]]
+name = '10Gg~2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gg~2]z'
+
+[[case]]
+name = '1Gg~3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gg~3zj'
+
+[[case]]
+name = '2Gg~3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gg~3zj'
+
+[[case]]
+name = '4Gg~3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gg~3zj'
+
+[[case]]
+name = '6Gg~3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gg~3zj'
+
+[[case]]
+name = '7Gg~3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gg~3zj'
+
+[[case]]
+name = '9Gg~3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gg~3zj'
+
+[[case]]
+name = '10Gg~3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gg~3zj'
+
+[[case]]
+name = '1Gzfzj'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gzfzj'
+
+[[case]]
+name = '2Gzfzj'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gzfzj'
+
+[[case]]
+name = '4Gzfzj'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzfzj'
+
+[[case]]
+name = '6Gzfzj'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gzfzj'
+
+[[case]]
+name = '7Gzfzj'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gzfzj'
+
+[[case]]
+name = '9Gzfzj'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gzfzj'
+
+[[case]]
+name = '10Gzfzj'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gzfzj'
+
+[[case]]
+name = '1Gzfzk'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gzfzk'
+
+[[case]]
+name = '2Gzfzk'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gzfzk'
+
+[[case]]
+name = '4Gzfzk'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzfzk'
+
+[[case]]
+name = '6Gzfzk'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gzfzk'
+
+[[case]]
+name = '7Gzfzk'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gzfzk'
+
+[[case]]
+name = '9Gzfzk'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gzfzk'
+
+[[case]]
+name = '10Gzfzk'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gzfzk'
+
+[[case]]
+name = '1Gzf[z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gzf[z'
+
+[[case]]
+name = '2Gzf[z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gzf[z'
+
+[[case]]
+name = '4Gzf[z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzf[z'
+
+[[case]]
+name = '6Gzf[z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gzf[z'
+
+[[case]]
+name = '7Gzf[z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gzf[z'
+
+[[case]]
+name = '9Gzf[z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gzf[z'
+
+[[case]]
+name = '10Gzf[z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gzf[z'
+
+[[case]]
+name = '1Gzf]z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gzf]z'
+
+[[case]]
+name = '2Gzf]z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gzf]z'
+
+[[case]]
+name = '4Gzf]z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzf]z'
+
+[[case]]
+name = '6Gzf]z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gzf]z'
+
+[[case]]
+name = '7Gzf]z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gzf]z'
+
+[[case]]
+name = '9Gzf]z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gzf]z'
+
+[[case]]
+name = '10Gzf]z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gzf]z'
+
+[[case]]
+name = '1Gzf2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gzf2zj'
+
+[[case]]
+name = '2Gzf2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gzf2zj'
+
+[[case]]
+name = '4Gzf2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzf2zj'
+
+[[case]]
+name = '6Gzf2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gzf2zj'
+
+[[case]]
+name = '7Gzf2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gzf2zj'
+
+[[case]]
+name = '9Gzf2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gzf2zj'
+
+[[case]]
+name = '10Gzf2zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gzf2zj'
+
+[[case]]
+name = '1Gzf2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gzf2zk'
+
+[[case]]
+name = '2Gzf2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gzf2zk'
+
+[[case]]
+name = '4Gzf2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzf2zk'
+
+[[case]]
+name = '6Gzf2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gzf2zk'
+
+[[case]]
+name = '7Gzf2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gzf2zk'
+
+[[case]]
+name = '9Gzf2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gzf2zk'
+
+[[case]]
+name = '10Gzf2zk'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gzf2zk'
+
+[[case]]
+name = '1Gzf2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gzf2[z'
+
+[[case]]
+name = '2Gzf2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gzf2[z'
+
+[[case]]
+name = '4Gzf2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzf2[z'
+
+[[case]]
+name = '6Gzf2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gzf2[z'
+
+[[case]]
+name = '7Gzf2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gzf2[z'
+
+[[case]]
+name = '9Gzf2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gzf2[z'
+
+[[case]]
+name = '10Gzf2[z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gzf2[z'
+
+[[case]]
+name = '1Gzf2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gzf2]z'
+
+[[case]]
+name = '2Gzf2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gzf2]z'
+
+[[case]]
+name = '4Gzf2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzf2]z'
+
+[[case]]
+name = '6Gzf2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gzf2]z'
+
+[[case]]
+name = '7Gzf2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gzf2]z'
+
+[[case]]
+name = '9Gzf2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gzf2]z'
+
+[[case]]
+name = '10Gzf2]z'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gzf2]z'
+
+[[case]]
+name = '1Gzf3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>1Gzf3zj'
+
+[[case]]
+name = '2Gzf3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gzf3zj'
+
+[[case]]
+name = '4Gzf3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzf3zj'
+
+[[case]]
+name = '6Gzf3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gzf3zj'
+
+[[case]]
+name = '7Gzf3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>7Gzf3zj'
+
+[[case]]
+name = '9Gzf3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gzf3zj'
+
+[[case]]
+name = '10Gzf3zj'
+keys = ':3,5fold<CR>:7,8fold<CR>10Gzf3zj'
+
+[[case]]
+name = '1Gdzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gdzj'
+
+[[case]]
+name = '2Gdzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gdzj'
+
+[[case]]
+name = '4Gdzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gdzj'
+
+[[case]]
+name = '6Gdzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gdzj'
+
+[[case]]
+name = '7Gdzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gdzj'
+
+[[case]]
+name = '9Gdzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gdzj'
+
+[[case]]
+name = '10Gdzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gdzj'
+
+[[case]]
+name = '1Gdzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gdzk'
+
+[[case]]
+name = '2Gdzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gdzk'
+
+[[case]]
+name = '4Gdzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gdzk'
+
+[[case]]
+name = '6Gdzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gdzk'
+
+[[case]]
+name = '7Gdzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gdzk'
+
+[[case]]
+name = '9Gdzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gdzk'
+
+[[case]]
+name = '10Gdzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gdzk'
+
+[[case]]
+name = '1Gd[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gd[z'
+
+[[case]]
+name = '2Gd[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gd[z'
+
+[[case]]
+name = '4Gd[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gd[z'
+
+[[case]]
+name = '6Gd[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gd[z'
+
+[[case]]
+name = '7Gd[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gd[z'
+
+[[case]]
+name = '9Gd[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gd[z'
+
+[[case]]
+name = '10Gd[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gd[z'
+
+[[case]]
+name = '1Gd]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gd]z'
+
+[[case]]
+name = '2Gd]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gd]z'
+
+[[case]]
+name = '4Gd]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gd]z'
+
+[[case]]
+name = '6Gd]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gd]z'
+
+[[case]]
+name = '7Gd]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gd]z'
+
+[[case]]
+name = '9Gd]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gd]z'
+
+[[case]]
+name = '10Gd]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gd]z'
+
+[[case]]
+name = '1Gd2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gd2zj'
+
+[[case]]
+name = '2Gd2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gd2zj'
+
+[[case]]
+name = '4Gd2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gd2zj'
+
+[[case]]
+name = '6Gd2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gd2zj'
+
+[[case]]
+name = '7Gd2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gd2zj'
+
+[[case]]
+name = '9Gd2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gd2zj'
+
+[[case]]
+name = '10Gd2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gd2zj'
+
+[[case]]
+name = '1Gd2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gd2zk'
+
+[[case]]
+name = '2Gd2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gd2zk'
+
+[[case]]
+name = '4Gd2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gd2zk'
+
+[[case]]
+name = '6Gd2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gd2zk'
+
+[[case]]
+name = '7Gd2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gd2zk'
+
+[[case]]
+name = '9Gd2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gd2zk'
+
+[[case]]
+name = '10Gd2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gd2zk'
+
+[[case]]
+name = '1Gd2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gd2[z'
+
+[[case]]
+name = '2Gd2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gd2[z'
+
+[[case]]
+name = '4Gd2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gd2[z'
+
+[[case]]
+name = '6Gd2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gd2[z'
+
+[[case]]
+name = '7Gd2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gd2[z'
+
+[[case]]
+name = '9Gd2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gd2[z'
+
+[[case]]
+name = '10Gd2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gd2[z'
+
+[[case]]
+name = '1Gd2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gd2]z'
+
+[[case]]
+name = '2Gd2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gd2]z'
+
+[[case]]
+name = '4Gd2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gd2]z'
+
+[[case]]
+name = '6Gd2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gd2]z'
+
+[[case]]
+name = '7Gd2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gd2]z'
+
+[[case]]
+name = '9Gd2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gd2]z'
+
+[[case]]
+name = '10Gd2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gd2]z'
+
+[[case]]
+name = '1Gd3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gd3zj'
+
+[[case]]
+name = '2Gd3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gd3zj'
+
+[[case]]
+name = '4Gd3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gd3zj'
+
+[[case]]
+name = '6Gd3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gd3zj'
+
+[[case]]
+name = '7Gd3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gd3zj'
+
+[[case]]
+name = '9Gd3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gd3zj'
+
+[[case]]
+name = '10Gd3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gd3zj'
+
+[[case]]
+name = '1Gyzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gyzj'
+
+[[case]]
+name = '2Gyzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gyzj'
+
+[[case]]
+name = '4Gyzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gyzj'
+
+[[case]]
+name = '6Gyzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gyzj'
+
+[[case]]
+name = '7Gyzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gyzj'
+
+[[case]]
+name = '9Gyzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gyzj'
+
+[[case]]
+name = '10Gyzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gyzj'
+
+[[case]]
+name = '1Gyzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gyzk'
+
+[[case]]
+name = '2Gyzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gyzk'
+
+[[case]]
+name = '4Gyzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gyzk'
+
+[[case]]
+name = '6Gyzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gyzk'
+
+[[case]]
+name = '7Gyzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gyzk'
+
+[[case]]
+name = '9Gyzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gyzk'
+
+[[case]]
+name = '10Gyzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gyzk'
+
+[[case]]
+name = '1Gy[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gy[z'
+
+[[case]]
+name = '2Gy[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gy[z'
+
+[[case]]
+name = '4Gy[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gy[z'
+
+[[case]]
+name = '6Gy[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gy[z'
+
+[[case]]
+name = '7Gy[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gy[z'
+
+[[case]]
+name = '9Gy[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gy[z'
+
+[[case]]
+name = '10Gy[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gy[z'
+
+[[case]]
+name = '1Gy]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gy]z'
+
+[[case]]
+name = '2Gy]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gy]z'
+
+[[case]]
+name = '4Gy]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gy]z'
+
+[[case]]
+name = '6Gy]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gy]z'
+
+[[case]]
+name = '7Gy]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gy]z'
+
+[[case]]
+name = '9Gy]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gy]z'
+
+[[case]]
+name = '10Gy]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gy]z'
+
+[[case]]
+name = '1Gy2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gy2zj'
+
+[[case]]
+name = '2Gy2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gy2zj'
+
+[[case]]
+name = '4Gy2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gy2zj'
+
+[[case]]
+name = '6Gy2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gy2zj'
+
+[[case]]
+name = '7Gy2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gy2zj'
+
+[[case]]
+name = '9Gy2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gy2zj'
+
+[[case]]
+name = '10Gy2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gy2zj'
+
+[[case]]
+name = '1Gy2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gy2zk'
+
+[[case]]
+name = '2Gy2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gy2zk'
+
+[[case]]
+name = '4Gy2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gy2zk'
+
+[[case]]
+name = '6Gy2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gy2zk'
+
+[[case]]
+name = '7Gy2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gy2zk'
+
+[[case]]
+name = '9Gy2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gy2zk'
+
+[[case]]
+name = '10Gy2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gy2zk'
+
+[[case]]
+name = '1Gy2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gy2[z'
+
+[[case]]
+name = '2Gy2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gy2[z'
+
+[[case]]
+name = '4Gy2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gy2[z'
+
+[[case]]
+name = '6Gy2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gy2[z'
+
+[[case]]
+name = '7Gy2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gy2[z'
+
+[[case]]
+name = '9Gy2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gy2[z'
+
+[[case]]
+name = '10Gy2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gy2[z'
+
+[[case]]
+name = '1Gy2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gy2]z'
+
+[[case]]
+name = '2Gy2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gy2]z'
+
+[[case]]
+name = '4Gy2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gy2]z'
+
+[[case]]
+name = '6Gy2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gy2]z'
+
+[[case]]
+name = '7Gy2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gy2]z'
+
+[[case]]
+name = '9Gy2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gy2]z'
+
+[[case]]
+name = '10Gy2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gy2]z'
+
+[[case]]
+name = '1Gy3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gy3zj'
+
+[[case]]
+name = '2Gy3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gy3zj'
+
+[[case]]
+name = '4Gy3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gy3zj'
+
+[[case]]
+name = '6Gy3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gy3zj'
+
+[[case]]
+name = '7Gy3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gy3zj'
+
+[[case]]
+name = '9Gy3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gy3zj'
+
+[[case]]
+name = '10Gy3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gy3zj'
+
+[[case]]
+name = '1GgUzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1GgUzj'
+
+[[case]]
+name = '2GgUzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2GgUzj'
+
+[[case]]
+name = '4GgUzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4GgUzj'
+
+[[case]]
+name = '6GgUzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6GgUzj'
+
+[[case]]
+name = '7GgUzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7GgUzj'
+
+[[case]]
+name = '9GgUzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9GgUzj'
+
+[[case]]
+name = '10GgUzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10GgUzj'
+
+[[case]]
+name = '1GgUzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1GgUzk'
+
+[[case]]
+name = '2GgUzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2GgUzk'
+
+[[case]]
+name = '4GgUzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4GgUzk'
+
+[[case]]
+name = '6GgUzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6GgUzk'
+
+[[case]]
+name = '7GgUzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7GgUzk'
+
+[[case]]
+name = '9GgUzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9GgUzk'
+
+[[case]]
+name = '10GgUzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10GgUzk'
+
+[[case]]
+name = '1GgU[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1GgU[z'
+
+[[case]]
+name = '2GgU[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2GgU[z'
+
+[[case]]
+name = '4GgU[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4GgU[z'
+
+[[case]]
+name = '6GgU[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6GgU[z'
+
+[[case]]
+name = '7GgU[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7GgU[z'
+
+[[case]]
+name = '9GgU[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9GgU[z'
+
+[[case]]
+name = '10GgU[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10GgU[z'
+
+[[case]]
+name = '1GgU]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1GgU]z'
+
+[[case]]
+name = '2GgU]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2GgU]z'
+
+[[case]]
+name = '4GgU]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4GgU]z'
+
+[[case]]
+name = '6GgU]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6GgU]z'
+
+[[case]]
+name = '7GgU]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7GgU]z'
+
+[[case]]
+name = '9GgU]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9GgU]z'
+
+[[case]]
+name = '10GgU]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10GgU]z'
+
+[[case]]
+name = '1GgU2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1GgU2zj'
+
+[[case]]
+name = '2GgU2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2GgU2zj'
+
+[[case]]
+name = '4GgU2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4GgU2zj'
+
+[[case]]
+name = '6GgU2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6GgU2zj'
+
+[[case]]
+name = '7GgU2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7GgU2zj'
+
+[[case]]
+name = '9GgU2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9GgU2zj'
+
+[[case]]
+name = '10GgU2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10GgU2zj'
+
+[[case]]
+name = '1GgU2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1GgU2zk'
+
+[[case]]
+name = '2GgU2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2GgU2zk'
+
+[[case]]
+name = '4GgU2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4GgU2zk'
+
+[[case]]
+name = '6GgU2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6GgU2zk'
+
+[[case]]
+name = '7GgU2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7GgU2zk'
+
+[[case]]
+name = '9GgU2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9GgU2zk'
+
+[[case]]
+name = '10GgU2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10GgU2zk'
+
+[[case]]
+name = '1GgU2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1GgU2[z'
+
+[[case]]
+name = '2GgU2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2GgU2[z'
+
+[[case]]
+name = '4GgU2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4GgU2[z'
+
+[[case]]
+name = '6GgU2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6GgU2[z'
+
+[[case]]
+name = '7GgU2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7GgU2[z'
+
+[[case]]
+name = '9GgU2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9GgU2[z'
+
+[[case]]
+name = '10GgU2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10GgU2[z'
+
+[[case]]
+name = '1GgU2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1GgU2]z'
+
+[[case]]
+name = '2GgU2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2GgU2]z'
+
+[[case]]
+name = '4GgU2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4GgU2]z'
+
+[[case]]
+name = '6GgU2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6GgU2]z'
+
+[[case]]
+name = '7GgU2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7GgU2]z'
+
+[[case]]
+name = '9GgU2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9GgU2]z'
+
+[[case]]
+name = '10GgU2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10GgU2]z'
+
+[[case]]
+name = '1GgU3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1GgU3zj'
+
+[[case]]
+name = '2GgU3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2GgU3zj'
+
+[[case]]
+name = '4GgU3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4GgU3zj'
+
+[[case]]
+name = '6GgU3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6GgU3zj'
+
+[[case]]
+name = '7GgU3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7GgU3zj'
+
+[[case]]
+name = '9GgU3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9GgU3zj'
+
+[[case]]
+name = '10GgU3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10GgU3zj'
+
+[[case]]
+name = '1G>zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1G>zj'
+
+[[case]]
+name = '2G>zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2G>zj'
+
+[[case]]
+name = '4G>zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4G>zj'
+
+[[case]]
+name = '6G>zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6G>zj'
+
+[[case]]
+name = '7G>zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7G>zj'
+
+[[case]]
+name = '9G>zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9G>zj'
+
+[[case]]
+name = '10G>zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10G>zj'
+
+[[case]]
+name = '1G>zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1G>zk'
+
+[[case]]
+name = '2G>zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2G>zk'
+
+[[case]]
+name = '4G>zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4G>zk'
+
+[[case]]
+name = '6G>zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6G>zk'
+
+[[case]]
+name = '7G>zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7G>zk'
+
+[[case]]
+name = '9G>zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9G>zk'
+
+[[case]]
+name = '10G>zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10G>zk'
+
+[[case]]
+name = '1G>[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1G>[z'
+
+[[case]]
+name = '2G>[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2G>[z'
+
+[[case]]
+name = '4G>[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4G>[z'
+
+[[case]]
+name = '6G>[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6G>[z'
+
+[[case]]
+name = '7G>[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7G>[z'
+
+[[case]]
+name = '9G>[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9G>[z'
+
+[[case]]
+name = '10G>[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10G>[z'
+
+[[case]]
+name = '1G>]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1G>]z'
+
+[[case]]
+name = '2G>]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2G>]z'
+
+[[case]]
+name = '4G>]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4G>]z'
+
+[[case]]
+name = '6G>]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6G>]z'
+
+[[case]]
+name = '7G>]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7G>]z'
+
+[[case]]
+name = '9G>]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9G>]z'
+
+[[case]]
+name = '10G>]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10G>]z'
+
+[[case]]
+name = '1G>2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1G>2zj'
+
+[[case]]
+name = '2G>2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2G>2zj'
+
+[[case]]
+name = '4G>2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4G>2zj'
+
+[[case]]
+name = '6G>2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6G>2zj'
+
+[[case]]
+name = '7G>2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7G>2zj'
+
+[[case]]
+name = '9G>2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9G>2zj'
+
+[[case]]
+name = '10G>2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10G>2zj'
+
+[[case]]
+name = '1G>2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1G>2zk'
+
+[[case]]
+name = '2G>2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2G>2zk'
+
+[[case]]
+name = '4G>2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4G>2zk'
+
+[[case]]
+name = '6G>2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6G>2zk'
+
+[[case]]
+name = '7G>2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7G>2zk'
+
+[[case]]
+name = '9G>2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9G>2zk'
+
+[[case]]
+name = '10G>2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10G>2zk'
+
+[[case]]
+name = '1G>2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1G>2[z'
+
+[[case]]
+name = '2G>2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2G>2[z'
+
+[[case]]
+name = '4G>2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4G>2[z'
+
+[[case]]
+name = '6G>2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6G>2[z'
+
+[[case]]
+name = '7G>2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7G>2[z'
+
+[[case]]
+name = '9G>2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9G>2[z'
+
+[[case]]
+name = '10G>2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10G>2[z'
+
+[[case]]
+name = '1G>2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1G>2]z'
+
+[[case]]
+name = '2G>2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2G>2]z'
+
+[[case]]
+name = '4G>2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4G>2]z'
+
+[[case]]
+name = '6G>2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6G>2]z'
+
+[[case]]
+name = '7G>2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7G>2]z'
+
+[[case]]
+name = '9G>2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9G>2]z'
+
+[[case]]
+name = '10G>2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10G>2]z'
+
+[[case]]
+name = '1G>3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1G>3zj'
+
+[[case]]
+name = '2G>3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2G>3zj'
+
+[[case]]
+name = '4G>3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4G>3zj'
+
+[[case]]
+name = '6G>3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6G>3zj'
+
+[[case]]
+name = '7G>3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7G>3zj'
+
+[[case]]
+name = '9G>3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9G>3zj'
+
+[[case]]
+name = '10G>3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10G>3zj'
+
+[[case]]
+name = '1GczjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1GczjX<Esc>'
+
+[[case]]
+name = '2GczjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2GczjX<Esc>'
+
+[[case]]
+name = '4GczjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4GczjX<Esc>'
+
+[[case]]
+name = '6GczjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6GczjX<Esc>'
+
+[[case]]
+name = '7GczjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7GczjX<Esc>'
+
+[[case]]
+name = '9GczjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9GczjX<Esc>'
+
+[[case]]
+name = '10GczjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10GczjX<Esc>'
+
+[[case]]
+name = '1GczkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1GczkX<Esc>'
+
+[[case]]
+name = '2GczkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2GczkX<Esc>'
+
+[[case]]
+name = '4GczkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4GczkX<Esc>'
+
+[[case]]
+name = '6GczkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6GczkX<Esc>'
+
+[[case]]
+name = '7GczkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7GczkX<Esc>'
+
+[[case]]
+name = '9GczkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9GczkX<Esc>'
+
+[[case]]
+name = '10GczkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10GczkX<Esc>'
+
+[[case]]
+name = '1Gc[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gc[zX<Esc>'
+
+[[case]]
+name = '2Gc[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gc[zX<Esc>'
+
+[[case]]
+name = '4Gc[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gc[zX<Esc>'
+
+[[case]]
+name = '6Gc[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gc[zX<Esc>'
+
+[[case]]
+name = '7Gc[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gc[zX<Esc>'
+
+[[case]]
+name = '9Gc[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gc[zX<Esc>'
+
+[[case]]
+name = '10Gc[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gc[zX<Esc>'
+
+[[case]]
+name = '1Gc]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gc]zX<Esc>'
+
+[[case]]
+name = '2Gc]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gc]zX<Esc>'
+
+[[case]]
+name = '4Gc]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gc]zX<Esc>'
+
+[[case]]
+name = '6Gc]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gc]zX<Esc>'
+
+[[case]]
+name = '7Gc]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gc]zX<Esc>'
+
+[[case]]
+name = '9Gc]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gc]zX<Esc>'
+
+[[case]]
+name = '10Gc]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gc]zX<Esc>'
+
+[[case]]
+name = '1Gc2zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gc2zjX<Esc>'
+
+[[case]]
+name = '2Gc2zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gc2zjX<Esc>'
+
+[[case]]
+name = '4Gc2zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gc2zjX<Esc>'
+
+[[case]]
+name = '6Gc2zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gc2zjX<Esc>'
+
+[[case]]
+name = '7Gc2zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gc2zjX<Esc>'
+
+[[case]]
+name = '9Gc2zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gc2zjX<Esc>'
+
+[[case]]
+name = '10Gc2zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gc2zjX<Esc>'
+
+[[case]]
+name = '1Gc2zkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gc2zkX<Esc>'
+
+[[case]]
+name = '2Gc2zkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gc2zkX<Esc>'
+
+[[case]]
+name = '4Gc2zkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gc2zkX<Esc>'
+
+[[case]]
+name = '6Gc2zkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gc2zkX<Esc>'
+
+[[case]]
+name = '7Gc2zkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gc2zkX<Esc>'
+
+[[case]]
+name = '9Gc2zkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gc2zkX<Esc>'
+
+[[case]]
+name = '10Gc2zkX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gc2zkX<Esc>'
+
+[[case]]
+name = '1Gc2[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gc2[zX<Esc>'
+
+[[case]]
+name = '2Gc2[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gc2[zX<Esc>'
+
+[[case]]
+name = '4Gc2[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gc2[zX<Esc>'
+
+[[case]]
+name = '6Gc2[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gc2[zX<Esc>'
+
+[[case]]
+name = '7Gc2[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gc2[zX<Esc>'
+
+[[case]]
+name = '9Gc2[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gc2[zX<Esc>'
+
+[[case]]
+name = '10Gc2[zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gc2[zX<Esc>'
+
+[[case]]
+name = '1Gc2]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gc2]zX<Esc>'
+
+[[case]]
+name = '2Gc2]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gc2]zX<Esc>'
+
+[[case]]
+name = '4Gc2]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gc2]zX<Esc>'
+
+[[case]]
+name = '6Gc2]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gc2]zX<Esc>'
+
+[[case]]
+name = '7Gc2]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gc2]zX<Esc>'
+
+[[case]]
+name = '9Gc2]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gc2]zX<Esc>'
+
+[[case]]
+name = '10Gc2]zX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gc2]zX<Esc>'
+
+[[case]]
+name = '1Gc3zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gc3zjX<Esc>'
+
+[[case]]
+name = '2Gc3zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gc3zjX<Esc>'
+
+[[case]]
+name = '4Gc3zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gc3zjX<Esc>'
+
+[[case]]
+name = '6Gc3zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gc3zjX<Esc>'
+
+[[case]]
+name = '7Gc3zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gc3zjX<Esc>'
+
+[[case]]
+name = '9Gc3zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gc3zjX<Esc>'
+
+[[case]]
+name = '10Gc3zjX<Esc> nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gc3zjX<Esc>'
+
+[[case]]
+name = '1Gg~zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gg~zj'
+
+[[case]]
+name = '2Gg~zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gg~zj'
+
+[[case]]
+name = '4Gg~zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gg~zj'
+
+[[case]]
+name = '6Gg~zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gg~zj'
+
+[[case]]
+name = '7Gg~zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gg~zj'
+
+[[case]]
+name = '9Gg~zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gg~zj'
+
+[[case]]
+name = '10Gg~zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gg~zj'
+
+[[case]]
+name = '1Gg~zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gg~zk'
+
+[[case]]
+name = '2Gg~zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gg~zk'
+
+[[case]]
+name = '4Gg~zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gg~zk'
+
+[[case]]
+name = '6Gg~zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gg~zk'
+
+[[case]]
+name = '7Gg~zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gg~zk'
+
+[[case]]
+name = '9Gg~zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gg~zk'
+
+[[case]]
+name = '10Gg~zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gg~zk'
+
+[[case]]
+name = '1Gg~[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gg~[z'
+
+[[case]]
+name = '2Gg~[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gg~[z'
+
+[[case]]
+name = '4Gg~[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gg~[z'
+
+[[case]]
+name = '6Gg~[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gg~[z'
+
+[[case]]
+name = '7Gg~[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gg~[z'
+
+[[case]]
+name = '9Gg~[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gg~[z'
+
+[[case]]
+name = '10Gg~[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gg~[z'
+
+[[case]]
+name = '1Gg~]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gg~]z'
+
+[[case]]
+name = '2Gg~]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gg~]z'
+
+[[case]]
+name = '4Gg~]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gg~]z'
+
+[[case]]
+name = '6Gg~]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gg~]z'
+
+[[case]]
+name = '7Gg~]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gg~]z'
+
+[[case]]
+name = '9Gg~]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gg~]z'
+
+[[case]]
+name = '10Gg~]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gg~]z'
+
+[[case]]
+name = '1Gg~2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gg~2zj'
+
+[[case]]
+name = '2Gg~2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gg~2zj'
+
+[[case]]
+name = '4Gg~2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gg~2zj'
+
+[[case]]
+name = '6Gg~2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gg~2zj'
+
+[[case]]
+name = '7Gg~2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gg~2zj'
+
+[[case]]
+name = '9Gg~2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gg~2zj'
+
+[[case]]
+name = '10Gg~2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gg~2zj'
+
+[[case]]
+name = '1Gg~2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gg~2zk'
+
+[[case]]
+name = '2Gg~2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gg~2zk'
+
+[[case]]
+name = '4Gg~2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gg~2zk'
+
+[[case]]
+name = '6Gg~2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gg~2zk'
+
+[[case]]
+name = '7Gg~2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gg~2zk'
+
+[[case]]
+name = '9Gg~2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gg~2zk'
+
+[[case]]
+name = '10Gg~2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gg~2zk'
+
+[[case]]
+name = '1Gg~2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gg~2[z'
+
+[[case]]
+name = '2Gg~2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gg~2[z'
+
+[[case]]
+name = '4Gg~2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gg~2[z'
+
+[[case]]
+name = '6Gg~2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gg~2[z'
+
+[[case]]
+name = '7Gg~2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gg~2[z'
+
+[[case]]
+name = '9Gg~2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gg~2[z'
+
+[[case]]
+name = '10Gg~2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gg~2[z'
+
+[[case]]
+name = '1Gg~2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gg~2]z'
+
+[[case]]
+name = '2Gg~2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gg~2]z'
+
+[[case]]
+name = '4Gg~2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gg~2]z'
+
+[[case]]
+name = '6Gg~2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gg~2]z'
+
+[[case]]
+name = '7Gg~2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gg~2]z'
+
+[[case]]
+name = '9Gg~2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gg~2]z'
+
+[[case]]
+name = '10Gg~2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gg~2]z'
+
+[[case]]
+name = '1Gg~3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gg~3zj'
+
+[[case]]
+name = '2Gg~3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gg~3zj'
+
+[[case]]
+name = '4Gg~3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gg~3zj'
+
+[[case]]
+name = '6Gg~3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gg~3zj'
+
+[[case]]
+name = '7Gg~3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gg~3zj'
+
+[[case]]
+name = '9Gg~3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gg~3zj'
+
+[[case]]
+name = '10Gg~3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gg~3zj'
+
+[[case]]
+name = '1Gzfzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gzfzj'
+
+[[case]]
+name = '2Gzfzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gzfzj'
+
+[[case]]
+name = '4Gzfzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gzfzj'
+
+[[case]]
+name = '6Gzfzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gzfzj'
+
+[[case]]
+name = '7Gzfzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gzfzj'
+
+[[case]]
+name = '9Gzfzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gzfzj'
+
+[[case]]
+name = '10Gzfzj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gzfzj'
+
+[[case]]
+name = '1Gzfzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gzfzk'
+
+[[case]]
+name = '2Gzfzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gzfzk'
+
+[[case]]
+name = '4Gzfzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gzfzk'
+
+[[case]]
+name = '6Gzfzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gzfzk'
+
+[[case]]
+name = '7Gzfzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gzfzk'
+
+[[case]]
+name = '9Gzfzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gzfzk'
+
+[[case]]
+name = '10Gzfzk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gzfzk'
+
+[[case]]
+name = '1Gzf[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gzf[z'
+
+[[case]]
+name = '2Gzf[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gzf[z'
+
+[[case]]
+name = '4Gzf[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gzf[z'
+
+[[case]]
+name = '6Gzf[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gzf[z'
+
+[[case]]
+name = '7Gzf[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gzf[z'
+
+[[case]]
+name = '9Gzf[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gzf[z'
+
+[[case]]
+name = '10Gzf[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gzf[z'
+
+[[case]]
+name = '1Gzf]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gzf]z'
+
+[[case]]
+name = '2Gzf]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gzf]z'
+
+[[case]]
+name = '4Gzf]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gzf]z'
+
+[[case]]
+name = '6Gzf]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gzf]z'
+
+[[case]]
+name = '7Gzf]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gzf]z'
+
+[[case]]
+name = '9Gzf]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gzf]z'
+
+[[case]]
+name = '10Gzf]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gzf]z'
+
+[[case]]
+name = '1Gzf2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gzf2zj'
+
+[[case]]
+name = '2Gzf2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gzf2zj'
+
+[[case]]
+name = '4Gzf2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gzf2zj'
+
+[[case]]
+name = '6Gzf2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gzf2zj'
+
+[[case]]
+name = '7Gzf2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gzf2zj'
+
+[[case]]
+name = '9Gzf2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gzf2zj'
+
+[[case]]
+name = '10Gzf2zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gzf2zj'
+
+[[case]]
+name = '1Gzf2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gzf2zk'
+
+[[case]]
+name = '2Gzf2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gzf2zk'
+
+[[case]]
+name = '4Gzf2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gzf2zk'
+
+[[case]]
+name = '6Gzf2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gzf2zk'
+
+[[case]]
+name = '7Gzf2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gzf2zk'
+
+[[case]]
+name = '9Gzf2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gzf2zk'
+
+[[case]]
+name = '10Gzf2zk nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gzf2zk'
+
+[[case]]
+name = '1Gzf2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gzf2[z'
+
+[[case]]
+name = '2Gzf2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gzf2[z'
+
+[[case]]
+name = '4Gzf2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gzf2[z'
+
+[[case]]
+name = '6Gzf2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gzf2[z'
+
+[[case]]
+name = '7Gzf2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gzf2[z'
+
+[[case]]
+name = '9Gzf2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gzf2[z'
+
+[[case]]
+name = '10Gzf2[z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gzf2[z'
+
+[[case]]
+name = '1Gzf2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gzf2]z'
+
+[[case]]
+name = '2Gzf2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gzf2]z'
+
+[[case]]
+name = '4Gzf2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gzf2]z'
+
+[[case]]
+name = '6Gzf2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gzf2]z'
+
+[[case]]
+name = '7Gzf2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gzf2]z'
+
+[[case]]
+name = '9Gzf2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gzf2]z'
+
+[[case]]
+name = '10Gzf2]z nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gzf2]z'
+
+[[case]]
+name = '1Gzf3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo1Gzf3zj'
+
+[[case]]
+name = '2Gzf3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo2Gzf3zj'
+
+[[case]]
+name = '4Gzf3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo4Gzf3zj'
+
+[[case]]
+name = '6Gzf3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo6Gzf3zj'
+
+[[case]]
+name = '7Gzf3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo7Gzf3zj'
+
+[[case]]
+name = '9Gzf3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo9Gzf3zj'
+
+[[case]]
+name = '10Gzf3zj nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo10Gzf3zj'
+
+[[case]]
+name = '1Gdzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gdzj'
+
+[[case]]
+name = '2Gdzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gdzj'
+
+[[case]]
+name = '4Gdzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gdzj'
+
+[[case]]
+name = '6Gdzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gdzj'
+
+[[case]]
+name = '7Gdzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gdzj'
+
+[[case]]
+name = '9Gdzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gdzj'
+
+[[case]]
+name = '10Gdzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gdzj'
+
+[[case]]
+name = '1Gdzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gdzk'
+
+[[case]]
+name = '2Gdzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gdzk'
+
+[[case]]
+name = '4Gdzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gdzk'
+
+[[case]]
+name = '6Gdzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gdzk'
+
+[[case]]
+name = '7Gdzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gdzk'
+
+[[case]]
+name = '9Gdzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gdzk'
+
+[[case]]
+name = '10Gdzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gdzk'
+
+[[case]]
+name = '1Gd[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gd[z'
+
+[[case]]
+name = '2Gd[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gd[z'
+
+[[case]]
+name = '4Gd[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gd[z'
+
+[[case]]
+name = '6Gd[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gd[z'
+
+[[case]]
+name = '7Gd[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gd[z'
+
+[[case]]
+name = '9Gd[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gd[z'
+
+[[case]]
+name = '10Gd[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gd[z'
+
+[[case]]
+name = '1Gd]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gd]z'
+
+[[case]]
+name = '2Gd]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gd]z'
+
+[[case]]
+name = '4Gd]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gd]z'
+
+[[case]]
+name = '6Gd]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gd]z'
+
+[[case]]
+name = '7Gd]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gd]z'
+
+[[case]]
+name = '9Gd]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gd]z'
+
+[[case]]
+name = '10Gd]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gd]z'
+
+[[case]]
+name = '1Gd2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gd2zj'
+
+[[case]]
+name = '2Gd2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gd2zj'
+
+[[case]]
+name = '4Gd2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gd2zj'
+
+[[case]]
+name = '6Gd2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gd2zj'
+
+[[case]]
+name = '7Gd2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gd2zj'
+
+[[case]]
+name = '9Gd2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gd2zj'
+
+[[case]]
+name = '10Gd2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gd2zj'
+
+[[case]]
+name = '1Gd2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gd2zk'
+
+[[case]]
+name = '2Gd2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gd2zk'
+
+[[case]]
+name = '4Gd2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gd2zk'
+
+[[case]]
+name = '6Gd2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gd2zk'
+
+[[case]]
+name = '7Gd2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gd2zk'
+
+[[case]]
+name = '9Gd2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gd2zk'
+
+[[case]]
+name = '10Gd2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gd2zk'
+
+[[case]]
+name = '1Gd2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gd2[z'
+
+[[case]]
+name = '2Gd2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gd2[z'
+
+[[case]]
+name = '4Gd2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gd2[z'
+
+[[case]]
+name = '6Gd2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gd2[z'
+
+[[case]]
+name = '7Gd2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gd2[z'
+
+[[case]]
+name = '9Gd2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gd2[z'
+
+[[case]]
+name = '10Gd2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gd2[z'
+
+[[case]]
+name = '1Gd2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gd2]z'
+
+[[case]]
+name = '2Gd2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gd2]z'
+
+[[case]]
+name = '4Gd2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gd2]z'
+
+[[case]]
+name = '6Gd2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gd2]z'
+
+[[case]]
+name = '7Gd2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gd2]z'
+
+[[case]]
+name = '9Gd2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gd2]z'
+
+[[case]]
+name = '10Gd2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gd2]z'
+
+[[case]]
+name = '1Gd3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gd3zj'
+
+[[case]]
+name = '2Gd3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gd3zj'
+
+[[case]]
+name = '4Gd3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gd3zj'
+
+[[case]]
+name = '6Gd3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gd3zj'
+
+[[case]]
+name = '7Gd3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gd3zj'
+
+[[case]]
+name = '9Gd3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gd3zj'
+
+[[case]]
+name = '10Gd3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gd3zj'
+
+[[case]]
+name = '1Gyzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gyzj'
+
+[[case]]
+name = '2Gyzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gyzj'
+
+[[case]]
+name = '4Gyzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gyzj'
+
+[[case]]
+name = '6Gyzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gyzj'
+
+[[case]]
+name = '7Gyzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gyzj'
+
+[[case]]
+name = '9Gyzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gyzj'
+
+[[case]]
+name = '10Gyzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gyzj'
+
+[[case]]
+name = '1Gyzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gyzk'
+
+[[case]]
+name = '2Gyzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gyzk'
+
+[[case]]
+name = '4Gyzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gyzk'
+
+[[case]]
+name = '6Gyzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gyzk'
+
+[[case]]
+name = '7Gyzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gyzk'
+
+[[case]]
+name = '9Gyzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gyzk'
+
+[[case]]
+name = '10Gyzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gyzk'
+
+[[case]]
+name = '1Gy[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gy[z'
+
+[[case]]
+name = '2Gy[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gy[z'
+
+[[case]]
+name = '4Gy[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gy[z'
+
+[[case]]
+name = '6Gy[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gy[z'
+
+[[case]]
+name = '7Gy[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gy[z'
+
+[[case]]
+name = '9Gy[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gy[z'
+
+[[case]]
+name = '10Gy[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gy[z'
+
+[[case]]
+name = '1Gy]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gy]z'
+
+[[case]]
+name = '2Gy]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gy]z'
+
+[[case]]
+name = '4Gy]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gy]z'
+
+[[case]]
+name = '6Gy]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gy]z'
+
+[[case]]
+name = '7Gy]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gy]z'
+
+[[case]]
+name = '9Gy]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gy]z'
+
+[[case]]
+name = '10Gy]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gy]z'
+
+[[case]]
+name = '1Gy2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gy2zj'
+
+[[case]]
+name = '2Gy2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gy2zj'
+
+[[case]]
+name = '4Gy2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gy2zj'
+
+[[case]]
+name = '6Gy2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gy2zj'
+
+[[case]]
+name = '7Gy2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gy2zj'
+
+[[case]]
+name = '9Gy2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gy2zj'
+
+[[case]]
+name = '10Gy2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gy2zj'
+
+[[case]]
+name = '1Gy2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gy2zk'
+
+[[case]]
+name = '2Gy2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gy2zk'
+
+[[case]]
+name = '4Gy2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gy2zk'
+
+[[case]]
+name = '6Gy2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gy2zk'
+
+[[case]]
+name = '7Gy2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gy2zk'
+
+[[case]]
+name = '9Gy2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gy2zk'
+
+[[case]]
+name = '10Gy2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gy2zk'
+
+[[case]]
+name = '1Gy2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gy2[z'
+
+[[case]]
+name = '2Gy2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gy2[z'
+
+[[case]]
+name = '4Gy2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gy2[z'
+
+[[case]]
+name = '6Gy2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gy2[z'
+
+[[case]]
+name = '7Gy2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gy2[z'
+
+[[case]]
+name = '9Gy2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gy2[z'
+
+[[case]]
+name = '10Gy2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gy2[z'
+
+[[case]]
+name = '1Gy2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gy2]z'
+
+[[case]]
+name = '2Gy2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gy2]z'
+
+[[case]]
+name = '4Gy2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gy2]z'
+
+[[case]]
+name = '6Gy2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gy2]z'
+
+[[case]]
+name = '7Gy2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gy2]z'
+
+[[case]]
+name = '9Gy2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gy2]z'
+
+[[case]]
+name = '10Gy2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gy2]z'
+
+[[case]]
+name = '1Gy3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gy3zj'
+
+[[case]]
+name = '2Gy3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gy3zj'
+
+[[case]]
+name = '4Gy3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gy3zj'
+
+[[case]]
+name = '6Gy3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gy3zj'
+
+[[case]]
+name = '7Gy3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gy3zj'
+
+[[case]]
+name = '9Gy3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gy3zj'
+
+[[case]]
+name = '10Gy3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gy3zj'
+
+[[case]]
+name = '1GgUzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1GgUzj'
+
+[[case]]
+name = '2GgUzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2GgUzj'
+
+[[case]]
+name = '4GgUzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4GgUzj'
+
+[[case]]
+name = '6GgUzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6GgUzj'
+
+[[case]]
+name = '7GgUzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7GgUzj'
+
+[[case]]
+name = '9GgUzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9GgUzj'
+
+[[case]]
+name = '10GgUzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10GgUzj'
+
+[[case]]
+name = '1GgUzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1GgUzk'
+
+[[case]]
+name = '2GgUzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2GgUzk'
+
+[[case]]
+name = '4GgUzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4GgUzk'
+
+[[case]]
+name = '6GgUzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6GgUzk'
+
+[[case]]
+name = '7GgUzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7GgUzk'
+
+[[case]]
+name = '9GgUzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9GgUzk'
+
+[[case]]
+name = '10GgUzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10GgUzk'
+
+[[case]]
+name = '1GgU[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1GgU[z'
+
+[[case]]
+name = '2GgU[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2GgU[z'
+
+[[case]]
+name = '4GgU[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4GgU[z'
+
+[[case]]
+name = '6GgU[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6GgU[z'
+
+[[case]]
+name = '7GgU[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7GgU[z'
+
+[[case]]
+name = '9GgU[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9GgU[z'
+
+[[case]]
+name = '10GgU[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10GgU[z'
+
+[[case]]
+name = '1GgU]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1GgU]z'
+
+[[case]]
+name = '2GgU]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2GgU]z'
+
+[[case]]
+name = '4GgU]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4GgU]z'
+
+[[case]]
+name = '6GgU]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6GgU]z'
+
+[[case]]
+name = '7GgU]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7GgU]z'
+
+[[case]]
+name = '9GgU]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9GgU]z'
+
+[[case]]
+name = '10GgU]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10GgU]z'
+
+[[case]]
+name = '1GgU2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1GgU2zj'
+
+[[case]]
+name = '2GgU2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2GgU2zj'
+
+[[case]]
+name = '4GgU2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4GgU2zj'
+
+[[case]]
+name = '6GgU2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6GgU2zj'
+
+[[case]]
+name = '7GgU2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7GgU2zj'
+
+[[case]]
+name = '9GgU2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9GgU2zj'
+
+[[case]]
+name = '10GgU2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10GgU2zj'
+
+[[case]]
+name = '1GgU2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1GgU2zk'
+
+[[case]]
+name = '2GgU2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2GgU2zk'
+
+[[case]]
+name = '4GgU2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4GgU2zk'
+
+[[case]]
+name = '6GgU2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6GgU2zk'
+
+[[case]]
+name = '7GgU2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7GgU2zk'
+
+[[case]]
+name = '9GgU2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9GgU2zk'
+
+[[case]]
+name = '10GgU2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10GgU2zk'
+
+[[case]]
+name = '1GgU2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1GgU2[z'
+
+[[case]]
+name = '2GgU2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2GgU2[z'
+
+[[case]]
+name = '4GgU2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4GgU2[z'
+
+[[case]]
+name = '6GgU2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6GgU2[z'
+
+[[case]]
+name = '7GgU2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7GgU2[z'
+
+[[case]]
+name = '9GgU2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9GgU2[z'
+
+[[case]]
+name = '10GgU2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10GgU2[z'
+
+[[case]]
+name = '1GgU2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1GgU2]z'
+
+[[case]]
+name = '2GgU2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2GgU2]z'
+
+[[case]]
+name = '4GgU2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4GgU2]z'
+
+[[case]]
+name = '6GgU2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6GgU2]z'
+
+[[case]]
+name = '7GgU2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7GgU2]z'
+
+[[case]]
+name = '9GgU2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9GgU2]z'
+
+[[case]]
+name = '10GgU2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10GgU2]z'
+
+[[case]]
+name = '1GgU3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1GgU3zj'
+
+[[case]]
+name = '2GgU3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2GgU3zj'
+
+[[case]]
+name = '4GgU3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4GgU3zj'
+
+[[case]]
+name = '6GgU3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6GgU3zj'
+
+[[case]]
+name = '7GgU3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7GgU3zj'
+
+[[case]]
+name = '9GgU3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9GgU3zj'
+
+[[case]]
+name = '10GgU3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10GgU3zj'
+
+[[case]]
+name = '1G>zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G>zj'
+
+[[case]]
+name = '2G>zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G>zj'
+
+[[case]]
+name = '4G>zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G>zj'
+
+[[case]]
+name = '6G>zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G>zj'
+
+[[case]]
+name = '7G>zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G>zj'
+
+[[case]]
+name = '9G>zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G>zj'
+
+[[case]]
+name = '10G>zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G>zj'
+
+[[case]]
+name = '1G>zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G>zk'
+
+[[case]]
+name = '2G>zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G>zk'
+
+[[case]]
+name = '4G>zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G>zk'
+
+[[case]]
+name = '6G>zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G>zk'
+
+[[case]]
+name = '7G>zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G>zk'
+
+[[case]]
+name = '9G>zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G>zk'
+
+[[case]]
+name = '10G>zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G>zk'
+
+[[case]]
+name = '1G>[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G>[z'
+
+[[case]]
+name = '2G>[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G>[z'
+
+[[case]]
+name = '4G>[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G>[z'
+
+[[case]]
+name = '6G>[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G>[z'
+
+[[case]]
+name = '7G>[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G>[z'
+
+[[case]]
+name = '9G>[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G>[z'
+
+[[case]]
+name = '10G>[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G>[z'
+
+[[case]]
+name = '1G>]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G>]z'
+
+[[case]]
+name = '2G>]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G>]z'
+
+[[case]]
+name = '4G>]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G>]z'
+
+[[case]]
+name = '6G>]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G>]z'
+
+[[case]]
+name = '7G>]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G>]z'
+
+[[case]]
+name = '9G>]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G>]z'
+
+[[case]]
+name = '10G>]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G>]z'
+
+[[case]]
+name = '1G>2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G>2zj'
+
+[[case]]
+name = '2G>2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G>2zj'
+
+[[case]]
+name = '4G>2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G>2zj'
+
+[[case]]
+name = '6G>2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G>2zj'
+
+[[case]]
+name = '7G>2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G>2zj'
+
+[[case]]
+name = '9G>2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G>2zj'
+
+[[case]]
+name = '10G>2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G>2zj'
+
+[[case]]
+name = '1G>2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G>2zk'
+
+[[case]]
+name = '2G>2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G>2zk'
+
+[[case]]
+name = '4G>2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G>2zk'
+
+[[case]]
+name = '6G>2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G>2zk'
+
+[[case]]
+name = '7G>2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G>2zk'
+
+[[case]]
+name = '9G>2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G>2zk'
+
+[[case]]
+name = '10G>2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G>2zk'
+
+[[case]]
+name = '1G>2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G>2[z'
+
+[[case]]
+name = '2G>2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G>2[z'
+
+[[case]]
+name = '4G>2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G>2[z'
+
+[[case]]
+name = '6G>2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G>2[z'
+
+[[case]]
+name = '7G>2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G>2[z'
+
+[[case]]
+name = '9G>2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G>2[z'
+
+[[case]]
+name = '10G>2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G>2[z'
+
+[[case]]
+name = '1G>2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G>2]z'
+
+[[case]]
+name = '2G>2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G>2]z'
+
+[[case]]
+name = '4G>2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G>2]z'
+
+[[case]]
+name = '6G>2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G>2]z'
+
+[[case]]
+name = '7G>2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G>2]z'
+
+[[case]]
+name = '9G>2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G>2]z'
+
+[[case]]
+name = '10G>2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G>2]z'
+
+[[case]]
+name = '1G>3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G>3zj'
+
+[[case]]
+name = '2G>3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G>3zj'
+
+[[case]]
+name = '4G>3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4G>3zj'
+
+[[case]]
+name = '6G>3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6G>3zj'
+
+[[case]]
+name = '7G>3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7G>3zj'
+
+[[case]]
+name = '9G>3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9G>3zj'
+
+[[case]]
+name = '10G>3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10G>3zj'
+
+[[case]]
+name = '1GczjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1GczjX<Esc>'
+
+[[case]]
+name = '2GczjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2GczjX<Esc>'
+
+[[case]]
+name = '4GczjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4GczjX<Esc>'
+
+[[case]]
+name = '6GczjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6GczjX<Esc>'
+
+[[case]]
+name = '7GczjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7GczjX<Esc>'
+
+[[case]]
+name = '9GczjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9GczjX<Esc>'
+
+[[case]]
+name = '10GczjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10GczjX<Esc>'
+
+[[case]]
+name = '1GczkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1GczkX<Esc>'
+
+[[case]]
+name = '2GczkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2GczkX<Esc>'
+
+[[case]]
+name = '4GczkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4GczkX<Esc>'
+
+[[case]]
+name = '6GczkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6GczkX<Esc>'
+
+[[case]]
+name = '7GczkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7GczkX<Esc>'
+
+[[case]]
+name = '9GczkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9GczkX<Esc>'
+
+[[case]]
+name = '10GczkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10GczkX<Esc>'
+
+[[case]]
+name = '1Gc[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gc[zX<Esc>'
+
+[[case]]
+name = '2Gc[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gc[zX<Esc>'
+
+[[case]]
+name = '4Gc[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gc[zX<Esc>'
+
+[[case]]
+name = '6Gc[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gc[zX<Esc>'
+
+[[case]]
+name = '7Gc[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gc[zX<Esc>'
+
+[[case]]
+name = '9Gc[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gc[zX<Esc>'
+
+[[case]]
+name = '10Gc[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gc[zX<Esc>'
+
+[[case]]
+name = '1Gc]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gc]zX<Esc>'
+
+[[case]]
+name = '2Gc]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gc]zX<Esc>'
+
+[[case]]
+name = '4Gc]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gc]zX<Esc>'
+
+[[case]]
+name = '6Gc]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gc]zX<Esc>'
+
+[[case]]
+name = '7Gc]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gc]zX<Esc>'
+
+[[case]]
+name = '9Gc]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gc]zX<Esc>'
+
+[[case]]
+name = '10Gc]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gc]zX<Esc>'
+
+[[case]]
+name = '1Gc2zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gc2zjX<Esc>'
+
+[[case]]
+name = '2Gc2zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gc2zjX<Esc>'
+
+[[case]]
+name = '4Gc2zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gc2zjX<Esc>'
+
+[[case]]
+name = '6Gc2zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gc2zjX<Esc>'
+
+[[case]]
+name = '7Gc2zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gc2zjX<Esc>'
+
+[[case]]
+name = '9Gc2zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gc2zjX<Esc>'
+
+[[case]]
+name = '10Gc2zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gc2zjX<Esc>'
+
+[[case]]
+name = '1Gc2zkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gc2zkX<Esc>'
+
+[[case]]
+name = '2Gc2zkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gc2zkX<Esc>'
+
+[[case]]
+name = '4Gc2zkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gc2zkX<Esc>'
+
+[[case]]
+name = '6Gc2zkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gc2zkX<Esc>'
+
+[[case]]
+name = '7Gc2zkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gc2zkX<Esc>'
+
+[[case]]
+name = '9Gc2zkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gc2zkX<Esc>'
+
+[[case]]
+name = '10Gc2zkX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gc2zkX<Esc>'
+
+[[case]]
+name = '1Gc2[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gc2[zX<Esc>'
+
+[[case]]
+name = '2Gc2[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gc2[zX<Esc>'
+
+[[case]]
+name = '4Gc2[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gc2[zX<Esc>'
+
+[[case]]
+name = '6Gc2[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gc2[zX<Esc>'
+
+[[case]]
+name = '7Gc2[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gc2[zX<Esc>'
+
+[[case]]
+name = '9Gc2[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gc2[zX<Esc>'
+
+[[case]]
+name = '10Gc2[zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gc2[zX<Esc>'
+
+[[case]]
+name = '1Gc2]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gc2]zX<Esc>'
+
+[[case]]
+name = '2Gc2]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gc2]zX<Esc>'
+
+[[case]]
+name = '4Gc2]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gc2]zX<Esc>'
+
+[[case]]
+name = '6Gc2]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gc2]zX<Esc>'
+
+[[case]]
+name = '7Gc2]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gc2]zX<Esc>'
+
+[[case]]
+name = '9Gc2]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gc2]zX<Esc>'
+
+[[case]]
+name = '10Gc2]zX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gc2]zX<Esc>'
+
+[[case]]
+name = '1Gc3zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gc3zjX<Esc>'
+
+[[case]]
+name = '2Gc3zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gc3zjX<Esc>'
+
+[[case]]
+name = '4Gc3zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gc3zjX<Esc>'
+
+[[case]]
+name = '6Gc3zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gc3zjX<Esc>'
+
+[[case]]
+name = '7Gc3zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gc3zjX<Esc>'
+
+[[case]]
+name = '9Gc3zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gc3zjX<Esc>'
+
+[[case]]
+name = '10Gc3zjX<Esc> nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gc3zjX<Esc>'
+
+[[case]]
+name = '1Gg~zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gg~zj'
+
+[[case]]
+name = '2Gg~zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gg~zj'
+
+[[case]]
+name = '4Gg~zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gg~zj'
+
+[[case]]
+name = '6Gg~zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gg~zj'
+
+[[case]]
+name = '7Gg~zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gg~zj'
+
+[[case]]
+name = '9Gg~zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gg~zj'
+
+[[case]]
+name = '10Gg~zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gg~zj'
+
+[[case]]
+name = '1Gg~zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gg~zk'
+
+[[case]]
+name = '2Gg~zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gg~zk'
+
+[[case]]
+name = '4Gg~zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gg~zk'
+
+[[case]]
+name = '6Gg~zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gg~zk'
+
+[[case]]
+name = '7Gg~zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gg~zk'
+
+[[case]]
+name = '9Gg~zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gg~zk'
+
+[[case]]
+name = '10Gg~zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gg~zk'
+
+[[case]]
+name = '1Gg~[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gg~[z'
+
+[[case]]
+name = '2Gg~[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gg~[z'
+
+[[case]]
+name = '4Gg~[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gg~[z'
+
+[[case]]
+name = '6Gg~[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gg~[z'
+
+[[case]]
+name = '7Gg~[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gg~[z'
+
+[[case]]
+name = '9Gg~[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gg~[z'
+
+[[case]]
+name = '10Gg~[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gg~[z'
+
+[[case]]
+name = '1Gg~]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gg~]z'
+
+[[case]]
+name = '2Gg~]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gg~]z'
+
+[[case]]
+name = '4Gg~]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gg~]z'
+
+[[case]]
+name = '6Gg~]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gg~]z'
+
+[[case]]
+name = '7Gg~]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gg~]z'
+
+[[case]]
+name = '9Gg~]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gg~]z'
+
+[[case]]
+name = '10Gg~]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gg~]z'
+
+[[case]]
+name = '1Gg~2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gg~2zj'
+
+[[case]]
+name = '2Gg~2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gg~2zj'
+
+[[case]]
+name = '4Gg~2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gg~2zj'
+
+[[case]]
+name = '6Gg~2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gg~2zj'
+
+[[case]]
+name = '7Gg~2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gg~2zj'
+
+[[case]]
+name = '9Gg~2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gg~2zj'
+
+[[case]]
+name = '10Gg~2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gg~2zj'
+
+[[case]]
+name = '1Gg~2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gg~2zk'
+
+[[case]]
+name = '2Gg~2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gg~2zk'
+
+[[case]]
+name = '4Gg~2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gg~2zk'
+
+[[case]]
+name = '6Gg~2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gg~2zk'
+
+[[case]]
+name = '7Gg~2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gg~2zk'
+
+[[case]]
+name = '9Gg~2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gg~2zk'
+
+[[case]]
+name = '10Gg~2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gg~2zk'
+
+[[case]]
+name = '1Gg~2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gg~2[z'
+
+[[case]]
+name = '2Gg~2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gg~2[z'
+
+[[case]]
+name = '4Gg~2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gg~2[z'
+
+[[case]]
+name = '6Gg~2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gg~2[z'
+
+[[case]]
+name = '7Gg~2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gg~2[z'
+
+[[case]]
+name = '9Gg~2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gg~2[z'
+
+[[case]]
+name = '10Gg~2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gg~2[z'
+
+[[case]]
+name = '1Gg~2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gg~2]z'
+
+[[case]]
+name = '2Gg~2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gg~2]z'
+
+[[case]]
+name = '4Gg~2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gg~2]z'
+
+[[case]]
+name = '6Gg~2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gg~2]z'
+
+[[case]]
+name = '7Gg~2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gg~2]z'
+
+[[case]]
+name = '9Gg~2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gg~2]z'
+
+[[case]]
+name = '10Gg~2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gg~2]z'
+
+[[case]]
+name = '1Gg~3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gg~3zj'
+
+[[case]]
+name = '2Gg~3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gg~3zj'
+
+[[case]]
+name = '4Gg~3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gg~3zj'
+
+[[case]]
+name = '6Gg~3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gg~3zj'
+
+[[case]]
+name = '7Gg~3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gg~3zj'
+
+[[case]]
+name = '9Gg~3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gg~3zj'
+
+[[case]]
+name = '10Gg~3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gg~3zj'
+
+[[case]]
+name = '1Gzfzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gzfzj'
+
+[[case]]
+name = '2Gzfzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gzfzj'
+
+[[case]]
+name = '4Gzfzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gzfzj'
+
+[[case]]
+name = '6Gzfzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gzfzj'
+
+[[case]]
+name = '7Gzfzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gzfzj'
+
+[[case]]
+name = '9Gzfzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gzfzj'
+
+[[case]]
+name = '10Gzfzj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gzfzj'
+
+[[case]]
+name = '1Gzfzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gzfzk'
+
+[[case]]
+name = '2Gzfzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gzfzk'
+
+[[case]]
+name = '4Gzfzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gzfzk'
+
+[[case]]
+name = '6Gzfzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gzfzk'
+
+[[case]]
+name = '7Gzfzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gzfzk'
+
+[[case]]
+name = '9Gzfzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gzfzk'
+
+[[case]]
+name = '10Gzfzk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gzfzk'
+
+[[case]]
+name = '1Gzf[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gzf[z'
+
+[[case]]
+name = '2Gzf[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gzf[z'
+
+[[case]]
+name = '4Gzf[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gzf[z'
+
+[[case]]
+name = '6Gzf[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gzf[z'
+
+[[case]]
+name = '7Gzf[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gzf[z'
+
+[[case]]
+name = '9Gzf[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gzf[z'
+
+[[case]]
+name = '10Gzf[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gzf[z'
+
+[[case]]
+name = '1Gzf]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gzf]z'
+
+[[case]]
+name = '2Gzf]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gzf]z'
+
+[[case]]
+name = '4Gzf]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gzf]z'
+
+[[case]]
+name = '6Gzf]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gzf]z'
+
+[[case]]
+name = '7Gzf]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gzf]z'
+
+[[case]]
+name = '9Gzf]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gzf]z'
+
+[[case]]
+name = '10Gzf]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gzf]z'
+
+[[case]]
+name = '1Gzf2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gzf2zj'
+
+[[case]]
+name = '2Gzf2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gzf2zj'
+
+[[case]]
+name = '4Gzf2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gzf2zj'
+
+[[case]]
+name = '6Gzf2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gzf2zj'
+
+[[case]]
+name = '7Gzf2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gzf2zj'
+
+[[case]]
+name = '9Gzf2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gzf2zj'
+
+[[case]]
+name = '10Gzf2zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gzf2zj'
+
+[[case]]
+name = '1Gzf2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gzf2zk'
+
+[[case]]
+name = '2Gzf2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gzf2zk'
+
+[[case]]
+name = '4Gzf2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gzf2zk'
+
+[[case]]
+name = '6Gzf2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gzf2zk'
+
+[[case]]
+name = '7Gzf2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gzf2zk'
+
+[[case]]
+name = '9Gzf2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gzf2zk'
+
+[[case]]
+name = '10Gzf2zk nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gzf2zk'
+
+[[case]]
+name = '1Gzf2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gzf2[z'
+
+[[case]]
+name = '2Gzf2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gzf2[z'
+
+[[case]]
+name = '4Gzf2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gzf2[z'
+
+[[case]]
+name = '6Gzf2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gzf2[z'
+
+[[case]]
+name = '7Gzf2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gzf2[z'
+
+[[case]]
+name = '9Gzf2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gzf2[z'
+
+[[case]]
+name = '10Gzf2[z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gzf2[z'
+
+[[case]]
+name = '1Gzf2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gzf2]z'
+
+[[case]]
+name = '2Gzf2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gzf2]z'
+
+[[case]]
+name = '4Gzf2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gzf2]z'
+
+[[case]]
+name = '6Gzf2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gzf2]z'
+
+[[case]]
+name = '7Gzf2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gzf2]z'
+
+[[case]]
+name = '9Gzf2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gzf2]z'
+
+[[case]]
+name = '10Gzf2]z nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gzf2]z'
+
+[[case]]
+name = '1Gzf3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gzf3zj'
+
+[[case]]
+name = '2Gzf3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2Gzf3zj'
+
+[[case]]
+name = '4Gzf3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>4Gzf3zj'
+
+[[case]]
+name = '6Gzf3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>6Gzf3zj'
+
+[[case]]
+name = '7Gzf3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>7Gzf3zj'
+
+[[case]]
+name = '9Gzf3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>9Gzf3zj'
+
+[[case]]
+name = '10Gzf3zj nested closed'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gzf3zj'

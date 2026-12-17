@@ -1,0 +1,33 @@
+# What the dot cases of Visual mode rest on, without `.`: the Visual-mode
+# commands themselves, and where the cursor is after a Motion that follows.
+# At the end, more of the region `.` makes than the dot case files hold.
+# (File 1 of 3.)
+
+[defaults]
+buffer = """
+one two three four five six seven eight nine ten
+  second line with some words in it
+third line
+
+fifth line is the longest line of all in here
+sixth
+seventh line here
+last line
+"""
+
+[[product]]
+name = '{select}{op}{then}'
+keys = '{select}{op}{then}'
+cursor = [1, 4]
+axes = [
+  [
+    { select = 'v' }, { select = 've' }, { select = 'v3e' }, { select = 'vj' },
+    { select = 'v$' }, { select = 'vj$' }, { select = 'vjhhh' }, { select = 'llvhh' },
+    { select = 'V' }, { select = 'Vj' }, { select = 'jVk' }, { select = 'vip' },
+  ],
+  [
+    { op = 'd' }, { op = 'cX<Esc>' }, { op = '>' }, { op = 'U' }, { op = 'J' }, { op = 'rZ' }, { op = 'D' },
+    { op = 'gq' },
+  ],
+  [{ then = '' }, { then = 'j0' }, { then = '4j0w' }],
+]

@@ -1,0 +1,12 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"yank empty line charwise","input":"1e763e4817b5a23e","text":"one\n\ntwo\n","cursor":[2,0],"registers":{"\"":{"text":"\n","type":"charwise"},"0":{"text":"\n","type":"charwise"}},"marks":{"<":[2,0],">":[2,0],"[":[2,0],"]":[2,0]}},
+    {"name":"delete backward across newline","input":"eaa461afed32628f","text":"one\nwo\n","cursor":[2,0],"registers":{"\"":{"text":"t","type":"charwise"},"-":{"text":"t","type":"charwise"}},"marks":{".":[2,0],"<":[2,0],">":[2,0],"[":[2,0],"]":[2,0]}},
+    {"name":"counted shift in Visual mode","input":"bcebf5295c4c1def","text":"      aa\n      bb\ncc\n","cursor":[1,0],"marks":{".":[1,0],"<":[1,0],">":[2,0],"[":[1,0],"]":[2,7]}},
+    {"name":"yank forward whole lines from a column","input":"3d162ede21f97af3","text":"aa bb\ncc dd\n","cursor":[1,0],"registers":{"\"":{"text":"aa bb\ncc dd\n","type":"linewise"},"0":{"text":"aa bb\ncc dd\n","type":"linewise"}},"marks":{"<":[1,2],">":[2,2],"[":[1,0],"]":[2,2147483646]}},
+    {"name":"yank backward whole lines from a column","input":"dbba48ad69ec553f","text":"aa bb\ncc dd\n","cursor":[1,2],"registers":{"\"":{"text":"aa bb\ncc dd\n","type":"linewise"},"0":{"text":"aa bb\ncc dd\n","type":"linewise"}},"marks":{"<":[2,2],">":[1,2],"[":[1,0],"]":[2,2147483646]}},
+    {"name":"reselect yank of a composing character","input":"86c5e1e7f0d3017e","text":"ábcdef\n","cursor":[1,0],"registers":{"\"":{"text":"ábcd","type":"charwise"},"0":{"text":"ábcd","type":"charwise"}},"marks":{"<":[1,0],">":[1,5],"[":[1,0],"]":[1,5]}},
+    {"name":"force charwise motion from middle of line","input":"d1fabaa976241630","text":"onree four\n","cursor":[1,2],"registers":{"\"":{"text":"e two\nth","type":"charwise"},"1":{"text":"e two\nth","type":"charwise"}},"marks":{".":[2,0],"[":[1,2],"]":[1,2]}}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"G$wgg on 'a long first line\\nx\\nend'","input":"1a2b30df7e90071e","text":"a long first line\nx\nend\n","cursor":[1,2],"marks":{"'":[3,2]}},
+    {"name":"Gwgg on 'a long first line\\nx\\nend'","input":"30c1e781146d18c8","text":"a long first line\nx\nend\n","cursor":[1,2],"marks":{"'":[3,2]}},
+    {"name":"G2wgg on 'a long first line\\nx\\nend'","input":"8305215648c48200","text":"a long first line\nx\nend\n","cursor":[1,2],"marks":{"'":[3,2]}},
+    {"name":"G$w2k on 'a long first line\\nx\\nend'","input":"1abd4cdf7f0c24cf","text":"a long first line\nx\nend\n","cursor":[1,2],"marks":{"'":[1,0]}},
+    {"name":"$jx:undo<CR>k on 'a long first line\\nx\\nend'","input":"39533d5a0198d3b0","text":"a long first line\nx\nend\n","cursor":[1,0],"registers":{"\"":{"text":"x","type":"charwise"},"-":{"text":"x","type":"charwise"},":":{"text":"undo","type":"charwise"}},"marks":{"'":[2,0],".":[2,0],"[":[2,0],"]":[2,0]}},
+    {"name":"$jx:undo<CR>2k on 'a long first line\\nx\\nend'","input":"0206faf0b754d8a0","text":"a long first line\nx\nend\n","cursor":[1,0],"registers":{"\"":{"text":"x","type":"charwise"},"-":{"text":"x","type":"charwise"},":":{"text":"undo","type":"charwise"}},"marks":{"'":[2,0],".":[2,0],"[":[2,0],"]":[2,0]}},
+    {"name":"5ljx:undo<CR>k on 'a long first line\\nx\\nend'","input":"3afdd44fbcf79e6d","text":"a long first line\nx\nend\n","cursor":[1,0],"registers":{"\"":{"text":"x","type":"charwise"},"-":{"text":"x","type":"charwise"},":":{"text":"undo","type":"charwise"}},"marks":{"'":[2,0],".":[2,0],"[":[2,0],"]":[2,0]}},
+    {"name":"5ljx:undo<CR>:redo<CR>k on 'a long first line\\nx\\nend'","input":"f0bc2faa6840477c","text":"a long first line\n\nend\n","cursor":[1,0],"registers":{"\"":{"text":"x","type":"charwise"},"-":{"text":"x","type":"charwise"},":":{"text":"redo","type":"charwise"}},"marks":{"'":[2,0],".":[2,0],"[":[2,0],"]":[2,0]}}
+  ]
+}

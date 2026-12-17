@@ -1,0 +1,67 @@
+# `as is` on a Visual region that is already selected, where the first run
+# left gaps (ticket 68): next to empty lines, over blanks that run across a
+# line end, at the ends of the buffer, and the mark `'` the sentence Motions
+# inside the object leave. The cases end in `<Esc>` so that the marks `<` and
+# `>` show both ends of the region.
+
+[defaults]
+buffer = """
+A bc.  De f!  Gh
+ij k. Lm
+no.   
+
+Pq.  Rs (t.)  End
+"""
+
+# ----- forwards and backwards from every kind of place -----
+
+[[product]]
+name = 'line 1 col {col}: {grow}{object}'
+keys = '{col}|{grow}{object}<Esc>'
+axes = [
+  [{ col = '2' }, { col = '5' }, { col = '6' }, { col = '7' }, { col = '8' }, { col = '13' }, { col = '15' }],
+  [{ grow = 'vl' }, { grow = 'vh' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }, { object = '3is' }],
+]
+
+# ----- next to empty lines and over blanks that run across a line end -----
+
+[[product]]
+name = 'line 3 col {col}: {grow}{object}'
+keys = '{col}|{grow}{object}<Esc>'
+cursor = [3, 0]
+axes = [
+  [{ col = '1' }, { col = '3' }, { col = '4' }, { col = '5' }, { col = '6' }],
+  [{ grow = 'vl' }, { grow = 'vh' }, { grow = 'vj' }, { grow = 'vk' }, { grow = 'v$' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }],
+]
+
+[[product]]
+name = 'from the empty line: {grow}{object}'
+keys = '{grow}{object}<Esc>'
+cursor = [4, 0]
+axes = [
+  [{ grow = 'vj' }, { grow = 'vk' }, { grow = 'Vj' }, { grow = 'Vk' }, { grow = 'vjo' }, { grow = 'vko' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }, { object = '3as' }],
+]
+
+[[product]]
+name = 'blanks over a line end, {start}: {grow}{object}'
+keys = '{grow}{object}<Esc>'
+buffer = "x.  \n  y.\nz\n \nb. c\n\t\nd.\n"
+cursor = [1, 2]
+axes = [
+  [{ start = 'first blank', grow = 'vl' }, { start = 'to the next line', grow = 'vj' }, { start = 'to the last blank', grow = 'vjl' }, { start = 'backwards', grow = 'jlvk' }, { start = 'backwards from the sentence', grow = 'jllvh' }, { start = 'onto the stop after a line', grow = 'jjjjjvk' }, { start = 'through the end of a line', grow = 'jjjjv$' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }, { object = '3is' }],
+]
+
+[[product]]
+name = 'several empty lines, line {line}: {grow}{object}'
+keys = '{line}G{grow}{object}<Esc>'
+buffer = "A.\n\n\n\nB.  C.\n\n"
+axes = [
+  [{ line = '1' }, { line = '2' }, { line = '3' }, { line = '4' }, { line = '5' }],
+  [{ grow = 'vj' }, { grow = 'vk' }, { grow = 'vjo' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }],
+]
+

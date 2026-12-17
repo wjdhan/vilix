@@ -1,0 +1,60 @@
+[defaults]
+buffer = "  first line\n second line\n\nlast line\n"
+
+[[product]]
+name = '{motion} to {mark}: {variant}'
+keys = '{start}m{mark}{away}{count}{motion}{mark}'
+axes = [
+  [{motion="'"}, {motion="`"}, {motion="g'"}, {motion="g`"}],
+  [{mark='a'}, {mark='A'}, {mark='5'}],
+  [{variant='plain', start='4l', away='j', count=''}, {variant='count', start='jw', away='gg', count='2'}, {variant='empty line', start='2j', away='j', count=''}],
+]
+
+[[case]]
+name = 'manual Visual endpoints retain direction but the mark motion is ordered'
+keys = 'jwm<lt>ggm>`<lt>'
+
+[[case]]
+name = 'delmarks removes a range but not the next mark'
+keys = 'malmbjmcwmd:delmarks a-c<CR>`d'
+
+[[case]]
+name = 'delmarks bang keeps uppercase marks'
+keys = 'majmAmc:delmarks!<CR>gg`A'
+
+[[case]]
+name = 'delmarks accepts a list with spaces and ranges'
+keys = 'malmbmCjmDmEmF:delmarks a C-E<CR>'
+
+[[case]]
+name = 'delete to a line mark'
+keys = "jmaGd'a"
+
+[[case]]
+name = 'delete to an exact mark'
+keys = '4lmajld`a'
+
+[[case]]
+name = 'deleted line loses its local mark'
+keys = 'jmallmbkddjdd'
+
+[[case]]
+name = 'whole-line put shifts the marked line'
+keys = 'jllmayyP`a'
+
+[[product]]
+name = '{direction} lowercase mark: {variant}'
+keys = 'llmajwmbjmcjmd{from}{count}{direction}'
+axes = [
+  [{direction="]'",from='gg'}, {direction=']`',from='gg'}, {direction="['",from='G$'}, {direction='[`',from='G$'}],
+  [{variant='plain',count=''}, {variant='count',count='2'}, {variant='past end',count='9'}],
+]
+
+[[product]]
+name = 'set and visit special mark {how}{mark}: {variant}'
+keys = '{start}m{mark}{away}{how}{mark}'
+axes = [
+  [{mark="'"}, {mark='`'}, {mark='['}, {mark=']'}, {mark='<lt>'}, {mark='>'}],
+  [{how="'"}, {how='`'}],
+  [{variant='plain', start='w', away='j'}, {variant='counted move', start='2w', away='j'}, {variant='empty line', start='2j', away='j'}],
+]

@@ -1,0 +1,37 @@
+# Lines put below an empty last line, and on the only line of a buffer that is
+# empty: the mark `.`, and what an undo and a redo leave.
+
+[[case]]
+name = 'one ddpu'
+keys = 'ddpu'
+buffer = "one\n"
+
+[[case]]
+name = 'two jyypu'
+keys = 'jyypu'
+buffer = "one\n\n"
+
+[[case]]
+name = 'two jyypu<C-r>'
+keys = 'jyypu<C-r>'
+buffer = "one\n\n"
+
+[[case]]
+name = 'none yypu'
+keys = 'yypu'
+buffer = ""
+
+[[case]]
+name = 'none yypu<C-r>'
+keys = 'yypu<C-r>'
+buffer = ""
+
+[[case]]
+name = 'none ddpu'
+keys = 'ddpu'
+buffer = ""
+
+[[case]]
+name = 'none ddPu<C-r>'
+keys = 'ddPu<C-r>'
+buffer = ""

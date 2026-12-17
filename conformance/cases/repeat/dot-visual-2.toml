@@ -1,0 +1,32 @@
+# `.` after a Visual-mode Operator: the same amount of text from the cursor.
+# Charwise in one line: as many characters. Charwise over several lines: as
+# many lines, and the last one as far as it was. Linewise: as many lines.
+
+[defaults]
+buffer = """
+one two three four five six seven eight nine ten
+  second line with some words in it
+third line
+
+fifth line is the longest line of all in here
+sixth
+seventh line here
+last line
+"""
+
+# Other Visual-mode commands on a charwise region (on a linewise one they
+# are in `dot-visual-3.toml`)
+[[product]]
+name = '{select}{op}{then}'
+keys = '{select}{op}{then}'
+cursor = [2, 4]
+axes = [
+  [{ select = 'vee' }, { select = 'vj' }, { select = 'v' }],
+  [
+    { op = 'u' }, { op = 'gU' }, { op = 'gu' }, { op = 'g~' }, { op = '<lt>' }, { op = '=' }, { op = 'gJ' },
+    { op = 's<Esc>' }, { op = 'SX<Esc>' }, { op = 'CX<Esc>' }, { op = 'RX<Esc>' }, { op = 'X' }, { op = 'gw' },
+    { op = '!tr a-z A-Z<CR>' }, { op = '2>' }, { op = 'y' }, { op = 'Y' }, { op = 'x' }, { op = '~' }, { op = 'g?' },
+    { op = '<C-a>' }, { op = 'g<C-a>' }, { op = '3<C-x>' },
+  ],
+  [{ then = '.' }, { then = 'jw.' }, { then = '3.' }, { then = 'G$.' }],
+]

@@ -1,0 +1,20 @@
+# The marks and the cursor after an undo of a delete where the change of the
+# text does not tell which lines went: lines up to the last one after an empty
+# line, every line of a buffer that ends in an empty line, and characters up
+# to and with a line break.
+
+[[product]]
+name = '{b} {keys}'
+keys = '{keys}'
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+axes = [[{b='six'}],[{keys='4GdGu'},{keys='4G$VGdu'},{keys='4GVGdu'},{keys='Gd2ku'},{keys='G$V2kdu'},{keys='4Gd2ju'},{keys='4G3ddu'},{keys='Gddu'},{keys='GVdu'},{keys='5GdGu'},{keys='5GVjdu'},{keys='5Gdju'},{keys=':4,6d<CR>u'}]]
+[[product]]
+name = '{b} {keys}'
+keys = '{keys}'
+buffer = "\n\n"
+axes = [[{b='empties'}],[{keys='Gddu'},{keys='GVdu'},{keys='jVdu'},{keys='jddu'},{keys='Vjdu'},{keys='dju'},{keys='vjdu'},{keys='dvju'},{keys='vdu'},{keys='dlu'},{keys='v$du'},{keys='d$u'}]]
+[[product]]
+name = '{b} {keys}'
+keys = '{keys}'
+buffer = "one\ntwo\nthree\n"
+axes = [[{b='three'}],[{keys='v$du'},{keys='jv$du'},{keys='d$u'},{keys='vjdu'},{keys='dvju'},{keys='vj0du'},{keys='dv/two<CR>u'},{keys='Vjdu'},{keys='dju'},{keys='VGdu'},{keys='dGu'}]]

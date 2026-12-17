@@ -1,0 +1,65 @@
+# `modifiable` off: `u`, `CTRL-R` and the other undo commands change nothing.
+
+[defaults]
+buffer = """
+one two three
+  four five
+six
+six
+six
+seven eight
+"""
+
+[[case]]
+name = 'u where modifiable is off'
+keys = 'xx:set noma<CR>u'
+
+[[case]]
+name = 'CTRL-R where modifiable is off'
+keys = 'xxu:set noma<CR><C-r>'
+
+[[case]]
+name = 'u with a count where modifiable is off'
+keys = 'xxx:set noma<CR>2u'
+
+[[case]]
+name = 'U where modifiable is off'
+keys = 'xx:set noma<CR>U'
+
+[[case]]
+name = 'g- where modifiable is off'
+keys = 'xx:set noma<CR>g-'
+
+[[case]]
+name = 'g+ where modifiable is off'
+keys = 'xxu:set noma<CR>g+'
+
+[[case]]
+name = '<Undo> where modifiable is off'
+keys = 'xx:set noma<CR><Undo>'
+
+[[case]]
+name = ':undo where modifiable is off'
+keys = 'xx:set noma<CR>:undo<CR>'
+
+[[case]]
+name = ':redo where modifiable is off'
+keys = 'xxu:set noma<CR>:redo<CR>'
+
+[[case]]
+name = ':earlier where modifiable is off'
+keys = 'xx:set noma<CR>:earlier 1<CR>'
+
+[[case]]
+name = ':later where modifiable is off'
+keys = 'xxu:set noma<CR>:later 1<CR>'
+
+[[case]]
+name = 'u where modifiable is on again'
+keys = 'xx:set noma<CR>u:set ma<CR>u'
+
+[[case]]
+name = 'u after dd where modifiable is off'
+cursor = [2, 2]
+keys = 'dd:set noma<CR>ggu'
+

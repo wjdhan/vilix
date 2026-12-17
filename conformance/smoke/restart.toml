@@ -1,0 +1,16 @@
+# The smoke cases that start the editor more than once. Each string of
+# `sessions` is typed into one run of the editor on the same file and the same
+# state directory; `:w` and `:qa` end a run. A Conformance case cannot say
+# this, so the Hand-written test
+# `helix-term/tests/test/vim/persist.rs::the_restart_cases_of_the_smoke_script_end_as_recorded`
+# runs these cases at the application key seam.
+
+[[case]]
+name = 'a restart restores a register and a mark'
+buffer = """
+one two three
+four five six
+seven eight nine
+last
+"""
+sessions = ['wmAjwmb"ayiw', 'G"ap`Ax`brX']

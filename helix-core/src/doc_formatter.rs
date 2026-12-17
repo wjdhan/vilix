@@ -143,6 +143,8 @@ impl<'a> GraphemeWithSource<'a> {
 
 #[derive(Debug, Clone)]
 pub struct TextFormat {
+    /// LF terminates lines; a CR just before it is displayed as content.
+    pub literal_cr: bool,
     pub soft_wrap: bool,
     pub tab_width: u16,
     pub max_wrap: u16,
@@ -157,6 +159,7 @@ pub struct TextFormat {
 impl Default for TextFormat {
     fn default() -> Self {
         TextFormat {
+            literal_cr: false,
             soft_wrap: false,
             tab_width: 4,
             max_wrap: 3,
@@ -171,12 +174,16 @@ impl Default for TextFormat {
 
 #[derive(Debug)]
 pub struct DocumentFormatter<'t> {
+    text: RopeSlice<'t>,
     text_fmt: &'t TextFormat,
     annotations: &'t TextAnnotations<'t>,
+    /// The first char of the closed fold whose text was yielded last.
+    fold_text_at: Option<usize>,
 
     /// The visual position at the end of the last yielded word boundary
     visual_pos: Position,
     graphemes: RopeGraphemes<'t>,
+    pending_lf: Option<RopeSlice<'t>>,
     /// The character pos of the `graphemes` iter used for inserting annotations
     char_pos: usize,
     /// The line pos of the `graphemes` iter used for inserting annotations
@@ -212,15 +219,23 @@ impl<'t> DocumentFormatter<'t> {
         char_idx: usize,
     ) -> Self {
         // TODO divide long lines into blocks to avoid bad performance for long lines
-        let block_line_idx = text.char_to_line(char_idx.min(text.len_chars()));
-        let block_char_idx = text.line_to_char(block_line_idx);
+        let mut block_line_idx = text.char_to_line(char_idx.min(text.len_chars()));
+        let mut block_char_idx = text.line_to_char(block_line_idx);
+        // the lines of a closed fold are one block
+        if let Some(fold) = annotations.fold_at(block_char_idx) {
+            block_char_idx = fold.start;
+            block_line_idx = text.char_to_line(fold.start);
+        }
         annotations.reset_pos(block_char_idx);
 
         DocumentFormatter {
+            text,
+            fold_text_at: None,
             text_fmt,
             annotations,
             visual_pos: Position { row: 0, col: 0 },
             graphemes: text.slice(block_char_idx..).graphemes(),
+            pending_lf: None,
             char_pos: block_char_idx,
             exhausted: false,
             indent_level: None,
@@ -245,6 +260,19 @@ impl<'t> DocumentFormatter<'t> {
                 }
             }
 
+            // the text of a closed fold comes before its first line
+            if self.fold_text_at != Some(char_pos) {
+                let fold = self.annotations.fold_at(char_pos);
+                if let Some(fold) = fold.filter(|fold| fold.start == char_pos) {
+                    self.fold_text_at = Some(char_pos);
+                    self.inline_annotation_graphemes = Some((
+                        UnicodeSegmentation::graphemes(&*fold.text, true),
+                        self.annotations.fold_highlight(),
+                    ));
+                    continue;
+                }
+            }
+
             if let Some((annotation, highlight)) =
                 self.annotations.next_inline_annotation_at(char_pos)
             {
@@ -258,18 +286,44 @@ impl<'t> DocumentFormatter<'t> {
         }
     }
 
+    fn next_document_grapheme(&mut self) -> Option<RopeSlice<'t>> {
+        if let Some(lf) = self.pending_lf.take() {
+            return Some(lf);
+        }
+        let cluster = self.graphemes.next()?;
+        if self.text_fmt.literal_cr && cluster.len_bytes() == 2 && cluster == "\r\n" {
+            self.pending_lf = Some(cluster.slice(1..));
+            Some(cluster.slice(..1))
+        } else {
+            Some(cluster)
+        }
+    }
+
     fn advance_grapheme(&mut self, col: usize, char_pos: usize) -> Option<GraphemeWithSource<'t>> {
         let (grapheme, source) =
             if let Some((grapheme, highlight)) = self.next_inline_annotation_grapheme(char_pos) {
                 (grapheme.into(), GraphemeSource::VirtualText { highlight })
-            } else if let Some(grapheme) = self.graphemes.next() {
-                let codepoints = grapheme.len_chars() as u32;
+            } else if let Some(grapheme) = self.next_document_grapheme() {
+                let mut codepoints = grapheme.len_chars() as u32;
 
                 let overlay = self.annotations.overlay_at(char_pos);
-                let grapheme = match overlay {
+                let mut grapheme = match overlay {
                     Some((overlay, _)) => overlay.grapheme.as_str().into(),
                     None => Cow::from(grapheme).into(),
                 };
+
+                // A closed fold is one line: after its first line, or where
+                // that would be wrapped, the rest of it is one line break.
+                if let Some(fold) = self.annotations.fold_at(char_pos) {
+                    let wraps =
+                        self.text_fmt.soft_wrap && col + 1 >= self.text_fmt.viewport_width as usize;
+                    if char_pos >= fold.hide || wraps {
+                        codepoints = (fold.end - char_pos) as u32;
+                        self.graphemes = self.text.slice(fold.end..).graphemes();
+                        self.pending_lf = None;
+                        grapheme = "\n".into();
+                    }
+                }
 
                 (grapheme, GraphemeSource::Document { codepoints })
             } else {
@@ -427,10 +481,6 @@ impl<'t> DocumentFormatter<'t> {
     pub fn next_char_pos(&self) -> usize {
         self.char_pos
     }
-    /// returns the visual position at the end of the last yielded grapheme
-    pub fn next_visual_pos(&self) -> Position {
-        self.visual_pos
-    }
 }
 
 impl<'t> Iterator for DocumentFormatter<'t> {
@@ -474,6 +524,11 @@ impl<'t> Iterator for DocumentFormatter<'t> {
             self.visual_pos.col = 0;
             if !grapheme.is_virtual() {
                 self.line_pos += 1;
+                if self.annotations.has_folds() {
+                    // the line break of a closed fold ends all its lines
+                    let next = self.char_pos.min(self.text.len_chars());
+                    self.line_pos = self.line_pos.max(self.text.char_to_line(next));
+                }
             }
         } else {
             self.visual_pos.col += grapheme.width();

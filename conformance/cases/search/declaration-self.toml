@@ -1,0 +1,31 @@
+# `gd` and `gD` with the cursor inside the declaration itself, and after an
+# Operator where no identifier is under the cursor.
+
+[[product]]
+name = '{n}{key} from {at}'
+keys = '{at}{n}{key}'
+buffer = "int ident;\n\nvoid fn(int ident)\n{\n  int ident;\n  use(ident);\n}\nident\n"
+axes = [
+  [{ at = 'gg04l' }, { at = 'gg06l' }, { at = 'gg0$h' }, { at = '3G0$h' }, { at = '3G0$3h' }, { at = '5G$h' }, { at = '5G$3h' }, { at = '5G0' }, { at = '6G$' }, { at = '6G$4h' }, { at = 'G$' }, { at = 'G0' }, { at = '3G0' }, { at = '3G02l' }, { at = 'gg0' }, { at = 'gg0l' }],
+  [{ key = 'gd' }, { key = 'gD' }],
+  [{ n = '' }, { n = '1' }, { n = '2' }],
+]
+
+[[product]]
+name = '{op}{key}{finish} from {at}'
+keys = '{at}{op}{key}{finish}'
+buffer = "int ident;\n\nvoid fn(int ident)\n{\n  int ident;\n  use(ident);\n}\nident ;; \n"
+axes = [
+  [{ at = '2G' }, { at = '4G' }, { at = 'gg$' }, { at = '5G0' }, { at = 'G$' }, { at = 'G$h' }, { at = 'G$2h' }, { at = '3G$' }, { at = '6G$' }, { at = '7G' }, { at = '6G$4h' }, { at = 'gg06l' }, { at = '5G$3h' }],
+  [{ op = 'd', finish = '' }, { op = 'y', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = 'd', finish = 'x' }, { op = 'd', finish = '.' }, { op = 'gU', finish = '' }],
+  [{ key = 'gd' }, { key = 'gD' }],
+]
+
+[[product]]
+name = '{key} from {at} in an empty line or a line of blanks'
+keys = '{at}{key}'
+buffer = "\n   \n;;;\nfoo ;\n"
+axes = [
+  [{ at = 'gg' }, { at = '2G' }, { at = '2G$' }, { at = '3G' }, { at = '3G$' }, { at = 'G$' }, { at = 'G$h' }],
+  [{ key = 'gd' }, { key = 'gD' }, { key = 'dgd' }, { key = 'dgD' }, { key = 'ygd' }, { key = 'dgdx' }, { key = 'gdx' }, { key = 'vgd' }],
+]

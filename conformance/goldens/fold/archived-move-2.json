@@ -1,0 +1,13 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"E: 8G:m4<CR>","input":"68af5a2f20b4f4d6","text":"one two\n  three four\nfive x\nsix y\n  twelve\n  seven eight\nnine ten\neleven\nthirteen\nlast line\n","cursor":[5,0],"registers":{":":{"text":"m4","type":"charwise"}},"marks":{"'":[3,0],".":[5,0],"[":[5,0],"]":[5,0]},"folds":[[4,4]]},
+    {"name":"E: 8G:.,+1m4<CR>","input":"9197e4e89463d558","text":"one two\n  three four\nfive x\nsix y\n  twelve\nthirteen\n  seven eight\nnine ten\neleven\nlast line\n","cursor":[6,0],"registers":{":":{"text":".,+1m4","type":"charwise"}},"marks":{"'":[3,0],".":[5,0],"[":[5,0],"]":[6,0]},"folds":[[4,4]]},
+    {"name":"E: 9G:m4<CR>","input":"d579f08d66e38e29","text":"one two\n  three four\nfive x\nsix y\nthirteen\n  seven eight\nnine ten\neleven\n  twelve\nlast line\n","cursor":[5,0],"registers":{":":{"text":"m4","type":"charwise"}},"marks":{"'":[3,0],".":[5,0],"[":[5,0],"]":[5,0]},"folds":[[4,4]]},
+    {"name":"E: 9G:.,+1m4<CR>","input":"d3981c5e00259f07","text":"one two\n  three four\nfive x\nsix y\nthirteen\nlast line\n  seven eight\nnine ten\neleven\n  twelve\n","cursor":[6,0],"registers":{":":{"text":".,+1m4","type":"charwise"}},"marks":{"'":[3,0],".":[5,0],"[":[5,0],"]":[6,0]},"folds":[[4,4]]},
+    {"name":"E: 9G:-1,.m4<CR>","input":"2c22ad4852fdc3bd","text":"one two\n  three four\nfive x\nsix y\n  twelve\nthirteen\n  seven eight\nnine ten\neleven\nlast line\n","cursor":[6,0],"registers":{":":{"text":"-1,.m4","type":"charwise"}},"marks":{"'":[3,0],".":[5,0],"[":[5,0],"]":[6,0]},"folds":[[4,4]]},
+    {"name":"E: 10G:m4<CR>","input":"36cac0cdbd225599","text":"one two\n  three four\nfive x\nsix y\nlast line\n  seven eight\nnine ten\neleven\n  twelve\nthirteen\n","cursor":[5,0],"registers":{":":{"text":"m4","type":"charwise"}},"marks":{"'":[3,0],".":[5,0],"[":[5,0],"]":[5,0]},"folds":[[4,4]]},
+    {"name":"E: 10G:-1,.m4<CR>","input":"c4e7b7a994d534cd","text":"one two\n  three four\nfive x\nsix y\nthirteen\nlast line\n  seven eight\nnine ten\neleven\n  twelve\n","cursor":[6,0],"registers":{":":{"text":"-1,.m4","type":"charwise"}},"marks":{"'":[3,0],".":[5,0],"[":[5,0],"]":[6,0]},"folds":[[4,4]]},
+    {"name":"E: :9,10m4<CR>","input":"43a15376559a6c19","text":"one two\n  three four\nfive x\nsix y\nthirteen\nlast line\n  seven eight\nnine ten\neleven\n  twelve\n","cursor":[6,0],"registers":{":":{"text":"9,10m4","type":"charwise"}},"marks":{"'":[1,0],".":[5,0],"[":[5,0],"]":[6,0]},"folds":[[4,4]]}
+  ]
+}

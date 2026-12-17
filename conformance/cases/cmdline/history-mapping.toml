@@ -1,0 +1,19 @@
+# The search history after a mapping that searches more than once: of the
+# patterns one mapping searched for, only the last is kept.
+
+[[product]]
+name = '{map} then {keys}'
+keys = ':{map}<CR>{keys}'
+buffer = "foo bar baz\nfoo bar baz\nqux\n"
+axes = [
+  [{ map = 'nnoremap Q /foo<lt>CR>/bar<lt>CR>' }, { map = 'nnoremap Q /foo<lt>CR>/bar<lt>CR>/baz<lt>CR>' }, { map = 'nmap Q /foo<lt>CR>?bar<lt>CR>' }, { map = 'nnoremap Q /foo<lt>CR>' }, { map = 'nnoremap Q /foo<lt>CR>:s/bar/X/<lt>CR>/baz<lt>CR>' }, { map = 'nnoremap Q /foo<lt>CR>*' }, { map = 'nnoremap Q *#' }, { map = 'nnoremap Q /foo<lt>CR>n' }],
+  [{ keys = 'Q/<Up><CR>' }, { keys = 'Q/<Up><Up><CR>' }, { keys = 'Q/<Up><Up><Up><CR>' }, { keys = '/qux<CR>ggQ/<Up><Up><CR>' }, { keys = '/qux<CR>ggQ/<Up><Up><Up><CR>' }, { keys = 'QQ/<Up><Up><CR>' }, { keys = 'Q/qux<CR>/<Up><Up><CR>' }, { keys = 'Q/qux<CR>/<Up><Up><Up><CR>' }, { keys = 'Q:<Up><CR>' }, { keys = 'Q:<Up><Up><CR>' }, { keys = '/foo<CR>/bar<CR>/<Up><Up><CR>' }, { keys = 'Q/<C-p><C-p><CR>' }],
+]
+
+[[product]]
+name = 'a macro: {keys}'
+keys = '{keys}'
+buffer = "foo bar baz\nfoo bar baz\nqux\n"
+axes = [
+  [{ keys = 'qq/foo<CR>/bar<CR>qgg@q/<Up><Up><CR>' }, { keys = 'qq/foo<CR>/bar<CR>qgg@q/<Up><Up><Up><CR>' }, { keys = 'qq/foo<CR>/bar<CR>qgg@q/<Up><Up><Up><Up><CR>' }, { keys = ':normal /foo<C-v><CR>/bar<C-v><CR><CR>/<Up><Up><CR>' }, { keys = ':normal /foo<C-v><CR>/bar<C-v><CR><CR>/<Up><CR>' }],
+]

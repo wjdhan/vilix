@@ -1,0 +1,1145 @@
+# Text objects on a Visual region that is already selected: `aw iw aW iW`,
+# `as is` and `ap ip` grow the region at its cursor end instead of selecting
+# the object under the cursor anew (review finding P4). The cases end in
+# `<Esc>` so that the marks `<` and `>` show both ends of the region.
+
+[[case]]
+name = "words 1,1 viwoiw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 1]
+keys = 'viwoiw<Esc>'
+
+[[case]]
+name = "words 1,1 vliW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 1]
+keys = 'vliW<Esc>'
+
+[[case]]
+name = "words 1,1 Vkiw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 1]
+keys = 'Vkiw<Esc>'
+
+[[case]]
+name = "words 1,5 viwiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 5]
+keys = 'viwiW<Esc>'
+
+[[case]]
+name = "words 1,5 vloiw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 5]
+keys = 'vloiw<Esc>'
+
+[[case]]
+name = "words 1,5 VjiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 5]
+keys = 'VjiW<Esc>'
+
+[[case]]
+name = "words 1,8 viwoiw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 8]
+keys = 'viwoiw<Esc>'
+
+[[case]]
+name = "words 1,8 vliW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 8]
+keys = 'vliW<Esc>'
+
+[[case]]
+name = "words 1,8 Vkiw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 8]
+keys = 'Vkiw<Esc>'
+
+[[case]]
+name = "words 1,14 viwaw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'viwaw<Esc>'
+
+[[case]]
+name = "words 1,14 viwaW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'viwaW<Esc>'
+
+[[case]]
+name = "words 1,14 viwiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'viwiW<Esc>'
+
+[[case]]
+name = "words 1,14 viw3iw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'viw3iw<Esc>'
+
+[[case]]
+name = "words 1,14 viwoaw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'viwoaw<Esc>'
+
+[[case]]
+name = "words 1,14 viwoaW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'viwoaW<Esc>'
+
+[[case]]
+name = "words 1,14 viwoiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'viwoiW<Esc>'
+
+[[case]]
+name = "words 1,14 viwo3iw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'viwo3iw<Esc>'
+
+[[case]]
+name = "words 1,14 vlaw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'vlaw<Esc>'
+
+[[case]]
+name = "words 1,14 vlaW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'vlaW<Esc>'
+
+[[case]]
+name = "words 1,14 vliW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'vliW<Esc>'
+
+[[case]]
+name = "words 1,14 vl3iw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'vl3iw<Esc>'
+
+[[case]]
+name = "words 1,14 vloaw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'vloaw<Esc>'
+
+[[case]]
+name = "words 1,14 vloaW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'vloaW<Esc>'
+
+[[case]]
+name = "words 1,14 vloiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'vloiW<Esc>'
+
+[[case]]
+name = "words 1,14 vlo3iw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'vlo3iw<Esc>'
+
+[[case]]
+name = "words 1,14 Vjaw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'Vjaw<Esc>'
+
+[[case]]
+name = "words 1,14 VjaW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'VjaW<Esc>'
+
+[[case]]
+name = "words 1,14 VjiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'VjiW<Esc>'
+
+[[case]]
+name = "words 1,14 Vj3iw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'Vj3iw<Esc>'
+
+[[case]]
+name = "words 1,14 Vkaw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'Vkaw<Esc>'
+
+[[case]]
+name = "words 1,14 VkaW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'VkaW<Esc>'
+
+[[case]]
+name = "words 1,14 VkiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'VkiW<Esc>'
+
+[[case]]
+name = "words 1,14 Vk3iw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 14]
+keys = 'Vk3iw<Esc>'
+
+[[case]]
+name = "words 1,21 viwaw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'viwaw<Esc>'
+
+[[case]]
+name = "words 1,21 viwaW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'viwaW<Esc>'
+
+[[case]]
+name = "words 1,21 viwiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'viwiW<Esc>'
+
+[[case]]
+name = "words 1,21 viw3iw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'viw3iw<Esc>'
+
+[[case]]
+name = "words 1,21 viwoaw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'viwoaw<Esc>'
+
+[[case]]
+name = "words 1,21 viwoaW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'viwoaW<Esc>'
+
+[[case]]
+name = "words 1,21 viwoiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'viwoiW<Esc>'
+
+[[case]]
+name = "words 1,21 viwo3iw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'viwo3iw<Esc>'
+
+[[case]]
+name = "words 1,21 vlaw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'vlaw<Esc>'
+
+[[case]]
+name = "words 1,21 vlaW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'vlaW<Esc>'
+
+[[case]]
+name = "words 1,21 vliW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'vliW<Esc>'
+
+[[case]]
+name = "words 1,21 vl3iw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'vl3iw<Esc>'
+
+[[case]]
+name = "words 1,21 vloaw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'vloaw<Esc>'
+
+[[case]]
+name = "words 1,21 vloaW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'vloaW<Esc>'
+
+[[case]]
+name = "words 1,21 vloiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'vloiW<Esc>'
+
+[[case]]
+name = "words 1,21 vlo3iw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'vlo3iw<Esc>'
+
+[[case]]
+name = "words 1,21 Vjaw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'Vjaw<Esc>'
+
+[[case]]
+name = "words 1,21 VjaW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'VjaW<Esc>'
+
+[[case]]
+name = "words 1,21 VjiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'VjiW<Esc>'
+
+[[case]]
+name = "words 1,21 Vj3iw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'Vj3iw<Esc>'
+
+[[case]]
+name = "words 1,21 Vkaw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'Vkaw<Esc>'
+
+[[case]]
+name = "words 1,21 VkaW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'VkaW<Esc>'
+
+[[case]]
+name = "words 1,21 VkiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'VkiW<Esc>'
+
+[[case]]
+name = "words 1,21 Vk3iw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [1, 21]
+keys = 'Vk3iw<Esc>'
+
+[[case]]
+name = "words 2,3 viwiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [2, 3]
+keys = 'viwiW<Esc>'
+
+[[case]]
+name = "words 2,3 vloiw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [2, 3]
+keys = 'vloiw<Esc>'
+
+[[case]]
+name = "words 2,3 VjiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [2, 3]
+keys = 'VjiW<Esc>'
+
+[[case]]
+name = "words 2,8 viwoiw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [2, 8]
+keys = 'viwoiw<Esc>'
+
+[[case]]
+name = "words 2,8 vliW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [2, 8]
+keys = 'vliW<Esc>'
+
+[[case]]
+name = "words 2,8 Vkiw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [2, 8]
+keys = 'Vkiw<Esc>'
+
+[[case]]
+name = "words 4,2 viwiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [4, 2]
+keys = 'viwiW<Esc>'
+
+[[case]]
+name = "words 4,2 vloiw"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [4, 2]
+keys = 'vloiw<Esc>'
+
+[[case]]
+name = "words 4,2 VjiW"
+buffer = "one two  three, four.five\n  six seven \n\neight nine\n"
+cursor = [4, 2]
+keys = 'VjiW<Esc>'
+
+[[case]]
+name = "words viwawd"
+buffer = "one two three four\n"
+cursor = [1, 4]
+keys = 'viwawd'
+
+[[case]]
+name = "words viwawawd"
+buffer = "one two three four\n"
+cursor = [1, 4]
+keys = 'viwawawd'
+
+[[case]]
+name = "words viwoawd"
+buffer = "one two three four\n"
+cursor = [1, 4]
+keys = 'viwoawd'
+
+[[case]]
+name = "words vlo2awy"
+buffer = "one two three four\n"
+cursor = [1, 4]
+keys = 'vlo2awy'
+
+[[case]]
+name = "words viw3awy"
+buffer = "one two three four\n"
+cursor = [1, 4]
+keys = 'viw3awy'
+
+[[case]]
+name = "words viwiwiwc-<Esc>"
+buffer = "one two three four\n"
+cursor = [1, 4]
+keys = 'viwiwiwc-<Esc>'
+
+[[case]]
+name = "words wwviwoawd"
+buffer = "one two three four\n"
+cursor = [1, 0]
+keys = 'wwviwoawd'
+
+[[case]]
+name = "paragraphs p1 1,0 vjap"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [1, 0]
+keys = 'vjap<Esc>'
+
+[[case]]
+name = "paragraphs p1 1,0 Vkip"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [1, 0]
+keys = 'Vkip<Esc>'
+
+[[case]]
+name = "paragraphs p1 3,0 vj3ip"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [3, 0]
+keys = 'vj3ip<Esc>'
+
+[[case]]
+name = "paragraphs p1 4,0 vjap"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [4, 0]
+keys = 'vjap<Esc>'
+
+[[case]]
+name = "paragraphs p1 4,0 vk2ip"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [4, 0]
+keys = 'vk2ip<Esc>'
+
+[[case]]
+name = "paragraphs p1 6,0 vj3ip"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [6, 0]
+keys = 'vj3ip<Esc>'
+
+[[case]]
+name = "paragraphs p1 6,0 Vj2ap"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [6, 0]
+keys = 'Vj2ap<Esc>'
+
+[[case]]
+name = "paragraphs p1 7,0 vk2ip"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [7, 0]
+keys = 'vk2ip<Esc>'
+
+[[case]]
+name = "paragraphs p1 7,0 Vkip"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [7, 0]
+keys = 'Vkip<Esc>'
+
+[[case]]
+name = "paragraphs p2 1,2 Vj2ap"
+buffer = "x y\n\n  \n\nz w\nq\n"
+cursor = [1, 2]
+keys = 'Vj2ap<Esc>'
+
+[[case]]
+name = "paragraphs p2 3,1 vjap"
+buffer = "x y\n\n  \n\nz w\nq\n"
+cursor = [3, 1]
+keys = 'vjap<Esc>'
+
+[[case]]
+name = "paragraphs p2 3,1 Vkip"
+buffer = "x y\n\n  \n\nz w\nq\n"
+cursor = [3, 1]
+keys = 'Vkip<Esc>'
+
+[[case]]
+name = "paragraphs p2 5,1 vj3ip"
+buffer = "x y\n\n  \n\nz w\nq\n"
+cursor = [5, 1]
+keys = 'vj3ip<Esc>'
+
+[[case]]
+name = "paragraphs p2 6,0 vjap"
+buffer = "x y\n\n  \n\nz w\nq\n"
+cursor = [6, 0]
+keys = 'vjap<Esc>'
+
+[[case]]
+name = "paragraphs p2 6,0 vk2ip"
+buffer = "x y\n\n  \n\nz w\nq\n"
+cursor = [6, 0]
+keys = 'vk2ip<Esc>'
+
+[[case]]
+name = "paragraphs vipapd"
+buffer = "a\n\nb\nc\n\nd\n"
+cursor = [1, 0]
+keys = 'vipapd'
+
+[[case]]
+name = "paragraphs vjipy"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [3, 0]
+keys = 'vjipy'
+
+[[case]]
+name = "paragraphs Vkapd"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [7, 0]
+keys = 'Vkapd'
+
+[[case]]
+name = "sentences s1 1,0 visis"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 0]
+keys = 'visis<Esc>'
+
+[[case]]
+name = "sentences s1 1,0 vas2as"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 0]
+keys = 'vas2as<Esc>'
+
+[[case]]
+name = "sentences s1 1,0 Vj3is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 0]
+keys = 'Vj3is<Esc>'
+
+[[case]]
+name = "sentences s1 1,1 vasas"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 1]
+keys = 'vasas<Esc>'
+
+[[case]]
+name = "sentences s1 1,1 Vjas"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 1]
+keys = 'Vjas<Esc>'
+
+[[case]]
+name = "sentences s1 1,4 vis2is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 4]
+keys = 'vis2is<Esc>'
+
+[[case]]
+name = "sentences s1 1,4 vaso3is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 4]
+keys = 'vaso3is<Esc>'
+
+[[case]]
+name = "sentences s1 1,4 vlo2as"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 4]
+keys = 'vlo2as<Esc>'
+
+[[case]]
+name = "sentences s1 1,6 viso2is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 6]
+keys = 'viso2is<Esc>'
+
+[[case]]
+name = "sentences s1 1,6 vasois"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 6]
+keys = 'vasois<Esc>'
+
+[[case]]
+name = "sentences s1 1,6 Vj2as"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 6]
+keys = 'Vj2as<Esc>'
+
+[[case]]
+name = "sentences s1 1,7 visoas"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 7]
+keys = 'visoas<Esc>'
+
+[[case]]
+name = "sentences s1 1,7 vlis"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 7]
+keys = 'vlis<Esc>'
+
+[[case]]
+name = "sentences s1 1,7 vlo3is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 7]
+keys = 'vlo3is<Esc>'
+
+[[case]]
+name = "sentences s1 1,8 vasas"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 8]
+keys = 'vasas<Esc>'
+
+[[case]]
+name = "sentences s1 1,8 vaso2is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 8]
+keys = 'vaso2is<Esc>'
+
+[[case]]
+name = "sentences s1 1,8 Vj3is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 8]
+keys = 'Vj3is<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 visas"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'visas<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vis2as"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vis2as<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vis2is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vis2is<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 visoas"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'visoas<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 visois"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'visois<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 viso2is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'viso2is<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 viso3is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'viso3is<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vasis"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vasis<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vas2as"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vas2as<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vas3is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vas3is<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vasoas"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vasoas<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vaso2as"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vaso2as<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vaso2is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vaso2is<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vlas"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vlas<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vlis"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vlis<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vl2is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vl2is<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vl3is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vl3is<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vlois"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vlois<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vlo2as"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vlo2as<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 vlo3is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'vlo3is<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 Vjas"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'Vjas<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 Vj2as"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'Vj2as<Esc>'
+
+[[case]]
+name = "sentences s1 1,10 Vj2is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [1, 10]
+keys = 'Vj2is<Esc>'
+
+[[case]]
+name = "sentences s1 2,2 visas"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [2, 2]
+keys = 'visas<Esc>'
+
+[[case]]
+name = "sentences s1 2,2 viso3is"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [2, 2]
+keys = 'viso3is<Esc>'
+
+[[case]]
+name = "sentences s1 2,2 vlo2as"
+buffer = "a. b c.  d e.\nf g.\n\nh i. j\n"
+cursor = [2, 2]
+keys = 'vlo2as<Esc>'
+
+[[case]]
+name = "sentences s2 1,2 visas"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 2]
+keys = 'visas<Esc>'
+
+[[case]]
+name = "sentences s2 1,2 vl2as"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 2]
+keys = 'vl2as<Esc>'
+
+[[case]]
+name = "sentences s2 1,2 Vjis"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 2]
+keys = 'Vjis<Esc>'
+
+[[case]]
+name = "sentences s2 1,8 vas2is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 8]
+keys = 'vas2is<Esc>'
+
+[[case]]
+name = "sentences s2 1,8 vl2as"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 8]
+keys = 'vl2as<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 visas"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'visas<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 visis"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'visis<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vis2is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vis2is<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vis3is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vis3is<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 visois"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'visois<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 viso2as"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'viso2as<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 viso3is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'viso3is<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vasas"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vasas<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vas2as"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vas2as<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vas2is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vas2is<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vasoas"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vasoas<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vasois"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vasois<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vaso2is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vaso2is<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vaso3is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vaso3is<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vlis"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vlis<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vl2as"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vl2as<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vl3is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vl3is<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vloas"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vloas<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vlo2as"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vlo2as<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 vlo2is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'vlo2is<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 Vjas"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'Vjas<Esc>'
+
+[[case]]
+name = "sentences s2 1,12 Vjis"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [1, 12]
+keys = 'Vjis<Esc>'
+
+[[case]]
+name = "sentences s2 2,2 vis2is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 2]
+keys = 'vis2is<Esc>'
+
+[[case]]
+name = "sentences s2 2,2 vasis"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 2]
+keys = 'vasis<Esc>'
+
+[[case]]
+name = "sentences s2 2,2 vlo2as"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 2]
+keys = 'vlo2as<Esc>'
+
+[[case]]
+name = "sentences s2 2,8 visas"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 8]
+keys = 'visas<Esc>'
+
+[[case]]
+name = "sentences s2 2,8 vaso3is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 8]
+keys = 'vaso3is<Esc>'
+
+[[case]]
+name = "sentences s2 2,8 vlo2as"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 8]
+keys = 'vlo2as<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 visois"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'visois<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 viso2as"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'viso2as<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 viso3is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'viso3is<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 vasoas"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'vasoas<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 vaso2as"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'vaso2as<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 vaso2is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'vaso2is<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 vlas"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'vlas<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 vlis"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'vlis<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 vloas"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'vloas<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 vlois"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'vlois<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 vlo2is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'vlo2is<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 vlo3is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'vlo3is<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 Vjis"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'Vjis<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 Vj2as"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'Vj2as<Esc>'
+
+[[case]]
+name = "sentences s2 2,14 Vj3is"
+buffer = "One two.  Three\nfour!  Five? Six.\n"
+cursor = [2, 14]
+keys = 'Vj3is<Esc>'
+
+[[case]]
+name = "sentences wvisasd"
+buffer = "a. b c. d e.\n"
+cursor = [1, 0]
+keys = 'wvisasd'
+
+[[case]]
+name = "sentences visasy"
+buffer = "a. b c. d e.\n"
+cursor = [1, 0]
+keys = 'visasy'
+
+[[case]]
+name = "sentences $visoasd"
+buffer = "a. b c. d e.\n"
+cursor = [1, 0]
+keys = '$visoasd'
+
+[[case]]
+name = "sentences $viso2isy"
+buffer = "a. b c. d e.\n"
+cursor = [1, 0]
+keys = '$viso2isy'
+
+[[case]]
+name = "paragraphs p1 3,0 vipap"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [3, 0]
+keys = 'vipap<Esc>'
+
+[[case]]
+name = "paragraphs p1 4,0 V2ap"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [4, 0]
+keys = 'V2ap<Esc>'
+
+[[case]]
+name = "paragraphs p1 5,0 vipoap"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [5, 0]
+keys = 'vipoap<Esc>'
+
+[[case]]
+name = "paragraphs p1 6,0 vapap"
+buffer = "a\n\nb\nc\n\n\nd\n"
+cursor = [6, 0]
+keys = 'vapap<Esc>'
+

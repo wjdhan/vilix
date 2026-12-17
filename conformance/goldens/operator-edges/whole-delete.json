@@ -1,0 +1,11 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"dd on 'only'","input":"96a88ef0795de3cc","text":"\n","cursor":[1,0],"registers":{"\"":{"text":"only\n","type":"linewise"},"1":{"text":"only\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"1Gdd on 'only'","input":"9f3c84a2809fcb70","text":"\n","cursor":[1,0],"registers":{"\"":{"text":"only\n","type":"linewise"},"1":{"text":"only\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"mA2dd on 'only'","input":"43223dded56ad9cc","text":"only\n","cursor":[1,0],"marks":{"A":[1,0]}},
+    {"name":"GmAGggdG on 'one\\ntwo\\nthree'","input":"3c8079b8702777f9","text":"\n","cursor":[1,0],"registers":{"\"":{"text":"one\ntwo\nthree\n","type":"linewise"},"1":{"text":"one\ntwo\nthree\n","type":"linewise"}},"marks":{".":[1,0],"A":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"2GmBgg3dd on 'one\\ntwo\\nthree'","input":"4d7f33b5ad908721","text":"\n","cursor":[1,0],"registers":{"\"":{"text":"one\ntwo\nthree\n","type":"linewise"},"1":{"text":"one\ntwo\nthree\n","type":"linewise"}},"marks":{".":[1,0],"B":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"GmAggVGD on 'one\\ntwo\\nthree'","input":"113e08525286fc80","text":"\n","cursor":[1,0],"registers":{"\"":{"text":"one\ntwo\nthree\n","type":"linewise"},"1":{"text":"one\ntwo\nthree\n","type":"linewise"}},"marks":{".":[1,0],"<":[1,0],">":[1,0],"A":[1,0],"[":[1,0],"]":[1,0]}}
+  ]
+}

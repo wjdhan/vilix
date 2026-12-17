@@ -1,0 +1,13 @@
+[defaults]
+buffer = "word01 word02 word03 word04 word05 word06 word07 word08 word09 word10 word11 word12 word13 word14\nword01 word02 word03 word04 word05 word06 word07 word08 word09 word10 word11 word12 word13 word14\n"
+options = {wrap = false}
+
+[[product]]
+name = "{mode}{count}{scroll}{after} on a wide line"
+keys = "{mode}{count}{scroll}{after}"
+axes = [
+    [{mode = "v"}, {mode = "V"}, {mode = "<C-v>"}],
+    [{count = ""}, {count = "2"}],
+    [{scroll = "zh"}, {scroll = "zl"}, {scroll = "z2h"}, {scroll = "z2l"}, {scroll = "zH"}, {scroll = "zL"}, {scroll = "zs"}, {scroll = "ze"}],
+    [{after = ""}, {after = "x"}],
+]

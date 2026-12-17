@@ -68,6 +68,11 @@ impl SignatureHelp {
 }
 
 impl Component for SignatureHelp {
+    /// Keys pass through to the layer behind.
+    fn typeahead_focus(&self, _editor: &helix_view::Editor) -> Option<crate::vim::Focus> {
+        None
+    }
+
     fn handle_event(&mut self, event: &Event, _cx: &mut Context) -> EventResult {
         let Event::Key(event) = event else {
             return EventResult::Ignored(None);

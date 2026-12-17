@@ -1,0 +1,25 @@
+[[product]]
+name = 'marks on intermediate lines and removed indentation after {join}'
+buffer = "abcdefghij\n    content\n  한글\nlast\n"
+keys = 'jmalmb^mcj^mdgg{join}'
+axes = [[{join='J'}, {join='3J'}, {join='3gJ'}]]
+
+[defaults]
+buffer = " One. Two more.\nend.\n\n Next. Another. End.\n\nlast.\n"
+
+[[product]]
+name = 'boundary mark {how}{mark}: {variant}'
+keys = '{start}{count}{how}{mark}'
+axes = [
+  [{mark='('}, {mark=')'}, {mark='{'}, {mark='}'}],
+  [{how="'"}, {how='`'}],
+  [{variant='plain',start='w',count=''}, {variant='count',start='3j2w',count='2'}, {variant='buffer edge',start='G$',count=''}],
+]
+
+[[case]]
+name = 'delete a list and a range of marks'
+keys = 'mambmcmDjmE:delmarks a-c E<CR>'
+
+[[case]]
+name = 'delete local marks but leave file marks'
+keys = 'mamA:delmarks!<CR>'

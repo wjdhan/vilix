@@ -1,0 +1,13 @@
+# Virtual Replace mode (ticket 91, item 2): what an undo and a redo of a
+# `gR` that typed a line break leave, the mark `.` among it.
+
+[defaults]
+buffer = "abc def\nnext\nlast\n"
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = 'gRxx<CR>yy<Esc>' }, { keys = 'gRxx<CR><Esc>' }, { keys = 'gR<CR>yy<Esc>' }, { keys = 'gRxx<CR>yy<CR>zz<Esc>' }, { keys = '2gRx<CR>y<Esc>' }, { keys = 'GgRxx<CR>yy<Esc>' }, { keys = 'jgRxx<CR>yy<Esc>' }, { keys = 'gRxx<Esc>' }, { keys = 'Rxx<CR>yy<Esc>' }, { keys = '$gRxx<CR>yy<Esc>' }],
+  [{ then = '' }, { then = 'u' }, { then = 'u<C-r>' }, { then = 'u<C-r>u' }, { then = 'u<C-r>u<C-r>' }, { then = 'j.' }, { then = 'j.u<C-r>' }],
+]

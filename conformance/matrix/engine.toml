@@ -1,0 +1,258 @@
+# Conformance matrix, family `engine`: the entries owned by ticket 05.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-R'
+tag = 'CTRL-R'
+description = "redo changes which were undone with 'u'"
+ticket = 5
+status = "supported"
+cases = ['engine/undo.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '$'
+tag = '$'
+description = 'cursor to the end of Nth next line'
+ticket = 5
+status = "supported"
+cases = ['engine/motions.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '.'
+tag = '.'
+description = 'repeat last change with count replaced with N'
+ticket = 5
+status = "supported"
+cases = [
+    'engine/repeat.toml',
+    'repeat/dot-block-1.toml',
+    'repeat/dot-block-2.toml',
+    'repeat/dot-changes-1.toml',
+    'repeat/dot-changes-2.toml',
+    'repeat/dot-count.toml',
+    'repeat/dot-insert-1.toml',
+    'repeat/dot-insert-2.toml',
+    'repeat/dot-not.toml',
+    'repeat/dot-visual-1.toml',
+    'repeat/dot-visual-2.toml',
+    'repeat/dot-visual-3.toml',
+]
+
+[[entry]]
+mode = 'normal'
+keys = '0'
+tag = '0'
+description = 'cursor to the first char of the line'
+ticket = 5
+status = "supported"
+cases = ['engine/motions.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '1'
+tag = 'count'
+description = 'prepend to command to give a count'
+ticket = 5
+status = "supported"
+cases = ['engine/count.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '2'
+tag = 'count'
+description = 'prepend to command to give a count'
+ticket = 5
+status = "supported"
+cases = ['engine/count.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '3'
+tag = 'count'
+description = 'prepend to command to give a count'
+ticket = 5
+status = "supported"
+cases = ['engine/count.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '4'
+tag = 'count'
+description = 'prepend to command to give a count'
+ticket = 5
+status = "supported"
+cases = ['engine/count.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '5'
+tag = 'count'
+description = 'prepend to command to give a count'
+ticket = 5
+status = "supported"
+cases = ['engine/count.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '6'
+tag = 'count'
+description = 'prepend to command to give a count'
+ticket = 5
+status = "supported"
+cases = ['engine/count.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '7'
+tag = 'count'
+description = 'prepend to command to give a count'
+ticket = 5
+status = "supported"
+cases = ['engine/count.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '8'
+tag = 'count'
+description = 'prepend to command to give a count'
+ticket = 5
+status = "supported"
+cases = ['engine/count.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '9'
+tag = 'count'
+description = 'prepend to command to give a count'
+ticket = 5
+status = "supported"
+cases = ['engine/count.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ':'
+tag = ':'
+description = 'start entering an Ex command'
+ticket = 5
+status = "supported"
+cases = ['engine/ex.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'a'
+tag = 'a'
+description = 'append text after the cursor N times'
+ticket = 5
+status = "supported"
+cases = ['engine/insert.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'b'
+tag = 'b'
+description = 'cursor N words backward'
+ticket = 5
+status = "supported"
+cases = ['engine/motions.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'd{motion}'
+tag = 'd'
+description = 'delete Nmove text [into register x]'
+ticket = 5
+status = "supported"
+cases = ['engine/delete.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'dd'
+tag = 'dd'
+description = 'delete N lines [into register x]'
+ticket = 5
+status = "supported"
+cases = ['engine/delete.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'e'
+tag = 'e'
+description = 'cursor forward to the end of word N'
+ticket = 5
+status = "supported"
+cases = ['engine/motions.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'h'
+tag = 'h'
+description = 'cursor N chars to the left'
+ticket = 5
+status = "supported"
+cases = ['engine/motions.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'i'
+tag = 'i'
+description = 'insert text before the cursor N times'
+ticket = 5
+status = "supported"
+cases = ['engine/insert.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'j'
+tag = 'j'
+description = 'cursor N lines downward'
+ticket = 5
+status = "supported"
+cases = ['engine/motions.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'k'
+tag = 'k'
+description = 'cursor N lines upward'
+ticket = 5
+status = "supported"
+cases = ['engine/motions.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'l'
+tag = 'l'
+description = 'cursor N chars to the right'
+ticket = 5
+status = "supported"
+cases = ['engine/motions.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'u'
+tag = 'u'
+description = 'undo changes'
+ticket = 5
+status = "supported"
+cases = ['engine/undo.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'w'
+tag = 'w'
+description = 'cursor N words forward'
+ticket = 5
+status = "supported"
+cases = ['engine/motions.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'x'
+tag = 'x'
+description = 'delete N characters under and after the cursor [into register x]'
+ticket = 5
+status = "supported"
+cases = ['engine/delete.toml']

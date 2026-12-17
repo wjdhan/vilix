@@ -1,0 +1,59 @@
+# `tabstop`: the column `j` and `k` aim for is counted with tabs this wide.
+# Pinned for the case, and set with `:set` while it runs.
+
+[[case]]
+name = 'j from behind a tab, tabstop at its default'
+buffer = "\tx\nabcdefghijklmnopqrstuvwxyz\n"
+cursor = [1, 1]
+keys = 'j'
+
+[[case]]
+name = 'j from behind a tab, tabstop=4'
+buffer = "\tx\nabcdefghijklmnopqrstuvwxyz\n"
+cursor = [1, 1]
+keys = 'j'
+options = { tabstop = 4 }
+
+[[case]]
+name = 'k onto a line of tabs, tabstop=3'
+buffer = "\t\t\tx\nabcdefghijklmnopqrstuvwxyz\n"
+cursor = [2, 7]
+keys = 'k'
+options = { tabstop = 3 }
+
+[[case]]
+name = '3j keeps the column across tabs, tabstop=2'
+buffer = "abcdefgh\n\t\tx\n\ty\nabcdefgh\n"
+cursor = [1, 5]
+keys = '3j'
+options = { tabstop = 2 }
+
+[[case]]
+name = ':set ts=4 then j'
+buffer = "\tx\nabcdefghijklmnopqrstuvwxyz\n"
+cursor = [1, 1]
+keys = ':set ts=4<CR>j'
+
+[[case]]
+name = ':setlocal tabstop=2 then j'
+buffer = "\tx\nabcdefghijklmnopqrstuvwxyz\n"
+cursor = [1, 1]
+keys = ':setlocal tabstop=2<CR>j'
+
+[[case]]
+name = ':setglobal ts=4 leaves the buffer at 8'
+buffer = "\tx\nabcdefghijklmnopqrstuvwxyz\n"
+cursor = [1, 1]
+keys = ':setglobal ts=4<CR>j'
+
+[[case]]
+name = ':set ts=4 and back with ts&'
+buffer = "\tx\nabcdefghijklmnopqrstuvwxyz\n"
+cursor = [1, 1]
+keys = ':set ts=4 ts&<CR>j'
+
+[[case]]
+name = 'a wrong argument ends :set, those before it are done'
+buffer = "\tx\nabcdefghijklmnopqrstuvwxyz\n"
+cursor = [1, 1]
+keys = ':set ts=4 nosuchoption ts=2<CR>j'

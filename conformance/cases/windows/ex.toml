@@ -1,0 +1,268 @@
+# The Ex commands of the window layout: `:split`, `:vsplit`, `:new`, `:vnew`,
+# `:only`, `:close`, `:hide` with counts and `!`, `:resize` and
+# `:vertical resize` with `N`, `+N` and `-N`. They use the rules of the
+# `CTRL-W` keys.
+
+[defaults]
+buffer = """
+one
+two
+three
+"""
+
+# :split, :vsplit, :new, :vnew
+[[case]]
+name = ':split'
+keys = ':split<CR>'
+
+[[case]]
+name = ':sp'
+keys = ':sp<CR>'
+
+[[case]]
+name = ':split with a count'
+keys = ':5split<CR>'
+
+[[case]]
+name = ':split with a count larger than the screen'
+keys = ':99sp<CR>'
+
+[[case]]
+name = ':split!'
+keys = ':split!<CR>'
+
+[[case]]
+name = ':split with splitbelow'
+keys = ':split<CR>'
+options = { splitbelow = true }
+
+[[case]]
+name = ':split twice without equalalways'
+keys = ':split<CR>:split<CR>'
+options = { equalalways = false }
+
+[[case]]
+name = ':vsplit'
+keys = ':vsplit<CR>'
+
+[[case]]
+name = ':vs'
+keys = ':vs<CR>'
+
+[[case]]
+name = ':vsplit with a count'
+keys = ':30vsplit<CR>'
+
+[[case]]
+name = ':vsplit with a count larger than the screen'
+keys = ':999vs<CR>'
+
+[[case]]
+name = ':vsplit with splitright'
+keys = ':vsplit<CR>'
+options = { splitright = true }
+
+[[case]]
+name = ':vertical split'
+keys = ':vertical split<CR>'
+
+[[case]]
+name = ':vert with a count before sp'
+keys = ':vert 25sp<CR>'
+
+[[case]]
+name = ':new'
+keys = ':new<CR>'
+
+[[case]]
+name = ':new with a count'
+keys = ':5new<CR>'
+
+[[case]]
+name = ':new with a count larger than the screen'
+keys = ':99new<CR>'
+
+[[case]]
+name = ':new: the old window still shows the text'
+keys = ':new<CR><C-w>j'
+
+[[case]]
+name = ':vnew'
+keys = ':vnew<CR>'
+
+[[case]]
+name = ':vne with a count'
+keys = ':10vne<CR>'
+
+[[case]]
+name = ':vertical new'
+keys = ':vertical new<CR>'
+
+[[case]]
+name = ':split until there is no room'
+keys = ':split<CR>:split<CR>:split<CR>:split<CR>:split<CR>:split<CR>:split<CR>:split<CR>:split<CR>:split<CR>:split<CR>:split<CR>'
+
+# :only, :close, :hide
+[[case]]
+name = ':only'
+keys = '<C-w>s<C-w>v:only<CR>'
+
+[[case]]
+name = ':on'
+keys = '<C-w>s<C-w>j:on<CR>'
+
+[[case]]
+name = ':only with a count: that window stays'
+keys = '<C-w>s<C-w>nifoo<Esc>:3only<CR>'
+
+[[case]]
+name = ':only in the only window'
+keys = ':only<CR>'
+
+[[case]]
+name = ':only leaves a window with a changed buffer without hidden'
+keys = '<C-w>nix<Esc><C-w>j<C-w>v:only<CR>'
+options = { hidden = false }
+
+[[case]]
+name = ':only! closes it'
+keys = '<C-w>nix<Esc><C-w>j<C-w>v:only!<CR>'
+options = { hidden = false }
+
+[[case]]
+name = ':close'
+keys = '<C-w>s:close<CR>'
+
+[[case]]
+name = ':clo of the lower window'
+keys = '<C-w>s<C-w>j:clo<CR>'
+
+[[case]]
+name = ':close with a count: that window is closed'
+keys = '<C-w>s<C-w>s:3close<CR>'
+
+[[case]]
+name = ':close with a count larger than the number of windows is an error'
+keys = '<C-w>s:9close<CR>'
+
+[[case]]
+name = ':close in the last window is an error'
+keys = ':close<CR>'
+
+[[case]]
+name = ':close of the only window of a changed buffer without hidden fails'
+keys = '<C-w>nix<Esc>:close<CR>'
+options = { hidden = false }
+
+[[case]]
+name = ':close! closes it'
+keys = '<C-w>nix<Esc>:close!<CR>'
+options = { hidden = false }
+
+[[case]]
+name = ':close without equalalways: the next window gets the lines'
+keys = '<C-w>s<C-w>s<C-w>j:close<CR>'
+options = { equalalways = false }
+
+[[case]]
+name = ':hide'
+keys = '<C-w>s:hide<CR>'
+
+[[case]]
+name = ':hid with a count'
+keys = '<C-w>s<C-w>s:1hid<CR>'
+
+[[case]]
+name = ':hide in the last window is an error'
+keys = ':hide<CR>'
+
+[[case]]
+name = ':hide of the only window of a changed buffer without hidden'
+keys = '<C-w>nix<Esc>:hide<CR>'
+options = { hidden = false }
+
+# :resize and :vertical resize
+[[case]]
+name = ':resize N'
+keys = '<C-w>s:resize 5<CR>'
+
+[[case]]
+name = ':res N'
+keys = '<C-w>s:res 15<CR>'
+
+[[case]]
+name = ':resize +N'
+keys = '<C-w>s:resize +3<CR>'
+
+[[case]]
+name = ':resize -N'
+keys = '<C-w>s:resize -3<CR>'
+
+[[case]]
+name = ':resize +N without a space'
+keys = '<C-w>s:res+3<CR>'
+
+[[case]]
+name = ':resize: as high as possible'
+keys = '<C-w>s<C-w>s:resize<CR>'
+
+[[case]]
+name = ':resize with a height larger than the room'
+keys = '<C-w>s:resize 99<CR>'
+
+[[case]]
+name = ':resize 0: one line stays'
+keys = '<C-w>s:resize 0<CR>'
+
+[[case]]
+name = ':resize -N below one line'
+keys = '<C-w>s:resize -99<CR>'
+
+[[case]]
+name = ':resize + without a number changes nothing'
+keys = '<C-w>s:resize +<CR>'
+
+[[case]]
+name = ':resize in the only window: the lines are left unused'
+keys = ':resize 10<CR>'
+
+[[case]]
+name = ':resize with the number of a window'
+keys = '<C-w>s<C-w>s:2resize 3<CR>'
+
+[[case]]
+name = ':resize of a row'
+keys = '<C-w>s<C-w>v:resize 5<CR>'
+
+[[case]]
+name = ':vertical resize N'
+keys = '<C-w>v:vertical resize 10<CR>'
+
+[[case]]
+name = ':vert res +N'
+keys = '<C-w>v:vert res +5<CR>'
+
+[[case]]
+name = ':vert res -N'
+keys = '<C-w>v:vert res -5<CR>'
+
+[[case]]
+name = ':vertical resize: as wide as possible'
+keys = '<C-w>v<C-w>v:vertical resize<CR>'
+
+[[case]]
+name = ':vertical resize with a width larger than the room'
+keys = '<C-w>v:vertical resize 999<CR>'
+
+[[case]]
+name = ':vertical resize 0: one column stays'
+keys = '<C-w>v:vertical resize 0<CR>'
+
+[[case]]
+name = ':vertical resize in the only window does nothing'
+keys = ':vertical resize 10<CR>'
+
+[[case]]
+name = ':vertical resize with the number of a window'
+keys = '<C-w>v<C-w>v:vertical 3resize 5<CR>'
+options = { winwidth = 1 }

@@ -1,0 +1,75 @@
+# `.` after an insert: the edits made while typing. And after Replace mode.
+# The commands that begin an insert are in `dot-insert-1.toml`.
+
+[defaults]
+buffer = """
+one two three four five
+  indented line here
+third line
+
+fifth line is the longest line of all here
+last
+"""
+
+# The edits made while typing
+[[product]]
+name = 'i{typed}{then}'
+keys = 'i{typed}<Esc>{then}'
+cursor = [1, 8]
+axes = [
+  [
+    { typed = 'foo bar<C-w>x' }, { typed = 'foo bar<C-u>x' },
+    { typed = 'foo<CR>bar' },
+    { typed = '<C-w>' }, { typed = '<C-u>' }, { typed = '<Tab>x' },
+    { typed = '<C-t>x' }, { typed = '<C-d>x' }, { typed = 'a<C-v>065b' }, { typed = 'a<C-k>a:b' },
+    { typed = '<C-r>"' }, { typed = '<C-e>' }, { typed = '<C-y><C-y>' }, { typed = 'ab<C-h>c' },
+    { typed = 'x<C-o>~y' }, { typed = 'foo<C-g>ubar' }, { typed = 'foo<Left>bar' },
+    { typed = 'foo<Right>bar' }, { typed = 'foo<Up>bar' }, { typed = 'foo<Down>bar' },
+    { typed = 'foo<Home>bar' }, { typed = 'foo<End>bar' }, { typed = 'foo<C-g>jbar' },
+    { typed = 'ab<C-o>xcd' }, { typed = 'ab<C-o>dwcd' },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'j.' }, { then = '2.' }, { then = 'jj.' }],
+]
+
+# The edits made with `<BS>` and `<Del>`, keys with no character form
+[[product]]
+name = 'i{typed}{then}'
+keys = 'i{typed}<Esc>{then}'
+cursor = [1, 8]
+skip = ['registers..']
+skip_reason = 'the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation'
+axes = [
+  [
+    { typed = 'foo<BS>x' }, { typed = 'foo<CR><BS>bar' }, { typed = '<BS><BS>' }, { typed = '<Del>' },
+    { typed = 'foo<Del><Del>' },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'j.' }, { then = '2.' }, { then = 'jj.' }],
+]
+
+# Replace mode and Virtual Replace mode
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+cursor = [1, 4]
+axes = [
+  [
+    { keys = 'Rfoo<Esc>' }, { keys = '2Rfoo<Esc>' }, { keys = 'Rfoo<CR>bar<Esc>' },
+    { keys = 'R<Esc>' }, { keys = 'gRfoo<Esc>' }, { keys = '3gRfo<Esc>' }, { keys = 'grx' }, { keys = '3grx' },
+  ],
+  [{ then = '.' }, { then = 'j.' }, { then = '2.' }, { then = 'j$.' }, { then = '3j.' }, { then = 'G$.' }, { then = '.u' }],
+]
+
+# Replace mode with `<BS>` and `<Insert>`, keys with no character form
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+cursor = [1, 4]
+skip = ['registers..']
+skip_reason = 'the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation'
+axes = [
+  [
+    { keys = 'Rfoo<BS>x<Esc>' }, { keys = 'Rfoo<Insert>bar<Esc>' }, { keys = 'ifoo<Insert>bar<Esc>' },
+    { keys = 'Rab<BS><BS><BS>c<Esc>' },
+  ],
+  [{ then = '.' }, { then = 'j.' }, { then = '2.' }, { then = 'j$.' }, { then = '3j.' }, { then = 'G$.' }, { then = '.u' }],
+]

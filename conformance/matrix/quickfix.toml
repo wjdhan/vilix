@@ -1,0 +1,122 @@
+# Conformance matrix, family `quickfix`: the entries owned by ticket 28.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = '[q'
+tag = '[q'
+description = 'mapped to :cprevious'
+ticket = 28
+status = "supported"
+cases = ['quickfix/keys-quickfix.toml']
+hand_written = 'helix-term/tests/test/vim/quickfix.rs::the_keys_of_the_quickfix_list_say_what_their_commands_say'
+
+[[entry]]
+mode = 'normal'
+keys = ']q'
+tag = ']q'
+description = 'mapped to :cnext'
+ticket = 28
+status = "supported"
+cases = ['quickfix/keys-quickfix.toml']
+hand_written = 'helix-term/tests/test/vim/quickfix.rs::the_keys_of_the_quickfix_list_say_what_their_commands_say'
+
+[[entry]]
+mode = 'normal'
+keys = '[Q'
+tag = '[Q'
+description = 'mapped to :crewind'
+ticket = 28
+status = "supported"
+cases = ['quickfix/keys-quickfix.toml']
+hand_written = 'helix-term/tests/test/vim/quickfix.rs::the_keys_of_the_quickfix_list_say_what_their_commands_say'
+
+[[entry]]
+mode = 'normal'
+keys = ']Q'
+tag = ']Q'
+description = 'mapped to :clast'
+ticket = 28
+status = "supported"
+cases = ['quickfix/keys-quickfix.toml']
+hand_written = 'helix-term/tests/test/vim/quickfix.rs::the_keys_of_the_quickfix_list_say_what_their_commands_say'
+
+[[entry]]
+mode = 'normal'
+keys = '[ CTRL-Q'
+tag = '[CTRL-Q'
+description = 'mapped to :cpfile'
+ticket = 28
+status = "supported"
+cases = ['quickfix/keys-quickfix.toml']
+hand_written = 'helix-term/tests/test/vim/quickfix.rs::the_keys_of_the_quickfix_list_say_what_their_commands_say'
+
+[[entry]]
+mode = 'normal'
+keys = '] CTRL-Q'
+tag = ']CTRL-Q'
+description = 'mapped to :cnfile'
+ticket = 28
+status = "supported"
+cases = ['quickfix/keys-quickfix.toml']
+hand_written = 'helix-term/tests/test/vim/quickfix.rs::the_keys_of_the_quickfix_list_say_what_their_commands_say'
+
+[[entry]]
+mode = 'normal'
+keys = '[l'
+tag = '[l'
+description = 'mapped to :lprevious'
+ticket = 28
+status = "supported"
+cases = ['quickfix/keys-location.toml']
+hand_written = 'helix-term/tests/test/vim/quickfix.rs::the_keys_of_the_location_list_say_what_their_commands_say'
+
+[[entry]]
+mode = 'normal'
+keys = ']l'
+tag = ']l'
+description = 'mapped to :lnext'
+ticket = 28
+status = "supported"
+cases = ['quickfix/keys-location.toml']
+hand_written = 'helix-term/tests/test/vim/quickfix.rs::the_keys_of_the_location_list_say_what_their_commands_say'
+
+[[entry]]
+mode = 'normal'
+keys = '[L'
+tag = '[L'
+description = 'mapped to :lrewind'
+ticket = 28
+status = "supported"
+cases = ['quickfix/keys-location.toml']
+hand_written = 'helix-term/tests/test/vim/quickfix.rs::the_keys_of_the_location_list_say_what_their_commands_say'
+
+[[entry]]
+mode = 'normal'
+keys = ']L'
+tag = ']L'
+description = 'mapped to :llast'
+ticket = 28
+status = "supported"
+cases = ['quickfix/keys-location.toml']
+hand_written = 'helix-term/tests/test/vim/quickfix.rs::the_keys_of_the_location_list_say_what_their_commands_say'
+
+[[entry]]
+mode = 'normal'
+keys = '[ CTRL-L'
+tag = '[CTRL-L'
+description = 'mapped to :lpfile'
+ticket = 28
+status = "supported"
+cases = ['quickfix/keys-location.toml']
+hand_written = 'helix-term/tests/test/vim/quickfix.rs::the_keys_of_the_location_list_say_what_their_commands_say'
+
+[[entry]]
+mode = 'normal'
+keys = '] CTRL-L'
+tag = ']CTRL-L'
+description = 'mapped to :lnfile'
+ticket = 28
+status = "supported"
+cases = ['quickfix/keys-location.toml']
+hand_written = 'helix-term/tests/test/vim/quickfix.rs::the_keys_of_the_location_list_say_what_their_commands_say'

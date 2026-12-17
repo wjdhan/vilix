@@ -1,0 +1,37 @@
+# The quickfix window: `:copen`, `:cclose` and `:cwindow` with and without
+# a height, what the window lists (`file|line col| text`), `<CR>` in it,
+# and that its text takes no change. The list has four entries in one
+# buffer. A Golden holds the windows, and the text and the cursor of the
+# current one: after `:copen` that is the quickfix window.
+
+[[product]]
+name = '{open}{then}'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<CR>five two<Esc>gg:vimgrep /two/g %<CR>{open}{then}'
+axes = [
+  [
+    { open = ':cw 4<CR>' },
+    { open = ':cn<CR>:cope<CR>' },
+    { open = '<C-w>v:copen<CR>' },
+    { open = ':copen<CR><C-w>k:copen<CR>' },
+    { open = ':copen<CR>:copen 4<CR>' },
+  ],
+  [
+    { then = '' },
+    { then = '<CR>' },
+    { then = 'j<CR>' },
+    { then = 'G<CR>' },
+    { then = ':cn<CR>' },
+    { then = ':cclose<CR>' },
+    { then = '<C-w>k:ccl<CR>' },
+    { then = ':cw<CR>' },
+    { then = 'x' },
+    { then = 'dd' },
+    { then = 'ix<Esc>' },
+    { then = ':q<CR>' },
+    { then = '<C-w>k' },
+    { then = 'jj:cc<CR>' },
+    { then = ':cc 3<CR><C-w>j' },
+    { then = ':q<CR>:copen<CR>' },
+    { then = '<C-w>kjonew<Esc><C-w>jG<CR>' },
+  ],
+]

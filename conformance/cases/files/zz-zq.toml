@@ -1,0 +1,139 @@
+# `ZZ` (`:x`) and `ZQ` (`:q!`) where there are several windows or tab
+# pages: the current one closes. What they do to files, and in the last
+# window, is in the Hand-written tests of `helix-term/tests/test/vim/files.rs`.
+
+[defaults]
+buffer = """
+one two
+three
+four
+"""
+
+# ----- ZQ -------------------------------------------------------------------
+
+[[case]]
+name = 'ZQ closes the window of two'
+keys = '<C-w>sZQ'
+
+[[case]]
+name = 'ZQ closes the window of two side by side'
+keys = '<C-w>vZQ'
+
+[[case]]
+name = 'ZQ closes the lower window'
+keys = '<C-w>s<C-w>jZQ'
+
+[[case]]
+name = 'ZQ closes the middle window of three'
+keys = '<C-w>s<C-w>s<C-w>jZQ'
+
+[[case]]
+name = 'ZQ with a count closes the current window'
+keys = '<C-w>s<C-w>s3ZQ'
+
+[[case]]
+name = 'ZQ with a count of one in the last of three'
+keys = '<C-w>s<C-w>s<C-w>b1ZQ'
+
+[[case]]
+name = 'ZQ twice'
+keys = '<C-w>s<C-w>vZQZQ'
+
+[[case]]
+name = 'ZQ in a changed buffer shown in another window'
+keys = '<C-w>sxZQ'
+
+[[case]]
+name = 'ZQ in a window of a new buffer that was changed'
+keys = '<C-w>nix<Esc>ZQ'
+
+[[case]]
+name = 'ZQ in a window of a new buffer that was changed, hidden off'
+keys = '<C-w>nix<Esc>ZQ'
+options = { hidden = false }
+
+[[case]]
+name = 'ZQ closes the tab page'
+keys = ':tabnew<CR>ZQ'
+
+[[case]]
+name = 'ZQ closes the first tab page'
+keys = ':tabnew<CR>gtZQ'
+
+[[case]]
+name = 'ZQ closes one window of the tab page'
+keys = ':tabnew<CR><C-w>sZQ'
+
+[[case]]
+name = 'ZQ keeps the cursor of the window that stays'
+cursor = [2, 3]
+keys = '<C-w>sggZQ'
+
+[[case]]
+name = 'ZQ on an empty buffer of two windows'
+buffer = ""
+keys = '<C-w>sZQ'
+
+# ----- ZZ -------------------------------------------------------------------
+
+[[case]]
+name = 'ZZ closes the window of two'
+keys = '<C-w>sZZ'
+
+[[case]]
+name = 'ZZ closes the window of two side by side'
+keys = '<C-w>vZZ'
+
+[[case]]
+name = 'ZZ closes the lower window'
+keys = '<C-w>s<C-w>jZZ'
+
+[[case]]
+name = 'ZZ closes the middle window of three'
+keys = '<C-w>s<C-w>s<C-w>jZZ'
+
+[[case]]
+name = 'ZZ with a count closes the current window'
+keys = '<C-w>s<C-w>s3ZZ'
+
+[[case]]
+name = 'ZZ with a count of one in the last of three'
+keys = '<C-w>s<C-w>s<C-w>b1ZZ'
+
+[[case]]
+name = 'ZZ twice'
+keys = '<C-w>s<C-w>vZZZZ'
+
+[[case]]
+name = 'ZZ closes the tab page'
+keys = ':tabnew<CR>ZZ'
+
+[[case]]
+name = 'ZZ closes the first tab page'
+keys = ':tabnew<CR>gtZZ'
+
+[[case]]
+name = 'ZZ in a new buffer with no changes'
+keys = '<C-w>nZZ'
+
+[[case]]
+name = 'ZZ in a changed buffer with no file stays'
+keys = '<C-w>nix<Esc>ZZ'
+
+[[case]]
+name = 'ZZ in a changed buffer with no file stays, in the last window'
+keys = 'xZZ'
+
+[[case]]
+name = 'ZZ in a changed buffer with no file stays, with a count'
+keys = '<C-w>sx2ZZ'
+
+[[case]]
+name = 'ZZ keeps the cursor of the window that stays'
+cursor = [2, 3]
+keys = '<C-w>sggZZ'
+
+[[case]]
+name = 'ZZ on an empty buffer of two windows'
+buffer = ""
+keys = '<C-w>sZZ'

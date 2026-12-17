@@ -1,0 +1,39 @@
+# `&`: the Oracle maps it to `:&&<CR>` (`:help &-default`).
+
+[defaults]
+buffer = """
+one two one two
+two One two one
+three one one
+one
+two two
+"""
+cursor = [1, 0]
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/one/X/<CR>j&' },
+  { keys = ':s/one/X/g<CR>j&' },
+  { keys = ':s/one/X/g<CR>j&j&' },
+  { keys = ':s/one/X/g<CR>j2&' },
+  { keys = ':s/one/X/g<CR>j3&' },
+  { keys = ':s/one/X/g<CR>j1&' },
+  { keys = ':s/one/X/g<CR>j9&' },
+  { keys = ':s/one/X/g<CR>G&' },
+  { keys = ':s/one/X/g<CR>G3&' },
+  { keys = ':s/one/X/g<CR>3G&&' },
+  { keys = ':s/ONE/X/gi<CR>j&' },
+  { keys = ':s/one/X/g<CR>/two<CR>&' },
+  { keys = ':s/one/X/g<CR>j&u' },
+  { keys = ':s/one/X/g<CR>j&u<C-r>' },
+  { keys = ':s/one/X/g<CR>j&.' },
+  { keys = ':s/one/X/g<CR>j&``' },
+  { keys = ':s/one/X/g<CR>jv&' },
+  { keys = ':s/one/\r/g<CR>3j&' },
+  { keys = '&' },
+  { keys = '3&' },
+  { keys = ':s/one/X/n<CR>j&' },
+  { keys = ':set noma<CR>:s/one/X/n<CR>&' },
+]]

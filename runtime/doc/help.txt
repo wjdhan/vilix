@@ -1,0 +1,41 @@
+vilix reference                                              *help.txt* *help*
+
+        vilix is a modal editor with the keys of Neovim 0.11 as `nvim --clean`
+        has them. This is its own reference. The help files of vim are not
+        part of it.
+
+        It is written from the Conformance matrix, the list that says of every
+        key binding of Neovim's `:help index` and `:help default-mappings`
+        whether vilix has it. A key is either
+
+        Supported   it does what it does in Neovim, and tests pin that
+        Excluded    vilix leaves it out, for the reason given with it
+
+The pages                                                         *help-pages*
+
+        |index.txt|     every key, by mode
+        |options.txt|   the options `:set` knows, with their defaults
+        |commands.txt|  the Ex commands
+
+Moving around                                                      *help-keys*
+
+        A word between bars is a link, and a word between stars at the end of
+        a line is the tag a link goes to.
+
+        CTRL-]          go to the tag under the cursor
+        CTRL-T          go back
+        :help {topic}   go to the tag {topic}
+        :q              close the help window
+        :helpclose      close it from another window
+
+How a topic is written                                           *help-topics*
+
+        a Normal mode key          :help dw          :help CTRL-W_s
+        an Insert mode key         :help i_CTRL-R
+        a Visual mode key          :help v_o
+        a Command-line key         :help c_CTRL-R
+        an option                  :help 'scrolloff'
+        an Ex command              :help :s
+
+        A topic is the whole name of a tag. For an option the quotes may be
+        left off, and for an Ex command the colon.

@@ -1,0 +1,60 @@
+# The dot command, a count and an undo after `<BS>` took characters of the
+# typed keyword away while a completion went on (ticket 91, item 6): the
+# register `.` holds the key, which has no character form, so it is pinned by
+# the Hand-written test
+# `the_register_of_the_last_insert_holds_the_backspaces_over_the_keyword`.
+# In every case here the Oracle does the same with all keys fed at once and
+# with each key read before the next.
+
+[defaults]
+skip = ['registers..']
+skip_reason = 'the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation'
+buffer = """
+alpha alpine also
+beta alto
+x
+albatross alb
+"""
+cursor = [3, 0]
+[[case]]
+name = 'Sal<C-n><C-p><BS><Esc>'
+keys = 'Sal<C-n><C-p><BS><Esc>'
+[[case]]
+name = 'Sal<C-n><C-p><BS>lbatross<Esc>'
+keys = 'Sal<C-n><C-p><BS>lbatross<Esc>'
+[[case]]
+name = 'Sal<C-n><C-p><BS>lbatross<Esc>j.'
+keys = 'Sal<C-n><C-p><BS>lbatross<Esc>j.'
+[[case]]
+name = 'Sal<C-n><C-p><BS><BS>x<Esc>'
+keys = 'Sal<C-n><C-p><BS><BS>x<Esc>'
+[[case]]
+name = 'Sal<C-n><C-p><BS><BS>x<Esc>j.'
+keys = 'Sal<C-n><C-p><BS><BS>x<Esc>j.'
+[[case]]
+name = 'Sal<C-n><C-p><BS>!<Esc>j.'
+keys = 'Sal<C-n><C-p><BS>!<Esc>j.'
+[[case]]
+name = 'Sal<C-n><C-p><BS><BS><Esc>'
+keys = 'Sal<C-n><C-p><BS><BS><Esc>'
+[[case]]
+name = 'Sal<C-p><C-n><BS><Esc>'
+keys = 'Sal<C-p><C-n><BS><Esc>'
+[[case]]
+name = 'Sal<C-p><C-n><BS>lto<Esc>j.'
+keys = 'Sal<C-p><C-n><BS>lto<Esc>j.'
+[[case]]
+name = 'Sal<C-p><C-n><BS><BS>x<Esc>j.'
+keys = 'Sal<C-p><C-n><BS><BS>x<Esc>j.'
+[[case]]
+name = 'Sal<C-n><C-p><BS>lbatross<Esc>j2.'
+keys = 'Sal<C-n><C-p><BS>lbatross<Esc>j2.'
+[[case]]
+name = 'Sal<C-n><C-p><BS>lbatross<Esc>u'
+keys = 'Sal<C-n><C-p><BS>lbatross<Esc>u'
+[[case]]
+name = 'Sal<C-n><C-p><C-h>lbatross<Esc>'
+keys = 'Sal<C-n><C-p><C-h>lbatross<Esc>'
+[[case]]
+name = '3Sal<C-n><C-p><BS>lb<Esc>'
+keys = '3Sal<C-n><C-p><BS>lb<Esc>'

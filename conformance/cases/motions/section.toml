@@ -1,0 +1,62 @@
+# The section Motions `[[ ]] [] ][`.
+
+[defaults]
+buffer = """
+int a;
+{
+  x {
+  }
+}
+int b()
+{
+  y;
+}
+\f
+}
+  last
+"""
+
+[[product]]
+name = '{n}{key} inside the first block'
+keys = '{n}{key}'
+cursor = [3, 2]
+axes = [
+  [{ key = '[[' }, { key = ']]' }, { key = '[]' }, { key = '][' }],
+  [{ n = '' }, { n = '2' }, { n = '3' }, { n = '9' }],
+]
+
+[[product]]
+name = '{key} at the start of the buffer'
+keys = '{key}'
+axes = [[{ key = '[[' }, { key = ']]' }, { key = '[]' }, { key = '][' }]]
+
+[[product]]
+name = '{key} in the last line'
+keys = '{key}'
+cursor = [12, 4]
+axes = [[{ key = '[[' }, { key = ']]' }, { key = '[]' }, { key = '][' }]]
+
+[[product]]
+name = '{key} on a section line'
+keys = '{key}'
+cursor = [7, 0]
+axes = [[{ key = '[[' }, { key = ']]' }, { key = '[]' }, { key = '][' }]]
+
+# ----- after an Operator -----
+[[product]]
+name = 'd{key}'
+keys = 'd{key}'
+cursor = [3, 2]
+axes = [[{ key = '[[' }, { key = ']]' }, { key = '[]' }, { key = '][' }, { key = '2]]' }, { key = '2][' }, { key = '9]]' }]]
+
+[[product]]
+name = 'd{key} from the first column'
+keys = 'd{key}'
+cursor = [6, 0]
+axes = [[{ key = ']]' }, { key = '][' }, { key = '[[' }, { key = '[]' }]]
+
+[[product]]
+name = 'd{key} to the end of the buffer'
+keys = 'd{key}'
+cursor = [11, 0]
+axes = [[{ key = ']]' }, { key = '][' }]]

@@ -1,0 +1,50 @@
+# Where `<F1>` and `<Help>` open no help window in the Oracle: in Visual mode,
+# which stays, and after an Operator, which is cancelled. Each case goes on
+# with a key that shows it.
+
+[defaults]
+buffer = """
+one two three
+four five six
+"""
+cursor = [1, 4]
+
+[[case]]
+name = 'F1 in Visual mode'
+keys = 'v<F1>l'
+
+[[case]]
+name = 'Help in Visual mode'
+keys = 'v<Help>l'
+
+[[case]]
+name = 'F1 in linewise Visual mode'
+keys = 'V<F1>j'
+
+[[case]]
+name = 'Help in linewise Visual mode'
+keys = 'V<Help>j'
+
+[[case]]
+name = 'F1 in blockwise Visual mode'
+keys = '<C-v><F1>jl'
+
+[[case]]
+name = 'Help in blockwise Visual mode'
+keys = '<C-v><Help>jl'
+
+[[case]]
+name = 'F1 in Visual mode, then an Operator'
+keys = 'vl<F1>d'
+
+[[case]]
+name = 'F1 after an Operator'
+keys = 'd<F1>w'
+
+[[case]]
+name = 'Help after an Operator'
+keys = 'd<Help>w'
+
+[[case]]
+name = 'F1 after an Operator and a count'
+keys = 'd2<F1>x'

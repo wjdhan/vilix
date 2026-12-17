@@ -1,0 +1,41 @@
+[[case]]
+name = "d<C-v>0 on 'abc def'"
+keys = "d<C-v>0"
+buffer = "abc def"
+
+[[case]]
+name = "c<C-v>0 on 'abc def'"
+keys = "c<C-v>0"
+buffer = "abc def"
+
+[[case]]
+name = "2d<C-v>0 on 'abc def'"
+keys = "2d<C-v>0"
+buffer = "abc def"
+
+[[case]]
+name = "2c<C-v>0 on 'abc def'"
+keys = "2c<C-v>0"
+buffer = "abc def"
+
+[[case]]
+name = "d<C-v>0 on ''"
+keys = "d<C-v>0"
+buffer = ""
+
+[[case]]
+name = "c<C-v>0 on ''"
+keys = "c<C-v>0"
+buffer = ""
+
+[[case]]
+name = "d<C-v>8[<Tab> on '// foo in comment\\n  int foo = 1;\\nbar foo baz\\n#define foo 3\\nfoobar foo_x\\n   foo(bar)\\n/* foo */\\nlast Foo\\nend foo\\n'"
+keys = "d<C-v>8[<Tab>"
+buffer = "// foo in comment\n  int foo = 1;\nbar foo baz\n#define foo 3\nfoobar foo_x\n   foo(bar)\n/* foo */\nlast Foo\nend foo\n"
+cursor = [3, 5]
+
+[[case]]
+name = "d<C-v>]<C-d> on 'foo(bar)\\n#define foo 3\\nfoo = 2\\nx foo\\n# define foo 4\\nint foo;\\nfoo\\n'"
+keys = "d<C-v>]<C-d>"
+buffer = "foo(bar)\n#define foo 3\nfoo = 2\nx foo\n# define foo 4\nint foo;\nfoo\n"
+cursor = [4, 3]

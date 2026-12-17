@@ -1,0 +1,67 @@
+# A register can execute another one and itself. One that executes itself
+# runs until a command fails.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+ten
+"""
+
+[[case]]
+name = 'a register executes another'
+keys = 'qbxqqa@bjq@a'
+
+[[case]]
+name = 'a register executes another with a count'
+keys = 'qbxqqa2@bjq2@a'
+
+[[case]]
+name = 'a register executes another in its middle'
+keys = 'qbxqqaj@blxq@a'
+
+[[case]]
+name = 'three registers deep'
+keys = 'qcxqqb@clqqa@bjq@a'
+
+[[case]]
+name = 'a register executes itself until a Motion fails'
+keys = 'qqqqq0xj@qq@q'
+
+[[case]]
+name = 'a register executes itself to the last line'
+keys = 'qqqqqA!<Esc>j@qq@q'
+
+[[case]]
+name = 'a register executes itself with a count'
+keys = 'qqqqqxj@qq2@q'
+
+[[case]]
+name = 'a register executes itself until a search fails'
+keys = 'qqqqq/e<CR>~@qq@q'
+
+[[case]]
+name = 'a register executes itself in a single line'
+keys = 'qqqqqxl@qq@q'
+buffer = "abcdef\n"
+
+[[case]]
+name = 'a register executes itself by @@'
+keys = 'qqqqq0xj@@q@q'
+
+[[case]]
+name = 'two registers execute each other'
+keys = 'qaqqbqqaxj@bqqblx@aq@a'
+
+[[case]]
+name = '@@ in a register is the register executed last'
+keys = 'qbxqqa@b@@q@a'
+
+[[case]]
+name = '@@ after a register that executed another'
+keys = 'qbxqqa@blq@a@@'
+
+[[case]]
+name = 'Q in a register'
+keys = 'qaQjqqbxq@a'

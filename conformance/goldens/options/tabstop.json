@@ -1,0 +1,14 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"j from behind a tab, tabstop at its default","input":"fd32f9f1fd2ee0fb","text":"\tx\nabcdefghijklmnopqrstuvwxyz\n","cursor":[2,8]},
+    {"name":"j from behind a tab, tabstop=4","input":"c435496b55e8c129","text":"\tx\nabcdefghijklmnopqrstuvwxyz\n","cursor":[2,4]},
+    {"name":"k onto a line of tabs, tabstop=3","input":"cf354df021a315ba","text":"\t\t\tx\nabcdefghijklmnopqrstuvwxyz\n","cursor":[1,2]},
+    {"name":"3j keeps the column across tabs, tabstop=2","input":"032cca47032465b0","text":"abcdefgh\n\t\tx\n\ty\nabcdefgh\n","cursor":[4,5]},
+    {"name":":set ts=4 then j","input":"285931066f0a5fe8","text":"\tx\nabcdefghijklmnopqrstuvwxyz\n","cursor":[2,4],"registers":{":":{"text":"set ts=4","type":"charwise"}}},
+    {"name":":setlocal tabstop=2 then j","input":"5b4ab5840d80fcd1","text":"\tx\nabcdefghijklmnopqrstuvwxyz\n","cursor":[2,2],"registers":{":":{"text":"setlocal tabstop=2","type":"charwise"}}},
+    {"name":":setglobal ts=4 leaves the buffer at 8","input":"0df234669a0f75db","text":"\tx\nabcdefghijklmnopqrstuvwxyz\n","cursor":[2,8],"registers":{":":{"text":"setglobal ts=4","type":"charwise"}}},
+    {"name":":set ts=4 and back with ts&","input":"1969499c689b42e3","text":"\tx\nabcdefghijklmnopqrstuvwxyz\n","cursor":[2,8],"registers":{":":{"text":"set ts=4 ts&","type":"charwise"}}},
+    {"name":"a wrong argument ends :set, those before it are done","input":"a4202727f39c71ef","text":"\tx\nabcdefghijklmnopqrstuvwxyz\n","cursor":[2,4],"registers":{":":{"text":"set ts=4 nosuchoption ts=2","type":"charwise"}}}
+  ]
+}

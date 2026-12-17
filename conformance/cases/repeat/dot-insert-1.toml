@@ -1,0 +1,145 @@
+# `.` after an insert: all the text typed, with the command that began the
+# insert. The edits made while typing and Replace mode are in
+# `dot-insert-2.toml`.
+
+[defaults]
+buffer = """
+one two three four five
+  indented line here
+third line
+
+fifth line is the longest line of all here
+last
+"""
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+cursor = [1, 4]
+axes = [
+  [
+    { keys = 'ifoo<Esc>' }, { keys = 'afoo<Esc>' }, { keys = 'Ifoo<Esc>' }, { keys = 'A;<Esc>' },
+    { keys = 'ofoo<Esc>' }, { keys = 'Ofoo<Esc>' }, { keys = '3ofoo<Esc>' }, { keys = '2Ofoo<Esc>' },
+    { keys = '3ifoo<Esc>' }, { keys = '2A;<Esc>' }, { keys = 'gIfoo<Esc>' }, { keys = 'ciwfoo<Esc>' },
+    { keys = 'cwfoo<Esc>' }, { keys = 'c2wfoo bar<Esc>' }, { keys = 'ccfoo<Esc>' }, { keys = 'Sfoo<Esc>' },
+    { keys = 'Cfoo<Esc>' }, { keys = 'sfoo<Esc>' }, { keys = 'i<Esc>' }, { keys = 'o<Esc>' },
+    { keys = 'O<Esc>' }, { keys = 'A<Esc>' }, { keys = 'cw<Esc>' },
+  ],
+  [{ then = '.' }, { then = 'j.' }, { then = '2.' }, { then = 'jw.' }, { then = '3j.' }, { then = 'G.' }, { then = '.u' }],
+]
+
+[[case]]
+name = 'A; then j. on every line'
+keys = 'A;<Esc>j.j.j.j.j.'
+
+[[case]]
+name = 'ciw then . on another word'
+keys = 'ciwfoo<Esc>ww.'
+
+[[case]]
+name = 'ciw then . twice'
+keys = 'ciwfoo<Esc>ww.ww.'
+
+[[case]]
+name = '3o then . with a count'
+keys = '3ofoo<Esc>2.'
+
+[[case]]
+name = 'O then . on the first line'
+keys = 'Ofoo<Esc>gg.'
+
+[[case]]
+name = 'o then . on the last line'
+keys = 'ofoo<Esc>G.'
+
+[[case]]
+name = 'o keeps the indent in .'
+options = { autoindent = true }
+cursor = [2, 4]
+keys = 'ofoo<Esc>gg.'
+
+[[case]]
+name = 'o in an indented line then . in one that is not'
+options = { autoindent = true }
+cursor = [2, 4]
+keys = 'ofoo<CR>bar<Esc>G.'
+
+[[case]]
+name = 'an insert that wraps then .'
+options = { textwidth = 20 }
+cursor = [3, 0]
+keys = 'Aand some more words here<Esc>j.'
+
+[[case]]
+name = 'an insert in the middle that wraps then .'
+options = { textwidth = 30 }
+cursor = [1, 8]
+keys = 'ia few more words <Esc>4j.'
+
+[[case]]
+name = 'a count on an insert with a line break then .'
+keys = '2ifoo<CR><Esc>j.'
+
+[[case]]
+name = 'gi then .'
+keys = 'ifoo<Esc>jgibar<Esc>j.'
+
+[[case]]
+name = 'i with the last inserted text then .'
+keys = 'ifoo<Esc>ji<C-a><Esc>j.'
+
+[[case]]
+name = 'the register . after .'
+keys = 'ifoo<Esc>j.".p'
+
+[[case]]
+name = 'i<C-o> with a change then . repeats the insert'
+keys = 'iab<C-o>xcd<Esc>j0.'
+
+[[case]]
+name = 'a change, then an insert without text, then .'
+keys = 'xi<Esc>.'
+
+# Typed, CTRL-C makes the Oracle drop the keys typed after it: it comes from
+# a mapping here.
+[[case]]
+name = 'an insert left with CTRL-C then .'
+keys = ':inoremap <lt>F2> <lt>C-c><CR>ifoo<F2>j.'
+
+[[case]]
+name = 'an abbreviation in an insert then .'
+keys = ':iab ab abbreviation<CR>iab <Esc>j0.'
+
+[[case]]
+name = 'wide characters in an insert then .'
+keys = 'i한글 e\u0301<Esc>j.'
+
+[[case]]
+name = 'R at the end of a line then .'
+cursor = [6, 2]
+keys = 'Rxyz<Esc>k.'
+
+[[case]]
+name = 'R over a tab then .'
+buffer = "a\tb\tc\nd\te\tf\n"
+keys = 'lRxy<Esc>j0l.'
+
+[[case]]
+name = 'gR over a tab then .'
+buffer = "a\tb\tc\nd\te\tf\n"
+keys = 'lgRxy<Esc>j0l.'
+
+[[case]]
+name = 'cc on an empty line then .'
+cursor = [4, 0]
+keys = 'ccfoo<Esc>j.'
+
+[[case]]
+name = 'I on an empty line then .'
+cursor = [4, 0]
+keys = 'Ifoo<Esc>kk.'
+
+[[case]]
+name = '. in an empty buffer after o'
+buffer = ""
+keys = 'ofoo<Esc>.'

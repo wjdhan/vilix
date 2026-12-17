@@ -1,0 +1,44 @@
+# Starting, switching and leaving blockwise Visual mode; the corners; `gv`
+# and the count that selects the same amount of text again.
+
+[defaults]
+buffer = "abcdefgh\nijklmnop\nqr\nstuvwxyz\n\nABCDEFGH\n"
+
+# the mode, the cursor and the marks `<` and `>`
+[[product]]
+name = '{start}{then}'
+keys = '{start}{then}'
+axes = [
+  [{ start = '<C-v>' }, { start = 'l<C-v>jl' }, { start = '3l<C-v>2jh' }, { start = 'G$<C-v>kk' }, { start = 'v' }, { start = 'lVj' }],
+  [{ then = '' }, { then = '<Esc>' }, { then = '<C-c>' }, { then = '<C-v>' }, { then = 'v' }, { then = 'V' }, { then = 'o' }, { then = 'O' }, { then = '<Esc>gv' }],
+]
+
+# what is selected: it is deleted
+[[product]]
+name = 'extent {start}{then}'
+keys = '{start}{then}d'
+axes = [
+  [{ start = '<C-v>' }, { start = 'l<C-v>jl' }, { start = '3l<C-v>2jh' }, { start = 'G$<C-v>kk' }, { start = 'lvjl<C-v>' }],
+  [{ then = '' }, { then = 'o' }, { then = 'O' }, { then = 'oO' }, { then = '$' }, { then = '$o' }, { then = '$O' }, { then = '$h' }, { then = 'ol' }, { then = 'Oh' }, { then = '<Esc>gv' }, { then = '$<Esc>gvk' }, { then = '<Esc>Ggvj' }],
+]
+
+# a count selects as much as the last Visual operation covered, times the count
+[[product]]
+name = 'again {first}{again}'
+keys = '{first}{again}'
+axes = [
+  [{ first = 'l<C-v>jly' }, { first = '<C-v>2j$y' }, { first = 'lvly' }, { first = '<C-v>jld' }, { first = '3l<C-v>jhhy' }],
+  [{ again = 'j1<C-v>d' }, { again = '2<C-v>d' }, { again = 'G1<C-v>d' }, { again = '$2<C-v>d' }, { again = '1vd' }, { again = '2Vd' }],
+]
+
+[[product]]
+name = 'again without an operator {keys}'
+keys = '{keys}'
+axes = [[{ keys = 'l<C-v>jly1<C-v>' }, { keys = 'l<C-v>jl<Esc>j1<C-v>d' }, { keys = '3<C-v>d' }]]
+
+# words keep the block a block
+[[product]]
+name = 'object {object}'
+keys = 'l<C-v>j{object}d'
+buffer = "one two three\nfour (five six) seven\n\neight nine\n"
+axes = [[{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }]]

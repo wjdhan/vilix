@@ -1,0 +1,22 @@
+[defaults]
+buffer = "a foo b foo c\nd foo end\n"
+
+[[product]]
+name = '{start}{count}{match} from {position}'
+keys = '/foo<CR>{position}{start}{count}{match}{end}'
+axes = [
+  [{start='', end=''}, {start='v', end='y'}],
+  [{count=''}, {count='2'}],
+  [{match='gn'}, {match='gN'}],
+  [{position='l'}, {position='G$'}],
+]
+
+[[product]]
+name = 'selected literal {direction} {count} at {place}'
+buffer = "a.b axb a.b\nnear a.b end a.b\n"
+keys = '{place}v2l{count}{direction}'
+axes = [
+  [{direction='*'}, {direction='#'}],
+  [{count=''}, {count='2'}],
+  [{place='0'}, {place='G$2h'}],
+]

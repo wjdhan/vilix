@@ -1,0 +1,47 @@
+# A `:cdo` in the command of a `:cdo` (item 3 of ticket 99): the one inside
+# goes through its entries, and the one outside goes on from the entry that
+# one ended at. The list has six entries in three buffers (`zza`: 1 to 3,
+# `zzb`: 4 and 5, `zzc`: 6), files that do not exist. A Golden holds the
+# buffer the command ended in; `:bfirst` and `:b3` after it show what it
+# did in `zza` and `zzb`.
+
+[[product]]
+name = '{at}:{cmd}{then}'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>:e zzc<CR>ic two<Esc>:vimgrep /two/g zza zzb zzc<CR>{at}:{cmd}<CR>{then}'
+axes = [
+  [
+    { at = '' },
+  ],
+  [
+    { cmd = 'cdo cdo normal! Ax' },
+    { cmd = 'cdo cdo s/two/2/' },
+    { cmd = 'cdo cfdo normal! Ax' },
+    { cmd = 'cfdo cdo normal! Ax' },
+    { cmd = 'cfdo cfdo normal! Ax' },
+    { cmd = 'cdo 2,3cdo normal! Ax' },
+    { cmd = '2,3cdo cdo normal! Ax' },
+    { cmd = 'cdo 5,$cdo normal! Ax' },
+    { cmd = 'cdo .cdo normal! Ax' },
+    { cmd = '3cdo cdo normal! Ax' },
+    { cmd = 'cdo 6cdo normal! Ax' },
+    { cmd = 'cdo 7cdo normal! Ax' },
+    { cmd = 'cdo cdo' },
+    { cmd = 'cdo cdo foo' },
+    { cmd = 'cdo cnext' },
+    { cmd = 'cdo cprev' },
+    { cmd = 'cdo cnfile' },
+    { cmd = 'cfdo cnext' },
+    { cmd = 'cdo cc 2' },
+    { cmd = 'cdo normal! Ax|cnext' },
+    { cmd = 'cdo cdo cdo normal! Ax' },
+    { cmd = 'cdo normal Ax' },
+    { cmd = 'cdo cdo normal Ax' },
+    { cmd = 'cdo ldo normal! Ax' },
+  ],
+  [
+    { then = '' },
+    { then = ':bfirst<CR>' },
+    { then = ':b3<CR>' },
+    { then = 'u' },
+  ],
+]

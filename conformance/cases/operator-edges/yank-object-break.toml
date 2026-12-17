@@ -1,0 +1,12 @@
+[[product]]
+name = 'tag ends in a break after a wide character: {keys}'
+keys = '{keys}'
+buffer = "<a>한\n</a>"
+cursor = [1, 3]
+axes = [[{keys='yit'}, {keys='vity'}]]
+
+[[case]]
+name = 'tag ending in two line breaks'
+keys = 'yit'
+cursor = [1, 3]
+buffer = "<a>한\n\n</a>"

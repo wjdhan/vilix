@@ -1,0 +1,33 @@
+# Which comment leaders `J` and `gJ` take away with the flag `j` of
+# `formatoptions`, on plain text with no language: those of a line that is
+# joined to a comment that has not ended.
+
+[defaults]
+buffer = """
+> q
+> > r
+>> s
+>q
+>r
+//s
+// a
+  // b
+//c
+x
+"""
+
+[[product]]
+name = '{keys} on line {line}'
+keys = '{line}G{keys}'
+axes = [
+  [{ line = '1' }, { line = '2' }, { line = '4' }, { line = '7' }],
+  [{ keys = 'J' }, { keys = '4J' }, { keys = 'gJ' }, { keys = '4gJ' }],
+]
+
+[[product]]
+name = '{keys} on line {line} without the flag j'
+keys = ':set fo=tcq<CR>{line}G{keys}'
+axes = [
+  [{ line = '1' }, { line = '7' }],
+  [{ keys = 'J' }, { keys = '4gJ' }],
+]

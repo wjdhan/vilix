@@ -1,0 +1,302 @@
+# The Motions of the tracer bullet in Normal mode: `h j k l w b e 0 $`,
+# plain, with a count and at a boundary.
+
+[defaults]
+buffer = """
+one two three four five
+  indented line here
+(punct) foo.bar baz
+
+short
+last line of the buffer
+"""
+
+# ----- h l -----
+[[case]]
+name = 'l'
+keys = 'l'
+
+[[case]]
+name = '5l'
+keys = '5l'
+
+[[case]]
+name = 'l stops on the last character'
+cursor = [1, 20]
+keys = '9l'
+
+[[case]]
+name = 'l on the last character'
+cursor = [1, 22]
+keys = 'l'
+
+[[case]]
+name = 'l on an empty line'
+cursor = [4, 0]
+keys = 'l'
+
+[[case]]
+name = 'h'
+cursor = [1, 5]
+keys = 'h'
+
+[[case]]
+name = '3h'
+cursor = [1, 5]
+keys = '3h'
+
+[[case]]
+name = 'h stops at the first column'
+cursor = [2, 3]
+keys = '9h'
+
+[[case]]
+name = 'h in the first column'
+cursor = [2, 0]
+keys = 'h'
+
+[[case]]
+name = 'l over wide characters'
+buffer = "가나다 abc\n"
+keys = 'll'
+
+[[case]]
+name = 'h over wide characters'
+buffer = "가나다 abc\n"
+cursor = [1, 10]
+keys = '3h'
+
+# ----- j k -----
+[[case]]
+name = 'j'
+keys = 'j'
+
+[[case]]
+name = '2j'
+cursor = [1, 4]
+keys = '2j'
+
+[[case]]
+name = 'j keeps the column over a short line'
+cursor = [1, 12]
+keys = 'jjjj'
+
+[[case]]
+name = 'j past the last line'
+cursor = [4, 0]
+keys = '9j'
+
+[[case]]
+name = 'j on the last line'
+cursor = [6, 3]
+keys = 'j'
+
+[[case]]
+name = 'k'
+cursor = [3, 4]
+keys = 'k'
+
+[[case]]
+name = '3k'
+cursor = [5, 2]
+keys = '3k'
+
+[[case]]
+name = 'k past the first line'
+cursor = [3, 9]
+keys = '9k'
+
+[[case]]
+name = 'k on the first line'
+cursor = [1, 3]
+keys = 'k'
+
+[[case]]
+name = 'j and k return to the column'
+cursor = [3, 15]
+keys = 'jjkk'
+
+[[case]]
+name = 'j after $ stays at the end of the line'
+keys = '$jjj'
+
+[[case]]
+name = 'j over wide characters'
+buffer = "abcdefg\n가나다라\nabcdefg\n"
+cursor = [1, 3]
+keys = 'j'
+
+# ----- w -----
+[[case]]
+name = 'w'
+keys = 'w'
+
+[[case]]
+name = '3w'
+keys = '3w'
+
+[[case]]
+name = 'w to the next line'
+cursor = [1, 19]
+keys = 'w'
+
+[[case]]
+name = 'w over punctuation'
+cursor = [3, 0]
+keys = 'wwww'
+
+[[case]]
+name = 'w stops on an empty line'
+cursor = [3, 16]
+keys = 'w'
+
+[[case]]
+name = 'w from an empty line'
+cursor = [4, 0]
+keys = 'w'
+
+[[case]]
+name = 'w on the last word of the buffer'
+cursor = [6, 17]
+keys = 'w'
+
+[[case]]
+name = 'w with a count past the end of the buffer'
+cursor = [5, 0]
+keys = '20w'
+
+[[case]]
+name = 'w on the last character of the buffer'
+cursor = [6, 22]
+keys = 'w'
+
+[[case]]
+name = 'w over wide characters'
+buffer = "가나 다라 abc\n"
+keys = 'ww'
+
+# ----- b -----
+[[case]]
+name = 'b'
+cursor = [1, 10]
+keys = 'b'
+
+[[case]]
+name = '2b'
+cursor = [1, 15]
+keys = '2b'
+
+[[case]]
+name = 'b from the start of a word'
+cursor = [1, 8]
+keys = 'b'
+
+[[case]]
+name = 'b to the line before'
+cursor = [2, 2]
+keys = 'b'
+
+[[case]]
+name = 'b over punctuation'
+cursor = [3, 16]
+keys = 'bbbb'
+
+[[case]]
+name = 'b stops on an empty line'
+cursor = [5, 0]
+keys = 'b'
+
+[[case]]
+name = 'b at the start of the buffer'
+keys = 'b'
+
+[[case]]
+name = 'b with a count past the start of the buffer'
+cursor = [1, 10]
+keys = '9b'
+
+# ----- e -----
+[[case]]
+name = 'e'
+keys = 'e'
+
+[[case]]
+name = '3e'
+keys = '3e'
+
+[[case]]
+name = 'e from the end of a word'
+cursor = [1, 2]
+keys = 'e'
+
+[[case]]
+name = 'e to the next line'
+cursor = [1, 22]
+keys = 'e'
+
+[[case]]
+name = 'e over punctuation'
+cursor = [3, 0]
+keys = 'eeee'
+
+[[case]]
+name = 'e skips an empty line'
+cursor = [3, 18]
+keys = 'e'
+
+[[case]]
+name = 'e on the last character of the buffer'
+cursor = [6, 22]
+keys = 'e'
+
+[[case]]
+name = 'e with a count past the end of the buffer'
+cursor = [6, 0]
+keys = '20e'
+
+# ----- 0 $ -----
+[[case]]
+name = '0'
+cursor = [2, 10]
+keys = '0'
+
+[[case]]
+name = '0 in the first column'
+keys = '0'
+
+[[case]]
+name = '0 on an empty line'
+cursor = [4, 0]
+keys = '0'
+
+[[case]]
+name = '0 after a count is part of the count'
+keys = '10l'
+
+[[case]]
+name = '$'
+keys = '$'
+
+[[case]]
+name = '2$'
+keys = '2$'
+
+[[case]]
+name = '$ on an empty line'
+cursor = [4, 0]
+keys = '$'
+
+[[case]]
+name = '$ with a count past the last line'
+cursor = [5, 0]
+keys = '9$'
+
+[[case]]
+name = '$ with a count on the last line'
+cursor = [6, 0]
+keys = '2$'
+
+[[case]]
+name = '$ on wide characters'
+buffer = "abc 가나다\n"
+keys = '$'

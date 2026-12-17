@@ -1,0 +1,17 @@
+[defaults]
+buffer = "a foo b foo c\nd foo end\n"
+
+[[product]]
+name = '{search} then {op}{n}{key}'
+keys = '{search}<CR>{op}{n}{key}{finish}'
+axes = [
+  [{search='/foo'}, {search='?foo'}],
+  [{op='d',finish=''}, {op='y',finish=''}, {op='c',finish='X<Esc>.'}],
+  [{n=''}, {n='2'}],
+  [{key='gn'}, {key='gN'}],
+]
+
+[[product]]
+name = '{then} after moving off the match'
+keys = '/foo<CR>{then}'
+axes = [[{then='ldgn'}, {then='ldgN'}, {then='wdgn'}, {then='wdgN'}, {then='G$dgn'}, {then='gg0dgN'}]]

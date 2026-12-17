@@ -1,0 +1,415 @@
+# Cut cases of ticket 90: `search/keyword-boundaries-forms.toml`, the cases that still differ.
+[[case]]
+name = "/\\(\\<lt>foo\\>\\) then  with a dash in iskeyword"
+keys = "/\\(\\<lt>foo\\>\\)<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\(\\<lt>foo\\>\\) then n with a dash in iskeyword"
+keys = "/\\(\\<lt>foo\\>\\)<CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\(\\<lt>foo\\>\\) then 2n with a dash in iskeyword"
+keys = "/\\(\\<lt>foo\\>\\)<CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\(\\<lt>foo\\>\\) then N with a dash in iskeyword"
+keys = "/\\(\\<lt>foo\\>\\)<CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>\\(foo\\|bar\\)\\> then  with a dash in iskeyword"
+keys = "/\\<lt>\\(foo\\|bar\\)\\><CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>\\(foo\\|bar\\)\\> then n with a dash in iskeyword"
+keys = "/\\<lt>\\(foo\\|bar\\)\\><CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>\\(foo\\|bar\\)\\> then 2n with a dash in iskeyword"
+keys = "/\\<lt>\\(foo\\|bar\\)\\><CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>\\(foo\\|bar\\)\\> then N with a dash in iskeyword"
+keys = "/\\<lt>\\(foo\\|bar\\)\\><CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>a*b then  with a dash in iskeyword"
+keys = "/\\<lt>a*b<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>a*b then n with a dash in iskeyword"
+keys = "/\\<lt>a*b<CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>a*b then 2n with a dash in iskeyword"
+keys = "/\\<lt>a*b<CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>a*b then N with a dash in iskeyword"
+keys = "/\\<lt>a*b<CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/x\\|\\<lt>b then  with a dash in iskeyword"
+keys = "/x\\|\\<lt>b<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/x\\|\\<lt>b then n with a dash in iskeyword"
+keys = "/x\\|\\<lt>b<CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/x\\|\\<lt>b then 2n with a dash in iskeyword"
+keys = "/x\\|\\<lt>b<CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/x\\|\\<lt>b then N with a dash in iskeyword"
+keys = "/x\\|\\<lt>b<CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>b\\|x then  with a dash in iskeyword"
+keys = "/\\<lt>b\\|x<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>b\\|x then n with a dash in iskeyword"
+keys = "/\\<lt>b\\|x<CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>b\\|x then 2n with a dash in iskeyword"
+keys = "/\\<lt>b\\|x<CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>b\\|x then N with a dash in iskeyword"
+keys = "/\\<lt>b\\|x<CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\(a\\|b\\)\\> then  with a dash in iskeyword"
+keys = "/\\(a\\|b\\)\\><CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\(a\\|b\\)\\> then n with a dash in iskeyword"
+keys = "/\\(a\\|b\\)\\><CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\(a\\|b\\)\\> then 2n with a dash in iskeyword"
+keys = "/\\(a\\|b\\)\\><CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\(a\\|b\\)\\> then N with a dash in iskeyword"
+keys = "/\\(a\\|b\\)\\><CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/b\\=\\> then n with a dash in iskeyword"
+keys = "/b\\=\\><CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/b\\=\\> then 2n with a dash in iskeyword"
+keys = "/b\\=\\><CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>\\%(b\\) then  with a dash in iskeyword"
+keys = "/\\<lt>\\%(b\\)<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>\\%(b\\) then n with a dash in iskeyword"
+keys = "/\\<lt>\\%(b\\)<CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>\\%(b\\) then 2n with a dash in iskeyword"
+keys = "/\\<lt>\\%(b\\)<CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/\\<lt>\\%(b\\) then N with a dash in iskeyword"
+keys = "/\\<lt>\\%(b\\)<CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "/o\\>\\|r\\> then 2n with a dash in iskeyword"
+keys = "/o\\>\\|r\\><CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\(\\<lt>foo\\>\\) then  with a dash in iskeyword"
+keys = "?\\(\\<lt>foo\\>\\)<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\(\\<lt>foo\\>\\) then n with a dash in iskeyword"
+keys = "?\\(\\<lt>foo\\>\\)<CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\(\\<lt>foo\\>\\) then 2n with a dash in iskeyword"
+keys = "?\\(\\<lt>foo\\>\\)<CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\(\\<lt>foo\\>\\) then N with a dash in iskeyword"
+keys = "?\\(\\<lt>foo\\>\\)<CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>\\(foo\\|bar\\)\\> then  with a dash in iskeyword"
+keys = "?\\<lt>\\(foo\\|bar\\)\\><CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>\\(foo\\|bar\\)\\> then n with a dash in iskeyword"
+keys = "?\\<lt>\\(foo\\|bar\\)\\><CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>\\(foo\\|bar\\)\\> then 2n with a dash in iskeyword"
+keys = "?\\<lt>\\(foo\\|bar\\)\\><CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>\\(foo\\|bar\\)\\> then N with a dash in iskeyword"
+keys = "?\\<lt>\\(foo\\|bar\\)\\><CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>a*b then  with a dash in iskeyword"
+keys = "?\\<lt>a*b<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>a*b then n with a dash in iskeyword"
+keys = "?\\<lt>a*b<CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>a*b then 2n with a dash in iskeyword"
+keys = "?\\<lt>a*b<CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>a*b then N with a dash in iskeyword"
+keys = "?\\<lt>a*b<CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?x\\|\\<lt>b then  with a dash in iskeyword"
+keys = "?x\\|\\<lt>b<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?x\\|\\<lt>b then n with a dash in iskeyword"
+keys = "?x\\|\\<lt>b<CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?x\\|\\<lt>b then 2n with a dash in iskeyword"
+keys = "?x\\|\\<lt>b<CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?x\\|\\<lt>b then N with a dash in iskeyword"
+keys = "?x\\|\\<lt>b<CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>b\\|x then  with a dash in iskeyword"
+keys = "?\\<lt>b\\|x<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>b\\|x then n with a dash in iskeyword"
+keys = "?\\<lt>b\\|x<CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>b\\|x then 2n with a dash in iskeyword"
+keys = "?\\<lt>b\\|x<CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>b\\|x then N with a dash in iskeyword"
+keys = "?\\<lt>b\\|x<CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\(a\\|b\\)\\> then N with a dash in iskeyword"
+keys = "?\\(a\\|b\\)\\><CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>\\%(b\\) then  with a dash in iskeyword"
+keys = "?\\<lt>\\%(b\\)<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>\\%(b\\) then n with a dash in iskeyword"
+keys = "?\\<lt>\\%(b\\)<CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>\\%(b\\) then 2n with a dash in iskeyword"
+keys = "?\\<lt>\\%(b\\)<CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>\\%(b\\) then N with a dash in iskeyword"
+keys = "?\\<lt>\\%(b\\)<CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?o\\>\\|r\\> then n with a dash in iskeyword"
+keys = "?o\\>\\|r\\><CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?o\\>\\|r\\> then 2n with a dash in iskeyword"
+keys = "?o\\>\\|r\\><CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>\\k*\\> then  with a dash in iskeyword"
+keys = "?\\<lt>\\k*\\><CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>\\k*\\> then n with a dash in iskeyword"
+keys = "?\\<lt>\\k*\\><CR>n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>\\k*\\> then 2n with a dash in iskeyword"
+keys = "?\\<lt>\\k*\\><CR>2n"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "?\\<lt>\\k*\\> then N with a dash in iskeyword"
+keys = "?\\<lt>\\k*\\><CR>N"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "%s/\\(\\<lt>foo\\>\\)/X/g with a dash in iskeyword"
+keys = ":%s/\\(\\<lt>foo\\>\\)/X/g<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "%s/\\<lt>\\(foo\\|bar\\)\\>/X/g with a dash in iskeyword"
+keys = ":%s/\\<lt>\\(foo\\|bar\\)\\>/X/g<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "%s/\\<lt>a*b/X/g with a dash in iskeyword"
+keys = ":%s/\\<lt>a*b/X/g<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "%s/x\\|\\<lt>b/X/g with a dash in iskeyword"
+keys = ":%s/x\\|\\<lt>b/X/g<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "%s/\\(a\\|b\\)\\>/X/g with a dash in iskeyword"
+keys = ":%s/\\(a\\|b\\)\\>/X/g<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "%s/b\\=\\>/X/g with a dash in iskeyword"
+keys = ":%s/b\\=\\>/X/g<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+
+[[case]]
+name = "%s/\\<lt>\\k*\\>/X/g with a dash in iskeyword"
+keys = ":%s/\\<lt>\\k*\\>/X/g<CR>"
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b xb -b\n"
+options = { iskeyword = "@,-" }
+

@@ -90,7 +90,8 @@ async fn test_exit_w_buffer_wo_file() -> anyhow::Result<()> {
     test_key_sequence(
         // try to write with path succeeds
         &mut AppBuilder::new().build()?,
-        Some(format!("iMicCheck<esc>:x {}<ret>", file.path().to_string_lossy()).as_ref()),
+        // the file exists: `E13` without the `!`
+        Some(format!("iMicCheck<esc>:x! {}<ret>", file.path().to_string_lossy()).as_ref()),
         Some(&|app| {
             assert!(!app.editor.is_err());
         }),
@@ -168,7 +169,7 @@ async fn test_buffer_close_concurrent() -> anyhow::Result<()> {
     const RANGE: RangeInclusive<i32> = 1..=1000;
 
     for i in RANGE {
-        let cmd = format!("%c{}<esc>:w!<ret>", i);
+        let cmd = format!("ddi{}<esc>:w!<ret>", i);
         command.push_str(&cmd);
     }
 
@@ -290,7 +291,7 @@ async fn test_write_concurrent() -> anyhow::Result<()> {
         .build()?;
 
     for i in RANGE {
-        let cmd = format!("%c{}<esc>:w!<ret>", i);
+        let cmd = format!("ddi{}<esc>:w!<ret>", i);
         command.push_str(&cmd);
     }
 
@@ -354,7 +355,8 @@ async fn test_write_scratch_to_new_path() -> anyhow::Result<()> {
 
     test_key_sequence(
         &mut AppBuilder::new().build()?,
-        Some(format!("ihello<esc>:w {}<ret>", file.path().to_string_lossy()).as_ref()),
+        // the file exists: `E13` without the `!`
+        Some(format!("ihello<esc>:w! {}<ret>", file.path().to_string_lossy()).as_ref()),
         Some(&|app| {
             assert!(!app.editor.is_err());
 
@@ -410,7 +412,7 @@ async fn test_write_scratch_to_new_path_force_creates_file() -> anyhow::Result<(
 async fn test_write_scratch_no_path_fails() -> anyhow::Result<()> {
     helpers::test_key_sequence_with_input_text(
         None,
-        ("#[\n|]#", "ihello<esc>:w<ret>", "hello#[\n|]#"),
+        ("#[\n|]#", "ihello<esc>:w<ret>", "hell#[o|]#\n"),
         &|app| {
             assert!(app.editor.is_err());
 
@@ -521,7 +523,8 @@ async fn test_write_new_path() -> anyhow::Result<()> {
                 }),
             ),
             (
-                Some(&format!(":w {}<ret>", file2.path().to_string_lossy())),
+                // `:w` to another file writes a copy; `:saveas` moves the buffer
+                Some(&format!(":sav! {}<ret>", file2.path().to_string_lossy())),
                 Some(&|app| {
                     let doc = doc!(app.editor);
                     assert!(!app.editor.is_err());
@@ -751,7 +754,10 @@ async fn test_write_insert_final_newline_unchanged_if_missing_and_false() -> any
     let mut app = helpers::AppBuilder::new()
         .with_config(Config {
             editor: helix_view::editor::Config {
-                insert_final_newline: false,
+                options: helix_view::options::Options {
+                    fixendofline: false,
+                    ..Default::default()
+                },
                 ..Default::default()
             },
             ..Default::default()
@@ -985,7 +991,10 @@ async fn edit_file_with_content(file_content: &[u8]) -> anyhow::Result<()> {
         &mut helpers::AppBuilder::new()
             .with_config(Config {
                 editor: helix_view::editor::Config {
-                    insert_final_newline: false,
+                    options: helix_view::options::Options {
+                        fixendofline: false,
+                        ..Default::default()
+                    },
                     ..Default::default()
                 },
                 ..Default::default()
@@ -1018,7 +1027,7 @@ async fn test_move_file_when_given_dir_and_filename() -> anyhow::Result<()> {
 
     test_key_sequence(
         &mut app,
-        Some(format!(":move {}<ret>", target_file.to_string_lossy()).as_ref()),
+        Some(format!(":mv {}<ret>", target_file.to_string_lossy()).as_ref()),
         None,
         false,
     )
@@ -1051,7 +1060,7 @@ async fn test_move_file_when_given_dir_only() -> anyhow::Result<()> {
 
     test_key_sequence(
         &mut app,
-        Some(format!(":move {}<ret>", target_dir.path().to_string_lossy()).as_ref()),
+        Some(format!(":mv {}<ret>", target_dir.path().to_string_lossy()).as_ref()),
         None,
         false,
     )

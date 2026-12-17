@@ -1,0 +1,63 @@
+# `.` after a blockwise Visual command: as many lines and columns from the
+# cursor.
+
+[defaults]
+buffer = """
+abcdefghijklmnopqrstuvwxyz
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+0123456789
+short
+
+abcdefghijklmnopqrstuvwxyz
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+0123456789012345
+last line of all
+"""
+
+# A block to the line ends and one made upwards (the others are in
+# `dot-block-1.toml`)
+[[product]]
+name = '{select}{op}{then}'
+keys = '{select}{op}{then}'
+cursor = [1, 2]
+axes = [
+  [
+    { select = '<C-v>jj$' }, { select = 'jll<C-v>khh' },
+  ],
+  [
+    { op = 'd' }, { op = 'x' }, { op = 'cX<Esc>' }, { op = 'IX<Esc>' }, { op = 'AX<Esc>' }, { op = 'rZ' },
+    { op = '~' }, { op = 'U' }, { op = 'u' }, { op = '>' }, { op = '<lt>' }, { op = 'D' }, { op = 'C!<Esc>' },
+    { op = 'J' }, { op = '$AX<Esc>' },
+  ],
+  [{ then = '.' }, { then = 'j.' }, { then = '5j04l.' }, { then = '2.' }],
+]
+
+# Puts over a block, numbers, and counts
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+cursor = [1, 2]
+axes = [
+  [
+    { keys = 'yiw<C-v>jlp' }, { keys = '<C-v>jly3l<C-v>jlp' }, { keys = 'yy<C-v>jlp' }, { keys = '<C-v>jl2>' },
+    { keys = 'jj<C-v>jl<C-a>' }, { keys = 'jj<C-v>jlg<C-a>' }, { keys = 'jj<C-v>jl3<C-x>' },
+    { keys = '<C-v>jl3IX<Esc>' }, { keys = '<C-v>jl2AX<Esc>' }, { keys = '<C-v>jl"ad' }, { keys = '<C-v>jlIfoo bar<Esc>' },
+    { keys = '<C-v>jlcfoo<Esc>' }, { keys = '<C-v>jlI<Esc>' },
+    { keys = '<C-v>jlIX<CR>Y<Esc>' }, { keys = '<C-v>jlgU' }, { keys = '<C-v>jlgu' }, { keys = '<C-v>jlg~' },
+    { keys = '<C-v>jl=' }, { keys = '<C-v>jlgq' }, { keys = '<C-v>jl!tr a-z A-Z<CR>' }, { keys = '<C-v>jlgJ' },
+    { keys = '<C-v>jlRX<Esc>' }, { keys = '<C-v>jly' }, { keys = '<C-v>jlY' },
+  ],
+  [{ then = '.' }, { then = '5j0.' }, { then = '2.' }, { then = 'G$.' }],
+]
+
+# The same with `<BS>`, a key with no character form
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+cursor = [1, 2]
+skip = ['registers..']
+skip_reason = 'the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation'
+axes = [
+  [{ keys = '<C-v>jlAa<BS>bc<Esc>' }],
+  [{ then = '.' }, { then = '5j0.' }, { then = '2.' }, { then = 'G$.' }],
+]

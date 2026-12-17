@@ -1,0 +1,164 @@
+# `is as` after `d`, `c` and `y`: plain, with a count and at a boundary (the
+# blanks between sentences, closing punctuation, a sentence over lines, the
+# end of a paragraph, an empty line, the end of the buffer).
+
+[defaults]
+buffer = """
+First sentence here.  Second one!  Is this third?  "Quoted end."  Tail
+goes on to here. Next line starts
+a sentence over lines.   
+
+New paragraph.  Last one (with parens.)  End
+"""
+
+# ----- every Operator -----
+
+[[product]]
+name = '{op}{object} in the first sentence of a line'
+keys = '{op}{object}{finish}'
+cursor = [1, 6]
+axes = [
+  [{ op = 'd', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = 'y', finish = '' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }, { object = '3is' }, { object = '3as' }],
+]
+
+[[product]]
+name = '{op}{object} in a sentence between two others'
+keys = '{op}{object}{finish}'
+cursor = [1, 24]
+axes = [
+  [{ op = 'd', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = 'y', finish = '' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }],
+]
+
+[[product]]
+name = '{op}{object} in the last sentence of the buffer'
+keys = '{op}{object}{finish}'
+cursor = [5, 42]
+axes = [
+  [{ op = 'd', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = 'y', finish = '' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }],
+]
+
+# ----- the blanks between sentences -----
+
+[[product]]
+name = 'd{object} on the first blank after a sentence'
+keys = 'd{object}'
+cursor = [1, 20]
+axes = [
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }, { object = '3is' }],
+]
+
+[[product]]
+name = 'd{object} on the blank before a sentence'
+keys = 'd{object}'
+cursor = [1, 21]
+axes = [
+  [{ object = 'is' }, { object = 'as' }, { object = '2as' }],
+]
+
+# ----- closing punctuation, sentences over lines -----
+
+[[product]]
+name = 'd{object} in a sentence that ends in a quote'
+keys = 'd{object}'
+cursor = [1, 55]
+axes = [
+  [{ object = 'is' }, { object = 'as' }, { object = '2as' }],
+]
+
+[[product]]
+name = 'd{object} in a sentence that goes on in the next line'
+keys = 'd{object}'
+cursor = [1, 67]
+axes = [
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }],
+]
+
+[[product]]
+name = 'd{object} in a sentence that starts at the end of a line'
+keys = 'd{object}'
+cursor = [2, 22]
+axes = [
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }],
+]
+
+# ----- the end of a paragraph, an empty line, the end of the buffer -----
+
+[[product]]
+name = 'd{object} in the last sentence of a paragraph, before blanks'
+keys = 'd{object}'
+cursor = [3, 5]
+axes = [
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }, { object = '3as' }],
+]
+
+[[product]]
+name = 'd{object} on the blanks that end a paragraph'
+keys = 'd{object}'
+cursor = [3, 23]
+axes = [
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }],
+]
+
+[[product]]
+name = 'd{object} on an empty line'
+keys = 'd{object}'
+cursor = [4, 0]
+axes = [
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }],
+]
+
+[[product]]
+name = 'd{object} in the first sentence of a paragraph'
+keys = 'd{object}'
+cursor = [5, 3]
+axes = [
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }],
+]
+
+[[product]]
+name = 'd{object} with a count that passes the end of the buffer'
+keys = 'd{object}'
+cursor = [5, 20]
+axes = [
+  [{ object = '9is' }, { object = '9as' }],
+]
+
+[[product]]
+name = 'd{object} in a buffer of one sentence'
+keys = 'd{object}'
+buffer = "only one\n"
+cursor = [1, 2]
+axes = [
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }],
+]
+
+[[product]]
+name = 'd{object} in a buffer of one empty line'
+keys = 'd{object}'
+buffer = ""
+axes = [
+  [{ object = 'is' }, { object = 'as' }],
+]
+
+[[product]]
+name = 'd{object} before an nroff macro, which ends a sentence'
+keys = 'd{object}'
+buffer = "one. two\n.SH\nthree. four\n"
+cursor = [1, 6]
+axes = [
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '3as' }],
+]
+
+# ----- repeating and undoing -----
+
+[[product]]
+name = '{keys} then {then}'
+keys = '{keys}{then}'
+cursor = [1, 24]
+axes = [
+  [{ keys = 'das' }, { keys = 'dis' }],
+  [{ then = '.' }, { then = 'u' }],
+]

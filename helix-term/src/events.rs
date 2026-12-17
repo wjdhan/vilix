@@ -6,12 +6,18 @@ use helix_view::events::{
 };
 
 use crate::commands;
-use crate::keymap::MappableCommand;
+/// What an edit did to the text at the completion cursor.
+#[derive(Clone, Copy)]
+pub enum EditKind {
+    Backspace,
+    DeleteForward,
+    Other,
+}
 
 events! {
     OnModeSwitch<'a, 'cx> { old_mode: Mode, new_mode: Mode, cx: &'a mut commands::Context<'cx> }
     PostInsertChar<'a, 'cx> { c: char, cx: &'a mut commands::Context<'cx> }
-    PostCommand<'a, 'cx> { command: & 'a MappableCommand, cx: &'a mut commands::Context<'cx> }
+    PostCommand<'a, 'cx> { kind: EditKind, cx: &'a mut commands::Context<'cx> }
 }
 
 pub fn register() {

@@ -29,13 +29,6 @@ pub struct Tabstop {
 }
 
 impl Tabstop {
-    pub fn has_placeholder(&self) -> bool {
-        matches!(
-            self.kind,
-            TabstopKind::Choice { .. } | TabstopKind::Placeholder
-        )
-    }
-
     pub fn selection(
         &self,
         direction: Direction,

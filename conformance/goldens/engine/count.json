@@ -1,0 +1,32 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"counts before and after the Operator are multiplied","input":"2a15af695e5aa5ca","text":"a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,0],"registers":{"\"":{"text":"a1 a2 a3 a4 a5 a6 ","type":"charwise"},"-":{"text":"a1 a2 a3 a4 a5 a6 ","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"a count before the register and one after it are multiplied","input":"ad5197697ce04348","text":"a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,0],"registers":{"\"":{"text":"a1 a2 a3 a4 ","type":"charwise"},"a":{"text":"a1 a2 a3 a4 ","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"a count is forgotten after <Esc>","input":"89f8de746109f5bb","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,3]},
+    {"name":"a count with a zero in the middle","input":"b7a2ce82c36d2d2a","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,73]},
+    {"name":"a count larger than the line","input":"09c15f40d1345371","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,73]},
+    {"name":"1w","input":"faabafc4eeaadeae","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,3]},
+    {"name":"2w","input":"faa19fc4eea26ef9","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,6]},
+    {"name":"3w","input":"faa59fc4eea657d0","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,9]},
+    {"name":"4w","input":"fa9aafc4ee9c6b7b","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,12]},
+    {"name":"5w","input":"fa9e9fc4eea03922","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,15]},
+    {"name":"6w","input":"fa94afc4ee97ffcd","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,18]},
+    {"name":"7w","input":"fa97afc4ee9a35a4","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,21]},
+    {"name":"8w","input":"fa8d9fc4ee91c5ef","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,24]},
+    {"name":"9w","input":"fa909fc4ee93fbc6","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,27]},
+    {"name":"10w","input":"9d7e74a18d1a87d0","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,30]},
+    {"name":"20w","input":"83ee09a17ebdb4e1","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,60]},
+    {"name":"12w","input":"9d8484a18d1f0eae","text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,36]},
+    {"name":"1x","input":"faabaac4eeaad62f","text":"1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,0],"registers":{"\"":{"text":"a","type":"charwise"},"-":{"text":"a","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"2x","input":"faa1a8c4eea27e44","text":" a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,0],"registers":{"\"":{"text":"a1","type":"charwise"},"-":{"text":"a1","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"3x","input":"faa5aec4eea6714d","text":"a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,0],"registers":{"\"":{"text":"a1 ","type":"charwise"},"-":{"text":"a1 ","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"4x","input":"fa9aacc4ee9c6662","text":"2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,0],"registers":{"\"":{"text":"a1 a","type":"charwise"},"-":{"text":"a1 a","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"5x","input":"fa9ea2c4eea03e3b","text":" a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,0],"registers":{"\"":{"text":"a1 a2","type":"charwise"},"-":{"text":"a1 a2","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"6x","input":"fa94a0c4ee97e650","text":"a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,0],"registers":{"\"":{"text":"a1 a2 ","type":"charwise"},"-":{"text":"a1 a2 ","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"7x","input":"fa97a6c4ee9a2659","text":"3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,0],"registers":{"\"":{"text":"a1 a2 a","type":"charwise"},"-":{"text":"a1 a2 a","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"8x","input":"fa8da4c4ee91ce6e","text":" a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,0],"registers":{"\"":{"text":"a1 a2 a3","type":"charwise"},"-":{"text":"a1 a2 a3","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"9x","input":"fa90aac4ee940e77","text":"a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,0],"registers":{"\"":{"text":"a1 a2 a3 ","type":"charwise"},"-":{"text":"a1 a2 a3 ","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"30x","input":"8d042da18401f197","text":"b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5\nsecond line\n","cursor":[1,0],"registers":{"\"":{"text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 ","type":"charwise"},"-":{"text":"a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 ","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}}
+  ]
+}

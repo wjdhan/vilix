@@ -211,8 +211,10 @@ impl<'a> TextRenderer<'a> {
             characters: ws_chars,
         } = &editor_config.whitespace;
 
+        // whitespace is drawn only while the option `list` is on
+        let list = doc.options.values.list;
         let tab_width = doc.tab_width();
-        let tab = if ws_render.tab() == WhitespaceRenderValue::All {
+        let tab = if list && ws_render.tab() == WhitespaceRenderValue::All {
             std::iter::once(ws_chars.tab)
                 .chain(std::iter::repeat_n(ws_chars.tabpad, tab_width - 1))
                 .collect()
@@ -220,23 +222,23 @@ impl<'a> TextRenderer<'a> {
             " ".repeat(tab_width)
         };
         let virtual_tab = " ".repeat(tab_width);
-        let newline = if ws_render.newline() == WhitespaceRenderValue::All {
+        let newline = if list && ws_render.newline() == WhitespaceRenderValue::All {
             ws_chars.newline.into()
         } else {
             " ".to_owned()
         };
 
-        let space = if ws_render.space() == WhitespaceRenderValue::All {
+        let space = if list && ws_render.space() == WhitespaceRenderValue::All {
             ws_chars.space.into()
         } else {
             " ".to_owned()
         };
-        let nbsp = if ws_render.nbsp() == WhitespaceRenderValue::All {
+        let nbsp = if list && ws_render.nbsp() == WhitespaceRenderValue::All {
             ws_chars.nbsp.into()
         } else {
             " ".to_owned()
         };
-        let nnbsp = if ws_render.nnbsp() == WhitespaceRenderValue::All {
+        let nnbsp = if list && ws_render.nnbsp() == WhitespaceRenderValue::All {
             ws_chars.nnbsp.into()
         } else {
             " ".to_owned()
@@ -428,12 +430,6 @@ impl<'a> TextRenderer<'a> {
     fn surface_row(&self, y: u16) -> Option<u16> {
         let row = (y as usize).checked_sub(self.offset.row)?;
         Some(row as u16 + self.viewport.y)
-    }
-
-    pub fn set_string(&mut self, x: u16, y: u16, string: &str, style: Style) {
-        if let Some(y) = self.surface_row(y) {
-            self.surface.set_string(x, y, string, style)
-        }
     }
 
     pub fn set_stringn(&mut self, x: u16, y: u16, string: &str, width: usize, style: Style) {

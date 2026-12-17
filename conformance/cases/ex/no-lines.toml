@@ -1,0 +1,42 @@
+# A buffer that holds no line (`:new`, `:enew`, `:tabnew`): there is nothing
+# to delete, so a delete writes no register and sets no mark.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+"""
+cursor = [2, 3]
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':new<CR>dd' },
+  { keys = ':new<CR>yy' },
+  { keys = ':new<CR>:d<CR>' },
+  { keys = ':new<CR>:y<CR>' },
+  { keys = ':new<CR>"add' },
+  { keys = ':new<CR>cc' },
+  { keys = ':new<CR>D' },
+  { keys = ':new<CR>x' },
+  { keys = ':new<CR>dj' },
+  { keys = ':new<CR>dG' },
+  { keys = ':new<CR>dgg' },
+  { keys = ':new<CR>2dd' },
+  { keys = ':new<CR>Vd' },
+  { keys = ':new<CR>ddix' },
+  { keys = ':new<CR>o<Esc>dd' },
+  { keys = ':new<CR>>>' },
+  { keys = ':new<CR>J' },
+  { keys = ':new<CR>ddp' },
+  { keys = ':new<CR>dd.' },
+  { keys = ':new<CR>ddu' },
+  { keys = ':new<CR>3Gdd' },
+  { keys = ':new<CR>3G' },
+  { keys = ':new<CR>dd<C-w>w' },
+  { keys = ':enew<CR>dd' },
+  { keys = ':tabnew<CR>dd' },
+  { keys = ':new<CR>dd:new<CR>' },
+]]

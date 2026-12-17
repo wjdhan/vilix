@@ -1,0 +1,70 @@
+# The key sequences the items of ticket 85 name, as the tickets that found them wrote
+# them. The files `edges-*.toml` beside this one hold each of them over more cursors,
+# regions and keys.
+
+[defaults]
+buffer = "first line\nshort\nthe third line\nfour\nfifth line here\nab\n"
+
+# 1: linewise Visual mode after `$`
+[[case]]
+name = '$jVG<Esc>'
+keys = '$jVG<Esc>'
+
+# 2: `G` and `gg` to a shorter line
+[[product]]
+name = 'from line 5 column 3: {keys}'
+keys = '{keys}'
+cursor = [5, 3]
+axes = [[{ keys = 'vGy' }, { keys = 'vG<Esc>' }, { keys = 'v4Gy' }, { keys = 'v2ggy' }, { keys = '9lvggy' }, { keys = '9lvgg<Esc>' }]]
+
+# 3 and 4: the cursor and the wanted column after lines
+[[product]]
+name = 'from line 3 column 6: {keys}'
+keys = '{keys}'
+cursor = [3, 6]
+axes = [[{ keys = 'VU' }, { keys = 'Vu' }, { keys = 'V~' }, { keys = 'Vk<Esc>j' }, { keys = 'Vkd' }, { keys = 'Vk<Esc>k' }]]
+
+# 5 and 6: the end of the buffer
+[[product]]
+name = 'two lines: {keys}'
+keys = '{keys}'
+buffer = "one\ntwo\n"
+axes = [[{ keys = 'Vjd' }, { keys = 'GVd' }, { keys = 'GVdgv' }, { keys = 'vjd' }, { keys = 'ggVGd' }]]
+
+[[product]]
+name = 'an empty last line: {keys}'
+keys = '{keys}'
+buffer = "one\n\n"
+axes = [[{ keys = 'Gvy' }, { keys = 'GVd' }, { keys = 'Vjd' }]]
+
+[[product]]
+name = 'after a line: {keys}'
+keys = '{keys}'
+buffer = "One two.  Three four.  Five\nsix.  Seven.\n\nEight nine.  Ten.\n"
+axes = [[{ keys = 'v$)' }, { keys = 'v$2)' }, { keys = 'v$3)' }, { keys = 'v$2)y' }]]
+
+# 7: after a command line begun in Visual mode
+[[product]]
+name = 'after the line: {keys}'
+keys = '{keys}'
+cursor = [3, 0]
+axes = [[{ keys = 'vk$:<Esc>x' }, { keys = 'vk$:<Esc>' }, { keys = 'vk$:<C-u>echo<CR>x' }, { keys = 'vk$:<Esc>2x' }, { keys = 'vk$:<Esc>xp' }]]
+
+# 8: `.` after `A`
+[[product]]
+name = 'append: {keys}'
+keys = '{keys}'
+cursor = [3, 6]
+axes = [[{ keys = 'vjAX<Esc>j.' }, { keys = 'vjAX<Esc>.' }, { keys = 'v$AX<Esc>j.' }, { keys = 'vkAX<Esc>j.' }, { keys = 'vj2AX<Esc>.' }, { keys = 'VjAX<Esc>.' }]]
+
+# 9: `.` twice after a put
+[[product]]
+name = 'put: {keys}'
+keys = '{keys}'
+axes = [[{ keys = 'yiwjvep..' }, { keys = 'yiwjv4lp..' }, { keys = 'yiw3jv$p..' }]]
+
+# 10: window commands
+[[product]]
+name = 'windows: {keys}'
+keys = '{keys}'
+axes = [[{ keys = ':split<CR>vl<C-w>w' }, { keys = ':split<CR>vl<C-w>s' }, { keys = ':split<CR>Vj<C-w>c' }, { keys = ':new<CR><C-w>pvl<C-w>w' }, { keys = ':split<CR>2vl<C-w>w' }]]

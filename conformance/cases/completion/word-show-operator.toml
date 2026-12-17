@@ -1,0 +1,95 @@
+# `[i`, `]i`, `[I` and `]I` after an Operator (ticket 98). The Oracle shows
+# the line or the list as it does with no Operator, and the Operator runs on
+# the text between the cursor and the cursor: on no text. So `c` goes to
+# Insert mode, `y` yanks nothing, `>` shifts the line, and an Operator whose
+# Motion was forced takes the character or the line or the block of the
+# cursor. Where the search has only a message (no word, no line, the line of
+# the cursor) the Operator is given up. A Golden holds no message: what is
+# shown is in the Hand-written test
+# `completion.rs::the_word_searches_show_and_list_after_an_operator`. The
+# list of `[I` is more than one line, which the Oracle waits after: the key
+# typed next ends the wait (see `word-wait.toml`).
+
+[defaults]
+buffer = """
+// foo in comment
+  int foo = 1;
+bar foo baz
+#define foo 3
+foobar foo_x
+   foo(bar)
+/* foo */
+last Foo
+end foo
+"""
+cursor = [3, 5]
+
+# plain, with a count that is a line, and with counts that are the line of
+# the cursor (E387) and more than there is (E389)
+[[product]]
+name = '{op}{count}{search}{then}'
+keys = '{op}{count}{search}{finish}{then}'
+axes = [
+  [
+    { op = 'd', finish = '' },
+    { op = 'c', finish = 'X<Esc>' },
+    { op = 'y', finish = '' },
+    { op = '>', finish = '' },
+    { op = 'g~', finish = '' },
+    { op = 'gU', finish = '' },
+    { op = '=', finish = '' },
+    { op = 'gq', finish = '' },
+    { op = 'dv', finish = '' },
+    { op = 'dV', finish = '' },
+    { op = 'd<C-v>', finish = '' },
+    { op = 'cv', finish = 'X<Esc>' },
+    { op = 'yV', finish = '' },
+    { op = '"ad', finish = '' },
+    { op = '"ay', finish = '' },
+    { op = '2d', finish = '' },
+    { op = 'zf', finish = '' },
+  ],
+  [{ count = '' }, { count = '2' }, { count = '3' }, { count = '9' }],
+  [{ search = '[i' }, { search = ']i' }, { search = '[I<Esc>' }, { search = ']I<Esc>' }],
+  [{ then = '' }, { then = '.' }, { then = 'u' }, { then = 'x' }, { then = 'p' }],
+]
+
+# at the boundaries: the first and the last line, after the last word of a
+# line (E349), on an empty line (E349), a word that is nowhere else
+[[product]]
+name = '{op}{search} {where}{then}'
+keys = '{at}{op}{search}{finish}{then}'
+axes = [
+  [
+    { op = 'd', finish = '' },
+    { op = 'c', finish = 'X<Esc>' },
+    { op = 'y', finish = '' },
+    { op = '>', finish = '' },
+    { op = 'dv', finish = '' },
+    { op = 'dV', finish = '' },
+  ],
+  [{ search = '[i' }, { search = ']i' }, { search = '[I<Esc>' }, { search = ']I<Esc>' }],
+  [
+    { where = 'in the first line', at = 'gg3l' },
+    { where = 'in the last line', at = 'G$' },
+    { where = 'after the last word', at = '6G$' },
+    { where = 'on a word that is nowhere else', at = '3G$' },
+    { where = 'on the first match', at = '2G7|' },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'x' }],
+]
+
+[[product]]
+name = '{op}{search} on an empty line{then}'
+keys = '{op}{search}{finish}{then}'
+buffer = """
+foo
+
+foo
+"""
+cursor = [2, 0]
+axes = [
+  [{ op = 'd', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = '>', finish = '' }, { op = 'dV', finish = '' }],
+  [{ search = '[i' }, { search = ']i' }, { search = '[I<Esc>' }, { search = ']I<Esc>' }],
+  [{ then = '' }, { then = 'x' }],
+]

@@ -1,0 +1,42 @@
+# The mark `'` and the other marks after a substitute whose string breaks
+# lines (`\r`), and after an undo and a redo of it. The seven cases ticket 51
+# wrote and left out are among them: `:s/^/\r/`, `:s/ /\r/g` + `u` / `u<C-r>`,
+# `:%s/ /\r/g` + `u` / `u<C-r>`, `:2,3s/ /\r/` + `u` / `u<C-r>`,
+# `G:1s/ /\r/` + `u<C-r>`.
+
+[defaults]
+buffer = """
+  one two one
+\tthree One one
+four
+    one ONE one one
+five one
+"""
+cursor = [2, 3]
+
+[[product]]
+name = '{before}{keys}{then}'
+keys = '{before}{keys}{then}'
+axes = [
+  [{ before = '' }, { before = 'G' }, { before = "4Gmagg" }, { before = '3GmaG' }],
+  [
+    { keys = ':s/^/\r/<CR>' },
+    { keys = ':s/ /\r/<CR>' },
+    { keys = ':s/ /\r/g<CR>' },
+    { keys = ':%s/ /\r/g<CR>' },
+    { keys = ':2,3s/ /\r/<CR>' },
+    { keys = ':1s/ /\r/<CR>' },
+    { keys = ':$s/ /\r/<CR>' },
+    { keys = ':%s/^/\r/<CR>' },
+    { keys = ':3s/$/\r/<CR>' },
+  ],
+  [
+    { then = '' },
+    { then = 'u' },
+    { then = 'u<C-r>' },
+    { then = "''" },
+    { then = "u''" },
+    { then = "u<C-r>''" },
+    { then = 'u<C-r>u' },
+  ],
+]

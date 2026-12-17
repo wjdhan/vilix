@@ -1,0 +1,15 @@
+# `.` after a put over a Visual region, once and twice, on lines shorter than the region.
+
+[defaults]
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[product]]
+name = '{yank}{at}{select}{put}{then}'
+keys = '{yank}{at}{select}{put}{then}'
+axes = [
+    [{ yank = 'yiw' }],
+    [{ at = '' }, { at = 'j' }, { at = '2j' }, { at = '3j' }, { at = '3j4l' }, { at = '4j12l' }, { at = '5j' }],
+    [{ select = 'vl' }, { select = 've' }, { select = 'v$' }, { select = 'V' }, { select = 'v4l' }, { select = 'vj' }, { select = 'Vj' }, { select = 'v' }, { select = 'viw' }],
+    [{ put = 'p' }, { put = 'P' }, { put = '2p' }],
+    [{ then = '' }, { then = '.' }, { then = '..' }, { then = 'j.' }, { then = 'j..' }, { then = 'k..' }, { then = '...' }, { then = 'gg..' }, { then = 'G..' }, { then = 'j0..' }],
+]

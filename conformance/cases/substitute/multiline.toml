@@ -1,0 +1,48 @@
+# A pattern that matches the line break joins lines (`:help /\n`).
+
+[defaults]
+buffer = """
+a
+b b
+c b
+d
+"""
+cursor = [1, 0]
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/\n/,/<CR>' },
+  { keys = ':s/\n/,/g<CR>' },
+  { keys = ':1,2s/\n/,/<CR>' },
+  { keys = ':%s/\n/,/<CR>' },
+  { keys = ':%s/\n//<CR>' },
+  { keys = ':1,3s/\n//<CR>' },
+  { keys = ':2s/\n//<CR>' },
+  { keys = ':s/\n//<CR>' },
+  { keys = ':$s/\n//<CR>' },
+  { keys = ':2s/\n//g<CR>' },
+  { keys = '3G$:1s/\n//<CR>' },
+  { keys = ':2,3s/\n//<CR>' },
+  { keys = ':2s/$\n//<CR>' },
+  { keys = ':2s/\n//<CR>u' },
+  { keys = ':2s/\n//<CR>u<C-r>' },
+  { keys = ':%s/\n//<CR>u' },
+  { keys = ':%s/\n//<CR>u<C-r>' },
+  { keys = ":2s/\\n//<CR>''" },
+  { keys = ':2s/\n//<CR>`.' },
+  { keys = ':%s/\n\|b/X/<CR>' },
+  { keys = ':%s/\n\|b/X/g<CR>' },
+  { keys = ':%s/b\nc/X/<CR>' },
+  { keys = ':2s/b\nc/X/<CR>' },
+  { keys = ':3s/b\n/X/<CR>' },
+  { keys = ':%s/b\n/X/<CR>' },
+  { keys = ':$s/\n/X/<CR>' },
+  { keys = ':$s/d\n/X/<CR>' },
+  { keys = ':%s/a\nb/X\r/<CR>' },
+  { keys = ':%s/\n/\r/<CR>' },
+  { keys = ':%s/$\n//<CR>' },
+  { keys = ':2s/ b\n/-/<CR>u' },
+  { keys = ':2s/ b\n/-/<CR>u<C-r>' },
+]]

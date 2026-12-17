@@ -1,0 +1,64 @@
+[[case]]
+name = "cc on 'one\\n  two\\nthree\\nfour'"
+keys = "cc"
+buffer = "one\n  two\nthree\nfour"
+
+[[case]]
+name = "2cc on 'one\\n  two\\nthree\\nfour'"
+keys = "2cc"
+buffer = "one\n  two\nthree\nfour"
+
+[[case]]
+name = "Gggcj on 'one\\n  two\\nthree\\nfour'"
+keys = "Gggcj"
+buffer = "one\n  two\nthree\nfour"
+
+[[case]]
+name = "Gggcj<Esc> on 'one\\n  two\\nthree\\nfour'"
+keys = "Gggcj<Esc>"
+buffer = "one\n  two\nthree\nfour"
+
+[[case]]
+name = "2Gcc<Esc> on 'one\\n  two\\nthree\\nfour'"
+keys = "2Gcc<Esc>"
+buffer = "one\n  two\nthree\nfour"
+
+[[case]]
+name = "Gggc2w on 'one\\n  two\\nthree\\nfour'"
+keys = "Gggc2w"
+buffer = "one\n  two\nthree\nfour"
+
+[[case]]
+name = "Gggc2w<Esc> on 'one\\n  two\\nthree\\nfour'"
+keys = "Gggc2w<Esc>"
+buffer = "one\n  two\nthree\nfour"
+
+[[case]]
+name = "2G$cw on 'one\\n  two\\nthree\\nfour'"
+keys = "2G$cw"
+buffer = "one\n  two\nthree\nfour"
+
+[[case]]
+name = "2G$cw<Esc> on 'one\\n  two\\nthree\\nfour'"
+keys = "2G$cw<Esc>"
+buffer = "one\n  two\nthree\nfour"
+
+[[case]]
+name = "cj<Esc> on '\\none\\ntwo'"
+keys = "cj<Esc>"
+buffer = "\none\ntwo"
+
+[[case]]
+name = "c2j<Esc> on '\\none\\ntwo'"
+keys = "c2j<Esc>"
+buffer = "\none\ntwo"
+
+[[case]]
+name = "cj on '\\none\\ntwo'"
+keys = "cj"
+buffer = "\none\ntwo"
+
+[[case]]
+name = "2cc<Esc> on '\\none\\ntwo'"
+keys = "2cc<Esc>"
+buffer = "\none\ntwo"

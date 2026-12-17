@@ -1,0 +1,711 @@
+# What an undo and a redo of `:global` leave: all it did is one undo step
+# (`:help :global`), and the context mark is set once.
+
+[defaults]
+buffer = """
+  one two one
+\tthree One one
+four
+    one ONE one one
+five one
+"""
+cursor = [2, 3]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = ':g/one/d<CR>' }],
+  [
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = 'u`.' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = ':g/four/d<CR>' }],
+  [
+    { then = 'u' },
+    { then = 'uu' },
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u''" },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = 'u`.' },
+    { then = 'ix<Esc>uu' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = ':v/one/d<CR>' }],
+  [
+    { then = 'u' },
+    { then = 'uu' },
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u''" },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = 'u`.' },
+    { then = 'ix<Esc>uu' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = ':g/one/s/one/X/g<CR>' }],
+  [
+    { then = 'u' },
+    { then = 'uu' },
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u''" },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = 'u`.' },
+    { then = 'ix<Esc>uu' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = ':g/one/normal x<CR>' }],
+  [
+    { then = 'u' },
+    { then = 'uu' },
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u''" },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = 'u`.' },
+    { then = 'ix<Esc>uu' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = ':g/one/normal Ahi<CR>' }],
+  [
+    { then = 'u' },
+    { then = 'uu' },
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u''" },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = 'u`.' },
+    { then = 'ix<Esc>uu' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = ':g/one/normal dd<CR>' }],
+  [
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = '<C-o>' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = ':g/^/m0<CR>' }],
+  [
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = 'u`.' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = ':g/one/t.<CR>' }],
+  [
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = 'u`.' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = ':3,5g/one/s/$/!/<CR>' }],
+  [
+    { then = 'u' },
+    { then = 'uu' },
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u''" },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = 'u`.' },
+    { then = 'ix<Esc>uu' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = 'G:g/two/j<CR>' }],
+  [
+    { then = 'u' },
+    { then = 'uu' },
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u''" },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = 'u`.' },
+    { then = 'ix<Esc>uu' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = ':g/one/<CR>' }],
+  [
+    { then = 'u' },
+    { then = 'u<C-r>' },
+    { then = 'uu' },
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u''" },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = 'u`.' },
+    { then = 'u<C-r>`]' },
+    { then = 'u<C-r>`.' },
+    { then = 'ix<Esc>uu' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = ':g/zzz/d<CR>' }],
+  [
+    { then = 'u' },
+    { then = 'u<C-r>' },
+    { then = 'uu' },
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u''" },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = 'u`.' },
+    { then = 'u<C-r>`]' },
+    { then = 'u<C-r>`.' },
+    { then = 'ix<Esc>uu' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = ':g/one/s/one/X/c<CR>ynyn' }],
+  [
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [{ keys = 'x:g/one/normal Ax<CR>' }],
+  [
+    { then = 'u' },
+    { then = 'uu' },
+    { then = "''" },
+    { then = "'[" },
+    { then = '`]' },
+    { then = '`.' },
+    { then = "u''" },
+    { then = "u'[" },
+    { then = 'u`]' },
+    { then = 'u`.' },
+    { then = 'ix<Esc>uu' },
+    { then = '<C-o>' },
+    { then = 'g;' },
+  ],
+]
+
+# The cases ticket 22 took out of the tree and ticket 78 put back, each as it
+# was saved.
+
+[[case]]
+name = ':g/one/d<CR>u'
+keys = ':g/one/d<CR>u'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/d<CR>u<C-r>'
+keys = ':g/one/d<CR>u<C-r>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/d<CR>uu'
+keys = ':g/one/d<CR>uu'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ":g/one/d<CR>u''"
+keys = ":g/one/d<CR>u''"
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/d<CR>u<C-r>`]'
+keys = ':g/one/d<CR>u<C-r>`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/d<CR>u<C-r>`.'
+keys = ':g/one/d<CR>u<C-r>`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/d<CR>ix<Esc>uu'
+keys = ':g/one/d<CR>ix<Esc>uu'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/four/d<CR>u<C-r>'
+keys = ':g/four/d<CR>u<C-r>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/four/d<CR>u<C-r>`]'
+keys = ':g/four/d<CR>u<C-r>`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/four/d<CR>u<C-r>`.'
+keys = ':g/four/d<CR>u<C-r>`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':v/one/d<CR>u<C-r>'
+keys = ':v/one/d<CR>u<C-r>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':v/one/d<CR>u<C-r>`]'
+keys = ':v/one/d<CR>u<C-r>`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':v/one/d<CR>u<C-r>`.'
+keys = ':v/one/d<CR>u<C-r>`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/s/one/X/g<CR>u<C-r>'
+keys = ':g/one/s/one/X/g<CR>u<C-r>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/s/one/X/g<CR>u<C-r>`]'
+keys = ':g/one/s/one/X/g<CR>u<C-r>`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/s/one/X/g<CR>u<C-r>`.'
+keys = ':g/one/s/one/X/g<CR>u<C-r>`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal x<CR>u<C-r>'
+keys = ':g/one/normal x<CR>u<C-r>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal x<CR>u<C-r>`]'
+keys = ':g/one/normal x<CR>u<C-r>`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal x<CR>u<C-r>`.'
+keys = ':g/one/normal x<CR>u<C-r>`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal Ahi<CR>u<C-r>'
+keys = ':g/one/normal Ahi<CR>u<C-r>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal Ahi<CR>u<C-r>`]'
+keys = ':g/one/normal Ahi<CR>u<C-r>`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal Ahi<CR>u<C-r>`.'
+keys = ':g/one/normal Ahi<CR>u<C-r>`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal dd<CR>u'
+keys = ':g/one/normal dd<CR>u'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal dd<CR>u<C-r>'
+keys = ':g/one/normal dd<CR>u<C-r>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal dd<CR>uu'
+keys = ':g/one/normal dd<CR>uu'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ":g/one/normal dd<CR>u''"
+keys = ":g/one/normal dd<CR>u''"
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal dd<CR>u`.'
+keys = ':g/one/normal dd<CR>u`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal dd<CR>u<C-r>`]'
+keys = ':g/one/normal dd<CR>u<C-r>`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal dd<CR>u<C-r>`.'
+keys = ':g/one/normal dd<CR>u<C-r>`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal dd<CR>ix<Esc>uu'
+keys = ':g/one/normal dd<CR>ix<Esc>uu'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal dd<CR>g;'
+keys = ':g/one/normal dd<CR>g;'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/^/m0<CR>u'
+keys = ':g/^/m0<CR>u'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/^/m0<CR>u<C-r>'
+keys = ':g/^/m0<CR>u<C-r>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/^/m0<CR>uu'
+keys = ':g/^/m0<CR>uu'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ":g/^/m0<CR>u''"
+keys = ":g/^/m0<CR>u''"
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/^/m0<CR>u<C-r>`]'
+keys = ':g/^/m0<CR>u<C-r>`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/^/m0<CR>u<C-r>`.'
+keys = ':g/^/m0<CR>u<C-r>`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/^/m0<CR>ix<Esc>uu'
+keys = ':g/^/m0<CR>ix<Esc>uu'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/t.<CR>u'
+keys = ':g/one/t.<CR>u'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/t.<CR>u<C-r>'
+keys = ':g/one/t.<CR>u<C-r>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/t.<CR>uu'
+keys = ':g/one/t.<CR>uu'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ":g/one/t.<CR>u''"
+keys = ":g/one/t.<CR>u''"
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/t.<CR>u<C-r>`]'
+keys = ':g/one/t.<CR>u<C-r>`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/t.<CR>u<C-r>`.'
+keys = ':g/one/t.<CR>u<C-r>`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/t.<CR>ix<Esc>uu'
+keys = ':g/one/t.<CR>ix<Esc>uu'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':3,5g/one/s/$/!/<CR>u<C-r>'
+keys = ':3,5g/one/s/$/!/<CR>u<C-r>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':3,5g/one/s/$/!/<CR>u<C-r>`]'
+keys = ':3,5g/one/s/$/!/<CR>u<C-r>`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':3,5g/one/s/$/!/<CR>u<C-r>`.'
+keys = ':3,5g/one/s/$/!/<CR>u<C-r>`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = 'G:g/two/j<CR>u<C-r>'
+keys = 'G:g/two/j<CR>u<C-r>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = 'G:g/two/j<CR>u<C-r>`]'
+keys = 'G:g/two/j<CR>u<C-r>`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = 'G:g/two/j<CR>u<C-r>`.'
+keys = 'G:g/two/j<CR>u<C-r>`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/s/one/X/c<CR>ynynu'
+keys = ':g/one/s/one/X/c<CR>ynynu'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/s/one/X/c<CR>ynynu<C-r>'
+keys = ':g/one/s/one/X/c<CR>ynynu<C-r>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/s/one/X/c<CR>ynynuu'
+keys = ':g/one/s/one/X/c<CR>ynynuu'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ":g/one/s/one/X/c<CR>ynynu''"
+keys = ":g/one/s/one/X/c<CR>ynynu''"
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ":g/one/s/one/X/c<CR>ynynu'["
+keys = ":g/one/s/one/X/c<CR>ynynu'["
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/s/one/X/c<CR>ynynu`]'
+keys = ':g/one/s/one/X/c<CR>ynynu`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/s/one/X/c<CR>ynynu`.'
+keys = ':g/one/s/one/X/c<CR>ynynu`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/s/one/X/c<CR>ynynu<C-r>`]'
+keys = ':g/one/s/one/X/c<CR>ynynu<C-r>`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/s/one/X/c<CR>ynynu<C-r>`.'
+keys = ':g/one/s/one/X/c<CR>ynynu<C-r>`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/s/one/X/c<CR>ynynix<Esc>uu'
+keys = ':g/one/s/one/X/c<CR>ynynix<Esc>uu'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = 'x:g/one/normal Ax<CR>u<C-r>'
+keys = 'x:g/one/normal Ax<CR>u<C-r>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = 'x:g/one/normal Ax<CR>u<C-r>`]'
+keys = 'x:g/one/normal Ax<CR>u<C-r>`]'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = 'x:g/one/normal Ax<CR>u<C-r>`.'
+keys = 'x:g/one/normal Ax<CR>u<C-r>`.'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+

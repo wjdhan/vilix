@@ -1,0 +1,270 @@
+# The flag `c` of `:s` (`:help :s_c`): the answers `y`, `n`, `a`, `q`, `l`,
+# `<Esc>`, `CTRL-E` and `CTRL-Y`, and what they leave.
+
+[defaults]
+buffer = """
+  one two one
+\tthree One one
+four
+    one ONE one one
+five one
+"""
+cursor = [2, 3]
+
+[[product]]
+name = 'line: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/one/X/c<CR>y' },
+  { keys = ':s/one/X/c<CR>n' },
+  { keys = ':s/one/X/c<CR>a' },
+  { keys = ':s/one/X/c<CR>q' },
+  { keys = ':s/one/X/c<CR>l' },
+  { keys = ':s/one/X/c<CR><Esc>' },
+  { keys = ':s/one/X/c<CR><C-c>' },
+  { keys = ':s/one/X/c<CR>zy' },
+  { keys = ':4s/one/X/gc<CR>yyy' },
+  { keys = ':4s/one/X/gc<CR>nyn' },
+  { keys = ':4s/one/X/gc<CR>yny' },
+  { keys = ':4s/one/X/gc<CR>nnn' },
+  { keys = ':4s/one/X/gc<CR>na' },
+  { keys = ':4s/one/X/gc<CR>nl' },
+  { keys = ':4s/one/X/gc<CR>nq' },
+  { keys = ':4s/one/X/gc<CR>yq' },
+  { keys = ':4s/one/X/gc<CR>y<Esc>' },
+  { keys = ':4s/one/long text/gc<CR>yny' },
+  { keys = ':4s/one//gc<CR>nyy' },
+  { keys = ':1s/one/X/cg<CR>ny' },
+  { keys = ':$s/one/X/c<CR>y' },
+  { keys = ':s/zzz/X/c<CR>x' },
+  { keys = ':s/zzz/X/ce<CR>x' },
+  { keys = ':s/one/X/cn<CR>x' },
+  { keys = ':s/$/!/c<CR>y' },
+  { keys = ':s/^/> /c<CR>y' },
+  { keys = ':s/x*/-/gc<CR>yynq' },
+]]
+
+[[product]]
+name = 'range: {keys}{answers}'
+keys = '{keys}{answers}'
+axes = [
+  [
+    { keys = ':%s/one/X/gc<CR>' },
+    { keys = 'G:%s/one/X/gc<CR>' },
+    { keys = ':%s/one/long text/gc<CR>' },
+  ],
+  [
+    { answers = 'yyyyyyy' },
+    { answers = 'nnnnnnn' },
+    { answers = 'ynynyny' },
+    { answers = 'nynynyn' },
+    { answers = 'a' },
+    { answers = 'ya' },
+    { answers = 'nnna' },
+    { answers = 'nnnnnna' },
+    { answers = 'q' },
+    { answers = 'yq' },
+    { answers = 'nyq' },
+    { answers = 'nnnq' },
+    { answers = 'l' },
+    { answers = 'yl' },
+    { answers = 'nnnl' },
+    { answers = 'yy<Esc>' },
+    { answers = 'yyyyyyn' },
+    { answers = 'nnnnnny' },
+    { answers = 'yzyq' },
+  ],
+]
+
+[[product]]
+name = 'lines: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':%s/one/X/c<CR>yyyy' },
+  { keys = ':%s/one/X/c<CR>nnnn' },
+  { keys = ':%s/one/X/c<CR>ynyn' },
+  { keys = ':%s/one/X/c<CR>nyq' },
+  { keys = ':%s/one/X/c<CR>na' },
+  { keys = ':2,4s/one/X/gc<CR>yyyy' },
+  { keys = ':2,4s/one/X/gc<CR>nynq' },
+  { keys = ':1,2s/one/X/gc<CR>nnn' },
+  { keys = ':.,$s/one/X/c<CR>nyl' },
+  { keys = ':%s/^/> /c<CR>ynyny' },
+  { keys = ':%s/$/ !/c<CR>nyna' },
+  { keys = ':%s/one/X/gc 2<CR>y' },
+  { keys = ':s/one/X/gc 3<CR>nyyy' },
+  { keys = ':%s/one/X/gci<CR>nnyyq' },
+  { keys = ':%s/\<lt>o\(n\)e/\U&\1/gc<CR>yna' },
+]]
+
+[[product]]
+name = 'after: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':%s/one/X/gc<CR>qx' },
+  { keys = ':%s/one/X/gc<CR>ax' },
+  { keys = ':%s/one/X/gc<CR>lx' },
+  { keys = ':%s/one/X/gc<CR>yyyyyyyx' },
+  { keys = ':%s/one/X/gc<CR>nnnnnnnx' },
+  { keys = ':%s/one/X/gc<CR>ynqjx' },
+  { keys = ':%s/one/X/gc<CR><Esc>x' },
+  { keys = ':s/one/X/c<CR>yjj:&&<CR>y' },
+  { keys = ':s/one/X/c<CR>yjj:&&<CR>n' },
+  { keys = ':s/one/X/c<CR>yj:&<CR>' },
+  { keys = ':s/one/X/c<CR>yjj&q' },
+  { keys = ':s/one/X/c<CR>yjj&yx' },
+  { keys = ':s/one/X/c<CR>ng&yyq' },
+  { keys = ':s/one/X/c<CR>yg&nna' },
+  { keys = ':s/one/X/c<CR>y:%s/one/Y/&<CR>ynq' },
+  { keys = ':s/one/X/c<CR>y:%s/one/Y/&c<CR>' },
+  { keys = ':s/one/X/gc|s/three/Y/<CR>y' },
+  { keys = ':s/one/X/gc|s/three/Y/<CR>n' },
+  { keys = ':s/one/X/gc|s/three/Y/<CR>q' },
+  { keys = ':%s/one/X/c|1<CR>ya' },
+  { keys = ':%s/one/X/c|2s/three/Y/c<CR>yqy' },
+  { keys = 'ggqq:s/one/X/gc<CR>ynqG@q' },
+  { keys = 'ggqq:s/one/X/gc<CR>ynq3j@qq' },
+  { keys = ':nnoremap Q :%s/one/X/gc<lt>CR>yny<CR>Qq' },
+  { keys = ':normal :%s/one/X/gc<C-v><CR>yny<CR>' },
+  { keys = ':normal :%s/one/X/gc<C-v><CR>ya<CR>x' },
+  { keys = ':set noma<CR>:s/one/X/c<CR>' },
+]]
+
+[[product]]
+name = 'then: {keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [
+    { keys = ':s/one/X/c<CR>y' },
+    { keys = ':%s/one/X/gc<CR>ynynyny' },
+    { keys = ':%s/one/X/gc<CR>nnyq' },
+    { keys = ':%s/one/X/gc<CR>nna' },
+    { keys = ':%s/one/X/gc<CR>nnnnnl' },
+    { keys = ':%s/one/X/gc<CR>nnnnnnn' },
+    { keys = ':3,5s/one/X/c<CR>yn' },
+    { keys = 'gg:%s/one/long text/c<CR>ynyy' },
+  ],
+  [
+    { then = 'u' },
+    { then = 'u<C-r>' },
+    { then = "''" },
+    { then = "'[" },
+    { then = "`]" },
+    { then = '`.' },
+    { then = "u'[" },
+    { then = "u`]" },
+    { then = 'u<C-r>`.' },
+    { then = 'ix<Esc>uu' },
+    { then = 'n' },
+    { then = '&<Esc>' },
+  ],
+]
+
+[[product]]
+name = 'breaks: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':%s/ one/\r/gc<CR>nynyq' },
+  { keys = ':%s/ one/\r/gc<CR>ynq' },
+  { keys = ':s/ /\r/gc<CR>yn' },
+  { keys = ':%s/e\n/E /c<CR>nyq' },
+]]
+
+[[product]]
+name = 'scroll: {keys}'
+keys = '{keys}'
+buffer = """
+1 one
+2 one
+3 one
+4 one
+5 one
+6 one
+7 one
+8 one
+9 one
+10 one
+11 one
+12 one
+13 one
+14 one
+15 one
+16 one
+17 one
+18 one
+19 one
+20 one
+21 one
+22 one
+23 one
+24 one
+25 one
+26 one
+27 one
+28 one
+29 one
+30 one
+31 one
+32 one
+33 one
+34 one
+35 one
+36 one
+37 one
+38 one
+39 one
+40 one
+"""
+cursor = [1, 0]
+axes = [[
+  { keys = ':%s/one/X/c<CR><C-e>q' },
+  { keys = ':%s/one/X/c<CR><C-e><C-e><C-e>q' },
+  { keys = ':%s/one/X/c<CR><C-e>y<C-e>q' },
+  { keys = ':%s/one/X/c<CR>yyy<C-e><C-e>q' },
+  { keys = ':%s/one/X/c<CR>yyy<C-e><C-e><C-y>q' },
+  { keys = ':%s/one/X/c<CR><C-y>q' },
+  { keys = ':10,$s/one/X/c<CR><C-e><C-e>yq' },
+  { keys = ':30,$s/one/X/c<CR><C-y><C-y>yq' },
+  { keys = ':30,$s/one/X/c<CR>y<C-y>y<C-y>l' },
+  { keys = ':%s/one/X/c<CR>yyyyyyyyyyyyyyyyyyyyyyyyyq' },
+  { keys = ':%s/one/X/c<CR>nnnnnnnnnnnnnnnnnnnnnnnnna' },
+  { keys = ':20,$s/one/X/c<CR>q' },
+  { keys = ':20,$s/one/X/c<CR>a' },
+  { keys = ':%s/one/X/c<CR><C-e>a' },
+  { keys = '5<C-e>:%s/one/X/c<CR>q' },
+  { keys = '5<C-e>:%s/one/X/c<CR>yq' },
+]]
+
+# The cases ticket 22 took out of the tree and ticket 78 put back, each as it
+# was saved.
+
+[[case]]
+name = 'breaks: :%s/ one/\r/gc<CR>yya'
+keys = ':%s/ one/\r/gc<CR>yya'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = 'breaks: :s/ /\r/gc<CR>yyu'
+keys = ':s/ /\r/gc<CR>yyu'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = 'breaks: :1,3s/\n/+/c<CR>yyq'
+keys = ':1,3s/\n/+/c<CR>yyq'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = 'breaks: :1,3s/\n/+/c<CR>nyn'
+keys = ':1,3s/\n/+/c<CR>nyn'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = 'breaks: :%s/e\n/E /c<CR>ya'
+keys = ':%s/e\n/E /c<CR>ya'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+

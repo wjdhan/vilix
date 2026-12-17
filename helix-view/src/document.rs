@@ -54,9 +54,6 @@ use crate::{
 /// 8kB of buffer space for encoding and decoding `Rope`s.
 const BUF_SIZE: usize = 8192;
 
-const DEFAULT_INDENT: IndentStyle = IndentStyle::Tabs;
-const DEFAULT_TAB_WIDTH: usize = 4;
-
 pub const DEFAULT_LANGUAGE_NAME: &str = "text";
 
 pub const SCRATCH_BUFFER_NAME: &str = "[scratch]";
@@ -64,16 +61,29 @@ pub const SCRATCH_BUFFER_NAME: &str = "[scratch]";
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
 pub enum Mode {
     Normal = 0,
-    Select = 1,
+    /// An Operator has been typed and waits for its Motion or Text object.
+    OperatorPending = 1,
     Insert = 2,
+    Visual,
+    VisualLine,
+    VisualBlock,
+}
+
+impl Mode {
+    pub fn is_visual(self) -> bool {
+        matches!(self, Self::Visual | Self::VisualLine | Self::VisualBlock)
+    }
 }
 
 impl Display for Mode {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Mode::Normal => f.write_str("normal"),
-            Mode::Select => f.write_str("select"),
+            Mode::OperatorPending => f.write_str("operator-pending"),
             Mode::Insert => f.write_str("insert"),
+            Mode::Visual => f.write_str("visual"),
+            Mode::VisualLine => f.write_str("visual-line"),
+            Mode::VisualBlock => f.write_str("visual-block"),
         }
     }
 }
@@ -84,8 +94,11 @@ impl FromStr for Mode {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
             "normal" => Ok(Mode::Normal),
-            "select" => Ok(Mode::Select),
+            "operator-pending" => Ok(Mode::OperatorPending),
             "insert" => Ok(Mode::Insert),
+            "visual" => Ok(Mode::Visual),
+            "visual-line" => Ok(Mode::VisualLine),
+            "visual-block" => Ok(Mode::VisualBlock),
             _ => bail!("Invalid mode '{}'", s),
         }
     }
@@ -138,10 +151,203 @@ pub enum DocumentOpenError {
     IoError(#[from] io::Error),
 }
 
+/// What the commands of an undo step save while it is made.
+#[derive(Debug, Default)]
+struct Saving {
+    cursor: Option<crate::marks::Pos>,
+    commands: Vec<crate::marks::SavedLines>,
+    /// Whether an earlier move already shifted folds in this batch.
+    moved_lines: bool,
+    /// The command that runs: the text before it, and the lines it touched
+    /// so far.
+    open: Option<(Rope, TouchedLines)>,
+}
+
+impl Saving {
+    /// The command that runs is over: `text` is what it left.
+    fn close(&mut self, text: &Rope) {
+        let Some((before, touched)) = self.open.take() else {
+            return;
+        };
+        let line = |text: &Rope, line: usize| text.get_line(line).map(|line| line.to_string());
+        let same = (0..touched.before.min(touched.after))
+            .take_while(|i| line(&before, touched.first + i) == line(text, touched.first + i))
+            .count();
+        self.commands.push(crate::marks::SavedLines {
+            first: touched.first,
+            before: touched.before,
+            after: touched.after,
+            same,
+        });
+    }
+}
+
+/// The lines a change of the text touches: the first one, and how many
+/// lines there are of them before the change and after it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TouchedLines {
+    pub first: usize,
+    pub before: usize,
+    pub after: usize,
+}
+
+/// The lines `changes` touch in the text `before`. They are read off the
+/// changes themselves and not off the text before and after, so lines that
+/// look alike do not move them.
+pub fn touched_lines(
+    changes: &ChangeSet,
+    before: helix_core::DocumentText,
+) -> Option<TouchedLines> {
+    let line_of = |pos: usize| before.char_to_line(pos.min(before.len_chars()));
+    let at_start = |pos: usize| pos == before.line_to_char(line_of(pos));
+    let at_end = |pos: usize| pos == before.line_end(line_of(pos));
+    let mut all: Option<TouchedLines> = None;
+    for (from, to, inserted) in changes.changes_iter() {
+        let inserted = inserted.as_deref().unwrap_or("");
+        let (first, last) = (line_of(from), line_of(to));
+        let new_lines = inserted.matches('\n').count();
+        let next = if at_start(from)
+            && at_start(to)
+            && (inserted.is_empty() || inserted.ends_with('\n'))
+        {
+            // whole lines go and come in front of a line that stays
+            TouchedLines {
+                first,
+                before: last - first,
+                after: new_lines,
+            }
+        } else if at_end(from)
+            && at_end(to)
+            && !at_start(from)
+            && (inserted.is_empty() || before.starts_with_break(inserted))
+        {
+            // whole lines go and come after a line that stays
+            TouchedLines {
+                first: first + 1,
+                before: last - first,
+                after: new_lines,
+            }
+        } else {
+            TouchedLines {
+                first,
+                before: last - first + 1,
+                // the lines of the change become one, and the breaks put
+                // in make more of it
+                after: 1 + new_lines,
+            }
+        };
+        all = Some(match all {
+            None => next,
+            Some(all) => {
+                // the lines between the two runs are in both texts, and a
+                // line both runs touch is one line
+                let end = all.first + all.before;
+                let gap = next.first.saturating_sub(end);
+                let shared = end.saturating_sub(next.first).min(next.before);
+                TouchedLines {
+                    first: all.first,
+                    before: all.before + gap + next.before - shared,
+                    after: all.after + gap + next.after - shared.min(next.after),
+                }
+            }
+        });
+    }
+    all
+}
+
+/// What a `:substitute` saves for an undo of `changes`, each the characters
+/// of `before` that go and the text that comes, in the order of the text:
+/// a line break in the text is a line put before the rest of its line, the
+/// lines a match goes on in are deleted, and the line itself is exchanged
+/// last. `None` if no line is made and none goes.
+pub fn substituted_lines<'a>(
+    before: helix_core::RopeSlice,
+    changes: impl Iterator<Item = (usize, usize, &'a str)>,
+) -> Option<Vec<crate::marks::SavedLines>> {
+    let line = |first, before, after| crate::marks::SavedLines {
+        first,
+        before,
+        after,
+        same: 0,
+    };
+    let mut commands = Vec::new();
+    // how many lines more there are before the line being changed, the
+    // line as it is numbered now, and the last line of `before` in it
+    let mut shift: isize = 0;
+    let mut open: Option<(usize, usize)> = None;
+    let mut counts = false;
+    for (from, to, new) in changes {
+        let first = before.char_to_line(from.min(before.len_chars()));
+        let last = before.char_to_line(to.min(before.len_chars()));
+        let (mut now, end) = match open {
+            Some((now, end)) if first <= end => (now, end),
+            _ => {
+                if let Some((now, _)) = open {
+                    commands.push(line(now, 1, 1));
+                }
+                ((first as isize + shift) as usize, first)
+            }
+        };
+        for _ in 0..new.matches('\n').count() {
+            commands.push(line(now, 0, 1));
+            now += 1;
+            shift += 1;
+            counts = true;
+        }
+        let joined = last.saturating_sub(end);
+        if joined > 0 {
+            commands.push(line(now + 1, joined, 0));
+            shift -= joined as isize;
+            counts = true;
+        }
+        open = Some((now, last.max(end)));
+    }
+    if let Some((now, _)) = open {
+        commands.push(line(now, 1, 1));
+    }
+    counts.then_some(commands)
+}
+
+/// A line as `U` puts it back.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LineUndo {
+    /// The line, from 0. It stays what it is when lines are added or
+    /// taken away above it, as in vim.
+    pub line: usize,
+    /// Its text, without the line ending.
+    pub text: String,
+    /// The byte column the cursor had in it.
+    pub column: usize,
+}
+
+/// What a change means for the line `U` puts back.
+enum LineChange {
+    /// It is in this one line.
+    Within(usize),
+    /// It takes whole lines away or opens a new one: no line is left to
+    /// put back.
+    Lines,
+    Other,
+}
+
 pub struct Document {
     pub(crate) id: DocumentId,
     text: Rope,
     selections: HashMap<ViewId, Selection>,
+    /// The folds each window has on this buffer.
+    folds: HashMap<ViewId, crate::folds::Folds>,
+    /// Whether the change being applied is one of undo or redo: the folds
+    /// follow it in their own way.
+    undoing: bool,
+    /// The lines the step of undo or redo being applied exchanges for
+    /// others, where the step says so itself: the first and the last.
+    undo_block: Option<(usize, usize)>,
+    /// Whether the change being applied breaks a line in two, as `<CR>`
+    /// does in Insert mode: a fold grows with its last line then.
+    pub breaks_line: bool,
+    /// An Ex command that runs other commands holds the history: what they
+    /// change becomes one undo step when it lets go.
+    pub history_held: bool,
     view_data: HashMap<ViewId, ViewData>,
     pub active_snippet: Option<ActiveSnippet>,
 
@@ -162,7 +368,7 @@ pub struct Document {
     path: Option<PathBuf>,
     relative_path: OnceLock<Option<PathBuf>>,
     /// Lazily-computed workspace root for this document (the ancestor that contains a `.git` /
-    /// `.svn` / `.jj` / `.helix`). Avoids per-call `find_workspace_in` ancestor walks for hot
+    /// `.svn` / `.jj` / `.vilix`). Avoids per-call `find_workspace_in` ancestor walks for hot
     /// consumers like the statusline trust indicator, LSP launch, and DAP launch. Taken in
     /// `set_path` so save-as recomputes.
     workspace_root: OnceLock<PathBuf>,
@@ -174,10 +380,48 @@ pub struct Document {
 
     /// Current indent style.
     pub indent_style: IndentStyle,
+    /// The values this buffer has for the vim options that are local to a
+    /// buffer. Read them through [`Document::option`], which knows what the
+    /// language of the buffer says.
+    pub options: crate::options::Local,
+    /// The marks `[` and `]`: where the text changed, yanked or put last
+    /// starts and ends, each as line from 0 and byte column, kept as vim
+    /// sets them (a column may be past the end of its line).
+    pub change_marks: [Option<(usize, usize)>; 2],
+    /// The other marks of the buffer and its changelist. They follow the
+    /// text as it changes.
+    pub marks: crate::marks::Marks,
+    /// Where the cursor was, as line and byte column, when a window showed
+    /// another buffer in place of this one or closed: a window that shows
+    /// the buffer for the first time starts there.
+    left_at: Option<(usize, usize)>,
+    /// The lines of the quickfix entries in this buffer, which follow the
+    /// text as it changes.
+    pub quickfix_lines: crate::quickfix::Tracked,
+    /// Line operations that undo needs to reproduce the command's marks.
+    pub undo_lines: HashMap<usize, crate::marks::UndoLines>,
+    /// The undo steps that several commands made, by history revision, with
+    /// what each command saved.
+    pub saved_steps: HashMap<usize, crate::marks::SavedStep>,
+    /// What the commands of the undo step being made save, while a command
+    /// that runs others asks for it ([`Document::save_lines`]).
+    saving: Option<Saving>,
+    /// The line `U` puts back, as it was before the latest changes in it.
+    pub line_undo: Option<LineUndo>,
+    /// Insert mode is on and has saved the line it changes: what is typed
+    /// there saves no line for `U`.
+    pub line_undo_held: bool,
+    /// Whether text was changed since the last undo step, also where the
+    /// changes add up to none: text typed and deleted again.
+    touched: bool,
+    /// The revisions the buffer had when it was written, oldest first.
+    written_revisions: Vec<usize>,
     editor_config: EditorConfig,
 
     /// The document's default line ending.
     pub line_ending: LineEnding,
+    /// Requested file format, independent of the terminators already in the rope.
+    write_ending: Option<LineEnding>,
 
     pub syntax: Option<Syntax>,
     /// Corresponding language scope name. Usually `source.<lang>`.
@@ -214,6 +458,13 @@ pub struct Document {
     pub focused_at: std::time::Instant,
 
     pub readonly: bool,
+
+    /// The revisions at which the buffer holds no line at all, which is
+    /// not a buffer of one empty line: it is written as no bytes.
+    no_lines_revisions: HashSet<usize>,
+    /// Whether the changes that are not in the history yet left the buffer
+    /// with no line.
+    no_lines_pending: bool,
 
     pub previous_diagnostic_ids: HashMap<LanguageServerId, String>,
 
@@ -464,6 +715,30 @@ fn apply_bom(encoding: &'static encoding::Encoding, buf: &mut [u8; BUF_SIZE]) ->
 // The documentation and implementation of this function should be up-to-date with
 // its sibling function, `to_writer()`.
 //
+/// `text` with `ending` as the line ending of every line that has one.
+pub fn with_line_ending(
+    text: helix_core::RopeSlice,
+    source: LineEnding,
+    ending: LineEnding,
+) -> Rope {
+    use helix_core::line_ending::get_line_ending;
+    if source == ending {
+        return text.into();
+    }
+    let mut builder = RopeBuilder::new();
+    for line in text.lines() {
+        let found =
+            get_line_ending(&line).map_or(0, |found| found.len_chars().min(source.len_chars()));
+        for chunk in line.slice(..line.len_chars() - found).chunks() {
+            builder.append(chunk);
+        }
+        if found > 0 {
+            builder.append(ending.as_str());
+        }
+    }
+    builder.finish()
+}
+
 /// Decodes a stream of bytes into UTF-8, returning a `Rope` and the
 /// encoding it was decoded as with BOM information, and whether any bytes were invalid (and
 /// replaced with U+FFFD). The optional `encoding` parameter can be used to override encoding
@@ -746,6 +1021,20 @@ where
 use helix_lsp::{lsp, Client, LanguageServerId, LanguageServerName};
 use helix_stdx::Url;
 
+/// How a buffer is indented when only the options `expandtab`, `shiftwidth`
+/// and `tabstop` say so.
+fn indent_style_of(options: &crate::options::Options) -> IndentStyle {
+    if options.expandtab {
+        let width = match options.shiftwidth {
+            0 => options.tabstop,
+            width => width,
+        };
+        IndentStyle::Spaces(width.clamp(1, i64::from(helix_core::indent::MAX_INDENT)) as u8)
+    } else {
+        IndentStyle::Tabs
+    }
+}
+
 impl Document {
     pub fn from(
         text: Rope,
@@ -757,6 +1046,9 @@ impl Document {
         let line_ending = config.load().default_line_ending.into();
         let changes = ChangeSet::new(text.slice(..));
         let old_state = None;
+        let options = crate::options::Local::new(&config.load().options);
+        // a text of no bytes has no line
+        let no_lines_revisions = HashSet::from_iter((text.len_bytes() == 0).then_some(0));
 
         Self {
             id: DocumentId::default(),
@@ -769,12 +1061,30 @@ impl Document {
             lossy_decode: false,
             text,
             selections: HashMap::default(),
+            folds: HashMap::default(),
+            undoing: false,
+            undo_block: None,
+            breaks_line: false,
+            history_held: false,
             inlay_hints: HashMap::default(),
             inlay_hints_oudated: false,
             view_data: Default::default(),
-            indent_style: DEFAULT_INDENT,
+            indent_style: indent_style_of(&options.values),
+            options,
+            change_marks: [None; 2],
+            marks: Default::default(),
+            left_at: None,
+            quickfix_lines: Default::default(),
+            undo_lines: HashMap::new(),
+            saved_steps: HashMap::new(),
+            saving: None,
+            line_undo: None,
+            line_undo_held: false,
+            touched: false,
+            written_revisions: Vec::new(),
             editor_config: EditorConfig::default(),
             line_ending,
+            write_ending: None,
             restore_cursor: false,
             syntax: None,
             language: None,
@@ -793,6 +1103,8 @@ impl Document {
             version_control_head: None,
             focused_at: std::time::Instant::now(),
             readonly: false,
+            no_lines_revisions,
+            no_lines_pending: false,
             jump_labels: HashMap::new(),
             document_highlights: HashMap::new(),
             code_action_hints: HashSet::new(),
@@ -814,7 +1126,9 @@ impl Document {
     ) -> Self {
         let line_ending: LineEnding = config.load().default_line_ending.into();
         let text = Rope::from(line_ending.as_str());
-        Self::from(text, None, config, syn_loader)
+        let mut doc = Self::from(text, None, config, syn_loader);
+        doc.no_lines_revisions.insert(0);
+        doc
     }
 
     // TODO: async fn?
@@ -840,7 +1154,8 @@ impl Document {
         encoding = encoding.or(editor_config.encoding);
 
         // Open the file if it exists, otherwise assume it is a new file (and thus empty).
-        let (rope, encoding, has_bom, lossy_decode) = if path.exists() {
+        let is_new = !path.exists();
+        let (rope, encoding, has_bom, lossy_decode) = if !is_new {
             let mut file = std::fs::File::open(path)?;
             from_reader(&mut file, encoding)?
         } else {
@@ -854,6 +1169,9 @@ impl Document {
         let loader = syn_loader.load();
         let mut doc = Self::from(rope, Some((encoding, has_bom)), config, syn_loader);
         doc.lossy_decode = lossy_decode;
+        if is_new {
+            doc.no_lines_revisions.insert(0);
+        }
 
         // set the path and try detecting the language
         doc.set_path(Some(path));
@@ -862,7 +1180,8 @@ impl Document {
         }
 
         doc.editor_config = editor_config;
-        doc.detect_indent_and_line_ending();
+        doc.detect_indent_style();
+        doc.detect_file_ending();
 
         Ok(doc)
     }
@@ -1070,6 +1389,7 @@ impl Document {
         // we clone and move text + path into the future so that we asynchronously save the current
         // state without blocking any further edits.
         let text = self.text().clone();
+        let written = self.text_to_write();
 
         if self.lossy_decode && !force {
             bail!(
@@ -1106,7 +1426,7 @@ impl Document {
             // Find unmappable characters before the file is truncated. UTF-8 and UTF-16 can
             // encode any character.
             if encoding_with_bom_info.0.output_encoding() != encoding::UTF_8 {
-                to_writer(&mut tokio::io::sink(), encoding_with_bom_info, &text).await?;
+                to_writer(&mut tokio::io::sink(), encoding_with_bom_info, &written).await?;
             }
             if let Some(parent) = path.parent() {
                 // TODO: display a prompt asking the user if the directories should be created
@@ -1190,7 +1510,7 @@ impl Document {
 
             let write_result: anyhow::Result<_> = async {
                 let mut dst = tokio::fs::File::create(&write_path).await?;
-                to_writer(&mut dst, encoding_with_bom_info, &text).await?;
+                to_writer(&mut dst, encoding_with_bom_info, &written).await?;
                 // Ignore ENOTSUP/EOPNOTSUPP (Operation not supported) errors from sync_all()
                 // This is known to occur on SMB filesystems on macOS where fsync is not supported
                 match dst.sync_all().await {
@@ -1293,25 +1613,53 @@ impl Document {
     }
 
     /// Detect the indentation used in the file, or otherwise defaults to the language indentation
-    /// configured in `languages.toml`, with a fallback to tabs if it isn't specified. Line ending
-    /// is likewise auto-detected, and will remain unchanged if no line endings were detected.
-    pub fn detect_indent_and_line_ending(&mut self) {
-        self.indent_style = if let Some(indent_style) = self.editor_config.indent_style {
+    /// configured in `languages.toml`. A file with no language is indented as the options
+    /// `expandtab`, `shiftwidth` and `tabstop` say, whatever its text looks like, and so is a
+    /// buffer in which one of them was set.
+    pub fn detect_indent_style(&mut self) {
+        use crate::options::Opt;
+        let set = [Opt::Expandtab, Opt::Shiftwidth, Opt::Tabstop]
+            .into_iter()
+            .any(|opt| self.options.is_set(opt));
+        self.indent_style = if set {
+            indent_style_of(&self.options.values)
+        } else if let Some(indent_style) = self.editor_config.indent_style {
             indent_style
-        } else {
+        } else if self.language.is_some() {
             auto_detect_indent_style(&self.text).unwrap_or_else(|| {
                 self.language_config()
                     .and_then(|config| config.indent.as_ref())
-                    .map_or(DEFAULT_INDENT, |config| IndentStyle::from_str(&config.unit))
+                    .map_or_else(
+                        || indent_style_of(&self.options.values),
+                        |config| IndentStyle::from_str(&config.unit),
+                    )
             })
+        } else {
+            indent_style_of(&self.options.values)
         };
-        if let Some(line_ending) = self
-            .editor_config
-            .line_ending
-            .or_else(|| auto_detect_line_ending(&self.text))
-        {
-            self.line_ending = line_ending;
+    }
+
+    fn detect_file_ending(&mut self) {
+        if let Some(detected) = auto_detect_line_ending(&self.text) {
+            // DOS files have CRLF on every terminated line. A bare LF later
+            // in the file means those earlier CR bytes belong to the text.
+            let ending = if detected == LineEnding::Crlf
+                && self.text.lines().any(|line| {
+                    helix_core::line_ending::get_line_ending(&line) == Some(LineEnding::LF)
+                }) {
+                LineEnding::LF
+            } else {
+                detected
+            };
+            if self.line_ending != ending {
+                self.line_ending = ending;
+                let text = helix_core::DocumentText::new(self.text.slice(..), ending);
+                for selection in self.selections.values_mut() {
+                    *selection = selection.clone().ensure_invariants(text);
+                }
+            }
         }
+        self.write_ending = self.editor_config.line_ending;
     }
 
     pub fn detect_editor_config(&mut self) {
@@ -1320,6 +1668,21 @@ impl Document {
                 self.editor_config = EditorConfig::find(path);
             }
         }
+    }
+
+    /// Whether the file of the buffer was written by something else since
+    /// the buffer read or wrote it.
+    pub fn changed_on_disk(&self) -> bool {
+        self.path()
+            .and_then(|path| path.metadata().ok())
+            .and_then(|metadata| metadata.modified().ok())
+            .is_some_and(|mtime| self.last_saved_time < mtime)
+    }
+
+    /// Whether the buffer holds no text: no line, or one empty line.
+    pub fn is_blank(&self) -> bool {
+        let text = self.text();
+        text.len_chars() <= 2 && text.chars().all(|c| matches!(c, '\n' | '\r'))
     }
 
     pub fn pickup_last_saved_time(&mut self) {
@@ -1380,9 +1743,14 @@ impl Document {
         let transaction = helix_core::diff::compare_ropes(self.text(), &rope);
         self.apply(&transaction, view.id);
         self.append_changes_to_history(view);
+        if rope.len_bytes() == 0 {
+            // an empty file has no lines
+            self.set_no_lines();
+        }
         self.reset_modified();
         self.pickup_last_saved_time();
-        self.detect_indent_and_line_ending();
+        self.detect_indent_style();
+        self.detect_file_ending();
 
         match provider_registry.get_diff_base(&path, trust_full) {
             Some(diff_base) => self.set_diff_base(diff_base),
@@ -1470,7 +1838,7 @@ impl Document {
     pub fn set_selection(&mut self, view_id: ViewId, selection: Selection) {
         // TODO: use a transaction?
         self.selections
-            .insert(view_id, selection.ensure_invariants(self.text().slice(..)));
+            .insert(view_id, selection.ensure_invariants(self.buffer_text()));
         helix_event::dispatch(SelectionDidChange {
             doc: self,
             view: view_id,
@@ -1500,6 +1868,20 @@ impl Document {
     pub fn ensure_view_init(&mut self, view_id: ViewId) {
         if !self.selections.contains_key(&view_id) {
             self.reset_selection(view_id);
+            // a window that shows the buffer for the first time has the
+            // cursor where the window that showed it last left it
+            if let Some((line, column)) = self.left_at {
+                let text = self.text.slice(..);
+                let line = line.min(text.len_lines().saturating_sub(1));
+                let start = text.line_to_byte(line);
+                let end = text.char_to_byte(self.buffer_text().line_end(line));
+                let last = text
+                    .byte_to_char(end)
+                    .saturating_sub(1)
+                    .max(text.line_to_char(line));
+                let cursor = text.byte_to_char((start + column).min(end)).min(last);
+                self.set_selection(view_id, Selection::point(cursor));
+            }
         }
 
         self.view_data_mut(view_id);
@@ -1511,8 +1893,159 @@ impl Document {
     }
 
     /// Remove a view's selection and inlay hints from this document.
+    /// The folds the window `view_id` has on this buffer, if it has any.
+    pub fn folds(&self, view_id: ViewId) -> Option<&crate::folds::Folds> {
+        self.folds.get(&view_id).filter(|folds| !folds.is_empty())
+    }
+
+    /// The folds the window `view_id` has on this buffer, to change them.
+    pub fn folds_mut(&mut self, view_id: ViewId) -> &mut crate::folds::Folds {
+        self.folds.entry(view_id).or_default()
+    }
+
+    /// Makes the folds of the window `view_id` those of its `foldmethod`:
+    /// with `by_indent` they are computed from the indent of the lines, if
+    /// the text or the width of an indent changed since they were.
+    /// Otherwise they are the ones made by hand, and those there are stay.
+    pub fn sync_folds(&mut self, view_id: ViewId, by_indent: bool) {
+        if !by_indent {
+            if let Some(folds) = self.folds.get_mut(&view_id) {
+                folds.set_manual();
+            }
+            return;
+        }
+        let width = match self.option(crate::options::Opt::Shiftwidth) {
+            crate::options::Value::Number(width) if width > 0 => width as usize,
+            _ => self.tab_width(),
+        };
+        let indent = crate::folds::Indent {
+            version: self.version,
+            width,
+            tab_width: self.tab_width(),
+        };
+        let folds = self.folds.entry(view_id).or_default();
+        if folds.indent() != Some(indent) {
+            folds.set_indent(self.text.slice(..), indent);
+        }
+    }
+
+    /// Makes the folds made by hand follow `changes` to the text `before`:
+    /// they move with the lines below lines that come and go, grow and
+    /// shrink with the lines that come and go inside them, and go with all
+    /// their lines. The folds of `foldmethod=indent` are computed again.
+    ///
+    /// Whole lines go and come where a change says so; a change inside a
+    /// line that takes line breaks takes the lines after its first one,
+    /// and one that brings line breaks brings lines after its line. Undo
+    /// and redo exchange whole lines, as the Oracle does: its folds take
+    /// the lines exchanged as gone and the lines below as moved.
+    fn folds_follow(
+        &mut self,
+        before: helix_core::RopeSlice,
+        changes: &ChangeSet,
+        characters: bool,
+    ) {
+        if self.folds.values().all(|folds| folds.is_empty()) {
+            return;
+        }
+        let line_of = |pos: usize| before.char_to_line(pos.min(before.len_chars()));
+        let at_start = |pos: usize| pos == before.line_to_char(line_of(pos));
+        let boundaries = helix_core::DocumentText::new(before, self.line_ending);
+        let at_end = |pos: usize| pos == boundaries.line_end(line_of(pos));
+        let undoing = self.undoing;
+        // a step that exchanges lines for others says which
+        if let Some((first, last)) = self.undo_block {
+            let delta = self.text.len_lines() as isize - before.len_lines() as isize;
+            let by_hand = self.folds.values_mut().filter(|f| f.indent().is_none());
+            for folds in by_hand {
+                if delta < 0 && first < last {
+                    // the lines typed go again, below the line they
+                    // were typed in
+                    folds.lines_exchanged(first + 1, last, delta);
+                } else if delta > 0 {
+                    folds.lines_exchanged(first, last, delta);
+                }
+            }
+            return;
+        }
+        let breaks_line = self.breaks_line;
+        // text that goes and text that comes in its place are one change
+        let mut hunks: Vec<helix_core::Change> = Vec::new();
+        for change in changes.changes_iter() {
+            match hunks.last_mut() {
+                Some((_, to, inserted @ None)) if *to == change.0 && change.0 == change.1 => {
+                    *inserted = change.2;
+                }
+                _ => hunks.push(change),
+            }
+        }
+        // from the last change on, so that the lines above keep their
+        // numbers
+        for (from, to, inserted) in hunks.into_iter().rev() {
+            let inserted = inserted.as_deref().unwrap_or("");
+            let (first, last) = (line_of(from), line_of(to));
+            let (gone, come) = (last - first, inserted.matches('\n').count());
+            let lines_before =
+                at_start(from) && at_start(to) && (inserted.is_empty() || inserted.ends_with('\n'));
+            let lines_after = at_end(from)
+                && at_end(to)
+                && !at_start(from)
+                && (inserted.is_empty() || boundaries.starts_with_break(inserted));
+            let by_hand = self
+                .folds
+                .values_mut()
+                .filter(|folds| folds.indent().is_none());
+            for folds in by_hand {
+                if undoing {
+                    let (line, gone, come) = if lines_before {
+                        (first, gone, come)
+                    } else if lines_after {
+                        (first + 1, gone, come)
+                    } else {
+                        (first, gone + 1, come + 1)
+                    };
+                    if gone != come {
+                        let end = line + gone.max(1) - 1;
+                        folds.lines_exchanged(line, end, come as isize - gone as isize);
+                    }
+                    continue;
+                }
+                // as many lines as there were: none comes or goes
+                if gone == come {
+                    continue;
+                }
+                if gone > 0 {
+                    let (start, end) = if !characters && at_start(from) && at_start(to) {
+                        (first, last - 1)
+                    } else {
+                        (first + 1, last)
+                    };
+                    folds.lines_replaced(start, end, -(gone as isize));
+                }
+                if come > 0 {
+                    let whole = at_start(from) && inserted.ends_with('\n');
+                    if breaks_line && come == 1 {
+                        folds.line_broken(first);
+                    } else {
+                        folds.lines_added(if whole { first } else { first + 1 }, come);
+                    }
+                }
+            }
+        }
+    }
+
+    /// Gives the window `to` the folds the window `from` has on this
+    /// buffer, as a split does.
+    pub fn copy_folds(&mut self, from: ViewId, to: ViewId) {
+        if let Some(folds) = self.folds.get(&from).cloned() {
+            self.folds.insert(to, folds);
+        }
+    }
+
     pub fn remove_view(&mut self, view_id: ViewId) {
         self.selections.remove(&view_id);
+        self.folds.remove(&view_id);
+        self.marks.remove_view(view_id);
         self.view_data.remove(&view_id);
         self.inlay_hints.remove(&view_id);
         self.jump_labels.remove(&view_id);
@@ -1528,6 +2061,7 @@ impl Document {
         transaction: &Transaction,
         view_id: ViewId,
         emit_lsp_notification: bool,
+        mark_edit: crate::marks::MarkEdit,
     ) -> bool {
         use helix_core::Assoc;
 
@@ -1541,7 +2075,12 @@ impl Document {
             if let Some(selection) = transaction.selection() {
                 self.selections.insert(
                     view_id,
-                    selection.clone().ensure_invariants(self.text.slice(..)),
+                    selection
+                        .clone()
+                        .ensure_invariants(helix_core::DocumentText::new(
+                            self.text.slice(..),
+                            self.line_ending,
+                        )),
                 );
                 helix_event::dispatch(SelectionDidChange {
                     doc: self,
@@ -1553,14 +2092,149 @@ impl Document {
 
         self.modified_since_accessed = true;
         self.version += 1;
+        self.no_lines_pending = false;
+        if self.undoing && self.folds.values().any(|f| f.indent().is_some()) {
+            if let Some(block) = touched_lines(
+                changes,
+                helix_core::DocumentText::new(old_doc.slice(..), self.line_ending),
+            )
+            .filter(|b| b.before != b.after)
+            {
+                for folds in self.folds.values_mut() {
+                    folds.indent_exchanged(
+                        self.text.slice(..),
+                        self.version,
+                        block.first,
+                        block.before,
+                        block.after,
+                    );
+                }
+            }
+        }
+        if let crate::marks::MarkEdit::Format(paragraphs) = mark_edit {
+            for folds in self.folds.values_mut().filter(|f| f.indent().is_none()) {
+                // Start at the bottom: `first` is in the original text.
+                for p in paragraphs.iter().rev() {
+                    if p.joined > 0 {
+                        folds.lines_replaced(p.first + 1, p.first + p.joined, -(p.joined as isize));
+                    }
+                    for line in p.first..p.first + p.breaks {
+                        folds.line_broken(line);
+                    }
+                }
+            }
+        } else if let crate::marks::MarkEdit::Move { first, last, dest } = mark_edit {
+            let continuing = self
+                .saving
+                .as_mut()
+                .is_some_and(|saving| std::mem::replace(&mut saving.moved_lines, true));
+            for folds in self.folds.values_mut().filter(|f| f.indent().is_none()) {
+                folds.lines_moved(first, last, dest, continuing);
+            }
+        } else if let crate::marks::MarkEdit::MoveAgain {
+            first,
+            last,
+            dest,
+            undo,
+        } = mark_edit
+        {
+            // A move saves the insertion of the copy and the deletion of
+            // the original. Undo exchanges these blocks in reverse order;
+            // redo exchanges them in forward order, not as a fresh move.
+            let count = last - first + 1;
+            let from = if dest > last { first } else { first + count };
+            for folds in self.folds.values_mut().filter(|f| f.indent().is_none()) {
+                folds.moved_again();
+                let (insert, remove) = if undo { (from, dest) } else { (dest, from) };
+                folds.lines_exchanged(insert, insert, count as isize);
+                folds.lines_exchanged(remove, remove + count - 1, -(count as isize));
+            }
+        } else if !matches!(mark_edit, crate::marks::MarkEdit::Same) {
+            self.folds_follow(
+                old_doc.slice(..),
+                changes,
+                matches!(mark_edit, crate::marks::MarkEdit::Characters),
+            );
+        }
+        match mark_edit {
+            crate::marks::MarkEdit::Move { first, last, dest }
+            | crate::marks::MarkEdit::MoveAgain {
+                first, last, dest, ..
+            } => self.quickfix_lines.moved(first, last, dest),
+            _ => self.quickfix_lines.follow(old_doc.slice(..), changes),
+        }
 
-        for selection in self.selections.values_mut() {
+        let mark_position = match mark_edit {
+            crate::marks::MarkEdit::InsertedLines(first, count) => {
+                self.marks.saved_lines_exchanged(first, 0, count);
+                Some((first, 0))
+            }
+            crate::marks::MarkEdit::SavedLines(first, last) => {
+                let delta = self.text.len_lines() as isize - old_doc.len_lines() as isize;
+                self.marks.replace_saved_lines(first, last, delta);
+                Some((first, 0))
+            }
+            crate::marks::MarkEdit::Exchanged(first, last) => {
+                let delta = self.text.len_lines() as isize - old_doc.len_lines() as isize;
+                self.marks.exchange_lines(first, last, delta);
+                Some((first, 0))
+            }
+            crate::marks::MarkEdit::ExchangedBack(first, gone, come) => {
+                self.marks.exchanged_back(first, gone, come);
+                Some((first, 0))
+            }
+            crate::marks::MarkEdit::Join(first, parts) => {
+                self.marks.join(first, parts);
+                Some((first + 1, 0))
+            }
+            crate::marks::MarkEdit::Move { first, last, dest } => {
+                self.marks.moved(first, last, dest);
+                Some((first.min(dest), 0))
+            }
+            crate::marks::MarkEdit::MoveAgain {
+                first,
+                last,
+                dest,
+                undo,
+            } => {
+                self.marks.moved_again(first, last, dest, undo);
+                Some((first.min(dest), 0))
+            }
+            crate::marks::MarkEdit::Same => None,
+            crate::marks::MarkEdit::Text | crate::marks::MarkEdit::Format(_) => {
+                self.marks.adjust(old_doc.slice(..), changes)
+            }
+            crate::marks::MarkEdit::Characters => {
+                self.marks.characters_deleted(old_doc.slice(..), changes)
+            }
+            crate::marks::MarkEdit::Substituted => {
+                self.marks.substituted(old_doc.slice(..), changes)
+            }
+        };
+        if let Some(pos) = mark_position {
+            let textwidth = self.text_width();
+            self.marks.changed(view_id, pos, textwidth);
+        }
+
+        for (&id, selection) in &mut self.selections {
+            if id != view_id && self.view_data.get(&id).is_some_and(|v| v.parked) {
+                *selection = parked_cursor(
+                    helix_core::DocumentText::new(old_doc.slice(..), self.line_ending),
+                    helix_core::DocumentText::new(self.text.slice(..), self.line_ending),
+                    selection,
+                    changes,
+                );
+                continue;
+            }
             *selection = selection
                 .clone()
                 // Map through changes
                 .map(transaction.changes())
                 // Ensure all selections across all views still adhere to invariants.
-                .ensure_invariants(self.text.slice(..));
+                .ensure_invariants(helix_core::DocumentText::new(
+                    self.text.slice(..),
+                    self.line_ending,
+                ));
         }
 
         for view_data in self.view_data.values_mut() {
@@ -1705,7 +2379,12 @@ impl Document {
         if let Some(selection) = transaction.selection() {
             self.selections.insert(
                 view_id,
-                selection.clone().ensure_invariants(self.text.slice(..)),
+                selection
+                    .clone()
+                    .ensure_invariants(helix_core::DocumentText::new(
+                        self.text.slice(..),
+                        self.line_ending,
+                    )),
             );
             helix_event::dispatch(SelectionDidChange {
                 doc: self,
@@ -1721,19 +2400,46 @@ impl Document {
         transaction: &Transaction,
         view_id: ViewId,
         emit_lsp_notification: bool,
+        mark_edit: crate::marks::MarkEdit,
     ) -> bool {
         // store the state just before any changes are made. This allows us to undo to the
         // state just before a transaction was applied.
         if self.changes.is_empty() && !transaction.changes().is_empty() {
+            self.marks.change_begins();
             self.old_state = Some(State {
                 doc: self.text.clone(),
                 selection: self.selection(view_id).clone(),
             });
         }
 
-        let success = self.apply_impl(transaction, view_id, emit_lsp_notification);
+        if emit_lsp_notification {
+            match self.line_change(transaction) {
+                Some(LineChange::Within(line)) if !self.line_undo_held => {
+                    self.save_line_undo(view_id, line)
+                }
+                Some(LineChange::Lines) => self.line_undo = None,
+                _ => {}
+            }
+        }
+
+        let moved = match mark_edit {
+            crate::marks::MarkEdit::Move { first, last, dest } => Some((first, last, dest)),
+            _ => None,
+        };
+        let before = self.saving.is_some().then(|| {
+            let text = self.text.clone();
+            let cursor = self.selection(view_id).primary().cursor(text.slice(..));
+            let line = text.char_to_line(cursor);
+            let column = text.char_to_byte(cursor) - text.line_to_byte(line);
+            (text, (line, column))
+        });
+        let success = self.apply_impl(transaction, view_id, emit_lsp_notification, mark_edit);
+        if let Some((before, cursor)) = before.filter(|_| success) {
+            self.lines_saved(transaction.changes(), before, cursor, moved);
+        }
 
         if !transaction.changes().is_empty() {
+            self.touched = true;
             // Compose this transaction with the previous one
             take_with(&mut self.changes, |changes| {
                 changes.compose(transaction.changes().clone())
@@ -1741,38 +2447,481 @@ impl Document {
         }
         success
     }
+
+    /// From now on the lines each command changes are kept as vim saves
+    /// them for an undo, until [`Document::take_saved_lines`]: the undo step
+    /// that is made of them is undone and redone command by command.
+    pub fn save_lines(&mut self) {
+        self.saving = Some(Saving::default());
+    }
+
+    /// The command that changed lines last is over: the next change is that
+    /// of another command.
+    pub fn next_saved_lines(&mut self) {
+        if let Some(saving) = self.saving.as_mut() {
+            saving.close(&self.text);
+        }
+    }
+
+    /// Use the command's individual undo entries in place of the net
+    /// change to the text, while composing a multi-command undo step.
+    pub fn describe_saved_lines(
+        &mut self,
+        entries: impl IntoIterator<Item = crate::marks::SavedLines>,
+    ) {
+        if let Some(saving) = self.saving.as_mut() {
+            saving.open = None;
+            saving.commands.extend(entries);
+        }
+    }
+
+    /// The command that changes lines next has the cursor at `cursor` as
+    /// vim sees it, wherever it is shown.
+    pub fn saved_lines_from(&mut self, cursor: crate::marks::Pos) {
+        if let Some(saving) = self.saving.as_mut() {
+            saving.cursor.get_or_insert(cursor);
+        }
+    }
+
+    /// What the commands saved since [`Document::save_lines`], if they
+    /// changed the text.
+    pub fn take_saved_lines(&mut self) -> Option<crate::marks::SavedStep> {
+        let mut saving = self.saving.take()?;
+        saving.close(&self.text);
+        Some(crate::marks::SavedStep {
+            cursor: saving.cursor?,
+            commands: saving.commands,
+        })
+    }
+
+    /// A command changed the text `before` by `changes`, the cursor at
+    /// `cursor`; with `moved` it moved the lines `first..=last` to before
+    /// line `dest`.
+    fn lines_saved(
+        &mut self,
+        changes: &ChangeSet,
+        before: Rope,
+        cursor: crate::marks::Pos,
+        moved: Option<(usize, usize, usize)>,
+    ) {
+        let Some(saving) = self.saving.as_mut() else {
+            return;
+        };
+        if changes.is_empty() {
+            return;
+        }
+        saving.cursor.get_or_insert(cursor);
+        if let Some((first, last, dest)) = moved {
+            // vim copies the lines to where they go, and then deletes them
+            // where they were
+            saving.close(&before);
+            let count = last - first + 1;
+            let from = if dest > last { first } else { first + count };
+            let copied = crate::marks::SavedLines {
+                first: dest,
+                before: 0,
+                after: count,
+                same: 0,
+            };
+            let deleted = crate::marks::SavedLines {
+                first: from,
+                before: count,
+                after: 0,
+                same: 0,
+            };
+            saving.commands.extend([copied, deleted]);
+            return;
+        }
+        let Some(next) = touched_lines(
+            changes,
+            helix_core::DocumentText::new(before.slice(..), self.line_ending),
+        ) else {
+            return;
+        };
+        saving.open = Some(match saving.open.take() {
+            None => (before, next),
+            // the lines of both changes, as they were before the first one
+            // and as they are after this one
+            Some((text, touched)) => {
+                let first = touched.first.min(next.first);
+                let end = (touched.first + touched.after).max(next.first + next.before);
+                let lines = end - first;
+                let touched = TouchedLines {
+                    first,
+                    before: lines + touched.before - touched.after,
+                    after: lines + next.after - next.before,
+                };
+                (text, touched)
+            }
+        });
+    }
+
+    /// Remembers `line` for `U` as it is now, unless it is the line
+    /// remembered already.
+    pub fn save_line_undo(&mut self, view_id: ViewId, line: usize) {
+        if self
+            .line_undo
+            .as_ref()
+            .is_some_and(|saved| saved.line == line)
+        {
+            return;
+        }
+        let text = self.text.slice(..);
+        if line >= text.len_lines() {
+            return;
+        }
+        let start = text.line_to_char(line);
+        let end = self.buffer_text().line_end(line);
+        let cursor = self
+            .selections
+            .get(&view_id)
+            .map(|selection| selection.primary().cursor(text));
+        let column = match cursor {
+            Some(cursor) if text.char_to_line(cursor) == line => {
+                text.char_to_byte(cursor) - text.char_to_byte(start)
+            }
+            _ => 0,
+        };
+        self.line_undo = Some(LineUndo {
+            line,
+            text: text.slice(start..end).to_string(),
+            column,
+        });
+    }
+
+    /// What `transaction` means for the line `U` puts back.
+    fn line_change(&self, transaction: &Transaction) -> Option<LineChange> {
+        let text = self.text.slice(..);
+        let mut within: Option<usize> = None;
+        let mut other = false;
+        for (from, to, inserted) in transaction.changes_iter() {
+            let inserted = inserted.as_deref().unwrap_or("");
+            let (first, last) = (text.char_to_line(from), text.char_to_line(to));
+            let breaks = inserted.contains(self.line_ending.as_str());
+            if first == last && !breaks {
+                other |= within.is_some_and(|line| line != first);
+                within = Some(first);
+                continue;
+            }
+            other = true;
+            let line_start = |pos: usize| pos == text.line_to_char(text.char_to_line(pos));
+            let line_end = |pos: usize| pos == self.buffer_text().line_end(text.char_to_line(pos));
+            // whole lines go: from the start of a line to the start of a
+            // later one, or to the end of a later one with fewer lines
+            // put in their place, or from the end of a line to the end of
+            // a later one
+            let fewer = inserted.matches('\n').count() < last - first;
+            let lines_go = first != last
+                && fewer
+                && ((line_start(from) && (line_start(to) || line_end(to)))
+                    || (line_end(from) && line_end(to) && inserted.is_empty()));
+            // a line is opened: a line break with nothing but blanks
+            let opened = breaks && first == last && inserted.chars().all(char::is_whitespace);
+            if lines_go || opened {
+                return Some(LineChange::Lines);
+            }
+        }
+        match within {
+            Some(line) if !other => Some(LineChange::Within(line)),
+            Some(_) => Some(LineChange::Other),
+            None if other => Some(LineChange::Other),
+            None => None,
+        }
+    }
+
+    /// The changes that undo the revision `revision` of the history, or
+    /// that redo it.
+    pub fn revision_changes(&mut self, revision: usize, undo: bool) -> Option<ChangeSet> {
+        self.history.get_mut().changes_of(revision, undo).cloned()
+    }
+
+    /// Insert complete lines at an explicit boundary; their text may be
+    /// indistinguishable from the empty line beside them.
+    pub fn apply_inserted_lines(
+        &mut self,
+        transaction: &Transaction,
+        view: ViewId,
+        first: usize,
+        count: usize,
+    ) -> bool {
+        self.apply_inner(
+            transaction,
+            view,
+            true,
+            crate::marks::MarkEdit::InsertedLines(first, count),
+        )
+    }
+
+    /// Keeps no more undo steps than the option `undolevels` allows.
+    pub fn limit_undo(&mut self, levels: i64) {
+        self.history.get_mut().limit(levels);
+    }
+
+    /// The revisions the buffer had when it was written, oldest first.
+    pub fn written_revisions(&self) -> &[usize] {
+        &self.written_revisions
+    }
+
     /// Apply a [`Transaction`] to the [`Document`] to change its text.
     pub fn apply(&mut self, transaction: &Transaction, view_id: ViewId) -> bool {
-        self.apply_inner(transaction, view_id, true)
+        self.apply_inner(transaction, view_id, true, crate::marks::MarkEdit::Text)
+    }
+
+    /// Apply the substitutions of a `:substitute`: the marks follow them as
+    /// vim makes them, line by line.
+    pub fn apply_substitution(&mut self, transaction: &Transaction, view_id: ViewId) -> bool {
+        self.apply_inner(
+            transaction,
+            view_id,
+            true,
+            crate::marks::MarkEdit::Substituted,
+        )
+    }
+
+    /// Apply a delete of characters: over several lines it joins the rest
+    /// of the last line to the first, whatever the columns are.
+    pub fn apply_characters_delete(&mut self, transaction: &Transaction, view_id: ViewId) -> bool {
+        self.apply_inner(
+            transaction,
+            view_id,
+            true,
+            crate::marks::MarkEdit::Characters,
+        )
+    }
+
+    /// Exchange whole lines: the marks in `first..=last` are gone,
+    /// whatever text the transaction puts there (including none).
+    pub fn apply_lines_exchange(
+        &mut self,
+        transaction: &Transaction,
+        view_id: ViewId,
+        first: usize,
+        last: usize,
+    ) -> bool {
+        self.apply_inner(
+            transaction,
+            view_id,
+            true,
+            crate::marks::MarkEdit::Exchanged(first, last),
+        )
+    }
+
+    /// Apply a change that puts the same text where it was: an undo step
+    /// that moves no mark and is no change as the marks see it.
+    pub fn apply_same_text(&mut self, transaction: &Transaction, view_id: ViewId) -> bool {
+        self.apply_inner(transaction, view_id, true, crate::marks::MarkEdit::Same)
+    }
+
+    /// Apply a reflow: folds follow the joins and breaks, including pairs
+    /// that cancel in the transaction.
+    pub fn apply_format(
+        &mut self,
+        tx: &Transaction,
+        view_id: ViewId,
+        paragraphs: &[crate::marks::Reflow],
+    ) -> bool {
+        self.apply_inner(
+            tx,
+            view_id,
+            true,
+            crate::marks::MarkEdit::Format(paragraphs),
+        )
+    }
+
+    /// Apply a line join: the caller knows where each line's text landed.
+    pub fn apply_join(
+        &mut self,
+        transaction: &Transaction,
+        view_id: ViewId,
+        first: usize,
+        parts: &[crate::marks::JoinedLine],
+    ) -> bool {
+        self.apply_inner(
+            transaction,
+            view_id,
+            true,
+            crate::marks::MarkEdit::Join(first, parts),
+        )
+    }
+
+    /// Apply a move of the lines `first..=last` to before what was line
+    /// `dest`: the marks in them go with them.
+    pub fn apply_move(
+        &mut self,
+        transaction: &Transaction,
+        view_id: ViewId,
+        first: usize,
+        last: usize,
+        dest: usize,
+    ) -> bool {
+        self.apply_inner(
+            transaction,
+            view_id,
+            true,
+            crate::marks::MarkEdit::Move { first, last, dest },
+        )
     }
 
     /// Apply a [`Transaction`] to the [`Document`] to change its text
     /// without notifying the language servers. This is useful for temporary transactions
     /// that must not influence the server.
     pub fn apply_temporary(&mut self, transaction: &Transaction, view_id: ViewId) -> bool {
-        self.apply_inner(transaction, view_id, false)
+        self.apply_inner(transaction, view_id, false, crate::marks::MarkEdit::Text)
     }
 
     fn undo_redo_impl(&mut self, view: &mut View, undo: bool) -> bool {
         if undo {
-            self.append_changes_to_history(view);
+            self.commit_changes(view);
         } else if !self.changes.is_empty() {
             return false;
         }
         let mut history = self.history.take();
-        let txn = if undo { history.undo() } else { history.redo() };
-        let success = if let Some(txn) = txn {
-            self.apply_impl(txn, view.id, true)
+        let marks = self.marks.snapshot();
+        let undone = history.current_revision();
+        let txn = if undo { history.undo() } else { history.redo() }.cloned();
+        let revision = if undo {
+            undone
         } else {
-            false
+            history.current_revision()
         };
+        let saved_step = self.saved_steps.get(&revision).cloned();
+        let saved_lines = match self.undo_lines.get(&revision) {
+            // the marks follow what each command of the step saved
+            _ if saved_step.is_some() => crate::marks::MarkEdit::Same,
+            Some(crate::marks::UndoLines::Put {
+                first,
+                at_empty_end: Some((line, count)),
+                ..
+            }) => {
+                // Restoring a single empty line replaces the buffer's
+                // placeholder, rather than leaving any old line in place.
+                if *line == 0 {
+                    crate::marks::MarkEdit::SavedLines(0, if undo { *count } else { 0 })
+                } else if undo {
+                    crate::marks::MarkEdit::SavedLines(*first, first + count - 1)
+                } else {
+                    crate::marks::MarkEdit::InsertedLines(*first, *count)
+                }
+            }
+            Some(crate::marks::UndoLines::Put {
+                first,
+                redo_end,
+                characterwise: true,
+                ..
+            }) => crate::marks::MarkEdit::SavedLines(
+                *first,
+                if undo {
+                    redo_end.saturating_sub(1)
+                } else {
+                    *first
+                },
+            ),
+            // the lines typed in are exchanged: when their number changes,
+            // the marks in them are gone
+            Some(crate::marks::UndoLines::Typed {
+                first,
+                undo_end,
+                redo_end,
+            }) if undo_end != redo_end => {
+                let last = if undo { *redo_end } else { *undo_end };
+                self.undo_block = Some((*first, last));
+                crate::marks::MarkEdit::SavedLines(*first, last)
+            }
+            Some(crate::marks::UndoLines::Format {
+                first,
+                undo_end,
+                redo_end,
+            }) => {
+                crate::marks::MarkEdit::SavedLines(*first, if undo { *redo_end } else { *undo_end })
+            }
+            // the line Insert mode ran in is saved on its own and stays
+            Some(crate::marks::UndoLines::Change { first, last, .. }) => {
+                // Undo inserts the removed lines *after* the surviving
+                // line, even when all those lines were empty.
+                crate::marks::MarkEdit::Exchanged(first + 1, if undo { *first } else { *last })
+            }
+            // added lines go again: the marks below move up
+            Some(crate::marks::UndoLines::Added { .. }) => crate::marks::MarkEdit::Text,
+            Some(crate::marks::UndoLines::Ex {
+                block: crate::marks::ExBlock::Exchanged(first, before, after),
+                ..
+            }) => {
+                let lines = if undo { *after } else { *before };
+                crate::marks::MarkEdit::Exchanged(*first, (first + lines).saturating_sub(1))
+            }
+            Some(crate::marks::UndoLines::Ex {
+                block: crate::marks::ExBlock::Filtered(first, before, after),
+                ..
+            }) => {
+                if undo {
+                    crate::marks::MarkEdit::ExchangedBack(*first, *after, *before)
+                } else {
+                    crate::marks::MarkEdit::Exchanged(*first, (first + before).saturating_sub(1))
+                }
+            }
+            Some(crate::marks::UndoLines::Ex {
+                block: crate::marks::ExBlock::Moved(first, last, dest),
+                ..
+            }) => crate::marks::MarkEdit::MoveAgain {
+                first: *first,
+                last: *last,
+                dest: *dest,
+                undo,
+            },
+            // Vim exchanges whole lines. When their number changes, the
+            // marks in the lines that go are gone with them.
+            _ => match txn.as_ref().and_then(|txn| self.replaced_lines(txn)) {
+                Some((first, last)) => crate::marks::MarkEdit::SavedLines(first, last),
+                None => crate::marks::MarkEdit::Text,
+            },
+        };
+        self.undoing = true;
+        let success = txn.is_some_and(|txn| self.apply_impl(&txn, view.id, true, saved_lines));
+        self.undoing = false;
+        self.undo_block = None;
         self.history.set(history);
 
+        if let Some(step) = saved_step.filter(|_| success) {
+            let textwidth = self.text_width();
+            let mut exchange = |command: &crate::marks::SavedLines| {
+                let (gone, come) = if undo {
+                    (command.after, command.before)
+                } else {
+                    (command.before, command.after)
+                };
+                if gone != come {
+                    // Folds follow each exchange, not the net text edit:
+                    // a later command can put text back without its fold.
+                    for folds in self.folds.values_mut().filter(|f| f.indent().is_none()) {
+                        folds.exchange_block(command.first, gone, come);
+                    }
+                }
+                self.marks.saved_lines_exchanged(command.first, gone, come);
+                if gone != 0 || come != 0 {
+                    self.marks.changed(view.id, (command.first, 0), textwidth);
+                }
+            };
+            if undo {
+                step.commands.iter().rev().for_each(&mut exchange);
+            } else {
+                step.commands.iter().for_each(&mut exchange);
+            }
+        }
         if success {
+            self.touched = false;
+            self.marks.revision_toggled(revision, marks);
             // reset changeset to fix len
             self.changes = ChangeSet::new(self.text().slice(..));
         }
         success
+    }
+
+    /// The lines `transaction` replaces by a different number of lines, if
+    /// it does not only add lines: the first and the last of them.
+    fn replaced_lines(&self, transaction: &Transaction) -> Option<(usize, usize)> {
+        let touched = touched_lines(transaction.changes(), self.buffer_text())?;
+        (touched.before != touched.after && touched.before > 0)
+            .then(|| (touched.first, touched.first + touched.before - 1))
     }
 
     /// Undo the last modification to the [`Document`]. Returns whether the undo was successful.
@@ -1831,14 +2980,23 @@ impl Document {
 
         let savepoint_ref = self.savepoints.remove(savepoint_idx);
         let mut revert = savepoint.revert.lock();
-        self.apply_inner(&revert, view.id, emit_lsp_notification);
+        self.apply_inner(
+            &revert,
+            view.id,
+            emit_lsp_notification,
+            crate::marks::MarkEdit::Text,
+        );
         *revert = Transaction::new(self.text()).with_selection(self.selection(view.id).clone());
+        if self.changes.is_empty() {
+            // what was tried and taken back is no change
+            self.touched = false;
+        }
         self.savepoints.push(savepoint_ref)
     }
 
     fn earlier_later_impl(&mut self, view: &mut View, uk: UndoKind, earlier: bool) -> bool {
         if earlier {
-            self.append_changes_to_history(view);
+            self.commit_changes(view);
         } else if !self.changes.is_empty() {
             return false;
         }
@@ -1848,11 +3006,13 @@ impl Document {
             self.history.get_mut().later(uk)
         };
         let mut success = false;
+        self.undoing = true;
         for txn in txns {
-            if self.apply_impl(&txn, view.id, true) {
+            if self.apply_impl(&txn, view.id, true, crate::marks::MarkEdit::Text) {
                 success = true;
             }
         }
+        self.undoing = false;
         if success {
             // reset changeset to fix len
             self.changes = ChangeSet::new(self.text().slice(..));
@@ -1872,6 +3032,17 @@ impl Document {
 
     /// Commit pending changes to history
     pub fn append_changes_to_history(&mut self, view: &mut View) {
+        if self.history_held {
+            return;
+        }
+        self.commit_changes(view);
+    }
+
+    /// Makes the changes since the last undo step an undo step, whoever
+    /// holds the history: a walk through the history starts from a step,
+    /// and so does a position that is kept through later changes.
+    pub fn commit_changes(&mut self, view: &mut View) {
+        self.touched = false;
         if self.changes.is_empty() {
             return;
         }
@@ -1888,11 +3059,129 @@ impl Document {
 
         let mut history = self.history.take();
         history.commit_revision(&transaction, &old_state);
+        self.marks.change_committed(history.current_revision());
+        if std::mem::take(&mut self.no_lines_pending) {
+            self.no_lines_revisions.insert(history.current_revision());
+        }
         self.history.set(history);
+    }
+
+    /// An undo inside a command commits what the command has changed so far.
+    /// Redo starts at the original cursor too, clipped to the new buffer.
+    pub fn commit_held_changes(&mut self, view: &mut View) {
+        let Some(old) = &self.old_state else { return };
+        let text = helix_core::DocumentText::new(old.doc.slice(..), self.line_ending);
+        let pos = old.selection.primary().cursor(text);
+        let row = text.char_to_line(pos);
+        let column = text.char_to_byte(pos) - text.line_to_byte(row);
+        let text = self.buffer_text();
+        let row = row.min(text.char_to_line(text.len_chars().saturating_sub(1)));
+        let byte = (text.line_to_byte(row) + column).min(text.char_to_byte(text.line_end(row)));
+        let pos = text.byte_to_char(byte);
+        let selection = self.selection(view.id).clone();
+        self.set_selection(view.id, Selection::point(pos));
+        self.commit_changes(view);
+        self.set_selection(view.id, selection);
+    }
+
+    /// The lines the pending revision exchanges in its original text.
+    pub fn pending_lines(&self) -> Option<TouchedLines> {
+        let before = self.old_state.as_ref()?.doc.slice(..);
+        touched_lines(
+            &self.changes,
+            helix_core::DocumentText::new(before, self.line_ending),
+        )
+    }
+
+    /// Whether text was changed since the last undo step.
+    pub fn has_pending_changes(&self) -> bool {
+        !self.changes.is_empty()
+    }
+
+    /// Whether the text was changed since the last undo step and is what it
+    /// was all the same: vim has saved a line for an undo by then, so that
+    /// is an undo step.
+    pub fn changed_to_nothing(&self) -> bool {
+        self.touched && self.changes.is_empty()
+    }
+
+    /// Whether the buffer holds no line at all: a new buffer, an empty file,
+    /// or one whose last line was deleted. It shows as one empty line, as a
+    /// buffer of one empty line does, and is written as no bytes.
+    pub fn has_no_lines(&self) -> bool {
+        self.is_one_empty_line()
+            && if self.changes.is_empty() {
+                self.no_lines_revisions.contains(&self.current_revision())
+            } else {
+                self.no_lines_pending
+            }
+    }
+
+    /// Whether the buffer holds no line because its last line was deleted,
+    /// and not because it never had one.
+    pub fn lost_its_lines(&self) -> bool {
+        self.has_no_lines() && !(self.changes.is_empty() && self.current_revision() == 0)
+    }
+
+    /// Whether the text is one line with nothing in it.
+    pub fn is_one_empty_line(&self) -> bool {
+        let text = self.text.slice(..);
+        text.len_chars() == 0 || text == self.line_ending.as_str()
+    }
+
+    /// The one empty line the buffer shows is a line: it was put there, as
+    /// the text of a buffer is set from outside.
+    pub fn set_has_lines(&mut self) {
+        let revision = self.current_revision();
+        self.no_lines_revisions.remove(&revision);
+        self.no_lines_pending = false;
+    }
+
+    /// The last line of the buffer was deleted: the one empty line it shows
+    /// is no line.
+    pub fn set_no_lines(&mut self) {
+        if self.changes.is_empty() {
+            let revision = self.current_revision();
+            self.no_lines_revisions.insert(revision);
+        } else {
+            self.no_lines_pending = true;
+        }
+    }
+
+    /// The text as a file holds it: no bytes for a buffer with no lines,
+    /// and every line with the line ending of `fileformat`.
+    pub fn text_to_write(&self) -> Rope {
+        if self.has_no_lines() {
+            return Rope::new();
+        }
+        if self.text.len_bytes() == 0 {
+            // the one line of the buffer, which is empty
+            return Rope::from(self.write_ending().as_str());
+        }
+        with_line_ending(self.text.slice(..), self.line_ending, self.write_ending())
+    }
+
+    /// Whether the file of the buffer begins with a byte order mark.
+    pub fn has_bom(&self) -> bool {
+        self.has_bom
     }
 
     pub fn id(&self) -> DocumentId {
         self.id
+    }
+
+    /// The window `view` stops showing this buffer: where its cursor is
+    /// becomes the mark `"`.
+    pub fn leave_view(&mut self, view: &View) {
+        let Some(selection) = self.selections.get(&view.id) else {
+            return;
+        };
+        let text = self.text.slice(..);
+        let cursor = selection.primary().cursor(text);
+        let line = text.char_to_line(cursor);
+        let column = text.char_to_byte(cursor) - text.line_to_byte(line);
+        self.marks.set('"', (line, column));
+        self.left_at = Some((line, column));
     }
 
     /// If there are unsaved modifications.
@@ -1926,13 +3215,9 @@ impl Document {
             rev
         );
         self.last_saved_revision = rev;
+        self.written_revisions.push(rev);
         self.last_saved_time = save_time;
         self.lossy_decode = false;
-    }
-
-    /// Get the document's latest saved revision.
-    pub fn get_last_saved_revision(&mut self) -> usize {
-        self.last_saved_revision
     }
 
     /// Get the current revision number
@@ -1964,14 +3249,10 @@ impl Document {
         }
         selection
             .map(&self.changes)
-            .ensure_invariants(self.text.slice(..))
-    }
-
-    /// Corresponding language scope name. Usually `source.<lang>`.
-    pub fn language_scope(&self) -> Option<&str> {
-        self.language
-            .as_ref()
-            .map(|language| language.scope.as_str())
+            .ensure_invariants(helix_core::DocumentText::new(
+                self.text.slice(..),
+                self.line_ending,
+            ))
     }
 
     /// Language name for the document. Corresponds to the `name` key in
@@ -1994,23 +3275,6 @@ impl Document {
     /// Corresponding [`LanguageConfiguration`].
     pub fn language_config(&self) -> Option<&LanguageConfiguration> {
         self.language.as_deref()
-    }
-
-    /// The language configuration of the injection layer at `byte_pos`,
-    /// so language-specific behavior follows embedded languages. Falls back to the
-    /// document's root language config when there is no syntax tree.
-    pub fn language_config_at<'a>(
-        &'a self,
-        loader: &'a syntax::Loader,
-        byte_pos: usize,
-    ) -> Option<&'a LanguageConfiguration> {
-        match self.syntax() {
-            Some(syntax) => {
-                let layer = syntax.layer_for_byte_range(byte_pos as u32, byte_pos as u32);
-                Some(&**loader.language(syntax.layer(layer).language).config())
-            }
-            None => self.language_config(),
-        }
     }
 
     /// Current document version, incremented at each change.
@@ -2111,16 +3375,119 @@ impl Document {
         self.syntax.as_ref()
     }
 
-    /// The width that the tab character is rendered at
+    /// The width that the tab character is rendered at: the option `tabstop`.
     pub fn tab_width(&self) -> usize {
+        let tabstop = |options: &crate::options::Local| options.values.tabstop.max(1) as usize;
+        if self.options.is_set(crate::options::Opt::Tabstop) {
+            return tabstop(&self.options);
+        }
         self.editor_config
             .tab_width
             .map(|n| n.get() as usize)
             .unwrap_or_else(|| {
                 self.language_config()
                     .and_then(|config| config.indent.as_ref())
-                    .map_or(DEFAULT_TAB_WIDTH, |config| config.tab_width)
+                    .map_or_else(|| tabstop(&self.options), |config| config.tab_width)
             })
+    }
+
+    /// The value the vim option `opt` has in this buffer. `opt` is an option
+    /// a buffer holds ([`Opt::in_document`](crate::options::Opt::in_document)).
+    ///
+    /// A value set in this buffer wins. Without one, indentation, `textwidth`
+    /// and `wrap` are what EditorConfig and the language of the buffer say,
+    /// and only then the value the buffer started with.
+    pub fn option(&self, opt: crate::options::Opt) -> crate::options::Value {
+        use crate::options::{Opt, Value};
+        if let Some(value) = self.options.get_set(opt) {
+            return value;
+        }
+        match opt {
+            Opt::Tabstop => Value::Number(self.tab_width() as i64),
+            Opt::Expandtab => Value::Bool(matches!(self.indent_style, IndentStyle::Spaces(_))),
+            Opt::Shiftwidth => Value::Number(match self.indent_style {
+                IndentStyle::Spaces(width) => i64::from(width),
+                IndentStyle::Tabs if self.indent_is_configured() => self.tab_width() as i64,
+                IndentStyle::Tabs => self.options.values.shiftwidth,
+            }),
+            Opt::Textwidth => Value::Number(self.text_width() as i64),
+            Opt::Fixendofline => Value::Bool(self.insert_final_newline()),
+            Opt::Wrap => Value::Bool(self.wrap()),
+            Opt::Readonly => Value::Bool(self.readonly),
+            Opt::Fileformat => Value::String(
+                match self.write_ending() {
+                    LineEnding::Crlf => "dos",
+                    #[cfg(feature = "unicode-lines")]
+                    LineEnding::CR => "mac",
+                    _ => "unix",
+                }
+                .into(),
+            ),
+            Opt::Filetype => Value::String(self.language_name().unwrap_or_default().into()),
+            _ => self.options.values.get(opt),
+        }
+    }
+
+    /// Gives the vim option `opt` a value in this buffer, as `:setlocal`
+    /// does. `filetype` is only recorded: the caller sets the language.
+    pub fn set_option(&mut self, opt: crate::options::Opt, value: crate::options::Value) -> bool {
+        use crate::options::{Opt, Value};
+        match (opt, &value) {
+            (Opt::Tabstop | Opt::Shiftwidth | Opt::Expandtab, _) => {
+                // what the language said about the other two stays as it is
+                for other in [Opt::Tabstop, Opt::Shiftwidth, Opt::Expandtab] {
+                    let current = self.option(other);
+                    self.options.set(other, current);
+                }
+                let done = self.options.set(opt, value);
+                self.indent_style = indent_style_of(&self.options.values);
+                return done;
+            }
+            (Opt::Readonly, Value::Bool(readonly)) => self.readonly = *readonly,
+            (Opt::Fileformat, Value::String(format)) => {
+                self.write_ending = Some(match format.as_str() {
+                    "dos" => LineEnding::Crlf,
+                    #[cfg(feature = "unicode-lines")]
+                    "mac" => LineEnding::CR,
+                    _ => LineEnding::LF,
+                });
+            }
+            _ => {}
+        }
+        self.options.set(opt, value)
+    }
+
+    /// Makes this buffer start from `globals`, the global values of the
+    /// options: what a buffer does when the editor takes it in.
+    pub fn inherit_options(&mut self, globals: &crate::options::Options) {
+        self.options = crate::options::Local::new(globals);
+        // as in `detect_indent_style`: only a buffer with no
+        // language is indented as the options say
+        if self.editor_config.indent_style.is_none() && self.language.is_none() {
+            self.indent_style = indent_style_of(globals);
+        }
+    }
+
+    /// Whether the language of the buffer says how to indent.
+    fn indent_is_configured(&self) -> bool {
+        self.editor_config.tab_width.is_some()
+            || self
+                .language_config()
+                .is_some_and(|config| config.indent.is_some())
+    }
+
+    /// Whether long lines are wrapped: the option `wrap`, which a language
+    /// may set with `soft-wrap.enable`.
+    pub fn wrap(&self) -> bool {
+        self.options
+            .get_set(crate::options::Opt::Wrap)
+            .map(|_| self.options.values.wrap)
+            .or_else(|| {
+                self.language_config()
+                    .and_then(|config| config.soft_wrap.as_ref())
+                    .and_then(|soft_wrap| soft_wrap.enable)
+            })
+            .unwrap_or(self.options.values.wrap)
     }
 
     // The width (in spaces) of a level of indentation.
@@ -2129,10 +3496,14 @@ impl Document {
     }
 
     /// Whether the document should have a trailing line ending appended on save.
+    /// The option `fixendofline`.
     pub fn insert_final_newline(&self) -> bool {
+        if self.options.is_set(crate::options::Opt::Fixendofline) {
+            return self.options.values.fixendofline;
+        }
         self.editor_config
             .insert_final_newline
-            .unwrap_or_else(|| self.config.load().insert_final_newline)
+            .unwrap_or(self.options.values.fixendofline)
     }
 
     /// Whether the document should trim whitespace preceding line endings on save.
@@ -2162,6 +3533,14 @@ impl Document {
     }
 
     #[inline]
+    pub fn buffer_text(&self) -> helix_core::DocumentText<'_> {
+        helix_core::DocumentText::new(self.text.slice(..), self.line_ending)
+    }
+
+    pub fn write_ending(&self) -> LineEnding {
+        self.write_ending.unwrap_or(self.line_ending)
+    }
+
     pub fn text(&self) -> &Rope {
         &self.text
     }
@@ -2182,6 +3561,10 @@ impl Document {
             .expect("This should only be called after ensure_view_init")
     }
 
+    pub(crate) fn park_view(&mut self, id: ViewId, parked: bool) {
+        self.view_data_mut(id).parked = parked;
+    }
+
     fn view_data_mut(&mut self, view_id: ViewId) -> &mut ViewData {
         self.view_data.entry(view_id).or_default()
     }
@@ -2198,6 +3581,13 @@ impl Document {
         self.view_data_mut(view_id).view_position = new_offset;
     }
 
+    /// The file of the buffer is named `name` from the current directory,
+    /// as a command named it: with a `./` or a `..` in it that the shortest
+    /// name would not have. It is its name until the directory changes.
+    pub fn set_typed_name(&mut self, name: PathBuf) {
+        self.relative_path = OnceLock::from(Some(name));
+    }
+
     pub fn relative_path(&self) -> Option<&Path> {
         self.relative_path
             .get_or_init(|| {
@@ -2209,7 +3599,7 @@ impl Document {
     }
 
     /// The workspace root for this document — the nearest ancestor that contains a `.git`, `.svn`,
-    /// `.jj`, or `.helix`. Falls back to the current working directory's workspace when the
+    /// `.jj`, or `.vilix`. Falls back to the current working directory's workspace when the
     /// document has no path (scratch buffers). Lazily memoised on first call.
     pub fn workspace_root(&self) -> &Path {
         self.workspace_root
@@ -2393,6 +3783,10 @@ impl Document {
     /// language config with auto pairs configured, returns that;
     /// otherwise, falls back to the global auto pairs config. If the global
     /// config is false, then ignore language settings.
+    ///
+    /// With a syntax tree the language is the one of the layer the cursor
+    /// is in; with none, as for a language that has no grammar, it is the
+    /// one of the document.
     pub fn auto_pairs<'a>(
         &'a self,
         editor: &'a Editor,
@@ -2410,17 +3804,20 @@ impl Document {
             }
         }
 
-        self.syntax
-            .as_ref()
-            .and_then(|syntax| {
+        let of_language = match self.syntax.as_ref() {
+            Some(syntax) => {
                 let selection = self.selection(view.id).primary();
                 let (start, end) = selection.into_byte_range(self.text().slice(..));
                 let layer = syntax.layer_for_byte_range(start as u32, end as u32);
 
                 let lang_config = loader.language(syntax.layer(layer).language).config();
                 lang_config.auto_pairs.as_ref()
-            })
-            .or(global_config)
+            }
+            None => self
+                .language_config()
+                .and_then(|config| config.auto_pairs.as_ref()),
+        };
+        of_language.or(global_config)
     }
 
     pub fn snippet_ctx(&self) -> SnippetRenderCtx {
@@ -2433,12 +3830,17 @@ impl Document {
         }
     }
 
+    /// The option `textwidth`; 0 when lines have no maximum width.
     pub fn text_width(&self) -> usize {
+        let textwidth = self.options.values.textwidth.max(0) as usize;
+        if self.options.is_set(crate::options::Opt::Textwidth) {
+            return textwidth;
+        }
         self.editor_config
             .max_line_length
             .map(|n| n.get() as usize)
             .or_else(|| self.language_config().and_then(|config| config.text_width))
-            .unwrap_or_else(|| self.config.load().text_width)
+            .unwrap_or(textwidth)
     }
 
     pub fn text_format(&self, mut viewport_width: u16, theme: Option<&Theme>) -> TextFormat {
@@ -2457,7 +3859,7 @@ impl Document {
         if soft_wrap_at_text_width {
             // if the viewport is smaller than the specified
             // width then this setting has no effcet
-            if text_width >= viewport_width as usize {
+            if text_width == 0 || text_width >= viewport_width as usize {
                 soft_wrap_at_text_width = false;
             } else {
                 viewport_width = text_width as u16;
@@ -2469,14 +3871,17 @@ impl Document {
             .language
             .as_ref()
             .and_then(|config| config.soft_wrap.as_ref());
-        let enable_soft_wrap = language_soft_wrap
-            .and_then(|soft_wrap| soft_wrap.enable)
-            .or(editor_soft_wrap.enable)
-            .unwrap_or(false);
-        let max_wrap = language_soft_wrap
-            .and_then(|soft_wrap| soft_wrap.max_wrap)
-            .or(config.soft_wrap.max_wrap)
-            .unwrap_or(20);
+        let enable_soft_wrap = self.wrap();
+        // without `linebreak` a line is broken at the edge of the window,
+        // inside a word too
+        let max_wrap = if self.options.values.linebreak {
+            language_soft_wrap
+                .and_then(|soft_wrap| soft_wrap.max_wrap)
+                .or(config.soft_wrap.max_wrap)
+                .unwrap_or(20)
+        } else {
+            0
+        };
         let max_indent_retain = language_soft_wrap
             .and_then(|soft_wrap| soft_wrap.max_indent_retain)
             .or(editor_soft_wrap.max_indent_retain)
@@ -2487,6 +3892,7 @@ impl Document {
             .unwrap_or_else(|| "↪ ".into());
         let tab_width = self.tab_width() as u16;
         TextFormat {
+            literal_cr: self.line_ending == LineEnding::LF,
             soft_wrap: enable_soft_wrap && viewport_width > 10,
             tab_width,
             max_wrap: max_wrap.min(viewport_width / 4),
@@ -2588,6 +3994,29 @@ impl Document {
 #[derive(Debug, Default)]
 pub struct ViewData {
     view_position: ViewPosition,
+    /// This window belongs to a tab page that isn't displayed.
+    parked: bool,
+}
+
+/// A parked window follows inserted/deleted lines, but edits to its cursor
+/// line do not push its cursor sideways. Columns in Vim are byte offsets.
+fn parked_cursor(
+    old: helix_core::DocumentText,
+    text: helix_core::DocumentText,
+    selection: &Selection,
+    changes: &ChangeSet,
+) -> Selection {
+    use helix_core::Assoc;
+    let cursor = selection.primary().cursor(old);
+    let row = old.char_to_line(cursor);
+    let column = old.char_to_byte(cursor) - old.line_to_byte(row);
+    let row = text.char_to_line(changes.map_pos(old.line_to_char(row), Assoc::Before));
+    let start = text.line_to_char(row);
+    let end = text.line_end(row);
+    let last = if start == end { start } else { text.prev(end) };
+    let byte = (text.line_to_byte(row) + column).min(text.char_to_byte(last));
+    let pos = text.byte_to_char(byte);
+    Selection::single(pos, text.next(pos)).ensure_invariants(text)
 }
 
 #[derive(Clone, Debug)]

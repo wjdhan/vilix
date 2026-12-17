@@ -1,0 +1,91 @@
+# `i` and `a` with typing and `<Esc>`, plain, with a count and at a boundary.
+
+[defaults]
+buffer = """
+hello world
+second line
+
+"""
+
+[[case]]
+name = 'i'
+cursor = [1, 6]
+keys = 'ibig <Esc>'
+
+[[case]]
+name = 'i in the first column'
+keys = 'ihello<Esc>'
+
+[[case]]
+name = 'i with a count'
+cursor = [1, 6]
+keys = '3iab<Esc>'
+
+[[case]]
+name = 'i on an empty line'
+cursor = [3, 0]
+keys = 'itext<Esc>'
+
+[[case]]
+name = 'i and <Esc> at once'
+cursor = [1, 6]
+keys = 'i<Esc>'
+
+[[case]]
+name = 'i and <Esc> in the first column'
+keys = 'i<Esc>'
+
+[[case]]
+name = 'i stays in Insert mode'
+cursor = [1, 6]
+keys = 'ibig'
+
+[[case]]
+name = 'i with wide characters'
+cursor = [1, 6]
+keys = 'i가나<Esc>'
+
+[[case]]
+name = 'a'
+cursor = [1, 4]
+keys = 'aX<Esc>'
+
+[[case]]
+name = 'a on the last character'
+cursor = [1, 10]
+keys = 'a!<Esc>'
+
+[[case]]
+name = 'a with a count'
+cursor = [1, 4]
+keys = '3aX<Esc>'
+
+[[case]]
+name = 'a on an empty line'
+cursor = [3, 0]
+keys = 'atext<Esc>'
+
+[[case]]
+name = 'a and <Esc> at once'
+cursor = [1, 4]
+keys = 'a<Esc>'
+
+[[case]]
+name = 'a stays in Insert mode'
+cursor = [1, 10]
+keys = 'a!'
+
+[[case]]
+name = 'a after a wide character'
+buffer = "가나다\n"
+cursor = [1, 3]
+keys = 'aX<Esc>'
+
+[[case]]
+name = 'typing a digit and a command key in Insert mode'
+keys = 'i3dw.u:<Esc>'
+
+[[case]]
+name = '<Esc> in Normal mode'
+cursor = [1, 6]
+keys = '<Esc>'

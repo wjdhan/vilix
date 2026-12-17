@@ -1,0 +1,50 @@
+# A recording is the text of its register: it is put, edited, yanked back
+# and executed as what it then is.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+ten
+"""
+
+[[case]]
+name = 'a recording put, edited and yanked back'
+keys = 'qqxqGo<Esc>"qpix<Esc>0"qy$ddgg@q'
+
+[[case]]
+name = 'a recording with <Esc> put, edited and yanked back'
+keys = 'qqA!<Esc>qGo<Esc>"qp0lr?0"qy$ddgg@q'
+
+[[case]]
+name = 'a recording with <CR> put, edited and yanked back'
+keys = 'qqA<CR>x<Esc>qGo<Esc>"qp$hry0"qy$ddgg@q'
+
+[[case]]
+name = 'text typed into the buffer is executed'
+keys = 'Odwjx<Esc>0"qy$dd@q'
+
+[[case]]
+name = 'text typed into the buffer with a count'
+keys = 'Ox<Esc>0"qy$dd3@q'
+
+[[case]]
+name = 'text typed with a control character is executed'
+keys = 'OA!<C-v><Esc>j<Esc>0"qy$dd@q'
+
+[[case]]
+name = 'a yanked line is put back and executed'
+keys = 'Ox<Esc>"qddk"qp"qyy@q'
+
+[[case]]
+name = 'a word yanked into a register is executed'
+keys = 'Oxx dw<Esc>0"ayiww"byiwdd@a@b'
+
+[[case]]
+name = 'yanked text ends in the last line'
+keys = 'Ojx<Esc>0"qy$dd9@q'
+
+[[case]]
+name = 'the text <Up> is no key'
+keys = 'Oi<lt>Up><C-v><Esc><Esc>0"qy$dd@q'

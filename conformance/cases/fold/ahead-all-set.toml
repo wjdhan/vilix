@@ -1,0 +1,335 @@
+# `foldopen=all` set by `:set`, and commands typed ahead in a mapping and in an
+# executed register: the folds at the cursor open only when no key is typed
+# ahead, so the commands of a mapping or of a macro see them closed
+# (ticket 88, item 1; the keys ticket 27 probed and left out). Each case makes
+# closed folds of the lines 3 to 5 and 7 to 8.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = ':set fdo=all then 4Gdd'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>4Gdd'
+
+[[case]]
+name = ':set fdo=all after the folds, then 4Gdd'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>4Gdd'
+
+[[case]]
+name = ':set fdo=all then 4Gj'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>4Gj'
+
+[[case]]
+name = ':set fdo=all after the folds, then 4Gj'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>4Gj'
+
+[[case]]
+name = ':set fdo=all then 4Gk'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>4Gk'
+
+[[case]]
+name = ':set fdo=all after the folds, then 4Gk'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>4Gk'
+
+[[case]]
+name = ':set fdo=all then 4Gx'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>4Gx'
+
+[[case]]
+name = ':set fdo=all after the folds, then 4Gx'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>4Gx'
+
+[[case]]
+name = ':set fdo=all then 4Gyy'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>4Gyy'
+
+[[case]]
+name = ':set fdo=all after the folds, then 4Gyy'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>4Gyy'
+
+[[case]]
+name = ':set fdo=all then 2Gjdd'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>2Gjdd'
+
+[[case]]
+name = ':set fdo=all after the folds, then 2Gjdd'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>2Gjdd'
+
+[[case]]
+name = ':set fdo=all then 6Gkx'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>6Gkx'
+
+[[case]]
+name = ':set fdo=all after the folds, then 6Gkx'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>6Gkx'
+
+[[case]]
+name = ':set fdo=all then 4GD'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>4GD'
+
+[[case]]
+name = ':set fdo=all after the folds, then 4GD'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>4GD'
+
+[[case]]
+name = ':set fdo=all then 4G>>'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>4G>>'
+
+[[case]]
+name = ':set fdo=all after the folds, then 4G>>'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>4G>>'
+
+[[case]]
+name = ':set fdo=all then 4Gp'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>4Gp'
+
+[[case]]
+name = ':set fdo=all after the folds, then 4Gp'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>4Gp'
+
+[[case]]
+name = ':set fdo=all then /six<CR>x'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>/six<CR>x'
+
+[[case]]
+name = ':set fdo=all after the folds, then /six<CR>x'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>/six<CR>x'
+
+[[case]]
+name = ':set fdo=all then 4Gjj'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>4Gjj'
+
+[[case]]
+name = ':set fdo=all after the folds, then 4Gjj'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>4Gjj'
+
+[[case]]
+name = ':set fdo=all then 2Gjjx'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>2Gjjx'
+
+[[case]]
+name = ':set fdo=all after the folds, then 2Gjjx'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>2Gjjx'
+
+[[case]]
+name = ':set fdo=all then 4Glx'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>4Glx'
+
+[[case]]
+name = ':set fdo=all after the folds, then 4Glx'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>4Glx'
+
+[[case]]
+name = ':set fdo=all then 4G$x'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>4G$x'
+
+[[case]]
+name = ':set fdo=all after the folds, then 4G$x'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>4G$x'
+
+[[case]]
+name = ':set fdo=all then 4G'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>4G'
+
+[[case]]
+name = ':set fdo=all after the folds, then 4G'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>4G'
+
+[[case]]
+name = ':set fdo=all then 4Gzcj'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>4Gzcj'
+
+[[case]]
+name = ':set fdo=all after the folds, then 4Gzcj'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>4Gzcj'
+
+[[case]]
+name = ':set fdo=all then 8Gkdd'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>8Gkdd'
+
+[[case]]
+name = ':set fdo=all after the folds, then 8Gkdd'
+keys = ':3,5fold<CR>:7,8fold<CR>:set fdo=all<CR>8Gkdd'
+
+[[case]]
+name = 'mapping of 4Gdd'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gdd<CR>Q'
+
+[[case]]
+name = 'mapping of 4Gdd, then x'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gdd<CR>Qx'
+
+[[case]]
+name = 'mapping of 4Gdd, twice'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gdd<CR>QQ'
+
+[[case]]
+name = 'mapping of 4Gj'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gj<CR>Q'
+
+[[case]]
+name = 'mapping of 4Gj, then x'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gj<CR>Qx'
+
+[[case]]
+name = 'mapping of 4Gj, twice'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gj<CR>QQ'
+
+[[case]]
+name = 'mapping of 2Gjx'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 2Gjx<CR>Q'
+
+[[case]]
+name = 'mapping of 2Gjx, then x'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 2Gjx<CR>Qx'
+
+[[case]]
+name = 'mapping of 2Gjx, twice'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 2Gjx<CR>QQ'
+
+[[case]]
+name = 'mapping of 2Gjjx'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 2Gjjx<CR>Q'
+
+[[case]]
+name = 'mapping of 2Gjjx, then x'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 2Gjjx<CR>Qx'
+
+[[case]]
+name = 'mapping of 2Gjjx, twice'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 2Gjjx<CR>QQ'
+
+[[case]]
+name = 'mapping of 6Gkx'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 6Gkx<CR>Q'
+
+[[case]]
+name = 'mapping of 6Gkx, then x'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 6Gkx<CR>Qx'
+
+[[case]]
+name = 'mapping of 6Gkx, twice'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 6Gkx<CR>QQ'
+
+[[case]]
+name = 'mapping of 4Gx'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gx<CR>Q'
+
+[[case]]
+name = 'mapping of 4Gx, then x'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gx<CR>Qx'
+
+[[case]]
+name = 'mapping of 4Gx, twice'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gx<CR>QQ'
+
+[[case]]
+name = 'mapping of 4Gjdd'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gjdd<CR>Q'
+
+[[case]]
+name = 'mapping of 4Gjdd, then x'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gjdd<CR>Qx'
+
+[[case]]
+name = 'mapping of 4Gjdd, twice'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gjdd<CR>QQ'
+
+[[case]]
+name = 'mapping of 2Gjl'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 2Gjl<CR>Q'
+
+[[case]]
+name = 'mapping of 2Gjl, then x'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 2Gjl<CR>Qx'
+
+[[case]]
+name = 'mapping of 2Gjl, twice'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 2Gjl<CR>QQ'
+
+[[case]]
+name = 'mapping of 4Gl'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gl<CR>Q'
+
+[[case]]
+name = 'mapping of 4Gl, then x'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gl<CR>Qx'
+
+[[case]]
+name = 'mapping of 4Gl, twice'
+keys = ':set fdo=all<CR>:3,5fold<CR>:7,8fold<CR>:nnoremap Q 4Gl<CR>QQ'
+
+[[case]]
+name = 'macro jx run by 2G@a'
+keys = ':set fdo=all<CR>qajxqu:3,5fold<CR>:7,8fold<CR>2G@a'
+
+[[case]]
+name = 'macro jx run by 2G@a, then x'
+keys = ':set fdo=all<CR>qajxqu:3,5fold<CR>:7,8fold<CR>2G@ax'
+
+[[case]]
+name = 'macro jx run by 2G2@a'
+keys = ':set fdo=all<CR>qajxqu:3,5fold<CR>:7,8fold<CR>2G2@a'
+
+[[case]]
+name = 'macro jx run by 2G2@a, then x'
+keys = ':set fdo=all<CR>qajxqu:3,5fold<CR>:7,8fold<CR>2G2@ax'
+
+[[case]]
+name = 'macro jdd run by 2G@a'
+keys = ':set fdo=all<CR>qajddqu:3,5fold<CR>:7,8fold<CR>2G@a'
+
+[[case]]
+name = 'macro jdd run by 2G@a, then x'
+keys = ':set fdo=all<CR>qajddqu:3,5fold<CR>:7,8fold<CR>2G@ax'
+
+[[case]]
+name = 'macro kx run by 6G@a'
+keys = ':set fdo=all<CR>qakxqu:3,5fold<CR>:7,8fold<CR>6G@a'
+
+[[case]]
+name = 'macro kx run by 6G@a, then x'
+keys = ':set fdo=all<CR>qakxqu:3,5fold<CR>:7,8fold<CR>6G@ax'
+
+[[case]]
+name = 'macro jj run by 2G@a'
+keys = ':set fdo=all<CR>qajjqu:3,5fold<CR>:7,8fold<CR>2G@a'
+
+[[case]]
+name = 'macro jj run by 2G@a, then x'
+keys = ':set fdo=all<CR>qajjqu:3,5fold<CR>:7,8fold<CR>2G@ax'
+
+[[case]]
+name = 'macro jlx run by 2G@a'
+keys = ':set fdo=all<CR>qajlxqu:3,5fold<CR>:7,8fold<CR>2G@a'
+
+[[case]]
+name = 'macro jlx run by 2G@a, then x'
+keys = ':set fdo=all<CR>qajlxqu:3,5fold<CR>:7,8fold<CR>2G@ax'
+
+[[case]]
+name = 'macro x run by 4G@a'
+keys = ':set fdo=all<CR>qaxqu:3,5fold<CR>:7,8fold<CR>4G@a'
+
+[[case]]
+name = 'macro x run by 4G@a, then x'
+keys = ':set fdo=all<CR>qaxqu:3,5fold<CR>:7,8fold<CR>4G@ax'
+
+[[case]]
+name = 'macro dd run by 4G@a@@'
+keys = ':set fdo=all<CR>qaddqu:3,5fold<CR>:7,8fold<CR>4G@a@@'
+
+[[case]]
+name = 'macro dd run by 4G@a@@, then x'
+keys = ':set fdo=all<CR>qaddqu:3,5fold<CR>:7,8fold<CR>4G@a@@x'

@@ -1,0 +1,57 @@
+# `.` after a doubled Operator, a simple change or a put: the same Change
+# again from where the cursor is. Operators with a Motion or a Text object
+# are in `dot-changes-1.toml`.
+
+[defaults]
+buffer = """
+one two three four five six seven eight nine ten
+  alpha (beta gamma) "delta epsilon" zeta 7 eta
+third line of 12 words, with a comma, and more
+fourth line
+
+sixth Line Here
+last line 99 here
+"""
+
+# The doubled Operators
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+cursor = [2, 4]
+axes = [
+  [
+    { keys = 'dd' }, { keys = '2dd' }, { keys = 'ccnew<Esc>' }, { keys = '>>' }, { keys = '2>>' },
+    { keys = '<lt><lt>' }, { keys = 'gUU' }, { keys = 'guu' }, { keys = 'g~~' }, { keys = 'g??' },
+    { keys = '==' }, { keys = 'gqq' }, { keys = 'gww' }, { keys = '3J' }, { keys = '!!tr a-z A-Z<CR>' },
+  ],
+  [{ then = '.' }, { then = 'j.' }, { then = '2.' }, { then = '..' }, { then = 'G.' }, { then = '5.' }],
+]
+
+# The simple changes
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+cursor = [3, 6]
+axes = [
+  [
+    { keys = 'x' }, { keys = '3x' }, { keys = 'X' }, { keys = '2X' }, { keys = 'D' }, { keys = '2D' },
+    { keys = 'rZ' }, { keys = '3rZ' }, { keys = 'r<CR>' }, { keys = '~' }, { keys = '4~' },
+    { keys = 'J' }, { keys = 'gJ' }, { keys = '3gJ' }, { keys = 'sQ<Esc>' }, { keys = '2sQ<Esc>' },
+    { keys = 'SQ<Esc>' }, { keys = 'CQ<Esc>' }, { keys = '2CQ<Esc>' }, { keys = '<Del>' }, { keys = '2<Del>' },
+  ],
+  [{ then = '.' }, { then = 'j0.' }, { then = '2.' }, { then = '$.' }, { then = 'G$.' }],
+]
+
+# Puts
+[[product]]
+name = '{yank}{put}{then}'
+keys = '{yank}{put}{then}'
+cursor = [1, 4]
+axes = [
+  [{ yank = 'yiw' }, { yank = 'yy' }, { yank = '<C-v>jly' }, { yank = '"ayiw"byy' }],
+  [
+    { put = 'p' }, { put = 'P' }, { put = '2p' }, { put = 'gp' }, { put = 'gP' }, { put = ']p' },
+    { put = '[p' }, { put = '"ap' }, { put = '"bP' },
+  ],
+  [{ then = '.' }, { then = 'j.' }, { then = '3.' }],
+]

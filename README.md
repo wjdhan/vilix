@@ -1,64 +1,28 @@
-<div align="center">
+# vilix
 
-<h1>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="logo_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="logo_light.svg">
-  <img alt="Helix" height="128" src="logo_light.svg">
-</picture>
-</h1>
+vilix is a terminal editor with Vim's operator-first editing model and Helix's tree-sitter grammars, language-server client, pickers and debugger client. It is a **hard fork** of [Helix](https://github.com/helix-editor/helix), not a keymap for Helix or a frontend for Neovim. Credit for the editor it builds on belongs to the Helix contributors. vilix retains the [Mozilla Public License 2.0](LICENSE).
 
-[![Build status](https://github.com/helix-editor/helix/actions/workflows/build.yml/badge.svg)](https://github.com/helix-editor/helix/actions)
-[![GitHub Release](https://img.shields.io/github/v/release/helix-editor/helix)](https://github.com/helix-editor/helix/releases/latest)
-[![Documentation](https://shields.io/badge/-documentation-452859)](https://docs.helix-editor.com/)
-[![GitHub contributors](https://img.shields.io/github/contributors/helix-editor/helix)](https://github.com/helix-editor/helix/graphs/contributors)
-[![Matrix Space](https://img.shields.io/matrix/helix-community:matrix.org)](https://matrix.to/#/#helix-community:matrix.org)
+## Source versions
 
-</div>
+The `26.12` tag identifies a source snapshot, not a binary release. Its parent
+is the [Helix fork point](https://github.com/helix-editor/helix/commit/ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4).
+This repository includes the editor, runtime, build files and conformance tests.
+Private development records and historical comparison runs are not included.
 
-![Screenshot](./screenshot.png)
+## Build and start
 
-A [Kakoune](https://github.com/mawww/kakoune) / [Neovim](https://github.com/neovim/neovim) inspired editor, written in Rust.
+From this checkout, with Rust, Git and a C/C++ compiler installed:
 
-The editing model is very heavily based on Kakoune; during development I found
-myself agreeing with most of Kakoune's design decisions.
+```sh
+cargo install --locked --path helix-term
+export VILIX_RUNTIME="$PWD/runtime"
+vx README.md
+```
 
-For more information, see the [website](https://helix-editor.com) or
-[documentation](https://docs.helix-editor.com/).
+Type `:q` and press Enter to quit. See the [book](book/src/title-page.md) for editing examples, configuration and the command reference.
 
-All shortcuts/keymaps can be found [in the documentation on the website](https://docs.helix-editor.com/keymap.html).
+## What “complete” means
 
-[Troubleshooting](https://github.com/helix-editor/helix/wiki/Troubleshooting)
+The **Oracle** is Neovim 0.11.5 running `nvim --clean`. The [Conformance matrix](conformance/README.md) accounts for the keys in its help index and default mappings. Complete means every entry is either Supported with passing evidence (an Oracle Golden replay or a named hand-written test), or Excluded for a reason allowed by the spec. No entry can remain pending. It does not mean running Vimscript or supporting every Neovim plugin.
 
-# Features
-
-- Vim-like modal editing
-- Multiple selections
-- Built-in language server support
-- Smart, incremental syntax highlighting and code editing via tree-sitter
-
-Although it's primarily a terminal-based editor, I am interested in exploring
-a custom renderer (similar to Emacs) using wgpu.
-
-Note: Only certain languages have indentation definitions at the moment. Check
-`runtime/queries/<lang>/` for `indents.scm`.
-
-# Installation
-
-[Installation documentation](https://docs.helix-editor.com/install.html).
-
-[![Packaging status](https://repology.org/badge/vertical-allrepos/helix-editor.svg?exclude_unsupported=1)](https://repology.org/project/helix-editor/versions)
-
-# Contributing
-
-Contributing guidelines can be found [here](./docs/CONTRIBUTING.md).
-
-# Getting help
-
-Your question might already be answered on the [FAQ](https://github.com/helix-editor/helix/wiki/FAQ).
-
-Discuss the project on the community [Matrix Space](https://matrix.to/#/#helix-community:matrix.org) (make sure to join `#helix-editor:matrix.org` if you're on a client that doesn't support Matrix Spaces yet).
-
-# Credits
-
-Thanks to [@jakenvac](https://github.com/jakenvac) for designing the logo!
+The [keymap](book/src/keymap.md) and [stated deviations](book/src/deviations.md) describe the boundary.

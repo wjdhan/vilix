@@ -1,0 +1,110 @@
+[defaults]
+buffer = "num 0x0f\n"
+
+[[case]]
+name = '<C-a>'
+keys = '<C-a>'
+
+[[case]]
+name = '4<C-x>'
+keys = '4<C-x>'
+
+[[case]]
+name = '<C-x>'
+keys = '<C-x>'
+
+[[case]]
+name = '4<C-a>'
+keys = '4<C-a>'
+
+[[case]]
+name = 'increment with no following number'
+keys = '<C-a>'
+buffer = 'no digits'
+
+[[case]]
+name = 'decrement with no following number'
+keys = '<C-x>'
+buffer = 'no digits'
+
+[[case]]
+name = 'increment octal'
+keys = '<C-a>'
+buffer = '007'
+options = { nrformats = 'octal' }
+
+[[case]]
+name = 'decrement binary'
+keys = '<C-x>'
+buffer = '0b100'
+options = { nrformats = 'bin' }
+
+[[case]]
+name = 'increment alphabetic'
+keys = '<C-a>'
+buffer = 'b'
+options = { nrformats = 'alpha' }
+
+[[case]]
+name = 'unsigned decimal with leading zeroes'
+keys = '<C-x>'
+buffer = '0001'
+options = { nrformats = 'unsigned' }
+
+[[case]]
+name = "whitespace required before minus"
+buffer = "carbon-14\n"
+keys = "<C-a>"
+options = { nrformats = "blank" }
+
+[[case]]
+name = "signed when minus follows a space"
+buffer = "at -14\n"
+keys = "<C-a>"
+options = { nrformats = "blank" }
+
+[[case]]
+name = "unsigned saturates at zero"
+buffer = "-0\n"
+keys = "<C-x>"
+options = { nrformats = "unsigned" }
+
+[[case]]
+name = "hexadecimal uppercase and cursor on digits"
+buffer = "=0X0A\n"
+keys = "<C-a>"
+cursor = [1,4]
+
+[[case]]
+name = "clamp uppercase letter"
+buffer = "Y\n"
+keys = "9<C-a>"
+options = { nrformats = "alpha" }
+
+[[case]]
+name = "decimal zero crossing"
+buffer = "-002\n"
+keys = "3<C-a>"
+options = { nrformats = "" }
+
+[[case]]
+name = 'out of range input is clipped without applying the count'
+buffer = '18446744073709551616'
+keys = '<C-x>'
+
+[[case]]
+name = 'detect hex case in the number being changed'
+buffer = "0x0A\n0x09\n"
+keys = '<C-a>j0<C-a>'
+
+[[case]]
+name = 'zero underflow with blank format'
+buffer = ' 0'
+options = { nrformats = 'blank' }
+keys = '<C-x>'
+
+[[case]]
+name = 'preserve octal prefix when width grows'
+buffer = '077'
+options = { nrformats = 'octal' }
+keys = '<C-a>'

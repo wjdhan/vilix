@@ -1,0 +1,50 @@
+# Where Visual `*` and `#` search from: the cursor of the area. Backwards
+# the search goes one match further unless the cursor is where the
+# selected text begins. Every line of the buffer is a match, so the line
+# the cursor ends in tells how far the search went.
+
+[defaults]
+buffer = "xb\nxb\nxb\nxb\nxb\nxb\nxb\nxb\nxb\nxb\n"
+
+# Blocks: the cursor in each of the four corners, `$`, and blocks whose
+# rows match nowhere
+[[product]]
+name = 'block {keys}{direction}'
+keys = '{keys}{direction}'
+axes = [
+  [
+    { keys = '4j<C-v>jl' }, { keys = '4jl<C-v>jh' }, { keys = '5j<C-v>kl' }, { keys = '5jl<C-v>kh' }, { keys = '4j<C-v>jlO' },
+    { keys = '4j<C-v>jlo' }, { keys = '4j<C-v>jloO' }, { keys = '4j<C-v>l' }, { keys = '4jl<C-v>h' }, { keys = '4j<C-v>' },
+    { keys = '4j<C-v>$' }, { keys = '4j<C-v>j$' }, { keys = '5j<C-v>k$' }, { keys = '4j<C-v>j' }, { keys = '5j<C-v>k' },
+    { keys = '4j<C-v>jj' }, { keys = '4jl<C-v>j' }, { keys = '4j<C-v>2jl' }, { keys = '6j<C-v>2kl' }, { keys = '<C-v>jl' },
+    { keys = 'G<C-v>kl' }, { keys = 'G$<C-v>kh' },
+  ],
+  [{ direction = '*' }, { direction = '#' }, { direction = '2*' }, { direction = '2#' }, { direction = '#n' }, { direction = '*N' }, { direction = '#``' }],
+]
+
+# Characters and lines: the same rule
+[[product]]
+name = '{keys}{direction}'
+keys = '{keys}{direction}'
+axes = [
+  [
+    { keys = '4jvj' }, { keys = '5jvk' }, { keys = '4jvjj' }, { keys = '4jvjjl' }, { keys = '6jvkk' }, { keys = '6jlvkk' },
+    { keys = '4jlvj' }, { keys = '4jv' }, { keys = '4jvl' }, { keys = '4jlvh' }, { keys = '4jVj' }, { keys = '5jVk' },
+    { keys = '5jlVk' }, { keys = '4jlVj' }, { keys = '4jlV' }, { keys = '4jV' }, { keys = '4jlVh' }, { keys = '4jVl' },
+    { keys = '4jv$' }, { keys = '4jvj$' },
+  ],
+  [{ direction = '*' }, { direction = '#' }, { direction = '2*' }, { direction = '2#' }],
+]
+
+# The line break a charwise area ends on is not searched for
+[[product]]
+name = 'line ends: {keys}{direction}'
+buffer = "ab\n\nab\n\n\nab\nab\n\nab\n"
+keys = '{keys}{direction}'
+axes = [
+  [
+    { keys = 'vj' }, { keys = 'jv' }, { keys = 'v$' }, { keys = 'vjj' }, { keys = 'jvj' }, { keys = '3jvj' }, { keys = 'jvk' },
+    { keys = '2jv$j' }, { keys = '5jvj$' }, { keys = 'lvj' }, { keys = 'jV' }, { keys = 'Vj' }, { keys = '3jVj' },
+  ],
+  [{ direction = '*' }, { direction = '#' }, { direction = '2*' }],
+]

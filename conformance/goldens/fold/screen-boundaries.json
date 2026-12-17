@@ -1,0 +1,10 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"counted screen motion crosses two closed folds","input":"35e783c84eb4e6d4","text":"one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\n","cursor":[9,0],"registers":{":":{"text":"6,8fold","type":"charwise"}},"marks":{"'":[1,0]},"folds":[[2,4],[6,8]]},
+    {"name":"counted screen motion reaches the first fold","input":"65c7678042a8ea77","text":"one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\n","cursor":[1,0],"registers":{":":{"text":"6,8fold","type":"charwise"}},"marks":{"'":[1,0]},"folds":[[1,3],[6,8]]},
+    {"name":"middle counts a fold at the bottom as one line","input":"f3107d68dc4207dd","text":"one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\n","cursor":[3,0],"registers":{":":{"text":"6,10fold","type":"charwise"}},"marks":{"'":[1,0]},"folds":[[6,10]]},
+    {"name":"counted top alignment inside final fold","input":"17af6fc046cc3c0c","text":"one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\n","cursor":[9,0],"registers":{":":{"text":"7,10fold","type":"charwise"}},"marks":{"'":[1,0]},"topline":7,"folds":[[7,10]]},
+    {"name":"top alignment inside first fold","input":"5bed2526028f6643","text":"one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\n","cursor":[3,0],"registers":{":":{"text":"1,4fold","type":"charwise"}},"marks":{"'":[1,0]},"folds":[[1,4]]}
+  ]
+}

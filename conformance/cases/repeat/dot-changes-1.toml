@@ -1,0 +1,172 @@
+# `.` after an Operator with a Motion or a Text object, after CTRL-A and
+# CTRL-X, and with Motions of their own kind: the same Change again from
+# where the cursor is. The doubled Operators, the simple changes and the puts
+# are in `dot-changes-2.toml`.
+
+[defaults]
+buffer = """
+one two three four five six seven eight nine ten
+  alpha (beta gamma) "delta epsilon" zeta 7 eta
+third line of 12 words, with a comma, and more
+fourth line
+
+sixth Line Here
+last line 99 here
+"""
+
+# An Operator with a Motion: repeated here, repeated elsewhere, repeated
+# with a count, repeated and undone.
+[[product]]
+name = '{op}{motion}{then}'
+keys = '{op}{motion}{finish}{then}'
+cursor = [1, 4]
+axes = [
+  [
+    { op = 'd', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = 'gU', finish = '' },
+    { op = '>', finish = '' },
+  ],
+  [
+    { motion = 'w' }, { motion = '2w' }, { motion = 'e' }, { motion = '$' }, { motion = 'j' },
+    { motion = 'fe' }, { motion = 'iw' }, { motion = 'aw' }, { motion = 'ip' },
+    { motion = '/line<CR>' }, { motion = 'G' },
+  ],
+  [{ then = '.' }, { then = 'jw.' }, { then = '2.' }, { then = '.u' }],
+]
+
+# Text objects of brackets and quotes
+[[product]]
+name = '{op}{object}{then}'
+keys = '{op}{object}{finish}{then}'
+cursor = [2, 10]
+axes = [
+  [{ op = 'd', finish = '' }, { op = 'c', finish = 'new<Esc>' }, { op = 'gu', finish = '' }],
+  [{ object = 'i(' }, { object = 'a(' }, { object = 'i"' }, { object = 'a"' }, { object = 'ab' }, { object = 'is' }],
+  [{ then = '.' }, { then = '3W.' }, { then = '$.' }, { then = 'j.' }],
+]
+
+# CTRL-A and CTRL-X
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+cursor = [3, 0]
+axes = [
+  [{ keys = '<C-a>' }, { keys = '5<C-a>' }, { keys = '<C-x>' }, { keys = '20<C-x>' }],
+  [{ then = '.' }, { then = '3.' }, { then = '..' }, { then = 'G0.' }, { then = 'gg.' }, { then = 'kk0.' }],
+]
+
+# A Motion with a character or a line of its own, and `;`
+[[case]]
+name = 'dfe then ; and .'
+cursor = [1, 0]
+keys = 'dfe;.'
+
+[[case]]
+name = 'ct, then . in the same line'
+cursor = [3, 0]
+keys = 'ct,X<Esc>w.'
+
+[[case]]
+name = 'd/pattern then . finds the next'
+cursor = [1, 0]
+keys = 'd/e<CR>..'
+
+[[case]]
+name = 'd?pattern then .'
+cursor = [3, 20]
+keys = 'd?i<CR>.'
+
+[[case]]
+name = 'dn then .'
+cursor = [1, 0]
+keys = '/line<CR>ggdn.'
+
+[[case]]
+name = 'd with a mark then .'
+cursor = [1, 0]
+keys = 'majwd`a.'
+
+[[case]]
+name = 'd with a forced type then .'
+cursor = [1, 4]
+keys = 'dVwj.'
+
+[[case]]
+name = 'd made charwise then .'
+cursor = [1, 4]
+keys = 'dvjj.'
+
+[[case]]
+name = 'd made blockwise then .'
+cursor = [1, 4]
+keys = 'd<C-v>jlj.'
+
+[[case]]
+name = 'a Motion that fails in . changes nothing'
+cursor = [1, 0]
+keys = 'dfzdfe$.'
+
+[[case]]
+name = '. where its Motion fails'
+cursor = [1, 0]
+keys = 'dfxG.'
+
+[[case]]
+name = '. on the last line of the buffer after dj'
+cursor = [1, 0]
+keys = 'djG.'
+
+[[case]]
+name = '. on an empty line after x'
+cursor = [1, 0]
+keys = 'x4j.'
+
+[[case]]
+name = '. on an empty line after dw'
+cursor = [1, 0]
+keys = 'dw4j.'
+
+[[case]]
+name = '. in an empty buffer'
+buffer = ""
+keys = 'ix<Esc>xx.'
+
+[[case]]
+name = 'r with a digraph then .'
+cursor = [1, 0]
+keys = 'r<C-k>a:l.'
+
+[[case]]
+name = 'r with a literal character then .'
+cursor = [1, 0]
+keys = 'r<C-v>065l.'
+
+[[case]]
+name = '~ at the end of the line then .'
+cursor = [4, 9]
+keys = '3~.'
+
+[[case]]
+name = 'g~ and tildeop'
+cursor = [1, 0]
+options = { tildeop = true }
+keys = '~wj.'
+
+[[case]]
+name = 'gJ then . on the last line'
+cursor = [6, 0]
+keys = 'gJ.'
+
+[[case]]
+name = 'x then . with a count larger than the line'
+cursor = [4, 0]
+keys = 'x99.'
+
+[[case]]
+name = 'x on a wide character then .'
+buffer = "한글 text 日本語\nsecond\n"
+keys = 'x.'
+
+[[case]]
+name = 'dw on combining marks then .'
+buffer = "e\u0301a b\u0300c de\nsecond\n"
+keys = 'dw.'

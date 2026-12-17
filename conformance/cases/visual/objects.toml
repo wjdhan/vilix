@@ -1,0 +1,73 @@
+[[product]]
+name = '{prefix}{obj}y'
+keys = '{prefix}{obj}y'
+buffer = "((one two))"
+cursor = [1, 3]
+axes = [[{ prefix = 'v' }, { prefix = 'v2' }, { prefix = '0v' }], [{ obj = "a(" }, { obj = "i(" }, { obj = "a)" }, { obj = "i)" }, { obj = "ab" }, { obj = "ib" }]]
+
+[[product]]
+name = '{prefix}{obj}y'
+keys = '{prefix}{obj}y'
+buffer = "{{one two}}"
+cursor = [1, 3]
+axes = [[{ prefix = 'v' }, { prefix = 'v2' }, { prefix = '0v' }], [{ obj = "a{" }, { obj = "i{" }, { obj = "a}" }, { obj = "i}" }, { obj = "aB" }, { obj = "iB" }]]
+
+[[product]]
+name = '{prefix}{obj}y'
+keys = '{prefix}{obj}y'
+buffer = "[[one two]]"
+cursor = [1, 3]
+axes = [[{ prefix = 'v' }, { prefix = 'v2' }, { prefix = '0v' }], [{ obj = "a[" }, { obj = "i[" }, { obj = "a]" }, { obj = "i]" }]]
+
+[[product]]
+name = '{prefix}{obj}y'
+keys = '{prefix}{obj}y'
+buffer = "<<one two>>"
+cursor = [1, 3]
+axes = [[{ prefix = 'v' }, { prefix = 'v2' }, { prefix = '0v' }], [{ obj = "a<lt>" }, { obj = "i<lt>" }, { obj = "a>" }, { obj = "i>" }]]
+
+[[product]]
+name = '{prefix}{obj}y'
+keys = '{prefix}{obj}y'
+buffer = "<a><b>word</b></a>"
+cursor = [1, 7]
+axes = [[{ prefix = 'v' }, { prefix = 'v2' }, { prefix = '0v' }], [{ obj = "at" }, { obj = "it" }]]
+
+[[product]]
+name = '{prefix}{obj}y'
+keys = '{prefix}{obj}y'
+buffer = "\"one\" \"two\""
+cursor = [1, 2]
+axes = [[{ prefix = 'v' }, { prefix = 'v2' }, { prefix = '0v' }], [{ obj = "a\"" }, { obj = "i\"" }]]
+
+[[product]]
+name = '{prefix}{obj}y'
+keys = '{prefix}{obj}y'
+buffer = "'one' 'two'"
+cursor = [1, 2]
+axes = [[{ prefix = 'v' }, { prefix = 'v2' }, { prefix = '0v' }], [{ obj = "a'" }, { obj = "i'" }]]
+
+[[product]]
+name = '{prefix}{obj}y'
+keys = '{prefix}{obj}y'
+buffer = "`one` `two`"
+cursor = [1, 2]
+axes = [[{ prefix = 'v' }, { prefix = 'v2' }, { prefix = '0v' }], [{ obj = "a`" }, { obj = "i`" }]]
+
+[[product]]
+name = '{prefix}{obj}y'
+keys = '{prefix}{obj}y'
+buffer = "one two.  Three four.\n\nNext para."
+cursor = [1, 1]
+axes = [[{ prefix = 'v' }, { prefix = 'v2' }, { prefix = '0v' }], [{ obj = "ap" }, { obj = "ip" }, { obj = "as" }, { obj = "is" }, { obj = "aw" }, { obj = "iw" }, { obj = "aW" }, { obj = "iW" }]]
+
+[[case]]
+name='repeated inner word'
+buffer='one two three'
+keys='viwiwy'
+
+[[case]]
+name='grow nested block'
+buffer='((hello))'
+cursor=[1,3]
+keys='vi(a(y'

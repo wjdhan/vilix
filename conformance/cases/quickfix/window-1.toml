@@ -1,0 +1,89 @@
+# The quickfix window: `:copen`, `:cclose` and `:cwindow` with and without
+# a height, what the window lists (`file|line col| text`), `<CR>` in it,
+# and that its text takes no change. The list has four entries in one
+# buffer. A Golden holds the windows, and the text and the cursor of the
+# current one: after `:copen` that is the quickfix window.
+
+[[product]]
+name = '{open}{then}'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<CR>five two<Esc>gg:vimgrep /two/g %<CR>{open}{then}'
+axes = [
+  [
+    { open = ':copen<CR>' },
+    { open = ':copen 5<CR>' },
+    { open = ':5copen<CR>' },
+    { open = ':cwindow<CR>' },
+  ],
+  [
+    { then = '' },
+    { then = '<CR>' },
+    { then = 'j<CR>' },
+    { then = 'G<CR>' },
+    { then = ':cn<CR>' },
+    { then = ':cclose<CR>' },
+    { then = '<C-w>k:ccl<CR>' },
+    { then = ':cw<CR>' },
+    { then = 'x' },
+    { then = 'dd' },
+    { then = 'ix<Esc>' },
+    { then = ':q<CR>' },
+    { then = '<C-w>k' },
+    { then = 'jj:cc<CR>' },
+    { then = ':cc 3<CR><C-w>j' },
+    { then = ':q<CR>:copen<CR>' },
+    { then = '<C-w>kjonew<Esc><C-w>jG<CR>' },
+  ],
+]
+
+[[case]]
+name = 'copen with no list'
+buffer = "one two\n"
+keys = ':copen<CR>'
+
+[[case]]
+name = 'copen with no list then CR'
+buffer = "one two\n"
+keys = ':copen<CR><CR>'
+
+[[case]]
+name = 'cwindow with no list'
+buffer = "one two\n"
+keys = ':cwindow<CR>'
+
+[[case]]
+name = 'cclose with no window'
+buffer = "one two\n"
+cursor = [1, 2]
+keys = ':cclose<CR>'
+
+[[case]]
+name = 'cwindow with a list of no entry closes the window'
+keys = ':e zza<CR>ione two<Esc>:vimgrep /two/ %<CR>:copen<CR><C-w>k:vimgrep /zzz/ %<CR>:cwindow<CR>'
+
+[[case]]
+name = 'cwindow with a list of no entry opens no window'
+keys = ':e zza<CR>ione two<Esc>:vimgrep /zzz/ %<CR>:cwindow<CR>'
+
+[[case]]
+name = 'copen with a list of no entry'
+keys = ':e zza<CR>ione two<Esc>:vimgrep /zzz/ %<CR>:copen<CR>'
+
+[[case]]
+name = 'the open window lists a new list'
+keys = ':e zza<CR>ione two<Esc>:vimgrep /two/ %<CR>:copen<CR><C-w>k:vimgrep /one/ %<CR><C-w>j'
+
+[[case]]
+name = 'CR in the window goes to another buffer'
+keys = ':e zza<CR>ione two<Esc>:e zzb<CR>itwo b<Esc>:vimgrep /two/ zza zzb<CR>:copen<CR>j<CR>'
+
+[[case]]
+name = 'the buffer of the window is the last of the buffer list'
+keys = ':e zza<CR>ione two<Esc>:e zzb<CR>itwo b<Esc>:vimgrep /two/ zza zzb<CR>:copen<CR><C-w>k:bnext<CR>:bnext<CR>'
+
+[[case]]
+name = 'copen lists a long list and shows the current entry'
+keys = ':e zza<CR>ione<Esc>30otwo<Esc>gg:vimgrep /two/ %<CR>:25cc<CR>:copen<CR>'
+
+[[case]]
+name = 'copen between two windows side by side and one below'
+keys = ':e zza<CR>ione two<Esc>:vimgrep /two/ %<CR><C-w>v<C-w>s:copen<CR>'

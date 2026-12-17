@@ -366,6 +366,11 @@ impl Markdown {
 }
 
 impl Component for Markdown {
+    /// Keys pass through to the layer behind.
+    fn typeahead_focus(&self, _editor: &helix_view::Editor) -> Option<crate::vim::Focus> {
+        None
+    }
+
     fn render(&mut self, area: Rect, surface: &mut Surface, cx: &mut Context) {
         use tui::widgets::{Paragraph, Widget, Wrap};
 

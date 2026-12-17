@@ -1,5 +1,7 @@
 mod docgen;
 mod helpers;
+mod helpgen;
+mod matrix;
 mod path;
 
 use std::{env, error::Error};
@@ -12,8 +14,12 @@ pub mod tasks {
 
     pub fn docgen() -> Result<(), DynError> {
         use crate::docgen::*;
-        write(TYPABLE_COMMANDS_MD_OUTPUT, &typable_commands()?);
-        write(STATIC_COMMANDS_MD_OUTPUT, &static_commands()?);
+        if let Err(problems) = write_pages(&crate::path::conformance(), &sources()) {
+            for problem in &problems {
+                println!("{problem}");
+            }
+            return Err(format!("No page written: {} problem(s)", problems.len()).into());
+        }
         write(LANG_SUPPORT_MD_OUTPUT, &lang_features()?);
         Ok(())
     }
@@ -638,13 +644,60 @@ pub mod tasks {
         Ok(())
     }
 
+    pub fn helpgen() -> Result<(), DynError> {
+        use crate::helpgen::{tables, write};
+        match write(&crate::path::conformance(), &tables()) {
+            Ok(()) => {
+                println!("Wrote the reference to runtime/doc/");
+                Ok(())
+            }
+            Err(problems) => {
+                for problem in &problems {
+                    println!("{problem}");
+                }
+                Err(format!("No reference written: {} problem(s)", problems.len()).into())
+            }
+        }
+    }
+
+    pub fn matrixcheck() -> Result<(), DynError> {
+        use crate::matrix::{check, set_options};
+        let root = crate::path::conformance();
+        let checked = check(&root, &set_options()).and_then(|checked| {
+            // the `:help` reference is what the generator would write
+            let mut stale = crate::helpgen::out_of_date(&root, &crate::helpgen::tables());
+            // and so are the generated pages of the book
+            stale.extend(crate::docgen::out_of_date(&root, &crate::docgen::sources()));
+            if stale.is_empty() {
+                Ok(checked)
+            } else {
+                Err(stale)
+            }
+        });
+        match checked {
+            Ok(report) => {
+                println!("Matrix check succeeded ({report})");
+                Ok(())
+            }
+            Err(problems) => {
+                for problem in &problems {
+                    println!("{problem}");
+                }
+                Err(format!("Matrix check failed: {} problem(s)", problems.len()).into())
+            }
+        }
+    }
+
     pub fn print_help() {
         println!(
             "
 Usage: Run with `cargo xtask <task>`, eg. `cargo xtask docgen`.
 
     Tasks:
-        docgen                     Generate files to be included in the mdbook output.
+        docgen                     Write the generated pages of the book under book/src/generated/:
+                                   the keymap from the Conformance matrix, the commands from the
+                                   Ex command table, the options, the Leader menu and the
+                                   language support table.
         query-check [languages]    Check that tree-sitter queries are valid for the given
                                    languages, or all languages if none are specified.
         indent-check [languages]   Check indentation for the corpus files in tests/indent/
@@ -660,6 +713,10 @@ Usage: Run with `cargo xtask <task>`, eg. `cargo xtask docgen`.
                                    winning capture per span for an arbitrary input file.
         theme-check [themes]       Check that the theme files in runtime/themes/ are valid for the
                                    given themes, or all themes if none are specified.
+        matrix-check               Check the Conformance matrix under conformance/ (see
+                                   conformance/README.md). Needs no Neovim.
+        helpgen                    Write the `:help` reference under runtime/doc/ from the
+                                   Conformance matrix, the option list and the Ex command table.
 "
         );
     }
@@ -676,6 +733,8 @@ fn main() -> Result<(), DynError> {
             "indent-check" => tasks::indentcheck(args)?,
             "highlight-check" => tasks::highlightcheck(args)?,
             "theme-check" => tasks::themecheck(args)?,
+            "matrix-check" => tasks::matrixcheck()?,
+            "helpgen" => tasks::helpgen()?,
             invalid => return Err(format!("Invalid task name: {}", invalid).into()),
         },
     };

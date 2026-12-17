@@ -210,8 +210,8 @@ impl Completion {
                     let context = &editor.handlers.completions.active_completions[&item.provider()];
                     // if more text was entered, remove it
                     doc.restore(view, &context.savepoint, true);
-                    // save an undo checkpoint before the completion
-                    doc.append_changes_to_history(view);
+                    // no undo checkpoint: an insert is one undo step, with
+                    // the completions accepted in it
 
                     // item always present here
                     let (transaction, additional_edits, snippet, command) = match item.clone() {
@@ -464,6 +464,12 @@ impl Completion {
 
     pub fn is_empty(&self) -> bool {
         self.popup.contents().is_empty()
+    }
+
+    /// Whether a completion is selected. None is until `CTRL-N` or
+    /// `CTRL-P` goes to one.
+    pub fn has_selection(&self) -> bool {
+        self.popup.contents().selection().is_some()
     }
 
     pub fn replace_item(

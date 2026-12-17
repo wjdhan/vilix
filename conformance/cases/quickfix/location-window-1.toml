@@ -1,0 +1,47 @@
+# The window of a location list: `:lopen`, `:lclose` and `:lwindow` with
+# and without a height, what the window lists, `<CR>` in it, and that its
+# text takes no change, as `window-1.toml` and `window-2.toml` have them
+# for the quickfix window. The list has four entries in one buffer. The
+# window opens below the window it is the list of.
+
+[[product]]
+name = '{open}{then}'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<CR>five two<Esc>gg:lvimgrep /two/g %<CR>{open}{then}'
+axes = [
+  [
+    { open = ':lopen<CR>' },
+    { open = ':lop 4<CR>' },
+    { open = ':lwindow<CR>' },
+    { open = ':lw 4<CR>' },
+    { open = ':lnext<CR>:lopen<CR>' },
+    { open = '<C-w>v:lopen<CR>' },
+    { open = '<C-w>s:lopen<CR>' },
+    { open = ':lopen<CR><C-w>k:lopen<CR>' },
+    { open = ':lopen<CR>:lopen 4<CR>' },
+    { open = ':lopen<CR><C-w>k:lopen 4<CR>' },
+  ],
+  [
+    { then = '' },
+    { then = '<CR>' },
+    { then = 'j<CR>' },
+    { then = 'G<CR>' },
+    { then = ':lnext<CR>' },
+    { then = ':lclose<CR>' },
+    { then = '<C-w>k:lcl<CR>' },
+    { then = ':lw<CR>' },
+    { then = 'x' },
+    { then = 'dd' },
+    { then = 'ix<Esc>' },
+    { then = ':q<CR>' },
+    { then = '<C-w>k' },
+    { then = 'jj:ll<CR>' },
+    { then = ':ll 3<CR><C-w>j' },
+    { then = ':q<CR>:lopen<CR>' },
+    { then = '<C-w>kjonew<Esc><C-w>jG<CR>' },
+    { then = ']l' },
+    { then = '2]l' },
+    { then = ':lvimgrep /four/ %<CR>' },
+    { then = ':lvimgrep /zzz/ %<CR>' },
+    { then = ':lvimgrep /zzz/ %<CR>:lwindow<CR>' },
+  ],
+]

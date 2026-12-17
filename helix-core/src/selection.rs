@@ -3,17 +3,12 @@
 //!
 //! All positioning is done via `char` offsets into the buffer.
 use crate::{
-    graphemes::{
-        ensure_grapheme_boundary_next, ensure_grapheme_boundary_prev, next_grapheme_boundary,
-        prev_grapheme_boundary,
-    },
-    line_ending::get_line_ending,
+    graphemes::{next_grapheme_boundary, prev_grapheme_boundary},
     movement::Direction,
-    tree_sitter::Node,
     Assoc, ChangeSet, RopeSlice,
 };
 use helix_stdx::range::is_subset;
-use helix_stdx::rope::{self, RopeSliceExt};
+use helix_stdx::rope::RopeSliceExt;
 use smallvec::{smallvec, SmallVec};
 use std::{borrow::Cow, iter, slice};
 
@@ -73,12 +68,6 @@ impl Range {
 
     pub fn point(head: usize) -> Self {
         Self::new(head, head)
-    }
-
-    pub fn from_node(node: Node, text: RopeSlice, direction: Direction) -> Self {
-        let from = text.byte_to_char(node.start_byte() as usize);
-        let to = text.byte_to_char(node.end_byte() as usize);
-        Range::new(from, to).with_direction(direction)
     }
 
     /// Start of the range.
@@ -160,11 +149,6 @@ impl Range {
         // at it after transforming the slower version that explicitly
         // enumerated more cases.  The unit tests are thorough.
         self.from() == other.from() || (self.to() > other.from() && other.to() > self.from())
-    }
-
-    #[inline]
-    pub fn contains_range(&self, other: &Self) -> bool {
-        self.from() <= other.from() && self.to() >= other.to()
     }
 
     pub fn contains(&self, pos: usize) -> bool {
@@ -273,21 +257,16 @@ impl Range {
     /// Zero-width ranges will always stay zero-width, and non-zero-width
     /// ranges will never collapse to zero-width.
     #[must_use]
-    pub fn grapheme_aligned(&self, slice: RopeSlice) -> Self {
+    pub fn grapheme_aligned<'a>(&self, slice: impl Into<crate::DocumentText<'a>>) -> Self {
+        let slice = slice.into();
         use std::cmp::Ordering;
         let (new_anchor, new_head) = match self.anchor.cmp(&self.head) {
             Ordering::Equal => {
-                let pos = ensure_grapheme_boundary_prev(slice, self.anchor);
+                let pos = slice.floor(self.anchor);
                 (pos, pos)
             }
-            Ordering::Less => (
-                ensure_grapheme_boundary_prev(slice, self.anchor),
-                ensure_grapheme_boundary_next(slice, self.head),
-            ),
-            Ordering::Greater => (
-                ensure_grapheme_boundary_next(slice, self.anchor),
-                ensure_grapheme_boundary_prev(slice, self.head),
-            ),
+            Ordering::Less => (slice.floor(self.anchor), slice.ceil(self.head)),
+            Ordering::Greater => (slice.ceil(self.anchor), slice.floor(self.head)),
         };
         Range {
             anchor: new_anchor,
@@ -314,11 +293,12 @@ impl Range {
     /// the minimum width, it will shift to the next grapheme boundary.
     #[must_use]
     #[inline]
-    pub fn min_width_1(&self, slice: RopeSlice) -> Self {
+    pub fn min_width_1<'a>(&self, slice: impl Into<crate::DocumentText<'a>>) -> Self {
+        let slice = slice.into();
         if self.anchor == self.head {
             Range {
                 anchor: self.anchor,
-                head: next_grapheme_boundary(slice, self.head),
+                head: slice.next(self.head),
                 old_visual_position: self.old_visual_position,
             }
         } else {
@@ -332,9 +312,9 @@ impl Range {
     /// Gets the left-side position of the block cursor.
     #[must_use]
     #[inline]
-    pub fn cursor(self, text: RopeSlice) -> usize {
+    pub fn cursor<'a>(self, text: impl Into<crate::DocumentText<'a>>) -> usize {
         if self.head > self.anchor {
-            prev_grapheme_boundary(text, self.head)
+            text.into().prev(self.head).max(self.anchor)
         } else {
             self.head
         }
@@ -427,24 +407,6 @@ impl Selection {
     #[must_use]
     pub fn primary(&self) -> Range {
         self.ranges[self.primary_index]
-    }
-
-    #[inline]
-    #[must_use]
-    pub fn primary_mut(&mut self) -> &mut Range {
-        &mut self.ranges[self.primary_index]
-    }
-
-    /// Ensure selection containing only the primary selection.
-    pub fn into_single(self) -> Self {
-        if self.ranges.len() == 1 {
-            self
-        } else {
-            Self {
-                ranges: smallvec![self.ranges[self.primary_index]],
-                primary_index: 0,
-            }
-        }
     }
 
     /// Adds a new range to the selection and makes it the primary range.
@@ -586,39 +548,6 @@ impl Selection {
         self
     }
 
-    /// Replaces ranges with one spanning from first to last range.
-    pub fn merge_ranges(self) -> Self {
-        let first = self.ranges.first().unwrap();
-        let last = self.ranges.last().unwrap();
-        Selection::new(smallvec![first.merge(*last)], 0)
-    }
-
-    /// Merges all ranges that are consecutive.
-    pub fn merge_consecutive_ranges(mut self) -> Self {
-        let mut primary = self.ranges[self.primary_index];
-
-        self.ranges.dedup_by(|curr_range, prev_range| {
-            if prev_range.to() == curr_range.from() {
-                let new_range = curr_range.merge(*prev_range);
-                if prev_range == &primary || curr_range == &primary {
-                    primary = new_range;
-                }
-                *prev_range = new_range;
-                true
-            } else {
-                false
-            }
-        });
-
-        self.primary_index = self
-            .ranges
-            .iter()
-            .position(|&range| range == primary)
-            .unwrap();
-
-        self
-    }
-
     #[must_use]
     pub fn new(ranges: SmallVec<[Range; 1]>, primary_index: usize) -> Self {
         assert!(!ranges.is_empty());
@@ -643,23 +572,14 @@ impl Selection {
         self.normalize()
     }
 
-    /// Takes a closure and maps each `Range` over the closure to multiple `Range`s.
-    pub fn transform_iter<F, I>(mut self, f: F) -> Self
-    where
-        F: FnMut(Range) -> I,
-        I: Iterator<Item = Range>,
-    {
-        self.ranges = self.ranges.into_iter().flat_map(f).collect();
-        self.normalize()
-    }
-
     // Ensures the selection adheres to the following invariants:
     // 1. All ranges are grapheme aligned.
     // 2. All ranges are at least 1 character wide, unless at the
     //    very end of the document.
     // 3. Ranges are non-overlapping.
     // 4. Ranges are sorted by their position in the text.
-    pub fn ensure_invariants(self, text: RopeSlice) -> Self {
+    pub fn ensure_invariants<'a>(self, text: impl Into<crate::DocumentText<'a>>) -> Self {
+        let text = text.into();
         self.transform(|r| r.min_width_1(text).grapheme_aligned(text))
             .normalize()
     }
@@ -763,121 +683,6 @@ impl Iterator for LineRangeIter<'_> {
 }
 
 // TODO: checkSelection -> check if valid for doc length && sorted
-
-pub fn keep_or_remove_matches(
-    text: RopeSlice,
-    selection: &Selection,
-    regex: &rope::Regex,
-    remove: bool,
-) -> Option<Selection> {
-    let result: SmallVec<_> = selection
-        .iter()
-        .filter(|range| regex.is_match(text.regex_input_at(range.from()..range.to())) ^ remove)
-        .copied()
-        .collect();
-
-    // TODO: figure out a new primary index
-    if !result.is_empty() {
-        return Some(Selection::new(result, 0));
-    }
-    None
-}
-
-// TODO: support to split on capture #N instead of whole match
-pub fn select_on_matches(
-    text: RopeSlice,
-    selection: &Selection,
-    regex: &rope::Regex,
-) -> Option<Selection> {
-    let mut result = SmallVec::with_capacity(selection.len());
-
-    for sel in selection {
-        for mat in regex.find_iter(text.regex_input_at(sel.from()..sel.to())) {
-            // TODO: retain range direction
-
-            let start = text.byte_to_char(mat.start());
-            let end = text.byte_to_char(mat.end());
-
-            let range = Range::new(start, end);
-            // Make sure the match is not right outside of the selection.
-            // These invalid matches can come from using RegEx anchors like `^`, `$`
-            if range != Range::point(sel.to()) {
-                result.push(range);
-            }
-        }
-    }
-
-    // TODO: figure out a new primary index
-    if !result.is_empty() {
-        return Some(Selection::new(result, 0));
-    }
-
-    None
-}
-
-pub fn split_on_newline(text: RopeSlice, selection: &Selection) -> Selection {
-    let mut result = SmallVec::with_capacity(selection.len());
-
-    for sel in selection {
-        // Special case: zero-width selection.
-        if sel.from() == sel.to() {
-            result.push(*sel);
-            continue;
-        }
-
-        let sel_start = sel.from();
-        let sel_end = sel.to();
-
-        let mut start = sel_start;
-
-        for line in sel.slice(text).lines() {
-            let Some(line_ending) = get_line_ending(&line) else {
-                break;
-            };
-            let line_end = start + line.len_chars();
-            // TODO: retain range direction
-            result.push(Range::new(start, line_end - line_ending.len_chars()));
-            start = line_end;
-        }
-
-        if start < sel_end {
-            result.push(Range::new(start, sel_end));
-        }
-    }
-
-    // TODO: figure out a new primary index
-    Selection::new(result, 0)
-}
-
-pub fn split_on_matches(text: RopeSlice, selection: &Selection, regex: &rope::Regex) -> Selection {
-    let mut result = SmallVec::with_capacity(selection.len());
-
-    for sel in selection {
-        // Special case: zero-width selection.
-        if sel.from() == sel.to() {
-            result.push(*sel);
-            continue;
-        }
-
-        let sel_start = sel.from();
-        let sel_end = sel.to();
-        let mut start = sel_start;
-
-        for mat in regex.find_iter(text.regex_input_at(sel_start..sel_end)) {
-            // TODO: retain range direction
-            let end = text.byte_to_char(mat.start());
-            result.push(Range::new(start, end));
-            start = text.byte_to_char(mat.end());
-        }
-
-        if start < sel_end {
-            result.push(Range::new(start, sel_end));
-        }
-    }
-
-    // TODO: figure out a new primary index
-    Selection::new(result, 0)
-}
 
 #[cfg(test)]
 mod test {
@@ -1097,142 +902,6 @@ mod test {
     }
 
     #[test]
-    fn test_select_on_matches() {
-        let r = Rope::from_str("Nobody expects the Spanish inquisition");
-        let s = r.slice(..);
-
-        let selection = Selection::single(0, r.len_chars());
-        assert_eq!(
-            select_on_matches(s, &selection, &rope::Regex::new(r"[A-Z][a-z]*").unwrap()),
-            Some(Selection::new(
-                smallvec![Range::new(0, 6), Range::new(19, 26)],
-                0
-            ))
-        );
-
-        let r = Rope::from_str("This\nString\n\ncontains multiple\nlines");
-        let s = r.slice(..);
-
-        let start_of_line = rope::RegexBuilder::new()
-            .syntax(rope::Config::new().multi_line(true))
-            .build(r"^")
-            .unwrap();
-        let end_of_line = rope::RegexBuilder::new()
-            .syntax(rope::Config::new().multi_line(true))
-            .build(r"$")
-            .unwrap();
-
-        // line without ending
-        assert_eq!(
-            select_on_matches(s, &Selection::single(0, 4), &start_of_line),
-            Some(Selection::single(0, 0))
-        );
-        assert_eq!(
-            select_on_matches(s, &Selection::single(0, 4), &end_of_line),
-            None
-        );
-        // line with ending
-        assert_eq!(
-            select_on_matches(s, &Selection::single(0, 5), &start_of_line),
-            Some(Selection::single(0, 0))
-        );
-        assert_eq!(
-            select_on_matches(s, &Selection::single(0, 5), &end_of_line),
-            Some(Selection::single(4, 4))
-        );
-        // line with start of next line
-        assert_eq!(
-            select_on_matches(s, &Selection::single(0, 6), &start_of_line),
-            Some(Selection::new(
-                smallvec![Range::point(0), Range::point(5)],
-                0
-            ))
-        );
-        assert_eq!(
-            select_on_matches(s, &Selection::single(0, 6), &end_of_line),
-            Some(Selection::single(4, 4))
-        );
-
-        // multiple lines
-        assert_eq!(
-            select_on_matches(
-                s,
-                &Selection::single(0, s.len_chars()),
-                &rope::RegexBuilder::new()
-                    .syntax(rope::Config::new().multi_line(true))
-                    .build(r"^[a-z ]*$")
-                    .unwrap()
-            ),
-            Some(Selection::new(
-                smallvec![Range::point(12), Range::new(13, 30), Range::new(31, 36)],
-                0
-            ))
-        );
-    }
-
-    #[test]
-    fn test_select_on_matches_crlf() {
-        let r = Rope::from_str("This\r\nString\r\n\r\ncontains multiple\r\nlines");
-        let s = r.slice(..);
-
-        let start_of_line = rope::RegexBuilder::new()
-            .syntax(rope::Config::new().multi_line(true).crlf(true))
-            .build(r"^")
-            .unwrap();
-        let end_of_line = rope::RegexBuilder::new()
-            .syntax(rope::Config::new().multi_line(true).crlf(true))
-            .build(r"$")
-            .unwrap();
-
-        // line without ending
-        assert_eq!(
-            select_on_matches(s, &Selection::single(0, 4), &start_of_line),
-            Some(Selection::single(0, 0))
-        );
-        assert_eq!(
-            select_on_matches(s, &Selection::single(0, 4), &end_of_line),
-            None
-        );
-        // line with ending
-        assert_eq!(
-            select_on_matches(s, &Selection::single(0, 5), &start_of_line),
-            Some(Selection::single(0, 0))
-        );
-        assert_eq!(
-            select_on_matches(s, &Selection::single(0, 5), &end_of_line),
-            Some(Selection::single(4, 4))
-        );
-        // line with start of next line
-        assert_eq!(
-            select_on_matches(s, &Selection::single(0, 7), &start_of_line),
-            Some(Selection::new(
-                smallvec![Range::point(0), Range::point(6)],
-                0
-            ))
-        );
-        assert_eq!(
-            select_on_matches(s, &Selection::single(0, 6), &end_of_line),
-            Some(Selection::single(4, 4))
-        );
-
-        // multiple lines
-        assert_eq!(
-            select_on_matches(
-                s,
-                &Selection::single(0, s.len_chars()),
-                &rope::RegexBuilder::new()
-                    .syntax(rope::Config::new().multi_line(true).crlf(true))
-                    .build(r"^[a-z ]*$")
-                    .unwrap()
-            ),
-            Some(Selection::new(
-                smallvec![Range::point(14), Range::new(16, 33), Range::new(35, 40)],
-                0
-            ))
-        );
-    }
-
-    #[test]
     fn test_line_range() {
         let r = Rope::from_str("\r\nHi\r\nthere!");
         let s = r.slice(..);
@@ -1336,91 +1005,6 @@ mod test {
         assert_eq!(Range::new(6, 3).put_cursor(s, 4, true), Range::new(6, 4));
         assert_eq!(Range::new(6, 3).put_cursor(s, 6, true), Range::new(4, 7));
         assert_eq!(Range::new(6, 3).put_cursor(s, 8, true), Range::new(4, 9));
-    }
-
-    #[test]
-    fn test_split_on_matches() {
-        let text = Rope::from(" abcd efg wrs   xyz 123 456");
-
-        let selection = Selection::new(smallvec![Range::new(0, 9), Range::new(11, 20),], 0);
-
-        let result = split_on_matches(
-            text.slice(..),
-            &selection,
-            &rope::Regex::new(r"\s+").unwrap(),
-        );
-
-        assert_eq!(
-            result.ranges(),
-            &[
-                // TODO: rather than this behavior, maybe we want it
-                // to be based on which side is the anchor?
-                //
-                // We get a leading zero-width range when there's
-                // a leading match because ranges are inclusive on
-                // the left.  Imagine, for example, if the entire
-                // selection range were matched: you'd still want
-                // at least one range to remain after the split.
-                Range::new(0, 0),
-                Range::new(1, 5),
-                Range::new(6, 9),
-                Range::new(11, 13),
-                Range::new(16, 19),
-                // In contrast to the comment above, there is no
-                // _trailing_ zero-width range despite the trailing
-                // match, because ranges are exclusive on the right.
-            ]
-        );
-
-        assert_eq!(
-            result.fragments(text.slice(..)).collect::<Vec<_>>(),
-            &["", "abcd", "efg", "rs", "xyz"]
-        );
-    }
-
-    #[test]
-    fn test_merge_consecutive_ranges() {
-        let selection = Selection::new(
-            smallvec![
-                Range::new(0, 1),
-                Range::new(1, 10),
-                Range::new(15, 20),
-                Range::new(25, 26),
-                Range::new(26, 30)
-            ],
-            4,
-        );
-
-        let result = selection.merge_consecutive_ranges();
-
-        assert_eq!(
-            result.ranges(),
-            &[Range::new(0, 10), Range::new(15, 20), Range::new(25, 30)]
-        );
-        assert_eq!(result.primary_index, 2);
-
-        let selection = Selection::new(smallvec![Range::new(0, 1)], 0);
-        let result = selection.merge_consecutive_ranges();
-
-        assert_eq!(result.ranges(), &[Range::new(0, 1)]);
-        assert_eq!(result.primary_index, 0);
-
-        let selection = Selection::new(
-            smallvec![
-                Range::new(0, 1),
-                Range::new(1, 5),
-                Range::new(5, 8),
-                Range::new(8, 10),
-                Range::new(10, 15),
-                Range::new(18, 25)
-            ],
-            3,
-        );
-
-        let result = selection.merge_consecutive_ranges();
-
-        assert_eq!(result.ranges(), &[Range::new(0, 15), Range::new(18, 25)]);
-        assert_eq!(result.primary_index, 0);
     }
 
     #[test]

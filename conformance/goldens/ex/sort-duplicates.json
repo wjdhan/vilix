@@ -1,0 +1,9 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"undo a reversed unique sort of identical lines","input":"ca710d6169093dbf","text":"first\nsecond\ndup\ndup\ndup\nlast\n","cursor":[4,0],"registers":{":":{"text":"3,5sort! u","type":"charwise"}},"marks":{".":[3,0],"[":[3,0],"]":[5,0]}},
+    {"name":"redo with a changed line after an unchanged prefix","input":"da3b73ec060564c8","text":"first\nsecond\na\nb\nlast\n","cursor":[4,0],"registers":{":":{"text":"3,6sort u","type":"charwise"}},"marks":{".":[3,0],"[":[3,0],"]":[4,0]}},
+    {"name":"exchange with a two-line unchanged prefix: u","input":"6b1f73fb2a331e90","text":"first\nsecond\na\nb\nb\na\nlast\n","cursor":[5,0],"registers":{":":{"text":"3,6sort u","type":"charwise"}},"marks":{".":[3,0],"[":[3,0],"]":[6,0]}},
+    {"name":"exchange with a two-line unchanged prefix: u<C-r>","input":"f0402295d5f17ea0","text":"first\nsecond\na\nb\nlast\n","cursor":[3,0],"registers":{":":{"text":"3,6sort u","type":"charwise"}},"marks":{".":[3,0],"[":[3,0],"]":[4,0]}}
+  ]
+}

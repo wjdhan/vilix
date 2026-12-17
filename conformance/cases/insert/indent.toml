@@ -1,0 +1,250 @@
+# `CTRL-T`, `CTRL-D`, `0 CTRL-D` and `^ CTRL-D`: the indent of the line, by
+# `shiftwidth`, with tabs or with `expandtab` blanks.
+
+[defaults]
+buffer = """
+one two
+    four blanks
+\tone tab
+   three blanks
+\t  tab and blanks
+
+"""
+
+# ----- CTRL-T -----
+
+[[case]]
+name = 'CTRL-T'
+cursor = [1, 4]
+keys = 'i<C-t>x<Esc>'
+
+[[case]]
+name = 'CTRL-T twice'
+cursor = [1, 4]
+keys = 'i<C-t><C-t>x<Esc>'
+
+[[case]]
+name = 'CTRL-T on an empty line'
+cursor = [6, 0]
+keys = 'i<C-t>x<Esc>'
+
+[[case]]
+name = 'CTRL-T after typed text'
+cursor = [6, 0]
+keys = 'iab<C-t>cd<Esc>'
+
+[[case]]
+name = 'CTRL-T with a count'
+cursor = [1, 4]
+keys = '2ia<C-t><Esc>'
+
+[[case]]
+name = 'CTRL-T rounds the indent to a multiple of shiftwidth'
+cursor = [4, 5]
+keys = 'i<C-t>x<Esc>'
+options = { shiftwidth = 4, expandtab = true }
+
+[[case]]
+name = 'CTRL-T with the cursor in the indent'
+cursor = [2, 1]
+keys = 'i<C-t>x<Esc>'
+options = { shiftwidth = 4, expandtab = true }
+
+[[case]]
+name = 'CTRL-T with the cursor at the end of the indent'
+cursor = [2, 4]
+keys = 'i<C-t>x<Esc>'
+options = { shiftwidth = 4, expandtab = true }
+
+[[case]]
+name = 'CTRL-T makes tabs of blanks'
+cursor = [2, 8]
+keys = 'i<C-t>x<Esc>'
+options = { shiftwidth = 4 }
+
+[[case]]
+name = 'CTRL-T with shiftwidth 0 uses tabstop'
+cursor = [1, 4]
+keys = 'i<C-t>x<Esc>'
+options = { shiftwidth = 0, tabstop = 4 }
+
+[[case]]
+name = 'CTRL-T then the dot command'
+cursor = [1, 4]
+keys = 'ia<C-t>b<Esc>j.'
+options = { shiftwidth = 4, expandtab = true }
+
+[[case]]
+name = 'CTRL-T then undo'
+cursor = [1, 4]
+keys = 'ia<C-t>b<Esc>u'
+
+[[product]]
+name = 'CTRL-T on line {line} with shiftwidth={sw} and expandtab={et}'
+keys = ':set sw={sw} {et}<CR>{down}A<C-t>x<Esc>'
+axes = [
+  [{ line = '1', down = '' }, { line = '2', down = 'j' }, { line = '3', down = 'jj' }, { line = '4', down = '3j' }, { line = '5', down = '4j' }],
+  [{ sw = '2' }, { sw = '4' }, { sw = '8' }],
+  [{ et = 'et' }, { et = 'noet' }],
+]
+
+# ----- CTRL-D -----
+
+[[case]]
+name = 'CTRL-D'
+cursor = [3, 4]
+keys = 'i<C-d>x<Esc>'
+
+[[case]]
+name = 'CTRL-D with no indent does nothing'
+cursor = [1, 4]
+keys = 'i<C-d>x<Esc>'
+
+[[case]]
+name = 'CTRL-D twice'
+cursor = [2, 8]
+keys = 'i<C-d><C-d>x<Esc>'
+options = { shiftwidth = 2 }
+
+[[case]]
+name = 'CTRL-D rounds the indent to a multiple of shiftwidth'
+cursor = [4, 5]
+keys = 'i<C-d>x<Esc>'
+options = { shiftwidth = 2, expandtab = true }
+
+[[case]]
+name = 'CTRL-D with the cursor in the indent'
+cursor = [2, 3]
+keys = 'i<C-d>x<Esc>'
+options = { shiftwidth = 2, expandtab = true }
+
+[[case]]
+name = 'CTRL-D with the cursor in the indent that gets shorter than its column'
+cursor = [2, 1]
+keys = 'i<C-d>x<Esc>'
+options = { shiftwidth = 2, expandtab = true }
+
+[[case]]
+name = 'CTRL-D with a count'
+cursor = [3, 4]
+keys = '2ia<C-d><Esc>'
+options = { shiftwidth = 4 }
+
+[[case]]
+name = 'CTRL-D after CTRL-T'
+cursor = [1, 4]
+keys = 'i<C-t><C-t><C-d>x<Esc>'
+
+[[case]]
+name = 'CTRL-D then the dot command'
+cursor = [2, 8]
+keys = 'ia<C-d>b<Esc>jj.'
+options = { shiftwidth = 2 }
+
+[[case]]
+name = 'CTRL-D then undo'
+cursor = [3, 4]
+keys = 'ia<C-d>b<Esc>u'
+
+[[product]]
+name = 'CTRL-D on line {line} with shiftwidth={sw} and expandtab={et}'
+keys = ':set sw={sw} {et}<CR>{down}A<C-d>x<Esc>'
+axes = [
+  [{ line = '1', down = '' }, { line = '2', down = 'j' }, { line = '3', down = 'jj' }, { line = '4', down = '3j' }, { line = '5', down = '4j' }],
+  [{ sw = '2' }, { sw = '4' }, { sw = '8' }],
+  [{ et = 'et' }, { et = 'noet' }],
+]
+
+# ----- 0 CTRL-D -----
+
+[[case]]
+name = '0 CTRL-D'
+cursor = [2, 8]
+keys = 'i0<C-d>x<Esc>'
+
+[[case]]
+name = '0 CTRL-D at the end of the line'
+cursor = [3, 7]
+keys = 'a0<C-d>x<Esc>'
+
+[[case]]
+name = '0 CTRL-D with no indent takes the 0'
+cursor = [1, 4]
+keys = 'i0<C-d>x<Esc>'
+
+[[case]]
+name = '0 CTRL-D in the indent'
+cursor = [2, 2]
+keys = 'i0<C-d>x<Esc>'
+
+[[case]]
+name = '0 CTRL-D after an opened line'
+cursor = [2, 8]
+keys = 'o0<C-d>x<Esc>'
+
+[[case]]
+name = 'the next line after 0 CTRL-D has no indent'
+cursor = [2, 8]
+keys = 'oa0<C-d>b<CR>c<Esc>'
+
+[[case]]
+name = '0 CTRL-D with a count'
+cursor = [2, 8]
+keys = '2ia0<C-d><Esc>'
+
+[[case]]
+name = '0 then another key then CTRL-D is CTRL-D'
+cursor = [2, 8]
+keys = 'i0a<C-d>x<Esc>'
+
+[[case]]
+name = '0 CTRL-D then the dot command'
+cursor = [2, 8]
+keys = 'i0<C-d>x<Esc>j.'
+
+[[case]]
+name = '0 CTRL-D then undo'
+cursor = [2, 8]
+keys = 'i0<C-d>x<Esc>u'
+
+# ----- ^ CTRL-D -----
+
+[[case]]
+name = '^ CTRL-D'
+cursor = [2, 8]
+keys = 'i^<C-d>x<Esc>'
+
+[[case]]
+name = '^ CTRL-D at the end of the line'
+cursor = [3, 7]
+keys = 'a^<C-d>x<Esc>'
+
+[[case]]
+name = '^ CTRL-D with no indent takes the ^'
+cursor = [1, 4]
+keys = 'i^<C-d>x<Esc>'
+
+[[case]]
+name = 'the next line after ^ CTRL-D gets the indent back'
+cursor = [2, 8]
+keys = 'oa^<C-d>b<CR>c<Esc>'
+
+[[case]]
+name = 'the indent ^ CTRL-D took comes back once'
+cursor = [2, 8]
+keys = 'o^<C-d>b<CR>c<CR>d<Esc>'
+
+[[case]]
+name = '^ CTRL-D with a count'
+cursor = [2, 8]
+keys = '2ia^<C-d><Esc>'
+
+[[case]]
+name = '^ CTRL-D then the dot command'
+cursor = [2, 8]
+keys = 'i^<C-d>x<Esc>j.'
+
+[[case]]
+name = '^ CTRL-D then undo'
+cursor = [2, 8]
+keys = 'i^<C-d>x<Esc>u'

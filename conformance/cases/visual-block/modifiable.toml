@@ -1,0 +1,62 @@
+# Blockwise Visual mode in a buffer that takes no change: `I` and `A`
+# start Insert mode and what is typed fails; the other commands fail.
+# (`insert/modifiable-block.toml` has the blocks inside full lines.)
+
+[defaults]
+buffer = "abcdefgh\nij\n\nklmnopqr\n한글 텍스트\n\tx\ty\nlast\n"
+options = { modifiable = false }
+
+[[product]]
+name = '{select}{keys}'
+keys = '{select}{keys}'
+axes = [
+  [
+    { select = '<C-v>' }, { select = '3l<C-v>jl' }, { select = '3l<C-v>3jl' }, { select = '2j<C-v>jl' },
+    { select = 'j<C-v>j' }, { select = '<C-v>G$' }, { select = 'G<C-v>2kl' }, { select = '4j<C-v>jl' },
+    { select = '3j4l<C-v>jj' }, { select = '4j<C-v>jo' }, { select = '3j<C-v>jlO' },
+  ],
+  [
+    { keys = 'I' }, { keys = 'A' }, { keys = 'Ix' }, { keys = 'Ax' }, { keys = 'Ix<Esc>' }, { keys = 'Ax<Esc>' },
+    { keys = '3Ix<Esc>' }, { keys = '2Ax<Esc>' }, { keys = '$A' }, { keys = '$Ax<Esc>' }, { keys = 'I<Esc>' },
+    { keys = 'A<Esc>' }, { keys = 'I<Esc>gv' }, { keys = 'A<Esc>gv' }, { keys = 'I<Esc>.' }, { keys = 'Ax<Esc>.' },
+    { keys = 'Ix<Esc>u' }, { keys = 'I<Esc>gi' }, { keys = 'A<Esc>`^' }, { keys = 'I<CR>' }, { keys = 'A<BS>' },
+    { keys = 'I<C-o>l' }, { keys = 'A<C-o>l' }, { keys = 'I<Right>x<Esc>' }, { keys = 'A<C-c>' },
+  ],
+]
+
+[[product]]
+name = 'the other commands: {select}{keys}'
+keys = '{select}{keys}'
+axes = [
+  [{ select = '3l<C-v>jl' }, { select = '2j<C-v>jl' }, { select = '<C-v>G$' }, { select = '4j<C-v>jl' }],
+  [
+    { keys = 'c' }, { keys = 'cx<Esc>' }, { keys = 'C' }, { keys = 'd' }, { keys = 'x' }, { keys = 'D' },
+    { keys = 'rx' }, { keys = '~' }, { keys = 'U' }, { keys = 'J' }, { keys = '>' }, { keys = '<lt>' },
+    { keys = 'p' }, { keys = 'y' }, { keys = 's' }, { keys = 'S' }, { keys = 'R' }, { keys = 'gJ' },
+    { keys = 'yP' }, { keys = '=' }, { keys = 'gq' }, { keys = 'g?' }, { keys = 'o' },
+  ],
+]
+
+# `modifiable` goes off after the block's command: the dot command, undo
+# and redo
+[[product]]
+name = 'switched off afterwards: {select}{op}:set noma<CR>{then}'
+keys = '{select}{op}:set noma<CR>{then}'
+options = { modifiable = true }
+axes = [
+  [{ select = '3l<C-v>jl' }, { select = '2j<C-v>jl' }, { select = '3j<C-v>jl' }],
+  [{ op = 'IX<Esc>' }, { op = 'AX<Esc>' }, { op = 'cX<Esc>' }, { op = 'd' }],
+  [{ then = '.' }, { then = 'u' }, { then = 'u<C-r>' }, { then = 'j.' }, { then = 'gvIy<Esc>' }, { then = 'gvAy<Esc>' }, { then = 'gvd' }],
+]
+
+# `modifiable` goes off and on again inside Visual mode
+[[product]]
+name = 'switched in Visual mode: {keys}'
+keys = '{keys}'
+options = { modifiable = true }
+axes = [[
+  { keys = '<C-v>jl:<C-u>set noma<CR>gvIx<Esc>' }, { keys = '<C-v>jl:<C-u>set noma<CR>gvAx<Esc>' },
+  { keys = ':set noma<CR><C-v>jlIx<Esc>:set ma<CR>.' }, { keys = ':set noma<CR><C-v>jlAx<Esc>:set ma<CR>.' },
+  { keys = ':set noma<CR><C-v>jlI<C-o>:set ma<CR>x<Esc>' }, { keys = ':set noma<CR><C-v>jlA<C-o>:set ma<CR>x<Esc>' },
+  { keys = ':set noma<CR><C-v>jlIx<Esc>:set ma<CR>u' }, { keys = ':set noma<CR><C-v>jlIx<Esc>:set ma<CR>gi!<Esc>' },
+]]

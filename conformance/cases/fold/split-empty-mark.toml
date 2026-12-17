@@ -1,0 +1,69 @@
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = ':tabnew<CR>2GOx<Esc><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>2GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo4GOx<Esc><C-w>w'
+keys = ':3,5fold<CR>:7,8fold<CR>:tabnew<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>2GOx<Esc><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>2GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo4GOx<Esc><C-w>w nested'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>zo:tabnew<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>2GOx<Esc><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>2GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo4GOx<Esc><C-w>w cursor in fold'
+keys = ':3,5fold<CR>:7,8fold<CR>4G:tabnew<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>2GOx<Esc><C-w>w indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>2GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo4GOx<Esc><C-w>w indent'
+keys = ':set fdm=indent<CR>:tabnew<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>2GOx<Esc><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>2GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo4GOx<Esc><C-w>w indent opened'
+keys = ':set fdm=indent<CR>3Gzo:tabnew<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>2GOx<Esc><C-w>w before'
+keys = ':tabnew<CR>2GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo4GOx<Esc><C-w>w before'
+keys = ':tabnew<CR>3Gzo4GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>2GOx<Esc><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>2GOx<Esc><C-w>w'
+
+[[case]]
+name = ':tabnew<CR>3Gzo4GOx<Esc><C-w>w open'
+keys = ':3,5fold<CR>:7,8fold<CR>3Gzo:tabnew<CR>3Gzo4GOx<Esc><C-w>w'

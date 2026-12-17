@@ -1,0 +1,292 @@
+# The marks and the cursor after `u` and `CTRL-R` beside identical lines.
+
+[defaults]
+buffer = """
+one two three
+  four five
+six
+six
+six
+seven eight
+"""
+
+[[case]]
+name = 'u after dd on the first of three identical lines'
+cursor = [3, 0]
+keys = 'ddu'
+
+[[case]]
+name = 'u after dd on the second of three identical lines'
+cursor = [4, 0]
+keys = 'ddu'
+
+[[case]]
+name = 'u after dd on the third of three identical lines'
+cursor = [5, 0]
+keys = 'ddu'
+
+[[case]]
+name = 'CTRL-R after dd on the second of three identical lines'
+cursor = [4, 0]
+keys = 'ddu<C-r>'
+
+[[case]]
+name = 'CTRL-R after dd on the third of three identical lines'
+cursor = [5, 0]
+keys = 'ddu<C-r>'
+
+[[case]]
+name = 'u after 2dd in identical lines'
+cursor = [4, 0]
+keys = '2ddu'
+
+[[case]]
+name = 'u after 2dd on the first of three identical lines'
+cursor = [3, 0]
+keys = '2ddu'
+
+[[case]]
+name = 'CTRL-R after 2dd in identical lines'
+cursor = [3, 0]
+keys = '2ddu<C-r>'
+
+[[case]]
+name = 'u after yyp of an identical line'
+cursor = [3, 0]
+keys = 'yypu'
+
+[[case]]
+name = 'u after yyp in the middle of identical lines'
+cursor = [4, 0]
+keys = 'yypu'
+
+[[case]]
+name = 'CTRL-R after yyp in the middle of identical lines'
+cursor = [4, 0]
+keys = 'yypu<C-r>'
+
+[[case]]
+name = 'u after yyP in the middle of identical lines'
+cursor = [4, 0]
+keys = 'yyPu'
+
+[[case]]
+name = 'CTRL-R after yyP in the middle of identical lines'
+cursor = [4, 0]
+keys = 'yyPu<C-r>'
+
+[[case]]
+name = 'u after a line opened below with the same text'
+cursor = [4, 0]
+keys = 'osix<Esc>u'
+
+[[case]]
+name = 'CTRL-R after a line opened below with the same text'
+cursor = [4, 0]
+keys = 'osix<Esc>u<C-r>'
+
+[[case]]
+name = 'u after a line opened above with the same text'
+cursor = [4, 0]
+keys = 'Osix<Esc>u'
+
+[[case]]
+name = 'CTRL-R after a line opened above with the same text'
+cursor = [4, 0]
+keys = 'Osix<Esc>u<C-r>'
+
+[[case]]
+name = 'u after x in identical lines'
+cursor = [4, 1]
+keys = 'xu'
+
+[[case]]
+name = 'CTRL-R after x in identical lines'
+cursor = [4, 1]
+keys = 'xu<C-r>'
+
+[[case]]
+name = 'u after J of identical lines'
+cursor = [3, 0]
+keys = 'Ju'
+
+[[case]]
+name = 'u after J of the last two identical lines'
+cursor = [4, 0]
+keys = 'Ju'
+
+[[case]]
+name = 'CTRL-R after J of identical lines'
+cursor = [4, 0]
+keys = 'Ju<C-r>'
+
+[[case]]
+name = 'u after ddp in identical lines'
+cursor = [3, 0]
+keys = 'ddpu'
+
+[[case]]
+name = 'uu after ddp in identical lines'
+cursor = [3, 0]
+keys = 'ddpuu'
+
+[[case]]
+name = 'u after ddP in identical lines'
+cursor = [4, 0]
+keys = 'ddPu'
+
+[[case]]
+name = 'u after dj in identical lines'
+cursor = [3, 0]
+keys = 'dju'
+
+[[case]]
+name = 'u after dj on the last identical lines'
+cursor = [4, 0]
+keys = 'dju'
+
+[[case]]
+name = 'u after dk in identical lines'
+cursor = [5, 0]
+keys = 'dku'
+
+[[case]]
+name = 'u after dd from another line'
+cursor = [4, 0]
+keys = 'ddggu'
+
+[[case]]
+name = 'CTRL-R after dd from another line'
+cursor = [4, 0]
+keys = 'ddugg<C-r>'
+
+[[case]]
+name = 'u after dd from the last line'
+cursor = [4, 0]
+keys = 'ddGu'
+
+[[case]]
+name = 'u after cc with the same text'
+cursor = [4, 0]
+keys = 'ccsix<Esc>u'
+
+[[case]]
+name = 'CTRL-R after cc with the same text'
+cursor = [4, 0]
+keys = 'ccsix<Esc>u<C-r>'
+
+[[case]]
+name = 'u after an insert of an identical line'
+cursor = [4, 0]
+keys = 'isix<CR><Esc>u'
+
+[[case]]
+name = 'CTRL-R after an insert of an identical line'
+cursor = [4, 0]
+keys = 'isix<CR><Esc>u<C-r>'
+
+[[case]]
+name = 'u after an append of identical lines'
+cursor = [4, 2]
+keys = 'a<CR>six<CR>six<Esc>u'
+
+[[case]]
+name = 'CTRL-R after an append of identical lines'
+cursor = [4, 2]
+keys = 'a<CR>six<CR>six<Esc>u<C-r>'
+
+[[case]]
+name = 'u after shifting identical lines'
+cursor = [4, 0]
+keys = '>>u'
+
+[[case]]
+name = 'u after shifting two identical lines'
+cursor = [3, 0]
+keys = '2>>u'
+
+[[case]]
+name = 'CTRL-R after shifting two identical lines'
+cursor = [3, 0]
+keys = '2>>u<C-r>'
+
+[[case]]
+name = 'u after dd with a mark on the line'
+cursor = [4, 1]
+keys = 'maddu'
+
+[[case]]
+name = 'u after dd with a mark on the next identical line'
+cursor = [4, 1]
+keys = 'jmakddu'
+
+[[case]]
+name = 'CTRL-R after dd with a mark on the next identical line'
+cursor = [4, 1]
+keys = 'jmakddu<C-r>'
+
+[[case]]
+name = 'u after dd with marks on all identical lines'
+cursor = [3, 0]
+keys = 'majmbjmckddu'
+
+[[case]]
+name = 'CTRL-R after dd with marks on all identical lines'
+cursor = [3, 0]
+keys = 'majmbjmckddu<C-r>'
+
+[[case]]
+name = 'u after yyp with a mark on the next identical line'
+cursor = [4, 1]
+keys = 'jmakyypu'
+
+[[case]]
+name = 'u after dG in identical lines'
+cursor = [4, 0]
+keys = 'dGu'
+
+[[case]]
+name = 'u after dgg in identical lines'
+cursor = [4, 0]
+keys = 'dggu'
+
+[[case]]
+name = 'u after dd on a buffer of identical lines, at the end'
+cursor = [5, 0]
+keys = 'ddkddu'
+
+[[case]]
+name = 'uu after dd twice in identical lines'
+cursor = [3, 0]
+keys = 'ddjdduu'
+
+[[case]]
+name = 'u after the dot command in identical lines'
+cursor = [3, 0]
+keys = 'ddj.u'
+
+[[case]]
+name = 'u after xp in identical lines'
+cursor = [4, 0]
+keys = 'xpu'
+
+[[case]]
+name = 'u after a change of case of identical lines'
+cursor = [3, 0]
+keys = 'gUju'
+
+[[case]]
+name = 'u after 3J of identical lines'
+cursor = [3, 0]
+keys = '3Ju'
+
+[[case]]
+name = 'u after a put of two identical lines'
+cursor = [3, 0]
+keys = '2yyjpu'
+
+[[case]]
+name = 'CTRL-R after a put of two identical lines'
+cursor = [3, 0]
+keys = '2yyjpu<C-r>'
+

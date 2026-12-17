@@ -1,0 +1,28 @@
+# `CTRL-V` between an Operator and its Motion makes the Motion blockwise.
+
+[defaults]
+buffer = "abcdefgh\nijklmnop\nqr\nstuvwxyz\n\nABCDEFGH\n"
+
+[[product]]
+name = '{op}{motion}'
+keys = '{before}{op}{motion}{after}'
+axes = [
+  [{ op = 'd', before = 'l', after = '' }, { op = 'y', before = 'l', after = '' }, { op = 'c', before = 'l', after = 'X<Esc>' }, { op = 'g~', before = '3l', after = '' }, { op = '>', before = 'l', after = '' }],
+  [{ motion = '<C-v>j' }, { motion = '<C-v>2j' }, { motion = '2<C-v>j' }, { motion = '<C-v>w' }, { motion = '<C-v>e' }, { motion = '<C-v>l' }, { motion = '<C-v>h' }, { motion = '<C-v>$' }, { motion = '<C-v>G' }, { motion = '<C-v>iw' }, { motion = '<C-v>ip' }, { motion = '<C-v>k' }, { motion = '<C-v>fz' }],
+]
+
+[[product]]
+name = 'the last one wins: {keys}'
+keys = 'l{keys}'
+axes = [[{ keys = 'dv<C-v>j' }, { keys = 'd<C-v>vj' }, { keys = 'd<C-v>Vl' }, { keys = 'd<C-v><C-v>j' }, { keys = '"ad<C-v>j' }, { keys = 'zy<C-v>2j' }, { keys = 'zy<C-v>$' }]]
+
+[[product]]
+name = 'then {keys}'
+keys = '{keys}'
+axes = [[{ keys = 'ld<C-v>jgv' }, { keys = 'ly<C-v>jl1<C-v>' }, { keys = 'ld<C-v>jjp' }, { keys = 'lld<C-v>2jP' }, { keys = 'd<C-v>d' }, { keys = 'd<C-v><Esc>' }]]
+
+[[product]]
+name = 'wide {keys}'
+keys = '{keys}'
+buffer = "a\tbc\tdef\n한글 텍스트 abc\n漢字かな交じり文\nabcdefghij\n"
+axes = [[{ keys = 'ld<C-v>j' }, { keys = 'jld<C-v>2j' }, { keys = '3j3ly<C-v>3k' }, { keys = '3j3lc<C-v>3kX<Esc>' }, { keys = 'jd<C-v>j' }]]

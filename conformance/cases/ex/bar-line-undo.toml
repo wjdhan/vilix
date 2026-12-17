@@ -1,0 +1,28 @@
+# An Ex line of several commands that change text is one undo step.
+
+# A range whose first line is below its second (`:help E493`): the Oracle
+# asks whether to swap the two, and the key typed next is the answer.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+"""
+cursor = [2, 3]
+
+[[case]]
+name = ':4,2d|1d<CR>yu'
+keys = ':4,2d|1d<CR>yu'
+
+[[case]]
+name = ':2,4d|1d<CR>u'
+keys = ':2,4d|1d<CR>u'
+
+[[case]]
+name = ':4,2d|1d<CR>yuu'
+keys = ':4,2d|1d<CR>yuu'
+

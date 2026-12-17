@@ -1,0 +1,60 @@
+# Visual mode on the last line and on the whole buffer: the marks `<` `>` `[` `]` `.` after a
+# delete, a change and a yank that reach the end of the buffer, in buffers of one to three lines
+# and with empty lines.
+
+[defaults]
+buffer = "one\n"
+
+[[product]]
+name = 'two lines: {keys}{then}'
+keys = '{keys}{then}'
+buffer = "one\ntwo\n"
+axes = [
+    [{ keys = 'Vd' }, { keys = 'Vjd' }, { keys = 'GVd' }, { keys = 'GVkd' }, { keys = 'GVggd' }, { keys = 'VGd' }, { keys = 'jVd' }, { keys = 'jVjd' }, { keys = 'vd' }, { keys = 'Gvd' }, { keys = 'G$vd' }, { keys = 'Gv$d' }, { keys = 'Gvkd' }, { keys = 'vGd' }, { keys = 'vG$d' }, { keys = 'v$d' }, { keys = 'vjd' }, { keys = 'jv$d' }, { keys = 'jvj$d' }, { keys = 'Gv0d' }, { keys = 'vy' }, { keys = 'Gvy' }, { keys = 'GVy' }, { keys = 'Gv$y' }, { keys = 'vGy' }, { keys = 'vjy' }, { keys = 'v$y' }, { keys = 'jvy' }, { keys = 'jvjy' }, { keys = 'jv$y' }, { keys = 'VGy' }, { keys = 'Gvggy' }, { keys = 'G$vggy' }],
+    [{ then = '' }, { then = '.' }, { then = 'gv<Esc>' }],
+]
+
+[[product]]
+name = 'three lines: {keys}{then}'
+keys = '{keys}{then}'
+buffer = "one\ntwo\nthree\n"
+axes = [
+    [{ keys = 'Vd' }, { keys = 'Vjd' }, { keys = 'GVd' }, { keys = 'GVkd' }, { keys = 'GVggd' }, { keys = 'VGd' }, { keys = 'jVd' }, { keys = 'jVjd' }, { keys = 'vd' }, { keys = 'Gvd' }, { keys = 'G$vd' }, { keys = 'Gv$d' }, { keys = 'Gvkd' }, { keys = 'vGd' }, { keys = 'vG$d' }, { keys = 'v$d' }, { keys = 'vjd' }, { keys = 'jv$d' }, { keys = 'jvj$d' }, { keys = 'Gv0d' }, { keys = 'vy' }, { keys = 'Gvy' }, { keys = 'GVy' }, { keys = 'Gv$y' }, { keys = 'vGy' }, { keys = 'vjy' }, { keys = 'v$y' }, { keys = 'jvy' }, { keys = 'jvjy' }, { keys = 'jv$y' }, { keys = 'VGy' }, { keys = 'Gvggy' }, { keys = 'G$vggy' }],
+    [{ then = '' }, { then = '.' }, { then = 'gv<Esc>' }],
+]
+
+[[product]]
+name = 'one line: {keys}{then}'
+keys = '{keys}{then}'
+buffer = "one\n"
+axes = [
+    [{ keys = 'Vd' }, { keys = 'Vjd' }, { keys = 'GVd' }, { keys = 'GVkd' }, { keys = 'GVggd' }, { keys = 'VGd' }, { keys = 'jVd' }, { keys = 'jVjd' }, { keys = 'vd' }, { keys = 'Gvd' }, { keys = 'G$vd' }, { keys = 'Gv$d' }, { keys = 'Gvkd' }, { keys = 'vGd' }, { keys = 'vG$d' }, { keys = 'v$d' }, { keys = 'vjd' }, { keys = 'jv$d' }, { keys = 'jvj$d' }, { keys = 'Gv0d' }, { keys = 'vy' }, { keys = 'Gvy' }, { keys = 'GVy' }, { keys = 'Gv$y' }, { keys = 'vGy' }, { keys = 'vjy' }, { keys = 'v$y' }, { keys = 'jvy' }, { keys = 'jvjy' }, { keys = 'jv$y' }, { keys = 'VGy' }, { keys = 'Gvggy' }, { keys = 'G$vggy' }],
+    [{ then = '' }, { then = '.' }, { then = 'gv<Esc>' }],
+]
+
+[[product]]
+name = 'an empty last line: {keys}{then}'
+keys = '{keys}{then}'
+buffer = "one\n\n"
+axes = [
+    [{ keys = 'Vd' }, { keys = 'Vjd' }, { keys = 'GVd' }, { keys = 'GVkd' }, { keys = 'GVggd' }, { keys = 'VGd' }, { keys = 'jVd' }, { keys = 'jVjd' }, { keys = 'vd' }, { keys = 'Gvd' }, { keys = 'G$vd' }, { keys = 'Gv$d' }, { keys = 'Gvkd' }, { keys = 'vGd' }, { keys = 'vG$d' }, { keys = 'v$d' }, { keys = 'vjd' }, { keys = 'jv$d' }, { keys = 'jvj$d' }, { keys = 'Gv0d' }, { keys = 'vy' }, { keys = 'Gvy' }, { keys = 'GVy' }, { keys = 'Gv$y' }, { keys = 'vGy' }, { keys = 'vjy' }, { keys = 'v$y' }, { keys = 'jvy' }, { keys = 'jvjy' }, { keys = 'jv$y' }, { keys = 'VGy' }, { keys = 'Gvggy' }, { keys = 'G$vggy' }],
+    [{ then = '' }, { then = '.' }, { then = 'gv<Esc>' }],
+]
+
+[[product]]
+name = 'an empty line between: {keys}{then}'
+keys = '{keys}{then}'
+buffer = "one\n\ntwo\n"
+axes = [
+    [{ keys = 'Vd' }, { keys = 'Vjd' }, { keys = 'GVd' }, { keys = 'GVkd' }, { keys = 'GVggd' }, { keys = 'VGd' }, { keys = 'jVd' }, { keys = 'jVjd' }, { keys = 'vd' }, { keys = 'Gvd' }, { keys = 'G$vd' }, { keys = 'Gv$d' }, { keys = 'Gvkd' }, { keys = 'vGd' }, { keys = 'vG$d' }, { keys = 'v$d' }, { keys = 'vjd' }, { keys = 'jv$d' }, { keys = 'jvj$d' }, { keys = 'Gv0d' }, { keys = 'vy' }, { keys = 'Gvy' }, { keys = 'GVy' }, { keys = 'Gv$y' }, { keys = 'vGy' }, { keys = 'vjy' }, { keys = 'v$y' }, { keys = 'jvy' }, { keys = 'jvjy' }, { keys = 'jv$y' }, { keys = 'VGy' }, { keys = 'Gvggy' }, { keys = 'G$vggy' }],
+    [{ then = '' }, { then = '.' }, { then = 'gv<Esc>' }],
+]
+
+[[product]]
+name = 'only empty lines: {keys}{then}'
+keys = '{keys}{then}'
+buffer = "\n\n"
+axes = [
+    [{ keys = 'Vd' }, { keys = 'Vjd' }, { keys = 'GVd' }, { keys = 'GVkd' }, { keys = 'GVggd' }, { keys = 'VGd' }, { keys = 'jVd' }, { keys = 'jVjd' }, { keys = 'vd' }, { keys = 'Gvd' }, { keys = 'G$vd' }, { keys = 'Gv$d' }, { keys = 'Gvkd' }, { keys = 'vGd' }, { keys = 'vG$d' }, { keys = 'v$d' }, { keys = 'vjd' }, { keys = 'jv$d' }, { keys = 'jvj$d' }, { keys = 'Gv0d' }, { keys = 'vy' }, { keys = 'Gvy' }, { keys = 'GVy' }, { keys = 'Gv$y' }, { keys = 'vGy' }, { keys = 'vjy' }, { keys = 'v$y' }, { keys = 'jvy' }, { keys = 'jvjy' }, { keys = 'jv$y' }, { keys = 'VGy' }, { keys = 'Gvggy' }, { keys = 'G$vggy' }],
+    [{ then = '' }, { then = '.' }, { then = 'gv<Esc>' }],
+]

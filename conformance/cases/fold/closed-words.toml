@@ -1,0 +1,174 @@
+# The Motions over words take the lines of a closed fold as one line, and
+# the commands that start Insert mode open the fold of the cursor.
+# Each case makes closed folds of the lines 3 to 5 and 8 to 9 first.
+
+[defaults]
+buffer = """
+l1 a
+l2 a
+l3 a
+l4 a
+l5 a
+l6 a
+l7 a
+l8 a
+l9 a
+l10 a
+l11 a
+l12 a
+"""
+
+[[case]]
+name = '4Gw'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gw'
+
+[[case]]
+name = '4Gb'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gb'
+
+[[case]]
+name = '4Ge'
+keys = ':3,5fold<CR>:8,9fold<CR>4Ge'
+
+[[case]]
+name = '4GW'
+keys = ':3,5fold<CR>:8,9fold<CR>4GW'
+
+[[case]]
+name = '4GB'
+keys = ':3,5fold<CR>:8,9fold<CR>4GB'
+
+[[case]]
+name = '4GE'
+keys = ':3,5fold<CR>:8,9fold<CR>4GE'
+
+[[case]]
+name = '4Gge'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gge'
+
+[[case]]
+name = '2Gw'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gw'
+
+[[case]]
+name = '2Gww'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gww'
+
+[[case]]
+name = '2G3w'
+keys = ':3,5fold<CR>:8,9fold<CR>2G3w'
+
+[[case]]
+name = '6Gb'
+keys = ':3,5fold<CR>:8,9fold<CR>6Gb'
+
+[[case]]
+name = '6Gbb'
+keys = ':3,5fold<CR>:8,9fold<CR>6Gbb'
+
+[[case]]
+name = '2Ge'
+keys = ':3,5fold<CR>:8,9fold<CR>2Ge'
+
+[[case]]
+name = '2G2e'
+keys = ':3,5fold<CR>:8,9fold<CR>2G2e'
+
+[[case]]
+name = '2G3e'
+keys = ':3,5fold<CR>:8,9fold<CR>2G3e'
+
+[[case]]
+name = '4Gdw'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gdw'
+
+[[case]]
+name = '4Gde'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gde'
+
+[[case]]
+name = '2Gdw'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gdw'
+
+[[case]]
+name = '2G2dw'
+keys = ':3,5fold<CR>:8,9fold<CR>2G2dw'
+
+[[case]]
+name = '2Gde'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gde'
+
+[[case]]
+name = '4Gdb'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gdb'
+
+[[case]]
+name = '4Gyb'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gyb'
+
+[[case]]
+name = '6Gdb'
+keys = ':3,5fold<CR>:8,9fold<CR>6Gdb'
+
+[[case]]
+name = '4Gl'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gl'
+
+[[case]]
+name = '4Gh'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gh'
+
+[[case]]
+name = '4G$'
+keys = ':3,5fold<CR>:8,9fold<CR>4G$'
+
+[[case]]
+name = '4G0'
+keys = ':3,5fold<CR>:8,9fold<CR>4G0'
+
+[[case]]
+name = '4Gfa'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gfa'
+
+[[case]]
+name = '4Gix<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gix<Esc>'
+
+[[case]]
+name = '4Gax<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gax<Esc>'
+
+[[case]]
+name = '4GAx<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4GAx<Esc>'
+
+[[case]]
+name = '4GIx<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4GIx<Esc>'
+
+[[case]]
+name = '4Gi'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gi'
+
+[[case]]
+name = '4GR'
+keys = ':3,5fold<CR>:8,9fold<CR>4GR'
+
+[[case]]
+name = '4Ggix<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4Ggix<Esc>'
+
+[[case]]
+name = '4Gw with nofoldenable'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gw'
+options = { foldenable = false }
+
+[[case]]
+name = '4Gw with foldminlines=2'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gw'
+options = { foldminlines = 2 }
+
+[[case]]
+name = '4Gw with foldminlines=3'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gw'
+options = { foldminlines = 3 }

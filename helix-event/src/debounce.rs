@@ -65,6 +65,44 @@ pub fn send_blocking<T>(tx: &Sender<T>, data: T) {
     // never be full anyway so first try sending without blocking
     if let Err(TrySendError::Full(data)) = tx.try_send(data) {
         // set a timeout so that we just drop a message instead of freezing the editor in the worst case
-        let _ = block_on(tx.send_timeout(data, Duration::from_millis(10)));
+        //
+        // The caller is not suspended while this waits, so the wait must not
+        // depend on the cooperative budget of the task that calls: once that
+        // is used up, the send and its timeout would stay pending however
+        // often they are polled, and this would poll them forever.
+        let send = tx.send_timeout(data, Duration::from_millis(10));
+        let _ = block_on(tokio::task::unconstrained(send));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::task::Poll;
+
+    use tokio::sync::mpsc;
+
+    use super::send_blocking;
+
+    /// A task that has used up Tokio's cooperative budget gets `Pending` from
+    /// every Tokio resource until it yields. `send_blocking` does not yield:
+    /// on a full channel it must still give up after its timeout instead of
+    /// polling the send forever.
+    #[tokio::test(flavor = "multi_thread", worker_threads = 1)]
+    async fn send_blocking_returns_on_a_full_channel_when_the_task_has_no_budget_left() {
+        let (full, _kept) = mpsc::channel(1);
+        full.try_send(0).unwrap();
+
+        // more ready messages than a task may take before it has to yield
+        let (tx, mut ready) = mpsc::unbounded_channel();
+        for message in 0..1024 {
+            tx.send(message).unwrap();
+        }
+        std::future::poll_fn(|cx| {
+            while let Poll::Ready(Some(_)) = ready.poll_recv(cx) {}
+            assert!(!ready.is_empty(), "the budget is not used up");
+            send_blocking(&full, 1);
+            Poll::Ready(())
+        })
+        .await;
     }
 }

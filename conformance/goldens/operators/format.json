@@ -1,0 +1,28 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"gqq","input":"8ba6c61bc2abe1bd","text":"one two\nthree\nfour five six\nseven\n","cursor":[2,0],"marks":{".":[1,7],"[":[1,0],"]":[2,0]}},
+    {"name":"2gqq","input":"f372f7b530fc1d7d","text":"one two\nthree\nfour five\nsix\nseven\n","cursor":[4,0],"marks":{".":[3,9],"[":[1,0],"]":[4,0]}},
+    {"name":"gqgq","input":"2ef75bfe98807628","text":"one two\nthree\nfour five six\nseven\n","cursor":[2,0],"marks":{".":[1,7],"[":[1,0],"]":[2,0]}},
+    {"name":"gqw","input":"9fc0733cd9da211f","text":"one two\nthree\nfour five six\nseven\n","cursor":[2,0],"marks":{".":[1,7],"[":[1,0],"]":[2,0]}},
+    {"name":"gww","input":"ab1e595dce59101d","text":"one two\nthree\nfour five six\nseven\n","cursor":[1,0],"marks":{".":[1,7],"[":[1,0],"]":[2,0]}},
+    {"name":"2gww","input":"31df975bb9c84fdd","text":"one two\nthree\nfour five six\nseven\n","cursor":[1,0],"marks":{".":[1,7],"[":[1,0],"]":[2,0]}},
+    {"name":"gw retains the cursor column","input":"caa4f0936306fe43","text":"one two\nthree\nfour five six\nseven\n","cursor":[1,6],"marks":{".":[1,7],"[":[1,6],"]":[2,0]}},
+    {"name":"gqq at boundary","input":"ebc247f8bfc57876","text":"\n","cursor":[1,0],"marks":{"[":[1,0],"]":[1,0]}},
+    {"name":"gww at boundary","input":"76acb0cd2da983ea","text":"\n","cursor":[1,0],"marks":{"[":[1,0],"]":[1,0]}},
+    {"name":"format default width of 79","input":"a8882560bbaf1d9c","text":"word word word word word word word word word word word word word word word word\nend\n","cursor":[2,0],"marks":{".":[1,79],"[":[1,0],"]":[2,0]}},
+    {"name":"explicit wrap is not insert auto-wrap","input":"51e3d8ee1345f641","text":"alpha beta\ngamma\n","cursor":[2,0],"marks":{".":[1,10],"[":[1,0],"]":[2,0]}},
+    {"name":"no autoindent for continuation","input":"cf4750535bd2fa36","text":"   alpha\nbeta\ngamma\n","cursor":[3,0],"marks":{".":[2,4],"[":[1,0],"]":[3,0]}},
+    {"name":"retain one-letter word with the following word","input":"684974a4a0b2955c","text":"one\na longer\nword\n","cursor":[3,0],"marks":{".":[2,8],"[":[1,0],"]":[3,0]}},
+    {"name":"second line supplies hanging indent","input":"f9cd7c51a191843c","text":"one two\n    three\n    four\n    five\n","cursor":[4,4],"marks":{".":[3,8],"[":[1,0],"]":[4,4]}},
+    {"name":"numbered paragraphs","input":"96dcd4bffae02dbb","text":"1. one two\n   three\n   more\n2. two three\n   four\n","cursor":[5,3],"marks":{".":[5,0],"[":[1,0],"]":[5,3]}},
+    {"name":"explicit format keeps comment leader","input":"49b250e317a50edd","text":"// one two\n// three\n// four\n","cursor":[3,0],"marks":{".":[2,8],"[":[1,0],"]":[3,0]}},
+    {"name":"ordinary text when q is absent","input":"92d67d51616fb880","text":"// one\ntwo three\n","cursor":[1,0],"marks":{".":[1,6],"[":[1,0],"]":[2,0]}},
+    {"name":"gww inside word moved to new line","input":"77eef0041c030ca7","text":"one two\nthree\n","cursor":[2,2],"marks":{".":[1,7],"[":[1,10],"]":[2,0]}},
+    {"name":"numbered lines with hanging indent","input":"00ca554cfff30339","text":"1. word\n2. word\n","cursor":[2,0],"marks":{"[":[1,0],"]":[2,0]}},
+    {"name":"keep first-line-only bullet in first line","input":"457c37094e05e539","text":"- words\n  to wrap\n  here\n","cursor":[3,2],"marks":{".":[2,9],"[":[1,0],"]":[3,2]}},
+    {"name":"block comment start wraps with middle leader","input":"cd74de003dd443cd","text":"/* words\n * to\n * wrap\n * here\n","cursor":[4,1],"marks":{".":[3,7],"[":[1,0],"]":[4,1]}},
+    {"name":"format consecutive lines of a block comment","input":"46e941c258d556e8","text":"/* one two\n * three\n */\n","cursor":[3,1],"marks":{".":[1,10],"[":[1,0],"]":[3,1]}},
+    {"name":"a change of leader starts a paragraph","input":"18eb5f68f529bdc4","text":"# one two\n// three four\n","cursor":[2,0],"marks":{"[":[1,0],"]":[2,0]}}
+  ]
+}

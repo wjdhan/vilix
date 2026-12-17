@@ -1,0 +1,472 @@
+# Replace mode: `R`, the keys typed in it, and `<Insert>`.
+
+[defaults]
+buffer = """
+one two three
+four
+	tab	bed
+"""
+
+[[case]]
+name = 'R overwrites'
+keys = 'Rab<Esc>'
+
+[[case]]
+name = 'R stays in Replace mode'
+keys = 'Rab'
+
+[[case]]
+name = 'R and nothing typed'
+cursor = [1, 4]
+keys = 'R<Esc>'
+
+[[case]]
+name = 'R extends the line at its end'
+cursor = [2, 2]
+keys = 'Rabcdef<Esc>'
+
+[[case]]
+name = 'R on the last character'
+cursor = [2, 3]
+keys = 'Rab<Esc>'
+
+[[case]]
+name = 'R on an empty line'
+buffer = "\nnext\n"
+keys = 'Rab<Esc>'
+
+[[case]]
+name = 'R with a count'
+keys = '3Rab<Esc>'
+
+[[case]]
+name = 'R with a count at the end of a line'
+cursor = [2, 2]
+keys = '3Rab<Esc>'
+
+[[case]]
+name = 'R with a count and a line break'
+keys = '2Ra<CR>b<Esc>'
+
+[[case]]
+name = 'BS restores the replaced text'
+keys = 'Rabc<BS><BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'BS restores all and goes on to the left'
+cursor = [1, 4]
+keys = 'Rab<BS><BS><BS><BS>x<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'BS takes what was typed after the end of the line'
+cursor = [2, 2]
+keys = 'Rabcd<BS><BS><BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'BS at the start of a line goes to the line above'
+cursor = [2, 0]
+keys = 'R<BS>x<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'BS without start in backspace'
+cursor = [1, 4]
+keys = 'Rab<BS><BS><BS>x<Esc>'
+options = { backspace = 'indent,eol' }
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'BS without eol in backspace'
+cursor = [2, 0]
+keys = 'R<BS>x<Esc>'
+options = { backspace = 'indent,start' }
+
+[[case]]
+name = 'CTRL-H restores'
+keys = 'Rabc<C-h><Esc>'
+
+[[case]]
+name = 'CR breaks the line and replaces nothing'
+cursor = [1, 4]
+keys = 'Ra<CR>b<Esc>'
+
+[[case]]
+name = 'BS joins the line CR broke'
+cursor = [1, 4]
+keys = 'Ra<CR>b<BS><BS><BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'BS over the line break and on'
+cursor = [1, 4]
+keys = 'Ra<CR>b<BS><BS><BS><BS><BS>x<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CTRL-W restores a word'
+cursor = [1, 4]
+keys = 'Rab cd<C-w><Esc>'
+
+[[case]]
+name = 'CTRL-W restores two words'
+cursor = [1, 4]
+keys = 'Rab cd<C-w><C-w><Esc>'
+
+[[case]]
+name = 'CTRL-U restores all'
+cursor = [1, 4]
+keys = 'Rab cd<C-u><Esc>'
+
+[[case]]
+name = 'CTRL-U after the end of the line'
+cursor = [2, 2]
+keys = 'Rab cd ef<C-u><Esc>'
+
+[[case]]
+name = 'Del deletes the character under the cursor'
+cursor = [1, 4]
+keys = 'Ra<Del>b<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'BS after Del'
+cursor = [1, 4]
+keys = 'Ra<Del>b<BS><BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'Tab replaces one character'
+cursor = [1, 1]
+keys = 'R<Tab>x<Esc>'
+
+[[case]]
+name = 'Tab with expandtab replaces one character with blanks'
+cursor = [1, 1]
+keys = 'R<Tab>x<Esc>'
+options = { expandtab = true }
+
+[[case]]
+name = 'BS over the blanks of a Tab'
+cursor = [1, 1]
+keys = 'R<Tab><BS><BS><Esc>'
+options = { expandtab = true }
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'BS over all the blanks of a Tab'
+cursor = [1, 1]
+keys = 'R<Tab><BS><BS><BS><BS><BS><BS><BS><Esc>'
+options = { expandtab = true }
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'Tab with softtabstop'
+cursor = [1, 1]
+keys = 'R<Tab>x<Esc>'
+options = { softtabstop = 4 }
+
+[[case]]
+name = 'BS with softtabstop'
+cursor = [1, 1]
+keys = 'R<Tab><Tab><BS>x<Esc>'
+options = { softtabstop = 4 }
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'a character replaces a tab'
+cursor = [3, 0]
+keys = 'Rab<Esc>'
+
+[[case]]
+name = 'a wide character replaces one character'
+keys = 'R한글<Esc>'
+
+[[case]]
+name = 'a character replaces a wide character'
+buffer = "한글 text\n"
+keys = 'Rab<BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'a character replaces the combining characters too'
+buffer = "e\u0301a\u0308z\n"
+keys = 'Rx<Esc>'
+
+[[case]]
+name = 'BS restores the combining characters'
+buffer = "e\u0301a\u0308z\n"
+keys = 'Rxy<BS><BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'the dot command repeats R'
+keys = 'Rab<Esc>w.'
+
+[[case]]
+name = 'the dot command repeats R with a count'
+keys = 'Rab<Esc>w2.'
+
+[[case]]
+name = 'the dot command repeats R with BS'
+keys = 'Rabc<BS><Esc>w.'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'the dot command at the end of a line'
+keys = 'Rabc<Esc>j$.'
+
+[[case]]
+name = 'undo takes back all that was replaced'
+keys = 'Rab<CR>cd<Esc>u'
+
+[[case]]
+name = 'redo'
+keys = 'Rab<Esc>u<C-r>'
+
+[[case]]
+name = 'Left starts anew: BS restores nothing'
+cursor = [1, 4]
+keys = 'Rabc<Left><BS><BS>x<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'Left then typing replaces'
+cursor = [1, 4]
+keys = 'Rabc<Left><Left>xy<Esc>'
+
+[[case]]
+name = 'Right at the end of the line'
+cursor = [2, 3]
+keys = 'Ra<Right>b<Esc>'
+
+[[case]]
+name = 'Down goes on replacing'
+keys = 'Rab<Down>cd<Esc>'
+
+[[case]]
+name = 'Home and End'
+cursor = [1, 4]
+keys = 'Ra<End>b<Home>c<Esc>'
+
+[[case]]
+name = 'the dot command after a cursor key'
+cursor = [1, 4]
+keys = 'Rab<Left>c<Esc>0.'
+
+[[case]]
+name = 'Insert toggles to Insert mode'
+keys = 'Ra<Insert>b<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'Insert toggles to Insert mode: the mode'
+keys = 'Ra<Insert>'
+
+[[case]]
+name = 'Insert toggles back'
+keys = 'Ra<Insert>b<Insert>c<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'Insert toggles back: the mode'
+keys = 'Ra<Insert>b<Insert>'
+
+[[case]]
+name = 'Insert in Insert mode starts Replace mode'
+keys = 'ia<Insert>b<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'Insert in Insert mode: the mode'
+keys = 'ia<Insert>'
+
+[[case]]
+name = 'BS after Insert toggled'
+keys = 'Rab<Insert>cd<Insert>ef<BS><BS><BS><BS><BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'BS in Replace mode over what Insert mode typed'
+keys = 'iab<Insert>cd<BS><BS><BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'the dot command after Insert toggled'
+keys = 'Rab<Insert>cd<Esc>j0.'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'the dot command after Insert in Insert mode'
+keys = 'iab<Insert>cd<Esc>j0.'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'a count after Insert toggled'
+keys = '2Ra<Insert>b<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'a count after Insert in Insert mode'
+keys = '2ia<Insert>b<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CTRL-O runs one command'
+keys = 'Rab<C-o>wcd<Esc>'
+
+[[case]]
+name = 'CTRL-O: back in Replace mode'
+keys = 'Rab<C-o>w'
+
+[[case]]
+name = 'CTRL-O at the end of the line'
+cursor = [2, 3]
+keys = 'Rab<C-o>0cd<Esc>'
+
+[[case]]
+name = 'CTRL-C leaves without the repeats'
+keys = '3Rab<C-c>'
+
+[[case]]
+name = 'CTRL-R types a register'
+keys = 'yiwwR<C-r>0<Esc>'
+
+[[case]]
+name = 'BS after CTRL-R'
+keys = 'yiwwR<C-r>0<BS><BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CTRL-R CTRL-O puts a register'
+keys = 'yiwwR<C-r><C-o>0x<Esc>'
+
+[[case]]
+name = 'CTRL-A types the last insert'
+keys = 'ixy<Esc>wRa<C-a><Esc>'
+
+[[case]]
+name = 'CTRL-A after R'
+keys = 'Rxy<Esc>wia<C-a><Esc>'
+
+[[case]]
+name = 'CTRL-E copies from below'
+keys = 'R<C-e><C-e>x<Esc>'
+
+[[case]]
+name = 'CTRL-Y copies from above'
+cursor = [2, 0]
+keys = 'R<C-y><C-y><BS>x<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CTRL-T shifts'
+cursor = [1, 4]
+keys = 'Ra<C-t>b<Esc>'
+
+[[case]]
+name = 'CTRL-D shifts back'
+buffer = "\t\tone two\n"
+cursor = [1, 4]
+keys = 'Ra<C-d>b<Esc>'
+
+[[case]]
+name = 'BS after CTRL-T'
+cursor = [1, 4]
+keys = 'Ra<C-t>b<BS><BS><BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CTRL-V types literally'
+keys = 'R<C-v><Tab><C-v>065<Esc>'
+
+[[case]]
+name = 'BS after CTRL-V'
+keys = 'R<C-v><Tab><C-v>065<BS><BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'CTRL-K types a digraph'
+keys = 'R<C-k>a:<C-k>Eu<Esc>'
+
+[[case]]
+name = 'BS after CTRL-K'
+keys = 'R<C-k>a:<C-k>Eu<BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'the dot command repeats a digraph'
+keys = 'R<C-k>a:<Esc>w.'
+
+[[case]]
+name = 'textwidth breaks the line'
+keys = 'A x<Esc>0Raaaa bbbb cccc dddd<Esc>'
+options = { textwidth = 10 }
+
+[[case]]
+name = 'autoindent on CR'
+buffer = "    one two three\n"
+cursor = [1, 8]
+keys = 'R<CR>x<Esc>'
+options = { autoindent = true }
+
+[[case]]
+name = 'BS over autoindent'
+buffer = "    one two three\n"
+cursor = [1, 8]
+keys = 'R<CR>x<BS><BS><BS><Esc>'
+options = { autoindent = true }
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'registers: the register . holds what was typed'
+keys = 'Rab<BS>c<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'R in the last line'
+cursor = [3, 7]
+keys = 'Rxyz<CR>w<Esc>'
+
+[[case]]
+name = 'R where modifiable is off'
+keys = 'Rab<Esc>'
+options = { modifiable = false }
+
+[[case]]
+name = 'gi after R'
+keys = 'Rab<Esc>jgix<Esc>'

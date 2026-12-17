@@ -1,48 +1,28 @@
-## Selecting and manipulating text with textobjects
+# Text objects
 
-In Helix, textobjects are a way to select, manipulate and operate on a piece of
-text in a structured way. They allow you to refer to blocks of text based on
-their structure or purpose, such as a word, sentence, paragraph, or even a
-function or block of code.
+After an Operator, a Text object describes the text to act on. For instance, `diw` deletes the inner word; `ci"` changes the text inside double quotes. In Visual mode, type the object to select its extent.
 
-![Textobject demo](https://user-images.githubusercontent.com/23398472/124231131-81a4bb00-db2d-11eb-9d10-8e577ca7b177.gif)
-![Textobject tree-sitter demo](https://user-images.githubusercontent.com/23398472/132537398-2a2e0a54-582b-44ab-a77f-eb818942203d.gif)
+With a matching tree-sitter grammar and textobject query, these objects follow the syntax tree. `a` takes the whole object, `i` its inside. For example, `daf` deletes the enclosing function and `ciC` rewrites a comment.
 
-- `ma` - Select around the object (`va` in Vim, `<alt-a>` in Kakoune)
-- `mi` - Select inside the object (`vi` in Vim, `<alt-i>` in Kakoune)
+| Keys | Object | Inside is |
+| --- | --- | --- |
+| `af`, `if` | Function | its body |
+| `ac`, `ic` | Class or type definition | its body |
+| `aa`, `ia` | Argument or parameter | the argument without its comma |
+| `aC`, `iC` | Comment | one comment; `aC` takes the comments that follow one another |
+| `aT`, `iT` | Test | the body of the test function |
+| `ae`, `ie` | Entry of a data structure: a member of an object, an element of an array | its key or its value |
+| `ax`, `ix` | (X)HTML element | what is between its tags |
 
-| Key after `mi` or `ma` | Textobject selected      |
-| ---                    | ---                      |
-| `w`                    | Word                     |
-| `W`                    | WORD                     |
-| `p`                    | Paragraph                |
-| `(`, `[`, `'`, etc.    | Specified surround pairs |
-| `m`                    | The closest surround pair    |
-| `f`                    | Function                 |
-| `t`                    | Type (or Class)          |
-| `a`                    | Argument/parameter       |
-| `c`                    | Comment                  |
-| `T`                    | Test                     |
-| `g`                    | Change                   |
-| `x`                    | (X)HTML element          |
+Which of these a language has depends on its query: Rust has an `ae` for an element of an array and no `ie`. Where the object is not around the cursor, or the buffer has no grammar, the Operator is given up and nothing changes. A count takes the object that many out (`d2af` deletes the function around the function), and in Visual mode typing the object again does the same.
 
-> 💡 `f`, `t`, etc. need a tree-sitter grammar active for the current
-document and a special tree-sitter query file to work properly. [Only
-some grammars](./lang-support.md) currently have the query file implemented.
-Contributions are welcome!
+Two more objects need no query:
 
-## Navigating using tree-sitter textobjects
+| Keys | Object |
+| --- | --- |
+| `am`, `im` | The nearest pair of brackets around the cursor, with or without the brackets. With a grammar the pairs are those of the syntax tree: the quotes of a string are a pair, and a bracket inside a string is none. A count takes the pair that many out. |
+| `ag`, `ig` | The lines of the change against the last commit that the cursor is in. Both keys take the same lines. Lines that were removed are no text to take. |
 
-Navigating between functions, classes, parameters, and other elements is
-possible using tree-sitter and textobject queries. For
-example to move to the next function use `]f`, to move to previous
-type use `[t`, and so on.
+`c` is the class and `t` stays Vim's tag object, so the comment is on `C`; Helix has the type on `t` and the comment on `c`. After `d`, an object that leaves nothing but blanks on its first and last line takes those lines with it, as any motion does in Vim; select it first (`vafd`) to delete exactly the object.
 
-![Tree-sitter-nav-demo](https://user-images.githubusercontent.com/23398472/152332550-7dfff043-36a2-4aec-b8f2-77c13eb56d6f.gif)
-
-For the full reference see the [unimpaired](./keymap.md#unimpaired) section of the key bind
-documentation.
-
-> 💡 This feature relies on tree-sitter textobjects
-> and requires the corresponding query file to work properly.
-
+See the [keymap](./keymap.md#operator-pending-mode) for the Oracle's objects, and [syntax-aware motions](./syntax-aware-motions.md) for going to the next or previous object.

@@ -1,0 +1,114 @@
+# `{count}zF` (`:help zF`): a closed fold of `count` lines, as `zfzf`
+# makes it. A fold of one line is not drawn closed while `foldminlines` is
+# 1, so cases that make one set it to 0 afterwards.
+
+[defaults]
+buffer = """
+one
+  two words here
+three
+
+  five
+six
+seven seven
+eight
+nine
+ten
+"""
+
+[[product]]
+name = 'plain: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'zF:set fml=0<CR>' },
+  { keys = '1zF:set fml=0<CR>' },
+  { keys = '2zF' },
+  { keys = '3zF' },
+  { keys = '10zF' },
+  { keys = '11zF' },
+  { keys = '99zF' },
+  { keys = '"a2zF' },
+  { keys = '2zF7G3zF' },
+  { keys = '2zF7G3zFggzd' },
+  { keys = '2zFu' },
+  { keys = 'x2zF7G.' },
+]]
+
+[[product]]
+name = 'from the middle: {keys}'
+keys = '{keys}'
+cursor = [5, 3]
+axes = [[
+  { keys = 'zF:set fml=0<CR>' },
+  { keys = '2zF' },
+  { keys = '4zF' },
+  { keys = '6zF' },
+  { keys = '7zF' },
+]]
+
+[[product]]
+name = 'before the indent: {keys}'
+keys = '{keys}'
+cursor = [5, 0]
+axes = [[{ keys = 'zF:set fml=0<CR>' }, { keys = '2zF' }]]
+
+[[product]]
+name = 'at the end of a line: {keys}'
+keys = '{keys}'
+cursor = [2, 15]
+axes = [[{ keys = 'zF:set fml=0<CR>' }, { keys = '2zF' }, { keys = '3zF' }]]
+
+[[product]]
+name = 'in the last line: {keys}'
+keys = '{keys}'
+cursor = [10, 2]
+axes = [[
+  { keys = 'zF:set fml=0<CR>' },
+  { keys = '1zF:set fml=0<CR>' },
+  { keys = '2zF:set fml=0<CR>' },
+  { keys = '5zF:set fml=0<CR>' },
+]]
+
+[[product]]
+name = 'in an empty line: {keys}'
+keys = '{keys}'
+cursor = [4, 0]
+axes = [[{ keys = 'zF:set fml=0<CR>' }, { keys = '2zF' }]]
+
+[[product]]
+name = 'in an empty buffer: {keys}'
+keys = '{keys}:set fml=0<CR>'
+buffer = ""
+axes = [[{ keys = 'zF' }, { keys = '2zF' }]]
+
+# The lines of a closed fold are taken whole, and the cursor goes to the
+# first of them. What is in the new fold shows when it is deleted.
+[[product]]
+name = 'at a closed fold: {keys} then {then}'
+keys = ':3,5fold<CR>{keys}{then}'
+axes = [
+  [
+    { keys = '4GzF' },
+    { keys = '3GzF' },
+    { keys = '5GzF' },
+    { keys = '2G2zF' },
+    { keys = '2G3zF' },
+    { keys = '4G2zF' },
+    { keys = '5G2zF' },
+    { keys = '4G9zF' },
+    { keys = '9zF' },
+    { keys = '6G2zF' },
+  ],
+  [{ then = '' }, { then = 'zd' }, { then = 'zdzd' }, { then = 'zD' }],
+]
+
+[[product]]
+name = 'nofoldenable: {keys}'
+keys = '{keys}'
+options = { foldenable = false }
+axes = [[
+  { keys = '2zF' },
+  { keys = ':3,5fold<CR>2zF' },
+  { keys = ':3,5fold<CR>4G2zF' },
+  { keys = ':3,5fold<CR>G2zF' },
+]]

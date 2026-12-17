@@ -1,0 +1,10 @@
+# A literal CR before an LF is a character: move to it, edit it and undo.
+[defaults]
+buffer = "ab\nnext\n"
+
+[[product]]
+name = 'literal CR: {motion}'
+keys = 'A<C-v><CR><Esc>{motion}'
+axes = [
+  [{ motion = 'h' }, { motion = 'hl' }, { motion = '0$' }, { motion = 'jk' }, { motion = 'g$' }, { motion = '0d$' }, { motion = '0w' }, { motion = 'x' }, { motion = 'xu' }, { motion = 'xu<C-r>' }, { motion = 'a!<Esc>u' }],
+]

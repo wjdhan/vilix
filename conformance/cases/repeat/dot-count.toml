@@ -1,0 +1,161 @@
+# The count of `.` takes the place of the count of the Change; the register
+# of the Change is used again, and the numbered registers are gone through.
+
+[defaults]
+buffer = """
+one two three four five six seven eight nine ten
+second line with some words in it
+third line
+fourth line
+fifth line
+sixth line
+seventh line
+eighth line
+ninth line
+last line
+"""
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+cursor = [1, 4]
+axes = [
+  [
+    { keys = '3x' }, { keys = 'd2w' }, { keys = '2dw' }, { keys = '2d2w' }, { keys = '2dd' }, { keys = 'd2j' },
+    { keys = '3ix<Esc>' }, { keys = '2ox<Esc>' }, { keys = '3rx' }, { keys = '2J' }, { keys = '3~' },
+    { keys = '2cwx<Esc>' }, { keys = 'c2wx<Esc>' }, { keys = '3>>' }, { keys = '2>j' }, { keys = '3sx<Esc>' },
+    { keys = '2Rab<Esc>' }, { keys = '3<C-a>' }, { keys = '"a2dw' }, { keys = '2"adw' }, { keys = '2"a3x' },
+  ],
+  [{ then = '.' }, { then = '1.' }, { then = '2.' }, { then = '5.' }, { then = '2..' }, { then = '3.j.' }, { then = '99.' }],
+]
+
+# The count of the Motion is gone once `.` was given one
+[[case]]
+name = 'a count on . takes the place of both counts'
+keys = '2d3w2.'
+
+[[case]]
+name = 'a count on . after a count on the Text object'
+keys = 'd2aw3.'
+
+[[case]]
+name = 'a count on . after d with a count and a search'
+keys = 'd2/e<CR>3.'
+
+[[case]]
+name = 'a count on . after dd then . without'
+keys = 'dd3..'
+
+[[case]]
+name = 'a count with a zero in it'
+keys = 'x10.'
+
+[[case]]
+name = 'a count on . then u then .'
+keys = 'x3.u.'
+
+[[case]]
+name = 'a count on . after o is the number of lines'
+keys = 'ofoo<Esc>3.'
+
+[[case]]
+name = 'a count on . after A'
+keys = 'A;<Esc>j3.'
+
+[[case]]
+name = 'a count on . after p'
+keys = 'yiwp3.'
+
+[[case]]
+name = 'a count on . after P of a line'
+keys = 'yyP2.'
+
+# Registers
+[[case]]
+name = 'the register of a delete is used again'
+keys = '"adwj0.'
+
+[[case]]
+name = 'the register of a delete is appended to again'
+keys = '"adw"Adw.'
+
+[[case]]
+name = 'the register of a put is used again'
+keys = '"ayiww"byiw"ap.'
+
+[[case]]
+name = 'the register of a change is used again'
+keys = '"aciwx<Esc>ww.'
+
+[[case]]
+name = 'the black hole register is used again'
+keys = 'yiww"_dw.'
+
+[[case]]
+name = 'a delete without a register after one with'
+keys = '"adwdw.'
+
+[[case]]
+name = 'the register of x'
+keys = '"bx.."bp'
+
+[[case]]
+name = 'the register 0 of a put'
+keys = 'yiwwdw"0P.'
+
+# The numbered registers
+[[case]]
+name = '"1p then . puts register 2'
+keys = 'dddddd"1p.'
+
+[[case]]
+name = '"1p then .. puts registers 2 and 3'
+keys = 'dddddddd"1p..'
+
+[[case]]
+name = '"1P then . three times'
+keys = 'dddddddd"1P...'
+
+[[case]]
+name = '"1p then u.u. goes through the registers'
+keys = 'dddddd"1pu.u.'
+
+[[case]]
+name = '"1p then . up to register 9 and on'
+keys = 'dddddddddddddddddddd"1p.........'
+
+[[case]]
+name = '"8p then .. stops at register 9'
+keys = 'dddddddddddddddddddd"8p...'
+
+[[case]]
+name = '"2p then . puts register 3'
+keys = 'dddddddd"2p.'
+
+[[case]]
+name = '"1p with a count then .'
+keys = 'dddddd2"1p.'
+
+[[case]]
+name = '"1p then . with a count'
+keys = 'dddddd"1p2.'
+
+[[case]]
+name = '"1gp then .'
+keys = 'dddddd"1gp.'
+
+[[case]]
+name = '"1dd then . deletes into register 2'
+keys = '"1dd.'
+
+[[case]]
+name = '"1x then .'
+keys = '"1x..'
+
+[[case]]
+name = '"1p with registers that are empty'
+keys = 'dd"1p..'
+
+[[case]]
+name = 'a put over a Visual region from register 1 then .'
+keys = 'ddddddviw"1pw.'

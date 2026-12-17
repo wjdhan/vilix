@@ -1,0 +1,77 @@
+# `iw aw iW aW`, `is as` and `ip ap` selected anew in Visual mode, where the
+# first run left gaps (ticket 68): on an empty line, with a count the buffer
+# cannot satisfy, on the first line of a paragraph, and the mark `'` after a
+# sentence object. The cases end in `<Esc>` so that the marks `<` and `>`
+# show both ends of the region; a failed object leaves `>` on the stop after
+# the last character of a line.
+
+
+[[product]]
+name = '{mode}{object} in a sentence, col {col}'
+keys = '{col}|{mode}{object}<Esc>'
+buffer = "A bc.  De f!  Gh\nij k. Lm\nno.   \n\nPq.  Rs (t.)  End\n"
+axes = [
+  [{ col = '1' }, { col = '5' }, { col = '6' }, { col = '7' }, { col = '8' }, { col = '13' }, { col = '16' }],
+  [{ mode = 'v' }, { mode = 'V' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }, { object = '3is' }],
+]
+
+[[product]]
+name = 'v{object} at the end of a paragraph, col {col}'
+keys = '{col}|v{object}<Esc>'
+buffer = "A bc.  De f!  Gh\nij k. Lm\nno.   \n\nPq.  Rs (t.)  End\n"
+cursor = [3, 0]
+axes = [
+  [{ col = '1' }, { col = '3' }, { col = '4' }, { col = '6' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }, { object = '3as' }],
+]
+
+[[product]]
+name = '{mode}{object} on an empty line between two paragraphs'
+keys = '{mode}{object}<Esc>'
+buffer = "A bc.  De f!  Gh\nij k. Lm\nno.   \n\nPq.  Rs (t.)  End\n"
+cursor = [4, 0]
+axes = [
+  [{ mode = 'v' }, { mode = 'V' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }, { object = '3is' }],
+]
+
+[[product]]
+name = 'v{object} in the last sentence of the buffer, col {col}'
+keys = '{col}|v{object}<Esc>'
+buffer = "A bc.  De f!  Gh\nij k. Lm\nno.   \n\nPq.  Rs (t.)  End\n"
+cursor = [5, 0]
+axes = [
+  [{ col = '6' }, { col = '13' }, { col = '15' }, { col = '17' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }, { object = '9is' }],
+]
+
+[[product]]
+name = '{mode}{object} among several empty lines, line {line}'
+keys = '{line}G{mode}{object}<Esc>'
+buffer = "A.\n\n\n\nB.  C.\n\n"
+axes = [
+  [{ line = '2' }, { line = '3' }, { line = '4' }, { line = '6' }],
+  [{ mode = 'v' }, { mode = 'V' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }],
+]
+
+[[product]]
+name = 'v{object} on one blank before a sentence'
+keys = 'v{object}<Esc>'
+buffer = "A bc.  De f!  Gh\nij k. Lm\nno.   \n\nPq.  Rs (t.)  End\n"
+cursor = [2, 5]
+axes = [
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = 'isis' }, { object = 'isisis' }],
+]
+
+[[product]]
+name = 'v{object} in a buffer of {what}'
+keys = 'v{object}<Esc>'
+axes = [
+  [{ what = 'one sentence' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }],
+]
+buffer = "ab.\n"
+cursor = [1, 1]
+

@@ -1,0 +1,20 @@
+# Conformance matrix, family `ex`: the entries owned by ticket 20.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = '{count}:'
+tag = 'N:'
+description = 'start entering an Ex command with range from current line to N-1 lines down'
+ticket = 20
+status = "supported"
+cases = ['ex/visual-count.toml']
+
+[[entry]]
+mode = 'visual'
+keys = ':'
+tag = 'v_:'
+description = 'start a command-line with the highlighted lines as a range'
+ticket = 20
+status = "supported"
+cases = ['ex/visual-count.toml']

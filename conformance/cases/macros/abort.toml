@@ -1,0 +1,124 @@
+# A command that fails ends the register being executed and what is left
+# of its count. While it is recorded, what is typed after it still runs.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+ten
+"""
+
+[[case]]
+name = 'a Motion that cannot move ends the register'
+keys = 'qakxq@a'
+
+[[case]]
+name = 'a Motion that cannot move ends the count'
+keys = 'qajxq9@a'
+
+[[case]]
+name = 'a failed character search ends the register'
+keys = 'Ofzx<Esc>0"ay$dd@a'
+
+[[case]]
+name = 'a failed search ends the register'
+keys = 'qa/zzz<CR>xq@a'
+
+[[case]]
+name = 'a search with no further match ends the count'
+keys = '/e<CR>qq~nq100@q'
+options = { wrapscan = false }
+
+[[case]]
+name = 'a search that runs out of matches ends the count'
+keys = 'qq/e<CR>~q100@q'
+
+[[case]]
+name = '100@q ends in the last line'
+keys = 'qq0xjq100@q'
+
+[[case]]
+name = 'an unknown Ex command ends the register'
+keys = 'qa:zzz<CR>xq@a'
+
+[[case]]
+name = 'a failed substitute ends the register'
+keys = 'qa:s/zzz/y/<CR>xq@a'
+
+[[case]]
+name = 'a substitute with the flag e goes on'
+keys = 'qa:s/zzz/y/e<CR>xq@a'
+
+[[case]]
+name = 'x in an empty line ends the register'
+keys = 'qaxlq9@a'
+buffer = "abc\n\ndef\n"
+
+[[case]]
+name = 'an unknown key ends the register'
+keys = 'O<C-v><C-k>x<Esc>0"ay$dd@a'
+
+[[case]]
+name = 'an Operator given up ends nothing'
+keys = 'qad<Esc>xq@a'
+
+[[case]]
+name = 'an Operator with a Motion that cannot move'
+keys = 'qadkxq@a'
+
+[[case]]
+name = '<Esc> in Normal mode ends nothing'
+keys = 'qa<Esc>xq@a'
+
+[[case]]
+name = 'a failed register inside a register ends both'
+keys = 'qbkq:1<CR>qa@bxq@a'
+
+[[case]]
+name = 'what is typed after the register still runs'
+keys = 'qakxq@ax'
+
+[[case]]
+name = 'an Insert-mode key that does nothing ends nothing'
+keys = 'qai<C-d>y<Esc>q@a'
+
+[[case]]
+name = 'u in a register undoes what was recorded'
+keys = 'qauxq@a'
+
+[[case]]
+name = 'a failed Text object ends the register'
+keys = 'qadi(xq@a'
+
+[[case]]
+name = 'an empty register executed in a register ends it'
+keys = 'qa@bxq@a'
+
+[[case]]
+name = 'a name that is no register ends nothing'
+keys = 'O@_x<Esc>0"ay$dd@a'
+
+[[case]]
+name = 'Q with nothing recorded ends the register'
+keys = 'OQx<Esc>0"ay$dd@a'
+
+[[case]]
+name = '@@ with nothing executed ends a mapping'
+keys = ':nmap Z @@x<CR>Z'
+
+[[case]]
+name = 'an empty register ends a mapping'
+keys = ':nmap Z @bx<CR>Z'
+
+[[case]]
+name = 'an unknown Ex command ends a mapping'
+keys = ':nmap Z :zzz<lt>CR>x<CR>Z'
+
+[[case]]
+name = 'a failed substitute ends a mapping'
+keys = ':nmap Z :s/zzz/y/<lt>CR>x<CR>Z'
+
+[[case]]
+name = 'a failed search ends a mapping'
+keys = ':nmap Z /zzz<lt>CR>x<CR>Z'

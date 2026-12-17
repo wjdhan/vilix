@@ -1,0 +1,15 @@
+# The cursor that a command line begun in Visual mode leaves after the last character of a
+# line, and the keys of Normal mode typed there.
+
+[defaults]
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[product]]
+name = '{at}{select}{leave}{key}'
+keys = '{at}{select}{leave}{key}'
+axes = [
+    [{ at = 'G' }],
+    [{ select = 'v$' }, { select = 'vj$' }, { select = 'vk$' }, { select = 'v$o' }, { select = 'V$' }, { select = 'v' }, { select = '$v' }, { select = 'vG$' }],
+    [{ leave = ':<Esc>' }, { leave = ':<C-u><BS>' }, { leave = ':<C-u><CR>' }, { leave = ':<C-u>echo<CR>' }, { leave = ':<BS><BS><BS><BS><BS><BS>' }, { leave = ':<C-u>2<CR>$' }, { leave = ':s/zzz/y/e<CR>' }],
+    [{ key = '' }, { key = 'x' }, { key = 'X' }, { key = 'p' }, { key = 'P' }, { key = 'i!<Esc>' }, { key = 'a!<Esc>' }, { key = 'r!' }, { key = '~' }, { key = 'dl' }, { key = 'dh' }, { key = 'yl' }, { key = 'l' }, { key = 'h' }, { key = 'j' }, { key = 'k' }, { key = 'D' }, { key = 's!<Esc>' }, { key = 'J' }, { key = 'gv<Esc>' }, { key = 'vy' }, { key = 'de' }, { key = 'dw' }, { key = 'cl!<Esc>' }, { key = '.' }, { key = 'x.' }, { key = 'xu' }, { key = 'ix<Esc>u' }],
+]

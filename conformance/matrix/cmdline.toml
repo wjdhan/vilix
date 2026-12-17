@@ -1,0 +1,600 @@
+# Conformance matrix, family `cmdline`: the entries owned by ticket 23.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'q:'
+tag = 'q:'
+description = 'edit : command-line in command-line window'
+ticket = 23
+status = "supported"
+cases = ['cmdline/window.toml', 'cmdline/window-cursor.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::what_would_leave_the_cmdline_window_is_e11'
+
+[[entry]]
+mode = 'normal'
+keys = 'q/'
+tag = 'q/'
+description = 'edit / command-line in command-line window'
+ticket = 23
+status = "supported"
+cases = ['cmdline/window.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::ctrl_c_in_the_cmdline_window_gives_its_line_to_the_command_line'
+
+[[entry]]
+mode = 'normal'
+keys = 'q?'
+tag = 'q?'
+description = 'edit ? command-line in command-line window'
+ticket = 23
+status = "supported"
+cases = ['cmdline/window.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::what_would_leave_the_cmdline_window_is_e11'
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-A'
+tag = 'c_CTRL-A'
+description = 'do completion on the pattern in front of the cursor and insert all matches'
+ticket = 23
+status = "supported"
+cases = ['cmdline/complete.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::tab_completes_the_name_of_a_file'
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-B'
+tag = 'c_CTRL-B'
+description = 'cursor to begin of command-line'
+ticket = 23
+status = "supported"
+cases = ['cmdline/move.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-C'
+tag = 'c_CTRL-C'
+description = 'same as <Esc>'
+ticket = 23
+status = "supported"
+cases = ['cmdline/finish.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::ctrl_c_abandons_the_command_line_and_typing_goes_on'
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-D'
+tag = 'c_CTRL-D'
+description = 'list completions that match the pattern in front of the cursor'
+ticket = 23
+status = "supported"
+cases = ['cmdline/complete.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::ctrl_d_lists_the_matches'
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-E'
+tag = 'c_CTRL-E'
+description = 'cursor to end of command-line'
+ticket = 23
+status = "supported"
+cases = ['cmdline/move.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-F'
+tag = "'cedit'"
+description = "default value for 'cedit': opens the command-line window; otherwise not used"
+ticket = 23
+status = "supported"
+cases = ['cmdline/window.toml', 'cmdline/window-cursor.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::ctrl_c_in_the_cmdline_window_gives_its_line_to_the_command_line'
+
+[[entry]]
+mode = 'cmdline'
+keys = '<BS>'
+tag = 'c_<BS>'
+description = 'delete the character in front of the cursor'
+ticket = 23
+status = "supported"
+cases = ['cmdline/delete.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '{char1} <BS> {char2}'
+tag = 'c_digraph'
+description = "enter digraph when 'digraph' is on"
+ticket = 23
+status = "excluded"
+reason = '''A digraph only while the option `digraph` is set (`:help c_digraph`); under `nvim --clean` it is off and `<BS>` between two characters deletes the first. The spec's list of options `:set` accepts does not have `digraph`, and its Implementation Decisions cover it: "Every other Oracle option that affects keys is fixed at its `nvim --clean` value and not settable (`completeopt`, `complete`, `jumpoptions`, `include`, `path`, `comments`, `cpoptions`, …)." (design-04/A6). `cmdline/delete.toml` pins what `<BS>` does between two characters; digraphs are typed with `CTRL-K`.'''
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-H'
+tag = 'c_CTRL-H'
+description = 'same as <BS>'
+ticket = 23
+status = "supported"
+cases = ['cmdline/delete.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<Tab>'
+tag = 'c_<Tab>'
+description = "if 'wildchar' is <Tab>: Do completion on the pattern in front of the cursor"
+ticket = 23
+status = "supported"
+cases = ['cmdline/complete.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::tab_completes_the_name_of_a_command'
+
+[[entry]]
+mode = 'cmdline'
+keys = '<S-Tab>'
+tag = 'c_<S-Tab>'
+description = 'same as CTRL-P'
+ticket = 23
+status = "supported"
+cases = ['cmdline/complete.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::tab_completes_the_name_of_a_file'
+
+[[entry]]
+mode = 'cmdline'
+keys = "'wildchar'"
+tag = 'c_wildchar'
+description = 'Do completion on the pattern in front of the cursor (default: <Tab>)'
+ticket = 23
+status = "supported"
+cases = ['cmdline/complete.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::tab_completes_an_option'
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-I'
+tag = 'c_CTRL-I'
+description = 'same as <Tab>'
+ticket = 23
+status = "supported"
+cases = ['cmdline/complete.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<NL>'
+tag = 'c_<NL>'
+description = 'same as <CR>'
+ticket = 23
+status = "supported"
+cases = ['cmdline/finish.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-J'
+tag = 'c_CTRL-J'
+description = 'same as <CR>'
+ticket = 23
+status = "supported"
+cases = ['cmdline/finish.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-K {char1} {char2}'
+tag = 'c_CTRL-K'
+description = 'enter digraph'
+ticket = 23
+status = "supported"
+cases = ['cmdline/literal.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-L'
+tag = 'c_CTRL-L'
+description = 'do completion on the pattern in front of the cursor and insert the longest common part'
+ticket = 23
+status = "supported"
+cases = ['cmdline/complete.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::tab_completes_the_name_of_a_buffer'
+
+[[entry]]
+mode = 'cmdline'
+keys = '<CR>'
+tag = 'c_<CR>'
+description = 'execute entered command'
+ticket = 23
+status = "supported"
+cases = ['cmdline/finish.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-M'
+tag = 'c_CTRL-M'
+description = 'same as <CR>'
+ticket = 23
+status = "supported"
+cases = ['cmdline/finish.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-N'
+tag = 'c_CTRL-N'
+description = "after using 'wildchar' with multiple matches: go to next match, otherwise: recall older command-line from history."
+ticket = 23
+status = "supported"
+cases = ['cmdline/history.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-P'
+tag = 'c_CTRL-P'
+description = "after using 'wildchar' with multiple matches: go to previous match, otherwise: recall older command-line from history."
+ticket = 23
+status = "supported"
+cases = ['cmdline/history.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-Q'
+tag = 'c_CTRL-Q'
+description = "same as CTRL-V, unless it's used for terminal control flow"
+ticket = 23
+status = "supported"
+cases = ['cmdline/literal.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-R {regname}'
+tag = 'c_CTRL-R'
+description = 'insert the contents of a register or object under the cursor as if typed'
+ticket = 23
+status = "supported"
+cases = ['cmdline/register.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::ctrl_r_takes_the_text_at_the_end_of_the_match_a_search_shows'
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-R CTRL-R {regname}'
+tag = 'c_CTRL-R_CTRL-R'
+description = 'insert the contents of a register or object under the cursor literally'
+ticket = 23
+status = "supported"
+cases = ['cmdline/register.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-R CTRL-O {regname}'
+tag = 'c_CTRL-R_CTRL-O'
+description = 'insert the contents of a register or object under the cursor literally'
+ticket = 23
+status = "supported"
+cases = ['cmdline/register.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-U'
+tag = 'c_CTRL-U'
+description = 'remove all characters'
+ticket = 23
+status = "supported"
+cases = ['cmdline/delete.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-V'
+tag = 'c_CTRL-V'
+description = 'insert next non-digit literally, insert three digit decimal number as a single byte.'
+ticket = 23
+status = "supported"
+cases = ['cmdline/literal.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-W'
+tag = 'c_CTRL-W'
+description = 'delete the word in front of the cursor'
+ticket = 23
+status = "supported"
+cases = ['cmdline/delete.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-Y'
+tag = ''
+description = 'copy (yank) modeless selection'
+ticket = 23
+status = "supported"
+cases = ['cmdline/ctrl-y.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<Esc>'
+tag = 'c_<Esc>'
+description = 'abandon command-line without executing it'
+ticket = 23
+status = "supported"
+cases = ['cmdline/finish.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-['
+tag = 'c_CTRL-['
+description = 'same as <Esc>'
+ticket = 23
+status = "supported"
+cases = ['cmdline/finish.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-\ CTRL-N'
+tag = 'c_CTRL-\_CTRL-N'
+description = 'go to Normal mode, abandon command-line'
+ticket = 23
+status = "supported"
+cases = ['cmdline/finish.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-\ CTRL-G'
+tag = 'c_CTRL-\_CTRL-G'
+description = 'go to Normal mode, abandon command-line'
+ticket = 23
+status = "supported"
+cases = ['cmdline/finish.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-\ e {expr}'
+tag = 'c_CTRL-\_e'
+description = 'replace the command line with the result of {expr}'
+ticket = 23
+status = "excluded"
+reason = '''Replaces the command line with the result of a Vimscript expression (`:help c_CTRL-\_e`). The spec's Implementation Decisions exclude it by name: "Vimscript is excluded: `:let`, `:if`, `:function`, `:autocmd`, `:source` of a vimrc, expressions, the `"=` register, `g@`/`operatorfunc`, `CTRL-\ e`." (design-02/A7). The same sentence covers `CTRL-R =`, the expression register, which is no entry of its own: `CTRL-R {regname}` is Supported for every other register and inserts nothing for `=`.'''
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-^'
+tag = 'c_CTRL-^'
+description = 'toggle use of |:lmap| mappings'
+ticket = 23
+status = "supported"
+cases = ['cmdline/language-keys.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<Del>'
+tag = 'c_<Del>'
+description = 'delete the character under the cursor'
+ticket = 23
+status = "supported"
+cases = ['cmdline/delete.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<Left>'
+tag = 'c_<Left>'
+description = 'cursor left'
+ticket = 23
+status = "supported"
+cases = ['cmdline/move.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<S-Left>'
+tag = 'c_<S-Left>'
+description = 'cursor one word left'
+ticket = 23
+status = "supported"
+cases = ['cmdline/move.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<C-Left>'
+tag = 'c_<C-Left>'
+description = 'cursor one word left'
+ticket = 23
+status = "supported"
+cases = ['cmdline/move.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<Right>'
+tag = 'c_<Right>'
+description = 'cursor right'
+ticket = 23
+status = "supported"
+cases = ['cmdline/move.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<S-Right>'
+tag = 'c_<S-Right>'
+description = 'cursor one word right'
+ticket = 23
+status = "supported"
+cases = ['cmdline/move.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<C-Right>'
+tag = 'c_<C-Right>'
+description = 'cursor one word right'
+ticket = 23
+status = "supported"
+cases = ['cmdline/move.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<Up>'
+tag = 'c_<Up>'
+description = 'recall previous command-line from history that matches pattern in front of the cursor'
+ticket = 23
+status = "supported"
+cases = ['cmdline/history.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<S-Up>'
+tag = 'c_<S-Up>'
+description = 'recall previous command-line from history'
+ticket = 23
+status = "supported"
+cases = ['cmdline/history.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<Down>'
+tag = 'c_<Down>'
+description = 'recall next command-line from history that matches pattern in front of the cursor'
+ticket = 23
+status = "supported"
+cases = ['cmdline/history.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<S-Down>'
+tag = 'c_<S-Down>'
+description = 'recall next command-line from history'
+ticket = 23
+status = "supported"
+cases = ['cmdline/history.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<Home>'
+tag = 'c_<Home>'
+description = 'cursor to start of command-line'
+ticket = 23
+status = "supported"
+cases = ['cmdline/move.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<End>'
+tag = 'c_<End>'
+description = 'cursor to end of command-line'
+ticket = 23
+status = "supported"
+cases = ['cmdline/move.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<PageDown>'
+tag = 'c_<PageDown>'
+description = 'same as <S-Down>'
+ticket = 23
+status = "supported"
+cases = ['cmdline/history.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<PageUp>'
+tag = 'c_<PageUp>'
+description = 'same as <S-Up>'
+ticket = 23
+status = "supported"
+cases = ['cmdline/history.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = '<Insert>'
+tag = 'c_<Insert>'
+description = 'toggle insert/overstrike mode'
+ticket = 23
+status = "supported"
+cases = ['cmdline/overstrike.toml']
+
+[[entry]]
+mode = 'cmdline-wildmenu'
+keys = '<Up>'
+tag = ''
+description = 'move up to parent'
+ticket = 23
+status = "supported"
+cases = ['cmdline/wildmenu.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::the_matches_are_in_a_popup_menu'
+
+[[entry]]
+mode = 'cmdline-wildmenu'
+keys = '<Down>'
+tag = ''
+description = 'move down to submenu'
+ticket = 23
+status = "supported"
+cases = ['cmdline/wildmenu.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::the_matches_are_in_a_popup_menu'
+
+[[entry]]
+mode = 'cmdline-wildmenu'
+keys = '<Left>'
+tag = ''
+description = 'select the previous match'
+ticket = 23
+status = "supported"
+cases = ['cmdline/wildmenu.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::the_keys_of_the_popup_menu'
+
+[[entry]]
+mode = 'cmdline-wildmenu'
+keys = '<Right>'
+tag = ''
+description = 'select the next match'
+ticket = 23
+status = "supported"
+cases = ['cmdline/wildmenu.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::the_keys_of_the_popup_menu'
+
+[[entry]]
+mode = 'cmdline-wildmenu'
+keys = '<CR>'
+tag = ''
+description = 'move into submenu when doing menu completion'
+ticket = 23
+status = "supported"
+cases = ['cmdline/wildmenu.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::the_keys_of_the_popup_menu'
+
+[[entry]]
+mode = 'cmdline-wildmenu'
+keys = 'CTRL-E'
+tag = ''
+description = 'stop completion and go back to original text'
+ticket = 23
+status = "supported"
+cases = ['cmdline/wildmenu.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::the_keys_of_the_popup_menu'
+
+[[entry]]
+mode = 'cmdline-wildmenu'
+keys = 'CTRL-Y'
+tag = ''
+description = 'accept selected match and stop completion'
+ticket = 23
+status = "supported"
+cases = ['cmdline/wildmenu.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::the_keys_of_the_popup_menu'
+
+[[entry]]
+mode = 'cmdline-wildmenu'
+keys = 'other'
+tag = ''
+description = 'stop completion and insert the typed character'
+ticket = 23
+status = "supported"
+cases = ['cmdline/wildmenu.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::the_keys_of_the_popup_menu'
+
+[[entry]]
+mode = 'cmdline-wildmenu'
+keys = '<PageUp>'
+tag = ''
+description = 'select a match several entries back'
+ticket = 23
+status = "supported"
+cases = ['cmdline/wildmenu.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::the_keys_of_the_popup_menu'
+
+[[entry]]
+mode = 'cmdline-wildmenu'
+keys = '<PageDown>'
+tag = ''
+description = 'select a match several entries forward'
+ticket = 23
+status = "supported"
+cases = ['cmdline/wildmenu.toml']
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::the_keys_of_the_popup_menu'

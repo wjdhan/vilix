@@ -1,0 +1,53 @@
+# `|` chains Ex commands (`:help :bar`), and a command name is abbreviated
+# as vim allows.
+
+[defaults]
+buffer = """
+one
+two
+three
+four
+five
+six
+seven
+"""
+cursor = [3, 1]
+
+[[product]]
+name = 'chained: {line}'
+keys = ':{line}<CR>'
+axes = [[
+  { line = '2|>' }, { line = '>|>' }, { line = '2ka|5' }, { line = '1,2>|4,5>' },
+  { line = '2 | > | 4 | >' }, { line = 'foo|>' }, { line = '9>|>' }, { line = '>|foo' },
+  { line = '|>' }, { line = '>|' }, { line = '>||>' }, { line = '2|' },
+  { line = "'q>|>" }, { line = '/zzz/|>' }, { line = 'set sw=2|>' }, { line = '>|set sw=2|>' },
+  { line = '5|ka|1|k b' }, { line = "5|ka|1|'a>" }, { line = '>|:>' }, { line = '> | : 2 >' },
+  { line = 'mark a|>' }, { line = 'k a|5' }, { line = '>2|>' }, { line = '2,3|>' },
+  { line = 'pwd|>' }, { line = '1,2pwd|>' }, { line = 'pwd!|>' },
+]]
+
+[[product]]
+name = 'abbreviated: {line}'
+keys = ':{line}<CR>'
+axes = [[
+  { line = 'k a' }, { line = 'ka' }, { line = 'ma a' }, { line = 'mar a' }, { line = 'mark a' },
+  { line = '5k a' }, { line = '>|k a' }, { line = '2>|2ma b' }, { line = '5mark a' }, { line = '2,5k a' }, { line = 'kk' }, { line = 'marka' },
+  { line = 'sp' }, { line = 'spl' }, { line = 'spli' }, { line = 'split' }, { line = 'splitt' },
+  { line = 'vs' }, { line = 'vsp' }, { line = 'vsplit' }, { line = 'new' }, { line = 'vne' },
+  { line = 'vnew' }, { line = 'tabnew' }, { line = 'tabe' }, { line = 'tabedit' }, { line = 'se sw=2|>' },
+  { line = 'set sw=2|>' }, { line = 'setl sw=2|>' }, { line = 'setlocal sw=2|>' }, { line = 'setg sw=2|>' }, { line = 'setglo sw=2|>' },
+  { line = 's sw=2|>' }, { line = 'sett sw=2|>' }, { line = 'SET sw=2|>' }, { line = 'Mark a' }, { line = 'sp|clo' },
+  { line = 'sp|clos' }, { line = 'sp|close' }, { line = 'sp|on' }, { line = 'sp|onl' }, { line = 'sp|only' },
+  { line = 'sp|hid' }, { line = 'sp|hide' }, { line = 'sp|q' }, { line = 'sp|qu' }, { line = 'sp|qui' },
+  { line = 'sp|quit' }, { line = 'tabnew|tabc' }, { line = 'tabnew|tabclose' }, { line = 'tabnew|tabp' }, { line = 'tabnew|tabN' },
+]]
+
+[[product]]
+name = 'abbreviated after a change: {line}'
+keys = 'xjxjx:{line}<CR>'
+axes = [[
+  { line = 'u' }, { line = 'un' }, { line = 'und' }, { line = 'undo' }, { line = 'undoo' },
+  { line = 'u|u' }, { line = 'u|red' }, { line = 'u|redo' }, { line = 'u|re' }, { line = 'u|u|redo|red' },
+  { line = 'ea 2' }, { line = 'earlier 2' }, { line = 'earl 2|lat' }, { line = 'earlier 2|later' },
+  { line = 'undo 1' }, { line = 'u 1|>' }, { line = 'u0' }, { line = 'undo|undo|undo|undo|>' }, { line = 'delm a|>' },
+]]

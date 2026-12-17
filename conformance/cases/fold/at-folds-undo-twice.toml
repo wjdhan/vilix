@@ -1,0 +1,67 @@
+# Two edits at closed folds, undone and done again.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = 'C: 10Gdd1Gddu'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gdd1Gddu'
+
+[[case]]
+name = 'C: 10Gdd1Gdduu'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gdd1Gdduu'
+
+[[case]]
+name = 'C: 10Gdd1Gdduu<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gdd1Gdduu<C-r>'
+
+[[case]]
+name = 'C: 10Gdd1Gdduu<C-r><C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>10Gdd1Gdduu<C-r><C-r>'
+
+[[case]]
+name = 'C: 1Gyy2GJ1Gpuu'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gyy2GJ1Gpuu'
+
+[[case]]
+name = 'C: 1Gyy2GJ1Gpuu<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gyy2GJ1Gpuu<C-r>'
+
+[[case]]
+name = 'C: 1Gyy2GJ3Gpuu'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gyy2GJ3Gpuu'
+
+[[case]]
+name = 'C: 1Gyy2GJ3Gpuu<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gyy2GJ3Gpuu<C-r>'
+
+[[case]]
+name = 'C: 1Gyy2GJ3Gpuu<C-r><C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gyy2GJ3Gpuu<C-r><C-r>'
+
+[[case]]
+name = 'C: 1Gyy2GJ5Gpuu'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gyy2GJ5Gpuu'
+
+[[case]]
+name = 'C: 1Gyy2GJ5Gpuu<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gyy2GJ5Gpuu<C-r>'
+
+[[case]]
+name = 'C: 1Gyy2GJ5Gpuu<C-r><C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gyy2GJ5Gpuu<C-r><C-r>'
+
+[[case]]
+name = 'C: 1Gyy3GJ1Gpuu<C-r><C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gyy3GJ1Gpuu<C-r><C-r>'

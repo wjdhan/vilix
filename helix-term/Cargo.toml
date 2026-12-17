@@ -1,8 +1,8 @@
 [package]
 name = "helix-term"
-description = "A post-modern text editor."
+description = "A text editor with complete Vim key bindings, forked from Helix."
 include = ["src/**/*", "README.md"]
-default-run = "hx"
+default-run = "vx"
 version.workspace = true
 authors.workspace = true
 edition.workspace = true
@@ -14,20 +14,20 @@ homepage.workspace = true
 
 [package.metadata.deb]
 # generate a .deb in target/debian/ with the command: cargo deb --no-build
-name = "helix"
+name = "vilix"
 assets = [
-  { source = "target/release/hx", dest = "/usr/lib/helix/", mode = "755" },
-  { source = "../contrib/hx_launcher.sh", dest = "/usr/bin/hx", mode = "755" },
-  { source = "../runtime/*", dest = "/usr/lib/helix/runtime/", mode = "644" },
-  { source = "../runtime/grammars/*", dest = "/usr/lib/helix/runtime/grammars/", mode = "644" }, # to avoid sources/
-  { source = "../runtime/queries/**/*", dest = "/usr/lib/helix/runtime/queries/", mode = "644" },
-  { source = "../runtime/themes/**/*", dest = "/usr/lib/helix/runtime/themes/", mode = "644" },
-  { source = "../README.md", dest = "/usr/share/doc/helix/", mode = "644" },
-  { source = "../contrib/completion/hx.bash", dest = "/usr/share/bash-completion/completions/hx", mode = "644" },
-  { source = "../contrib/completion/hx.fish", dest = "/usr/share/fish/vendor_completions.d/hx.fish", mode = "644" },
-  { source = "../contrib/completion/hx.zsh", dest = "/usr/share/zsh/vendor-completions/_hx", mode = "644" },
-  { source = "../contrib/Helix.desktop", dest = "/usr/share/applications/Helix.desktop", mode = "644" },
-  { source = "../contrib/helix.png", dest = "/usr/share/icons/hicolor/256x256/apps/helix.png", mode = "644" },
+  { source = "target/release/vx", dest = "/usr/lib/vilix/", mode = "755" },
+  { source = "../contrib/vx_launcher.sh", dest = "/usr/bin/vx", mode = "755" },
+  { source = "../runtime/*", dest = "/usr/lib/vilix/runtime/", mode = "644" },
+  { source = "../runtime/grammars/*", dest = "/usr/lib/vilix/runtime/grammars/", mode = "644" }, # to avoid sources/
+  { source = "../runtime/queries/**/*", dest = "/usr/lib/vilix/runtime/queries/", mode = "644" },
+  { source = "../runtime/themes/**/*", dest = "/usr/lib/vilix/runtime/themes/", mode = "644" },
+  { source = "../README.md", dest = "/usr/share/doc/vilix/", mode = "644" },
+  { source = "../contrib/completion/vx.bash", dest = "/usr/share/bash-completion/completions/vx", mode = "644" },
+  { source = "../contrib/completion/vx.fish", dest = "/usr/share/fish/vendor_completions.d/vx.fish", mode = "644" },
+  { source = "../contrib/completion/vx.zsh", dest = "/usr/share/zsh/vendor-completions/_vx", mode = "644" },
+  { source = "../contrib/Vilix.desktop", dest = "/usr/share/applications/Vilix.desktop", mode = "644" },
+  { source = "../contrib/vilix.png", dest = "/usr/share/icons/hicolor/256x256/apps/vilix.png", mode = "644" },
 ]
 
 [features]
@@ -37,8 +37,14 @@ integration = ["helix-event/integration_test"]
 git = ["helix-vcs/git"]
 
 [[bin]]
-name = "hx"
+name = "vx"
 path = "src/main.rs"
+
+[[bin]]
+name = "scripted-language-server"
+path = "tests/fixtures/language_server.rs"
+required-features = ["integration"]
+test = false
 
 [dependencies]
 helix-stdx = { path = "../helix-stdx" }

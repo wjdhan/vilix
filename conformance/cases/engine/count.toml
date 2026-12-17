@@ -1,0 +1,45 @@
+# Counts: every digit starts a count, `0` continues one, and counts before
+# and after an Operator are multiplied.
+
+[defaults]
+buffer = """
+a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 c0 c1 c2 c3 c4 c5
+second line
+"""
+
+[[product]]
+name = '{count}w'
+keys = '{count}w'
+axes = [[
+  { count = '1' }, { count = '2' }, { count = '3' }, { count = '4' }, { count = '5' },
+  { count = '6' }, { count = '7' }, { count = '8' }, { count = '9' },
+  { count = '10' }, { count = '20' }, { count = '12' },
+]]
+
+[[product]]
+name = '{count}x'
+keys = '{count}x'
+axes = [[
+  { count = '1' }, { count = '2' }, { count = '3' }, { count = '4' }, { count = '5' },
+  { count = '6' }, { count = '7' }, { count = '8' }, { count = '9' }, { count = '30' },
+]]
+
+[[case]]
+name = 'counts before and after the Operator are multiplied'
+keys = '2d3w'
+
+[[case]]
+name = 'a count before the register and one after it are multiplied'
+keys = '2"a2dw'
+
+[[case]]
+name = 'a count is forgotten after <Esc>'
+keys = '5<Esc>w'
+
+[[case]]
+name = 'a count with a zero in the middle'
+keys = '101l'
+
+[[case]]
+name = 'a count larger than the line'
+keys = '999l'

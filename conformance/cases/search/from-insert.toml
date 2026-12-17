@@ -1,0 +1,10 @@
+# A search as the one Normal-mode command after Insert-mode CTRL-O: typing
+# goes on at the match once the search line is finished.
+
+[defaults]
+buffer = "a foo b foo c\nd foo end\n"
+
+[[product]]
+name = 'CTRL-O {search} then typing'
+keys = 'i<C-o>{search}X<Esc>'
+axes = [[{search='/foo<CR>'}, {search='2/foo<CR>'}, {search='?foo<CR>'}, {search='/foo/e<CR>'}, {search='/absent<CR>'}, {search='/foo<Esc>'}, {search='*'}, {search='n'}]]

@@ -1,0 +1,46 @@
+# Where Insert mode meets what landed beside it (ticket 44): a buffer that
+# takes no change (`modifiable` off) and the block of blockwise `I` and `A`.
+# The dot command after a block is ticket 16's.
+
+[defaults]
+buffer = """
+one two three
+  four five
+six
+"""
+
+[[product]]
+name = 'nomodifiable: {keys}'
+options = { modifiable = false }
+cursor = [2, 4]
+keys = '{keys}'
+axes = [
+  [
+    { keys = 'i' }, { keys = 'ix<Esc>' }, { keys = 'a' }, { keys = 'ax<Esc>' },
+    { keys = 'I' }, { keys = 'Ix<Esc>' }, { keys = 'A' }, { keys = 'Ax<Esc>' },
+    { keys = 'o' }, { keys = 'ox<Esc>' }, { keys = 'O' }, { keys = 'Ox<Esc>' },
+    { keys = 'gI' }, { keys = 'gIx<Esc>' }, { keys = 'gi' }, { keys = 'gix<Esc>' },
+    { keys = '<Insert>' }, { keys = '3ix<Esc>' }, { keys = 'i<Esc>' }, { keys = 'a<Esc>' },
+    { keys = 'A<Esc>' }, { keys = 'I<Esc>' }, { keys = 'ix<Esc>.' }, { keys = 'ox<Esc>u' },
+  ],
+]
+
+[[product]]
+name = 'block: {keys}'
+cursor = [1, 4]
+keys = '{keys}'
+axes = [
+  [
+    { keys = '<C-v>jIab<Left>c<Esc>' }, { keys = '<C-v>jIab<C-w>c<Esc>' },
+    { keys = '<C-v>jIab<C-u>c<Esc>' }, { keys = '<C-v>jIab<C-h>c<Esc>' },
+    { keys = '<C-v>jAab<Left>c<Esc>' }, { keys = '<C-v>jAab<C-w>c<Esc>' },
+    { keys = '<C-v>jIa<CR>b<Esc>' }, { keys = '<C-v>jAa<CR>b<Esc>' },
+    { keys = '<C-v>jIab<C-\><C-n>' }, { keys = '<C-v>jAab<C-[>' },
+    { keys = '<C-v>jIa<C-o>lb<Esc>' }, { keys = '<C-v>jIa<C-g>ub<Esc>' },
+    { keys = '<C-v>jIa<C-g>ub<Esc>u' }, { keys = '<C-v>jIab<Esc>u' },
+    { keys = '<C-v>jI<Tab>x<Esc>' }, { keys = '<C-v>jIa<C-r>.<Esc>' },
+    { keys = '<C-v>jIab<Esc>gi' }, { keys = '<C-v>jIab<Esc>gix<Esc>' },
+    { keys = '<C-v>jIab<Esc>ic<Esc>' }, { keys = '<C-v>jIab<Esc>i<C-a><Esc>' },
+    { keys = '<C-v>j3Iab<Esc>' }, { keys = '<C-v>jIab<Down>c<Esc>' },
+  ],
+]

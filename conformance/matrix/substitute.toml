@@ -1,0 +1,20 @@
+# Conformance matrix, family `substitute`: the entries owned by ticket 22.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'g&'
+tag = 'g&'
+description = 'repeat last ":s" on all lines'
+ticket = 22
+status = "supported"
+cases = ['substitute/g-ampersand.toml', 'substitute/repeat.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '&'
+tag = '&-default'
+description = 'repeat last :s with the same flags; mapped to ":&&<CR>"'
+ticket = 22
+status = "supported"
+cases = ['substitute/ampersand.toml', 'substitute/repeat.toml']

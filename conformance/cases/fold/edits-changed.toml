@@ -1,0 +1,353 @@
+# Folds follow the lines that come and go: a fold below them moves, a fold
+# around them grows and shrinks, a fold all of whose lines go is gone. Each
+# case makes folds of the lines 2 to 9, 3 to 5 in them and 7 to 8, opens
+# them, changes lines, and closes every fold to show where they are; then
+# also after undo and redo.
+# Lines joined, and text changed inside lines.
+
+[defaults]
+buffer = """
+one two
+  three four
+five
+
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = '1GJzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR1GJzM'
+
+[[case]]
+name = '1GJzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR1GJzMu'
+
+[[case]]
+name = '1GJzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR1GJzMuzM'
+
+[[case]]
+name = '1GJzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR1GJzMu<C-r>zM'
+
+[[case]]
+name = '2GJzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR2GJzM'
+
+[[case]]
+name = '2GJzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR2GJzMu'
+
+[[case]]
+name = '2GJzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR2GJzMuzM'
+
+[[case]]
+name = '3GJzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR3GJzM'
+
+[[case]]
+name = '5GJzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GJzM'
+
+[[case]]
+name = '5GJzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GJzMu'
+
+[[case]]
+name = '5GJzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GJzMuzM'
+
+[[case]]
+name = '5GJzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GJzMu<C-r>zM'
+
+[[case]]
+name = '8GJzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR8GJzM'
+
+[[case]]
+name = '8GJzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR8GJzMu'
+
+[[case]]
+name = '8GJzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR8GJzMuzM'
+
+[[case]]
+name = '8GJzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR8GJzMu<C-r>zM'
+
+[[case]]
+name = '9GJzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR9GJzM'
+
+[[case]]
+name = '9GJzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR9GJzMu'
+
+[[case]]
+name = '9GJzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR9GJzMuzM'
+
+[[case]]
+name = '9GJzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR9GJzMu<C-r>zM'
+
+[[case]]
+name = '3G3JzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR3G3JzM'
+
+[[case]]
+name = '3G3JzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR3G3JzMu'
+
+[[case]]
+name = '3G3JzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR3G3JzMuzM'
+
+[[case]]
+name = '3G3JzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR3G3JzMu<C-r>zM'
+
+[[case]]
+name = '5GvjdzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GvjdzM'
+
+[[case]]
+name = '5GvjdzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GvjdzMu'
+
+[[case]]
+name = '5GvjdzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GvjdzMuzM'
+
+[[case]]
+name = '5GvjdzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GvjdzMu<C-r>zM'
+
+[[case]]
+name = '4GvjdzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR4GvjdzM'
+
+[[case]]
+name = '4GvjdzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR4GvjdzMu'
+
+[[case]]
+name = '4GvjdzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR4GvjdzMuzM'
+
+[[case]]
+name = '4GvjdzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR4GvjdzMu<C-r>zM'
+
+[[case]]
+name = '1GvjdzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR1GvjdzM'
+
+[[case]]
+name = '1GvjdzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR1GvjdzMu'
+
+[[case]]
+name = '1GvjdzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR1GvjdzMuzM'
+
+[[case]]
+name = '1GvjdzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR1GvjdzMu<C-r>zM'
+
+[[case]]
+name = '8GvjdzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR8GvjdzM'
+
+[[case]]
+name = '8GvjdzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR8GvjdzMu'
+
+[[case]]
+name = '8GvjdzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR8GvjdzMuzM'
+
+[[case]]
+name = '8GvjdzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR8GvjdzMu<C-r>zM'
+
+[[case]]
+name = '9GvjdzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR9GvjdzM'
+
+[[case]]
+name = '9GvjdzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR9GvjdzMu'
+
+[[case]]
+name = '9GvjdzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR9GvjdzMuzM'
+
+[[case]]
+name = '9GvjdzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR9GvjdzMu<C-r>zM'
+
+[[case]]
+name = '5GxzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GxzM'
+
+[[case]]
+name = '5GxzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GxzMu'
+
+[[case]]
+name = '5GxzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GxzMuzM'
+
+[[case]]
+name = '5GxzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GxzMu<C-r>zM'
+
+[[case]]
+name = '5GrxzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GrxzM'
+
+[[case]]
+name = '5GrxzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GrxzMu'
+
+[[case]]
+name = '5GrxzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GrxzMuzM'
+
+[[case]]
+name = '5GrxzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GrxzMu<C-r>zM'
+
+[[case]]
+name = '4Gccx<Esc>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR4Gccx<Esc>zM'
+
+[[case]]
+name = '4Gccx<Esc>zMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR4Gccx<Esc>zMu'
+
+[[case]]
+name = '4Gccx<Esc>zMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR4Gccx<Esc>zMuzM'
+
+[[case]]
+name = '4Gccx<Esc>zMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR4Gccx<Esc>zMu<C-r>zM'
+
+[[case]]
+name = '3G2ccx<Esc>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR3G2ccx<Esc>zM'
+
+[[case]]
+name = '3G2ccx<Esc>zMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR3G2ccx<Esc>zMu'
+
+[[case]]
+name = '3G2ccx<Esc>zMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR3G2ccx<Esc>zMuzM'
+
+[[case]]
+name = '5G>>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5G>>zM'
+
+[[case]]
+name = '5G>>zMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5G>>zMu'
+
+[[case]]
+name = '5G>>zMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5G>>zMuzM'
+
+[[case]]
+name = '5G>>zMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5G>>zMu<C-r>zM'
+
+[[case]]
+name = '5G==zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5G==zM'
+
+[[case]]
+name = '5G==zMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5G==zMu'
+
+[[case]]
+name = '5G==zMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5G==zMuzM'
+
+[[case]]
+name = '5G==zMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5G==zMu<C-r>zM'
+
+[[case]]
+name = '6G>>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6G>>zM'
+
+[[case]]
+name = '6G>>zMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6G>>zMu'
+
+[[case]]
+name = '6G>>zMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6G>>zMuzM'
+
+[[case]]
+name = '6G>>zMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6G>>zMu<C-r>zM'
+
+[[case]]
+name = '6GgUUzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6GgUUzM'
+
+[[case]]
+name = '6GgUUzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6GgUUzMu'
+
+[[case]]
+name = '6GgUUzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6GgUUzMuzM'
+
+[[case]]
+name = '6GgUUzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6GgUUzMu<C-r>zM'
+
+[[case]]
+name = '6Gg~jzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6Gg~jzM'
+
+[[case]]
+name = '6Gg~jzMu'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6Gg~jzMu'
+
+[[case]]
+name = '6Gg~jzMuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6Gg~jzMuzM'
+
+[[case]]
+name = '6Gg~jzMu<C-r>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6Gg~jzMu<C-r>zM'
+
+[[case]]
+name = '6G<lt><lt>zM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6G<lt><lt>zM'
+
+[[case]]
+name = '3GgUjzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR3GgUjzM'
+
+[[case]]
+name = '6GguuzM'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR6GguuzM'
+
+[[case]]
+name = '5GJ and the folds drawn with foldminlines=0'
+keys = ':2,9fold<CR>:3,5fold<CR>:7,8fold<CR>zR5GJzM'
+options = { foldminlines = 0 }

@@ -1,0 +1,63 @@
+# The dot command inside an executed register repeats the last Change, and
+# a Change the register made is the last Change after it.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+ten
+"""
+
+[[case]]
+name = '. inside a macro'
+keys = 'xqaj.q@a'
+
+[[case]]
+name = '. inside a macro repeats the Change of the macro'
+keys = 'qadwj.q@a'
+
+[[case]]
+name = '. inside a macro with a count'
+keys = 'xqaj3.q@a'
+
+[[case]]
+name = '. inside a macro executed with a count'
+keys = 'xqaj.q2@a'
+
+[[case]]
+name = '. inside a macro repeats an insert'
+keys = 'qaA!<Esc>j.q@a'
+
+[[case]]
+name = '. inside a macro that fails ends the macro'
+keys = 'xqa.lq9@a'
+buffer = "abc\n\ndef\n"
+
+[[case]]
+name = '. inside a macro in the last line'
+keys = 'ddqa.q9@a'
+
+[[case]]
+name = '. after a macro repeats its last Change'
+keys = 'qaxjdwq@a.'
+
+[[case]]
+name = '. after a macro that only moved'
+keys = 'xqajq@a.'
+
+[[case]]
+name = '. after a macro with a count'
+keys = 'qaxq3@a.'
+
+[[case]]
+name = '. after a macro that inserted'
+keys = 'qaifoo <Esc>q@aj.'
+
+[[case]]
+name = 'u after a macro'
+keys = 'qaxjxq@au'
+
+[[case]]
+name = 'u after a macro with a count'
+keys = 'qaxq3@au'

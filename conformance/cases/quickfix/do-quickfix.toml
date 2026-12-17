@@ -1,0 +1,86 @@
+# `:cdo` and `:cfdo`: a command at every entry of the quickfix list, or in
+# every file of it, plain, with a range and at the ends of the list, from
+# the first entry and from the fourth. The list has six entries in three
+# buffers (`zza`: 1 to 3, `zzb`: 4 and 5, `zzc`: 6). A Golden holds the
+# buffer the command ended in; `:bfirst` after it shows what it did in
+# `zza`.
+
+[[product]]
+name = '{at}:{cmd}{then}'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>:e zzc<CR>ic two<Esc>:vimgrep /two/g zza zzb zzc<CR>{at}:{cmd}<CR>{then}'
+axes = [
+  [
+    { at = '' },
+    { at = ':cc 4<CR>' },
+  ],
+  [
+    { cmd = 'cdo normal! Ax' },
+    { cmd = 'cdo s/two/2/' },
+    { cmd = 'cfdo normal! Ax' },
+    { cmd = 'cfd normal! Ax' },
+    { cmd = 'cfdo s/two/2/' },
+    { cmd = '2,3cdo normal! Ax' },
+    { cmd = '3cdo normal! Ax' },
+    { cmd = '5,$cdo normal! Ax' },
+    { cmd = '%cdo normal! Ax' },
+    { cmd = '.cdo normal! Ax' },
+    { cmd = '.,$cdo normal! Ax' },
+    { cmd = '0cdo normal! Ax' },
+    { cmd = '6cdo normal! Ax' },
+    { cmd = '7cdo normal! Ax' },
+    { cmd = '2cfdo normal! Ax' },
+    { cmd = '2,$cfdo normal! Ax' },
+    { cmd = '.cfdo normal! Ax' },
+    { cmd = '3cfdo normal! Ax' },
+    { cmd = '4cfdo normal! Ax' },
+    { cmd = 'cdo! normal! Ax' },
+    { cmd = 'cdo' },
+    { cmd = 'cdo foo' },
+    { cmd = 'cdo normal! Ax|normal! Ay' },
+    { cmd = 'cdo s/zzz/y/' },
+    { cmd = 'cdo normal! x' },
+    { cmd = 'cfdo %s/two/2/g' },
+    { cmd = 'cdo d' },
+    { cmd = 'cfdo d' },
+    { cmd = 'cdo normal! Ox' },
+    { cmd = 'cfdo normal! Gx' },
+    { cmd = 'cdo normal! Ax<CR>u:cc' },
+    { cmd = 'cdo normal! Ax<CR>:cdo normal! Ay' },
+  ],
+  [
+    { then = '' },
+    { then = ':bfirst<CR>' },
+  ],
+]
+
+[[case]]
+name = 'cdo with no list'
+buffer = "one two\n"
+cursor = [1, 2]
+keys = ':cdo normal! x<CR>'
+
+[[case]]
+name = 'cfdo with no list'
+buffer = "one two\n"
+cursor = [1, 2]
+keys = ':cfdo normal! x<CR>'
+
+[[case]]
+name = 'cdo in a list with no entry'
+keys = ':e zza<CR>ione two<Esc>:vimgrep /zzz/ %<CR>:cdo normal! x<CR>'
+
+[[case]]
+name = 'cdo in a list of one entry'
+keys = ':e zza<CR>ione two<CR>three<Esc>gg:vimgrep /three/ %<CR>gg:cdo normal! x<CR>'
+
+[[case]]
+name = 'cdo from the window of the list'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>:e zzc<CR>ic two<Esc>:vimgrep /two/g zza zzb zzc<CR>:copen<CR>:cdo normal! Ax<CR>'
+
+[[case]]
+name = 'cdo is undone entry by entry'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:vimgrep /two/g %<CR>:cdo normal! Ax<CR>u'
+
+[[case]]
+name = 'cdo sets the registers the command sets'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:vimgrep /two/g %<CR>:cdo normal! yiw<CR>'

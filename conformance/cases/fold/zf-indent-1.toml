@@ -1,0 +1,916 @@
+# `zf`, `zF`, `zd`, `zD` and `zE` under `foldmethod=indent`: `zf` gives up as soon as
+# it is typed and the keys after it are commands of their own (ticket 88, item 7).
+
+[defaults]
+buffer = """
+one
+  two
+  three
+    four
+    five
+  six
+seven
+  eight
+  nine
+ten
+"""
+
+[[case]]
+name = 'zfj'
+keys = ':set fdm=indent<CR>zfj'
+
+[[case]]
+name = 'zf2j'
+keys = ':set fdm=indent<CR>zf2j'
+
+[[case]]
+name = 'zfG'
+keys = ':set fdm=indent<CR>zfG'
+
+[[case]]
+name = 'zfk'
+keys = ':set fdm=indent<CR>zfk'
+
+[[case]]
+name = 'zfgg'
+keys = ':set fdm=indent<CR>zfgg'
+
+[[case]]
+name = 'zF'
+keys = ':set fdm=indent<CR>zF'
+
+[[case]]
+name = '2zF'
+keys = ':set fdm=indent<CR>2zF'
+
+[[case]]
+name = 'zfzf'
+keys = ':set fdm=indent<CR>zfzf'
+
+[[case]]
+name = 'zf}'
+keys = ':set fdm=indent<CR>zf}'
+
+[[case]]
+name = 'zfw'
+keys = ':set fdm=indent<CR>zfw'
+
+[[case]]
+name = 'zf$'
+keys = ':set fdm=indent<CR>zf$'
+
+[[case]]
+name = 'zfl'
+keys = ':set fdm=indent<CR>zfl'
+
+[[case]]
+name = 'zfip'
+keys = ':set fdm=indent<CR>zfip'
+
+[[case]]
+name = 'zfx'
+keys = ':set fdm=indent<CR>zfx'
+
+[[case]]
+name = 'zfjx'
+keys = ':set fdm=indent<CR>zfjx'
+
+[[case]]
+name = 'zfdd'
+keys = ':set fdm=indent<CR>zfdd'
+
+[[case]]
+name = 'zf2jdd'
+keys = ':set fdm=indent<CR>zf2jdd'
+
+[[case]]
+name = '2zfj'
+keys = ':set fdm=indent<CR>2zfj'
+
+[[case]]
+name = 'zf<Esc>j'
+keys = ':set fdm=indent<CR>zf<Esc>j'
+
+[[case]]
+name = 'zfzfj'
+keys = ':set fdm=indent<CR>zfzfj'
+
+[[case]]
+name = 'vjzf'
+keys = ':set fdm=indent<CR>vjzf'
+
+[[case]]
+name = 'Vjzf<Esc>'
+keys = ':set fdm=indent<CR>Vjzf<Esc>'
+
+[[case]]
+name = 'zdj'
+keys = ':set fdm=indent<CR>zdj'
+
+[[case]]
+name = 'zDj'
+keys = ':set fdm=indent<CR>zDj'
+
+[[case]]
+name = 'zEj'
+keys = ':set fdm=indent<CR>zEj'
+
+[[case]]
+name = 'zfap'
+keys = ':set fdm=indent<CR>zfap'
+
+[[case]]
+name = 'zf/six<CR>'
+keys = ':set fdm=indent<CR>zf/six<CR>'
+
+[[case]]
+name = 'zf3G'
+keys = ':set fdm=indent<CR>zf3G'
+
+[[case]]
+name = "zf'a"
+keys = ":set fdm=indent<CR>zf'a"
+
+[[case]]
+name = 'zfiw'
+keys = ':set fdm=indent<CR>zfiw'
+
+[[case]]
+name = 'zfaw'
+keys = ':set fdm=indent<CR>zfaw'
+
+[[case]]
+name = 'zf%'
+keys = ':set fdm=indent<CR>zf%'
+
+[[case]]
+name = 'zft '
+keys = ':set fdm=indent<CR>zft '
+
+[[case]]
+name = 'zffo'
+keys = ':set fdm=indent<CR>zffo'
+
+[[case]]
+name = 'zfh'
+keys = ':set fdm=indent<CR>zfh'
+
+[[case]]
+name = 'zf0'
+keys = ':set fdm=indent<CR>zf0'
+
+[[case]]
+name = 'zf^'
+keys = ':set fdm=indent<CR>zf^'
+
+[[case]]
+name = 'zfzj'
+keys = ':set fdm=indent<CR>zfzj'
+
+[[case]]
+name = 'zf]z'
+keys = ':set fdm=indent<CR>zf]z'
+
+[[case]]
+name = 'dzfj'
+keys = ':set fdm=indent<CR>dzfj'
+
+[[case]]
+name = 'zfjj'
+keys = ':set fdm=indent<CR>zfjj'
+
+[[case]]
+name = '3zfj'
+keys = ':set fdm=indent<CR>3zfj'
+
+[[case]]
+name = 'zf3j'
+keys = ':set fdm=indent<CR>zf3j'
+
+[[case]]
+name = 'zfzk'
+keys = ':set fdm=indent<CR>zfzk'
+
+[[case]]
+name = 'zf[z'
+keys = ':set fdm=indent<CR>zf[z'
+
+[[case]]
+name = '3Gzfj'
+keys = ':set fdm=indent<CR>3Gzfj'
+
+[[case]]
+name = '3Gzf2j'
+keys = ':set fdm=indent<CR>3Gzf2j'
+
+[[case]]
+name = '3GzfG'
+keys = ':set fdm=indent<CR>3GzfG'
+
+[[case]]
+name = '3Gzfk'
+keys = ':set fdm=indent<CR>3Gzfk'
+
+[[case]]
+name = '3Gzfgg'
+keys = ':set fdm=indent<CR>3Gzfgg'
+
+[[case]]
+name = '3GzF'
+keys = ':set fdm=indent<CR>3GzF'
+
+[[case]]
+name = '3G2zF'
+keys = ':set fdm=indent<CR>3G2zF'
+
+[[case]]
+name = '3Gzfzf'
+keys = ':set fdm=indent<CR>3Gzfzf'
+
+[[case]]
+name = '3Gzf}'
+keys = ':set fdm=indent<CR>3Gzf}'
+
+[[case]]
+name = '3Gzfw'
+keys = ':set fdm=indent<CR>3Gzfw'
+
+[[case]]
+name = '3Gzf$'
+keys = ':set fdm=indent<CR>3Gzf$'
+
+[[case]]
+name = '3Gzfl'
+keys = ':set fdm=indent<CR>3Gzfl'
+
+[[case]]
+name = '3Gzfip'
+keys = ':set fdm=indent<CR>3Gzfip'
+
+[[case]]
+name = '3Gzfx'
+keys = ':set fdm=indent<CR>3Gzfx'
+
+[[case]]
+name = '3Gzfjx'
+keys = ':set fdm=indent<CR>3Gzfjx'
+
+[[case]]
+name = '3Gzfdd'
+keys = ':set fdm=indent<CR>3Gzfdd'
+
+[[case]]
+name = '3Gzf2jdd'
+keys = ':set fdm=indent<CR>3Gzf2jdd'
+
+[[case]]
+name = '3G2zfj'
+keys = ':set fdm=indent<CR>3G2zfj'
+
+[[case]]
+name = '3Gzf<Esc>j'
+keys = ':set fdm=indent<CR>3Gzf<Esc>j'
+
+[[case]]
+name = '3Gzfzfj'
+keys = ':set fdm=indent<CR>3Gzfzfj'
+
+[[case]]
+name = '3Gvjzf'
+keys = ':set fdm=indent<CR>3Gvjzf'
+
+[[case]]
+name = '3GVjzf<Esc>'
+keys = ':set fdm=indent<CR>3GVjzf<Esc>'
+
+[[case]]
+name = '3Gzdj'
+keys = ':set fdm=indent<CR>3Gzdj'
+
+[[case]]
+name = '3GzDj'
+keys = ':set fdm=indent<CR>3GzDj'
+
+[[case]]
+name = '3GzEj'
+keys = ':set fdm=indent<CR>3GzEj'
+
+[[case]]
+name = '3Gzfap'
+keys = ':set fdm=indent<CR>3Gzfap'
+
+[[case]]
+name = '3Gzf/six<CR>'
+keys = ':set fdm=indent<CR>3Gzf/six<CR>'
+
+[[case]]
+name = '3Gzf3G'
+keys = ':set fdm=indent<CR>3Gzf3G'
+
+[[case]]
+name = "3Gzf'a"
+keys = ":set fdm=indent<CR>3Gzf'a"
+
+[[case]]
+name = '3Gzfiw'
+keys = ':set fdm=indent<CR>3Gzfiw'
+
+[[case]]
+name = '3Gzfaw'
+keys = ':set fdm=indent<CR>3Gzfaw'
+
+[[case]]
+name = '3Gzf%'
+keys = ':set fdm=indent<CR>3Gzf%'
+
+[[case]]
+name = '3Gzft '
+keys = ':set fdm=indent<CR>3Gzft '
+
+[[case]]
+name = '3Gzffo'
+keys = ':set fdm=indent<CR>3Gzffo'
+
+[[case]]
+name = '3Gzfh'
+keys = ':set fdm=indent<CR>3Gzfh'
+
+[[case]]
+name = '3Gzf0'
+keys = ':set fdm=indent<CR>3Gzf0'
+
+[[case]]
+name = '3Gzf^'
+keys = ':set fdm=indent<CR>3Gzf^'
+
+[[case]]
+name = '3Gzfzj'
+keys = ':set fdm=indent<CR>3Gzfzj'
+
+[[case]]
+name = '3Gzf]z'
+keys = ':set fdm=indent<CR>3Gzf]z'
+
+[[case]]
+name = '3Gdzfj'
+keys = ':set fdm=indent<CR>3Gdzfj'
+
+[[case]]
+name = '3Gzfjj'
+keys = ':set fdm=indent<CR>3Gzfjj'
+
+[[case]]
+name = '3G3zfj'
+keys = ':set fdm=indent<CR>3G3zfj'
+
+[[case]]
+name = '3Gzf3j'
+keys = ':set fdm=indent<CR>3Gzf3j'
+
+[[case]]
+name = '3Gzfzk'
+keys = ':set fdm=indent<CR>3Gzfzk'
+
+[[case]]
+name = '3Gzf[z'
+keys = ':set fdm=indent<CR>3Gzf[z'
+
+[[case]]
+name = '5Glzfj'
+keys = ':set fdm=indent<CR>5Glzfj'
+
+[[case]]
+name = '5Glzf2j'
+keys = ':set fdm=indent<CR>5Glzf2j'
+
+[[case]]
+name = '5GlzfG'
+keys = ':set fdm=indent<CR>5GlzfG'
+
+[[case]]
+name = '5Glzfk'
+keys = ':set fdm=indent<CR>5Glzfk'
+
+[[case]]
+name = '5Glzfgg'
+keys = ':set fdm=indent<CR>5Glzfgg'
+
+[[case]]
+name = '5GlzF'
+keys = ':set fdm=indent<CR>5GlzF'
+
+[[case]]
+name = '5Gl2zF'
+keys = ':set fdm=indent<CR>5Gl2zF'
+
+[[case]]
+name = '5Glzfzf'
+keys = ':set fdm=indent<CR>5Glzfzf'
+
+[[case]]
+name = '5Glzf}'
+keys = ':set fdm=indent<CR>5Glzf}'
+
+[[case]]
+name = '5Glzfw'
+keys = ':set fdm=indent<CR>5Glzfw'
+
+[[case]]
+name = '5Glzf$'
+keys = ':set fdm=indent<CR>5Glzf$'
+
+[[case]]
+name = '5Glzfl'
+keys = ':set fdm=indent<CR>5Glzfl'
+
+[[case]]
+name = '5Glzfip'
+keys = ':set fdm=indent<CR>5Glzfip'
+
+[[case]]
+name = '5Glzfx'
+keys = ':set fdm=indent<CR>5Glzfx'
+
+[[case]]
+name = '5Glzfjx'
+keys = ':set fdm=indent<CR>5Glzfjx'
+
+[[case]]
+name = '5Glzfdd'
+keys = ':set fdm=indent<CR>5Glzfdd'
+
+[[case]]
+name = '5Glzf2jdd'
+keys = ':set fdm=indent<CR>5Glzf2jdd'
+
+[[case]]
+name = '5Gl2zfj'
+keys = ':set fdm=indent<CR>5Gl2zfj'
+
+[[case]]
+name = '5Glzf<Esc>j'
+keys = ':set fdm=indent<CR>5Glzf<Esc>j'
+
+[[case]]
+name = '5Glzfzfj'
+keys = ':set fdm=indent<CR>5Glzfzfj'
+
+[[case]]
+name = '5Glvjzf'
+keys = ':set fdm=indent<CR>5Glvjzf'
+
+[[case]]
+name = '5GlVjzf<Esc>'
+keys = ':set fdm=indent<CR>5GlVjzf<Esc>'
+
+[[case]]
+name = '5Glzdj'
+keys = ':set fdm=indent<CR>5Glzdj'
+
+[[case]]
+name = '5GlzDj'
+keys = ':set fdm=indent<CR>5GlzDj'
+
+[[case]]
+name = '5GlzEj'
+keys = ':set fdm=indent<CR>5GlzEj'
+
+[[case]]
+name = '5Glzfap'
+keys = ':set fdm=indent<CR>5Glzfap'
+
+[[case]]
+name = '5Glzf/six<CR>'
+keys = ':set fdm=indent<CR>5Glzf/six<CR>'
+
+[[case]]
+name = '5Glzf3G'
+keys = ':set fdm=indent<CR>5Glzf3G'
+
+[[case]]
+name = "5Glzf'a"
+keys = ":set fdm=indent<CR>5Glzf'a"
+
+[[case]]
+name = '5Glzfiw'
+keys = ':set fdm=indent<CR>5Glzfiw'
+
+[[case]]
+name = '5Glzfaw'
+keys = ':set fdm=indent<CR>5Glzfaw'
+
+[[case]]
+name = '5Glzf%'
+keys = ':set fdm=indent<CR>5Glzf%'
+
+[[case]]
+name = '5Glzft '
+keys = ':set fdm=indent<CR>5Glzft '
+
+[[case]]
+name = '5Glzffo'
+keys = ':set fdm=indent<CR>5Glzffo'
+
+[[case]]
+name = '5Glzfh'
+keys = ':set fdm=indent<CR>5Glzfh'
+
+[[case]]
+name = '5Glzf0'
+keys = ':set fdm=indent<CR>5Glzf0'
+
+[[case]]
+name = '5Glzf^'
+keys = ':set fdm=indent<CR>5Glzf^'
+
+[[case]]
+name = '5Glzfzj'
+keys = ':set fdm=indent<CR>5Glzfzj'
+
+[[case]]
+name = '5Glzf]z'
+keys = ':set fdm=indent<CR>5Glzf]z'
+
+[[case]]
+name = '5Gldzfj'
+keys = ':set fdm=indent<CR>5Gldzfj'
+
+[[case]]
+name = '5Glzfjj'
+keys = ':set fdm=indent<CR>5Glzfjj'
+
+[[case]]
+name = '5Gl3zfj'
+keys = ':set fdm=indent<CR>5Gl3zfj'
+
+[[case]]
+name = '5Glzf3j'
+keys = ':set fdm=indent<CR>5Glzf3j'
+
+[[case]]
+name = '5Glzfzk'
+keys = ':set fdm=indent<CR>5Glzfzk'
+
+[[case]]
+name = '5Glzf[z'
+keys = ':set fdm=indent<CR>5Glzf[z'
+
+[[case]]
+name = '10Gzfj'
+keys = ':set fdm=indent<CR>10Gzfj'
+
+[[case]]
+name = '10Gzf2j'
+keys = ':set fdm=indent<CR>10Gzf2j'
+
+[[case]]
+name = '10GzfG'
+keys = ':set fdm=indent<CR>10GzfG'
+
+[[case]]
+name = '10Gzfk'
+keys = ':set fdm=indent<CR>10Gzfk'
+
+[[case]]
+name = '10Gzfgg'
+keys = ':set fdm=indent<CR>10Gzfgg'
+
+[[case]]
+name = '10GzF'
+keys = ':set fdm=indent<CR>10GzF'
+
+[[case]]
+name = '10G2zF'
+keys = ':set fdm=indent<CR>10G2zF'
+
+[[case]]
+name = '10Gzfzf'
+keys = ':set fdm=indent<CR>10Gzfzf'
+
+[[case]]
+name = '10Gzf}'
+keys = ':set fdm=indent<CR>10Gzf}'
+
+[[case]]
+name = '10Gzfw'
+keys = ':set fdm=indent<CR>10Gzfw'
+
+[[case]]
+name = '10Gzf$'
+keys = ':set fdm=indent<CR>10Gzf$'
+
+[[case]]
+name = '10Gzfl'
+keys = ':set fdm=indent<CR>10Gzfl'
+
+[[case]]
+name = '10Gzfip'
+keys = ':set fdm=indent<CR>10Gzfip'
+
+[[case]]
+name = '10Gzfx'
+keys = ':set fdm=indent<CR>10Gzfx'
+
+[[case]]
+name = '10Gzfjx'
+keys = ':set fdm=indent<CR>10Gzfjx'
+
+[[case]]
+name = '10Gzfdd'
+keys = ':set fdm=indent<CR>10Gzfdd'
+
+[[case]]
+name = '10Gzf2jdd'
+keys = ':set fdm=indent<CR>10Gzf2jdd'
+
+[[case]]
+name = '10G2zfj'
+keys = ':set fdm=indent<CR>10G2zfj'
+
+[[case]]
+name = '10Gzf<Esc>j'
+keys = ':set fdm=indent<CR>10Gzf<Esc>j'
+
+[[case]]
+name = '10Gzfzfj'
+keys = ':set fdm=indent<CR>10Gzfzfj'
+
+[[case]]
+name = '10Gvjzf'
+keys = ':set fdm=indent<CR>10Gvjzf'
+
+[[case]]
+name = '10GVjzf<Esc>'
+keys = ':set fdm=indent<CR>10GVjzf<Esc>'
+
+[[case]]
+name = '10Gzdj'
+keys = ':set fdm=indent<CR>10Gzdj'
+
+[[case]]
+name = '10GzDj'
+keys = ':set fdm=indent<CR>10GzDj'
+
+[[case]]
+name = '10GzEj'
+keys = ':set fdm=indent<CR>10GzEj'
+
+[[case]]
+name = '10Gzfap'
+keys = ':set fdm=indent<CR>10Gzfap'
+
+[[case]]
+name = '10Gzf/six<CR>'
+keys = ':set fdm=indent<CR>10Gzf/six<CR>'
+
+[[case]]
+name = '10Gzf3G'
+keys = ':set fdm=indent<CR>10Gzf3G'
+
+[[case]]
+name = "10Gzf'a"
+keys = ":set fdm=indent<CR>10Gzf'a"
+
+[[case]]
+name = '10Gzfiw'
+keys = ':set fdm=indent<CR>10Gzfiw'
+
+[[case]]
+name = '10Gzfaw'
+keys = ':set fdm=indent<CR>10Gzfaw'
+
+[[case]]
+name = '10Gzf%'
+keys = ':set fdm=indent<CR>10Gzf%'
+
+[[case]]
+name = '10Gzft '
+keys = ':set fdm=indent<CR>10Gzft '
+
+[[case]]
+name = '10Gzffo'
+keys = ':set fdm=indent<CR>10Gzffo'
+
+[[case]]
+name = '10Gzfh'
+keys = ':set fdm=indent<CR>10Gzfh'
+
+[[case]]
+name = '10Gzf0'
+keys = ':set fdm=indent<CR>10Gzf0'
+
+[[case]]
+name = '10Gzf^'
+keys = ':set fdm=indent<CR>10Gzf^'
+
+[[case]]
+name = '10Gzfzj'
+keys = ':set fdm=indent<CR>10Gzfzj'
+
+[[case]]
+name = '10Gzf]z'
+keys = ':set fdm=indent<CR>10Gzf]z'
+
+[[case]]
+name = '10Gdzfj'
+keys = ':set fdm=indent<CR>10Gdzfj'
+
+[[case]]
+name = '10Gzfjj'
+keys = ':set fdm=indent<CR>10Gzfjj'
+
+[[case]]
+name = '10G3zfj'
+keys = ':set fdm=indent<CR>10G3zfj'
+
+[[case]]
+name = '10Gzf3j'
+keys = ':set fdm=indent<CR>10Gzf3j'
+
+[[case]]
+name = '10Gzfzk'
+keys = ':set fdm=indent<CR>10Gzfzk'
+
+[[case]]
+name = '10Gzf[z'
+keys = ':set fdm=indent<CR>10Gzf[z'
+
+[[case]]
+name = '4G$zfj'
+keys = ':set fdm=indent<CR>4G$zfj'
+
+[[case]]
+name = '4G$zf2j'
+keys = ':set fdm=indent<CR>4G$zf2j'
+
+[[case]]
+name = '4G$zfG'
+keys = ':set fdm=indent<CR>4G$zfG'
+
+[[case]]
+name = '4G$zfk'
+keys = ':set fdm=indent<CR>4G$zfk'
+
+[[case]]
+name = '4G$zfgg'
+keys = ':set fdm=indent<CR>4G$zfgg'
+
+[[case]]
+name = '4G$zF'
+keys = ':set fdm=indent<CR>4G$zF'
+
+[[case]]
+name = '4G$2zF'
+keys = ':set fdm=indent<CR>4G$2zF'
+
+[[case]]
+name = '4G$zfzf'
+keys = ':set fdm=indent<CR>4G$zfzf'
+
+[[case]]
+name = '4G$zf}'
+keys = ':set fdm=indent<CR>4G$zf}'
+
+[[case]]
+name = '4G$zfw'
+keys = ':set fdm=indent<CR>4G$zfw'
+
+[[case]]
+name = '4G$zf$'
+keys = ':set fdm=indent<CR>4G$zf$'
+
+[[case]]
+name = '4G$zfl'
+keys = ':set fdm=indent<CR>4G$zfl'
+
+[[case]]
+name = '4G$zfip'
+keys = ':set fdm=indent<CR>4G$zfip'
+
+[[case]]
+name = '4G$zfx'
+keys = ':set fdm=indent<CR>4G$zfx'
+
+[[case]]
+name = '4G$zfjx'
+keys = ':set fdm=indent<CR>4G$zfjx'
+
+[[case]]
+name = '4G$zfdd'
+keys = ':set fdm=indent<CR>4G$zfdd'
+
+[[case]]
+name = '4G$zf2jdd'
+keys = ':set fdm=indent<CR>4G$zf2jdd'
+
+[[case]]
+name = '4G$2zfj'
+keys = ':set fdm=indent<CR>4G$2zfj'
+
+[[case]]
+name = '4G$zf<Esc>j'
+keys = ':set fdm=indent<CR>4G$zf<Esc>j'
+
+[[case]]
+name = '4G$zfzfj'
+keys = ':set fdm=indent<CR>4G$zfzfj'
+
+[[case]]
+name = '4G$vjzf'
+keys = ':set fdm=indent<CR>4G$vjzf'
+
+[[case]]
+name = '4G$Vjzf<Esc>'
+keys = ':set fdm=indent<CR>4G$Vjzf<Esc>'
+
+[[case]]
+name = '4G$zdj'
+keys = ':set fdm=indent<CR>4G$zdj'
+
+[[case]]
+name = '4G$zDj'
+keys = ':set fdm=indent<CR>4G$zDj'
+
+[[case]]
+name = '4G$zEj'
+keys = ':set fdm=indent<CR>4G$zEj'
+
+[[case]]
+name = '4G$zfap'
+keys = ':set fdm=indent<CR>4G$zfap'
+
+[[case]]
+name = '4G$zf/six<CR>'
+keys = ':set fdm=indent<CR>4G$zf/six<CR>'
+
+[[case]]
+name = '4G$zf3G'
+keys = ':set fdm=indent<CR>4G$zf3G'
+
+[[case]]
+name = "4G$zf'a"
+keys = ":set fdm=indent<CR>4G$zf'a"
+
+[[case]]
+name = '4G$zfiw'
+keys = ':set fdm=indent<CR>4G$zfiw'
+
+[[case]]
+name = '4G$zfaw'
+keys = ':set fdm=indent<CR>4G$zfaw'
+
+[[case]]
+name = '4G$zf%'
+keys = ':set fdm=indent<CR>4G$zf%'
+
+[[case]]
+name = '4G$zft '
+keys = ':set fdm=indent<CR>4G$zft '
+
+[[case]]
+name = '4G$zffo'
+keys = ':set fdm=indent<CR>4G$zffo'
+
+[[case]]
+name = '4G$zfh'
+keys = ':set fdm=indent<CR>4G$zfh'
+
+[[case]]
+name = '4G$zf0'
+keys = ':set fdm=indent<CR>4G$zf0'
+
+[[case]]
+name = '4G$zf^'
+keys = ':set fdm=indent<CR>4G$zf^'
+
+[[case]]
+name = '4G$zfzj'
+keys = ':set fdm=indent<CR>4G$zfzj'
+
+[[case]]
+name = '4G$zf]z'
+keys = ':set fdm=indent<CR>4G$zf]z'
+
+[[case]]
+name = '4G$dzfj'
+keys = ':set fdm=indent<CR>4G$dzfj'
+
+[[case]]
+name = '4G$zfjj'
+keys = ':set fdm=indent<CR>4G$zfjj'
+
+[[case]]
+name = '4G$3zfj'
+keys = ':set fdm=indent<CR>4G$3zfj'
+
+[[case]]
+name = '4G$zf3j'
+keys = ':set fdm=indent<CR>4G$zf3j'
+
+[[case]]
+name = '4G$zfzk'
+keys = ':set fdm=indent<CR>4G$zfzk'
+
+[[case]]
+name = '4G$zf[z'
+keys = ':set fdm=indent<CR>4G$zf[z'

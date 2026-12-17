@@ -1,0 +1,9 @@
+[[case]]
+name = 'CTRL-^ inserts nothing between the letters of a command-line pattern'
+buffer = 'one two'
+keys = ':s/o<C-^>ne/X/<CR>'
+
+[[case]]
+name = 'CTRL-^ inserts nothing before or after a search term'
+buffer = 'one two'
+keys = '/<C-^>two<C-^><CR>'

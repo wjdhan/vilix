@@ -1,0 +1,83 @@
+# Conformance matrix, family `visual-block`: the entries owned by ticket 15.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-V'
+tag = 'CTRL-V'
+description = 'start blockwise Visual mode'
+ticket = 15
+status = "supported"
+cases = ['visual-block/lifecycle.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zp'
+tag = 'zp'
+description = 'paste in block-mode without trailing spaces'
+ticket = 15
+status = "supported"
+cases = ['visual-block/put.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zP'
+tag = 'zP'
+description = 'paste in block-mode without trailing spaces'
+ticket = 15
+status = "supported"
+cases = ['visual-block/put.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zy'
+tag = 'zy'
+description = 'yank without trailing spaces'
+ticket = 15
+status = "supported"
+cases = ['visual-block/put.toml', 'visual-block/force.toml']
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'CTRL-V'
+tag = 'o_CTRL-V'
+description = 'force operator to work blockwise'
+ticket = 15
+status = "supported"
+cases = ['visual-block/force.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'CTRL-V'
+tag = 'v_CTRL-V'
+description = 'make Visual mode blockwise or stop Visual mode'
+ticket = 15
+status = "supported"
+cases = ['visual-block/lifecycle.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'A'
+tag = 'v_b_A'
+description = 'block mode: append same text in all lines, after the highlighted area'
+ticket = 15
+status = "supported"
+cases = ['visual-block/insert.toml', 'visual-block/wide.toml', 'visual-block/virtualedit.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'I'
+tag = 'v_b_I'
+description = 'block mode: insert same text in all lines, before the highlighted area'
+ticket = 15
+status = "supported"
+cases = ['visual-block/insert.toml', 'visual-block/wide.toml', 'visual-block/virtualedit.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'O'
+tag = 'v_O'
+description = 'move horizontally to other corner of area'
+ticket = 15
+status = "supported"
+cases = ['visual-block/lifecycle.toml', 'visual-block/wide.toml']

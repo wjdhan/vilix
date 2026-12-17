@@ -1,0 +1,92 @@
+# The paragraph Motions `{` and `}`.
+
+[defaults]
+buffer = """
+para one line one
+para one line two
+
+para two
+
+
+para three
+  last
+"""
+
+[[product]]
+name = '{n}{key} in a paragraph'
+keys = '{n}{key}'
+cursor = [2, 5]
+axes = [
+  [{ key = '{' }, { key = '}' }],
+  [{ n = '' }, { n = '2' }, { n = '3' }, { n = '99' }],
+]
+
+[[product]]
+name = '{key} at the start of the buffer'
+keys = '{key}'
+axes = [[{ key = '{' }, { key = '}' }, { key = '2{' }]]
+
+[[product]]
+name = '{key} on an empty line'
+keys = '{key}'
+cursor = [3, 0]
+axes = [[{ key = '{' }, { key = '}' }, { key = '2}' }]]
+
+[[product]]
+name = '{key} between two empty lines'
+keys = '{key}'
+cursor = [6, 0]
+axes = [[{ key = '{' }, { key = '}' }, { key = 'k{' }, { key = 'k}' }]]
+
+[[product]]
+name = '{key} in the last line'
+keys = '{key}'
+cursor = [8, 3]
+axes = [[{ key = '{' }, { key = '}' }, { key = '$}' }, { key = '2}' }, { key = '}}' }]]
+
+[[product]]
+name = '{key} over nroff macros'
+keys = '{key}'
+buffer = """
+text
+.PP
+more text
+.IP item
+last text
+.SH Section
+end
+.xx not a macro
+x
+"""
+axes = [[{ key = '}' }, { key = '2}' }, { key = '3}' }, { key = '4}' }, { key = 'G{' }, { key = 'G2{' }, { key = ']]' }, { key = 'G[[' }, { key = '2)' }]]
+
+[[product]]
+name = '{key} in a buffer that ends with an empty line'
+keys = '{key}'
+buffer = "one\ntwo\n\n"
+axes = [[{ key = '}' }, { key = '2}' }, { key = 'd}' }, { key = 'jd}' }]]
+
+# ----- after an Operator -----
+[[product]]
+name = 'd{key}'
+keys = 'd{key}'
+cursor = [2, 5]
+axes = [[{ key = '{' }, { key = '}' }, { key = '2}' }, { key = '2{' }, { key = '99}' }]]
+
+[[product]]
+name = 'd{key} from the first column'
+keys = 'd{key}'
+cursor = [1, 0]
+axes = [[{ key = '}' }, { key = '2}' }]]
+
+[[product]]
+name = 'd{key} in the last paragraph'
+keys = 'd{key}'
+cursor = [7, 3]
+axes = [[{ key = '}' }, { key = '{' }]]
+
+[[product]]
+name = 'd{key} from an empty line'
+keys = 'd{key}'
+cursor = [3, 0]
+axes = [[{ key = '}' }, { key = '{' }]]

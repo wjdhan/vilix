@@ -1,0 +1,86 @@
+# What an executed register changes is one undo step, as what a mapping
+# changes is: a step ends where a typed key is read in Normal mode.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+ten
+"""
+
+[[case]]
+name = 'u after a macro undoes all it changed'
+keys = 'qaxjxq@au'
+
+[[case]]
+name = 'u after a macro with a count undoes every time'
+keys = 'qaxq3@au'
+
+[[case]]
+name = 'u twice after a macro executed twice'
+keys = 'qaxjxq@a@auu'
+
+[[case]]
+name = 'u with a count after a macro executed twice'
+keys = 'qaxjxq@a@a2u'
+
+[[case]]
+name = 'u after a macro that inserted twice'
+keys = 'qaix<Esc>jiy<Esc>q@au'
+
+[[case]]
+name = 'CTRL-R after u after a macro'
+keys = 'qaxjxq@au<C-r>'
+
+[[case]]
+name = 'u after a macro and a typed command'
+keys = 'qaxjxq@axu'
+
+[[case]]
+name = 'u after a typed command and a macro'
+keys = 'qaxjxqx@au'
+
+[[case]]
+name = 'u after a macro with an Ex command'
+keys = 'qa:s/e/E/<CR>jxq@au'
+
+[[case]]
+name = 'u after a macro with the dot command'
+keys = 'xqa.j.q@au'
+
+[[case]]
+name = 'u after a macro that executed another'
+keys = 'qbxlxqqa@bj@bq@au'
+
+[[case]]
+name = 'u in a macro undoes what the macro changed'
+keys = 'Oxxu<Esc>0"by$dd@b'
+
+[[case]]
+name = 'u in a macro, then a Change'
+keys = 'Oxxulx<Esc>0"by$dd@bu'
+
+[[case]]
+name = 'u after a macro that failed'
+keys = 'qaxjq9@au'
+
+[[case]]
+name = 'u after a macro that left Insert mode on'
+keys = 'Oix<Esc>0"by$dd@by<Esc>u'
+
+[[case]]
+name = 'u after a macro that changed text and left Insert mode on'
+keys = 'Oxix<Esc>0"by$dd@by<Esc>u'
+
+[[case]]
+name = 'u after a macro that left an Operator waiting'
+keys = 'Oxd<Esc>0"by$dd@bwu'
+
+[[case]]
+name = 'u after a mapping undoes all it changed'
+keys = ':nmap Z xjx<CR>Zu'
+
+[[case]]
+name = 'u after a mapping that executed a macro'
+keys = 'qaxq:nmap Z @aj@a<CR>Zu'

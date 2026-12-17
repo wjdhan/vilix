@@ -1,0 +1,91 @@
+# <Insert> in a command line: toggles between insert and overstrike.
+#
+# A command line itself is not in a Golden: each case runs the line, and the
+# text of the buffer and the registers `:` and `/` show what was typed.
+
+[defaults]
+buffer = """
+one two three four
+five six seven
+"""
+
+[[case]]
+name = 'Insert: typed characters replace'
+keys = ':s/one/abc/<Left><Left><Left><Left><Insert>XY<CR>'
+
+[[case]]
+name = 'Insert twice: typed characters are inserted again'
+keys = ':s/one/abc/<Left><Left><Left><Left><Insert>X<Insert>Y<CR>'
+
+[[case]]
+name = 'Insert three times'
+keys = ':s/one/abc/<Left><Left><Left><Left><Insert>X<Insert>Y<Insert>Z<CR>'
+
+[[case]]
+name = 'Insert at the end: typed characters are appended'
+keys = ':s/one/abc<Insert>X/<CR>'
+
+[[case]]
+name = 'Insert: typing goes on past the end'
+keys = ':s/one/ab<Left><Insert>XY/<CR>'
+
+[[case]]
+name = 'Insert on an empty command line'
+keys = ':<Insert>s/one/X/<CR>'
+
+[[case]]
+name = 'Insert first, typed over later'
+keys = ':<Insert>x/one/abc/<C-b>s<CR>'
+
+[[case]]
+name = 'Insert does not last into the next command line'
+keys = ':<Insert><Esc>:/one/X/<C-b>s<CR>'
+
+[[case]]
+name = 'Insert does not last after a command line that ran'
+keys = ':<Insert>s/one/X/<CR>:/X/Y/<C-b>s<CR>'
+
+[[case]]
+name = 'Insert: a character replaces a wide character'
+keys = ':s/one/한글/<Left><Left><Left><Insert>X<CR>'
+
+[[case]]
+name = 'Insert: a wide character replaces a character'
+keys = ':s/one/abc/<Left><Left><Left><Left><Insert>한<CR>'
+
+[[case]]
+name = 'Insert: a character replaces a character with its combining marks'
+keys = ':s/one/é́x/<C-b><Right><Right><Right><Right><Right><Right><Insert>X<CR>'
+
+[[case]]
+name = 'Insert: BS deletes and puts nothing back'
+keys = ':s/one/abc/<Left><Left><Left><Left><Insert>XY<BS><CR>'
+
+[[case]]
+name = 'Insert: Del deletes the character under the cursor'
+keys = ':s/one/abc/<Left><Left><Left><Left><Insert><Del>X<CR>'
+
+[[case]]
+name = 'Insert: CTRL-W deletes the word in front of the cursor'
+keys = ':s/one/ab cd/<Left><Left><Left><Insert><C-w>X<CR>'
+
+[[case]]
+name = 'Insert: a space replaces'
+keys = ':s/one/abc/<Left><Left><Left><Insert><Space><CR>'
+
+[[case]]
+name = 'Insert in a search'
+keys = '/txo<C-b><Right><Insert>w<CR>'
+
+[[case]]
+name = 'Insert in a backward search'
+cursor = [2, 0]
+keys = '?txo<C-b><Right><Insert>w<CR>'
+
+[[case]]
+name = 'Insert: a character typed after CTRL-V replaces'
+keys = ':s/one/abc/<Left><Left><Left><Left><Insert><C-v>Z<CR>'
+
+[[case]]
+name = 'Insert: a character typed by its value replaces'
+keys = ':s/one/abc/<Left><Left><Left><Left><Insert><C-v>065Y<CR>'

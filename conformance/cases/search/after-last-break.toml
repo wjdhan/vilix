@@ -1,0 +1,58 @@
+# A pattern whose match begins after a line break: `\n\zs`. After the last
+# line break of the buffer there is no text, and no match begins there.
+
+[[product]]
+name = '{key}{pat} then {then} from {at}'
+keys = '{at}{key}{pat}<CR>{then}'
+buffer = "foo\nbar\nbaz\n"
+axes = [
+  [{ at = 'gg0' }, { at = 'G$' }, { at = 'j' }],
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '\n\zs' }, { pat = 'r\n\zs' }, { pat = 'z\n\zs' }, { pat = '\n\zsb' }, { pat = '\n\zs\n*' }, { pat = '\_s\zs' }, { pat = 'a.\n\zs' }, { pat = '$\n\zs' }, { pat = '\n\zs$' }, { pat = '\n\zsx*' }],
+  [{ then = '' }, { then = 'n' }, { then = '2n' }, { then = '3n' }, { then = '5n' }, { then = 'N' }, { then = '2N' }, { then = '3N' }, { then = 'nn' }, { then = 'nN' }],
+]
+
+[[product]]
+name = '{n}{key}{pat} from {at}'
+keys = '{at}{n}{key}{pat}<CR>'
+buffer = "foo\nbar\nbaz\n"
+axes = [
+  [{ at = 'gg0' }, { at = 'G$' }, { at = 'j' }],
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '\n\zs' }, { pat = 'z\n\zs' }, { pat = '\_s\zs' }, { pat = 'a.\n\zs' }],
+  [{ n = '2' }, { n = '3' }, { n = '4' }, { n = '7' }],
+]
+
+[[product]]
+name = '{key}{pat} then {then} from {at}, wrapscan off'
+keys = '{at}{key}{pat}<CR>{then}'
+buffer = "foo\nbar\nbaz\n"
+options = { wrapscan = false }
+axes = [
+  [{ at = 'gg0' }, { at = 'G$' }, { at = 'j' }],
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '\n\zs' }, { pat = 'z\n\zs' }, { pat = 'a.\n\zs' }],
+  [{ then = '' }, { then = 'n' }, { then = '2n' }, { then = '3n' }, { then = 'N' }, { then = '2N' }],
+]
+
+[[product]]
+name = '{key}{pat} then {then} from {at}, the last line empty'
+keys = '{at}{key}{pat}<CR>{then}'
+buffer = "foo\n\n"
+axes = [
+  [{ at = 'gg0' }, { at = 'G' }],
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '\n\zs' }, { pat = 'o\n\zs' }, { pat = '\n\n\zs' }, { pat = '^\n\zs' }],
+  [{ then = '' }, { then = 'n' }, { then = '2n' }, { then = 'N' }, { then = '2N' }],
+]
+
+[[product]]
+name = '{op}{key}{pat} from {at}'
+keys = '{at}{op}{key}{pat}<CR>'
+buffer = "foo\nbar\nbaz\n"
+axes = [
+  [{ at = 'gg0' }, { at = 'G$' }, { at = 'jl' }],
+  [{ op = 'd' }, { op = 'y' }],
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '\n\zs' }, { pat = 'z\n\zs' }, { pat = 'a.\n\zs' }, { pat = 'r\n\zs' }],
+]

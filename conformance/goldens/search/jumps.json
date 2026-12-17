@@ -1,0 +1,14 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"/foo<CR> then ","input":"45c1b978ebfa0894","text":"origin\nfirst foo\nsecond foo\n","cursor":[2,6],"registers":{"/":{"text":"foo","type":"charwise"}},"marks":{"'":[1,2]}},
+    {"name":"/foo<CR> then <C-o>","input":"fe3dea6fc672599d","text":"origin\nfirst foo\nsecond foo\n","cursor":[1,2],"registers":{"/":{"text":"foo","type":"charwise"}},"marks":{"'":[2,6]}},
+    {"name":"/foo<CR> then `'","input":"20dc1c9092e3ffc1","text":"origin\nfirst foo\nsecond foo\n","cursor":[1,2],"registers":{"/":{"text":"foo","type":"charwise"}},"marks":{"'":[2,6]}},
+    {"name":"/foo<Esc> then ","input":"28bbab683f1dca66","text":"origin\nfirst foo\nsecond foo\n","cursor":[1,2]},
+    {"name":"/foo<Esc> then <C-o>","input":"2cbb4917aeecd197","text":"origin\nfirst foo\nsecond foo\n","cursor":[1,2]},
+    {"name":"/foo<Esc> then `'","input":"826ca8e519f47baf","text":"origin\nfirst foo\nsecond foo\n","cursor":[1,2]},
+    {"name":"/absent<CR> then ","input":"40707f90a8d7f083","text":"origin\nfirst foo\nsecond foo\n","cursor":[1,2],"registers":{"/":{"text":"absent","type":"charwise"}}},
+    {"name":"/absent<CR> then <C-o>","input":"dd9e7f7fb4c0f820","text":"origin\nfirst foo\nsecond foo\n","cursor":[1,2],"registers":{"/":{"text":"absent","type":"charwise"}}},
+    {"name":"/absent<CR> then `'","input":"eee65c9266f4af7a","text":"origin\nfirst foo\nsecond foo\n","cursor":[1,2],"registers":{"/":{"text":"absent","type":"charwise"}}}
+  ]
+}

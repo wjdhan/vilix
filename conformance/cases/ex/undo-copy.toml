@@ -1,0 +1,187 @@
+# Undo and redo of `:copy`: where the cursor and the marks are left, from
+# the cursor in three lines.
+
+[defaults]
+buffer = """
+one
+  two
+three four
+    five
+six
+
+eight
+"""
+
+[[product]]
+name = 'from 1: {line}{then}'
+keys = ':{line}<CR>{then}'
+cursor = [1, 2]
+axes = [
+  [
+    { line = '1,1t 0' },
+    { line = '1,1t 1' },
+    { line = '1,1t 2' },
+    { line = '1,1t 3' },
+    { line = '1,1t 4' },
+    { line = '1,1t 5' },
+    { line = '1,1t 6' },
+    { line = '1,1t 7' },
+    { line = '2,3t 0' },
+    { line = '2,3t 1' },
+    { line = '2,3t 2' },
+    { line = '2,3t 3' },
+    { line = '2,3t 4' },
+    { line = '2,3t 5' },
+    { line = '2,3t 6' },
+    { line = '2,3t 7' },
+    { line = '3,3t 0' },
+    { line = '3,3t 1' },
+    { line = '3,3t 2' },
+    { line = '3,3t 3' },
+    { line = '3,3t 4' },
+    { line = '3,3t 5' },
+    { line = '3,3t 6' },
+    { line = '3,3t 7' },
+    { line = '4,6t 0' },
+    { line = '4,6t 1' },
+    { line = '4,6t 2' },
+    { line = '4,6t 3' },
+    { line = '4,6t 4' },
+    { line = '4,6t 5' },
+    { line = '4,6t 6' },
+    { line = '4,6t 7' },
+    { line = '7,7t 0' },
+    { line = '7,7t 1' },
+    { line = '7,7t 2' },
+    { line = '7,7t 3' },
+    { line = '7,7t 4' },
+    { line = '7,7t 5' },
+    { line = '7,7t 6' },
+    { line = '7,7t 7' },
+    { line = '5,7t 0' },
+    { line = '5,7t 1' },
+    { line = '5,7t 2' },
+    { line = '5,7t 3' },
+    { line = '5,7t 4' },
+    { line = '5,7t 5' },
+    { line = '5,7t 6' },
+    { line = '5,7t 7' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]
+
+[[product]]
+name = 'from 3: {line}{then}'
+keys = ':{line}<CR>{then}'
+cursor = [3, 6]
+axes = [
+  [
+    { line = '1,1t 0' },
+    { line = '1,1t 1' },
+    { line = '1,1t 2' },
+    { line = '1,1t 3' },
+    { line = '1,1t 4' },
+    { line = '1,1t 5' },
+    { line = '1,1t 6' },
+    { line = '1,1t 7' },
+    { line = '2,3t 0' },
+    { line = '2,3t 1' },
+    { line = '2,3t 2' },
+    { line = '2,3t 3' },
+    { line = '2,3t 4' },
+    { line = '2,3t 5' },
+    { line = '2,3t 6' },
+    { line = '2,3t 7' },
+    { line = '3,3t 0' },
+    { line = '3,3t 1' },
+    { line = '3,3t 2' },
+    { line = '3,3t 3' },
+    { line = '3,3t 4' },
+    { line = '3,3t 5' },
+    { line = '3,3t 6' },
+    { line = '3,3t 7' },
+    { line = '4,6t 0' },
+    { line = '4,6t 1' },
+    { line = '4,6t 2' },
+    { line = '4,6t 3' },
+    { line = '4,6t 4' },
+    { line = '4,6t 5' },
+    { line = '4,6t 6' },
+    { line = '4,6t 7' },
+    { line = '7,7t 0' },
+    { line = '7,7t 1' },
+    { line = '7,7t 2' },
+    { line = '7,7t 3' },
+    { line = '7,7t 4' },
+    { line = '7,7t 5' },
+    { line = '7,7t 6' },
+    { line = '7,7t 7' },
+    { line = '5,7t 0' },
+    { line = '5,7t 1' },
+    { line = '5,7t 2' },
+    { line = '5,7t 3' },
+    { line = '5,7t 4' },
+    { line = '5,7t 5' },
+    { line = '5,7t 6' },
+    { line = '5,7t 7' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]
+
+[[product]]
+name = 'from 6: {line}{then}'
+keys = ':{line}<CR>{then}'
+cursor = [6, 0]
+axes = [
+  [
+    { line = '1,1t 0' },
+    { line = '1,1t 1' },
+    { line = '1,1t 2' },
+    { line = '1,1t 3' },
+    { line = '1,1t 4' },
+    { line = '1,1t 5' },
+    { line = '1,1t 6' },
+    { line = '1,1t 7' },
+    { line = '2,3t 0' },
+    { line = '2,3t 1' },
+    { line = '2,3t 2' },
+    { line = '2,3t 3' },
+    { line = '2,3t 4' },
+    { line = '2,3t 5' },
+    { line = '2,3t 6' },
+    { line = '2,3t 7' },
+    { line = '3,3t 0' },
+    { line = '3,3t 1' },
+    { line = '3,3t 2' },
+    { line = '3,3t 3' },
+    { line = '3,3t 4' },
+    { line = '3,3t 5' },
+    { line = '3,3t 6' },
+    { line = '3,3t 7' },
+    { line = '4,6t 0' },
+    { line = '4,6t 1' },
+    { line = '4,6t 2' },
+    { line = '4,6t 3' },
+    { line = '4,6t 4' },
+    { line = '4,6t 5' },
+    { line = '4,6t 6' },
+    { line = '4,6t 7' },
+    { line = '7,7t 0' },
+    { line = '7,7t 1' },
+    { line = '7,7t 2' },
+    { line = '7,7t 3' },
+    { line = '7,7t 4' },
+    { line = '7,7t 5' },
+    { line = '7,7t 6' },
+    { line = '7,7t 7' },
+    { line = '5,7t 0' },
+    { line = '5,7t 1' },
+    { line = '5,7t 2' },
+    { line = '5,7t 3' },
+    { line = '5,7t 4' },
+    { line = '5,7t 5' },
+    { line = '5,7t 6' },
+    { line = '5,7t 7' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]

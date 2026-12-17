@@ -1,0 +1,11 @@
+[defaults]
+buffer = "   first\n   second\n   third\n"
+cursor = [2, 0]
+
+[[product]]
+name = 'from {pos}: {change}'
+keys = '{pos}{change}'
+axes = [
+  [{pos='0'}, {pos='l'}, {pos='4l'}],
+  [{change='cc'}, {change='2cc'}, {change='ck'}, {change='Vjc'}, {change='Vkc'}, {change='S'}]
+]

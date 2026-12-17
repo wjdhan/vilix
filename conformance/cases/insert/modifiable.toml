@@ -1,0 +1,43 @@
+# Insert mode in a buffer that takes no change (ticket 12): `modifiable`
+# switched off in the middle of an insert. Blockwise `I` and `A` are in
+# `modifiable-block.toml`, the corner of a block over tabs in
+# `modifiable-tabs.toml`.
+
+[defaults]
+buffer = """
+one two three
+  four five
+six
+"""
+
+# `modifiable` goes off while Insert mode is on: what is typed after that
+# changes nothing, and Insert mode goes on.
+[[product]]
+name = 'switched off in an insert: {start} {keys}'
+cursor = [2, 4]
+keys = '{start}ab<C-o>:set noma<CR>{keys}'
+axes = [
+  [{ start = 'i' }, { start = 'A' }, { start = 'o' }, { start = '3i' }, { start = '2o' }],
+  [
+    { keys = '' }, { keys = '<Esc>' }, { keys = 'c' }, { keys = 'c<Esc>' },
+    { keys = '<BS><Esc>' }, { keys = '<C-h>' }, { keys = '<Del><Esc>' },
+    { keys = '<C-w><Esc>' }, { keys = '<C-u><Esc>' }, { keys = '<CR><Esc>' },
+    { keys = '<Tab><Esc>' }, { keys = '<C-t><Esc>' }, { keys = '<C-d><Esc>' },
+    { keys = '<C-e><Esc>' }, { keys = '<C-y><Esc>' }, { keys = '<C-a><Esc>' },
+    { keys = '<C-@>' }, { keys = '<C-r>.<Esc>' }, { keys = '<Left>c<Esc>' },
+    { keys = '<Up>c<Esc>' }, { keys = '<C-o>x<Esc>' }, { keys = '<C-o>dd' },
+    { keys = '<Esc>u' }, { keys = 'c<Esc>.' }, { keys = '<Esc>ic<Esc>' },
+    { keys = 'c<Esc>gi' }, { keys = '<C-o>:set ma<CR>c<Esc>' },
+    { keys = 'c<C-o>:set ma<CR>d<Esc>u' },
+  ],
+]
+
+# Undo and redo change text too.
+[[product]]
+name = 'switched off after {change}: {keys}'
+cursor = [2, 4]
+keys = '{change}:set noma<CR>{keys}'
+axes = [
+  [{ change = 'ix<Esc>' }, { change = 'ix<Esc>u' }, { change = 'ddix<Esc>uu' }],
+  [{ keys = 'u' }, { keys = '<C-r>' }, { keys = '2u' }, { keys = 'u<C-r>' }, { keys = 'ju' }],
+]

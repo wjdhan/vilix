@@ -1,0 +1,209 @@
+# Conformance matrix, family `operators`: the entries owned by ticket 11.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-A'
+tag = 'CTRL-A'
+description = 'add N to number at/after cursor'
+ticket = 11
+status = "supported"
+cases = ['operators/number.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-X'
+tag = 'CTRL-X'
+description = 'subtract N from number at/after cursor'
+ticket = 11
+status = "supported"
+cases = ['operators/number.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '!{motion}{filter}'
+tag = '!'
+description = '2 filter Nmove text through the {filter} command'
+ticket = 11
+status = "supported"
+cases = ['operators/filter.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '!!{filter}'
+tag = '!!'
+description = 'filter N lines through the {filter} command'
+ticket = 11
+status = "supported"
+cases = ['operators/filter.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<{motion}'
+tag = '<'
+description = "shift Nmove lines one 'shiftwidth' leftwards"
+ticket = 11
+status = "supported"
+cases = ['operators/shift.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<<'
+tag = '<<'
+description = "shift N lines one 'shiftwidth' leftwards"
+ticket = 11
+status = "supported"
+cases = ['operators/shift.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '={motion}'
+tag = '='
+description = 'filter Nmove lines through "indent"'
+ticket = 11
+status = "supported"
+cases = ['operators/shift.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '=='
+tag = '=='
+description = 'filter N lines through "indent"'
+ticket = 11
+status = "supported"
+cases = ['operators/shift.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '>{motion}'
+tag = '>'
+description = "shift Nmove lines one 'shiftwidth' rightwards"
+ticket = 11
+status = "supported"
+cases = ['operators/shift.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '>>'
+tag = '>>'
+description = "shift N lines one 'shiftwidth' rightwards"
+ticket = 11
+status = "supported"
+cases = ['operators/shift.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'J'
+tag = 'J'
+description = 'Join N lines; default is 2'
+ticket = 11
+status = "supported"
+cases = ['operators/join.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'r{char}'
+tag = 'r'
+description = 'replace N chars with {char}'
+ticket = 11
+status = "supported"
+cases = ['operators/replace.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '~'
+tag = '~'
+description = "'tildeop' off: switch case of N characters under cursor and move the cursor N characters to the right"
+ticket = 11
+status = "supported"
+cases = ['operators/letter.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '~{motion}'
+tag = '~'
+description = "'tildeop' on: switch case of Nmove text"
+ticket = 11
+status = "supported"
+cases = ['operators/letter.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g?'
+tag = 'g?'
+description = 'Rot13 encoding operator'
+ticket = 11
+status = "supported"
+cases = ['operators/letter.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g??'
+tag = 'g?g?'
+description = 'Rot13 encode current line'
+ticket = 11
+status = "supported"
+cases = ['operators/letter.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g?g?'
+tag = 'g?g?'
+description = 'Rot13 encode current line'
+ticket = 11
+status = "supported"
+cases = ['operators/letter.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gJ'
+tag = 'gJ'
+description = 'join lines without inserting space'
+ticket = 11
+status = "supported"
+cases = ['operators/join.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gU{motion}'
+tag = 'gU'
+description = 'make Nmove text uppercase'
+ticket = 11
+status = "supported"
+cases = ['operators/letter.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gq{motion}'
+tag = 'gq'
+description = 'format Nmove text'
+ticket = 11
+status = "supported"
+cases = ['operators/format.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gu{motion}'
+tag = 'gu'
+description = 'make Nmove text lowercase'
+ticket = 11
+status = "supported"
+cases = ['operators/letter.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gw{motion}'
+tag = 'gw'
+description = 'format Nmove text and keep cursor'
+ticket = 11
+status = "supported"
+cases = ['operators/format.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g~{motion}'
+tag = 'g~'
+description = 'swap case for Nmove text'
+ticket = 11
+status = "supported"
+cases = ['operators/letter.toml']

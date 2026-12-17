@@ -1,0 +1,361 @@
+# Where `u` and `CTRL-R` leave the cursor.
+
+[defaults]
+buffer = """
+one two three
+  four five
+six
+six
+six
+seven eight
+"""
+
+[[case]]
+name = 'u after dw from the end of the line'
+cursor = [1, 4]
+keys = 'dw$u'
+
+[[case]]
+name = 'CTRL-R after dw from another line'
+cursor = [1, 4]
+keys = 'dwuG<C-r>'
+
+[[case]]
+name = 'u after x at the end of a line'
+cursor = [1, 12]
+keys = 'xu'
+
+[[case]]
+name = 'u after x from the first line'
+cursor = [2, 6]
+keys = 'xggu'
+
+[[case]]
+name = 'CTRL-R after x from the last line'
+cursor = [2, 6]
+keys = 'xuG<C-r>'
+
+[[case]]
+name = 'u after dd from below'
+cursor = [2, 6]
+keys = 'ddjju'
+
+[[case]]
+name = 'CTRL-R after dd from below'
+cursor = [2, 6]
+keys = 'dduG<C-r>'
+
+[[case]]
+name = 'u after dd on the last line'
+cursor = [6, 6]
+keys = 'ddu'
+
+[[case]]
+name = 'CTRL-R after dd on the last line'
+cursor = [6, 6]
+keys = 'ddu<C-r>'
+
+[[case]]
+name = 'u after an append at the end of a line'
+cursor = [1, 4]
+keys = 'A foo<Esc>ggu'
+
+[[case]]
+name = 'CTRL-R after an append at the end of a line'
+cursor = [1, 4]
+keys = 'A foo<Esc>ggu<C-r>'
+
+[[case]]
+name = 'u after a line opened below'
+cursor = [1, 4]
+keys = 'ofoo<Esc>u'
+
+[[case]]
+name = 'CTRL-R after a line opened below'
+cursor = [1, 4]
+keys = 'ofoo<Esc>u<C-r>'
+
+[[case]]
+name = 'u after a line opened above'
+cursor = [2, 4]
+keys = 'Ofoo<Esc>u'
+
+[[case]]
+name = 'CTRL-R after a line opened above'
+cursor = [2, 4]
+keys = 'Ofoo<Esc>u<C-r>'
+
+[[case]]
+name = 'u after cw'
+cursor = [1, 4]
+keys = 'cwfoo<Esc>u'
+
+[[case]]
+name = 'CTRL-R after cw'
+cursor = [1, 4]
+keys = 'cwfoo<Esc>u<C-r>'
+
+[[case]]
+name = 'u after r'
+cursor = [1, 4]
+keys = 'rXu'
+
+[[case]]
+name = 'u after a change of case'
+cursor = [1, 4]
+keys = '~u'
+
+[[case]]
+name = 'u after a change of case of a line'
+cursor = [2, 6]
+keys = 'g~~u'
+
+[[case]]
+name = 'CTRL-R after a change of case of a line'
+cursor = [2, 6]
+keys = 'g~~u<C-r>'
+
+[[case]]
+name = 'u after shifting a line'
+cursor = [2, 6]
+keys = '>>u'
+
+[[case]]
+name = 'CTRL-R after shifting a line'
+cursor = [2, 6]
+keys = '>>u<C-r>'
+
+[[case]]
+name = 'u after shifting three lines'
+cursor = [2, 6]
+keys = '3>>u'
+
+[[case]]
+name = 'u after 3J'
+cursor = [1, 4]
+keys = '3Ju'
+
+[[case]]
+name = 'CTRL-R after 3J'
+cursor = [1, 4]
+keys = '3Ju<C-r>'
+
+[[case]]
+name = 'u after a put of characters'
+cursor = [1, 4]
+keys = 'ywwPu'
+
+[[case]]
+name = 'CTRL-R after a put of characters'
+cursor = [1, 4]
+keys = 'ywwPu<C-r>'
+
+[[case]]
+name = 'u after a put of a line'
+cursor = [2, 6]
+keys = 'yyjpu'
+
+[[case]]
+name = 'CTRL-R after a put of a line'
+cursor = [2, 6]
+keys = 'yyjpu<C-r>'
+
+[[case]]
+name = 'u after a change on an indented line'
+cursor = [2, 0]
+keys = 'xu'
+
+[[case]]
+name = 'u after dd of an indented line'
+cursor = [2, 6]
+keys = 'ddu'
+
+[[case]]
+name = 'u after dd above an indented line'
+cursor = [1, 4]
+keys = 'ddu'
+
+[[case]]
+name = 'u after d of three lines'
+cursor = [1, 4]
+keys = 'd2ju'
+
+[[case]]
+name = 'CTRL-R after d of three lines'
+cursor = [1, 4]
+keys = 'd2ju<C-r>'
+
+[[case]]
+name = 'u after dG'
+cursor = [2, 4]
+keys = 'dGu'
+
+[[case]]
+name = 'u after a change of the whole buffer'
+cursor = [2, 4]
+keys = 'ggdGu'
+
+[[case]]
+name = 'CTRL-R after a change of the whole buffer'
+cursor = [2, 4]
+keys = 'ggdGu<C-r>'
+
+[[case]]
+name = '2u after changes on two lines'
+cursor = [1, 4]
+keys = 'xjx2u'
+
+[[case]]
+name = '2 CTRL-R after changes on two lines'
+cursor = [1, 4]
+keys = 'xjx2u2<C-r>'
+
+[[case]]
+name = 'u after an insert at the start of a line'
+cursor = [2, 0]
+keys = 'ifoo <Esc>u'
+
+[[case]]
+name = 'u after an insert with a count'
+cursor = [1, 4]
+keys = '3ifoo<Esc>u'
+
+[[case]]
+name = 'u after an insert of lines'
+cursor = [1, 4]
+keys = 'ia<CR>b<CR>c<Esc>u'
+
+[[case]]
+name = 'CTRL-R after an insert of lines'
+cursor = [1, 4]
+keys = 'ia<CR>b<CR>c<Esc>u<C-r>'
+
+[[case]]
+name = 'u after D'
+cursor = [1, 4]
+keys = 'Du'
+
+[[case]]
+name = 'u after C'
+cursor = [1, 4]
+keys = 'Cfoo<Esc>u'
+
+[[case]]
+name = 'u after S on an indented line'
+cursor = [2, 6]
+keys = 'Sfoo<Esc>u'
+
+[[case]]
+name = 'u after J on the last but one line'
+cursor = [5, 0]
+keys = 'Ju'
+
+[[case]]
+name = 'u after xp'
+cursor = [1, 4]
+keys = 'xpu'
+
+[[case]]
+name = 'uu after xp'
+cursor = [1, 4]
+keys = 'xpuu'
+
+[[case]]
+name = 'g~~ on an indented line'
+cursor = [2, 6]
+keys = 'g~~'
+
+[[case]]
+name = 'u after gUU on an indented line'
+cursor = [2, 6]
+keys = 'gUUu'
+
+[[case]]
+name = 'CTRL-R after guu from another line'
+cursor = [2, 6]
+keys = 'gUUuG<C-r>'
+
+[[case]]
+name = 'u after gUj'
+cursor = [2, 6]
+keys = 'gUju'
+
+[[case]]
+name = 'CTRL-R after gUj'
+cursor = [2, 6]
+keys = 'gUju<C-r>'
+
+[[case]]
+name = 'u after gUk'
+cursor = [2, 6]
+keys = 'gUku'
+
+[[case]]
+name = 'u after gUw'
+cursor = [2, 7]
+keys = 'gUwu'
+
+[[case]]
+name = 'u after g?? from another line'
+cursor = [2, 6]
+keys = 'g??ggu'
+
+[[case]]
+name = 'u after a change of case in Visual mode'
+cursor = [2, 7]
+keys = 'viwUu'
+
+[[case]]
+name = 'u after a change of case of lines in Visual mode'
+cursor = [2, 6]
+keys = 'VkUu'
+
+[[case]]
+name = 'u after yyP'
+cursor = [2, 6]
+keys = 'yyPu'
+
+[[case]]
+name = 'CTRL-R after yyP'
+cursor = [2, 6]
+keys = 'yyPu<C-r>'
+
+[[case]]
+name = 'CTRL-R after a put of two lines above'
+cursor = [2, 6]
+keys = '2yyPu<C-r>'
+
+[[case]]
+name = 'CTRL-R after a put of two lines below'
+cursor = [2, 6]
+keys = '2yypu<C-r>'
+
+[[case]]
+name = 'CTRL-R after a put of a line above with a count'
+cursor = [2, 6]
+keys = 'yy3Pu<C-r>'
+
+[[case]]
+name = 'u after gJ'
+cursor = [2, 6]
+keys = 'gJu'
+
+[[case]]
+name = 'u after cc'
+cursor = [2, 6]
+keys = 'ccfoo<Esc>u'
+
+[[case]]
+name = 'CTRL-R after cc'
+cursor = [2, 6]
+keys = 'ccfoo<Esc>u<C-r>'
+
+[[case]]
+name = 'gUU with a count on an indented line'
+cursor = [2, 6]
+keys = '2gUU'
+
+[[case]]
+name = 'u after gUU with a count on an indented line'
+cursor = [2, 6]
+keys = '2gUUu'

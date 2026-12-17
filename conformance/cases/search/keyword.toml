@@ -1,0 +1,50 @@
+# `iskeyword` says what `\k`, `\K` and `[:keyword:]` match, and what the
+# word under the cursor is.
+
+[[product]]
+name = '{n}{key}{pat} with a dash in iskeyword'
+keys = '{n}{key}{pat}<CR>'
+buffer = "µa-b c x-y 1-2\nfoo-bar foo bar-foo\n"
+cursor = [1, 6]
+options = { iskeyword = '@,48-57,_,192-255,-' }
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '\k\+' }, { pat = '\K\+' }, { pat = '[[:keyword:]]\+' }, { pat = '\k\k\k\k' }, { pat = '\_k\+' }, { pat = '-\k' }, { pat = 'foo\k*' }],
+  [{ n = '' }, { n = '2' }, { n = '9' }],
+]
+
+[[product]]
+name = '{n}{key}{pat} with iskeyword a-c'
+keys = '{n}{key}{pat}<CR>'
+buffer = "ab1 c2d\ncab abc dcbad\n"
+cursor = [1, 4]
+options = { iskeyword = 'a-c' }
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '\k\+' }, { pat = '\K\k' }, { pat = '[[:keyword:]]\+ ' }, { pat = '\k\+$' }, { pat = '\c\k\+' }],
+  [{ n = '' }, { n = '2' }, { n = '9' }],
+]
+
+[[product]]
+name = '{n}{key}{pat} with only digits in iskeyword'
+keys = '{n}{key}{pat}<CR>'
+buffer = "ab1 c2d\ncab 12 abc 3\n"
+cursor = [1, 4]
+options = { iskeyword = '48-57' }
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '\k\+' }, { pat = '\K' }, { pat = '[[:keyword:]]\+ ' }, { pat = '\k$' }],
+  [{ n = '' }, { n = '2' }, { n = '9' }],
+]
+
+[[product]]
+name = '{n}{key}{pat} with letters taken out of iskeyword'
+keys = '{n}{key}{pat}<CR>'
+buffer = "abcd@e f\nd@e abc xyz\n"
+cursor = [1, 7]
+options = { iskeyword = '@,^a-c,@-@' }
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '\k\+' }, { pat = '\K\+' }, { pat = '@\k' }],
+  [{ n = '' }, { n = '2' }, { n = '9' }],
+]

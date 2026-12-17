@@ -1,0 +1,135 @@
+# Ex line addresses (`:help cmdline-ranges`), shown by `:>` and by the bare
+# range, which goes to its last line.
+
+[defaults]
+buffer = """
+one
+two
+three
+four
+five
+six
+seven
+"""
+cursor = [3, 1]
+
+[[product]]
+name = 'line numbers and symbols: {range}'
+keys = ':{range}><CR>'
+axes = [[
+  { range = '2' }, { range = '2,4' }, { range = '1,$' }, { range = '$' }, { range = '.' },
+  { range = '%' }, { range = '.,$' }, { range = ',5' }, { range = '2,' }, { range = ',' },
+  { range = ';' }, { range = '1,2,5' }, { range = '0' }, { range = '0,2' }, { range = '7' },
+  { range = '1,7' }, { range = ' 2 , 4 ' }, { range = '2,4 ' }, { range = '::2' }, { range = '2,%' },
+  { range = '%;' },
+]]
+
+[[product]]
+name = 'offsets: {range}'
+keys = ':{range}><CR>'
+axes = [[
+  { range = '+' }, { range = '++' }, { range = '-' }, { range = '--' }, { range = '.+2' },
+  { range = '.-1,.+1' }, { range = '$-1' }, { range = '2+1' }, { range = '.2' }, { range = '2 1' },
+  { range = '+1,+2' }, { range = '-2,+2' }, { range = '2+-+' }, { range = '6--' }, { range = '$-6' },
+  { range = '.+4' }, { range = '+3,$' }, { range = '2+3,$-1' }, { range = '-2' }, { range = '+4' },
+]]
+
+[[product]]
+name = 'the separator: {range}'
+keys = ':{range}><CR>'
+axes = [[
+  { range = '2;+1' }, { range = '2,+1' }, { range = '5;+2' }, { range = '1;+1;+1' }, { range = '2;.' },
+  { range = '6;' }, { range = '4;$' }, { range = '2;+1,+1' }, { range = '5;-3,+1' }, { range = '4;+1;+1' },
+]]
+
+[[product]]
+name = 'out of range: {range}'
+keys = ':{range}><CR>'
+axes = [[
+  { range = '8' }, { range = '99' }, { range = '.+5' }, { range = '-3' }, { range = '$+1' },
+  { range = '2,8' }, { range = '2--5' }, { range = '6;+2' }, { range = '-9,2' }, { range = '8,9' },
+]]
+
+[[product]]
+name = 'marks: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = "majjmb:'a,'b><CR>" }, { keys = "jmagg:'a><CR>" }, { keys = ":'q><CR>" }, { keys = ":'a,'b><CR>" },
+  { keys = "Vj<Esc>gg:'<lt>,'>><CR>" }, { keys = "yjG:'[,']><CR>" }, { keys = "G:''><CR>" }, { keys = "ggjmAG:'A><CR>" },
+  { keys = "ix<Esc>G:'.><CR>" }, { keys = "ix<Esc>G:'^><CR>" }, { keys = "majjmb:'a+1,'b-1><CR>" }, { keys = "mzG:'z;+1><CR>" },
+  { keys = "Vj<Esc>gg:*><CR>" }, { keys = "majjmb:'b,'a><CR>y" }, { keys = "G:`a><CR>" }, { keys = "majj:'a,.><CR>" },
+]]
+
+[[product]]
+name = 'patterns: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':/t/><CR>' }, { keys = ':?o?><CR>' }, { keys = ':/f/,/s/><CR>' }, { keys = ':/f/;/s/><CR>' },
+  { keys = ':/f/+1><CR>' }, { keys = ':?t?-1><CR>' }, { keys = ':/zzz/><CR>' }, { keys = ':5/o/><CR>' },
+  { keys = ':/f//s/><CR>' }, { keys = ':/t/><CR>n' }, { keys = '/fi<CR>gg:\/><CR>' }, { keys = '/o<CR>:\?><CR>' },
+  { keys = ':\&><CR>' }, { keys = ':/e$/><CR>' }, { keys = ':/t\|s/><CR>' }, { keys = ':/t<CR>' },
+  { keys = ':?e?,/v/><CR>' }, { keys = ':/F/><CR>' }, { keys = ':1;/e/><CR>' }, { keys = ':/\(/><CR>' },
+  { keys = ':/t/<CR>' }, { keys = ':?o?<CR>' }, { keys = ':/a\/b/><CR>' }, { keys = ':/f/;//><CR>' },
+  { keys = ':/t/><CR>N' }, { keys = ':?f?><CR>n' }, { keys = '/fi<CR>gg:/x/><CR>n' }, { keys = ':/thr/><CR>' },
+]]
+
+[[product]]
+name = 'patterns under options: {keys}'
+keys = '{keys}'
+options = { wrapscan = false, ignorecase = true }
+axes = [[
+  { keys = ':/t/><CR>' }, { keys = ':?o?><CR>' }, { keys = ':/F/><CR>' }, { keys = ':?t?><CR>' },
+  { keys = ':/s/><CR>' }, { keys = 'G:/s/><CR>' }, { keys = 'gg:?o?><CR>' },
+]]
+
+[[product]]
+name = 'a range alone: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':5<CR>' }, { keys = ':99<CR>' }, { keys = ':0<CR>' }, { keys = ':1,2<CR>' },
+  { keys = ':5,2<CR>' }, { keys = ':$<CR>' }, { keys = ':+2<CR>' }, { keys = ':5;1<CR>' },
+  { keys = ':-9<CR>' }, { keys = ':.<CR>' }, { keys = ':%<CR>' }, { keys = "ma:5<CR>:'a<CR>" },
+  { keys = ':$+1<CR>' }, { keys = ':-<CR>' }, { keys = ':2|5<CR>' }, { keys = ":5<CR>''" },
+  { keys = ':   4<CR>' }, { keys = ':4   <CR>' }, { keys = ':.+9<CR>' }, { keys = ':7<CR>:1<CR><C-o>' },
+]]
+
+[[product]]
+name = 'a count after the command: {command}'
+keys = ':{command}<CR>'
+axes = [[
+  { command = '>3' }, { command = '2>2' }, { command = '2,3>2' }, { command = '2>99' },
+  { command = '> 2' }, { command = '>>' }, { command = '>>2' }, { command = '> >' },
+  { command = '>1' }, { command = '6>2' }, { command = '7>3' }, { command = '2,3 > 2' },
+  { command = '%>2' }, { command = '>>>3' }, { command = '>0' }, { command = '>x' },
+]]
+
+[[product]]
+name = 'a backwards range asks: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':4,2><CR>y' }, { keys = ':4,2><CR>n' }, { keys = ':4,2><CR><Esc>' }, { keys = ':5,+1><CR>y' },
+  { keys = ':/f/,/t/><CR>y' }, { keys = ':$,1><CR>y' }, { keys = ':4,2>2<CR>y' },
+  { keys = ':6,5>|2><CR>y' }, { keys = ':2>|6,5><CR>y' }, { keys = ':6,5>|2><CR>n' }, { keys = ':5;-9><CR>y' }, { keys = ':5,-9><CR>y' }, { keys = ':5,-9><CR>n' },
+  { keys = ':4,2><CR>xy' }, { keys = ':4,2><CR><C-c>' }, { keys = ':4,2><CR>jy' },
+]]
+
+[[product]]
+name = 'shifting left: {keys}'
+keys = ':%>><CR>{keys}'
+options = { shiftwidth = 4 }
+axes = [[
+  { keys = ':<lt><CR>' }, { keys = ':2,4<lt><CR>' }, { keys = ':<lt><lt>3<CR>' }, { keys = ':2<lt>2<CR>' },
+  { keys = ':%<lt><lt><lt><CR>' }, { keys = ':$<lt>9<CR>' }, { keys = ':5,3<lt><CR>y' }, { keys = ':<lt> 2<CR>' },
+]]
+
+[[product]]
+name = 'shifting under options: {keys}'
+keys = '{keys}'
+buffer = "one\n  two\n\n\tfour\n   five\n"
+cursor = [1, 0]
+options = { shiftwidth = 4, expandtab = true, shiftround = true }
+axes = [[
+  { keys = ':%><CR>' }, { keys = ':%<lt><CR>' }, { keys = ':2>><CR>' }, { keys = ':3><CR>' },
+  { keys = ':%><CR>u' }, { keys = ':2,4><CR>.' }, { keys = ':2,4><CR>j.' },
+  { keys = ':set nomodifiable<CR>:%><CR>' }, { keys = ':set noma<CR>:<lt><CR>' },
+]]

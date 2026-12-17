@@ -1,0 +1,10 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"without autoindent: cc","input":"fe9afe93884dceb9","text":"   first\n\n   third\n","cursor":[2,0],"mode":"insert","registers":{"\"":{"text":"   second\n","type":"linewise"},"1":{"text":"   second\n","type":"linewise"}},"marks":{".":[2,0],"[":[2,3],"]":[2,3]}},
+    {"name":"without autoindent: 2cc","input":"bb3520a11a9cf62f","text":"   first\n\n","cursor":[2,0],"mode":"insert","registers":{"\"":{"text":"   second\n   third\n","type":"linewise"},"1":{"text":"   second\n   third\n","type":"linewise"}},"marks":{".":[2,0],"[":[2,4],"]":[2,4]}},
+    {"name":"without autoindent: ck","input":"475fcc01485a64f1","text":"\n   third\n","cursor":[1,0],"mode":"insert","registers":{"\"":{"text":"   first\n   second\n","type":"linewise"},"1":{"text":"   first\n   second\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,4],"]":[1,4]}},
+    {"name":"without autoindent: Vjc","input":"260d3f3585d8864c","text":"   first\n\n","cursor":[2,0],"mode":"insert","registers":{"\"":{"text":"   second\n   third\n","type":"linewise"},"1":{"text":"   second\n   third\n","type":"linewise"}},"marks":{".":[2,0],"<":[2,4],">":[3,4],"[":[2,0],"]":[2,0]}},
+    {"name":"without autoindent: Vkc","input":"e2d999fe5d36a9ab","text":"\n   third\n","cursor":[1,0],"mode":"insert","registers":{"\"":{"text":"   first\n   second\n","type":"linewise"},"1":{"text":"   first\n   second\n","type":"linewise"}},"marks":{".":[1,0],"<":[2,4],">":[1,4],"[":[1,4],"]":[1,4]}}
+  ]
+}

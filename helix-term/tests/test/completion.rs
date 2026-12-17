@@ -2,7 +2,8 @@ use super::*;
 
 #[tokio::test(flavor = "multi_thread")]
 async fn forward_delete_closes_completion() -> anyhow::Result<()> {
-    // Path completion offers `alpha.txt` for `./al`.
+    // Path completion offers `alpha.txt` for `./al` as soon as Insert mode
+    // is entered after it.
     let dir = tempfile::tempdir()?;
     std::fs::write(dir.path().join("alpha.txt"), "")?;
     let file = dir.path().join("doc.txt");
@@ -12,7 +13,7 @@ async fn forward_delete_closes_completion() -> anyhow::Result<()> {
         &mut app,
         vec![
             (
-                Some("4li<C-x>"),
+                Some("4li"),
                 Some(&|app| assert!(app.editor.last_completion.is_some())),
             ),
             (

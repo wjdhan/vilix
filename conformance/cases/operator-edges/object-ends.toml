@@ -1,0 +1,35 @@
+# Edges found by ticket 41's Oracle probes. In particular the last
+# character of the inner tag is a line break before the closing tag.
+[[case]]
+name = 'inner tag ending in a line break'
+buffer = "<ab> </A><a><a>\n</A>"
+cursor = [2, 0]
+keys = 'yit'
+
+[[case]]
+name = 'delete a tag that occupies the whole buffer'
+buffer = "<A x=\"1\">\n<ab></A>"
+cursor = [1, 7]
+keys = 'dat'
+
+[[case]]
+name = 'change a tag over a line break'
+buffer = "<a><b>\nx</A>"
+cursor = [2, 4]
+keys = 'catX<Esc>'
+
+[[case]]
+name = 'counted yank to the outer tag ending in a line break'
+buffer = "<a>\n<b>value</b>\n</a>"
+cursor = [2, 4]
+keys = 'y2it'
+
+[[case]]
+name = 'whole line delete forgets the explicit context mark'
+buffer = 'only'
+keys = "lm'dd"
+
+[[case]]
+name = 'whole buffer delete with a file mark in a deleted column'
+buffer = "one\ntwo\nthree"
+keys = 'G$mZggdG'

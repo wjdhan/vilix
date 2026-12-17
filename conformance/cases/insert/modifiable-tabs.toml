@@ -1,0 +1,23 @@
+# The corner of a blockwise region over tabs, where the cursor goes when a
+# command is refused in a buffer that takes no change (ticket 12).
+
+# The corner of a blockwise region is a screen column: a tab is as wide as
+# it is drawn.
+[[product]]
+name = 'nomodifiable, block over tabs: {select}{keys}'
+options = { modifiable = false }
+buffer = "\tone two\nab\tcd ef\nabcdefghijkl\n\t\tx\n"
+keys = '{select}{keys}'
+axes = [
+  [
+    { select = 'l<C-v>jj' }, { select = 'jfd<C-v>jhhh' }, { select = 'jfd<C-v>khh' },
+    { select = '2j6l<C-v>k' }, { select = '2j6l<C-v>kl' }, { select = '2j3l<C-v>kk' },
+    { select = '2j9l<C-v>j' }, { select = '3j$<C-v>khhhh' }, { select = 'jl<C-v>jjl' },
+    { select = 'jfd<C-v>j$' }, { select = '2j$<C-v>kk' }, { select = 'j$<C-v>khhhhhh' },
+  ],
+  [
+    { keys = 'd' }, { keys = 'x' }, { keys = 'c' }, { keys = '~' }, { keys = '>' },
+    { keys = 'J' }, { keys = 'rx' }, { keys = 'p' }, { keys = 'I' }, { keys = 'A' },
+    { keys = 'Ix<Esc>' }, { keys = 'Ax<Esc>' }, { keys = 'y' }, { keys = 'dgv' },
+  ],
+]

@@ -1,0 +1,164 @@
+# Conformance matrix, family `search`: the entries owned by ticket 19.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = '#'
+tag = '#'
+description = 'search backward for the Nth occurrence of the ident under the cursor'
+ticket = 19
+status = "supported"
+cases = ['search/word.toml', 'search/options-case.toml', 'search/options-magic.toml', 'search/options-wrapscan.toml', 'search/keyword.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '*'
+tag = 'star'
+description = 'search forward for the Nth occurrence of the ident under the cursor'
+ticket = 19
+status = "supported"
+cases = ['search/word.toml', 'search/options-case.toml', 'search/options-magic.toml', 'search/options-wrapscan.toml', 'search/keyword.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '/{pattern}<CR>'
+tag = '/'
+description = 'search forward for the Nth occurrence of {pattern}'
+ticket = 19
+status = "supported"
+cases = ['search/slash.toml', 'search/offsets.toml', 'search/options.toml', 'search/options-case.toml', 'search/options-magic.toml', 'search/options-wrapscan.toml', 'search/keyword.toml', 'search/buffer-end.toml', 'search/buffer-end-operators.toml', 'search/in-visual.toml', 'search/from-insert.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '/<CR>'
+tag = '/<CR>'
+description = 'search forward for {pattern} of last search'
+ticket = 19
+status = "supported"
+cases = ['search/repeat.toml', 'search/options-wrapscan.toml', 'search/buffer-end.toml', 'search/buffer-end-operators.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '?{pattern}<CR>'
+tag = '?'
+description = 'search backward for the Nth previous occurrence of {pattern}'
+ticket = 19
+status = "supported"
+cases = ['search/slash.toml', 'search/offsets.toml', 'search/options.toml', 'search/options-case.toml', 'search/options-magic.toml', 'search/options-wrapscan.toml', 'search/keyword.toml', 'search/buffer-end.toml', 'search/buffer-end-operators.toml', 'search/in-visual.toml', 'search/from-insert.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '?<CR>'
+tag = '?<CR>'
+description = 'search backward for {pattern} of last search'
+ticket = 19
+status = "supported"
+cases = ['search/repeat.toml', 'search/options-wrapscan.toml', 'search/buffer-end.toml', 'search/buffer-end-operators.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'N'
+tag = 'N'
+description = "repeat the latest '/' or '?' N times in opposite direction"
+ticket = 19
+status = "supported"
+cases = ['search/repeat.toml', 'search/options-wrapscan.toml', 'search/buffer-end.toml', 'search/buffer-end-operators.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'n'
+tag = 'n'
+description = "repeat the latest '/' or '?' N times"
+ticket = 19
+status = "supported"
+cases = ['search/repeat.toml', 'search/options-wrapscan.toml', 'search/buffer-end.toml', 'search/buffer-end-operators.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g#'
+tag = 'g#'
+description = 'like "#", but without using "\<" and "\>"'
+ticket = 19
+status = "supported"
+cases = ['search/word.toml', 'search/options-case.toml', 'search/options-magic.toml', 'search/options-wrapscan.toml', 'search/keyword.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g*'
+tag = 'gstar'
+description = 'like "*", but without using "\<" and "\>"'
+ticket = 19
+status = "supported"
+cases = ['search/word.toml', 'search/options-case.toml', 'search/options-magic.toml', 'search/options-wrapscan.toml', 'search/keyword.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gD'
+tag = 'gD'
+description = 'go to definition of word under the cursor in current file'
+ticket = 19
+status = "supported"
+cases = ['search/declaration.toml', 'search/options-match.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gN'
+tag = 'gN'
+description = 'find the previous match with the last used search pattern and Visually select it'
+ticket = 19
+status = "supported"
+cases = ['search/match-object.toml', 'search/visual-match.toml', 'search/visual-match-ends.toml', 'search/options-match.toml', 'search/buffer-end-operators.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gd'
+tag = 'gd'
+description = 'go to definition of word under the cursor in current function'
+ticket = 19
+status = "supported"
+cases = ['search/declaration.toml', 'search/options-match.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gn'
+tag = 'gn'
+description = 'find the next match with the last used search pattern and Visually select it'
+ticket = 19
+status = "supported"
+cases = ['search/match-object.toml', 'search/visual-match.toml', 'search/visual-match-ends.toml', 'search/options-match.toml', 'search/buffer-end-operators.toml']
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-G'
+tag = 'c_CTRL-G'
+description = "next match when 'incsearch' is active"
+ticket = 19
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/search.rs::incsearch_steps_in_both_directions_and_escape_restores_view'
+
+[[entry]]
+mode = 'cmdline'
+keys = 'CTRL-T'
+tag = 'c_CTRL-T'
+description = "previous match when 'incsearch' is active"
+ticket = 19
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/search.rs::incsearch_steps_in_both_directions_and_escape_restores_view'
+
+[[entry]]
+mode = 'visual'
+keys = '#'
+tag = 'v_#-default'
+description = 'search backward for the current selection'
+ticket = 19
+status = "supported"
+cases = ['search/visual-match.toml', 'search/visual-match-ends.toml']
+
+[[entry]]
+mode = 'visual'
+keys = '*'
+tag = 'v_star-default'
+description = 'search forward for the current selection'
+ticket = 19
+status = "supported"
+cases = ['search/visual-match.toml', 'search/visual-match-ends.toml']

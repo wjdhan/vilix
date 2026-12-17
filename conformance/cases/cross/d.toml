@@ -1,0 +1,657 @@
+# The cross product of `d`: every Supported Motion and Text object, each
+# alone, followed by `.` and followed by `u`.
+#
+# Written by conformance/generate/cross.py: do not edit, change the generator. 1341 cases.
+
+[defaults]
+buffer = """
+one two three four. Five six, seven (eight nine) ten.
+  alpha beta-gamma (delta (epsilon zeta) eta) theta
+call(arg, "double quoted" + 'single' + `tick`) [x[1], y] <a<b>>
+
+Second paragraph here.  Another sentence follows it!  And a
+third one that goes on over the line break.
+
+<div><p>some <b>bold</b> text</p> tail</div>
+
+#if A
+int f(int a)
+{
+    if (a) { return a[0]; } /* note */
+    return 0;
+}
+#else
+/* a comment
+   in two lines */
+#endif
+class C { void m() { x(); } void n() { y(); } }
+
+last line 99 here
+"""
+
+# from line 2, on `l` of `alpha beta-gamma (delta (epsilon zeta) eta) theta`
+[[product]]
+name = '2,22 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [2, 22]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = '', motion = 'h' },
+    { setup = '', motion = 'l' },
+    { setup = '', motion = '<BS>' },
+    { setup = '', motion = '<C-h>' },
+    { setup = '', motion = '<Space>' },
+    { setup = '', motion = '<Left>' },
+    { setup = '', motion = '<Right>' },
+    { setup = '', motion = '0' },
+    { setup = '', motion = '$' },
+    { setup = '', motion = '2$' },
+    { setup = '', motion = '<Home>' },
+    { setup = '', motion = '<End>' },
+    { setup = '', motion = '^' },
+    { setup = '', motion = '|' },
+    { setup = '', motion = '10|' },
+    { setup = '', motion = '30|' },
+    { setup = '', motion = 'fe' },
+    { setup = '', motion = '2fe' },
+    { setup = '', motion = 'Fa' },
+    { setup = '', motion = 'te' },
+    { setup = '', motion = 'Ta' },
+    { setup = 'fe', motion = ';' },
+    { setup = 'fe;', motion = ',' },
+    { setup = '', motion = 'g0' },
+    { setup = '', motion = 'g^' },
+    { setup = '', motion = 'g$' },
+    { setup = '', motion = 'gm' },
+    { setup = '', motion = 'gM' },
+    { setup = '', motion = 'g<Home>' },
+    { setup = '', motion = 'g<End>' },
+    { setup = '', motion = 'j' },
+    { setup = '', motion = '2j' },
+    { setup = '', motion = 'k' },
+    { setup = '', motion = '<Down>' },
+    { setup = '', motion = '<Up>' },
+    { setup = '', motion = '<NL>' },
+    { setup = '', motion = '<C-j>' },
+    { setup = '', motion = '<C-n>' },
+    { setup = '', motion = '<C-p>' },
+    { setup = '', motion = '<CR>' },
+    { setup = '', motion = '<C-m>' },
+    { setup = '', motion = '+' },
+    { setup = '', motion = '-' },
+    { setup = '', motion = '_' },
+    { setup = '', motion = '2_' },
+    { setup = '', motion = 'g_' },
+    { setup = '', motion = 'G' },
+    { setup = '', motion = '5G' },
+    { setup = '', motion = 'gg' },
+    { setup = '', motion = '15gg' },
+    { setup = '', motion = '<C-End>' },
+    { setup = '', motion = '<C-Home>' },
+    { setup = '', motion = '50%' },
+    { setup = '', motion = 'go' },
+    { setup = '', motion = '100go' },
+    { setup = '', motion = 'gj' },
+    { setup = '', motion = 'gk' },
+    { setup = '', motion = 'g<Down>' },
+    { setup = '', motion = 'g<Up>' },
+    { setup = '', motion = 'H' },
+    { setup = '', motion = 'M' },
+    { setup = '', motion = 'L' },
+    { setup = '', motion = 'w' },
+    { setup = '', motion = '3w' },
+    { setup = '', motion = 'b' },
+    { setup = '', motion = 'e' },
+    { setup = '', motion = '2e' },
+    { setup = '', motion = 'ge' },
+    { setup = '', motion = 'W' },
+    { setup = '', motion = 'B' },
+    { setup = '', motion = 'E' },
+    { setup = '', motion = 'gE' },
+    { setup = '', motion = '<C-Left>' },
+    { setup = '', motion = '<C-Right>' },
+    { setup = '', motion = '<S-Left>' },
+    { setup = '', motion = '<S-Right>' },
+    { setup = '', motion = '(' },
+    { setup = '', motion = ')' },
+    { setup = '', motion = '{' },
+    { setup = '', motion = '}' },
+    { setup = '', motion = '[[' },
+    { setup = '', motion = '[]' },
+    { setup = '', motion = '][' },
+    { setup = '', motion = ']]' },
+    { setup = '', motion = '%' },
+    { setup = '', motion = '[(' },
+    { setup = '', motion = '])' },
+    { setup = '', motion = '[{' },
+    { setup = '', motion = ']}' },
+    { setup = '', motion = '[#' },
+    { setup = '', motion = ']#' },
+    { setup = '', motion = '[/' },
+    { setup = '', motion = ']/' },
+    { setup = '', motion = '[*' },
+    { setup = '', motion = ']*' },
+    { setup = '', motion = '[m' },
+    { setup = '', motion = ']m' },
+    { setup = '', motion = '/re<CR>' },
+    { setup = '', motion = '/re/e<CR>' },
+    { setup = '', motion = '?re<CR>' },
+    { setup = '/re<CR>', motion = '/<CR>' },
+    { setup = '/re<CR>', motion = '?<CR>' },
+    { setup = '/re<CR>', motion = 'n' },
+    { setup = '/re<CR>', motion = 'N' },
+    { setup = '/re<CR>', motion = 'gn' },
+    { setup = '/re<CR>', motion = 'gN' },
+    { setup = '', motion = '*' },
+    { setup = '', motion = '#' },
+    { setup = '', motion = 'g*' },
+    { setup = '', motion = 'g#' },
+    { setup = '', motion = 'gd' },
+    { setup = '', motion = 'gD' },
+    { setup = 'kmamAjjmbk', motion = "'a" },
+    { setup = 'kmamAjjmbk', motion = "'b" },
+    { setup = 'kmamAjjmbk', motion = "'A" },
+    { setup = 'kmamAjjmbk', motion = '`a' },
+    { setup = 'kmamAjjmbk', motion = '`b' },
+    { setup = 'kmamAjjmbk', motion = '`A' },
+    { setup = 'kmamAjjmbk', motion = "['" },
+    { setup = 'kmamAjjmbk', motion = "]'" },
+    { setup = 'kmamAjjmbk', motion = '[`' },
+    { setup = 'kmamAjjmbk', motion = ']`' },
+    { setup = '/re<CR>', motion = "''" },
+    { setup = '/re<CR>', motion = '``' },
+    { setup = 'yiwj', motion = "'[" },
+    { setup = 'yiwj', motion = "']" },
+    { setup = 'yiwj', motion = '`[' },
+    { setup = 'yiwj', motion = '`]' },
+    { setup = 'viw<Esc>j', motion = "'<lt>" },
+    { setup = 'viw<Esc>j', motion = "'>" },
+    { setup = 'viw<Esc>j', motion = '`<lt>' },
+    { setup = 'viw<Esc>j', motion = '`>' },
+    { setup = '', motion = "'(" },
+    { setup = '', motion = "')" },
+    { setup = '', motion = '`(' },
+    { setup = '', motion = '`)' },
+    { setup = '', motion = "'{" },
+    { setup = '', motion = "'}" },
+    { setup = '', motion = '`{' },
+    { setup = '', motion = '`}' },
+    { setup = 'xjjxk', motion = 'g;' },
+    { setup = 'xjjxkg;g;', motion = 'g,' },
+    { setup = 'zfjzoj', motion = '[z' },
+    { setup = 'zfjzo', motion = ']z' },
+    { setup = 'jzfjzok', motion = 'zj' },
+    { setup = 'kzfkzojj', motion = 'zk' },
+    { setup = '', motion = 'aw' },
+    { setup = '', motion = '2aw' },
+    { setup = '', motion = 'iw' },
+    { setup = '', motion = '3iw' },
+    { setup = '', motion = 'aW' },
+    { setup = '', motion = 'iW' },
+    { setup = '', motion = 'as' },
+    { setup = '', motion = '2as' },
+    { setup = '', motion = 'is' },
+    { setup = '', motion = '2is' },
+    { setup = '', motion = 'ap' },
+    { setup = '', motion = '2ap' },
+    { setup = '', motion = 'ip' },
+    { setup = '', motion = '2ip' },
+    { setup = '', motion = 'ab' },
+    { setup = '', motion = '2ab' },
+    { setup = '', motion = 'ib' },
+    { setup = '', motion = '2ib' },
+    { setup = '', motion = 'a(' },
+    { setup = '', motion = 'i(' },
+    { setup = '', motion = 'a)' },
+    { setup = '', motion = 'i)' },
+    { setup = '', motion = 'aB' },
+    { setup = '', motion = '2aB' },
+    { setup = '', motion = 'iB' },
+    { setup = '', motion = '2iB' },
+    { setup = '', motion = 'a{' },
+    { setup = '', motion = 'i{' },
+    { setup = '', motion = 'a}' },
+    { setup = '', motion = 'i}' },
+    { setup = '', motion = 'a[' },
+    { setup = '', motion = '2a[' },
+    { setup = '', motion = 'i[' },
+    { setup = '', motion = '2i[' },
+    { setup = '', motion = 'a]' },
+    { setup = '', motion = 'i]' },
+    { setup = '', motion = 'a<lt>' },
+    { setup = '', motion = '2a<lt>' },
+    { setup = '', motion = 'i<lt>' },
+    { setup = '', motion = '2i<lt>' },
+    { setup = '', motion = 'a>' },
+    { setup = '', motion = 'i>' },
+    { setup = '', motion = 'at' },
+    { setup = '', motion = '2at' },
+    { setup = '', motion = 'it' },
+    { setup = '', motion = '2it' },
+    { setup = '', motion = 'a"' },
+    { setup = '', motion = 'i"' },
+    { setup = '', motion = "a'" },
+    { setup = '', motion = "i'" },
+    { setup = '', motion = 'a`' },
+    { setup = '', motion = 'i`' },
+    { setup = '', motion = 'gc' },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]
+
+# from line 2, on `l` of `alpha beta-gamma (delta (epsilon zeta) eta) theta`; `.` is given the mark `a`
+[[product]]
+name = '2,22 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [2, 22]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = 'kmamAjjmbk', motion = 'g`b' },
+  ],
+  [{ then = '' }, { then = '.a' }, { then = 'u' }],
+]
+
+# from line 2, on `l` of `alpha beta-gamma (delta (epsilon zeta) eta) theta`; `.` is given the mark `b`
+[[product]]
+name = '2,22 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [2, 22]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = 'kmamAjjmbk', motion = "g'a" },
+  ],
+  [{ then = '' }, { then = '.b' }, { then = 'u' }],
+]
+
+# from line 3, on `b` of `call(arg, "double quoted" + 'single' + `tick`) [x[1], y] <a<b>>`
+[[product]]
+name = '3,14 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [3, 14]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = '', motion = 'ab' },
+    { setup = '', motion = '2ab' },
+    { setup = '', motion = 'ib' },
+    { setup = '', motion = '2ib' },
+    { setup = '', motion = 'a(' },
+    { setup = '', motion = 'i(' },
+    { setup = '', motion = 'a)' },
+    { setup = '', motion = 'i)' },
+    { setup = '', motion = 'a"' },
+    { setup = '', motion = 'i"' },
+    { setup = '', motion = "a'" },
+    { setup = '', motion = "i'" },
+    { setup = '', motion = 'a`' },
+    { setup = '', motion = 'i`' },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]
+
+# from line 3, on `n` of `call(arg, "double quoted" + 'single' + `tick`) [x[1], y] <a<b>>`
+[[product]]
+name = '3,31 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [3, 31]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = '', motion = 'a"' },
+    { setup = '', motion = 'i"' },
+    { setup = '', motion = "a'" },
+    { setup = '', motion = "i'" },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]
+
+# from line 3, on `i` of `call(arg, "double quoted" + 'single' + `tick`) [x[1], y] <a<b>>`
+[[product]]
+name = '3,41 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [3, 41]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = '', motion = 'a`' },
+    { setup = '', motion = 'i`' },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]
+
+# from line 3, on `1` of `call(arg, "double quoted" + 'single' + `tick`) [x[1], y] <a<b>>`
+[[product]]
+name = '3,50 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [3, 50]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = '', motion = '%' },
+    { setup = '', motion = 'a[' },
+    { setup = '', motion = '2a[' },
+    { setup = '', motion = 'i[' },
+    { setup = '', motion = '2i[' },
+    { setup = '', motion = 'a]' },
+    { setup = '', motion = 'i]' },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]
+
+# from line 3, on `b` of `call(arg, "double quoted" + 'single' + `tick`) [x[1], y] <a<b>>`
+[[product]]
+name = '3,60 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [3, 60]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = '', motion = 'a<lt>' },
+    { setup = '', motion = '2a<lt>' },
+    { setup = '', motion = 'i<lt>' },
+    { setup = '', motion = '2i<lt>' },
+    { setup = '', motion = 'a>' },
+    { setup = '', motion = 'i>' },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]
+
+# from line 5, on `n` of `Second paragraph here.  Another sentence follows it!  And a`
+[[product]]
+name = '5,34 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [5, 34]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = '', motion = '(' },
+    { setup = '', motion = ')' },
+    { setup = '', motion = '{' },
+    { setup = '', motion = '}' },
+    { setup = '', motion = "'(" },
+    { setup = '', motion = "')" },
+    { setup = '', motion = '`(' },
+    { setup = '', motion = '`)' },
+    { setup = '', motion = "'{" },
+    { setup = '', motion = "'}" },
+    { setup = '', motion = '`{' },
+    { setup = '', motion = '`}' },
+    { setup = '', motion = 'aw' },
+    { setup = '', motion = '2aw' },
+    { setup = '', motion = 'iw' },
+    { setup = '', motion = '3iw' },
+    { setup = '', motion = 'aW' },
+    { setup = '', motion = 'iW' },
+    { setup = '', motion = 'as' },
+    { setup = '', motion = '2as' },
+    { setup = '', motion = 'is' },
+    { setup = '', motion = '2is' },
+    { setup = '', motion = 'ap' },
+    { setup = '', motion = '2ap' },
+    { setup = '', motion = 'ip' },
+    { setup = '', motion = '2ip' },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]
+
+# from line 8, on `o` of `<div><p>some <b>bold</b> text</p> tail</div>`
+[[product]]
+name = '8,17 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [8, 17]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = '', motion = 'a<lt>' },
+    { setup = '', motion = '2a<lt>' },
+    { setup = '', motion = 'i<lt>' },
+    { setup = '', motion = '2i<lt>' },
+    { setup = '', motion = 'a>' },
+    { setup = '', motion = 'i>' },
+    { setup = '', motion = 'at' },
+    { setup = '', motion = '2at' },
+    { setup = '', motion = 'it' },
+    { setup = '', motion = '2it' },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]
+
+# from line 13, on `t` of `if (a) { return a[0]; } /* note */`
+[[product]]
+name = '13,15 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [13, 15]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = '', motion = 'h' },
+    { setup = '', motion = 'l' },
+    { setup = '', motion = '<BS>' },
+    { setup = '', motion = '<C-h>' },
+    { setup = '', motion = '<Space>' },
+    { setup = '', motion = '<Left>' },
+    { setup = '', motion = '<Right>' },
+    { setup = '', motion = '0' },
+    { setup = '', motion = '$' },
+    { setup = '', motion = '2$' },
+    { setup = '', motion = '<Home>' },
+    { setup = '', motion = '<End>' },
+    { setup = '', motion = '^' },
+    { setup = '', motion = '|' },
+    { setup = '', motion = '10|' },
+    { setup = '', motion = '30|' },
+    { setup = '', motion = 'fe' },
+    { setup = '', motion = '2fe' },
+    { setup = '', motion = 'Fa' },
+    { setup = '', motion = 'te' },
+    { setup = '', motion = 'Ta' },
+    { setup = 'fe', motion = ';' },
+    { setup = 'fe;', motion = ',' },
+    { setup = '', motion = 'g0' },
+    { setup = '', motion = 'g^' },
+    { setup = '', motion = 'g$' },
+    { setup = '', motion = 'gm' },
+    { setup = '', motion = 'gM' },
+    { setup = '', motion = 'g<Home>' },
+    { setup = '', motion = 'g<End>' },
+    { setup = '', motion = 'j' },
+    { setup = '', motion = '2j' },
+    { setup = '', motion = 'k' },
+    { setup = '', motion = '<Down>' },
+    { setup = '', motion = '<Up>' },
+    { setup = '', motion = '<NL>' },
+    { setup = '', motion = '<C-j>' },
+    { setup = '', motion = '<C-n>' },
+    { setup = '', motion = '<C-p>' },
+    { setup = '', motion = '<CR>' },
+    { setup = '', motion = '<C-m>' },
+    { setup = '', motion = '+' },
+    { setup = '', motion = '-' },
+    { setup = '', motion = '_' },
+    { setup = '', motion = '2_' },
+    { setup = '', motion = 'g_' },
+    { setup = '', motion = 'G' },
+    { setup = '', motion = '5G' },
+    { setup = '', motion = 'gg' },
+    { setup = '', motion = '15gg' },
+    { setup = '', motion = '<C-End>' },
+    { setup = '', motion = '<C-Home>' },
+    { setup = '', motion = '50%' },
+    { setup = '', motion = 'go' },
+    { setup = '', motion = '100go' },
+    { setup = '', motion = 'gj' },
+    { setup = '', motion = 'gk' },
+    { setup = '', motion = 'g<Down>' },
+    { setup = '', motion = 'g<Up>' },
+    { setup = '', motion = 'H' },
+    { setup = '', motion = 'M' },
+    { setup = '', motion = 'L' },
+    { setup = '', motion = 'w' },
+    { setup = '', motion = '3w' },
+    { setup = '', motion = 'b' },
+    { setup = '', motion = 'e' },
+    { setup = '', motion = '2e' },
+    { setup = '', motion = 'ge' },
+    { setup = '', motion = 'W' },
+    { setup = '', motion = 'B' },
+    { setup = '', motion = 'E' },
+    { setup = '', motion = 'gE' },
+    { setup = '', motion = '<C-Left>' },
+    { setup = '', motion = '<C-Right>' },
+    { setup = '', motion = '<S-Left>' },
+    { setup = '', motion = '<S-Right>' },
+    { setup = '', motion = '(' },
+    { setup = '', motion = ')' },
+    { setup = '', motion = '{' },
+    { setup = '', motion = '}' },
+    { setup = '', motion = '[[' },
+    { setup = '', motion = '[]' },
+    { setup = '', motion = '][' },
+    { setup = '', motion = ']]' },
+    { setup = '', motion = '%' },
+    { setup = '', motion = '[(' },
+    { setup = '', motion = '])' },
+    { setup = '', motion = '[{' },
+    { setup = '', motion = ']}' },
+    { setup = '', motion = '[#' },
+    { setup = '', motion = ']#' },
+    { setup = '', motion = '[/' },
+    { setup = '', motion = ']/' },
+    { setup = '', motion = '[*' },
+    { setup = '', motion = ']*' },
+    { setup = '', motion = '[m' },
+    { setup = '', motion = ']m' },
+    { setup = '', motion = '/re<CR>' },
+    { setup = '', motion = '/re/e<CR>' },
+    { setup = '', motion = '?re<CR>' },
+    { setup = '/re<CR>', motion = '/<CR>' },
+    { setup = '/re<CR>', motion = '?<CR>' },
+    { setup = '/re<CR>', motion = 'n' },
+    { setup = '/re<CR>', motion = 'N' },
+    { setup = '/re<CR>', motion = 'gn' },
+    { setup = '/re<CR>', motion = 'gN' },
+    { setup = '', motion = '*' },
+    { setup = '', motion = '#' },
+    { setup = '', motion = 'g*' },
+    { setup = '', motion = 'g#' },
+    { setup = '', motion = 'gd' },
+    { setup = '', motion = 'gD' },
+    { setup = 'kmamAjjmbk', motion = "'a" },
+    { setup = 'kmamAjjmbk', motion = "'b" },
+    { setup = 'kmamAjjmbk', motion = "'A" },
+    { setup = 'kmamAjjmbk', motion = '`a' },
+    { setup = 'kmamAjjmbk', motion = '`b' },
+    { setup = 'kmamAjjmbk', motion = '`A' },
+    { setup = 'kmamAjjmbk', motion = "['" },
+    { setup = 'kmamAjjmbk', motion = "]'" },
+    { setup = 'kmamAjjmbk', motion = '[`' },
+    { setup = 'kmamAjjmbk', motion = ']`' },
+    { setup = '/re<CR>', motion = "''" },
+    { setup = '/re<CR>', motion = '``' },
+    { setup = 'yiwj', motion = "'[" },
+    { setup = 'yiwj', motion = "']" },
+    { setup = 'yiwj', motion = '`[' },
+    { setup = 'yiwj', motion = '`]' },
+    { setup = 'viw<Esc>j', motion = "'<lt>" },
+    { setup = 'viw<Esc>j', motion = "'>" },
+    { setup = 'viw<Esc>j', motion = '`<lt>' },
+    { setup = 'viw<Esc>j', motion = '`>' },
+    { setup = '', motion = "'(" },
+    { setup = '', motion = "')" },
+    { setup = '', motion = '`(' },
+    { setup = '', motion = '`)' },
+    { setup = '', motion = "'{" },
+    { setup = '', motion = "'}" },
+    { setup = '', motion = '`{' },
+    { setup = '', motion = '`}' },
+    { setup = 'xjjxk', motion = 'g;' },
+    { setup = 'xjjxkg;g;', motion = 'g,' },
+    { setup = 'zfjzoj', motion = '[z' },
+    { setup = 'zfjzo', motion = ']z' },
+    { setup = 'jzfjzok', motion = 'zj' },
+    { setup = 'kzfkzojj', motion = 'zk' },
+    { setup = '', motion = 'aB' },
+    { setup = '', motion = '2aB' },
+    { setup = '', motion = 'iB' },
+    { setup = '', motion = '2iB' },
+    { setup = '', motion = 'a{' },
+    { setup = '', motion = 'i{' },
+    { setup = '', motion = 'a}' },
+    { setup = '', motion = 'i}' },
+    { setup = '', motion = 'a[' },
+    { setup = '', motion = '2a[' },
+    { setup = '', motion = 'i[' },
+    { setup = '', motion = '2i[' },
+    { setup = '', motion = 'a]' },
+    { setup = '', motion = 'i]' },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]
+
+# from line 13, on `t` of `if (a) { return a[0]; } /* note */`; `.` is given the mark `a`
+[[product]]
+name = '13,15 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [13, 15]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = 'kmamAjjmbk', motion = 'g`b' },
+  ],
+  [{ then = '' }, { then = '.a' }, { then = 'u' }],
+]
+
+# from line 13, on `t` of `if (a) { return a[0]; } /* note */`; `.` is given the mark `b`
+[[product]]
+name = '13,15 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [13, 15]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = 'kmamAjjmbk', motion = "g'a" },
+  ],
+  [{ then = '' }, { then = '.b' }, { then = 'u' }],
+]
+
+# from line 18, on `t` of `in two lines */`
+[[product]]
+name = '18,6 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [18, 6]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = '', motion = '[/' },
+    { setup = '', motion = ']/' },
+    { setup = '', motion = '[*' },
+    { setup = '', motion = ']*' },
+    { setup = '', motion = 'gc' },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]
+
+# from line 20, on `x` of `class C { void m() { x(); } void n() { y(); } }`
+[[product]]
+name = '20,21 {setup}{op}{motion}{finish}{then}'
+keys = '{setup}{op}{motion}{finish}{then}'
+cursor = [20, 21]
+axes = [
+  [{ op = 'd', finish = '' }],
+  [
+    { setup = '', motion = '[m' },
+    { setup = '', motion = ']m' },
+    { setup = '', motion = 'aB' },
+    { setup = '', motion = '2aB' },
+    { setup = '', motion = 'iB' },
+    { setup = '', motion = '2iB' },
+    { setup = '', motion = 'a{' },
+    { setup = '', motion = 'i{' },
+    { setup = '', motion = 'a}' },
+    { setup = '', motion = 'i}' },
+  ],
+  [{ then = '' }, { then = '.' }, { then = 'u' }],
+]

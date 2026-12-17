@@ -1,0 +1,19 @@
+# The window returns the current line with its cursor, not just its text.
+[defaults]
+buffer = "one two\nthree four\n"
+
+[[case]]
+name = 'CTRL-C on an empty window line'
+keys = 'q:<C-c>'
+
+[[case]]
+name = 'CTRL-C from Insert mode'
+keys = 'q:i2<C-c>'
+
+[[case]]
+name = 'tabclose returns the edited line and its cursor'
+keys = ':1<C-f>i0<Esc>:tabclose<CR><Del><CR>'
+
+[[case]]
+name = 'tabonly returns to a search line'
+keys = '/tow<C-f>h:tabonly<CR><Del><CR>'

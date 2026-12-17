@@ -1,0 +1,25 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"join with a space","input":"52f9287df44b719d","text":"One. two!\n three\n","cursor":[1,4],"marks":{".":[2,0],"[":[1,4],"]":[1,9]}},
+    {"name":"join three lines, spacing sentences","input":"3b4526d09e3a27f2","text":"One.  two!  three\n","cursor":[1,10],"marks":{".":[2,0],"[":[1,4],"]":[1,17]}},
+    {"name":"no next line","input":"57278ad251ea6a37","text":"One.\n   two!\n three\n","cursor":[3,0]},
+    {"name":"retain indentation","input":"4838c3061bb09684","text":"One.   two!\n three\n","cursor":[1,4],"marks":{".":[2,0],"[":[1,4],"]":[1,11]}},
+    {"name":"raw join three lines","input":"e9be87603358dc0f","text":"One.   two! three\n","cursor":[1,11],"marks":{".":[2,0],"[":[1,4],"]":[1,17]}},
+    {"name":"raw join beyond buffer","input":"be6858601acb2332","text":"One.   two! three\n","cursor":[1,11],"marks":{".":[2,0],"[":[1,4],"]":[1,17]}},
+    {"name":"join consecutive comment lines","input":"4a789cc8b2570850","text":"// one two\n","cursor":[1,6],"marks":{".":[2,0],"[":[1,6],"]":[1,10]}},
+    {"name":"retain leader without j","input":"06de273e87d47312","text":"// one // two\n","cursor":[1,6],"marks":{".":[2,0],"[":[1,6],"]":[1,13]}},
+    {"name":"join an empty next line","input":"39ec8ffc6d6a2d6d","text":"one\nnext\n","cursor":[1,2],"marks":{".":[2,0],"[":[1,3],"]":[1,3]}},
+    {"name":"join before close parenthesis","input":"801a42da709c3329","text":"foo()\n","cursor":[1,4],"marks":{".":[2,0],"[":[1,4],"]":[1,5]}},
+    {"name":"join two line comments without formatoptions j","input":"e9d909524b91a0d1","text":"# a # b\n","cursor":[1,3],"marks":{".":[2,0],"[":[1,3],"]":[1,7]}},
+    {"name":"hash without blank is not a leader","input":"8c90d6525eb1795f","text":"#a #b\n","cursor":[1,2],"marks":{".":[2,0],"[":[1,2],"]":[1,5]}},
+    {"name":"different comment leaders","input":"2c3b35ffe3e4ffac","text":"// a b\n","cursor":[1,4],"marks":{".":[2,0],"[":[1,4],"]":[1,6]}},
+    {"name":"nested quotation leaders","input":"e0420894337f99a7","text":">> a b\n","cursor":[1,4],"marks":{".":[2,0],"[":[1,4],"]":[1,6]}},
+    {"name":"first-line-only bullet","input":"ed5c4bb2df147bb2","text":"- one two\n","cursor":[1,5],"marks":{".":[2,0],"[":[1,5],"]":[1,9]}},
+    {"name":"middle of block comment","input":"3044d3455643e7b9","text":"/* one two\n","cursor":[1,6],"marks":{".":[2,0],"[":[1,6],"]":[1,10]}},
+    {"name":"do not remove comment terminator","input":"d3f7f4eca27c9320","text":" * a */\n","cursor":[1,4],"marks":{".":[2,0],"[":[1,4],"]":[1,7]}},
+    {"name":"preserve a tab between words","input":"d98dad371dc4de99","text":"one\ttwo\n","cursor":[1,4],"marks":{".":[2,0],"[":[1,4],"]":[1,7]}},
+    {"name":"sentence with one trailing blank","input":"d4d4a592ade4bd6c","text":"One.  two\n","cursor":[1,5],"marks":{".":[2,0],"[":[1,5],"]":[1,9]}},
+    {"name":"large count at final pair","input":"21ba4d552ecccd07","text":"one two\n","cursor":[1,3],"marks":{".":[2,0],"[":[1,3],"]":[1,7]}}
+  ]
+}

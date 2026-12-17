@@ -1,0 +1,25 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"<C-a>","input":"81daf085e78a2bc3","text":"num 0x10\n","cursor":[1,7],"marks":{".":[1,0],"[":[1,4],"]":[1,7]}},
+    {"name":"4<C-x>","input":"69f3a9b779d2995a","text":"num 0x0b\n","cursor":[1,7],"marks":{".":[1,0],"[":[1,4],"]":[1,7]}},
+    {"name":"<C-x>","input":"81bc6e85e770514e","text":"num 0x0e\n","cursor":[1,7],"marks":{".":[1,0],"[":[1,4],"]":[1,7]}},
+    {"name":"4<C-a>","input":"6a482bb77a1a033f","text":"num 0x13\n","cursor":[1,7],"marks":{".":[1,0],"[":[1,4],"]":[1,7]}},
+    {"name":"increment with no following number","input":"c98c2cd66285f266","text":"no digits\n","cursor":[1,0]},
+    {"name":"decrement with no following number","input":"c974aed662723d6b","text":"no digits\n","cursor":[1,0]},
+    {"name":"increment octal","input":"d5d6d042f948a30e","text":"010\n","cursor":[1,2],"marks":{".":[1,0],"[":[1,0],"]":[1,2]}},
+    {"name":"decrement binary","input":"3e4bca5de4820cd9","text":"0b011\n","cursor":[1,4],"marks":{".":[1,0],"[":[1,0],"]":[1,4]}},
+    {"name":"increment alphabetic","input":"a6981024f6e11870","text":"c\n","cursor":[1,0],"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"unsigned decimal with leading zeroes","input":"89693f02e871992f","text":"0000\n","cursor":[1,3],"marks":{".":[1,0],"[":[1,0],"]":[1,3]}},
+    {"name":"whitespace required before minus","input":"98af94c6b7b3d17f","text":"carbon-15\n","cursor":[1,8],"marks":{".":[1,0],"[":[1,7],"]":[1,8]}},
+    {"name":"signed when minus follows a space","input":"8f05aeaa6120144b","text":"at -13\n","cursor":[1,5],"marks":{".":[1,0],"[":[1,3],"]":[1,5]}},
+    {"name":"unsigned saturates at zero","input":"e8f2a6c637456511","text":"-0\n","cursor":[1,1],"marks":{".":[1,0],"[":[1,1],"]":[1,1]}},
+    {"name":"hexadecimal uppercase and cursor on digits","input":"11fdcbfe918a2a83","text":"=0X0B\n","cursor":[1,4],"marks":{".":[1,0],"[":[1,1],"]":[1,4]}},
+    {"name":"clamp uppercase letter","input":"9c082867a0c35014","text":"Z\n","cursor":[1,0],"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"decimal zero crossing","input":"6ba74300ff118290","text":"001\n","cursor":[1,2],"marks":{".":[1,0],"[":[1,0],"]":[1,2]}},
+    {"name":"out of range input is clipped without applying the count","input":"bff7aa24e8e1189c","text":"18446744073709551615\n","cursor":[1,19],"marks":{".":[1,0],"[":[1,0],"]":[1,19]}},
+    {"name":"detect hex case in the number being changed","input":"aea0f79d9c89ef14","text":"0x0B\n0x0a\n","cursor":[2,3],"marks":{".":[2,0],"[":[2,0],"]":[2,3]}},
+    {"name":"zero underflow with blank format","input":"0e8dba1c5d27944f","text":" -1\n","cursor":[1,2],"marks":{".":[1,0],"[":[1,1],"]":[1,2]}},
+    {"name":"preserve octal prefix when width grows","input":"69840d2b062b5cbb","text":"0100\n","cursor":[1,3],"marks":{".":[1,0],"[":[1,0],"]":[1,3]}}
+  ]
+}

@@ -1,0 +1,94 @@
+# Going through the quickfix list: `:cc`, `:cnext`, `:cprevious`, `:cNext`,
+# `:cfirst`, `:crewind`, `:clast`, `:cnfile`, `:cpfile` and `:cNfile`, plain,
+# with a count and at the ends of the list, from the first entry and from the third. The list has six
+# entries in three buffers (`zza`: 1 to 3, `zzb`: 4 and 5, `zzc`: 6); the
+# text and the cursor of a Golden say which entry the command went to. The
+# messages (`E553`, `E42`) are in the Hand-written tests of
+# `helix-term/tests/test/vim/quickfix.rs`.
+
+[[product]]
+name = '{at}:{cmd}'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>:e zzc<CR>ic two<Esc>:vimgrep /two/g zza zzb zzc<CR>{at}:{cmd}<CR>'
+axes = [
+  [
+    { at = '' },
+    { at = ':cc 3<CR>' },
+  ],
+  [
+    { cmd = 'cc' },
+    { cmd = 'cc 2' },
+    { cmd = '2cc' },
+    { cmd = 'cc 9' },
+    { cmd = 'cc!' },
+    { cmd = 'cc 0' },
+    { cmd = 'cn' },
+    { cmd = 'cnext' },
+    { cmd = '2cn' },
+    { cmd = 'cn 2' },
+    { cmd = '9cn' },
+    { cmd = 'cn!' },
+    { cmd = 'cp' },
+    { cmd = 'cprevious' },
+    { cmd = 'cN' },
+    { cmd = 'cNext' },
+    { cmd = '2cp' },
+    { cmd = 'cp 2' },
+    { cmd = '9cp' },
+    { cmd = 'cfirst' },
+    { cmd = 'cfir 3' },
+    { cmd = 'crewind' },
+    { cmd = 'cr' },
+    { cmd = '2cr' },
+    { cmd = 'clast' },
+    { cmd = 'cla 2' },
+    { cmd = '5cla' },
+    { cmd = 'cnfile' },
+    { cmd = 'cnf' },
+    { cmd = '2cnf' },
+    { cmd = 'cnf 2' },
+    { cmd = '9cnf' },
+    { cmd = 'cnf!' },
+    { cmd = 'cpfile' },
+    { cmd = 'cpf' },
+    { cmd = 'cNfile' },
+    { cmd = 'cNf' },
+    { cmd = '2cpf' },
+    { cmd = '9cpf' },
+  ],
+]
+
+[[case]]
+name = 'cn with no list'
+buffer = "one two\n"
+cursor = [1, 2]
+keys = ':cn<CR>'
+
+[[case]]
+name = 'cc with no list'
+buffer = "one two\n"
+cursor = [1, 2]
+keys = ':cc<CR>'
+
+[[case]]
+name = 'cn in a list with no entry'
+keys = ':e zza<CR>ione two<Esc>:vimgrep /zzz/ %<CR>:cn<CR>'
+
+[[case]]
+name = 'cn keeps the column for vertical motions'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four five six seven<Esc>gg:vimgrep /two/g %<CR>:2cn<CR>j'
+
+[[case]]
+name = 'cn in a split goes in that window'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:vimgrep /two/g %<CR><C-w>s:cn<CR>'
+
+[[case]]
+name = 'cn to another buffer in a split'
+keys = ':e zza<CR>ione two<Esc>:e zzb<CR>itwo b<Esc>:vimgrep /two/ zza zzb<CR><C-w>s:cn<CR>'
+
+[[case]]
+name = 'cn then CTRL-O goes back'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:vimgrep /two/g %<CR>:cn<CR><C-o>'
+
+[[case]]
+name = 'cn scrolls to an entry below the window'
+keys = ':e zza<CR>ione<Esc>40otwo<Esc>othree<Esc>gg:vimgrep /one\|three/ %<CR>:cn<CR>'

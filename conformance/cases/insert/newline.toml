@@ -1,0 +1,171 @@
+# `<CR>`, `<NL>` (which is `CTRL-J`) and `CTRL-M`: a line break, with
+# `autoindent` on plain text.
+
+[defaults]
+buffer = """
+one two three
+    four five six
+\tseven eight
+
+"""
+
+[[product]]
+name = '{key} in a line'
+cursor = [1, 4]
+keys = 'i{key}x<Esc>'
+axes = [[{ key = '<CR>' }, { key = '<NL>' }, { key = '<C-j>' }, { key = '<C-m>' }]]
+
+[[product]]
+name = '{key} at the end of an indented line'
+cursor = [2, 4]
+keys = 'A{key}x<Esc>'
+axes = [[{ key = '<CR>' }, { key = '<NL>' }, { key = '<C-j>' }, { key = '<C-m>' }]]
+
+[[product]]
+name = '{key} with a count'
+cursor = [2, 9]
+keys = '3ia{key}<Esc>'
+axes = [[{ key = '<CR>' }, { key = '<NL>' }, { key = '<C-j>' }, { key = '<C-m>' }]]
+
+[[product]]
+name = '{key} in the first column'
+cursor = [2, 0]
+keys = 'i{key}x<Esc>'
+axes = [[{ key = '<CR>' }, { key = '<NL>' }, { key = '<C-j>' }, { key = '<C-m>' }]]
+
+[[product]]
+name = '{key} on the last line'
+cursor = [4, 0]
+keys = 'ia{key}b<Esc>'
+axes = [[{ key = '<CR>' }, { key = '<NL>' }, { key = '<C-j>' }, { key = '<C-m>' }]]
+
+[[case]]
+name = '<CR> keeps the indent'
+cursor = [2, 9]
+keys = 'i<CR>x<Esc>'
+
+[[case]]
+name = '<CR> keeps a tab of indent'
+cursor = [3, 7]
+keys = 'i<CR>x<Esc>'
+
+[[case]]
+name = '<CR> takes the blanks after the cursor'
+cursor = [1, 3]
+keys = 'i<CR>x<Esc>'
+
+[[case]]
+name = '<CR> keeps the blanks before the cursor'
+cursor = [1, 4]
+keys = 'i<CR><Esc>'
+
+[[case]]
+name = '<CR> and <Esc> at once leaves no indent'
+cursor = [2, 4]
+keys = 'A<CR><Esc>'
+
+[[case]]
+name = '<CR> twice leaves no indent on the line between'
+cursor = [2, 4]
+keys = 'A<CR><CR>x<Esc>'
+
+[[case]]
+name = '<CR> stays in Insert mode after the indent'
+cursor = [2, 4]
+keys = 'A<CR>'
+
+[[case]]
+name = '<CR> in the indent'
+cursor = [2, 2]
+keys = 'i<CR>x<Esc>'
+
+[[case]]
+name = '<CR> in the indent and <Esc>'
+cursor = [2, 2]
+keys = 'i<CR><Esc>'
+
+[[case]]
+name = '<CR> at the end of the indent'
+cursor = [2, 4]
+keys = 'i<CR>x<Esc>'
+
+[[case]]
+name = '<CR> without autoindent'
+cursor = [2, 9]
+keys = 'i<CR>x<Esc>'
+options = { autoindent = false }
+
+[[case]]
+name = '<CR> without autoindent keeps the blanks after the cursor'
+cursor = [1, 3]
+keys = 'i<CR>x<Esc>'
+options = { autoindent = false }
+
+[[case]]
+name = 'typed blanks stay on a line left with <Esc>'
+cursor = [1, 12]
+keys = 'a<CR>  <Esc>'
+options = { autoindent = false }
+
+[[case]]
+name = 'the indent stays when text was typed and taken back'
+cursor = [2, 4]
+keys = 'A<CR>x<C-h><Esc>'
+
+[[case]]
+name = 'the indent goes when the cursor leaves the line upwards'
+cursor = [2, 4]
+keys = 'A<CR><Up>x<Esc>'
+
+[[case]]
+name = 'the indent stays when the cursor moves in the line'
+cursor = [2, 4]
+keys = 'A<CR><Left>x<Esc>'
+
+[[case]]
+name = '<CR> with expandtab after a tab of indent'
+cursor = [3, 7]
+keys = 'i<CR>x<Esc>'
+options = { expandtab = true }
+
+[[case]]
+name = '<CR> makes tabs of an indent of blanks'
+buffer = "            twelve blanks\n"
+cursor = [1, 14]
+keys = 'i<CR>x<Esc>'
+
+[[case]]
+name = '<CR> then the dot command'
+cursor = [1, 4]
+keys = 'ia<CR>b<Esc>j.'
+
+[[case]]
+name = '<CR> then undo'
+cursor = [2, 9]
+keys = 'ia<CR>b<Esc>u'
+
+[[case]]
+name = '<CR> then undo and redo'
+cursor = [2, 9]
+keys = 'ia<CR>b<Esc>u<C-r>'
+
+[[case]]
+name = '<CR> after wide characters'
+buffer = "  가나 다라\n"
+cursor = [1, 9]
+keys = 'i<CR>x<Esc>'
+
+[[case]]
+name = 'cc keeps the indent and <CR> leaves the line empty'
+cursor = [2, 6]
+keys = 'cc<CR>x<Esc>'
+
+[[case]]
+name = 'cc and <Esc> at once leaves no indent'
+cursor = [2, 6]
+keys = 'cc<Esc>'
+
+[[case]]
+name = 'S and typing keeps the indent'
+cursor = [3, 3]
+keys = 'Sx<Esc>'

@@ -35,7 +35,6 @@ use crate::{
 
 use std::{
     collections::{HashMap, HashSet, VecDeque},
-    fmt::Display,
     future::Future,
     path::Path,
 };
@@ -62,16 +61,9 @@ macro_rules! language_server_with_feature {
     }};
 }
 
-/// A wrapper around `lsp::Location` that swaps out the LSP URI for `helix_core::Uri` and adds
-/// the server's  offset encoding.
-#[derive(Debug, Clone, PartialEq, Eq)]
-struct Location {
-    uri: Uri,
-    range: lsp::Range,
-    offset_encoding: OffsetEncoding,
-}
+use helix_view::view::LanguageLocation as Location;
 
-fn lsp_location_to_location(
+pub(crate) fn lsp_location_to_location(
     location: lsp::Location,
     offset_encoding: OffsetEncoding,
 ) -> Option<Location> {
@@ -115,14 +107,14 @@ fn location_to_file_location(location: &Location) -> Option<FileLocation<'_>> {
     Some((path.into(), line))
 }
 
-fn jump_to_location(editor: &mut Editor, location: &Location, action: Action) {
+pub(crate) fn jump_to_location(editor: &mut Editor, location: &Location, action: Action) -> bool {
     let (view, doc) = current!(editor);
     push_jump(view, doc);
 
     let Some(path) = location.uri.as_path() else {
         let err = format!("unable to convert URI to filepath: {:?}", location.uri);
         editor.set_error(err);
-        return;
+        return false;
     };
     jump_to_position(
         editor,
@@ -130,7 +122,7 @@ fn jump_to_location(editor: &mut Editor, location: &Location, action: Action) {
         location.range,
         location.offset_encoding,
         action,
-    );
+    )
 }
 
 fn jump_to_position(
@@ -139,13 +131,13 @@ fn jump_to_position(
     range: lsp::Range,
     offset_encoding: OffsetEncoding,
     action: Action,
-) {
+) -> bool {
     let doc = match editor.open(path, action) {
         Ok(id) => doc_mut!(editor, &id),
         Err(err) => {
             let err = format!("failed to open path: {:?}: {:?}", path, err);
             editor.set_error(err);
-            return;
+            return false;
         }
     };
     let view = view_mut!(editor);
@@ -155,7 +147,7 @@ fn jump_to_position(
         new_range
     } else {
         log::warn!("lsp position out of bounds - {:?}", range);
-        return;
+        return false;
     };
     // we flip the range so that the cursor sits on the start of the symbol
     // (for example start of the function).
@@ -163,6 +155,7 @@ fn jump_to_position(
     if action.align_view(view, doc.id()) {
         align_view(doc, view, Align::Center);
     }
+    true
 }
 
 fn display_symbol_kind(kind: lsp::SymbolKind) -> &'static str {
@@ -449,7 +442,9 @@ pub fn symbol_picker(cx: &mut Context) {
     });
 }
 
-fn flatten_workspace_symbols(resp: lsp::WorkspaceSymbolResponse) -> Vec<lsp::SymbolInformation> {
+pub(crate) fn flatten_workspace_symbols(
+    resp: lsp::WorkspaceSymbolResponse,
+) -> Vec<lsp::SymbolInformation> {
     match resp {
         lsp::WorkspaceSymbolResponse::Flat(symbols) => symbols,
         lsp::WorkspaceSymbolResponse::Nested(symbols) => symbols
@@ -624,6 +619,11 @@ pub fn code_action(cx: &mut Context) {
     let (view, doc) = current!(cx.editor);
 
     let selection_range = doc.selection(view.id).primary();
+    code_action_for_range(cx, selection_range);
+}
+
+pub(crate) fn code_action_for_range(cx: &mut Context, selection_range: helix_core::Range) {
+    let doc = doc!(cx.editor);
     let (doc_id, version) = (doc.id(), doc.version());
 
     let mut futures: FuturesUnordered<_> =
@@ -884,82 +884,64 @@ fn merge_workspace_edits(edits: Vec<lsp::WorkspaceEdit>) -> lsp::WorkspaceEdit {
     }
 }
 
-#[derive(Debug)]
-pub struct ApplyEditError {
-    pub kind: ApplyEditErrorKind,
-    pub failed_change_idx: usize,
-}
-
-#[derive(Debug)]
-pub enum ApplyEditErrorKind {
-    DocumentChanged,
-    FileNotFound,
-    UnknownURISchema,
-    IoError(std::io::Error),
-    // TODO: check edits before applying and propagate failure
-    // InvalidEdit,
-}
-
-impl Display for ApplyEditErrorKind {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            ApplyEditErrorKind::DocumentChanged => f.write_str("document has changed"),
-            ApplyEditErrorKind::FileNotFound => f.write_str("file not found"),
-            ApplyEditErrorKind::UnknownURISchema => f.write_str("URI schema not supported"),
-            ApplyEditErrorKind::IoError(err) => f.write_str(&format!("{err}")),
-        }
-    }
-}
-
 /// Precondition: `locations` should be non-empty.
 fn goto_impl(editor: &mut Editor, compositor: &mut Compositor, locations: Vec<Location>) {
-    let cwdir = helix_stdx::env::current_working_dir();
-
     match locations.as_slice() {
         [location] => {
             jump_to_location(editor, location, Action::Replace);
         }
         [] => unreachable!("`locations` should be non-empty for `goto_impl`"),
-        _locations => {
-            let columns = [ui::PickerColumn::new(
-                "location",
-                |item: &Location, cwdir: &std::path::PathBuf| {
-                    let path = if let Some(path) = item.uri.as_path() {
-                        path.strip_prefix(cwdir).unwrap_or(path).to_string_lossy()
-                    } else {
-                        item.uri.to_string().into()
-                    };
-
-                    format!("{path}:{}", item.range.start.line + 1).into()
-                },
-            )];
-
-            let picker = Picker::new(columns, 0, locations, cwdir, |cx, location, action| {
-                jump_to_location(cx.editor, location, action)
-            })
-            .with_preview(|_editor, location| location_to_file_location(location));
-            compositor.push(Box::new(overlaid(picker)));
-        }
+        _ => pick_location(compositor, locations, |cx, location, action| {
+            jump_to_location(cx.editor, location, action);
+        }),
     }
 }
 
-fn goto_single_impl<P, F>(cx: &mut Context, feature: LanguageServerFeature, request_provider: P)
+pub(crate) fn pick_location(
+    compositor: &mut Compositor,
+    locations: Vec<Location>,
+    select: impl Fn(&mut compositor::Context, &Location, Action) + 'static,
+) {
+    let cwdir = helix_stdx::env::current_working_dir();
+    let columns = [ui::PickerColumn::new(
+        "location",
+        |item: &Location, cwdir: &std::path::PathBuf| {
+            let path = if let Some(path) = item.uri.as_path() {
+                path.strip_prefix(cwdir).unwrap_or(path).to_string_lossy()
+            } else {
+                item.uri.to_string().into()
+            };
+
+            format!("{path}:{}", item.range.start.line + 1).into()
+        },
+    )];
+
+    let picker = Picker::new(columns, 0, locations, cwdir, select)
+        .with_preview(|_editor, location| location_to_file_location(location));
+    compositor.push(Box::new(overlaid(picker)));
+}
+
+pub(crate) fn locations_at<P, F>(
+    doc: &Document,
+    pos: usize,
+    feature: LanguageServerFeature,
+    request_provider: P,
+) -> impl Future<Output = Vec<Location>> + Send + 'static
 where
     P: Fn(&Client, lsp::Position, lsp::TextDocumentIdentifier) -> Option<F>,
     F: Future<Output = helix_lsp::Result<Option<lsp::GotoDefinitionResponse>>> + 'static + Send,
 {
-    let (view, doc) = current_ref!(cx.editor);
     let mut futures: FuturesUnordered<_> = doc
         .language_servers_with_feature(feature)
         .map(|language_server| {
             let offset_encoding = language_server.offset_encoding();
-            let pos = doc.position(view.id, offset_encoding);
+            let pos = helix_lsp::util::pos_to_lsp_pos(doc.text(), pos, offset_encoding);
             let future = request_provider(language_server, pos, doc.identifier()).unwrap();
             async move { anyhow::Ok((future.await?, offset_encoding)) }
         })
         .collect();
 
-    cx.jobs.callback(async move {
+    async move {
         let mut locations = Vec::new();
         while let Some(response) = futures.next().await {
             match response {
@@ -992,6 +974,19 @@ where
                 Err(err) => log::error!("Error requesting locations: {err}"),
             }
         }
+        locations
+    }
+}
+
+fn goto_single_impl<P, F>(cx: &mut Context, feature: LanguageServerFeature, request_provider: P)
+where
+    P: Fn(&Client, lsp::Position, lsp::TextDocumentIdentifier) -> Option<F>,
+    F: Future<Output = helix_lsp::Result<Option<lsp::GotoDefinitionResponse>>> + 'static + Send,
+{
+    let pos = crate::vim::cursor(cx.editor);
+    let request = locations_at(doc!(cx.editor), pos, feature, request_provider);
+    cx.jobs.callback(async move {
+        let locations = request.await;
         let call = move |editor: &mut Editor, compositor: &mut Compositor| {
             if locations.is_empty() {
                 editor.set_error(match feature {
@@ -1287,57 +1282,6 @@ pub fn rename_symbol(cx: &mut Context) {
         let prompt = create_rename_prompt(cx.editor, prefill, history_register, None);
         cx.push_layer(prompt);
     }
-}
-
-pub fn select_references_to_symbol_under_cursor(cx: &mut Context) {
-    let (view, doc) = current!(cx.editor);
-    let language_server =
-        language_server_with_feature!(cx.editor, doc, LanguageServerFeature::DocumentHighlight);
-    let offset_encoding = language_server.offset_encoding();
-    let pos = doc.position(view.id, offset_encoding);
-    let future = language_server
-        .text_document_document_highlight(doc.identifier(), pos, None)
-        .unwrap();
-    let (doc_id, view_id, version) = (doc.id(), view.id, doc.version());
-
-    cx.callback(
-        future,
-        move |editor, _compositor, response: Option<Vec<lsp::DocumentHighlight>>| {
-            let document_highlights = match response {
-                Some(highlights) if !highlights.is_empty() => highlights,
-                _ => return,
-            };
-            // Only apply the response to the document and view it was requested for.
-            if !editor.tree.contains(view_id)
-                || view!(editor, view_id).doc != doc_id
-                || doc!(editor, &doc_id).version() != version
-            {
-                return;
-            }
-            let (view, doc) = (view!(editor, view_id), doc_mut!(editor, &doc_id));
-            let text = doc.text();
-            let pos = doc.selection(view.id).primary().cursor(text.slice(..));
-
-            // We must find the range that contains our primary cursor to prevent our primary cursor to move
-            let mut primary_index = 0;
-            let ranges = document_highlights
-                .iter()
-                .filter_map(|highlight| lsp_range_to_range(text, highlight.range, offset_encoding))
-                .enumerate()
-                .map(|(i, range)| {
-                    if range.contains(pos) {
-                        primary_index = i;
-                    }
-                    range
-                })
-                .collect::<helix_core::SmallVec<_>>();
-            if ranges.is_empty() {
-                return;
-            }
-            let selection = Selection::new(ranges, primary_index);
-            doc.set_selection(view.id, selection);
-        },
-    );
 }
 
 pub fn compute_inlay_hints_for_all_views(editor: &mut Editor, jobs: &mut crate::job::Jobs) {

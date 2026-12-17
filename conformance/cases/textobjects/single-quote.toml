@@ -1,0 +1,67 @@
+# single-quote Text objects after an Operator.
+
+[[case]]
+name = "i' inside"
+buffer = "x 'one\\' two'  y"
+cursor = [1, 9]
+keys = "di'"
+
+[[case]]
+name = "i' with count"
+buffer = "x 'one\\' two'  y"
+cursor = [1, 9]
+keys = "c2i'X<Esc>"
+
+[[case]]
+name = "i' on opening delimiter"
+buffer = "x 'one\\' two'  y"
+cursor = [1, 2]
+keys = "yi'"
+
+[[case]]
+name = "i' without closing delimiter"
+buffer = "x 'only"
+cursor = [1, 3]
+keys = "di'"
+
+[[case]]
+name = "a' inside"
+buffer = "x 'one\\' two'  y"
+cursor = [1, 9]
+keys = "da'"
+
+[[case]]
+name = "a' with count"
+buffer = "x 'one\\' two'  y"
+cursor = [1, 9]
+keys = "c2a'X<Esc>"
+
+[[case]]
+name = "a' on opening delimiter"
+buffer = "x 'one\\' two'  y"
+cursor = [1, 2]
+keys = "ya'"
+
+[[case]]
+name = "a' without closing delimiter"
+buffer = "x 'only"
+cursor = [1, 3]
+keys = "da'"
+
+[[case]]
+name = "before first string"
+buffer = "next 'one'"
+cursor = [1, 0]
+keys = "da'"
+
+[[case]]
+name = "no trailing blanks"
+buffer = "a   'one'"
+cursor = [1, 6]
+keys = "da'"
+
+[[case]]
+name = "between strings"
+buffer = "'a' 'b'"
+cursor = [1, 3]
+keys = "da'"

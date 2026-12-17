@@ -1,0 +1,340 @@
+# In charwise and linewise Visual mode the area takes a closed fold whole.
+# Each case makes closed folds of the lines 3 to 5 and 8 to 9 first.
+
+[defaults]
+buffer = """
+l1 a
+l2 a
+l3 a
+l4 a
+l5 a
+l6 a
+l7 a
+l8 a
+l9 a
+l10 a
+l11 a
+l12 a
+"""
+
+[[case]]
+name = '4GV'
+keys = ':3,5fold<CR>:8,9fold<CR>4GV'
+
+[[case]]
+name = '4Gv'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gv'
+
+[[case]]
+name = '4GVd'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVd'
+
+[[case]]
+name = '4Gvd'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gvd'
+
+[[case]]
+name = '4GVy'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVy'
+
+[[case]]
+name = '4Gvy'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gvy'
+
+[[case]]
+name = '2GVjd'
+keys = ':3,5fold<CR>:8,9fold<CR>2GVjd'
+
+[[case]]
+name = '6GVkd'
+keys = ':3,5fold<CR>:8,9fold<CR>6GVkd'
+
+[[case]]
+name = '2Gvjd'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gvjd'
+
+[[case]]
+name = '6Gvkd'
+keys = ':3,5fold<CR>:8,9fold<CR>6Gvkd'
+
+[[case]]
+name = '4GV>'
+keys = ':3,5fold<CR>:8,9fold<CR>4GV>'
+
+[[case]]
+name = '4GV<lt>'
+keys = ':3,5fold<CR>:8,9fold<CR>4GV<lt>'
+
+[[case]]
+name = '4GVJ'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVJ'
+
+[[case]]
+name = '4GvjjyP'
+keys = ':3,5fold<CR>:8,9fold<CR>4GvjjyP'
+
+[[case]]
+name = '4GV<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4GV<Esc>'
+
+[[case]]
+name = '2GVj<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>2GVj<Esc>'
+
+[[case]]
+name = '6GVk<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>6GVk<Esc>'
+
+[[case]]
+name = '4Gv<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gv<Esc>'
+
+[[case]]
+name = '4GVjd'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVjd'
+
+[[case]]
+name = '2GVjjd'
+keys = ':3,5fold<CR>:8,9fold<CR>2GVjjd'
+
+[[case]]
+name = '4GVgU'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVgU'
+
+[[case]]
+name = '4Gvcx<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gvcx<Esc>'
+
+[[case]]
+name = '4GVcx<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVcx<Esc>'
+
+[[case]]
+name = '2Gvj'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gvj'
+
+[[case]]
+name = '2Gvjj'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gvjj'
+
+[[case]]
+name = '6Gvk'
+keys = ':3,5fold<CR>:8,9fold<CR>6Gvk'
+
+[[case]]
+name = '6Gvkk'
+keys = ':3,5fold<CR>:8,9fold<CR>6Gvkk'
+
+[[case]]
+name = '2GVj'
+keys = ':3,5fold<CR>:8,9fold<CR>2GVj'
+
+[[case]]
+name = '2GV2j'
+keys = ':3,5fold<CR>:8,9fold<CR>2GV2j'
+
+[[case]]
+name = 'GV4k'
+keys = ':3,5fold<CR>:8,9fold<CR>GV4k'
+
+[[case]]
+name = 'GV4kd'
+keys = ':3,5fold<CR>:8,9fold<CR>GV4kd'
+
+[[case]]
+name = '4Gvly'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gvly'
+
+[[case]]
+name = '4Gvjy'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gvjy'
+
+[[case]]
+name = '4GVjy'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVjy'
+
+[[case]]
+name = '4GVyP'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVyP'
+
+[[case]]
+name = '4GVyp'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVyp'
+
+[[case]]
+name = '4GVzo'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVzo'
+
+[[case]]
+name = '4Gvzo'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gvzo'
+
+[[case]]
+name = '2GVjzo'
+keys = ':3,5fold<CR>:8,9fold<CR>2GVjzo'
+
+[[case]]
+name = '4GVzc'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVzc'
+
+[[case]]
+name = '4Gvj<Esc>gv<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gvj<Esc>gv<Esc>'
+
+[[case]]
+name = '4GV<Esc>gvd'
+keys = ':3,5fold<CR>:8,9fold<CR>4GV<Esc>gvd'
+
+[[case]]
+name = '2GVj:d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>2GVj:d<CR>'
+
+[[case]]
+name = '4GV:s/l/L/<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>4GV:s/l/L/<CR>'
+
+[[case]]
+name = '4Gvo<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gvo<Esc>'
+
+[[case]]
+name = '4GVo<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVo<Esc>'
+
+[[case]]
+name = '2GVjo<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>2GVjo<Esc>'
+
+[[case]]
+name = '4Gvr-'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gvr-'
+
+[[case]]
+name = '4GV~'
+keys = ':3,5fold<CR>:8,9fold<CR>4GV~'
+
+[[case]]
+name = '4GVgq'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVgq'
+
+[[case]]
+name = '2Gvjx'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gvjx'
+
+[[case]]
+name = '2GVjY'
+keys = ':3,5fold<CR>:8,9fold<CR>2GVjY'
+
+[[case]]
+name = '4GvD'
+keys = ':3,5fold<CR>:8,9fold<CR>4GvD'
+
+[[case]]
+name = '4GvX'
+keys = ':3,5fold<CR>:8,9fold<CR>4GvX'
+
+[[case]]
+name = '4Gv<C-v><Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gv<C-v><Esc>'
+
+[[case]]
+name = '4GVzf'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVzf'
+
+[[case]]
+name = '2GVjzd'
+keys = ':3,5fold<CR>:8,9fold<CR>2GVjzd'
+
+[[case]]
+name = '4GvzD'
+keys = ':3,5fold<CR>:8,9fold<CR>4GvzD'
+
+[[case]]
+name = '4GV2j<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4GV2j<Esc>'
+
+[[case]]
+name = '4GV3jd'
+keys = ':3,5fold<CR>:8,9fold<CR>4GV3jd'
+
+[[case]]
+name = '2GV3jd'
+keys = ':3,5fold<CR>:8,9fold<CR>2GV3jd'
+
+[[case]]
+name = '9GVd'
+keys = ':3,5fold<CR>:8,9fold<CR>9GVd'
+
+[[case]]
+name = '9GVkd'
+keys = ':3,5fold<CR>:8,9fold<CR>9GVkd'
+
+[[case]]
+name = '7GVjy'
+keys = ':3,5fold<CR>:8,9fold<CR>7GVjy'
+
+[[case]]
+name = '7Gvjd'
+keys = ':3,5fold<CR>:8,9fold<CR>7Gvjd'
+
+[[case]]
+name = '10GVkkd'
+keys = ':3,5fold<CR>:8,9fold<CR>10GVkkd'
+
+[[case]]
+name = '4GVG<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVG<Esc>'
+
+[[case]]
+name = '4GVggd'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVggd'
+
+[[case]]
+name = '4GVd with nofoldenable'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVd'
+options = { foldenable = false }
+
+[[case]]
+name = '4GVd with foldminlines=3'
+keys = ':3,5fold<CR>:8,9fold<CR>4GVd'
+options = { foldminlines = 3 }
+
+[[case]]
+name = '4Gvy with nofoldenable'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gvy'
+options = { foldenable = false }
+
+[[case]]
+name = '4Gvy with foldminlines=3'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gvy'
+options = { foldminlines = 3 }
+
+[[case]]
+name = '2GVjd with nofoldenable'
+keys = ':3,5fold<CR>:8,9fold<CR>2GVjd'
+options = { foldenable = false }
+
+[[case]]
+name = '2GVjd with foldminlines=3'
+keys = ':3,5fold<CR>:8,9fold<CR>2GVjd'
+options = { foldminlines = 3 }
+
+[[case]]
+name = '6Gvkd with nofoldenable'
+keys = ':3,5fold<CR>:8,9fold<CR>6Gvkd'
+options = { foldenable = false }
+
+[[case]]
+name = '6Gvkd with foldminlines=3'
+keys = ':3,5fold<CR>:8,9fold<CR>6Gvkd'
+options = { foldminlines = 3 }
+
+[[case]]
+name = '4GV<Esc> with nofoldenable'
+keys = ':3,5fold<CR>:8,9fold<CR>4GV<Esc>'
+options = { foldenable = false }
+
+[[case]]
+name = '4GV<Esc> with foldminlines=3'
+keys = ':3,5fold<CR>:8,9fold<CR>4GV<Esc>'
+options = { foldminlines = 3 }

@@ -1,0 +1,168 @@
+# `<Tab>` and `CTRL-I` under `softtabstop`, `smarttab` and `expandtab`, and
+# `<BS>` (as `CTRL-H`) over what they put.
+
+[defaults]
+buffer = """
+one two
+    four
+\ttab
+
+"""
+
+[[case]]
+name = '<Tab>'
+cursor = [1, 3]
+keys = 'i<Tab>x<Esc>'
+
+[[case]]
+name = 'CTRL-I'
+cursor = [1, 3]
+keys = 'i<C-i>x<Esc>'
+
+[[case]]
+name = '<Tab> on an empty line'
+cursor = [4, 0]
+keys = 'i<Tab>x<Esc>'
+
+[[case]]
+name = '<Tab> with a count'
+cursor = [1, 3]
+keys = '3i<Tab>x<Esc>'
+
+[[case]]
+name = 'CTRL-I with a count'
+cursor = [1, 3]
+keys = '2ia<C-i><Esc>'
+
+[[case]]
+name = '<Tab> at the end of a line'
+cursor = [1, 6]
+keys = 'a<Tab><Tab>x<Esc>'
+
+[[case]]
+name = 'CTRL-I on an empty line'
+cursor = [4, 0]
+keys = 'i<C-i><C-i>x<Esc>'
+
+[[case]]
+name = '<Tab> then the dot command'
+cursor = [1, 3]
+keys = 'i<Tab>x<Esc>j.'
+
+[[case]]
+name = '<Tab> then undo'
+cursor = [1, 3]
+keys = 'ia<Tab>b<Esc>u'
+
+[[product]]
+name = '<Tab> at column {col} with {opts}'
+buffer = "abcdefghijklmnopqrst\n    indented\n\n"
+keys = ':set {opts}<CR>0{right}i<Tab>x<Esc>'
+axes = [
+  [{ col = '1', right = '' }, { col = '2', right = 'l' }, { col = '4', right = '3l' }, { col = '6', right = '5l' }, { col = '10', right = '9l' }],
+  [
+    { opts = 'et' },
+    { opts = 'et sw=4' },
+    { opts = 'et sts=4' },
+    { opts = 'et sts=3 sw=2' },
+    { opts = 'noet sts=4' },
+    { opts = 'noet sts=4 ts=4' },
+    { opts = 'noet sts=3 ts=4' },
+    { opts = 'noet sts=-1 sw=2' },
+    { opts = 'noet sw=4 sta' },
+    { opts = 'noet sw=4 nosta' },
+    { opts = 'et sw=4 nosta ts=3' },
+    { opts = 'noet sts=12' },
+  ],
+]
+
+[[product]]
+name = '<Tab> in the indent of line {line} at column {col} with {opts}'
+buffer = "abc\n      six blanks\n\t  tab and blanks\n"
+keys = ':set {opts}<CR>{down}0{right}i<Tab>x<Esc>'
+axes = [
+  [{ line = '2', down = 'j' }, { line = '3', down = 'jj' }],
+  [{ col = '1', right = '' }, { col = '3', right = '2l' }, { col = '7', right = '6l' }, { col = '11', right = '10l' }],
+  [
+    { opts = 'et sw=4' },
+    { opts = 'noet sw=4 sta' },
+    { opts = 'noet sw=4 nosta' },
+    { opts = 'noet sts=4 sw=2 sta' },
+    { opts = 'noet sts=4 sw=2 nosta' },
+    { opts = 'noet sw=8 sta' },
+  ],
+]
+
+[[product]]
+name = 'two <Tab> and text between with {opts}'
+buffer = "ab\n"
+keys = ':set {opts}<CR>A<Tab>c<Tab><Tab>d<Esc>'
+axes = [[
+  { opts = 'et' },
+  { opts = 'et sts=4' },
+  { opts = 'noet sts=4' },
+  { opts = 'noet sts=4 ts=4' },
+  { opts = 'noet sts=2 ts=3' },
+  { opts = 'noet sw=4 sta' },
+]]
+
+# ----- <BS> over tabs and blanks -----
+
+[[product]]
+name = 'CTRL-H after <Tab> with {opts}'
+buffer = "ab\n"
+keys = ':set {opts}<CR>A<Tab><Tab><C-h>x<Esc>'
+axes = [[
+  { opts = 'et' },
+  { opts = 'et sts=4' },
+  { opts = 'noet sts=4' },
+  { opts = 'noet sts=4 ts=4' },
+  { opts = 'noet sts=3 ts=8' },
+  { opts = 'noet sw=4 sta' },
+  { opts = 'noet' },
+]]
+
+[[product]]
+name = 'CTRL-H over blanks in line {line} at column {col} with {opts}'
+buffer = "ab          cd\n            indented\n\t    tab\n"
+keys = ':set {opts}<CR>{down}0{right}i<C-h>x<Esc>'
+axes = [
+  [{ line = '1', down = '' }, { line = '2', down = 'j' }, { line = '3', down = 'jj' }],
+  [{ col = '5', right = '4l' }, { col = '8', right = '7l' }, { col = '10', right = '9l' }, { col = '13', right = '12l' }],
+  [
+    { opts = 'et sts=4' },
+    { opts = 'noet sts=4' },
+    { opts = 'et sw=4 sta' },
+    { opts = 'et sw=4 nosta' },
+    { opts = 'noet sw=3 sta' },
+    { opts = 'et sts=4 sw=3 sta' },
+    { opts = 'et' },
+  ],
+]
+
+[[product]]
+name = 'CTRL-H twice over blanks with {opts}'
+buffer = "ab          cd\n"
+keys = ':set {opts}<CR>10li<C-h><C-h>x<Esc>'
+axes = [[{ opts = 'et sts=4' }, { opts = 'noet sts=4' }, { opts = 'et sts=3' }, { opts = 'et sw=4 sta' }]]
+
+[[product]]
+name = 'CTRL-H over a typed blank with {opts}'
+buffer = "ab\n"
+keys = ':set {opts}<CR>A   <C-h>x<Esc>'
+axes = [[{ opts = 'et sts=4' }, { opts = 'noet sts=4' }, { opts = 'et sts=2' }]]
+
+[[product]]
+name = 'CTRL-H over a typed blank after the cursor was moved with {opts}'
+buffer = "ab    \n"
+keys = ':set {opts}<CR>A <Left><Right><C-h>x<Esc>'
+axes = [[{ opts = 'et sts=4' }, { opts = 'et sts=2' }]]
+
+[[product]]
+name = 'CTRL-H over a tab that is split in line {line} with {opts}'
+buffer = "a\tb\n\tc\n"
+keys = ':set {opts}<CR>{down}$i<C-h>x<Esc>'
+axes = [
+  [{ line = '1', down = '' }, { line = '2', down = 'j' }],
+  [{ opts = 'et sts=4' }, { opts = 'noet sts=4' }, { opts = 'noet sts=3' }, { opts = 'noet sw=4 sta' }, { opts = 'noet' }],
+]

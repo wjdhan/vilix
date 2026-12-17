@@ -1,0 +1,24 @@
+# `@:` typed by `:normal`: the register `:` holds the line it ran again.
+
+# A range whose first line is below its second (`:help E493`): the Oracle
+# asks whether to swap the two, and the key typed next is the answer.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+"""
+cursor = [2, 3]
+
+[[case]]
+name = ':3,2d<CR>y:normal @:<CR>'
+keys = ':3,2d<CR>y:normal @:<CR>'
+
+[[case]]
+name = ':3,2d<CR>y:normal @:<CR>y'
+keys = ':3,2d<CR>y:normal @:<CR>y'
+

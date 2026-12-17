@@ -1,0 +1,34 @@
+# An Operator that changes nothing is an undo step all the same: `u` after it
+# undoes that step, and what was changed before it stays. (No case types `U`:
+# the generator puts the buffer there by a change of line 1, which the Oracle
+# remembers for `U`; `undo-line-macro.toml` has the cases of `U`.)
+
+[defaults]
+buffer = """
+one two three
+    four five
+SIX SEVEN
+
+123 +-
+last
+"""
+
+[[product]]
+name = '{before}{op}{then}'
+keys = '{before}{op}{then}'
+axes = [
+  [{ before = '' }, { before = 'x' }, { before = 'jx' }, { before = '2jx' }, { before = '3j' }, { before = 'x3j' }, { before = 'x4j' }, { before = 'xG' }],
+  [
+    { op = '<lt><lt>' }, { op = '2<lt><lt>' }, { op = '<lt>j' }, { op = '>>' }, { op = '2>>' },
+    { op = 'guu' }, { op = '2guu' }, { op = 'guw' }, { op = 'gul' }, { op = 'gUU' }, { op = 'gUw' }, { op = '2gUU' },
+    { op = 'g~~' }, { op = 'g~l' }, { op = 'g??' }, { op = 'g?l' },
+    { op = '==' }, { op = '2==' }, { op = 'gqq' }, { op = 'gww' }, { op = 'gqj' },
+    { op = 'J' }, { op = 'gJ' }, { op = '~' }, { op = 'rx' }, { op = 'ro' },
+    { op = 'Vu' }, { op = 'VU' }, { op = 'V<lt>' }, { op = 'V>' }, { op = 'vu' }, { op = 'v~' },
+    { op = ':<lt><CR>' }, { op = ':><CR>' }, { op = ':s/o/o/<CR>' }, { op = ':normal guu<CR>' },
+    { op = '<C-a>' }, { op = 'p' }, { op = 'P' }, { op = 'dd' }, { op = 'x' }, { op = 'D' },
+    { op = 'i<Esc>' }, { op = 'a<Esc>' }, { op = 'A<Esc>' }, { op = 'cc<Esc>' }, { op = 'S<Esc>' }, { op = 'C<Esc>' }, { op = 'cw<Esc>' }, { op = 's<Esc>' },
+    { op = 'o<Esc>' }, { op = 'O<Esc>' }, { op = 'R<Esc>' }, { op = 'ix<C-h><Esc>' },
+  ],
+  [{ then = '' }, { then = 'u' }, { then = 'uu' }, { then = 'u<C-r>' }],
+]

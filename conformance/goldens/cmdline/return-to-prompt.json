@@ -1,0 +1,9 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"CTRL-C on an empty window line","input":"6314b2bf85004d2e","text":"one two\nthree four\n","cursor":[1,0],"mode":"cmdline"},
+    {"name":"CTRL-C from Insert mode","input":"e0d0caf1cf95eae7","text":"one two\nthree four\n","cursor":[1,0],"mode":"cmdline","registers":{".":{"text":"2","type":"charwise"}}},
+    {"name":"tabclose returns the edited line and its cursor","input":"3778d455c0b33e7f","text":"one two\nthree four\n","cursor":[1,0],"registers":{".":{"text":"0","type":"charwise"},":":{"text":"1","type":"charwise"}}},
+    {"name":"tabonly returns to a search line","input":"2821cb492f0747ef","text":"one two\nthree four\n","cursor":[1,0],"registers":{"/":{"text":"to","type":"charwise"},":":{"text":"tabonly","type":"charwise"}}}
+  ]
+}

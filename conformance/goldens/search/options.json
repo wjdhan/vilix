@@ -1,0 +1,11 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"/foo<CR> with {'ignorecase': True}","input":"b4736def8a3bae3b","text":"x Foo foo f.o foobar Foo\n","cursor":[1,2],"registers":{"/":{"text":"foo","type":"charwise"}},"marks":{"'":[1,0]}},
+    {"name":"/Foo<CR> with {'ignorecase': True, 'smartcase': True}","input":"1cf030de85fd0015","text":"x Foo foo f.o foobar Foo\n","cursor":[1,2],"registers":{"/":{"text":"Foo","type":"charwise"}},"marks":{"'":[1,0]}},
+    {"name":"/f.o<CR> with {'magic': False}","input":"99014c82efc1606e","text":"x Foo foo f.o foobar Foo\n","cursor":[1,10],"registers":{"/":{"text":"f.o","type":"charwise"}},"marks":{"'":[1,0]}},
+    {"name":"/foo<CR>2n with {'wrapscan': False}","input":"aaefb56dfffe86d9","text":"x Foo foo f.o foobar Foo\n","cursor":[1,6],"registers":{"/":{"text":"foo","type":"charwise"}},"marks":{"'":[1,0]}},
+    {"name":"/foo\\zsbar<CR>","input":"f03d099851031756","text":"x Foo foo f.o foobar Foo\n","cursor":[1,17],"registers":{"/":{"text":"foo\\zsbar","type":"charwise"}},"marks":{"'":[1,0]}},
+    {"name":"/\\<foo\\><CR>","input":"06bb1ec636d5ddf4","text":"x Foo foo f.o foobar Foo\n","cursor":[1,6],"registers":{"/":{"text":"\\<foo\\>","type":"charwise"}},"marks":{"'":[1,0]}}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"CTRL-^ inserts nothing between the letters of a command-line pattern","input":"04d97ab44e3d8ff9","text":"X two\n","cursor":[1,0],"registers":{"/":{"text":"one","type":"charwise"},":":{"text":"s/one/X/","type":"charwise"}},"marks":{"'":[1,0],".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"CTRL-^ inserts nothing before or after a search term","input":"a73e21b8da190a2e","text":"one two\n","cursor":[1,4],"registers":{"/":{"text":"two","type":"charwise"}},"marks":{"'":[1,0]}}
+  ]
+}

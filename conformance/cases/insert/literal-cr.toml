@@ -1,0 +1,42 @@
+# Insert-mode `CTRL-V` with `<CR>` and its like (ticket 91, item 4): the
+# key is typed as its character, a carriage return for `<CR>`.
+
+[defaults]
+buffer = "abc def\nnext\nlast\n"
+
+[[product]]
+name = '{enter}{lit}{key}{then}'
+keys = '{enter}{lit}{key}{then}'
+axes = [
+  [{ enter = 'i' }, { enter = '3ix' }, { enter = 'R' }, { enter = 'gR' }],
+  [{ lit = '<C-v>' }, { lit = '<C-q>' }],
+  [{ key = '<CR>' }, { key = '<C-m>' }, { key = '<C-j>' }, { key = '<NL>' }, { key = '<Tab>' }, { key = '<Esc>' }, { key = '<BS>' }, { key = '<C-h>' }, { key = '<C-i>' }, { key = '<C-[>' }, { key = '<Space>' }],
+  [{ then = '' }, { then = 'x<Esc>' }, { then = '<Esc>j.' }, { then = '<Esc>u' }],
+]
+
+# at the end of a line
+[[product]]
+name = '{enter}{lit}{key}{then}'
+keys = '{enter}{lit}{key}{then}'
+axes = [
+  [{ enter = 'A' }, { enter = 'o' }],
+  [{ lit = '<C-v>' }, { lit = '<C-q>' }],
+  [{ key = '<C-j>' }, { key = '<NL>' }, { key = '<Tab>' }, { key = '<Esc>' }, { key = '<BS>' }, { key = '<C-h>' }, { key = '<C-i>' }, { key = '<C-[>' }, { key = '<Space>' }],
+  [{ then = '' }, { then = 'x<Esc>' }, { then = '<Esc>j.' }, { then = '<Esc>u' }],
+]
+
+[[case]]
+name = 'on the command line'
+keys = ':s/a/<C-v><CR>/<CR>'
+
+[[case]]
+name = 'in a search'
+buffer = "ab\rcd\nnext\n"
+keys = '/<C-v><CR><CR>'
+
+[[product]]
+name = 'the name of a key in Replace mode: {keys}'
+keys = '{keys}'
+axes = [
+  [{ keys = 'R<C-v><BS><BS>' }, { keys = 'R<C-v><BS><BS><BS>' }, { keys = 'R<C-v><BS><BS><BS><BS><BS>' }, { keys = 'gRx<C-v><BS><BS><BS><BS><BS>' }, { keys = 'Rx<C-v><BS>y<BS><BS><BS><BS><BS><BS>' }, { keys = 'Rx<C-v><F1>y' }, { keys = 'Rx<C-v><BS><C-w>' }, { keys = 'gRx<C-v><F1>y<Esc>' }, { keys = '$R<C-v><F1>y<Esc>' }, { keys = '2R<C-v><F1><Esc>' }],
+]

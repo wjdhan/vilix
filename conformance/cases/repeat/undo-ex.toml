@@ -1,0 +1,253 @@
+# `:undo`, `:undo {N}`, `:redo`, `:earlier` and `:later`.
+
+[defaults]
+buffer = """
+one two three
+  four five
+six
+six
+six
+seven eight
+"""
+
+[[case]]
+name = ':undo'
+keys = 'xxx:undo<CR>'
+
+[[case]]
+name = ':u'
+keys = 'xxx:u<CR>'
+
+[[case]]
+name = ':undo twice'
+keys = 'xxx:undo<CR>:undo<CR>'
+
+[[case]]
+name = ':undo with nothing to undo'
+cursor = [1, 4]
+keys = ':undo<CR>'
+
+[[case]]
+name = ':undo after dd'
+cursor = [2, 2]
+keys = 'ddgg:undo<CR>'
+
+[[case]]
+name = ':undo 0'
+keys = 'xxx:undo 0<CR>'
+
+[[case]]
+name = ':undo 1'
+keys = 'xxx:undo 1<CR>'
+
+[[case]]
+name = ':undo 2'
+keys = 'xxx:undo 2<CR>'
+
+[[case]]
+name = ':undo 3 at the newest state'
+keys = 'xxx:undo 3<CR>'
+
+[[case]]
+name = ':undo with a number forward'
+keys = 'xxxuuu:undo 2<CR>'
+
+[[case]]
+name = ':undo with a number not there'
+keys = 'xxx:undo 9<CR>'
+
+[[case]]
+name = ':undo with a number of another branch'
+keys = 'xxuuAy<Esc>:undo 2<CR>'
+
+[[case]]
+name = ':undo with a number of another branch, then u'
+keys = 'xxuuAy<Esc>:undo 2<CR>u'
+
+[[case]]
+name = ':undo with a number of another branch, then CTRL-R'
+keys = 'xxuuAy<Esc>:undo 1<CR><C-r>'
+
+[[case]]
+name = ':undo 0 then CTRL-R'
+keys = 'xxuuAy<Esc>:undo 0<CR><C-r>'
+
+[[case]]
+name = ':redo'
+keys = 'xxxuu:redo<CR>'
+
+[[case]]
+name = ':red'
+keys = 'xxxuu:red<CR>'
+
+[[case]]
+name = ':redo twice'
+keys = 'xxxuu:redo<CR>:redo<CR>'
+
+[[case]]
+name = ':redo with nothing to redo'
+keys = 'xx:redo<CR>'
+
+[[case]]
+name = ':redo after dd'
+cursor = [2, 2]
+keys = 'ddugg:redo<CR>'
+
+[[case]]
+name = ':earlier'
+keys = 'xxx:earlier<CR>'
+
+[[case]]
+name = ':earlier 1'
+keys = 'xxx:earlier 1<CR>'
+
+[[case]]
+name = ':earlier 2'
+keys = 'xxx:earlier 2<CR>'
+
+[[case]]
+name = ':earlier with a count past the first state'
+keys = 'xxx:earlier 9<CR>'
+
+[[case]]
+name = ':ea'
+keys = 'xxx:ea 2<CR>'
+
+[[case]]
+name = ':earlier into another branch'
+keys = 'xxuuAy<Esc>:earlier 2<CR>'
+
+[[case]]
+name = ':earlier with nothing changed'
+cursor = [1, 4]
+keys = ':earlier 2<CR>'
+
+[[case]]
+name = ':later'
+keys = 'xxxuuu:later<CR>'
+
+[[case]]
+name = ':later 1'
+keys = 'xxxuuu:later 1<CR>'
+
+[[case]]
+name = ':later 2'
+keys = 'xxxuuu:later 2<CR>'
+
+[[case]]
+name = ':later with a count past the newest state'
+keys = 'xxxuu:later 9<CR>'
+
+[[case]]
+name = ':lat'
+keys = 'xxxuuu:lat 2<CR>'
+
+[[case]]
+name = ':later through a branch'
+keys = 'xxuuAy<Esc>3g-:later 2<CR>'
+
+[[case]]
+name = ':later at the newest state'
+keys = 'xx:later<CR>'
+
+[[case]]
+name = ':earlier 10s'
+keys = 'xxx:earlier 10s<CR>'
+
+[[case]]
+name = ':earlier 1m'
+keys = 'xxx:earlier 1m<CR>'
+
+[[case]]
+name = ':earlier 1h'
+keys = 'xxx:earlier 1h<CR>'
+
+[[case]]
+name = ':earlier 1d'
+keys = 'xxx:earlier 1d<CR>'
+
+[[case]]
+name = ':later 10s'
+keys = 'xxxuuu:later 10s<CR>'
+
+[[case]]
+name = ':later 1m'
+keys = 'xxxuuu:later 1m<CR>'
+
+[[case]]
+name = ':later 1h'
+keys = 'xxxuu:later 1h<CR>'
+
+[[case]]
+name = ':later 1d'
+keys = 'xxxuuu:later 1d<CR>'
+
+[[case]]
+name = ':earlier 10s then :later 10s'
+keys = 'xxx:earlier 10s<CR>:later 10s<CR>'
+
+[[case]]
+name = ':earlier 10s with a branch'
+keys = 'xxuuAy<Esc>:earlier 10s<CR>'
+
+[[case]]
+name = ':later 10s with a branch'
+keys = 'xxuuAy<Esc>3g-:later 10s<CR>'
+
+[[case]]
+name = ':earlier 1f with no write'
+keys = 'xxx:earlier 1f<CR>'
+
+[[case]]
+name = ':later 1f with no write'
+keys = 'xxxuuu:later 1f<CR>'
+
+[[case]]
+name = ':earlier after dd'
+cursor = [3, 0]
+keys = 'ddGxggx:earlier 2<CR>'
+
+[[case]]
+name = ':later after dd'
+cursor = [3, 0]
+keys = 'ddGxggx3g-:later 2<CR>'
+
+[[case]]
+name = ':earlier 10s after dd'
+cursor = [3, 0]
+keys = 'ddGxggx:earlier 10s<CR>'
+
+[[case]]
+name = ':later 10s after dd'
+cursor = [3, 0]
+keys = 'ddGxggx3g-:later 10s<CR>'
+
+[[case]]
+name = ':undo 1 after dd'
+cursor = [3, 0]
+keys = 'ddGxggx:undo 1<CR>'
+
+[[case]]
+name = ':undo!'
+keys = 'xxx:undo!<CR>'
+
+[[case]]
+name = ':undo! then CTRL-R'
+keys = 'xxx:undo!<CR><C-r>'
+
+[[case]]
+name = ':undo! then g+'
+keys = 'xxx:undo!<CR>g+'
+
+[[case]]
+name = ':undo! with a number'
+keys = 'xxx:undo! 1<CR>'
+
+[[case]]
+name = ':undo! with a number, then CTRL-R'
+keys = 'xxx:undo! 1<CR><C-r>'
+
+[[case]]
+name = ':undo! then a change and g-'
+keys = 'xxx:undo!<CR>Ay<Esc>g-'
+

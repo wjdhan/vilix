@@ -1,0 +1,123 @@
+# Going through a location list: `:ll`, `:lnext`, `:lprevious`, `:lNext`,
+# `:lfirst`, `:lrewind`, `:llast`, `:lnfile`, `:lpfile` and `:lNfile`, plain,
+# with a count and at the ends of the list, from the first entry and from
+# the third. The list has six entries in three buffers (`zza`: 1 to 3,
+# `zzb`: 4 and 5, `zzc`: 6), as the quickfix list of `navigate-1.toml` has.
+# The messages (`E553`, `E42`, `E776`) are in the Hand-written tests of
+# `helix-term/tests/test/vim/quickfix.rs`.
+
+[[product]]
+name = '{at}:{cmd}'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>:e zzc<CR>ic two<Esc>:lvimgrep /two/g zza zzb zzc<CR>{at}:{cmd}<CR>'
+axes = [
+  [
+    { at = '' },
+    { at = ':ll 3<CR>' },
+  ],
+  [
+    { cmd = 'll' },
+    { cmd = 'll 2' },
+    { cmd = '2ll' },
+    { cmd = 'll 9' },
+    { cmd = 'll!' },
+    { cmd = 'll 0' },
+    { cmd = 'lne' },
+    { cmd = 'lnext' },
+    { cmd = '2lne' },
+    { cmd = 'lne 2' },
+    { cmd = '9lne' },
+    { cmd = 'lne!' },
+    { cmd = 'lp' },
+    { cmd = 'lprevious' },
+    { cmd = 'lN' },
+    { cmd = 'lNext' },
+    { cmd = '2lp' },
+    { cmd = 'lp 2' },
+    { cmd = '9lp' },
+    { cmd = 'lfirst' },
+    { cmd = 'lfir 3' },
+    { cmd = 'lrewind' },
+    { cmd = 'lr' },
+    { cmd = '2lr' },
+    { cmd = 'llast' },
+    { cmd = 'lla 2' },
+    { cmd = '5lla' },
+    { cmd = 'lnfile' },
+    { cmd = 'lnf' },
+    { cmd = '2lnf' },
+    { cmd = 'lnf 2' },
+    { cmd = '9lnf' },
+    { cmd = 'lnf!' },
+    { cmd = 'lpfile' },
+    { cmd = 'lpf' },
+    { cmd = 'lNfile' },
+    { cmd = 'lNf' },
+    { cmd = '2lpf' },
+    { cmd = '9lpf' },
+  ],
+]
+
+[[product]]
+name = '{cmd} with no location list'
+buffer = "one two\nthree\n"
+cursor = [1, 2]
+keys = ':{cmd}<CR>j'
+axes = [
+  [
+    { cmd = 'll' },
+    { cmd = 'lnext' },
+    { cmd = 'lprevious' },
+    { cmd = 'lfirst' },
+    { cmd = 'llast' },
+    { cmd = 'lnfile' },
+    { cmd = 'lpfile' },
+    { cmd = 'lopen' },
+    { cmd = 'lclose' },
+    { cmd = 'lwindow' },
+    { cmd = 'lolder' },
+    { cmd = 'lnewer' },
+    { cmd = 'lhistory' },
+    { cmd = 'ldo normal! x' },
+    { cmd = 'lfdo normal! x' },
+  ],
+]
+
+[[case]]
+name = 'lnext in a list with no entry'
+keys = ':e zza<CR>ione two<Esc>:lvimgrep /zzz/ %<CR>:lnext<CR>'
+
+[[case]]
+name = 'the location list is not the quickfix list'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:lvimgrep /two/g %<CR>:vimgrep /three/ %<CR>:lnext<CR>:cc<CR>:lnext<CR>'
+
+[[case]]
+name = 'the quickfix list is not the location list'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:vimgrep /two/g %<CR>:lvimgrep /three/ %<CR>gg:cnext<CR>:cnext<CR>:ll<CR>'
+
+[[case]]
+name = 'lvimgrep with j stays'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:lvimgrep /three/j %<CR>:lopen<CR>'
+
+[[case]]
+name = 'lvimgrepadd adds to the list'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:lvimgrep /one/ %<CR>:lvimgrepadd /three/ %<CR>:llast<CR>:lopen<CR>'
+
+[[case]]
+name = 'lvimgrepadd makes a list where there is none'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:lvimgrepadd /three/ %<CR>:lopen<CR>'
+
+[[case]]
+name = 'lnext keeps the column for vertical motions'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four five six seven<Esc>gg:lvimgrep /two/g %<CR>:2lnext<CR>j'
+
+[[case]]
+name = 'lnext then CTRL-O goes back'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:lvimgrep /two/g %<CR>:lnext<CR><C-o>'
+
+[[case]]
+name = 'entries follow the lines put in above them'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>gg:lvimgrep /two/g %<CR>ggonew<Esc>:llast<CR>'
+
+[[case]]
+name = 'entries follow the lines taken out above them'
+keys = ':e zza<CR>ione two<CR>x<CR>three two two<Esc>gg:lvimgrep /two/g %<CR>ggjdd:llast<CR>'

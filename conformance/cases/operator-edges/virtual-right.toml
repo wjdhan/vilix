@@ -1,0 +1,47 @@
+[[case]]
+name = "lj on 'xy\\n0123456789'"
+keys = "lj"
+buffer = "xy\n0123456789"
+options = { virtualedit = "all" }
+
+[[case]]
+name = "3lj on 'xy\\n0123456789'"
+keys = "3lj"
+buffer = "xy\n0123456789"
+options = { virtualedit = "all" }
+
+[[case]]
+name = "6lj on 'xy\\n0123456789'"
+keys = "6lj"
+buffer = "xy\n0123456789"
+options = { virtualedit = "all" }
+
+[[case]]
+name = "6l2hj on 'xy\\n0123456789'"
+keys = "6l2hj"
+buffer = "xy\n0123456789"
+options = { virtualedit = "all" }
+
+[[case]]
+name = "6liX<Esc> on 'xy\\n0123456789'"
+keys = "6liX<Esc>"
+buffer = "xy\n0123456789"
+options = { virtualedit = "all" }
+
+[[case]]
+name = "5lj on '\\n0123456789'"
+keys = "5lj"
+buffer = "\n0123456789"
+options = { virtualedit = "all" }
+
+[[case]]
+name = "5lj on \ud55c\uae00 with virtualedit = \"all\""
+keys = "5lj"
+buffer = "한글\n0123456789"
+options = { virtualedit = "all" }
+
+[[case]]
+name = "5liX<Esc> on \ud55c\uae00 with virtualedit = \"all\""
+keys = "5liX<Esc>"
+buffer = "한글\n0123456789"
+options = { virtualedit = "all" }

@@ -1,0 +1,33 @@
+# The key typed after the list of `[I` and `]I` (ticket 98). The Oracle that
+# writes the Goldens has no screen and so no prompt to wait at after a list
+# of several lines: the key typed next is the key it is, `<CR>` and
+# `<Space>` too. (On a terminal Neovim waits there, and `<CR>` and `<Space>`
+# only end the wait; vilix shows the list in the info box and waits for
+# nothing.)
+
+[defaults]
+buffer = """
+// foo in comment
+  int foo = 1;
+bar foo baz
+#define foo 3
+foobar foo_x
+   foo(bar)
+/* foo */
+last Foo
+end foo
+"""
+cursor = [3, 5]
+
+[[product]]
+name = '{search}{key}{then}'
+keys = '{search}{key}{then}'
+axes = [
+  [{ search = '[I' }, { search = ']I' }, { search = '2[I' }, { search = 'd[I' }, { search = 'v[I' }, { search = '9]I' }],
+  [
+    { key = '<CR>' }, { key = '<Space>' }, { key = '<Esc>' }, { key = 'j' }, { key = 'k' }, { key = 'l' },
+    { key = 'G' }, { key = 'b' }, { key = 'u' }, { key = 'd' }, { key = '<Down>' }, { key = '<Up>' },
+    { key = '<BS>' }, { key = '<C-m>' }, { key = '<C-j>' }, { key = '<C-n>' }, { key = '2' },
+  ],
+  [{ then = 'x' }, { then = 'wx' }],
+]

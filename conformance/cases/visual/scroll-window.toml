@@ -1,0 +1,46 @@
+[defaults]
+buffer = """
+// foo in comment
+  int foo = 1;
+bar foo baz
+#define foo 3
+foobar foo_x
+   foo(bar)
+/* foo */
+last Foo
+end foo
+"""
+cursor = [3, 5]
+
+[[product]]
+name = "line 1 {mode}{count}{scroll}{after}"
+cursor = [1, 5]
+keys = "{mode}{count}{scroll}{after}"
+axes = [
+    [{ mode = "v" }, { mode = "V" }, { mode = "<C-v>" }],
+    [{ count = "" }, { count = "2" }],
+    [{ scroll = "<C-e>" }, { scroll = "<C-y>" }, { scroll = "<C-d>" }, { scroll = "<C-u>" }, { scroll = "<C-f>" }, { scroll = "<C-b>" }, { scroll = "<PageDown>" }, { scroll = "<PageUp>" }, { scroll = "zt" }, { scroll = "zz" }, { scroll = "zb" }, { scroll = "z<CR>" }, { scroll = "z." }, { scroll = "z-" }, { scroll = "zh" }, { scroll = "zl" }, { scroll = "zH" }, { scroll = "zL" }, { scroll = "zs" }, { scroll = "ze" }],
+    [{ after = "" }, { after = "x" }],
+]
+
+[[product]]
+name = "line 3 {mode}{count}{scroll}{after}"
+cursor = [3, 5]
+keys = "{mode}{count}{scroll}{after}"
+axes = [
+    [{ mode = "v" }, { mode = "V" }, { mode = "<C-v>" }],
+    [{ count = "" }, { count = "2" }],
+    [{ scroll = "<C-e>" }, { scroll = "<C-y>" }, { scroll = "<C-d>" }, { scroll = "<C-u>" }, { scroll = "<C-f>" }, { scroll = "<C-b>" }, { scroll = "<PageDown>" }, { scroll = "<PageUp>" }, { scroll = "zt" }, { scroll = "zz" }, { scroll = "zb" }, { scroll = "z<CR>" }, { scroll = "z." }, { scroll = "z-" }, { scroll = "zh" }, { scroll = "zl" }, { scroll = "zH" }, { scroll = "zL" }, { scroll = "zs" }, { scroll = "ze" }],
+    [{ after = "" }, { after = "x" }],
+]
+
+[[product]]
+name = "line 9 {mode}{count}{scroll}{after}"
+cursor = [9, 5]
+keys = "{mode}{count}{scroll}{after}"
+axes = [
+    [{ mode = "v" }, { mode = "V" }, { mode = "<C-v>" }],
+    [{ count = "" }, { count = "2" }],
+    [{ scroll = "<C-e>" }, { scroll = "<C-y>" }, { scroll = "<C-d>" }, { scroll = "<C-u>" }, { scroll = "<C-f>" }, { scroll = "<C-b>" }, { scroll = "<PageDown>" }, { scroll = "<PageUp>" }, { scroll = "zt" }, { scroll = "zz" }, { scroll = "zb" }, { scroll = "z<CR>" }, { scroll = "z." }, { scroll = "z-" }, { scroll = "zh" }, { scroll = "zl" }, { scroll = "zH" }, { scroll = "zL" }, { scroll = "zs" }, { scroll = "ze" }],
+    [{ after = "" }, { after = "x" }],
+]

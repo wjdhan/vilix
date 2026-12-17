@@ -1,0 +1,13 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"d<C-v>0 on 'abc def'","input":"2ed4a081087ad06d","text":"abc def\n","cursor":[1,0],"marks":{"<":[1,0],">":[1,0]}},
+    {"name":"c<C-v>0 on 'abc def'","input":"e9b0a901852597f4","text":"abc def\n","cursor":[1,0],"mode":"insert","marks":{"<":[1,0],">":[1,0]}},
+    {"name":"2d<C-v>0 on 'abc def'","input":"c6e178a408d1a9ad","text":"abc def\n","cursor":[1,0],"marks":{"<":[1,0],">":[1,0]}},
+    {"name":"2c<C-v>0 on 'abc def'","input":"7c5556ac1e10b934","text":"abc def\n","cursor":[1,0],"mode":"insert","marks":{"<":[1,0],">":[1,0]}},
+    {"name":"d<C-v>0 on ''","input":"cf19a5c11d110156","text":"\n","cursor":[1,0],"marks":{"<":[1,0],">":[1,0]}},
+    {"name":"c<C-v>0 on ''","input":"ecf0eb73749dca6b","text":"\n","cursor":[1,0],"mode":"insert","marks":{"<":[1,0],">":[1,0]}},
+    {"name":"d<C-v>8[<Tab> on '// foo in comment\\n  int foo = 1;\\nbar foo baz\\n#define foo 3\\nfoobar foo_x\\n   foo(bar)\\n/* foo */\\nlast Foo\\nend foo\\n'","input":"54f3691bd026f309","text":"// foo in comment\n  int foo = 1;\nbar foo baz\n#define foo 3\nfoobar foo_x\n   foo(bar)\n/* foo */\nlast Foo\nend foo\n","cursor":[3,5],"marks":{"<":[3,5],">":[3,5]}},
+    {"name":"d<C-v>]<C-d> on 'foo(bar)\\n#define foo 3\\nfoo = 2\\nx foo\\n# define foo 4\\nint foo;\\nfoo\\n'","input":"44278a6fc9da9fcf","text":"foo(bar)\n#define foo 3\nfoo = 2\nx foo\n# define foo 4\nint foo;\nfoo\n","cursor":[4,3],"marks":{"<":[4,3],">":[4,3]}}
+  ]
+}

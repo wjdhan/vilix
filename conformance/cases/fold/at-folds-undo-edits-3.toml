@@ -1,0 +1,27 @@
+# An undo and a redo of an edit at a closed fold: what is left of the folds, the cursor and the marks.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = 'F: 10G3Ju'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G3Ju'
+
+[[case]]
+name = 'F: 10G3Ju<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G3Ju<C-r>'
+
+[[case]]
+name = 'F: 10G3Ju<C-r>u'
+keys = ':3,5fold<CR>:7,8fold<CR>zR10G3Ju<C-r>u'

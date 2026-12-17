@@ -1,0 +1,182 @@
+# Closed folds follow the lines that come and go above them and in them,
+# also after undo and redo. Each case makes closed folds of the lines 3 to 5 and 8 to 9 first.
+
+[defaults]
+buffer = """
+l1 a
+l2 a
+l3 a
+l4 a
+l5 a
+l6 a
+l7 a
+l8 a
+l9 a
+l10 a
+l11 a
+l12 a
+"""
+
+[[case]]
+name = '2Gdd'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gdd'
+
+[[case]]
+name = '6Gdd'
+keys = ':3,5fold<CR>:8,9fold<CR>6Gdd'
+
+[[case]]
+name = '1Gdd'
+keys = ':3,5fold<CR>:8,9fold<CR>1Gdd'
+
+[[case]]
+name = '10Gdd'
+keys = ':3,5fold<CR>:8,9fold<CR>10Gdd'
+
+[[case]]
+name = 'Gdd'
+keys = ':3,5fold<CR>:8,9fold<CR>Gdd'
+
+[[case]]
+name = 'Gdk'
+keys = ':3,5fold<CR>:8,9fold<CR>Gdk'
+
+[[case]]
+name = '2GOx<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>2GOx<Esc>'
+
+[[case]]
+name = '2Gox<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gox<Esc>'
+
+[[case]]
+name = '6GOx<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>6GOx<Esc>'
+
+[[case]]
+name = '5Gox<Esc>'
+keys = ':3,5fold<CR>:8,9fold<CR>5Gox<Esc>'
+
+[[case]]
+name = '2GJ'
+keys = ':3,5fold<CR>:8,9fold<CR>2GJ'
+
+[[case]]
+name = '2G3J'
+keys = ':3,5fold<CR>:8,9fold<CR>2G3J'
+
+[[case]]
+name = '6GJ'
+keys = ':3,5fold<CR>:8,9fold<CR>6GJ'
+
+[[case]]
+name = '7GJ'
+keys = ':3,5fold<CR>:8,9fold<CR>7GJ'
+
+[[case]]
+name = '7G3J'
+keys = ':3,5fold<CR>:8,9fold<CR>7G3J'
+
+[[case]]
+name = '10GJ'
+keys = ':3,5fold<CR>:8,9fold<CR>10GJ'
+
+[[case]]
+name = '1GyyGp'
+keys = ':3,5fold<CR>:8,9fold<CR>1GyyGp'
+
+[[case]]
+name = 'GyyggP'
+keys = ':3,5fold<CR>:8,9fold<CR>GyyggP'
+
+[[case]]
+name = '2GyyP'
+keys = ':3,5fold<CR>:8,9fold<CR>2GyyP'
+
+[[case]]
+name = '2Gyyp'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gyyp'
+
+[[case]]
+name = '5Gyyp'
+keys = ':3,5fold<CR>:8,9fold<CR>5Gyyp'
+
+[[case]]
+name = '6GyyP'
+keys = ':3,5fold<CR>:8,9fold<CR>6GyyP'
+
+[[case]]
+name = '6Gyyp'
+keys = ':3,5fold<CR>:8,9fold<CR>6Gyyp'
+
+[[case]]
+name = '7Gyyp'
+keys = ':3,5fold<CR>:8,9fold<CR>7Gyyp'
+
+[[case]]
+name = '2Gddu'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gddu'
+
+[[case]]
+name = '6Gddu'
+keys = ':3,5fold<CR>:8,9fold<CR>6Gddu'
+
+[[case]]
+name = '2Gxu'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gxu'
+
+[[case]]
+name = '4Gddu'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gddu'
+
+[[case]]
+name = '4GyyPu'
+keys = ':3,5fold<CR>:8,9fold<CR>4GyyPu'
+
+[[case]]
+name = '4G>>u'
+keys = ':3,5fold<CR>:8,9fold<CR>4G>>u'
+
+[[case]]
+name = '4Gddu<C-r>'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gddu<C-r>'
+
+[[case]]
+name = '4GyyPu<C-r>'
+keys = ':3,5fold<CR>:8,9fold<CR>4GyyPu<C-r>'
+
+[[case]]
+name = '6Gddu<C-r>'
+keys = ':3,5fold<CR>:8,9fold<CR>6Gddu<C-r>'
+
+[[case]]
+name = '2Gddu<C-r>'
+keys = ':3,5fold<CR>:8,9fold<CR>2Gddu<C-r>'
+
+[[case]]
+name = '4Gix<Esc>u'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gix<Esc>u'
+
+[[case]]
+name = '4Gox<Esc>u'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gox<Esc>u'
+
+[[case]]
+name = '4GOx<Esc>u'
+keys = ':3,5fold<CR>:8,9fold<CR>4GOx<Esc>u'
+
+[[case]]
+name = '4Gu'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gu'
+
+[[case]]
+name = '1Gxjzcggu'
+keys = ':3,5fold<CR>:8,9fold<CR>1Gxjzcggu'
+
+[[case]]
+name = '4Gzorxzcggu'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gzorxzcggu'
+
+[[case]]
+name = '4Gzorxzcggu<C-r>'
+keys = ':3,5fold<CR>:8,9fold<CR>4Gzorxzcggu<C-r>'

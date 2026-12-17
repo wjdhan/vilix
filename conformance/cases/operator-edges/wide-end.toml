@@ -1,0 +1,44 @@
+[[case]]
+name = "ya\" on '\"foo\"\\u3000\"bar\"\\u3000'"
+keys = "ya\""
+buffer = "\"foo\"　\"bar\"　"
+
+[[case]]
+name = "y2a\" on '\"foo\"\\u3000\"bar\"\\u3000'"
+keys = "y2a\""
+buffer = "\"foo\"　\"bar\"　"
+
+[[case]]
+name = "6lya\" on '\"foo\"\\u3000\"bar\"\\u3000'"
+keys = "6lya\""
+buffer = "\"foo\"　\"bar\"　"
+
+[[case]]
+name = "vly on '\u4e00\u4e8c\u4e09'"
+keys = "vly"
+buffer = "一二三"
+options = { selection = "exclusive" }
+
+[[case]]
+name = "v2ly on '\u4e00\u4e8c\u4e09'"
+keys = "v2ly"
+buffer = "一二三"
+options = { selection = "exclusive" }
+
+[[case]]
+name = "v$y on '\u4e00\u4e8c\u4e09'"
+keys = "v$y"
+buffer = "一二三"
+options = { selection = "exclusive" }
+
+[[case]]
+name = "$vhy on '\u4e00\u4e8c\u4e09'"
+keys = "$vhy"
+buffer = "一二三"
+options = { selection = "exclusive" }
+
+[[case]]
+name = "vhy on '\u4e00\u4e8c\u4e09'"
+keys = "vhy"
+buffer = "一二三"
+options = { selection = "exclusive" }

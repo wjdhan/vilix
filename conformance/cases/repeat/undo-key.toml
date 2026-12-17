@@ -1,0 +1,53 @@
+# `<Undo>`: the same as `u`.
+
+[defaults]
+buffer = """
+one two three
+  four five
+six
+six
+six
+seven eight
+"""
+
+[[case]]
+name = '<Undo> after x'
+cursor = [1, 4]
+keys = 'x<Undo>'
+
+[[case]]
+name = '<Undo> after dd'
+cursor = [2, 2]
+keys = 'dd<Undo>'
+
+[[case]]
+name = '<Undo> undoes one Change'
+keys = 'xxx<Undo>'
+
+[[case]]
+name = '<Undo> with a count'
+keys = 'xxx2<Undo>'
+
+[[case]]
+name = '<Undo> with a count past the oldest Change'
+keys = 'xx9<Undo>'
+
+[[case]]
+name = '<Undo> with nothing to undo'
+cursor = [1, 4]
+keys = '<Undo>'
+
+[[case]]
+name = '<Undo> after an insert'
+cursor = [1, 4]
+keys = 'iabc<Esc><Undo>'
+
+[[case]]
+name = 'CTRL-R after <Undo>'
+cursor = [1, 4]
+keys = 'x<Undo><C-r>'
+
+[[case]]
+name = '<Undo> after u'
+keys = 'xxu<Undo>'
+

@@ -1,0 +1,62 @@
+# `as is` on a Visual region that is already selected, where the first run
+# left gaps (ticket 68): next to empty lines, over blanks that run across a
+# line end, at the ends of the buffer, and the mark `'` the sentence Motions
+# inside the object leave. The cases end in `<Esc>` so that the marks `<` and
+# `>` show both ends of the region.
+
+[defaults]
+buffer = """
+A bc.  De f!  Gh
+ij k. Lm
+no.   
+
+Pq.  Rs (t.)  End
+"""
+
+# ----- the ends of the buffer -----
+
+[[product]]
+name = 'the end of the buffer, col {col}: {grow}{object}'
+keys = '{col}|{grow}{object}<Esc>'
+cursor = [5, 0]
+axes = [
+  [{ col = '2' }, { col = '4' }, { col = '6' }, { col = '13' }, { col = '14' }, { col = '16' }],
+  [{ grow = 'vl' }, { grow = 'vh' }, { grow = 'v$' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }, { object = '9is' }],
+]
+
+[[product]]
+name = 'the start of the buffer: {grow}{object}'
+keys = '{grow}{object}<Esc>'
+axes = [
+  [{ grow = 'lvh' }, { grow = 'llvh' }, { grow = 'jvk' }, { grow = '$vh' }, { grow = '7|vh' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }, { object = '9as' }],
+]
+
+[[product]]
+name = 'a buffer that ends in an empty line: {grow}{object}'
+keys = '{grow}{object}<Esc>'
+buffer = "  A. B.  \n\n"
+cursor = [1, 5]
+axes = [
+  [{ grow = 'vl' }, { grow = 'vj' }, { grow = 'v$' }, { grow = 'jvk' }, { grow = 'vh' }],
+  [{ object = 'is' }, { object = 'as' }, { object = '2is' }, { object = '2as' }],
+]
+
+# ----- the same object again, and an Operator on the grown region -----
+
+[[product]]
+name = 'again and again: {keys}'
+keys = '{keys}<Esc>'
+cursor = [1, 8]
+axes = [
+  [{ keys = 'visis' }, { keys = 'visisis' }, { keys = 'vasas' }, { keys = 'vasasas' }, { keys = 'visas' }, { keys = 'vasis' }, { keys = 'visoisis' }, { keys = 'vasoasas' }, { keys = 'vasois' }],
+]
+
+[[product]]
+name = 'an Operator: {keys}'
+keys = '{keys}'
+cursor = [2, 7]
+axes = [
+  [{ keys = 'vlasd' }, { keys = 'vhisd' }, { keys = 'vjasy' }, { keys = 'vkisy' }, { keys = 'vl2asd' }, { keys = 'vh2isy' }],
+]

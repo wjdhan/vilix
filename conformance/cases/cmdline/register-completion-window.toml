@@ -1,0 +1,47 @@
+# A register normally supplies typed keys; CTRL-R CTRL-R quotes them instead.
+# The cmdline window exposes the resulting command line to the Golden.
+
+[[case]]
+name = 'CTRL-A inserts all matches'
+buffer = "\u0001\n"
+keys = '"ayl:set so<C-r>a<C-f>'
+
+[[case]]
+name = 'CTRL-D lists without adding a character'
+buffer = "\u0004\n"
+keys = '"ayl:set so<C-r>a<C-f>'
+
+[[case]]
+name = 'CTRL-Z selects the first match'
+buffer = "\u001a\n"
+keys = '"ayl:set so<C-r>a<C-f>'
+
+[[case]]
+name = 'text later in the register ends completion'
+buffer = "\u001aX\n"
+keys = '"ay$:set so<C-r>a<Tab><C-f>'
+
+[[case]]
+name = 'CTRL-N after completion does not end the register as a failed history recall'
+buffer = "\u001a\u000eX\n"
+keys = '"ay$:set so<C-r>a<C-f>'
+
+[[case]]
+name = 'CTRL-F opens the window'
+buffer = "\u0006\n"
+keys = '"ayl:set so<C-r>a'
+
+[[case]]
+name = 'the rest of the register edits the window'
+buffer = "\u0006IX\u001b\n"
+keys = '"ay$:set so<C-r>a'
+
+[[case]]
+name = 'literal CTRL-F in a register does not open the window'
+buffer = "\u0006\n"
+keys = '"ayl:set so<C-r><C-r>a<C-f>'
+
+[[case]]
+name = 'CTRL-Z from a register stays literal on a search line'
+buffer = "\u001a\n"
+keys = '"ayl/so<C-r>a<C-f>'

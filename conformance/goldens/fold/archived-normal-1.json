@@ -1,0 +1,9 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"C: 1G:.,+1normal J<CR>","input":"7c89b06767408473","text":"one two three four\nfive x six y seven eight nine ten eleven twelve thirteen last line\n","cursor":[2,0],"registers":{":":{"text":".,+1normal J","type":"charwise"}},"marks":{"'":[1,0],".":[3,0],"[":[2,47],"]":[2,66]}},
+    {"name":"C: 1G:-1,+1normal J<CR>","input":"80260f5737d8db41","text":"one two three four\nfive x six y seven eight nine ten eleven twelve thirteen last line\n","cursor":[2,0],"registers":{":":{"text":"-1,+1normal J","type":"charwise"}},"marks":{"'":[1,0],".":[3,0],"[":[2,47],"]":[2,66]}},
+    {"name":"C: 1G:.,+2normal J<CR>","input":"348ee1e8475dd44a","text":"one two three four\nfive x six y seven eight nine ten eleven twelve thirteen last line\n","cursor":[2,0],"registers":{":":{"text":".,+2normal J","type":"charwise"}},"marks":{"'":[1,0],".":[3,0],"[":[2,47],"]":[2,66]}},
+    {"name":"C: 2G:-1,+1normal J<CR>","input":"08a363f5a4bf4376","text":"one two three four\nfive x six y seven eight nine ten eleven twelve thirteen last line\n","cursor":[2,0],"registers":{":":{"text":"-1,+1normal J","type":"charwise"}},"marks":{"'":[1,0],".":[3,0],"[":[2,47],"]":[2,66]}}
+  ]
+}

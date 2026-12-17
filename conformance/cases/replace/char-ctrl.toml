@@ -1,0 +1,26 @@
+# `r` and `gr` with a CTRL key (ticket 91, item 3): `r CTRL-E` and
+# `r CTRL-Y` take the character below and above the cursor, `gr` with them
+# and with other CTRL keys what the Oracle types.
+
+[defaults]
+buffer = "abc def\nnext\tline here\nxy\n\nlast\n"
+
+[[product]]
+name = '{at}{count}{r}{key}{then}'
+keys = '{at}{count}{r}{key}{then}'
+axes = [
+  [{ at = '' }, { at = 'j' }, { at = 'j4l' }, { at = '2j' }, { at = '3j' }, { at = 'G' }, { at = 'j$' }, { at = 'ggl' }],
+  [{ count = '' }, { count = '2' }, { count = '5' }],
+  [{ r = 'r' }, { r = 'gr' }],
+  [{ key = '<C-e>' }, { key = '<C-y>' }],
+  [{ then = '' }, { then = 'l.' }, { then = 'u' }],
+]
+
+[[product]]
+name = 'other keys: {r}{key}{then}'
+keys = '{r}{key}{then}'
+axes = [
+  [{ r = 'r' }, { r = 'gr' }, { r = '2r' }, { r = '2gr' }],
+  [{ key = '<C-a>' }, { key = '<C-b>' }, { key = '<C-d>' }, { key = '<C-f>' }, { key = '<C-g>' }, { key = '<C-l>' }, { key = '<C-n>' }, { key = '<C-p>' }, { key = '<C-r>' }, { key = '<C-t>' }, { key = '<C-u>' }, { key = '<C-w>' }, { key = '<C-x>' }, { key = '<C-z>' }, { key = '<C-v><C-e>' }, { key = '<C-v><C-y>' }, { key = '<Tab>' }],
+  [{ then = '' }, { then = 'l.' }],
+]

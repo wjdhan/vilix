@@ -1,0 +1,30 @@
+[defaults]
+buffer = "x Foo foo f.o foobar Foo\n"
+
+[[case]]
+name = "/foo<CR> with {'ignorecase': True}"
+keys = "/foo<CR>"
+options = { ignorecase = true }
+
+[[case]]
+name = "/Foo<CR> with {'ignorecase': True, 'smartcase': True}"
+keys = "/Foo<CR>"
+options = { ignorecase = true, smartcase = true }
+
+[[case]]
+name = "/f.o<CR> with {'magic': False}"
+keys = "/f.o<CR>"
+options = { magic = false }
+
+[[case]]
+name = "/foo<CR>2n with {'wrapscan': False}"
+keys = "/foo<CR>2n"
+options = { wrapscan = false }
+
+[[case]]
+name = "/foo\\zsbar<CR>"
+keys = "/foo\\zsbar<CR>"
+
+[[case]]
+name = "/\\<foo\\><CR>"
+keys = "/\\<lt>foo\\><CR>"

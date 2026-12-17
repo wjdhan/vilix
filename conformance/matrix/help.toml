@@ -1,0 +1,38 @@
+# Conformance matrix, family `help`: the entries owned by ticket 38.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'insert'
+keys = '<F1>'
+tag = 'i_<F1>'
+description = 'same as <Help>'
+ticket = 38
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/help.rs::f1_and_help_leave_insert_mode_and_open_the_reference'
+
+[[entry]]
+mode = 'insert'
+keys = '<Help>'
+tag = 'i_<Help>'
+description = 'stop insert mode and display help window'
+ticket = 38
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/help.rs::f1_and_help_leave_insert_mode_and_open_the_reference'
+
+[[entry]]
+mode = 'normal'
+keys = '<F1>'
+tag = '<F1>'
+description = 'same as <Help>'
+ticket = 38
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/help.rs::f1_and_help_open_the_reference_in_normal_mode'
+
+[[entry]]
+mode = 'normal'
+keys = '<Help>'
+tag = '<Help>'
+description = 'open a help window'
+ticket = 38
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/help.rs::f1_and_help_open_the_reference_in_normal_mode'

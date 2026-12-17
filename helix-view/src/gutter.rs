@@ -142,7 +142,7 @@ pub fn diff<'doc>(
 }
 
 pub fn line_numbers<'doc>(
-    editor: &'doc Editor,
+    _editor: &'doc Editor,
     doc: &'doc Document,
     view: &View,
     theme: &Theme,
@@ -150,6 +150,9 @@ pub fn line_numbers<'doc>(
 ) -> GutterFn<'doc> {
     let text = doc.text().slice(..);
     let width = line_numbers_width(view, doc);
+    if width == 0 {
+        return Box::new(|_, _, _, _| None);
+    }
 
     let last_line_in_view = view.estimate_last_doc_line(doc);
 
@@ -164,8 +167,11 @@ pub fn line_numbers<'doc>(
         .text()
         .char_to_line(doc.selection(view.id).primary().cursor(text));
 
-    let line_number = editor.config().line_number;
-    let mode = editor.mode;
+    // as in vim: `number` shows the line number, `relativenumber` the
+    // distance to the cursor line, and both together the number of the
+    // cursor line and the distance of the others
+    let number = view.options.values.number;
+    let relativenumber = view.options.values.relativenumber;
 
     Box::new(
         move |line: usize, selected: bool, first_visual_line: bool, out: &mut String| {
@@ -173,14 +179,7 @@ pub fn line_numbers<'doc>(
                 write!(out, "{:>1$}", '~', width).unwrap();
                 Some(linenr)
             } else {
-                use crate::{document::Mode, editor::LineNumber};
-
-                let relative = line_number == LineNumber::Relative
-                    && mode != Mode::Insert
-                    && is_focused
-                    && current_line != line;
-
-                let display_num = if relative {
+                let display_num = if relativenumber && !(number && current_line == line) {
                     current_line.abs_diff(line)
                 } else {
                     line + 1
@@ -210,6 +209,9 @@ pub fn line_numbers<'doc>(
 /// whether there is content on the last line (the `~` line), and the
 /// `editor.gutters.line-numbers.min-width` settings.
 fn line_numbers_width(view: &View, doc: &Document) -> usize {
+    if !view.options.values.number && !view.options.values.relativenumber {
+        return 0;
+    }
     let text = doc.text();
     let last_line = text.len_lines().saturating_sub(1);
     let draw_last = text.line_to_byte(last_line) < text.len_bytes();

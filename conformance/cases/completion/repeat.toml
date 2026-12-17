@@ -1,0 +1,1015 @@
+# Family `completion` (ticket 31): Insert completion in a macro, in `:normal`
+# and with the dot command puts the same text in again, also with a count.
+#
+# Every case was also run with each key read before the next one; only cases
+# where both runs agree are here.
+
+[defaults]
+buffer = """
+foo foobar fox
+bar food
+x
+football fo
+
+"""
+cursor = [3, 0]
+
+[[case]]
+name = 'Sfo<C-n>!<Esc>j.'
+keys = 'Sfo<C-n>!<Esc>j.'
+
+[[case]]
+name = 'Sfo<C-n>!<Esc>j.j.'
+keys = 'Sfo<C-n>!<Esc>j.j.'
+
+[[case]]
+name = 'Sfo<C-n>!<Esc>j3.'
+keys = 'Sfo<C-n>!<Esc>j3.'
+
+[[case]]
+name = 'Sfo<C-n>!<Esc>G.'
+keys = 'Sfo<C-n>!<Esc>G.'
+
+[[case]]
+name = 'qqSfo<C-n>!<Esc>jq@q'
+keys = 'qqSfo<C-n>!<Esc>jq@q'
+
+[[case]]
+name = 'qqSfo<C-n>!<Esc>jq@q@@'
+keys = 'qqSfo<C-n>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqSfo<C-n>!<Esc>jq2@q'
+keys = 'qqSfo<C-n>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqSfo<C-n>!<Esc>qG@q'
+keys = 'qqSfo<C-n>!<Esc>qG@q'
+
+[[case]]
+name = 'qqSfo<C-n>!<Esc>jq@qu'
+keys = 'qqSfo<C-n>!<Esc>jq@qu'
+
+[[case]]
+name = '3Sfo<C-n>!<Esc>'
+keys = '3Sfo<C-n>!<Esc>'
+
+[[case]]
+name = 'qqSfo<C-n>!<Esc>jqu@q'
+keys = 'qqSfo<C-n>!<Esc>jqu@q'
+
+[[case]]
+name = 'Afo<C-n>!<Esc>j.'
+keys = 'Afo<C-n>!<Esc>j.'
+
+[[case]]
+name = 'Afo<C-n>!<Esc>j.j.'
+keys = 'Afo<C-n>!<Esc>j.j.'
+
+[[case]]
+name = 'Afo<C-n>!<Esc>j3.'
+keys = 'Afo<C-n>!<Esc>j3.'
+
+[[case]]
+name = 'Afo<C-n>!<Esc>G.'
+keys = 'Afo<C-n>!<Esc>G.'
+
+[[case]]
+name = 'qqAfo<C-n>!<Esc>jq@q'
+keys = 'qqAfo<C-n>!<Esc>jq@q'
+
+[[case]]
+name = 'qqAfo<C-n>!<Esc>jq@q@@'
+keys = 'qqAfo<C-n>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqAfo<C-n>!<Esc>jq2@q'
+keys = 'qqAfo<C-n>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqAfo<C-n>!<Esc>qG@q'
+keys = 'qqAfo<C-n>!<Esc>qG@q'
+
+[[case]]
+name = 'qqAfo<C-n>!<Esc>jq@qu'
+keys = 'qqAfo<C-n>!<Esc>jq@qu'
+
+[[case]]
+name = '3Afo<C-n>!<Esc>'
+keys = '3Afo<C-n>!<Esc>'
+
+[[case]]
+name = 'qqAfo<C-n>!<Esc>jqu@q'
+keys = 'qqAfo<C-n>!<Esc>jqu@q'
+
+[[case]]
+name = 'Sfo<C-p>!<Esc>j.'
+keys = 'Sfo<C-p>!<Esc>j.'
+
+[[case]]
+name = 'Sfo<C-p>!<Esc>j.j.'
+keys = 'Sfo<C-p>!<Esc>j.j.'
+
+[[case]]
+name = 'Sfo<C-p>!<Esc>j3.'
+keys = 'Sfo<C-p>!<Esc>j3.'
+
+[[case]]
+name = 'Sfo<C-p>!<Esc>G.'
+keys = 'Sfo<C-p>!<Esc>G.'
+
+[[case]]
+name = 'qqSfo<C-p>!<Esc>jq@q'
+keys = 'qqSfo<C-p>!<Esc>jq@q'
+
+[[case]]
+name = 'qqSfo<C-p>!<Esc>jq@q@@'
+keys = 'qqSfo<C-p>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqSfo<C-p>!<Esc>jq2@q'
+keys = 'qqSfo<C-p>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqSfo<C-p>!<Esc>qG@q'
+keys = 'qqSfo<C-p>!<Esc>qG@q'
+
+[[case]]
+name = 'qqSfo<C-p>!<Esc>jq@qu'
+keys = 'qqSfo<C-p>!<Esc>jq@qu'
+
+[[case]]
+name = '3Sfo<C-p>!<Esc>'
+keys = '3Sfo<C-p>!<Esc>'
+
+[[case]]
+name = 'qqSfo<C-p>!<Esc>jqu@q'
+keys = 'qqSfo<C-p>!<Esc>jqu@q'
+
+[[case]]
+name = 'Afo<C-p>!<Esc>j.'
+keys = 'Afo<C-p>!<Esc>j.'
+
+[[case]]
+name = 'Afo<C-p>!<Esc>j.j.'
+keys = 'Afo<C-p>!<Esc>j.j.'
+
+[[case]]
+name = 'Afo<C-p>!<Esc>j3.'
+keys = 'Afo<C-p>!<Esc>j3.'
+
+[[case]]
+name = 'Afo<C-p>!<Esc>G.'
+keys = 'Afo<C-p>!<Esc>G.'
+
+[[case]]
+name = 'qqAfo<C-p>!<Esc>jq@q'
+keys = 'qqAfo<C-p>!<Esc>jq@q'
+
+[[case]]
+name = 'qqAfo<C-p>!<Esc>jq@q@@'
+keys = 'qqAfo<C-p>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqAfo<C-p>!<Esc>jq2@q'
+keys = 'qqAfo<C-p>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqAfo<C-p>!<Esc>qG@q'
+keys = 'qqAfo<C-p>!<Esc>qG@q'
+
+[[case]]
+name = 'qqAfo<C-p>!<Esc>jq@qu'
+keys = 'qqAfo<C-p>!<Esc>jq@qu'
+
+[[case]]
+name = '3Afo<C-p>!<Esc>'
+keys = '3Afo<C-p>!<Esc>'
+
+[[case]]
+name = 'qqAfo<C-p>!<Esc>jqu@q'
+keys = 'qqAfo<C-p>!<Esc>jqu@q'
+
+[[case]]
+name = 'Sfo<C-n><C-n>!<Esc>j.'
+keys = 'Sfo<C-n><C-n>!<Esc>j.'
+
+[[case]]
+name = 'Sfo<C-n><C-n>!<Esc>j.j.'
+keys = 'Sfo<C-n><C-n>!<Esc>j.j.'
+
+[[case]]
+name = 'Sfo<C-n><C-n>!<Esc>j3.'
+keys = 'Sfo<C-n><C-n>!<Esc>j3.'
+
+[[case]]
+name = 'Sfo<C-n><C-n>!<Esc>G.'
+keys = 'Sfo<C-n><C-n>!<Esc>G.'
+
+[[case]]
+name = 'qqSfo<C-n><C-n>!<Esc>jq@q'
+keys = 'qqSfo<C-n><C-n>!<Esc>jq@q'
+
+[[case]]
+name = 'qqSfo<C-n><C-n>!<Esc>jq@q@@'
+keys = 'qqSfo<C-n><C-n>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqSfo<C-n><C-n>!<Esc>jq2@q'
+keys = 'qqSfo<C-n><C-n>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqSfo<C-n><C-n>!<Esc>qG@q'
+keys = 'qqSfo<C-n><C-n>!<Esc>qG@q'
+
+[[case]]
+name = 'qqSfo<C-n><C-n>!<Esc>jq@qu'
+keys = 'qqSfo<C-n><C-n>!<Esc>jq@qu'
+
+[[case]]
+name = '3Sfo<C-n><C-n>!<Esc>'
+keys = '3Sfo<C-n><C-n>!<Esc>'
+
+[[case]]
+name = 'qqSfo<C-n><C-n>!<Esc>jqu@q'
+keys = 'qqSfo<C-n><C-n>!<Esc>jqu@q'
+
+[[case]]
+name = 'Afo<C-n><C-n>!<Esc>j.'
+keys = 'Afo<C-n><C-n>!<Esc>j.'
+
+[[case]]
+name = 'Afo<C-n><C-n>!<Esc>j.j.'
+keys = 'Afo<C-n><C-n>!<Esc>j.j.'
+
+[[case]]
+name = 'Afo<C-n><C-n>!<Esc>j3.'
+keys = 'Afo<C-n><C-n>!<Esc>j3.'
+
+[[case]]
+name = 'Afo<C-n><C-n>!<Esc>G.'
+keys = 'Afo<C-n><C-n>!<Esc>G.'
+
+[[case]]
+name = 'qqAfo<C-n><C-n>!<Esc>jq@q'
+keys = 'qqAfo<C-n><C-n>!<Esc>jq@q'
+
+[[case]]
+name = 'qqAfo<C-n><C-n>!<Esc>jq@q@@'
+keys = 'qqAfo<C-n><C-n>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqAfo<C-n><C-n>!<Esc>jq2@q'
+keys = 'qqAfo<C-n><C-n>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqAfo<C-n><C-n>!<Esc>qG@q'
+keys = 'qqAfo<C-n><C-n>!<Esc>qG@q'
+
+[[case]]
+name = 'qqAfo<C-n><C-n>!<Esc>jq@qu'
+keys = 'qqAfo<C-n><C-n>!<Esc>jq@qu'
+
+[[case]]
+name = '3Afo<C-n><C-n>!<Esc>'
+keys = '3Afo<C-n><C-n>!<Esc>'
+
+[[case]]
+name = 'qqAfo<C-n><C-n>!<Esc>jqu@q'
+keys = 'qqAfo<C-n><C-n>!<Esc>jqu@q'
+
+[[case]]
+name = 'Sfo<C-n><C-y>!<Esc>j.'
+keys = 'Sfo<C-n><C-y>!<Esc>j.'
+
+[[case]]
+name = 'Sfo<C-n><C-y>!<Esc>j.j.'
+keys = 'Sfo<C-n><C-y>!<Esc>j.j.'
+
+[[case]]
+name = 'Sfo<C-n><C-y>!<Esc>j3.'
+keys = 'Sfo<C-n><C-y>!<Esc>j3.'
+
+[[case]]
+name = 'Sfo<C-n><C-y>!<Esc>G.'
+keys = 'Sfo<C-n><C-y>!<Esc>G.'
+
+[[case]]
+name = 'qqSfo<C-n><C-y>!<Esc>jq@q'
+keys = 'qqSfo<C-n><C-y>!<Esc>jq@q'
+
+[[case]]
+name = 'qqSfo<C-n><C-y>!<Esc>jq@q@@'
+keys = 'qqSfo<C-n><C-y>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqSfo<C-n><C-y>!<Esc>jq2@q'
+keys = 'qqSfo<C-n><C-y>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqSfo<C-n><C-y>!<Esc>qG@q'
+keys = 'qqSfo<C-n><C-y>!<Esc>qG@q'
+
+[[case]]
+name = 'qqSfo<C-n><C-y>!<Esc>jq@qu'
+keys = 'qqSfo<C-n><C-y>!<Esc>jq@qu'
+
+[[case]]
+name = 'qqSfo<C-n><C-y>!<Esc>jqu@q'
+keys = 'qqSfo<C-n><C-y>!<Esc>jqu@q'
+
+[[case]]
+name = 'Afo<C-n><C-y>!<Esc>j.'
+keys = 'Afo<C-n><C-y>!<Esc>j.'
+
+[[case]]
+name = 'Afo<C-n><C-y>!<Esc>j.j.'
+keys = 'Afo<C-n><C-y>!<Esc>j.j.'
+
+[[case]]
+name = 'Afo<C-n><C-y>!<Esc>j3.'
+keys = 'Afo<C-n><C-y>!<Esc>j3.'
+
+[[case]]
+name = 'Afo<C-n><C-y>!<Esc>G.'
+keys = 'Afo<C-n><C-y>!<Esc>G.'
+
+[[case]]
+name = 'qqAfo<C-n><C-y>!<Esc>jq@q'
+keys = 'qqAfo<C-n><C-y>!<Esc>jq@q'
+
+[[case]]
+name = 'qqAfo<C-n><C-y>!<Esc>jq@q@@'
+keys = 'qqAfo<C-n><C-y>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqAfo<C-n><C-y>!<Esc>jq2@q'
+keys = 'qqAfo<C-n><C-y>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqAfo<C-n><C-y>!<Esc>qG@q'
+keys = 'qqAfo<C-n><C-y>!<Esc>qG@q'
+
+[[case]]
+name = 'qqAfo<C-n><C-y>!<Esc>jq@qu'
+keys = 'qqAfo<C-n><C-y>!<Esc>jq@qu'
+
+[[case]]
+name = '3Afo<C-n><C-y>!<Esc>'
+keys = '3Afo<C-n><C-y>!<Esc>'
+
+[[case]]
+name = 'qqAfo<C-n><C-y>!<Esc>jqu@q'
+keys = 'qqAfo<C-n><C-y>!<Esc>jqu@q'
+
+[[case]]
+name = 'Sfo<C-p><C-p><C-y>!<Esc>j.'
+keys = 'Sfo<C-p><C-p><C-y>!<Esc>j.'
+
+[[case]]
+name = 'Sfo<C-p><C-p><C-y>!<Esc>j.j.'
+keys = 'Sfo<C-p><C-p><C-y>!<Esc>j.j.'
+
+[[case]]
+name = 'Sfo<C-p><C-p><C-y>!<Esc>j3.'
+keys = 'Sfo<C-p><C-p><C-y>!<Esc>j3.'
+
+[[case]]
+name = 'Sfo<C-p><C-p><C-y>!<Esc>G.'
+keys = 'Sfo<C-p><C-p><C-y>!<Esc>G.'
+
+[[case]]
+name = 'qqSfo<C-p><C-p><C-y>!<Esc>jq@q'
+keys = 'qqSfo<C-p><C-p><C-y>!<Esc>jq@q'
+
+[[case]]
+name = 'qqSfo<C-p><C-p><C-y>!<Esc>jq@q@@'
+keys = 'qqSfo<C-p><C-p><C-y>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqSfo<C-p><C-p><C-y>!<Esc>jq2@q'
+keys = 'qqSfo<C-p><C-p><C-y>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqSfo<C-p><C-p><C-y>!<Esc>qG@q'
+keys = 'qqSfo<C-p><C-p><C-y>!<Esc>qG@q'
+
+[[case]]
+name = 'qqSfo<C-p><C-p><C-y>!<Esc>jq@qu'
+keys = 'qqSfo<C-p><C-p><C-y>!<Esc>jq@qu'
+
+[[case]]
+name = '3Sfo<C-p><C-p><C-y>!<Esc>'
+keys = '3Sfo<C-p><C-p><C-y>!<Esc>'
+
+[[case]]
+name = 'qqSfo<C-p><C-p><C-y>!<Esc>jqu@q'
+keys = 'qqSfo<C-p><C-p><C-y>!<Esc>jqu@q'
+
+[[case]]
+name = 'Afo<C-p><C-p><C-y>!<Esc>j.'
+keys = 'Afo<C-p><C-p><C-y>!<Esc>j.'
+
+[[case]]
+name = 'Afo<C-p><C-p><C-y>!<Esc>j.j.'
+keys = 'Afo<C-p><C-p><C-y>!<Esc>j.j.'
+
+[[case]]
+name = 'Afo<C-p><C-p><C-y>!<Esc>j3.'
+keys = 'Afo<C-p><C-p><C-y>!<Esc>j3.'
+
+[[case]]
+name = 'Afo<C-p><C-p><C-y>!<Esc>G.'
+keys = 'Afo<C-p><C-p><C-y>!<Esc>G.'
+
+[[case]]
+name = 'qqAfo<C-p><C-p><C-y>!<Esc>jq@q'
+keys = 'qqAfo<C-p><C-p><C-y>!<Esc>jq@q'
+
+[[case]]
+name = 'qqAfo<C-p><C-p><C-y>!<Esc>jq@q@@'
+keys = 'qqAfo<C-p><C-p><C-y>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqAfo<C-p><C-p><C-y>!<Esc>jq2@q'
+keys = 'qqAfo<C-p><C-p><C-y>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqAfo<C-p><C-p><C-y>!<Esc>qG@q'
+keys = 'qqAfo<C-p><C-p><C-y>!<Esc>qG@q'
+
+[[case]]
+name = 'qqAfo<C-p><C-p><C-y>!<Esc>jq@qu'
+keys = 'qqAfo<C-p><C-p><C-y>!<Esc>jq@qu'
+
+[[case]]
+name = '3Afo<C-p><C-p><C-y>!<Esc>'
+keys = '3Afo<C-p><C-p><C-y>!<Esc>'
+
+[[case]]
+name = 'qqAfo<C-p><C-p><C-y>!<Esc>jqu@q'
+keys = 'qqAfo<C-p><C-p><C-y>!<Esc>jqu@q'
+
+[[case]]
+name = 'Sfo<C-x><C-n>!<Esc>j.'
+keys = 'Sfo<C-x><C-n>!<Esc>j.'
+
+[[case]]
+name = 'Sfo<C-x><C-n>!<Esc>j.j.'
+keys = 'Sfo<C-x><C-n>!<Esc>j.j.'
+
+[[case]]
+name = 'Sfo<C-x><C-n>!<Esc>j3.'
+keys = 'Sfo<C-x><C-n>!<Esc>j3.'
+
+[[case]]
+name = 'Sfo<C-x><C-n>!<Esc>G.'
+keys = 'Sfo<C-x><C-n>!<Esc>G.'
+
+[[case]]
+name = 'qqSfo<C-x><C-n>!<Esc>jq@q'
+keys = 'qqSfo<C-x><C-n>!<Esc>jq@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-n>!<Esc>jq@q@@'
+keys = 'qqSfo<C-x><C-n>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqSfo<C-x><C-n>!<Esc>jq2@q'
+keys = 'qqSfo<C-x><C-n>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-n>!<Esc>qG@q'
+keys = 'qqSfo<C-x><C-n>!<Esc>qG@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-n>!<Esc>jq@qu'
+keys = 'qqSfo<C-x><C-n>!<Esc>jq@qu'
+
+[[case]]
+name = '3Sfo<C-x><C-n>!<Esc>'
+keys = '3Sfo<C-x><C-n>!<Esc>'
+
+[[case]]
+name = 'qqSfo<C-x><C-n>!<Esc>jqu@q'
+keys = 'qqSfo<C-x><C-n>!<Esc>jqu@q'
+
+[[case]]
+name = 'Afo<C-x><C-n>!<Esc>j.'
+keys = 'Afo<C-x><C-n>!<Esc>j.'
+
+[[case]]
+name = 'Afo<C-x><C-n>!<Esc>j.j.'
+keys = 'Afo<C-x><C-n>!<Esc>j.j.'
+
+[[case]]
+name = 'Afo<C-x><C-n>!<Esc>j3.'
+keys = 'Afo<C-x><C-n>!<Esc>j3.'
+
+[[case]]
+name = 'Afo<C-x><C-n>!<Esc>G.'
+keys = 'Afo<C-x><C-n>!<Esc>G.'
+
+[[case]]
+name = 'qqAfo<C-x><C-n>!<Esc>jq@q'
+keys = 'qqAfo<C-x><C-n>!<Esc>jq@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-n>!<Esc>jq@q@@'
+keys = 'qqAfo<C-x><C-n>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqAfo<C-x><C-n>!<Esc>jq2@q'
+keys = 'qqAfo<C-x><C-n>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-n>!<Esc>qG@q'
+keys = 'qqAfo<C-x><C-n>!<Esc>qG@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-n>!<Esc>jq@qu'
+keys = 'qqAfo<C-x><C-n>!<Esc>jq@qu'
+
+[[case]]
+name = '3Afo<C-x><C-n>!<Esc>'
+keys = '3Afo<C-x><C-n>!<Esc>'
+
+[[case]]
+name = 'qqAfo<C-x><C-n>!<Esc>jqu@q'
+keys = 'qqAfo<C-x><C-n>!<Esc>jqu@q'
+
+[[case]]
+name = 'Sfo<C-x><C-p>!<Esc>j.'
+keys = 'Sfo<C-x><C-p>!<Esc>j.'
+
+[[case]]
+name = 'Sfo<C-x><C-p>!<Esc>j.j.'
+keys = 'Sfo<C-x><C-p>!<Esc>j.j.'
+
+[[case]]
+name = 'Sfo<C-x><C-p>!<Esc>j3.'
+keys = 'Sfo<C-x><C-p>!<Esc>j3.'
+
+[[case]]
+name = 'Sfo<C-x><C-p>!<Esc>G.'
+keys = 'Sfo<C-x><C-p>!<Esc>G.'
+
+[[case]]
+name = 'qqSfo<C-x><C-p>!<Esc>jq@q'
+keys = 'qqSfo<C-x><C-p>!<Esc>jq@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-p>!<Esc>jq@q@@'
+keys = 'qqSfo<C-x><C-p>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqSfo<C-x><C-p>!<Esc>jq2@q'
+keys = 'qqSfo<C-x><C-p>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-p>!<Esc>qG@q'
+keys = 'qqSfo<C-x><C-p>!<Esc>qG@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-p>!<Esc>jq@qu'
+keys = 'qqSfo<C-x><C-p>!<Esc>jq@qu'
+
+[[case]]
+name = '3Sfo<C-x><C-p>!<Esc>'
+keys = '3Sfo<C-x><C-p>!<Esc>'
+
+[[case]]
+name = 'qqSfo<C-x><C-p>!<Esc>jqu@q'
+keys = 'qqSfo<C-x><C-p>!<Esc>jqu@q'
+
+[[case]]
+name = 'Afo<C-x><C-p>!<Esc>j.'
+keys = 'Afo<C-x><C-p>!<Esc>j.'
+
+[[case]]
+name = 'Afo<C-x><C-p>!<Esc>j.j.'
+keys = 'Afo<C-x><C-p>!<Esc>j.j.'
+
+[[case]]
+name = 'Afo<C-x><C-p>!<Esc>j3.'
+keys = 'Afo<C-x><C-p>!<Esc>j3.'
+
+[[case]]
+name = 'Afo<C-x><C-p>!<Esc>G.'
+keys = 'Afo<C-x><C-p>!<Esc>G.'
+
+[[case]]
+name = 'qqAfo<C-x><C-p>!<Esc>jq@q'
+keys = 'qqAfo<C-x><C-p>!<Esc>jq@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-p>!<Esc>jq@q@@'
+keys = 'qqAfo<C-x><C-p>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqAfo<C-x><C-p>!<Esc>jq2@q'
+keys = 'qqAfo<C-x><C-p>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-p>!<Esc>qG@q'
+keys = 'qqAfo<C-x><C-p>!<Esc>qG@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-p>!<Esc>jq@qu'
+keys = 'qqAfo<C-x><C-p>!<Esc>jq@qu'
+
+[[case]]
+name = '3Afo<C-x><C-p>!<Esc>'
+keys = '3Afo<C-x><C-p>!<Esc>'
+
+[[case]]
+name = 'qqAfo<C-x><C-p>!<Esc>jqu@q'
+keys = 'qqAfo<C-x><C-p>!<Esc>jqu@q'
+
+[[case]]
+name = 'Sfo<C-x><C-l>!<Esc>j.'
+keys = 'Sfo<C-x><C-l>!<Esc>j.'
+
+[[case]]
+name = 'Sfo<C-x><C-l>!<Esc>j.j.'
+keys = 'Sfo<C-x><C-l>!<Esc>j.j.'
+
+[[case]]
+name = 'Sfo<C-x><C-l>!<Esc>j3.'
+keys = 'Sfo<C-x><C-l>!<Esc>j3.'
+
+[[case]]
+name = 'Sfo<C-x><C-l>!<Esc>G.'
+keys = 'Sfo<C-x><C-l>!<Esc>G.'
+
+[[case]]
+name = 'qqSfo<C-x><C-l>!<Esc>jq@q'
+keys = 'qqSfo<C-x><C-l>!<Esc>jq@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-l>!<Esc>jq@q@@'
+keys = 'qqSfo<C-x><C-l>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqSfo<C-x><C-l>!<Esc>jq2@q'
+keys = 'qqSfo<C-x><C-l>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-l>!<Esc>qG@q'
+keys = 'qqSfo<C-x><C-l>!<Esc>qG@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-l>!<Esc>jq@qu'
+keys = 'qqSfo<C-x><C-l>!<Esc>jq@qu'
+
+[[case]]
+name = '3Sfo<C-x><C-l>!<Esc>'
+keys = '3Sfo<C-x><C-l>!<Esc>'
+
+[[case]]
+name = 'qqSfo<C-x><C-l>!<Esc>jqu@q'
+keys = 'qqSfo<C-x><C-l>!<Esc>jqu@q'
+
+[[case]]
+name = 'Afo<C-x><C-l>!<Esc>j.'
+keys = 'Afo<C-x><C-l>!<Esc>j.'
+
+[[case]]
+name = 'Afo<C-x><C-l>!<Esc>j.j.'
+keys = 'Afo<C-x><C-l>!<Esc>j.j.'
+
+[[case]]
+name = 'Afo<C-x><C-l>!<Esc>j3.'
+keys = 'Afo<C-x><C-l>!<Esc>j3.'
+
+[[case]]
+name = 'Afo<C-x><C-l>!<Esc>G.'
+keys = 'Afo<C-x><C-l>!<Esc>G.'
+
+[[case]]
+name = 'qqAfo<C-x><C-l>!<Esc>jq@q'
+keys = 'qqAfo<C-x><C-l>!<Esc>jq@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-l>!<Esc>jq@q@@'
+keys = 'qqAfo<C-x><C-l>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqAfo<C-x><C-l>!<Esc>jq2@q'
+keys = 'qqAfo<C-x><C-l>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-l>!<Esc>qG@q'
+keys = 'qqAfo<C-x><C-l>!<Esc>qG@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-l>!<Esc>jq@qu'
+keys = 'qqAfo<C-x><C-l>!<Esc>jq@qu'
+
+[[case]]
+name = '3Afo<C-x><C-l>!<Esc>'
+keys = '3Afo<C-x><C-l>!<Esc>'
+
+[[case]]
+name = 'qqAfo<C-x><C-l>!<Esc>jqu@q'
+keys = 'qqAfo<C-x><C-l>!<Esc>jqu@q'
+
+[[case]]
+name = 'Sfo<C-n><C-e>!<Esc>j.'
+keys = 'Sfo<C-n><C-e>!<Esc>j.'
+
+[[case]]
+name = 'Sfo<C-n><C-e>!<Esc>j.j.'
+keys = 'Sfo<C-n><C-e>!<Esc>j.j.'
+
+[[case]]
+name = 'Sfo<C-n><C-e>!<Esc>j3.'
+keys = 'Sfo<C-n><C-e>!<Esc>j3.'
+
+[[case]]
+name = 'Sfo<C-n><C-e>!<Esc>G.'
+keys = 'Sfo<C-n><C-e>!<Esc>G.'
+
+[[case]]
+name = 'qqSfo<C-n><C-e>!<Esc>jq@q'
+keys = 'qqSfo<C-n><C-e>!<Esc>jq@q'
+
+[[case]]
+name = 'qqSfo<C-n><C-e>!<Esc>jq@q@@'
+keys = 'qqSfo<C-n><C-e>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqSfo<C-n><C-e>!<Esc>jq2@q'
+keys = 'qqSfo<C-n><C-e>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqSfo<C-n><C-e>!<Esc>qG@q'
+keys = 'qqSfo<C-n><C-e>!<Esc>qG@q'
+
+[[case]]
+name = 'qqSfo<C-n><C-e>!<Esc>jq@qu'
+keys = 'qqSfo<C-n><C-e>!<Esc>jq@qu'
+
+[[case]]
+name = '3Sfo<C-n><C-e>!<Esc>'
+keys = '3Sfo<C-n><C-e>!<Esc>'
+
+[[case]]
+name = 'qqSfo<C-n><C-e>!<Esc>jqu@q'
+keys = 'qqSfo<C-n><C-e>!<Esc>jqu@q'
+
+[[case]]
+name = 'Afo<C-n><C-e>!<Esc>j.'
+keys = 'Afo<C-n><C-e>!<Esc>j.'
+
+[[case]]
+name = 'Afo<C-n><C-e>!<Esc>j.j.'
+keys = 'Afo<C-n><C-e>!<Esc>j.j.'
+
+[[case]]
+name = 'Afo<C-n><C-e>!<Esc>j3.'
+keys = 'Afo<C-n><C-e>!<Esc>j3.'
+
+[[case]]
+name = 'Afo<C-n><C-e>!<Esc>G.'
+keys = 'Afo<C-n><C-e>!<Esc>G.'
+
+[[case]]
+name = 'qqAfo<C-n><C-e>!<Esc>jq@q'
+keys = 'qqAfo<C-n><C-e>!<Esc>jq@q'
+
+[[case]]
+name = 'qqAfo<C-n><C-e>!<Esc>jq@q@@'
+keys = 'qqAfo<C-n><C-e>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqAfo<C-n><C-e>!<Esc>jq2@q'
+keys = 'qqAfo<C-n><C-e>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqAfo<C-n><C-e>!<Esc>qG@q'
+keys = 'qqAfo<C-n><C-e>!<Esc>qG@q'
+
+[[case]]
+name = 'qqAfo<C-n><C-e>!<Esc>jq@qu'
+keys = 'qqAfo<C-n><C-e>!<Esc>jq@qu'
+
+[[case]]
+name = '3Afo<C-n><C-e>!<Esc>'
+keys = '3Afo<C-n><C-e>!<Esc>'
+
+[[case]]
+name = 'qqAfo<C-n><C-e>!<Esc>jqu@q'
+keys = 'qqAfo<C-n><C-e>!<Esc>jqu@q'
+
+[[case]]
+name = 'Sfo<C-x><C-n><C-x><C-n>!<Esc>j.'
+keys = 'Sfo<C-x><C-n><C-x><C-n>!<Esc>j.'
+
+[[case]]
+name = 'Sfo<C-x><C-n><C-x><C-n>!<Esc>j.j.'
+keys = 'Sfo<C-x><C-n><C-x><C-n>!<Esc>j.j.'
+
+[[case]]
+name = 'Sfo<C-x><C-n><C-x><C-n>!<Esc>j3.'
+keys = 'Sfo<C-x><C-n><C-x><C-n>!<Esc>j3.'
+
+[[case]]
+name = 'Sfo<C-x><C-n><C-x><C-n>!<Esc>G.'
+keys = 'Sfo<C-x><C-n><C-x><C-n>!<Esc>G.'
+
+[[case]]
+name = 'qqSfo<C-x><C-n><C-x><C-n>!<Esc>jq@q'
+keys = 'qqSfo<C-x><C-n><C-x><C-n>!<Esc>jq@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-n><C-x><C-n>!<Esc>jq@q@@'
+keys = 'qqSfo<C-x><C-n><C-x><C-n>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqSfo<C-x><C-n><C-x><C-n>!<Esc>jq2@q'
+keys = 'qqSfo<C-x><C-n><C-x><C-n>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-n><C-x><C-n>!<Esc>qG@q'
+keys = 'qqSfo<C-x><C-n><C-x><C-n>!<Esc>qG@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-n><C-x><C-n>!<Esc>jq@qu'
+keys = 'qqSfo<C-x><C-n><C-x><C-n>!<Esc>jq@qu'
+
+[[case]]
+name = '3Sfo<C-x><C-n><C-x><C-n>!<Esc>'
+keys = '3Sfo<C-x><C-n><C-x><C-n>!<Esc>'
+
+[[case]]
+name = 'qqSfo<C-x><C-n><C-x><C-n>!<Esc>jqu@q'
+keys = 'qqSfo<C-x><C-n><C-x><C-n>!<Esc>jqu@q'
+
+[[case]]
+name = 'Afo<C-x><C-n><C-x><C-n>!<Esc>j.'
+keys = 'Afo<C-x><C-n><C-x><C-n>!<Esc>j.'
+
+[[case]]
+name = 'Afo<C-x><C-n><C-x><C-n>!<Esc>j.j.'
+keys = 'Afo<C-x><C-n><C-x><C-n>!<Esc>j.j.'
+
+[[case]]
+name = 'Afo<C-x><C-n><C-x><C-n>!<Esc>j3.'
+keys = 'Afo<C-x><C-n><C-x><C-n>!<Esc>j3.'
+
+[[case]]
+name = 'Afo<C-x><C-n><C-x><C-n>!<Esc>G.'
+keys = 'Afo<C-x><C-n><C-x><C-n>!<Esc>G.'
+
+[[case]]
+name = 'qqAfo<C-x><C-n><C-x><C-n>!<Esc>jq@q'
+keys = 'qqAfo<C-x><C-n><C-x><C-n>!<Esc>jq@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-n><C-x><C-n>!<Esc>jq@q@@'
+keys = 'qqAfo<C-x><C-n><C-x><C-n>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqAfo<C-x><C-n><C-x><C-n>!<Esc>jq2@q'
+keys = 'qqAfo<C-x><C-n><C-x><C-n>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-n><C-x><C-n>!<Esc>qG@q'
+keys = 'qqAfo<C-x><C-n><C-x><C-n>!<Esc>qG@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-n><C-x><C-n>!<Esc>jq@qu'
+keys = 'qqAfo<C-x><C-n><C-x><C-n>!<Esc>jq@qu'
+
+[[case]]
+name = '3Afo<C-x><C-n><C-x><C-n>!<Esc>'
+keys = '3Afo<C-x><C-n><C-x><C-n>!<Esc>'
+
+[[case]]
+name = 'qqAfo<C-x><C-n><C-x><C-n>!<Esc>jqu@q'
+keys = 'qqAfo<C-x><C-n><C-x><C-n>!<Esc>jqu@q'
+
+[[case]]
+name = 'Sfo<C-x><C-l><C-x><C-l>!<Esc>j.'
+keys = 'Sfo<C-x><C-l><C-x><C-l>!<Esc>j.'
+
+[[case]]
+name = 'Sfo<C-x><C-l><C-x><C-l>!<Esc>j.j.'
+keys = 'Sfo<C-x><C-l><C-x><C-l>!<Esc>j.j.'
+
+[[case]]
+name = 'Sfo<C-x><C-l><C-x><C-l>!<Esc>j3.'
+keys = 'Sfo<C-x><C-l><C-x><C-l>!<Esc>j3.'
+
+[[case]]
+name = 'Sfo<C-x><C-l><C-x><C-l>!<Esc>G.'
+keys = 'Sfo<C-x><C-l><C-x><C-l>!<Esc>G.'
+
+[[case]]
+name = 'qqSfo<C-x><C-l><C-x><C-l>!<Esc>jq@q'
+keys = 'qqSfo<C-x><C-l><C-x><C-l>!<Esc>jq@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-l><C-x><C-l>!<Esc>jq@q@@'
+keys = 'qqSfo<C-x><C-l><C-x><C-l>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqSfo<C-x><C-l><C-x><C-l>!<Esc>jq2@q'
+keys = 'qqSfo<C-x><C-l><C-x><C-l>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-l><C-x><C-l>!<Esc>qG@q'
+keys = 'qqSfo<C-x><C-l><C-x><C-l>!<Esc>qG@q'
+
+[[case]]
+name = 'qqSfo<C-x><C-l><C-x><C-l>!<Esc>jq@qu'
+keys = 'qqSfo<C-x><C-l><C-x><C-l>!<Esc>jq@qu'
+
+[[case]]
+name = '3Sfo<C-x><C-l><C-x><C-l>!<Esc>'
+keys = '3Sfo<C-x><C-l><C-x><C-l>!<Esc>'
+
+[[case]]
+name = 'qqSfo<C-x><C-l><C-x><C-l>!<Esc>jqu@q'
+keys = 'qqSfo<C-x><C-l><C-x><C-l>!<Esc>jqu@q'
+
+[[case]]
+name = 'Afo<C-x><C-l><C-x><C-l>!<Esc>j.'
+keys = 'Afo<C-x><C-l><C-x><C-l>!<Esc>j.'
+
+[[case]]
+name = 'Afo<C-x><C-l><C-x><C-l>!<Esc>j.j.'
+keys = 'Afo<C-x><C-l><C-x><C-l>!<Esc>j.j.'
+
+[[case]]
+name = 'Afo<C-x><C-l><C-x><C-l>!<Esc>j3.'
+keys = 'Afo<C-x><C-l><C-x><C-l>!<Esc>j3.'
+
+[[case]]
+name = 'Afo<C-x><C-l><C-x><C-l>!<Esc>G.'
+keys = 'Afo<C-x><C-l><C-x><C-l>!<Esc>G.'
+
+[[case]]
+name = 'qqAfo<C-x><C-l><C-x><C-l>!<Esc>jq@q'
+keys = 'qqAfo<C-x><C-l><C-x><C-l>!<Esc>jq@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-l><C-x><C-l>!<Esc>jq@q@@'
+keys = 'qqAfo<C-x><C-l><C-x><C-l>!<Esc>jq@q@@'
+
+[[case]]
+name = 'qqAfo<C-x><C-l><C-x><C-l>!<Esc>jq2@q'
+keys = 'qqAfo<C-x><C-l><C-x><C-l>!<Esc>jq2@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-l><C-x><C-l>!<Esc>qG@q'
+keys = 'qqAfo<C-x><C-l><C-x><C-l>!<Esc>qG@q'
+
+[[case]]
+name = 'qqAfo<C-x><C-l><C-x><C-l>!<Esc>jq@qu'
+keys = 'qqAfo<C-x><C-l><C-x><C-l>!<Esc>jq@qu'
+
+[[case]]
+name = '3Afo<C-x><C-l><C-x><C-l>!<Esc>'
+keys = '3Afo<C-x><C-l><C-x><C-l>!<Esc>'
+
+[[case]]
+name = 'qqAfo<C-x><C-l><C-x><C-l>!<Esc>jqu@q'
+keys = 'qqAfo<C-x><C-l><C-x><C-l>!<Esc>jqu@q'
+
+[[case]]
+name = 'qqSfo<C-n><Esc>jq:normal @q<CR>'
+keys = 'qqSfo<C-n><Esc>jq:normal @q<CR>'
+
+[[case]]
+name = ':normal Sfo<C-n><CR>'
+keys = ':normal Sfo<C-n><CR>'
+
+[[case]]
+name = ':normal Sfo<C-n><C-n>!<CR>'
+keys = ':normal Sfo<C-n><C-n>!<CR>'
+
+[[case]]
+name = ':2,3normal Afo<C-p><CR>'
+keys = ':2,3normal Afo<C-p><CR>'
+
+[[case]]
+name = 'qqSfo<C-n><Esc>jq"qp'
+keys = 'qqSfo<C-n><Esc>jq"qp'
+
+[[case]]
+name = 'Sfo<C-n><C-n><Esc>".p'
+keys = 'Sfo<C-n><C-n><Esc>".p'
+
+[[case]]
+name = 'ofo<C-n><Esc>.'
+keys = 'ofo<C-n><Esc>.'
+
+[[case]]
+name = 'ofo<C-n><Esc>2.'
+keys = 'ofo<C-n><Esc>2.'
+
+[[case]]
+name = 'Ofo<C-p><Esc>j.'
+keys = 'Ofo<C-p><Esc>j.'

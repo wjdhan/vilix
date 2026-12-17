@@ -1,0 +1,16 @@
+# How the Insert mode of blockwise `I`, `A` and `c` is left: after `CTRL-C`
+# the other lines of the block do not get what was typed.
+# (No key follows `CTRL-C`: the Golden generator's Oracle drops keys it
+# has read ahead when it is interrupted.)
+
+[defaults]
+buffer = "abcdefgh\nijklmnop\nqr\n\nstuvwxyz\n한글 텍스트\n"
+
+[[product]]
+name = '{select}{op}{leave}'
+keys = '{select}{op}{leave}'
+axes = [
+  [{ select = 'l<C-v>jl' }, { select = 'l<C-v>3j' }, { select = '4j<C-v>k' }, { select = '4jl<C-v>jl' }, { select = 'jl<C-v>k$' }],
+  [{ op = 'Ix' }, { op = 'Ax' }, { op = 'cx' }, { op = 'I' }, { op = 'A' }, { op = '3Ix' }, { op = 'Ax<Left>y' }],
+  [{ leave = '<C-c>' }, { leave = '<C-\><C-n>' }, { leave = '<C-[>' }, { leave = '<C-\><C-n>u' }, { leave = '<C-\><C-n>j.' }, { leave = '<Esc>:<C-u>echo<CR>' }],
+]

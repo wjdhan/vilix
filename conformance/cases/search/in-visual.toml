@@ -1,0 +1,19 @@
+# Search lines and their repeats as Motions of Visual mode: they move the
+# cursor of the area.
+
+[defaults]
+buffer = "a foo b foo c\nd foo end\nlast foo\n"
+cursor = [1, 6]
+
+[[product]]
+name = '{visual} then {search}'
+keys = '{visual}{search}y'
+axes = [
+  [{visual='v'}, {visual='V'}, {visual='<C-v>'}],
+  [{search='/foo<CR>'}, {search='?foo<CR>'}, {search='2/foo<CR>'}, {search='/foo/e<CR>'}, {search='/foo/+1<CR>'}, {search='/foo<CR>n'}, {search='/foo<CR>N'}, {search='?foo<CR>n'}, {search='/foo<Esc>'}, {search='/absent<CR>'}],
+]
+
+[[product]]
+name = 'V then {motion} in the line it started in'
+keys = 'V{motion}y'
+axes = [[{motion='hhh'}, {motion='Ff'}, {motion='0'}, {motion='ll'}]]

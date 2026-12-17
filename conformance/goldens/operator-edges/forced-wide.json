@@ -1,0 +1,10 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"still on a wide character: d<C-v>0","input":"65b0a75df11338f2","text":"한글\n","cursor":[1,0],"marks":{"<":[1,0],">":[1,0]}},
+    {"name":"still on a wide character: c<C-v>0","input":"4266d54fcc116a6f","text":"한글\n","cursor":[1,0],"mode":"insert","marks":{"<":[1,0],">":[1,0]}},
+    {"name":"still on a wide character: 2d<C-v>0","input":"e9e7ed92c0086410","text":"한글\n","cursor":[1,0],"marks":{"<":[1,0],">":[1,0]}},
+    {"name":"still on a tab: d<C-v>0","input":"52f721f9ec1cbae1","text":"\tabc\n","cursor":[1,0],"marks":{"<":[1,0],">":[1,0]}},
+    {"name":"still on a tab: c<C-v>0","input":"448dd0fa55eb87a0","text":"\tabc\n","cursor":[1,0],"mode":"insert","marks":{"<":[1,0],">":[1,0]}}
+  ]
+}

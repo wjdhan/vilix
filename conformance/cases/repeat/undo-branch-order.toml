@@ -1,0 +1,15 @@
+# Revisiting a fork changes both its redo order and the order branches are pruned.
+[defaults]
+buffer = 'abcdef'
+
+[[case]]
+name = 'forgetting the preferred branch exposes its most recently visited sibling'
+keys = 'xiA<Esc>uiB<Esc>uiC<Esc>uiD<Esc>:undo 2<CR>:undo 3<CR>:undo 4<CR>:undo!<CR><C-r>'
+
+[[case]]
+name = 'limit discards least recently visited alternate at the oldest fork'
+keys = 'xiA<Esc>uiB<Esc>uiC<Esc>uiD<Esc>:undo 2<CR>:undo 3<CR>:undo 4<CR>xx:set ul=4<CR>x:undo 3<CR>'
+
+[[case]]
+name = 'a reused change number does not restore marks of a forgotten put'
+keys = 'yyp:undo!<CR>xu'

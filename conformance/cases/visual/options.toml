@@ -1,0 +1,20 @@
+[defaults]
+buffer='one two'
+cursor=[1,2]
+
+[[product]]
+name='exclusive {key}'
+keys='v{key}y'
+options={selection='exclusive'}
+axes=[[{key='l'},{key='2h'},{key='$'},{key=''}]]
+
+[[product]]
+name='old {key}'
+keys='v{key}y'
+options={selection='old'}
+axes=[[{key='l'},{key='2h'},{key='$'},{key=''}]]
+
+[[case]]
+name='inclusive end of line includes newline'
+keys='v$y'
+buffer="abc\nxyz"

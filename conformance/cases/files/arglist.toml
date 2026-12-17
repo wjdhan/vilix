@@ -1,0 +1,150 @@
+# The argument list on Neovim's default mappings: `]a` (`:next`), `[a`
+# (`:previous`), `[A` (`:rewind`) and `]A` (`:last`). The list is made by
+# `:args {files}` of files that do not exist; each buffer is told from
+# the others by its text. The Ex commands, their messages, the files of
+# the command line and what `!` and the option `hidden` do are in the
+# Hand-written tests of `helix-term/tests/test/vim/files.rs`.
+
+[defaults]
+buffer = """
+one two
+three
+four
+"""
+
+# ----- ]a -------------------------------------------------------------------
+
+[[case]]
+name = ']a edits the next file'
+keys = ':args zza zzb zzc<CR>ia<Esc>]aib<Esc>'
+
+[[case]]
+name = ']a twice'
+keys = ':args zza zzb zzc<CR>ia<Esc>]aib<Esc>]aic<Esc>'
+
+[[case]]
+name = ']a with a count'
+keys = ':args zza zzb zzc<CR>ia<Esc>2]aic<Esc>'
+
+[[case]]
+name = ']a in the last file stays'
+keys = ':args zza zzb zzc<CR>ia<Esc>2]aic<Esc>]a'
+
+[[case]]
+name = ']a with a count beyond the last file stays'
+keys = ':args zza zzb zzc<CR>ia<Esc>3]a'
+
+[[case]]
+name = ']a with a count to the last file'
+keys = ':args zza zzb zzc zzd<CR>ia<Esc>3]aid<Esc>'
+
+[[case]]
+name = ']a with no argument list stays'
+cursor = [2, 3]
+keys = ']a'
+
+[[case]]
+name = ']a with one file in the list stays'
+keys = ':args zza<CR>ia<Esc>]a'
+
+[[case]]
+name = ']a from a buffer that is not in the list goes on from the place in it'
+keys = ':args zza zzb zzc<CR>ia<Esc>]aib<Esc>:b 1<CR>]aic<Esc>'
+
+[[case]]
+name = ']a with hidden off stays in a changed buffer'
+keys = ':args zza zzb<CR>ia<Esc>]a'
+options = { hidden = false }
+
+# ----- [a -------------------------------------------------------------------
+
+[[case]]
+name = '[a edits the previous file'
+keys = ':args zza zzb zzc<CR>ia<Esc>]aib<Esc>[a'
+
+[[case]]
+name = '[a twice'
+keys = ':args zza zzb zzc<CR>ia<Esc>2]aic<Esc>[aib<Esc>[a'
+
+[[case]]
+name = '[a with a count'
+keys = ':args zza zzb zzc<CR>ia<Esc>2]aic<Esc>2[a'
+
+[[case]]
+name = '[a in the first file stays'
+keys = ':args zza zzb zzc<CR>ia<Esc>[a'
+
+[[case]]
+name = '[a with a count before the first file stays'
+keys = ':args zza zzb zzc<CR>ia<Esc>]aib<Esc>2[a'
+
+[[case]]
+name = '[a with no argument list stays'
+cursor = [3, 2]
+keys = '[a'
+
+[[case]]
+name = '[a then ]a'
+keys = ':args zza zzb zzc<CR>ia<Esc>]aib<Esc>[a]a'
+
+# ----- [A -------------------------------------------------------------------
+
+[[case]]
+name = '[A edits the first file'
+keys = ':args zza zzb zzc<CR>ia<Esc>2]aic<Esc>[A'
+
+[[case]]
+name = '[A in the first file stays'
+keys = ':args zza zzb zzc<CR>ia<Esc>[A'
+
+[[case]]
+name = '[A with a count edits the file of that place'
+keys = ':args zza zzb zzc<CR>ia<Esc>2[Aib<Esc>'
+
+[[case]]
+name = '[A with a count of the last place'
+keys = ':args zza zzb zzc<CR>ia<Esc>3[Aic<Esc>'
+
+[[case]]
+name = '[A with a count beyond the list stays'
+keys = ':args zza zzb zzc<CR>ia<Esc>4[A'
+
+[[case]]
+name = '[A with no argument list stays'
+cursor = [2, 1]
+keys = '[A'
+
+[[case]]
+name = '[A from a buffer that is not in the list'
+keys = ':args zza zzb<CR>ia<Esc>:b 1<CR>[A'
+
+# ----- ]A -------------------------------------------------------------------
+
+[[case]]
+name = ']A edits the last file'
+keys = ':args zza zzb zzc<CR>ia<Esc>]Aic<Esc>'
+
+[[case]]
+name = ']A in the last file stays'
+keys = ':args zza zzb zzc<CR>ia<Esc>]Aic<Esc>]A'
+
+[[case]]
+name = ']A with a count edits the file of that place'
+keys = ':args zza zzb zzc<CR>ia<Esc>2]Aib<Esc>'
+
+[[case]]
+name = ']A with a count of the first place'
+keys = ':args zza zzb zzc<CR>ia<Esc>]Aic<Esc>1]A'
+
+[[case]]
+name = ']A with a count beyond the list stays'
+keys = ':args zza zzb zzc<CR>ia<Esc>5]A'
+
+[[case]]
+name = ']A with no argument list stays'
+cursor = [3, 3]
+keys = ']A'
+
+[[case]]
+name = ']A with one file in the list'
+keys = ':args zza<CR>ia<Esc>:b 1<CR>]A'

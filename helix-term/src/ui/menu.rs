@@ -212,10 +212,6 @@ impl<T: Item> Menu<T> {
     pub fn is_empty(&self) -> bool {
         self.matches.is_empty()
     }
-
-    pub fn len(&self) -> usize {
-        self.matches.len()
-    }
 }
 
 impl<T: Item + PartialEq> Menu<T> {

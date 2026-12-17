@@ -1,0 +1,214 @@
+# `\|` and `\&` in the pattern of `:s`, `:g` and of an address: the bar of
+# `\|` is part of the pattern and ends no command.
+
+# {cmd}: 22 of the 39 cases of this product
+[[case]]
+name = "s/foo\\|bar/X/"
+keys = ":s/foo\\|bar/X/<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "s/foo\\|bar/X/g"
+keys = ":s/foo\\|bar/X/g<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "%s/foo\\|bar/X/g"
+keys = ":%s/foo\\|bar/X/g<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "%s/\\(foo\\|bar\\)/[\\1]/g"
+keys = ":%s/\\(foo\\|bar\\)/[\\1]/g<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "%s/a\\|b\\|c/X/g"
+keys = ":%s/a\\|b\\|c/X/g<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "%s/\\vfoo|bar/X/g"
+keys = ":%s/\\vfoo|bar/X/g<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "%s/\\v(foo|baz)/<lt>\\1>/g"
+keys = ":%s/\\v(foo|baz)/<lt>\\1>/g<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "%s/foo\\|bar/X/g|s/X/Y/"
+keys = ":%s/foo\\|bar/X/g|s/X/Y/<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "%s/foo\\|bar/X/g | 1s/X/Y/"
+keys = ":%s/foo\\|bar/X/g | 1s/X/Y/<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "2,3s/b\\|c/X/g"
+keys = ":2,3s/b\\|c/X/g<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "%s/^\\|$/|/g"
+keys = ":%s/^\\|$/|/g<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "%s/x\\|foo/&&/"
+keys = ":%s/x\\|foo/&&/<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "%s/\\%(foo\\|bar\\) /X/g"
+keys = ":%s/\\%(foo\\|bar\\) /X/g<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "g/foo\\|abc/d"
+keys = ":g/foo\\|abc/d<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "g/bar\\|bcd/s/b/X/g"
+keys = ":g/bar\\|bcd/s/b/X/g<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "v/foo\\|abc/d"
+keys = ":v/foo\\|abc/d<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "g/foo\\|abc/normal Ax"
+keys = ":g/foo\\|abc/normal Ax<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "/bar\\|abc/d"
+keys = ":/bar\\|abc/d<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "/abc\\|zzz/;/foo\\|zzz/d"
+keys = ":/abc\\|zzz/;/foo\\|zzz/d<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "2;/^$\\|abc/d"
+keys = ":2;/^$\\|abc/d<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "g/a\\|b/s/a\\|o/X/g|s/X/Y/"
+keys = ":g/a\\|b/s/a\\|o/X/g|s/X/Y/<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "%s/foo\\&bar/X/"
+keys = ":%s/foo\\&bar/X/<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+# {key}{pat} then {then}: 20 of the 100 cases of this product
+[[case]]
+name = "/foo\\|bar then "
+keys = "/foo\\|bar<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "/foo\\|bar then n"
+keys = "/foo\\|bar<CR>n"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "/foo\\|bar then 2n"
+keys = "/foo\\|bar<CR>2n"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "/foo\\|bar then N"
+keys = "/foo\\|bar<CR>N"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "/foo\\|bar then dgn"
+keys = "/foo\\|bar<CR>dgn"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "/foo\\&bar then "
+keys = "/foo\\&bar<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "/foo\\&bar then n"
+keys = "/foo\\&bar<CR>n"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "/foo\\&bar then 2n"
+keys = "/foo\\&bar<CR>2n"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "/foo\\&bar then N"
+keys = "/foo\\&bar<CR>N"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "/foo\\&bar then dgn"
+keys = "/foo\\&bar<CR>dgn"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "?foo\\|bar then "
+keys = "?foo\\|bar<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "?foo\\|bar then n"
+keys = "?foo\\|bar<CR>n"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "?foo\\|bar then 2n"
+keys = "?foo\\|bar<CR>2n"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "?foo\\|bar then N"
+keys = "?foo\\|bar<CR>N"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "?foo\\|bar then dgn"
+keys = "?foo\\|bar<CR>dgn"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "?foo\\&bar then "
+keys = "?foo\\&bar<CR>"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "?foo\\&bar then n"
+keys = "?foo\\&bar<CR>n"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "?foo\\&bar then 2n"
+keys = "?foo\\&bar<CR>2n"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "?foo\\&bar then N"
+keys = "?foo\\&bar<CR>N"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"
+
+[[case]]
+name = "?foo\\&bar then dgn"
+keys = "?foo\\&bar<CR>dgn"
+buffer = "foo bar baz\nfoobar barfoo\nabc bcd cde\n\nfoo\n"

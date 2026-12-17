@@ -1,0 +1,652 @@
+# Conformance matrix, family `misc`: the entries owned by ticket 36.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'insert'
+keys = '<LeftMouse>'
+tag = 'i_<LeftMouse>'
+description = 'cursor at mouse click'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::a_click_in_insert_mode_puts_the_cursor_before_the_character'
+
+[[entry]]
+mode = 'insert'
+keys = '<ScrollWheelDown>'
+tag = 'i_<ScrollWheelDown>'
+description = 'move window three lines down'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_in_insert_mode'
+
+[[entry]]
+mode = 'insert'
+keys = '<S-ScrollWheelDown>'
+tag = 'i_<S-ScrollWheelDown>'
+description = 'move window one page down'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_in_insert_mode'
+
+[[entry]]
+mode = 'insert'
+keys = '<ScrollWheelUp>'
+tag = 'i_<ScrollWheelUp>'
+description = 'move window three lines up'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_in_insert_mode'
+
+[[entry]]
+mode = 'insert'
+keys = '<S-ScrollWheelUp>'
+tag = 'i_<S-ScrollWheelUp>'
+description = 'move window one page up'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_in_insert_mode'
+
+[[entry]]
+mode = 'insert'
+keys = '<ScrollWheelLeft>'
+tag = 'i_<ScrollWheelLeft>'
+description = 'move window six columns left'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_sideways_in_insert_mode'
+
+[[entry]]
+mode = 'insert'
+keys = '<S-ScrollWheelLeft>'
+tag = 'i_<S-ScrollWheelLeft>'
+description = 'move window one page left'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_sideways_in_insert_mode'
+
+[[entry]]
+mode = 'insert'
+keys = '<ScrollWheelRight>'
+tag = 'i_<ScrollWheelRight>'
+description = 'move window six columns right'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_sideways_in_insert_mode'
+
+[[entry]]
+mode = 'insert'
+keys = '<S-ScrollWheelRight>'
+tag = 'i_<S-ScrollWheelRight>'
+description = 'move window one page right'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_sideways_in_insert_mode'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-C'
+tag = 'CTRL-C'
+description = 'interrupt current (search) command'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::ctrl_c_with_nothing_to_interrupt_says_how_to_leave'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-G'
+tag = 'CTRL-G'
+description = 'display current file name and position'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::ctrl_g_prints_the_file_name_and_the_position'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-Z'
+tag = 'CTRL-Z'
+description = 'suspend program (or start new shell)'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::ctrl_z_suspends_the_editor'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-\ CTRL-N'
+tag = 'CTRL-\_CTRL-N'
+description = 'go to Normal mode (no-op)'
+ticket = 36
+status = "supported"
+cases = ['misc/normal-noop.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-\ CTRL-G'
+tag = 'CTRL-\_CTRL-G'
+description = 'go to Normal mode (no-op)'
+ticket = 36
+status = "supported"
+cases = ['misc/normal-noop.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '[{char}'
+tag = '['
+description = 'square bracket command (see |[| below)'
+ticket = 36
+status = "supported"
+cases = ['misc/prefix.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ']{char}'
+tag = ']'
+description = 'square bracket command (see |]| below)'
+ticket = 36
+status = "supported"
+cases = ['misc/prefix.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'do'
+tag = 'do'
+description = 'same as ":diffget"'
+ticket = 36
+status = "excluded"
+reason = '''Gets the difference under the cursor from the other buffer of diff mode, as `:diffget` does (`:help do`). The spec's Out of Scope covers it with diff mode: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'dp'
+tag = 'dp'
+description = 'same as ":diffput"'
+ticket = 36
+status = "excluded"
+reason = '''Puts the difference under the cursor into the other buffer of diff mode, as `:diffput` does (`:help dp`). The spec's Out of Scope covers it with diff mode: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'g{char}'
+tag = 'g'
+description = 'extended commands, see |g| below'
+ticket = 36
+status = "supported"
+cases = ['misc/prefix.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'z{char}'
+tag = 'z'
+description = "commands starting with 'z', see |z| below"
+ticket = 36
+status = "supported"
+cases = ['misc/prefix.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<C-LeftMouse>'
+tag = '<C-LeftMouse>'
+description = '":ta" to the keyword at the mouse click'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::ctrl_click_jumps_to_the_definition_of_the_word_clicked'
+
+[[entry]]
+mode = 'normal'
+keys = '<C-RightMouse>'
+tag = '<C-RightMouse>'
+description = 'same as "CTRL-T"'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::ctrl_right_click_goes_back_in_the_tag_stack'
+
+[[entry]]
+mode = 'normal'
+keys = '{count}<Del>'
+tag = 'N<Del>'
+description = 'remove the last digit from {count}'
+ticket = 36
+status = "supported"
+cases = ['misc/count-del.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<LeftMouse>'
+tag = '<LeftMouse>'
+description = 'move cursor to the mouse click position'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::a_click_puts_the_cursor_on_the_character'
+
+[[entry]]
+mode = 'normal'
+keys = '<MiddleMouse>'
+tag = '<MiddleMouse>'
+description = 'same as "gP" at the mouse click position'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_middle_button_puts_before_the_character'
+
+[[entry]]
+mode = 'normal'
+keys = '<RightMouse>'
+tag = '<RightMouse>'
+description = 'start Visual mode, move cursor to the mouse click position'
+ticket = 36
+status = "excluded"
+reason = 'under `nvim --clean` the right button opens a popup menu that Lua defaults and `:menu` define, and Lua and Vimscript are out of scope (spec, Out of Scope: "Vimscript, Lua, plugins, reading a vimrc or `init.lua`, autocommands, the expression register"; Recovery, Exclusion audit; design-01/A9)'
+
+[[entry]]
+mode = 'normal'
+keys = '<S-LeftMouse>'
+tag = '<S-LeftMouse>'
+description = 'same as "*" at the mouse click position'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::shift_click_selects_from_the_cursor_to_the_click'
+
+[[entry]]
+mode = 'normal'
+keys = '<S-RightMouse>'
+tag = '<S-RightMouse>'
+description = 'same as "#" at the mouse click position'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::shift_right_click_searches_backward_for_the_word_clicked'
+
+[[entry]]
+mode = 'normal'
+keys = '<ScrollWheelDown>'
+tag = '<ScrollWheelDown>'
+description = 'move window three lines down'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_three_lines'
+
+[[entry]]
+mode = 'normal'
+keys = '<S-ScrollWheelDown>'
+tag = '<S-ScrollWheelDown>'
+description = 'move window one page down'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_with_shift_scrolls_a_page'
+
+[[entry]]
+mode = 'normal'
+keys = '<ScrollWheelUp>'
+tag = '<ScrollWheelUp>'
+description = 'move window three lines up'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_three_lines'
+
+[[entry]]
+mode = 'normal'
+keys = '<S-ScrollWheelUp>'
+tag = '<S-ScrollWheelUp>'
+description = 'move window one page up'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_with_shift_scrolls_a_page'
+
+[[entry]]
+mode = 'normal'
+keys = '<ScrollWheelLeft>'
+tag = '<ScrollWheelLeft>'
+description = 'move window six columns left'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_six_columns_sideways'
+
+[[entry]]
+mode = 'normal'
+keys = '<S-ScrollWheelLeft>'
+tag = '<S-ScrollWheelLeft>'
+description = 'move window one page left'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_six_columns_sideways'
+
+[[entry]]
+mode = 'normal'
+keys = '<ScrollWheelRight>'
+tag = '<ScrollWheelRight>'
+description = 'move window six columns right'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_six_columns_sideways'
+
+[[entry]]
+mode = 'normal'
+keys = '<S-ScrollWheelRight>'
+tag = '<S-ScrollWheelRight>'
+description = 'move window one page right'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::the_wheel_scrolls_six_columns_sideways'
+
+[[entry]]
+mode = 'normal'
+keys = '[ CTRL-D'
+tag = '[_CTRL-D'
+description = 'jump to first #define found in current and included files matching the word under the cursor, start searching at beginning of current file'
+ticket = 36
+status = "supported"
+cases = ['completion/define-jump.toml']
+hand_written = 'helix-term/tests/test/vim/completion.rs::the_define_searches_find_no_definition'
+
+[[entry]]
+mode = 'normal'
+keys = '[c'
+tag = '[c'
+description = 'cursor N times backwards to start of change'
+ticket = 36
+status = "excluded"
+reason = '''Moves back to the start of a change between the buffers of diff mode (`:help [c`). The spec's Out of Scope covers it with diff mode: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = '[s'
+tag = '[s'
+description = 'move to the previous misspelled word'
+ticket = 36
+status = "excluded"
+reason = '''Moves to the misspelled word before the cursor (`:help [s`). The spec's Out of Scope covers it with spell checking: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = '[<MiddleMouse>'
+tag = '[<MiddleMouse>'
+description = 'same as "[p"'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::open_bracket_and_the_middle_button_put_before_with_the_indent'
+
+[[entry]]
+mode = 'normal'
+keys = '] CTRL-D'
+tag = ']_CTRL-D'
+description = 'jump to first #define found in current and included files matching the word under the cursor, start searching at cursor position'
+ticket = 36
+status = "supported"
+cases = ['completion/define-jump.toml']
+hand_written = 'helix-term/tests/test/vim/completion.rs::the_define_searches_find_no_definition'
+
+[[entry]]
+mode = 'normal'
+keys = ']c'
+tag = ']c'
+description = 'cursor N times forward to start of change'
+ticket = 36
+status = "excluded"
+reason = '''Moves forward to the start of a change between the buffers of diff mode (`:help ]c`). The spec's Out of Scope covers it with diff mode: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = ']s'
+tag = ']s'
+description = 'move to next misspelled word'
+ticket = 36
+status = "excluded"
+reason = '''Moves to the misspelled word after the cursor (`:help ]s`). The spec's Out of Scope covers it with spell checking: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = ']<MiddleMouse>'
+tag = ']<MiddleMouse>'
+description = 'same as "]p"'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::close_bracket_and_the_middle_button_put_after_with_the_indent'
+
+[[entry]]
+mode = 'normal'
+keys = 'g CTRL-G'
+tag = 'g_CTRL-G'
+description = 'show information about current cursor position'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::g_ctrl_g_prints_column_line_word_character_and_byte'
+
+[[entry]]
+mode = 'normal'
+keys = 'g CTRL-H'
+tag = 'g_CTRL-H'
+description = 'start Select block mode'
+ticket = 36
+status = "excluded"
+reason = '''Starts blockwise Select mode (`:help g_CTRL-H`). The spec's Out of Scope covers it with Select mode: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'g8'
+tag = 'g8'
+description = 'print hex value of bytes used in UTF-8 character under the cursor'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::g8_prints_the_bytes_of_the_character_under_the_cursor'
+
+[[entry]]
+mode = 'normal'
+keys = 'g<'
+tag = 'g<'
+description = 'display previous command output'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::g_lt_shows_the_last_output_of_several_lines_again'
+
+[[entry]]
+mode = 'normal'
+keys = 'gH'
+tag = 'gH'
+description = 'start Select line mode'
+ticket = 36
+status = "excluded"
+reason = '''Starts linewise Select mode (`:help gH`). The spec's Out of Scope covers it with Select mode: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'gQ'
+tag = 'gQ'
+description = 'switch to "Ex" mode with Vim editing'
+ticket = 36
+status = "excluded"
+reason = '''Switches to Ex mode (`:help gQ`). The spec's Out of Scope covers it with Ex mode: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'gV'
+tag = 'gV'
+description = "don't reselect the previous Visual area when executing a mapping or menu in Select mode"
+ticket = 36
+status = "excluded"
+reason = '''Only keeps a mapping or menu that was run in Select mode from selecting the Visual area again when it ends (`:help gV`). The spec's Out of Scope covers it with Select mode: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'ga'
+tag = 'ga'
+description = 'print ascii value of character under the cursor'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::ga_prints_the_value_of_the_character_under_the_cursor'
+
+[[entry]]
+mode = 'normal'
+keys = 'gh'
+tag = 'gh'
+description = 'start Select mode'
+ticket = 36
+status = "excluded"
+reason = '''Starts charwise Select mode (`:help gh`). The spec's Out of Scope covers it with Select mode: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'gs'
+tag = 'gs'
+description = 'go to sleep for N seconds (default 1)'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::gs_sleeps_for_a_second'
+
+[[entry]]
+mode = 'normal'
+keys = 'gx'
+tag = 'gx'
+description = 'execute application for filepath at cursor'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::gx_opens_the_url_under_the_cursor'
+
+[[entry]]
+mode = 'normal'
+keys = 'g@{motion}'
+tag = 'g@'
+description = "call 'operatorfunc'"
+ticket = 36
+status = "excluded"
+reason = '''Calls the function that the `operatorfunc` option names (`:help g@`). The spec's Implementation Decisions exclude it by name: "Vimscript is excluded: `:let`, `:if`, `:function`, `:autocmd`, `:source` of a vimrc, expressions, the `"=` register, `g@`/`operatorfunc`, `CTRL-\ e`." (design-02/A7).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'g<LeftMouse>'
+tag = 'g<LeftMouse>'
+description = 'same as <C-LeftMouse>'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::g_and_a_click_jump_to_the_definition_of_the_word_clicked'
+
+[[entry]]
+mode = 'normal'
+keys = 'g<MiddleMouse>'
+tag = ''
+description = 'same as <C-MiddleMouse>'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::g_and_the_middle_button_put_nothing'
+
+[[entry]]
+mode = 'normal'
+keys = 'g<RightMouse>'
+tag = 'g<RightMouse>'
+description = 'same as <C-RightMouse>'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::g_and_a_right_click_go_back_in_the_tag_stack'
+
+[[entry]]
+mode = 'normal'
+keys = 'z='
+tag = 'z='
+description = 'give spelling suggestions'
+ticket = 36
+status = "excluded"
+reason = '''Suggests correctly spelled words for the word under the cursor (`:help z=`). The spec's Out of Scope covers it with spell checking: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'zG'
+tag = 'zG'
+description = 'temporarily mark word as correctly spelled'
+ticket = 36
+status = "excluded"
+reason = '''Adds the word under the cursor as a good word to the internal word list of spell checking (`:help zG`). The spec's Out of Scope covers it with spell checking: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'zW'
+tag = 'zW'
+description = 'temporarily mark word as incorrectly spelled'
+ticket = 36
+status = "excluded"
+reason = '''Adds the word under the cursor as a wrong word to the internal word list of spell checking (`:help zW`). The spec's Out of Scope covers it with spell checking: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'zg'
+tag = 'zg'
+description = 'permanently mark word as correctly spelled'
+ticket = 36
+status = "excluded"
+reason = '''Adds the word under the cursor as a good word to the spell file (`:help zg`). The spec's Out of Scope covers it with spell checking: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'zuw'
+tag = 'zuw'
+description = 'undo |zw|'
+ticket = 36
+status = "excluded"
+reason = '''Undoes `zw`: takes the word out of the spell file (`:help zuw`). The spec's Out of Scope covers it with spell checking: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'zug'
+tag = 'zug'
+description = 'undo |zg|'
+ticket = 36
+status = "excluded"
+reason = '''Undoes `zg`: takes the word out of the spell file (`:help zug`). The spec's Out of Scope covers it with spell checking: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'zuW'
+tag = 'zuW'
+description = 'undo |zW|'
+ticket = 36
+status = "excluded"
+reason = '''Undoes `zW`: takes the word out of the internal word list of spell checking (`:help zuW`). The spec's Out of Scope covers it with spell checking: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'zuG'
+tag = 'zuG'
+description = 'undo |zG|'
+ticket = 36
+status = "excluded"
+reason = '''Undoes `zG`: takes the word out of the internal word list of spell checking (`:help zuG`). The spec's Out of Scope covers it with spell checking: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'zw'
+tag = 'zw'
+description = 'permanently mark word as incorrectly spelled'
+ticket = 36
+status = "excluded"
+reason = '''Adds the word under the cursor as a wrong word to the spell file (`:help zw`). The spec's Out of Scope covers it with spell checking: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'cmdline'
+keys = '<LeftMouse>'
+tag = 'c_<LeftMouse>'
+description = 'cursor at mouse click'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/cmdline.rs::a_click_places_the_cursor_of_the_command_line'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-L'
+tag = 'CTRL-L-default'
+description = 'redraw screen; also clears search highlighting (:nohlsearch) and updates diffs (:diffupdate)'
+ticket = 36
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/misc.rs::ctrl_l_draws_the_screen_again'
+
+[[entry]]
+mode = 'normal'
+keys = '[<Space>'
+tag = '[<Space>'
+description = 'insert an empty line above the cursor without leaving Normal mode, repeat N times'
+ticket = 36
+status = "supported"
+cases = ['misc/empty-line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ']<Space>'
+tag = ']<Space>'
+description = 'insert an empty line below the cursor without leaving Normal mode, repeat N times'
+ticket = 36
+status = "supported"
+cases = ['misc/empty-line.toml']

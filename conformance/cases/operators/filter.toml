@@ -1,0 +1,97 @@
+[defaults]
+buffer = "one two\nthree\nend\n"
+
+[[case]]
+name = '!!tr a-z A-Z<CR>'
+keys = '!!tr a-z A-Z<CR>'
+
+[[case]]
+name = '2!!sort -r<CR>'
+keys = '2!!sort -r<CR>'
+
+[[case]]
+name = '!!cat<CR>'
+keys = '!!cat<CR>'
+buffer = ''
+
+[[case]]
+name = '!wtr a-z A-Z<CR>'
+keys = '!wtr a-z A-Z<CR>'
+
+[[case]]
+name = '2!wcat<CR>'
+keys = '2!wcat<CR>'
+
+[[case]]
+name = '!wcat<CR>'
+keys = '!wcat<CR>'
+buffer = ''
+
+[[case]]
+name = "filter produces more lines"
+buffer = "one\ntwo\n"
+keys = "!!printf 'x\\ny\\n'<CR>"
+
+[[case]]
+name = "filter drops addressed lines"
+buffer = "one\ntwo\n"
+keys = "!!true<CR>"
+
+[[case]]
+name = "remove last addressed line"
+buffer = "one\ntwo\n"
+keys = "!!true<CR>"
+cursor = [2,0]
+
+[[case]]
+name = "filter the previous line and this line"
+buffer = "one\ntwo\n"
+keys = "!kcat<CR>"
+cursor = [2,0]
+
+# When the command line opens, the cursor is where the region begins: where
+# a Motion backward goes, at the start of a Text object. `!!` is as `!_`.
+[[product]]
+name = 'the cursor at the command line: {keys}<Esc>'
+keys = '{keys}<Esc>'
+buffer = "one two.  Three four\n  (five six) seven\n  eight { nine\n\nlast } a b\n"
+cursor = [2, 8]
+axes = [[
+  { keys = '!b' },
+  { keys = '!F(' },
+  { keys = '!0' },
+  { keys = '!_' },
+  { keys = '!-' },
+  { keys = '!k' },
+  { keys = '!gg' },
+  { keys = '!j' },
+  { keys = '!G' },
+  { keys = '!!' },
+  { keys = '2!!' },
+  { keys = '0!!' },
+  { keys = '!iw' },
+  { keys = '!ib' },
+  { keys = '!ab' },
+  { keys = '!is' },
+  { keys = '!ip' },
+  { keys = 'j$!iB' },
+  { keys = 'j$!aB' },
+  { keys = '/e<CR>!gn' },
+]]
+
+# A Text object that jumps leaves the mark `'` where the cursor was, unless
+# the cursor is where the object begins.
+[[product]]
+name = "the mark ': {keys}"
+keys = '{keys}'
+buffer = "one two.  Three four\n  (five six) seven\n  eight { nine\n\nlast } a b\n"
+cursor = [2, 8]
+axes = [[
+  { keys = '!abtr a-z A-Z<CR>' },
+  { keys = '!abtr a-z b-za<CR>.' },
+  { keys = '0!abtr a-z b-za<CR>.' },
+  { keys = '!istr a-z b-za<CR>' },
+  { keys = '!istr a-z b-za<CR>.' },
+  { keys = 'yiwj!`[tr a-z b-za<CR>.' },
+  { keys = '/e<CR>!gntr a-z b-za<CR>' },
+]]

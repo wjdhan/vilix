@@ -1,0 +1,117 @@
+# A range whose first line is below its second (`:help E493`): the Oracle
+# asks whether to swap the two, and the key typed next is the answer.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+"""
+cursor = [2, 3]
+
+[[product]]
+name = '{keys}{answer}'
+keys = '{keys}{answer}'
+axes = [
+  [
+    { keys = ':2,3d<CR>vj@:' },
+    { keys = ':4,2d<CR>' },
+    { keys = ':4,2y<CR>' },
+    { keys = ':4,2><CR>' },
+    { keys = ':4,2j<CR>' },
+    { keys = ':4,2m0<CR>' },
+    { keys = ':4,2t.<CR>' },
+    { keys = ':4,2s/e/E/<CR>' },
+    { keys = ':4,2normal x<CR>' },
+    { keys = ':4,2g/e/d<CR>' },
+    { keys = ':4,2!tr a-z A-Z<CR>' },
+    { keys = ':4,2sort<CR>' },
+    { keys = ':4,2k a<CR>' },
+    { keys = ':4,2<CR>' },
+    { keys = ':$,1d<CR>' },
+    { keys = ':.,1d<CR>' },
+    { keys = ':+2,.d<CR>' },
+    { keys = ':4;2d<CR>' },
+    { keys = 'V2j:<C-u>4,2d<CR>' },
+    { keys = '4GV2k:d<CR>' },
+    { keys = ':4,2retab<CR>' },
+    { keys = ':4,2fold<CR>' },
+    { keys = ':4,2r !echo x<CR>' },
+    { keys = ':4,2pu<CR>' },
+    { keys = ':4,2=<CR>' },
+  ],
+  [
+    { answer = '' },
+    { answer = 'y' },
+    { answer = 'n' },
+    { answer = '<Esc>' },
+    { answer = '<CR>' },
+    { answer = 'x' },
+    { answer = 'yu' },
+    { answer = 'Y' },
+    { answer = 'jx' },
+  ],
+]
+
+[[product]]
+name = 'run again: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':4,2d<CR>n@:' },
+  { keys = ':4,2d<CR>n@:y' },
+  { keys = ':4,2d<CR>n@:n' },
+  { keys = ':4,2d<CR>y@:' },
+  { keys = ':3,2d<CR>y@:y' },
+  { keys = ':3,2d<CR>y@:y@@y' },
+  { keys = ':3,2d<CR>y2@:yy' },
+  { keys = ':g/one/4,2d<CR>' },
+  { keys = ':g/one/4,2d<CR>y' },
+  { keys = ':g/e/3,2><CR>yy' },
+  { keys = 'qq:4,2d<CR>yq' },
+  { keys = 'qq:3,2d<CR>yq@q' },
+  { keys = 'qq:3,2d<CR>yq@qx' },
+  { keys = 'qq:3,2d<CR>q' },
+  { keys = 'qq:3,2d<CR>qy@q' },
+  { keys = ':3,2d<CR>yvj@:' },
+  { keys = ':3,2d<CR>yvj@:y' },
+  { keys = ':3,2d<CR>yVj@:y' },
+  { keys = ':2,3><CR>Vj@:' },
+  { keys = ':2,3><CR>Vj@:y' },
+  { keys = ':><CR>jvj@:' },
+  { keys = ':2,3><CR>v@:y' },
+  { keys = ':2,3><CR>v2@:y' },
+  { keys = ':2,3><CR>v2@:yy' },
+  { keys = ':4,2><CR>y.' },
+  { keys = ':4,2><CR>y.y' },
+  { keys = ':4,2d<CR>:' },
+  { keys = ':4,2d<CR>:1d<CR>' },
+  { keys = ':4,2d<CR>ny' },
+  { keys = ':4,2d<CR><C-c>' },
+  { keys = ':4,2d<CR><C-[>' },
+  { keys = ':5,2d x<CR>y"xp' },
+  { keys = ':$,$-1d<CR>y' },
+  { keys = ':3,2,1d<CR>y' },
+  { keys = ":4ma a|2<CR>:'a,.d<CR>y" },
+  { keys = ':4<CR>:.,/one/d<CR>y' },
+  { keys = ':4,2normal x<CR>yu' },
+  { keys = ':4,2s/e/E/c<CR>yyn' },
+  { keys = ':normal :4,2d<C-v><CR><CR>' },
+  { keys = ':normal :4,2d<C-v><CR><CR>y' },
+  { keys = ':normal :4,2d<C-v><CR>y<CR>' },
+  { keys = ':g/five/normal :4,2d<C-v><CR>y<CR>' },
+  { keys = 'qq:3,2d<CR>yq:normal @q<CR>' },
+  { keys = 'qq:3,2d<CR>yq:normal @q<CR>y' },
+  { keys = ':2,4r !echo x<CR>u' },
+  { keys = ':4,2><CR>y:1><CR>u' },
+  { keys = ':4,2d|1d<CR>' },
+  { keys = ':4,2d|1d<CR>y' },
+  { keys = ':4,2d|1d<CR>n' },
+  { keys = ':4,2d|1d<CR><Esc>' },
+  { keys = ':4,2d|1d<CR><CR>' },
+  { keys = ':4,2d|1d<CR>x' },
+  { keys = ':4,2d|1d<CR>Y' },
+  { keys = ':4,2d|1d<CR>jx' },
+]]

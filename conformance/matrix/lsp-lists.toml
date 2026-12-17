@@ -1,0 +1,29 @@
+# Conformance matrix, family `lsp-lists`: the entries owned by ticket 30.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'grr'
+tag = 'grr'
+description = 'list all references to the symbol under the cursor in the quickfix window (vim.lsp.buf.references())'
+ticket = 30
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp_lists.rs::references_fill_the_quickfix_list'
+
+[[entry]]
+mode = 'normal'
+keys = 'gri'
+tag = 'gri'
+description = 'list all implementations of the symbol under the cursor in the quickfix window (vim.lsp.buf.implementation())'
+ticket = 30
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp_lists.rs::implementations_fill_the_quickfix_list_or_are_gone_to'
+
+[[entry]]
+mode = 'normal'
+keys = 'gO'
+tag = 'gO'
+description = 'list all symbols of the current buffer in the location list (vim.lsp.buf.document_symbol())'
+ticket = 30
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp_lists.rs::document_symbols_fill_the_location_list'

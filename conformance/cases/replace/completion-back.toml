@@ -1,0 +1,28 @@
+# A completion in Replace mode, left with a typed character. Backspace
+# restores the characters the match replaced, then those the keyword replaced.
+[defaults]
+buffer = "alpha alpine also\n0123456789abcdef\nalbatross alb\n"
+cursor = [2, 0]
+
+[[product]]
+name = '{enter}al{complete}{then}'
+keys = '{enter}al{complete}{then}'
+axes = [
+  [{ enter = 'R' }, { enter = 'gR' }, { enter = '$R' }, { enter = '2R' }],
+  [{ complete = '<C-n>' }, { complete = '<C-p>' }, { complete = '<C-x><C-n>' }],
+  [{ then = 'x' }, { then = 'x<BS><BS>' }, { then = '!<BS><BS><BS>' }, { then = '<BS>' }, { then = '<BS><BS><BS><BS><BS><BS><BS><BS><BS>' }],
+]
+
+# For the other three CTRL-P/two-backspace sequences, see the Hand-written
+# backspacing_a_replace_completion_to_its_keyword_keeps_the_interactive_mark.
+[[product]]
+name = '{enter}al{complete}<BS><BS>'
+keys = '{enter}al{complete}<BS><BS>'
+axes = [
+  [{ enter = 'R' }, { enter = 'gR' }, { enter = '$R' }, { enter = '2R' }],
+  [{ complete = '<C-n>' }, { complete = '<C-x><C-n>' }],
+]
+
+[[case]]
+name = '$Ral<C-p><BS><BS>'
+keys = '$Ral<C-p><BS><BS>'

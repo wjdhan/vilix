@@ -1,0 +1,616 @@
+# CTRL-R in a command line: inserts a Register or the text under the cursor,
+# as if it were typed, or literally after CTRL-R CTRL-R and CTRL-R CTRL-O.
+#
+# A command line itself is not in a Golden: each case runs the line, and the
+# text of the buffer and the registers `:` and `/` show what was typed.
+#
+# The cases that search pin `incsearch` off: the Oracle shows no match while
+# keys wait to be read, as they do here, so the end of the shown match is
+# pinned by a Hand-written test.
+
+[defaults]
+buffer = """
+one two.three four
+five six/seven-8 ~/x.txt
+"""
+cursor = [1, 5]
+
+# ----- CTRL-R {register} ------------------------------------------------------
+
+[[case]]
+name = 'a named register'
+keys = '"ayiw:s/one/X<C-r>aY/<CR>'
+
+[[case]]
+name = 'a named register by its uppercase name'
+keys = '"ayiw:s/one/X<C-r>AY/<CR>'
+
+[[case]]
+name = 'a register twice'
+keys = '"ayiw:s/one/<C-r>a<C-r>a/<CR>'
+
+[[case]]
+name = 'a register at the begin of the command line'
+keys = '"ayiw:/one/X/<C-b><C-r>a<BS><BS><BS>s<CR>'
+
+[[case]]
+name = 'a register in the middle of the command line'
+keys = '"ayiw:s/one/XY/<Left><Left><C-r>a<CR>'
+
+[[case]]
+name = 'a register on an empty command line'
+keys = 'ccs/five/X/<Esc>0"ay$j:<C-r>a<CR>'
+
+[[case]]
+name = 'a linewise register has no line break after it'
+keys = '"ayy:s/one/X<C-r>aY/<CR>'
+
+[[case]]
+name = 'the lines of a register are joined by carriage returns'
+keys = '"ayj:s/one/X<C-r>aY/<CR>'
+buffer = "one two\nab cd\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a charwise register of two lines'
+keys = '"ayvj:s/one/X<C-r>aY/<CR>'
+buffer = "one two\nab cd\n"
+cursor = [1, 4]
+
+[[case]]
+name = 'a blockwise register'
+keys = '<C-v>jl"ay:s/one/X<C-r>aY/<CR>'
+buffer = "one two\nab cd\n"
+cursor = [1, 4]
+
+[[case]]
+name = 'the unnamed register'
+keys = 'yiw:s/one/X<C-r>"Y/<CR>'
+
+[[case]]
+name = 'register 0'
+keys = 'yiwjdiwk:s/one/X<C-r>0Y/<CR>'
+
+[[case]]
+name = 'register 1'
+keys = 'jddk:s/one/X<C-r>1Y/<CR>'
+buffer = "one two\nab cd\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'register 1 is empty after a small delete'
+keys = 'diw:s/one/X<C-r>1Y/<CR>'
+
+[[case]]
+name = 'the small delete register'
+keys = 'diw:s/one/X<C-r>-Y/<CR>'
+
+[[case]]
+name = 'the register of the inserted text'
+keys = 'ifoo <Esc>:s/one/X<C-r>.Y/<CR>'
+
+[[case]]
+name = 'the register of the last command line'
+keys = ':s/four/4/<CR>:s/one/X<C-r>:Y<CR>'
+
+[[case]]
+name = 'the register of the last search pattern'
+keys = '/four<CR>:s/one/X<C-r>/Y/<CR>'
+
+[[case]]
+name = 'the register of the file name is empty without a name'
+keys = ':s/one/X<C-r>%Y/<CR>'
+
+[[case]]
+name = 'the register of the alternate file is empty without one'
+keys = ':s/one/X<C-r>#Y/<CR>'
+
+[[case]]
+name = 'an empty register inserts nothing'
+keys = ':s/one/X<C-r>zY/<CR>'
+
+[[case]]
+name = 'the black hole register inserts nothing'
+keys = ':s/one/X<C-r>_Y/<CR>'
+
+[[case]]
+name = 'a character that names no register inserts nothing'
+keys = ':s/one/X<C-r>!Y/<CR>'
+
+[[case]]
+name = 'Space names no register'
+keys = ':s/one/X<C-r><Space>Y/<CR>'
+
+[[case]]
+name = 'Esc after CTRL-R leaves the command line as it is'
+keys = ':s/one/X<C-r><Esc>Y/<CR>'
+
+[[case]]
+name = 'CR after CTRL-R does not run the command line'
+keys = ':s/one/X<C-r><CR>Y/<CR>'
+
+[[case]]
+name = 'a key with a name after CTRL-R inserts nothing'
+keys = ':s/one/XY/<C-r><Left><CR>'
+
+[[case]]
+name = 'a register in overstrike replaces'
+keys = '"ayiw:s/one/abcde/<Left><Left><Left><Left><Left><Insert><C-r>a<CR>'
+
+[[case]]
+name = 'a register in overstrike goes on past the end'
+keys = '"ayiw:s/one/ab<Left><Insert><C-r>a/<CR>'
+
+[[case]]
+name = 'a register in a search'
+keys = '"ayiwgg/<C-r>a<CR>'
+options = { incsearch = false }
+
+[[case]]
+name = 'a register in a backward search'
+keys = '"ayiwG?t<C-r>a<BS><BS><BS>wo<CR>'
+options = { incsearch = false }
+
+[[case]]
+name = 'a register of wide characters'
+keys = '"ayiw:s/one/X<C-r>aY/<CR>'
+buffer = "one 한글 é́x\n"
+cursor = [1, 4]
+
+# ----- as if typed ------------------------------------------------------------
+
+[[case]]
+name = 'a backspace in a register deletes'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "abc de\u0008fg hi\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-W in a register deletes a word'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "abc de\u0017fg hi\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-U in a register deletes all in front of the cursor'
+keys = '0"ay$j:<C-r>aY/<CR>'
+buffer = "abc de\u0015s/five/fg hi\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-B in a register goes to the begin'
+keys = '0"ay$j:/five/X<C-r>a<CR>'
+buffer = "Y/\u0002s\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-E in a register goes to the end'
+keys = '0"ay$j:s/five/XY/<Left><Left><C-r>a<CR>'
+buffer = "ab\u0005cd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-V in a register takes the next character as it is'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\u0016\u0008cd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-V in a register reads a decimal value'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\u0016065cd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-V in a register reads a character by its code point'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\u0016u20accd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-V at the end of a register is a character'
+keys = '0"ay$j:s/five/X<C-r>a<C-h>Y/<CR>'
+buffer = "ab\u0016\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-Q in a register takes the next character as it is'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\u0011\u0017cd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-K in a register types a digraph'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\u000ba:cd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-R in a register inserts a register'
+keys = 'j"byiwk0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\u0012bcd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-R in a register with an empty register'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\u0012zcd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'an Esc in a register is a character'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\u001bcd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a line break in a register does not run the command line'
+keys = '0"ayjj:s/five/X<C-r>aY/<CR>'
+buffer = "ab\ncd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-C in a register is a character'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\u0003cd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a tab in a register is a character'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\tcd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-\ in a register is a character'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\u001ccd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a DEL in a register is a character'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\u007fcd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-] in a register is not inserted'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\u001dcd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-^ in a register is not inserted'
+keys = '0"ay$j:s/five/X<C-r>aY/<CR>'
+buffer = "ab\u001ecd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-P in a register recalls a line'
+keys = ':s/five/1/<CR>u0"ay$j:<C-r>a/<CR>'
+buffer = "ab\u0010\u00082\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-P and a CTRL-N in a register'
+keys = ':s/five/1/<CR>u0"ay$j:s/five/<C-r>aY/<CR>'
+buffer = "ab\u0010\u000ecd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'backspaces in a register stop at the begin of a line that is not empty'
+keys = '0"ay$j:ab/five/X/<Left><Left><Left><Left><Left><Left><Left><Left><C-r>as<CR>'
+buffer = "\u0008\u0008\u0008\u0008\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a backspace in a register leaves an empty command line and the rest is typed'
+keys = '0"ay$j:<C-r>a'
+buffer = "\u0008ix\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a backspace in a register leaves the command line: Normal mode commands'
+keys = '0"ay$j:a<C-r>a'
+buffer = "\u0008\u0008lx\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a backspace in a register leaves a search'
+keys = '0"ay$j/<C-r>a'
+buffer = "\u0008lx\nfive\n"
+options = { incsearch = false }
+cursor = [1, 0]
+
+[[case]]
+name = 'a CTRL-W in a register does not leave an empty command line'
+keys = '0"ay$j:a<C-r>a<CR>'
+buffer = "\u0017\u0017s/five/X/\nfive\n"
+cursor = [1, 0]
+
+# ----- CTRL-R CTRL-R and CTRL-R CTRL-O ----------------------------------------
+
+[[case]]
+name = 'CTRL-R CTRL-R: a register literally'
+keys = '0"ay$j:s/five/X<C-r><C-r>aY/<CR>'
+buffer = "abc de\u0008fg hi\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'CTRL-R CTRL-O: a register literally'
+keys = '0"ay$j:s/five/X<C-r><C-o>aY/<CR>'
+buffer = "abc de\u0016fg hi\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'CTRL-R CTRL-R: a CTRL-U stays'
+keys = '0"ay$j:s/five/X<C-r><C-r>aY/<CR>'
+buffer = "ab\u0015\u0017cd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'CTRL-R CTRL-R: the lines of a register'
+keys = '0"ayjj:s/five/X<C-r><C-r>aY/<CR>'
+buffer = "ab\ncd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'CTRL-R CTRL-O: an empty register'
+keys = ':s/one/X<C-r><C-o>zY/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-R CTRL-R names nothing'
+keys = '"ayiw:s/one/X<C-r><C-r><C-r>aY/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-R in overstrike replaces'
+keys = '"ayiw:s/one/abcde/<Left><Left><Left><Left><Left><Insert><C-r><C-r>a<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-R CTRL-W: the word'
+keys = ':s/one/X<C-r><C-r><C-w>Y/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-O CTRL-A: the WORD'
+keys = ':s/one/X<C-r><C-o><C-a>Y/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-R CTRL-L: the line literally'
+keys = ':s/five/X<C-r><C-r><C-l>Y/<CR>'
+buffer = "ab\u0008cd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'CTRL-R CTRL-O CTRL-F: the file name'
+keys = ':s#one#X<C-r><C-o><C-f>Y#<CR>'
+cursor = [2, 20]
+
+# ----- CTRL-R CTRL-W ----------------------------------------------------------
+
+[[case]]
+name = 'CTRL-R CTRL-W: the word under the cursor'
+keys = ':s/one/X<C-r><C-w>Y/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-W on a blank: the word after it'
+keys = ':s/one/X<C-r><C-w>Y/<CR>'
+cursor = [1, 3]
+
+[[case]]
+name = 'CTRL-R CTRL-W on punctuation: the word after it'
+keys = ':s/one/X<C-r><C-w>Y/<CR>'
+cursor = [1, 7]
+
+[[case]]
+name = 'CTRL-R CTRL-W with no word after the cursor: the punctuation'
+keys = ':s/ab/X<C-r><C-w>Y/<CR>'
+buffer = "ab ..  \n"
+cursor = [1, 2]
+
+[[case]]
+name = 'CTRL-R CTRL-W on blanks at the end of a line inserts nothing'
+keys = ':s/ab/X<C-r><C-w>Y/<CR>'
+buffer = "ab   \n"
+cursor = [1, 3]
+
+[[case]]
+name = 'CTRL-R CTRL-W on an empty line inserts nothing'
+keys = ':2s/ab/X<C-r><C-w>Y/<CR>'
+buffer = "\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'CTRL-R CTRL-W at the end of a line'
+keys = ':s/one/X<C-r><C-w>Y/<CR>'
+cursor = [1, 17]
+
+[[case]]
+name = 'CTRL-R CTRL-W: the typed begin of the word is not inserted again'
+keys = ':s/one/X tw<C-r><C-w>Y/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-W: the whole word is typed already'
+keys = ':s/one/X two<C-r><C-w>Y/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-W: one typed character of the word'
+keys = ':s/one/X.t<C-r><C-w>Y/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-W: what is typed is not the begin of the word'
+keys = ':s/one/X o<C-r><C-w>Y/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-W: the typed word is longer than the begin'
+keys = ':s/one/Xtw<C-r><C-w>Y/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-W: the typed begin in another case'
+keys = ':s/one/X TW<C-r><C-w>Y/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-W: the typed begin in another case with ignorecase'
+keys = ':s/one/X TW<C-r><C-w>Y/<CR>'
+options = { ignorecase = true }
+
+[[case]]
+name = 'CTRL-R CTRL-W: the typed begin with the cursor in the middle'
+keys = ':s/one/X twY/<Left><Left><Left><C-r><C-w><CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-W in overstrike'
+keys = ':s/one/abcde/<Left><Left><Left><Left><Left><Insert><C-r><C-w><CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-W: a word of wide characters'
+keys = ':s/one/X<C-r><C-w>Y/<CR>'
+buffer = "one 한글 two\n"
+cursor = [1, 3]
+
+[[case]]
+name = 'CTRL-R CTRL-W in a search'
+keys = '/<C-r><C-w><CR>'
+buffer = "one two\nthree two\n"
+cursor = [1, 5]
+options = { incsearch = false }
+
+[[case]]
+name = 'CTRL-R CTRL-W without incsearch: the typed begin is inserted again'
+keys = ':s/one/X tw<C-r><C-w>Y/<CR>'
+options = { incsearch = false }
+
+[[case]]
+name = 'CTRL-R CTRL-W in a search without incsearch: the typed begin is inserted again'
+keys = '/tw<C-r><C-w><CR>'
+buffer = "one two\nthree two\n"
+cursor = [1, 5]
+options = { incsearch = false }
+
+[[case]]
+name = 'CTRL-R CTRL-W in a backward search'
+keys = '?<C-r><C-w><CR>'
+buffer = "one two\nthree two\n"
+cursor = [2, 7]
+options = { incsearch = false }
+
+[[case]]
+name = 'CTRL-R CTRL-W in a substitute pattern is the word under the cursor'
+keys = ':s/<C-r><C-w>/X/<CR>'
+
+# ----- CTRL-R CTRL-A ----------------------------------------------------------
+
+[[case]]
+name = 'CTRL-R CTRL-A: the WORD under the cursor'
+keys = ':s/one/X<C-r><C-a>Y/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-A on a blank: the WORD after it'
+keys = ':s/one/X<C-r><C-a>Y/<CR>'
+cursor = [1, 3]
+
+[[case]]
+name = 'CTRL-R CTRL-A in the middle of a WORD'
+keys = ':s/one/X<C-r><C-a>Y/<CR>'
+cursor = [1, 7]
+
+[[case]]
+name = 'CTRL-R CTRL-A: the typed begin is inserted again'
+keys = ':s/one/X tw<C-r><C-a>Y/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-A on blanks at the end of a line inserts nothing'
+keys = ':s/ab/X<C-r><C-a>Y/<CR>'
+buffer = "ab ..  \n"
+cursor = [1, 5]
+
+[[case]]
+name = 'CTRL-R CTRL-A on an empty line inserts nothing'
+keys = ':2s/ab/X<C-r><C-a>Y/<CR>'
+buffer = "\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'CTRL-R CTRL-A: a backspace in the WORD deletes'
+keys = ':2s/five/X<C-r><C-a>Y/<CR>'
+buffer = "ab\u0008cd\nfive\n"
+cursor = [1, 0]
+
+# ----- CTRL-R CTRL-L ----------------------------------------------------------
+
+[[case]]
+name = 'CTRL-R CTRL-L: the line under the cursor'
+keys = ':2s/five/X<C-r><C-l>Y/<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-L on the last line'
+keys = ':1s/one/X<C-r><C-l>Y/<CR>'
+buffer = "one two\nab cd\n"
+cursor = [2, 3]
+
+[[case]]
+name = 'CTRL-R CTRL-L on an empty line inserts nothing'
+keys = ':2s/ab/X<C-r><C-l>Y/<CR>'
+buffer = "\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'CTRL-R CTRL-L: a backspace in the line deletes'
+keys = ':2s/five/X<C-r><C-l>Y/<CR>'
+buffer = "ab\u0008cd\nfive\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'CTRL-R CTRL-L in a search'
+keys = 'gg/<C-r><C-l><CR>'
+buffer = "one two\nab cd\none two\n"
+cursor = [1, 0]
+options = { incsearch = false }
+
+# ----- CTRL-R CTRL-F and CTRL-R CTRL-P ----------------------------------------
+
+[[case]]
+name = 'CTRL-R CTRL-F: the file name under the cursor'
+keys = ':s#one#X<C-r><C-f>Y#<CR>'
+cursor = [2, 20]
+
+[[case]]
+name = 'CTRL-R CTRL-F: a file name with a directory'
+keys = ':s#one#X<C-r><C-f>Y#<CR>'
+cursor = [2, 10]
+
+[[case]]
+name = 'CTRL-R CTRL-F: a file name with a dot'
+keys = ':s#one#X<C-r><C-f>Y#<CR>'
+
+[[case]]
+name = 'CTRL-R CTRL-F on a blank: the file name after it'
+keys = ':s#one#X<C-r><C-f>Y#<CR>'
+cursor = [1, 3]
+
+[[case]]
+name = 'CTRL-R CTRL-F on blanks at the end of a line inserts nothing'
+keys = ':s#one#X<C-r><C-f>Y#<CR>'
+buffer = "one two  \n"
+cursor = [1, 8]
+
+[[case]]
+name = 'CTRL-R CTRL-F: a comma is of a file name'
+keys = ':s#ab#X<C-r><C-f>Y#<CR>'
+buffer = ", , ab,cd\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'CTRL-R CTRL-F on an empty line inserts nothing'
+keys = ':2s/ab/X<C-r><C-f>Y/<CR>'
+buffer = "\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'CTRL-R CTRL-P: no such file inserts nothing'
+keys = ':s#one#X<C-r><C-p>Y#<CR>'
+cursor = [2, 10]
+
+[[case]]
+name = 'CTRL-R CTRL-R CTRL-P: no such file inserts nothing'
+keys = ':s#one#X<C-r><C-r><C-p>Y#<CR>'
+cursor = [2, 10]

@@ -1,0 +1,206 @@
+# `zm` (`:help zm`): takes the count from `foldlevel`, down to 0, and sets
+# `foldenable`. Every fold is then as `foldlevel` says, also where it was 0
+# already.
+
+[defaults]
+buffer = """
+one
+  two words here
+three
+
+  five
+six
+seven seven
+eight
+nine
+ten
+"""
+
+[[product]]
+name = 'no fold: {keys}'
+keys = '{keys}'
+axes = [
+  [
+    { keys = 'zm' },
+    { keys = '3zm' },
+    { keys = 'Gzm' },
+    { keys = 'zm:2,3fold<CR>' },
+    { keys = 'zm:2,3fold<CR>zX' },
+    { keys = ':set fdl=5<CR>zm:2,3fold<CR>zX' },
+    { keys = ':set fdl=5<CR>3zm:2,3fold<CR>zX' },
+  ],
+]
+
+[[case]]
+name = 'in an empty buffer'
+keys = 'zm:fold<CR>:set fml=0<CR>'
+buffer = ""
+
+[[case]]
+name = 'a fold of one line in an empty buffer'
+keys = ':fold<CR>:set fml=0<CR>zm'
+buffer = ""
+
+# four folds: 2-8 holds 3-6, which holds 4-5; and 9-10
+[[product]]
+name = 'closed, nested: {keys} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}{then}'
+axes = [
+  [
+    { keys = 'zm' },
+    { keys = '2zm' },
+    { keys = '3zm' },
+    { keys = '9zm' },
+    { keys = 'zmzm' },
+    { keys = 'zmzmzm' },
+    { keys = '4Gzm' },
+    { keys = '4Gzozm' },
+    { keys = '4GzOzm' },
+    { keys = '4GzOzczm' },
+    { keys = '4GzCzm' },
+    { keys = '7Gzozm' },
+    { keys = 'zRzm' },
+    { keys = 'zR2zm' },
+    { keys = 'zR3zm' },
+    { keys = 'zR9zm' },
+    { keys = 'zRzmzm' },
+    { keys = 'zR4Gzczm' },
+    { keys = 'zR4GzCzm' },
+  ],
+  [
+    { then = '' },
+    { then = 'zr' },
+    { then = 'zm' },
+    { then = '4Gzo' },
+    { then = '4Gzc' },
+  ],
+]
+
+[[product]]
+name = 'open, nested: {keys} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>4GzO{keys}{then}'
+axes = [
+  [
+    { keys = 'zm' },
+    { keys = '2zm' },
+    { keys = '3zm' },
+    { keys = '9zm' },
+    { keys = 'zmzm' },
+    { keys = 'zmzmzm' },
+    { keys = '4Gzm' },
+    { keys = '4Gzozm' },
+    { keys = '4GzOzm' },
+    { keys = '4GzOzczm' },
+    { keys = '4GzCzm' },
+    { keys = '7Gzozm' },
+    { keys = 'zRzm' },
+    { keys = 'zR4Gzc2zm' },
+  ],
+  [
+    { then = '' },
+    { then = 'zr' },
+    { then = 'zm' },
+    { then = '4Gzo' },
+  ],
+]
+
+[[product]]
+name = 'foldlevel {level}: {keys} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>:set fdl={level}<CR>{keys}{then}'
+axes = [
+  [
+    { level = '1' },
+    { level = '2' },
+    { level = '9' },
+  ],
+  [
+    { keys = 'zm' },
+    { keys = '2zm' },
+    { keys = '3zm' },
+    { keys = '9zm' },
+    { keys = 'zmzm' },
+    { keys = 'zmzmzm' },
+    { keys = '4Gzm' },
+    { keys = '4Gzozm' },
+    { keys = '4GzOzm' },
+  ],
+  [
+    { then = '' },
+    { then = 'zr' },
+    { then = 'zm' },
+  ],
+]
+
+[[product]]
+name = 'nofoldenable: {keys} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>:set nofen<CR>{keys}{then}'
+axes = [
+  [
+    { keys = 'zm' },
+    { keys = '2zm' },
+    { keys = 'zRzm' },
+    { keys = '4Gzozm' },
+  ],
+  [
+    { then = '' },
+    { then = 'zN' },
+    { then = 'zi' },
+    { then = '4Gzc' },
+  ],
+]
+
+[[product]]
+name = 'foldminlines {fml}: {keys}'
+keys = ':set fml={fml}<CR>:4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+axes = [
+  [
+    { fml = '0' },
+    { fml = '2' },
+    { fml = '4' },
+    { fml = '7' },
+  ],
+  [
+    { keys = 'zm' },
+    { keys = '2zm' },
+    { keys = '3zm' },
+    { keys = '9zm' },
+  ],
+]
+
+[[product]]
+name = 'pinned foldlevel {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldlevel = 2 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zm' },
+    { keys = '2zm' },
+    { keys = '3zm' },
+    { keys = '9zm' },
+  ],
+]
+
+[[product]]
+name = 'pinned nofoldenable: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldenable = false }
+axes = [
+  [
+    { keys = 'zm' },
+    { keys = '2zm' },
+    { keys = 'zRzm' },
+  ],
+]
+
+[[product]]
+name = 'pinned foldminlines: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldminlines = 4 }
+axes = [
+  [
+    { keys = 'zm' },
+    { keys = '2zm' },
+    { keys = '3zm' },
+  ],
+]

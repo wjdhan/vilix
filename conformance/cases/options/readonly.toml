@@ -1,0 +1,21 @@
+# `readonly` under a non-default value (review finding P5): the option
+# guards writing the file, not changing the buffer.
+
+[defaults]
+buffer = """
+one two three
+four five
+"""
+options = { readonly = true }
+
+[[case]]
+name = 'readonly: the buffer can still be changed'
+keys = 'dw'
+
+[[case]]
+name = 'readonly: with a count'
+keys = '2ddp'
+
+[[case]]
+name = 'readonly: undo at the last line'
+keys = 'Gddu'

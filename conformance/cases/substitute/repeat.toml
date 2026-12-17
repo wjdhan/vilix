@@ -1,0 +1,145 @@
+# `:s`, `:&`, `:&&` and `:~` repeat the last substitute (`:help :&`), and the
+# short names of `:s` with flags (`:help :substitute-repeat`).
+
+[defaults]
+buffer = """
+one two one two
+two One two one
+three one one
+one
+two two
+"""
+cursor = [1, 0]
+
+[[product]]
+name = 'again: {keys}'
+keys = ':s/one/X/g<CR>{keys}'
+axes = [[
+  { keys = 'j:s<CR>' },
+  { keys = 'j:&<CR>' },
+  { keys = 'j:&&<CR>' },
+  { keys = 'j:~<CR>' },
+  { keys = 'j:s g<CR>' },
+  { keys = 'j:sg<CR>' },
+  { keys = 'j:&g<CR>' },
+  { keys = 'j:&&g<CR>' },
+  { keys = 'j:&&i<CR>' },
+  { keys = 'j:&i<CR>' },
+  { keys = 'j:si<CR>' },
+  { keys = 'j:sgi<CR>' },
+  { keys = 'j:sig<CR>' },
+  { keys = 'j:sI<CR>' },
+  { keys = 'j:sr<CR>' },
+  { keys = 'j:sgn<CR>' },
+  { keys = 'j:sge<CR>' },
+  { keys = 'j:s 2<CR>' },
+  { keys = 'j:s2<CR>' },
+  { keys = 'j:& 2<CR>' },
+  { keys = 'j:&& 2<CR>' },
+  { keys = 'j:&&2<CR>' },
+  { keys = 'j:sg 3<CR>' },
+  { keys = ':%&<CR>' },
+  { keys = ':%&&<CR>' },
+  { keys = ':2,3&&<CR>' },
+  { keys = ':%s<CR>' },
+  { keys = ':%~<CR>' },
+  { keys = ':%~&<CR>' },
+  { keys = 'j:s&<CR>' },
+  { keys = 'j:s &<CR>' },
+  { keys = 'j:s#<CR>' },
+  { keys = 'j:&x<CR>' },
+  { keys = 'j:& x<CR>' },
+  { keys = 'j:&&|3&&<CR>' },
+  { keys = 'j:& "x<CR>' },
+  { keys = 'G:&<CR>' },
+  { keys = 'G:&e<CR>' },
+  { keys = 'j:s/two/Y/&<CR>' },
+  { keys = 'j:s/two/Y/<CR>' },
+  { keys = 'j:s//Y/<CR>' },
+  { keys = 'j:s//Y/&<CR>' },
+  { keys = 'j:s/two/~~/&<CR>' },
+  { keys = 'j:s/two/Y/<CR>j:&&<CR>' },
+  { keys = 'j:&&<CR>j:&&<CR>' },
+  { keys = 'j:&<CR>j:&&<CR>' },
+  { keys = 'u:&&<CR>' },
+  { keys = 'j:&&<CR>u' },
+  { keys = 'j:&&<CR>n' },
+]]
+
+[[product]]
+name = 'after a search: {keys}'
+keys = ':s/one/X/g<CR>/two<CR>{keys}'
+axes = [[
+  { keys = ':s<CR>' },
+  { keys = ':&<CR>' },
+  { keys = ':&&<CR>' },
+  { keys = ':~<CR>' },
+  { keys = ':~&<CR>' },
+  { keys = ':~g<CR>' },
+  { keys = ':&r<CR>' },
+  { keys = ':&&r<CR>' },
+  { keys = ':sr<CR>' },
+  { keys = ':s r<CR>' },
+  { keys = ':s//Y/<CR>' },
+  { keys = ':s//Y/g<CR>' },
+  { keys = ':s//Y/r<CR>' },
+  { keys = ':s\/Y/<CR>' },
+  { keys = ':s\/Y/g<CR>' },
+  { keys = ':s\?Y?<CR>' },
+  { keys = ':s\&Y&<CR>' },
+  { keys = ':2s\&Y&g<CR>' },
+  { keys = ':2s\&Y<CR>' },
+  { keys = ':2s\&Y&|3s\/Z/<CR>' },
+  { keys = ':2&<CR>n' },
+  { keys = ':2&<CR>:~<CR>' },
+  { keys = ':~<CR>:2&<CR>' },
+  { keys = ':~<CR>j:&<CR>' },
+  { keys = ':2&<CR>:3s//Z/<CR>' },
+  { keys = ':%~<CR>' },
+  { keys = ':%~&<CR>' },
+  { keys = ':2&<CR>:\&d<CR>' },
+  { keys = ':\&d<CR>' },
+  { keys = ':\&;+1s/o/0/<CR>' },
+  { keys = ':\/s/t/T/<CR>' },
+  { keys = 'gg:~<CR>*:~<CR>' },
+]]
+
+[[product]]
+name = 'kept flags: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/ONE/X/i<CR>j:&&<CR>' },
+  { keys = ':s/ONE/X/i<CR>j:&<CR>' },
+  { keys = ':s/ONE/X/gi<CR>j:&&<CR>' },
+  { keys = ':s/one/X/n<CR>j:&&<CR>' },
+  { keys = ':s/one/X/gn<CR>j:&<CR>' },
+  { keys = ':s/zzz/X/e<CR>j:&&<CR>' },
+  { keys = ':s/one/X/gI<CR>j:&&<CR>' },
+  { keys = ':s/one/X/g<CR>j:&&g<CR>j:&&<CR>' },
+  { keys = ':s/one/X/g<CR>j:&<CR>j:&&<CR>' },
+  { keys = ':s/one/X/p<CR>j:&&<CR>' },
+  { keys = ':s/one/X/r<CR>/two<CR>:&&<CR>' },
+]]
+
+[[product]]
+name = 'nothing before: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s<CR>' },
+  { keys = ':&<CR>' },
+  { keys = ':&&<CR>' },
+  { keys = ':~<CR>' },
+  { keys = ':s//X/<CR>' },
+  { keys = ':s/one/~/<CR>' },
+  { keys = ':\&d<CR>' },
+  { keys = '/two<CR>:s<CR>' },
+  { keys = '/two<CR>:~<CR>' },
+  { keys = '/two<CR>:s//X/<CR>' },
+  { keys = '/two<CR>:s//X/g<CR>:%&&<CR>' },
+  { keys = ':s\/X/<CR>' },
+  { keys = ':s\&X&<CR>' },
+  { keys = '/two<CR>:s\/X/<CR>' },
+  { keys = '/two<CR>:s\&X&<CR>' },
+  { keys = '*:s//X/<CR>' },
+  { keys = '*:%s//X/g<CR>' },
+]]

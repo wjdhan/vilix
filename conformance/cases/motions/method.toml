@@ -1,0 +1,55 @@
+# The method Motions `[m ]m [M ]M`: the `{` and `}` one level inside a class.
+
+[defaults]
+buffer = """
+class A {
+  int f() {
+    a;
+  }
+  int g() {
+    if (x) { b; }
+  }
+  int h() {
+  }
+}
+after
+"""
+
+[[product]]
+name = '{n}{key} inside a method'
+keys = '{n}{key}'
+cursor = [3, 4]
+axes = [
+  [{ key = '[m' }, { key = ']m' }, { key = '[M' }, { key = ']M' }],
+  [{ n = '' }, { n = '2' }, { n = '3' }, { n = '9' }],
+]
+
+[[product]]
+name = '{key} before the class'
+keys = '{key}'
+axes = [[{ key = '[m' }, { key = ']m' }, { key = '[M' }, { key = ']M' }, { key = '2]m' }, { key = '2]M' }]]
+
+[[product]]
+name = '{key} inside a block of a method'
+keys = '{key}'
+cursor = [6, 13]
+axes = [[{ key = '[m' }, { key = ']m' }, { key = '[M' }, { key = ']M' }, { key = '2[m' }, { key = '2]M' }]]
+
+[[product]]
+name = '{key} between two methods'
+keys = '{key}'
+cursor = [4, 2]
+axes = [[{ key = '[m' }, { key = ']m' }, { key = '[M' }, { key = ']M' }]]
+
+[[product]]
+name = '{key} after the class'
+keys = '{key}'
+cursor = [11, 0]
+axes = [[{ key = '[m' }, { key = ']m' }, { key = '[M' }, { key = ']M' }, { key = '2[m' }, { key = '2[M' }]]
+
+# ----- after an Operator -----
+[[product]]
+name = 'd{key}'
+keys = 'd{key}'
+cursor = [3, 4]
+axes = [[{ key = '[m' }, { key = ']m' }, { key = '[M' }, { key = ']M' }, { key = '2]m' }]]

@@ -275,30 +275,6 @@ pub struct Picker<T: 'static + Send + Sync, D: 'static> {
 }
 
 impl<T: 'static + Send + Sync, D: 'static + Send + Sync> Picker<T, D> {
-    pub fn stream(
-        columns: impl IntoIterator<Item = Column<T, D>>,
-        editor_data: D,
-    ) -> (Nucleo<T>, Injector<T, D>) {
-        let columns: Arc<[_]> = columns.into_iter().collect();
-        let matcher_columns = columns.iter().filter(|col| col.filter).count() as u32;
-        assert!(matcher_columns > 0);
-        let matcher = Nucleo::new(
-            Config::DEFAULT,
-            Arc::new(helix_event::redraw_requester()),
-            None,
-            matcher_columns,
-        );
-        let streamer = Injector {
-            dst: matcher.injector(),
-            columns,
-            editor_data: Arc::new(editor_data),
-            version: 0,
-            picker_version: Arc::new(AtomicUsize::new(0)),
-            _redraw: helix_event::RequestRedrawOnDrop,
-        };
-        (matcher, streamer)
-    }
-
     pub fn new<C, O, F>(
         columns: C,
         primary_column: usize,
@@ -333,22 +309,6 @@ impl<T: 'static + Send + Sync, D: 'static + Send + Sync> Picker<T, D> {
             primary_column,
             Arc::new(editor_data),
             Arc::new(AtomicUsize::new(0)),
-            callback_fn,
-        )
-    }
-
-    pub fn with_stream(
-        matcher: Nucleo<T>,
-        primary_column: usize,
-        injector: Injector<T, D>,
-        callback_fn: impl Fn(&mut Context, &T, Action) + 'static,
-    ) -> Self {
-        Self::with(
-            matcher,
-            injector.columns,
-            primary_column,
-            injector.editor_data,
-            injector.picker_version,
             callback_fn,
         )
     }
@@ -603,7 +563,10 @@ impl<T: 'static + Send + Sync, D: 'static + Send + Sync> Picker<T, D> {
                     // retrieve the `Arc<Path>` key. The `path` in scope here is a `&Path` and
                     // we can cheaply clone the key for the preview highlight handler.
                     let (path, preview) = self.preview_cache.get_key_value(path).unwrap();
-                    if matches!(preview, CachedPreview::Document(doc) if doc.syntax().is_none()) {
+                    // A document with no language gets no highlighting: to ask
+                    // for it would draw the picker again, which asks again.
+                    if matches!(preview, CachedPreview::Document(doc) if doc.syntax().is_none() && doc.language.is_some())
+                    {
                         helix_event::send_blocking(&self.preview_highlight_handler, path.clone());
                     }
                     return Some((Preview::Cached(preview), range));

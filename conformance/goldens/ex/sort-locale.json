@@ -1,0 +1,22 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":":sort l<CR>","input":"525ce332a2da7cc7","text":"  fig\n10\n9\nApple\nZebra\n_under\napple\nbanana\npear\nábaco\néclair\n","cursor":[1,2],"registers":{":":{"text":"sort l","type":"charwise"}},"marks":{".":[1,0]}},
+    {"name":":sort! l<CR>","input":"367ed0caed3e7c74","text":"éclair\nábaco\npear\nbanana\napple\n_under\nZebra\nApple\n9\n10\n  fig\n","cursor":[1,0],"registers":{":":{"text":"sort! l","type":"charwise"}},"marks":{".":[1,0]}},
+    {"name":":sort li<CR>","input":"2d3c8433b1be9674","text":"  fig\n10\n9\nApple\nZebra\n_under\napple\nbanana\npear\nábaco\néclair\n","cursor":[1,2],"registers":{":":{"text":"sort li","type":"charwise"}},"marks":{".":[1,0]}},
+    {"name":":sort lu<CR>","input":"fa8b0c26b4ddde08","text":"  fig\n10\n9\nApple\nZebra\n_under\napple\nbanana\npear\nábaco\néclair\n","cursor":[1,2],"registers":{":":{"text":"sort lu","type":"charwise"}},"marks":{".":[1,0]}},
+    {"name":":sort ln<CR>","input":"6dee49fb44dac7fd","text":"pear\nApple\n  fig\napple\nábaco\nZebra\nbanana\néclair\n_under\n9\n10\n","cursor":[1,0],"registers":{":":{"text":"sort ln","type":"charwise"}},"marks":{".":[1,0]}},
+    {"name":":2,6sort l<CR>","input":"b35a3da1470d0b3b","text":"pear\n  fig\nApple\nZebra\napple\nábaco\nbanana\néclair\n_under\n10\n9\n","cursor":[2,2],"registers":{":":{"text":"2,6sort l","type":"charwise"}},"marks":{".":[2,0]}},
+    {"name":":sort l<CR>u","input":"ce52c10ab941e276","text":"pear\nApple\n  fig\napple\nábaco\nZebra\nbanana\néclair\n_under\n10\n9\n","cursor":[3,2],"registers":{":":{"text":"sort l","type":"charwise"}},"marks":{"'":[1,2],".":[1,0],"[":[1,0],"]":[11,0]}},
+    {"name":":sort l /a/<CR>","input":"537f1ed6ee3144fa","text":"Apple\n  fig\nZebra\n_under\n10\n9\nábaco\néclair\nbanana\napple\npear\n","cursor":[1,0],"registers":{":":{"text":"sort l /a/","type":"charwise"}},"marks":{".":[1,0]}},
+    {"name":":sort lr /a./<CR>","input":"df9e52798608142a","text":"Apple\n  fig\nZebra\n_under\n10\n9\nábaco\néclair\nbanana\napple\npear\n","cursor":[1,0],"registers":{":":{"text":"sort lr /a./","type":"charwise"}},"marks":{".":[1,0]}},
+    {"name":":sort liu<CR>","input":"017ed23422831255","text":"  fig\n10\n9\nApple\nZebra\n_under\napple\nbanana\npear\nábaco\néclair\n","cursor":[1,2],"registers":{":":{"text":"sort liu","type":"charwise"}},"marks":{".":[1,0]}},
+    {"name":":sort il<CR>","input":"566212f7befd0cf6","text":"  fig\n10\n9\nApple\nZebra\n_under\napple\nbanana\npear\nábaco\néclair\n","cursor":[1,2],"registers":{":":{"text":"sort il","type":"charwise"}},"marks":{".":[1,0]}},
+    {"name":":sort! li<CR>","input":"d6f747d5febecc21","text":"éclair\nábaco\npear\nbanana\napple\n_under\nZebra\nApple\n9\n10\n  fig\n","cursor":[1,0],"registers":{":":{"text":"sort! li","type":"charwise"}},"marks":{".":[1,0]}},
+    {"name":":sort li /p/<CR>","input":"85f74a92ee1d6a8c","text":"  fig\nábaco\nZebra\nbanana\néclair\n_under\n10\n9\npear\nApple\napple\n","cursor":[1,2],"registers":{":":{"text":"sort li /p/","type":"charwise"}},"marks":{".":[1,0]}},
+    {"name":":sort lir /[a-zA-Z]/<CR>","input":"98b3cab36f9fe36c","text":"10\n9\nApple\nZebra\napple\nábaco\nbanana\néclair\n  fig\npear\n_under\n","cursor":[1,0],"registers":{":":{"text":"sort lir /[a-zA-Z]/","type":"charwise"}},"marks":{".":[1,0]}},
+    {"name":"ggOAPPLE<Esc>:sort liu<CR>","input":"9aa92724f6f5320b","text":"  fig\n10\n9\nAPPLE\nApple\nZebra\n_under\napple\nbanana\npear\nábaco\néclair\n","cursor":[1,2],"registers":{".":{"text":"APPLE","type":"charwise"},":":{"text":"sort liu","type":"charwise"}},"marks":{"'":[4,2],".":[1,0],"[":[1,0],"]":[1,5],"^":[1,5]}},
+    {"name":"ggOAPPLE<Esc>:sort iu<CR>","input":"469c28fb9096ef3f","text":"  fig\n10\n9\n_under\nAPPLE\nbanana\npear\nZebra\nábaco\néclair\n","cursor":[1,2],"registers":{".":{"text":"APPLE","type":"charwise"},":":{"text":"sort iu","type":"charwise"}},"marks":{"'":[4,2],".":[1,0],"[":[1,0],"]":[1,5],"^":[1,5]}},
+    {"name":"ggOapple<Esc>:sort lu<CR>","input":"d6833efaa0dad59a","text":"  fig\n10\n9\nApple\nZebra\n_under\napple\nbanana\npear\nábaco\néclair\n","cursor":[1,2],"registers":{".":{"text":"apple","type":"charwise"},":":{"text":"sort lu","type":"charwise"}},"marks":{"'":[4,2],".":[1,0],"[":[1,0],"]":[1,5],"^":[1,5]}}
+  ]
+}

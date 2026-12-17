@@ -1,0 +1,174 @@
+# `[ CTRL-D` and `] CTRL-D` jump to the definition of the word under the
+# cursor: a line that the `define` option matches. `define` is empty in the
+# Oracle (`nvim --clean`) and is no option of vilix, so no line is a
+# definition and the keys find none, whatever the buffer holds.
+
+[defaults]
+buffer = """
+foo(bar)
+#define foo 3
+foo = 2
+x foo
+# define foo 4
+int foo;
+foo
+"""
+cursor = [4, 3]
+
+[[case]]
+name = '[ CTRL-D'
+keys = '[<C-d>'
+
+[[case]]
+name = '] CTRL-D'
+keys = ']<C-d>'
+
+[[case]]
+name = '2[ CTRL-D'
+keys = '2[<C-d>'
+
+[[case]]
+name = '2] CTRL-D'
+keys = '2]<C-d>'
+
+[[case]]
+name = '9[ CTRL-D'
+keys = '9[<C-d>'
+
+[[case]]
+name = '[ CTRL-D then x'
+keys = '[<C-d>x'
+
+[[case]]
+name = '] CTRL-D then x'
+keys = ']<C-d>x'
+
+[[case]]
+name = '2[ CTRL-D then x'
+keys = '2[<C-d>x'
+
+[[case]]
+name = '[ CTRL-D on the line of a define'
+keys = '[<C-d>x'
+cursor = [2, 9]
+
+[[case]]
+name = '] CTRL-D on the line of a define'
+keys = ']<C-d>x'
+cursor = [2, 9]
+
+[[case]]
+name = '[ CTRL-D on the name define'
+keys = '[<C-d>x'
+cursor = [2, 2]
+
+[[case]]
+name = '[ CTRL-D in the first line'
+keys = '[<C-d>x'
+cursor = [1, 0]
+
+[[case]]
+name = '] CTRL-D in the first line'
+keys = ']<C-d>x'
+cursor = [1, 0]
+
+[[case]]
+name = '[ CTRL-D in the last line'
+keys = '[<C-d>x'
+cursor = [7, 0]
+
+[[case]]
+name = '] CTRL-D in the last line'
+keys = ']<C-d>x'
+cursor = [7, 0]
+
+[[case]]
+name = '[ CTRL-D after the last word'
+keys = '[<C-d>x'
+cursor = [6, 7]
+
+[[case]]
+name = '] CTRL-D after the last word'
+keys = ']<C-d>x'
+cursor = [6, 7]
+
+[[case]]
+name = '[ CTRL-D on an empty line'
+keys = '[<C-d>x'
+buffer = """
+#define foo
+
+foo
+"""
+cursor = [2, 0]
+
+[[case]]
+name = '[ CTRL-D then j'
+keys = '[<C-d>jx'
+cursor = [4, 3]
+
+[[case]]
+name = 'd[ CTRL-D'
+keys = 'd[<C-d>'
+
+[[case]]
+name = 'd] CTRL-D then x'
+keys = 'd]<C-d>x'
+
+[[case]]
+name = 'd2] CTRL-D then w'
+keys = 'd2]<C-d>w'
+
+[[case]]
+name = 'c] CTRL-D'
+keys = 'c]<C-d>X<Esc>'
+
+[[case]]
+name = 'v[ CTRL-D'
+keys = 'v[<C-d>'
+
+[[case]]
+name = 'v] CTRL-D then d'
+keys = 'v]<C-d>d'
+
+[[case]]
+name = 'V2] CTRL-D then d'
+keys = 'V2]<C-d>d'
+
+[[case]]
+name = 'y] CTRL-D'
+keys = 'y]<C-d>'
+
+[[case]]
+name = '>] CTRL-D'
+keys = '>]<C-d>'
+
+[[case]]
+name = 'g~[ CTRL-D'
+keys = 'g~[<C-d>'
+
+[[case]]
+name = 'dv[ CTRL-D'
+keys = 'dv[<C-d>'
+
+[[case]]
+name = 'dV] CTRL-D'
+keys = 'dV]<C-d>'
+
+[[case]]
+name = 'c[ CTRL-D after the last word'
+keys = 'c[<C-d>X<Esc>'
+cursor = [6, 7]
+
+[[case]]
+name = 'dV[ CTRL-D after the last word'
+keys = 'dV[<C-d>'
+cursor = [6, 7]
+
+[[case]]
+name = 'd] CTRL-D then the dot command'
+keys = 'd]<C-d>w.'
+
+[[case]]
+name = 'CTRL-V ] CTRL-D then d'
+keys = '<C-v>]<C-d>d'

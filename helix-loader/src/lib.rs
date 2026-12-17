@@ -9,6 +9,18 @@ use std::path::{Path, PathBuf};
 
 pub const VERSION_AND_GIT_HASH: &str = env!("VERSION_AND_GIT_HASH");
 
+/// The program's name as users see it (version, help and health output).
+pub const APP_NAME: &str = "vilix";
+
+/// Name of the config, cache and data directories inside the platform's base directories.
+const APP_DIR: &str = "vilix";
+
+/// Name of the workspace-local config directory.
+const WORKSPACE_DIR: &str = ".vilix";
+
+/// Environment variable naming an extra runtime directory.
+const RUNTIME_ENV: &str = "VILIX_RUNTIME";
+
 static RUNTIME_DIRS: std::sync::LazyLock<Vec<PathBuf>> =
     std::sync::LazyLock::new(prioritize_runtime_dirs);
 
@@ -34,16 +46,28 @@ pub fn initialize_log_file(specified_file: Option<PathBuf>) {
 ///
 /// 1. sibling directory to `CARGO_MANIFEST_DIR` (if environment variable is set)
 /// 2. subdirectory of user config directory (always included)
-/// 3. `HELIX_RUNTIME` (if environment variable is set)
-/// 4. `HELIX_DEFAULT_RUNTIME` (if environment variable is set *at build time*)
-/// 5. subdirectory of path to helix executable (always included)
+/// 3. `VILIX_RUNTIME` (if environment variable is set)
+/// 4. `VILIX_DEFAULT_RUNTIME` (if environment variable is set *at build time*)
+/// 5. subdirectory of path to the vilix executable (always included)
 ///
 /// Postcondition: returns at least two paths (they might not exist).
 fn prioritize_runtime_dirs() -> Vec<PathBuf> {
+    runtime_dirs_from(
+        |name| std::env::var(name).ok(),
+        std::option_env!("VILIX_DEFAULT_RUNTIME"),
+    )
+}
+
+/// [`prioritize_runtime_dirs`] with the environment passed in: `env` looks up a variable at run
+/// time, `default_runtime` is the directory fixed at build time.
+fn runtime_dirs_from(
+    env: impl Fn(&str) -> Option<String>,
+    default_runtime: Option<&str>,
+) -> Vec<PathBuf> {
     const RT_DIR: &str = "runtime";
     // Adding higher priority first
     let mut rt_dirs = Vec::new();
-    if let Ok(dir) = std::env::var("CARGO_MANIFEST_DIR") {
+    if let Some(dir) = env("CARGO_MANIFEST_DIR") {
         // this is the directory of the crate being run by cargo, we need the workspace path so we take the parent
         let path = PathBuf::from(dir).parent().unwrap().join(RT_DIR);
         log::debug!("runtime dir: {}", path.to_string_lossy());
@@ -53,7 +77,7 @@ fn prioritize_runtime_dirs() -> Vec<PathBuf> {
     let conf_rt_dir = config_dir().join(RT_DIR);
     rt_dirs.push(conf_rt_dir);
 
-    if let Ok(dir) = std::env::var("HELIX_RUNTIME") {
+    if let Some(dir) = env(RUNTIME_ENV) {
         let dir = path::expand_tilde(Path::new(&dir));
         rt_dirs.push(path::normalize(dir));
     }
@@ -62,7 +86,7 @@ fn prioritize_runtime_dirs() -> Vec<PathBuf> {
     // in the lookup list. This allows downstream packagers to set a fallback
     // directory to a location that is conventional on their distro so that they
     // need not resort to a wrapper script or a global environment variable.
-    if let Some(dir) = std::option_env!("HELIX_DEFAULT_RUNTIME") {
+    if let Some(dir) = default_runtime {
         rt_dirs.push(dir.into());
     }
 
@@ -121,7 +145,7 @@ pub fn config_dir() -> PathBuf {
     // TODO: allow env var override
     let strategy = choose_base_strategy().expect("Unable to find the config directory!");
     let mut path = strategy.config_dir();
-    path.push("helix");
+    path.push(APP_DIR);
     path
 }
 
@@ -129,14 +153,14 @@ pub fn cache_dir() -> PathBuf {
     // TODO: allow env var override
     let strategy = choose_base_strategy().expect("Unable to find the cache directory!");
     let mut path = strategy.cache_dir();
-    path.push("helix");
+    path.push(APP_DIR);
     path
 }
 
 pub fn data_dir() -> PathBuf {
     let strategy = choose_base_strategy().expect("Unable to find the data directory!");
     let mut path = strategy.data_dir();
-    path.push("helix");
+    path.push(APP_DIR);
     path
 }
 
@@ -149,11 +173,14 @@ pub fn log_file() -> PathBuf {
 }
 
 pub fn workspace_config_file() -> PathBuf {
-    find_workspace().0.join(".helix").join("config.toml")
+    find_workspace().0.join(WORKSPACE_DIR).join("config.toml")
 }
 
 pub fn workspace_lang_config_file() -> PathBuf {
-    find_workspace().0.join(".helix").join("languages.toml")
+    find_workspace()
+        .0
+        .join(WORKSPACE_DIR)
+        .join("languages.toml")
 }
 
 pub fn lang_config_file() -> PathBuf {
@@ -161,7 +188,7 @@ pub fn lang_config_file() -> PathBuf {
 }
 
 pub fn default_log_file() -> PathBuf {
-    cache_dir().join("helix.log")
+    cache_dir().join("vilix.log")
 }
 
 /// Merge two TOML documents, merging values from `right` onto `left`
@@ -251,7 +278,7 @@ pub fn merge_toml_values(left: toml::Value, right: toml::Value, merge_depth: usi
 /// Used as a ceiling dir for LSP root resolution, the filepicker and potentially as a future filewatching root
 ///
 /// This function starts searching the FS upward from the CWD
-/// and returns the first directory that contains either `.git`, `.svn`, `.jj` or `.helix`.
+/// and returns the first directory that contains either `.git`, `.svn`, `.jj` or `.vilix`.
 /// If no workspace was found returns (CWD, true).
 /// Otherwise (workspace, false) is returned
 pub fn find_workspace() -> (PathBuf, bool) {
@@ -265,7 +292,7 @@ pub fn find_workspace_in(dir: impl AsRef<Path>) -> (PathBuf, bool) {
         if ancestor.join(".git").exists()
             || ancestor.join(".svn").exists()
             || ancestor.join(".jj").exists()
-            || ancestor.join(".helix").exists()
+            || ancestor.join(WORKSPACE_DIR).exists()
         {
             return (ancestor.to_owned(), false);
         }
@@ -283,6 +310,66 @@ fn ensure_parent_dir(path: &Path) {
         if !parent.exists() {
             std::fs::create_dir_all(parent).ok();
         }
+    }
+}
+
+#[cfg(test)]
+mod identity_tests {
+    use super::*;
+
+    #[test]
+    fn config_cache_and_data_directories_are_named_vilix() {
+        for dir in [config_dir(), cache_dir(), data_dir()] {
+            assert!(dir.ends_with("vilix"), "{dir:?} should end in `vilix`");
+        }
+    }
+
+    #[test]
+    fn default_files_live_in_the_vilix_directories() {
+        assert_eq!(default_config_file(), config_dir().join("config.toml"));
+        assert_eq!(lang_config_file(), config_dir().join("languages.toml"));
+        assert_eq!(default_log_file(), cache_dir().join("vilix.log"));
+    }
+
+    #[test]
+    fn runtime_directory_is_read_from_vilix_runtime_only() {
+        let dirs = runtime_dirs_from(
+            |name| match name {
+                "VILIX_RUNTIME" => Some("/opt/vilix-rt".to_string()),
+                "HELIX_RUNTIME" => Some("/opt/helix-rt".to_string()),
+                _ => None,
+            },
+            None,
+        );
+
+        assert!(dirs.contains(&PathBuf::from("/opt/vilix-rt")), "{dirs:?}");
+        assert!(!dirs.contains(&PathBuf::from("/opt/helix-rt")), "{dirs:?}");
+        assert_eq!(dirs[0], config_dir().join("runtime"));
+    }
+
+    #[test]
+    fn build_time_default_runtime_comes_after_the_environment_variable() {
+        let dirs = runtime_dirs_from(
+            |name| (name == "VILIX_RUNTIME").then(|| "/opt/vilix-rt".to_string()),
+            Some("/usr/lib/vilix/runtime"),
+        );
+
+        let position = |dir: &str| dirs.iter().position(|d| d == Path::new(dir));
+        let from_env = position("/opt/vilix-rt").expect("VILIX_RUNTIME is listed");
+        let built_in = position("/usr/lib/vilix/runtime").expect("the default is listed");
+        assert!(from_env < built_in, "{dirs:?}");
+    }
+
+    #[test]
+    fn workspace_is_marked_by_a_vilix_directory_not_a_helix_one() {
+        let root = tempfile::tempdir().unwrap();
+        let outer = root.path().join("outer");
+        let inner = outer.join("inner");
+        std::fs::create_dir_all(outer.join(".vilix")).unwrap();
+        std::fs::create_dir_all(inner.join(".helix")).unwrap();
+
+        // A `.helix` directory is not a marker: the search walks past it to `.vilix`.
+        assert_eq!(find_workspace_in(&inner), (outer, false));
     }
 }
 

@@ -1,0 +1,258 @@
+# `]p`, `[p`, `]P` and `[P`: a put that gives the lines the indent of the cursor line.
+
+[defaults]
+buffer = """
+one two three four five
+  indented line here
+(punct) foo.bar baz
+
+short
+last line of the buffer
+"""
+
+# ----- lines -----
+[[case]]
+name = ']p to a smaller indent'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyjj]p'
+
+[[case]]
+name = '[p to a smaller indent'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyjj[p'
+
+[[case]]
+name = ']P to a smaller indent'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyjj]P'
+
+[[case]]
+name = '[P to a smaller indent'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyjj[P'
+
+[[case]]
+name = ']p to a larger indent'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [4, 3]
+keys = 'yyj]p'
+
+[[case]]
+name = '[p to a larger indent'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [4, 3]
+keys = 'yyj[p'
+
+[[case]]
+name = ']p to the indent of a tab'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyj]p'
+
+[[case]]
+name = '[p to the indent of a tab'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyj[p'
+
+[[case]]
+name = ']p to no indent'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyk]p'
+
+[[case]]
+name = '[P to no indent'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyk[P'
+
+[[case]]
+name = ']p to the same indent'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyp]p'
+
+[[case]]
+name = ']p of two lines keeps their difference'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yjjj]p'
+
+[[case]]
+name = '[p of two lines keeps their difference'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yjjj[p'
+
+[[case]]
+name = ']p of lines that cannot lose as much indent'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [5, 3]
+keys = 'yj4k]p'
+
+[[case]]
+name = ']p of three lines'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'y2jjj]p'
+
+[[case]]
+name = '2]p'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyjj2]p'
+
+[[case]]
+name = '2[p'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyjj2[p'
+
+[[case]]
+name = '2]P'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyjj2]P'
+
+[[case]]
+name = '2]p of two lines'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yjjj2]p'
+
+[[case]]
+name = ']p on the last line'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yy4j]p'
+
+[[case]]
+name = '[p on the first line'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyk[p'
+
+[[case]]
+name = ']p on an empty line'
+buffer = "    deep\nb\n\nend\n"
+cursor = [1, 5]
+keys = 'yyjj]p'
+
+[[case]]
+name = ']p of an empty line'
+buffer = "    deep\n\nend\n"
+cursor = [2, 0]
+keys = 'yyk]p'
+
+[[case]]
+name = ']p of lines with an empty line'
+buffer = "  a\n\n    b\n      end\n"
+cursor = [1, 2]
+keys = 'y2j3j]p'
+
+[[case]]
+name = ']p with expandtab'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyj]p'
+options = { expandtab = true }
+
+[[case]]
+name = ']p with a tabstop of 4'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yy3j]p'
+options = { tabstop = 4 }
+
+[[case]]
+name = ']p with a tabstop of 4 to a tab'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyj]p'
+options = { tabstop = 4 }
+
+[[case]]
+name = ']p of a tab with expandtab'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [3, 1]
+keys = 'yyj]p'
+options = { expandtab = true }
+
+[[case]]
+name = ']p from a named register'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = '"ayyjj"a]p'
+
+# ----- characters -----
+[[case]]
+name = ']p of characters is p'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'ywjj]p'
+
+[[case]]
+name = '[p of characters is P'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'ywjj[p'
+
+[[case]]
+name = ']P of characters is P'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'ywjj]P'
+
+[[case]]
+name = '[P of characters is P'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'ywjj[P'
+
+[[case]]
+name = '3]p of characters'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'ywjj3]p'
+
+[[case]]
+name = ']p of characters on the last character'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'ywjj$]p'
+
+# ----- repeating and undoing -----
+[[case]]
+name = ']p then the dot command'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyjj]pj.'
+
+[[case]]
+name = '[p then the dot command'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyjj[p.'
+
+[[case]]
+name = 'u after ]p'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyjj]pu'
+
+[[case]]
+name = 'CTRL-R after ]p'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = 'yyjj]pu<C-r>'
+
+[[case]]
+name = ']p from an empty register'
+buffer = "a\n    deep line\n\tb\n  two\n      six more\nend\n"
+cursor = [2, 6]
+keys = '"z]p'

@@ -1,0 +1,146 @@
+# Going on with the words that follow a match: `CTRL-X CTRL-N` and
+# `CTRL-X CTRL-P` after a completion.
+
+[defaults]
+buffer = """
+M&eacute;xico one,  two
+  three (four)
+x
+five one, six
+one
+
+seven onetwo oneish
+"""
+cursor = [3, 0]
+
+[[case]]
+name = 'a word of one character 2'
+keys = 'SM<C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'a word of one character 3'
+keys = 'SM<C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'a word of one character 4'
+keys = 'SM<C-x><C-n><C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'a word of one character 5'
+keys = 'SM<C-x><C-n><C-x><C-n><C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'a word of one character 6: the word of the next line'
+keys = 'SM<C-x><C-n><C-x><C-n><C-x><C-n><C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'backward 2'
+keys = 'SM<C-x><C-p><C-x><C-p>'
+
+[[case]]
+name = 'backward 4'
+keys = 'SM<C-x><C-p><C-x><C-p><C-x><C-p><C-x><C-p>'
+
+[[case]]
+name = 'the first word of the next line'
+keys = 'Stw<C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'on from the word of the next line'
+keys = 'Stw<C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'on from the word of the next line to the end of its line'
+keys = 'Stw<C-x><C-n><C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'on from the word of the next line and around'
+keys = 'Stw<C-x><C-n><C-x><C-n><C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'two places it goes on in'
+keys = 'Sone<C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'two places it goes on in, the second'
+keys = 'Sone<C-x><C-n><C-x><C-n><C-n>'
+
+[[case]]
+name = 'two places it goes on in, back at the match'
+keys = 'Sone<C-x><C-n><C-x><C-n><C-n><C-n>'
+
+[[case]]
+name = 'two places it goes on in, backward'
+keys = 'Sone<C-x><C-p><C-x><C-p>'
+
+[[case]]
+name = 'two places it goes on in, backward and on'
+keys = 'Sone<C-x><C-p><C-x><C-p><C-p>'
+
+[[case]]
+name = 'two places, then on'
+keys = 'Sone<C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'no place it goes on in'
+keys = 'Son<C-x><C-n><C-n><C-n><C-x><C-n>'
+
+[[case]]
+name = 'no place it goes on in, then again'
+keys = 'Son<C-x><C-n><C-n><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'no place it goes on in, then text'
+keys = 'Son<C-x><C-n><C-n><C-n><C-x><C-n>!'
+
+[[case]]
+name = 'what follows is no keyword'
+keys = 'Sfo<C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'at the end of a line and of the word of another'
+keys = 'Sthree<C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'the word of the line of the cursor'
+keys = 'Sthree<C-x><C-n><C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'a word of the next line that begins no line'
+keys = 'Ssix<C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'a word of the next line that begins no line, on'
+keys = 'Ssix<C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'after the last match typed text'
+keys = 'Son<C-x><C-n><C-p><C-x><C-n>'
+
+[[case]]
+name = 'going on and given up'
+keys = 'Sone<C-x><C-n><C-x><C-n><C-e>!'
+
+[[case]]
+name = 'going on and left'
+keys = 'Stw<C-x><C-n><C-x><C-n><C-x><C-n><Esc>'
+
+[[case]]
+name = 'the next line begins with no keyword'
+keys = 'ggO(a) b<Esc>GAx<Esc>3GSoneish<C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'the next line begins with no keyword, on'
+keys = 'ggO(a) b<Esc>GAx<Esc>3GSoneishx<C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'the next line is empty'
+keys = 'Sone<C-x><C-p><C-x><C-p><C-p>'
+
+[[case]]
+name = 'going on in Replace mode'
+keys = 'kRone<C-x><C-n><C-x><C-n><Esc>'
+
+[[case]]
+name = 'going on and repeated'
+keys = 'Stw<C-x><C-n><C-x><C-n><C-x><C-n><Esc>j.'

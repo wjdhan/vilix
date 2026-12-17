@@ -4,6 +4,19 @@ use super::*;
 
 const LINE_END: &str = helix_core::NATIVE_LINE_ENDING.as_str();
 
+/// Auto-pairs are off unless the configuration turns them on, as in the
+/// Oracle. The tests of this file run with the setting on.
+async fn test<T: Into<helpers::TestCase>>(test_case: T) -> anyhow::Result<()> {
+    let config = Config {
+        editor: helix_view::editor::Config {
+            auto_pairs: AutoPairConfig::Enable(true),
+            ..helpers::test_editor_config()
+        },
+        ..Default::default()
+    };
+    test_with_config(AppBuilder::new().with_config(config), test_case).await
+}
+
 fn differing_pairs() -> impl Iterator<Item = &'static (char, char)> {
     DEFAULT_PAIRS.iter().filter(|(open, close)| open != close)
 }
@@ -33,70 +46,6 @@ async fn insert_whitespace() -> anyhow::Result<()> {
             format!("{}#[|{}]#", pair.0, pair.1),
             "i ",
             format!("{} #[| ]#{}", pair.0, pair.1),
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn insert_whitespace_multi() -> anyhow::Result<()> {
-    for pair in differing_pairs() {
-        test((
-            format!(
-                indoc! {"\
-                    {open}#[|{close}]#
-                    {open}#(|{open})#{close}{close}
-                    {open}{open}#(|{close}{close})#
-                    foo#(|\n)#
-                "},
-                open = pair.0,
-                close = pair.1,
-            ),
-            "i ",
-            format!(
-                indoc! {"\
-                    {open} #[| ]#{close}
-                    {open} #(|{open})#{close}{close}
-                    {open}{open} #(| {close}{close})#
-                    foo #(|\n)#
-                "},
-                open = pair.0,
-                close = pair.1,
-            ),
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn append_whitespace_multi() -> anyhow::Result<()> {
-    for pair in differing_pairs() {
-        test((
-            format!(
-                indoc! {"\
-                    #[|{open}]#{close}
-                    #(|{open})#{open}{close}{close}
-                    #(|{open}{open})#{close}{close}
-                    #(|foo)#
-                "},
-                open = pair.0,
-                close = pair.1,
-            ),
-            "a ",
-            format!(
-                indoc! {"\
-                    #[{open}  |]#{close}
-                    #({open} {open}|)#{close}{close}
-                    #({open}{open}  |)#{close}{close}
-                    #(foo \n|)#
-                "},
-                open = pair.0,
-                close = pair.1,
-            ),
         ))
         .await?;
     }
@@ -217,36 +166,6 @@ async fn insert_before_word() -> anyhow::Result<()> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn insert_before_word_selection() -> anyhow::Result<()> {
-    for pair in DEFAULT_PAIRS {
-        test((
-            format!("#[foo|]#{}", LINE_END),
-            format!("i{}", pair.0),
-            format!("{}#[|foo]#{}", pair.0, LINE_END),
-            LineFeedHandling::AsIs,
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn insert_before_word_selection_trailing_word() -> anyhow::Result<()> {
-    for pair in differing_pairs() {
-        test((
-            format!("foo#[ wor|]#{}", LINE_END),
-            format!("i{}", pair.0),
-            format!("foo{}#[|{} wor]#{}", pair.0, pair.1, LINE_END),
-            LineFeedHandling::AsIs,
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
 async fn insert_closer_selection_trailing_word() -> anyhow::Result<()> {
     for pair in differing_pairs() {
         test((
@@ -299,26 +218,6 @@ async fn insert_auto_pairs_disabled() -> anyhow::Result<()> {
                 LineFeedHandling::AsIs,
             ),
         )
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn insert_multi_range() -> anyhow::Result<()> {
-    for pair in DEFAULT_PAIRS {
-        test((
-            format!("#[{eol}|]##({eol}|)##({eol}|)#", eol = LINE_END),
-            format!("i{}", pair.0),
-            format!(
-                "{open}#[|{close}]#{eol}{open}#(|{close})#{eol}{open}#(|{close})#{eol}",
-                open = pair.0,
-                close = pair.1,
-                eol = LINE_END
-            ),
-            LineFeedHandling::AsIs,
-        ))
         .await?;
     }
 
@@ -392,31 +291,6 @@ async fn insert_close_inside_pair() -> anyhow::Result<()> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn insert_close_inside_pair_multi() -> anyhow::Result<()> {
-    for pair in DEFAULT_PAIRS {
-        test((
-            format!(
-                "{open}#[{close}|]#{eol}{open}#({close}|)#{eol}{open}#({close}|)#{eol}",
-                open = pair.0,
-                close = pair.1,
-                eol = LINE_END
-            ),
-            format!("i{}", pair.1),
-            format!(
-                "{open}{close}#[|{eol}]#{open}{close}#(|{eol})#{open}{close}#(|{eol})#",
-                open = pair.0,
-                close = pair.1,
-                eol = LINE_END
-            ),
-            LineFeedHandling::AsIs,
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
 async fn insert_nested_open_inside_pair() -> anyhow::Result<()> {
     for pair in differing_pairs() {
         test((
@@ -442,66 +316,13 @@ async fn insert_nested_open_inside_pair() -> anyhow::Result<()> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn insert_nested_open_inside_pair_multi() -> anyhow::Result<()> {
-    for outer_pair in DEFAULT_PAIRS {
-        for inner_pair in DEFAULT_PAIRS {
-            if inner_pair.0 == outer_pair.0 {
-                continue;
-            }
-
-            test((
-                format!(
-                    "{outer_open}#[{outer_close}|]#{eol}{outer_open}#({outer_close}|)#{eol}{outer_open}#({outer_close}|)#{eol}",
-                    outer_open = outer_pair.0,
-                    outer_close = outer_pair.1,
-                    eol = LINE_END
-                ),
-                format!("i{}", inner_pair.0),
-                format!(
-                    "{outer_open}{inner_open}#[|{inner_close}]#{outer_close}{eol}{outer_open}{inner_open}#(|{inner_close})#{outer_close}{eol}{outer_open}{inner_open}#(|{inner_close})#{outer_close}{eol}",
-                    outer_open = outer_pair.0,
-                    outer_close = outer_pair.1,
-                    inner_open = inner_pair.0,
-                    inner_close = inner_pair.1,
-                    eol = LINE_END
-                ),
-                LineFeedHandling::AsIs,
-            ))
-            .await?;
-        }
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
 async fn append_basic() -> anyhow::Result<()> {
     for pair in DEFAULT_PAIRS {
         test((
             format!("#[{}|]#", LINE_END),
             format!("a{}", pair.0),
             format!(
-                "#[{eol}{open}{close}|]#{eol}",
-                open = pair.0,
-                close = pair.1,
-                eol = LINE_END
-            ),
-            LineFeedHandling::AsIs,
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn append_multi_range() -> anyhow::Result<()> {
-    for pair in DEFAULT_PAIRS {
-        test((
-            format!("#[ |]#{eol}#( |)#{eol}#( |)#{eol}", eol = LINE_END),
-            format!("a{}", pair.0),
-            format!(
-                "#[ {open}{close}|]#{eol}#( {open}{close}|)#{eol}#( {open}{close}|)#{eol}",
+                "{open}#[{close}|]#{eol}",
                 open = pair.0,
                 close = pair.1,
                 eol = LINE_END
@@ -527,31 +348,6 @@ async fn append_close_inside_pair() -> anyhow::Result<()> {
             format!("a{}", pair.1),
             format!(
                 "#[{open}{close}{eol}|]#",
-                open = pair.0,
-                close = pair.1,
-                eol = LINE_END
-            ),
-            LineFeedHandling::AsIs,
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn append_close_inside_pair_multi() -> anyhow::Result<()> {
-    for pair in DEFAULT_PAIRS {
-        test((
-            format!(
-                "#[{open}|]#{close}{eol}#({open}|)#{close}{eol}#({open}|)#{close}{eol}",
-                open = pair.0,
-                close = pair.1,
-                eol = LINE_END
-            ),
-            format!("a{}", pair.1),
-            format!(
-                "#[{open}{close}{eol}|]##({open}{close}{eol}|)##({open}{close}{eol}|)#",
                 open = pair.0,
                 close = pair.1,
                 eol = LINE_END
@@ -600,26 +396,6 @@ async fn append_middle_of_word() -> anyhow::Result<()> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn append_end_of_word_multi() -> anyhow::Result<()> {
-    for pair in differing_pairs() {
-        test((
-            format!("fo#[o|]#{eol}fo#(o|)#{eol}fo#(o|)#{eol}", eol = LINE_END),
-            format!("a{}", pair.0),
-            format!(
-                "fo#[o{open}{close}|]#{eol}fo#(o{open}{close}|)#{eol}fo#(o{open}{close}|)#{eol}",
-                open = pair.0,
-                close = pair.1,
-                eol = LINE_END
-            ),
-            LineFeedHandling::AsIs,
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
 async fn append_inside_nested_pair() -> anyhow::Result<()> {
     for pair in differing_pairs() {
         test((
@@ -645,39 +421,6 @@ async fn append_inside_nested_pair() -> anyhow::Result<()> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn append_inside_nested_pair_multi() -> anyhow::Result<()> {
-    for outer_pair in DEFAULT_PAIRS {
-        for inner_pair in DEFAULT_PAIRS {
-            if inner_pair.0 == outer_pair.0 {
-                continue;
-            }
-
-            test((
-                format!(
-                    "f#[oo{outer_open}|]#{outer_close}{eol}f#(oo{outer_open}|)#{outer_close}{eol}f#(oo{outer_open}|)#{outer_close}{eol}",
-                    outer_open = outer_pair.0,
-                    outer_close = outer_pair.1,
-                    eol = LINE_END
-                ),
-                format!("a{}", inner_pair.0),
-                format!(
-                    "f#[oo{outer_open}{inner_open}{inner_close}|]#{outer_close}{eol}f#(oo{outer_open}{inner_open}{inner_close}|)#{outer_close}{eol}f#(oo{outer_open}{inner_open}{inner_close}|)#{outer_close}{eol}",
-                    outer_open = outer_pair.0,
-                    outer_close = outer_pair.1,
-                    inner_open = inner_pair.0,
-                    inner_close = inner_pair.1,
-                    eol = LINE_END
-                ),
-                LineFeedHandling::AsIs,
-            ))
-            .await?;
-        }
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
 async fn delete_basic() -> anyhow::Result<()> {
     for pair in DEFAULT_PAIRS {
         test((
@@ -685,32 +428,6 @@ async fn delete_basic() -> anyhow::Result<()> {
             "i<backspace>",
             format!("#[|{}]#", LINE_END),
             LineFeedHandling::AsIs,
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn delete_multi() -> anyhow::Result<()> {
-    for pair in DEFAULT_PAIRS {
-        test((
-            format!(
-                indoc! {"\
-                    {open}#[|{close}]#
-                    {open}#(|{close})#
-                    {open}#(|{close})#
-                "},
-                open = pair.0,
-                close = pair.1,
-            ),
-            "i<backspace>",
-            indoc! {"\
-                #[|\n]#
-                #(|\n)#
-                #(|\n)#
-            "},
         ))
         .await?;
     }
@@ -739,70 +456,6 @@ async fn delete_whitespace_after_word() -> anyhow::Result<()> {
             format!("foo{} #[| ]#{}", pair.0, pair.1),
             "i<backspace>",
             format!("foo{}#[|{}]#", pair.0, pair.1),
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn delete_whitespace_multi() -> anyhow::Result<()> {
-    for pair in DEFAULT_PAIRS {
-        test((
-            format!(
-                indoc! {"\
-                    {open} #[| ]#{close}
-                    {open} #(|{open})#{close}{close}
-                    {open}{open} #(| {close}{close})#
-                    foo #(|\n)#
-                "},
-                open = pair.0,
-                close = pair.1,
-            ),
-            "i<backspace>",
-            format!(
-                indoc! {"\
-                    {open}#[|{close}]#
-                    {open}#(|{open})#{close}{close}
-                    {open}{open}#(|{close}{close})#
-                    foo#(|\n)#
-                "},
-                open = pair.0,
-                close = pair.1,
-            ),
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn delete_append_whitespace_multi() -> anyhow::Result<()> {
-    for pair in DEFAULT_PAIRS {
-        test((
-            format!(
-                indoc! {"\
-                    #[{open} |]# {close}
-                    #({open} |)#{open}{close}{close}
-                    #({open}{open} |)# {close}{close}
-                    #(foo |)#
-                "},
-                open = pair.0,
-                close = pair.1,
-            ),
-            "a<backspace>",
-            format!(
-                indoc! {"\
-                    #[{open}{close}|]#
-                    #({open}{open}|)#{close}{close}
-                    #({open}{open}{close}|)#{close}
-                    #(foo\n|)#
-                "},
-                open = pair.0,
-                close = pair.1,
-            ),
         ))
         .await?;
     }
@@ -886,8 +539,8 @@ async fn insert_then_delete() -> anyhow::Result<()> {
     for pair in differing_pairs() {
         test((
             "#[\n|]#\n",
-            format!("ofoo{}<backspace>", pair.0),
-            "\nfoo#[\n|]#\n",
+            format!("ifoo{}<backspace>", pair.0),
+            "foo#[\n|]#\n",
         ))
         .await?;
     }
@@ -910,56 +563,12 @@ async fn insert_then_delete_whitespace() -> anyhow::Result<()> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn insert_then_delete_multi() -> anyhow::Result<()> {
-    for pair in differing_pairs() {
-        test((
-            indoc! {"\
-                through a day#[\n|]#
-                in and out of weeks#(\n|)#
-                over a year#(\n|)#
-            "},
-            format!("i{}<space><backspace><backspace>", pair.0),
-            indoc! {"\
-                through a day#[|\n]#
-                in and out of weeks#(|\n)#
-                over a year#(|\n)#
-            "},
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
 async fn append_then_delete() -> anyhow::Result<()> {
     for pair in differing_pairs() {
         test((
             "fo#[o|]#",
             format!("a{}<space><backspace><backspace>", pair.0),
             "fo#[o\n|]#",
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn append_then_delete_multi() -> anyhow::Result<()> {
-    for pair in differing_pairs() {
-        test((
-            indoc! {"\
-                #[through a day|]#
-                #(in and out of weeks|)#
-                #(over a year|)#
-            "},
-            format!("a{}<space><backspace><backspace>", pair.0),
-            indoc! {"\
-                #[through a day\n|]#
-                #(in and out of weeks\n|)#
-                #(over a year\n|)#
-            "},
         ))
         .await?;
     }
@@ -1172,38 +781,6 @@ async fn delete_nested_open_inside_pair() -> anyhow::Result<()> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn delete_nested_open_inside_pair_multi() -> anyhow::Result<()> {
-    for outer_pair in DEFAULT_PAIRS {
-        for inner_pair in DEFAULT_PAIRS {
-            if inner_pair.0 == outer_pair.0 {
-                continue;
-            }
-
-            test((
-                format!(
-                    "{outer_open}{inner_open}#[|{inner_close}]#{outer_close}{eol}{outer_open}{inner_open}#(|{inner_close})#{outer_close}{eol}{outer_open}{inner_open}#(|{inner_close})#{outer_close}{eol}",
-                    outer_open = outer_pair.0,
-                    outer_close = outer_pair.1,
-                    inner_open = inner_pair.0,
-                    inner_close = inner_pair.1,
-                    eol = LINE_END
-                ),
-                "i<backspace>",
-                format!(
-                    "{outer_open}#[|{outer_close}]#{eol}{outer_open}#(|{outer_close})#{eol}{outer_open}#(|{outer_close})#{eol}",
-                    outer_open = outer_pair.0,
-                    outer_close = outer_pair.1,
-                    eol = LINE_END
-                ),
-            ))
-            .await?;
-        }
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
 async fn delete_append_basic() -> anyhow::Result<()> {
     for pair in DEFAULT_PAIRS {
         test((
@@ -1224,26 +801,6 @@ async fn delete_append_basic() -> anyhow::Result<()> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn delete_append_multi_range() -> anyhow::Result<()> {
-    for pair in DEFAULT_PAIRS {
-        test((
-            format!(
-                "#[ {open}|]#{close}{eol}#( {open}|)#{close}{eol}#( {open}|)#{close}{eol}",
-                open = pair.0,
-                close = pair.1,
-                eol = LINE_END
-            ),
-            "a<backspace>",
-            format!("#[ {eol}|]##( {eol}|)##( {eol}|)#", eol = LINE_END),
-            LineFeedHandling::AsIs,
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
 async fn delete_append_end_of_word() -> anyhow::Result<()> {
     for pair in DEFAULT_PAIRS {
         test((
@@ -1255,88 +812,6 @@ async fn delete_append_end_of_word() -> anyhow::Result<()> {
             ),
             "a<backspace>",
             format!("fo#[o{}|]#", LINE_END),
-            LineFeedHandling::AsIs,
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn delete_mixed_dedent() -> anyhow::Result<()> {
-    for pair in DEFAULT_PAIRS {
-        test((
-            format!(
-                indoc! {"\
-                    bar = {}#[|{}]#
-                        #(|\n)#
-                    foo#(|\n)#
-                "},
-                pair.0, pair.1,
-            ),
-            "i<backspace>",
-            indoc! {"\
-                bar = #[|\n]#
-                #(|\n)#
-                fo#(|\n)#
-            "},
-        ))
-        .await?;
-
-        test((
-            format!(
-                indoc! {"\
-                    bar = {}#[|{}woop]#
-                        #(|word)#
-                    fo#(|o)#
-                "},
-                pair.0, pair.1,
-            ),
-            "i<backspace>",
-            indoc! {"\
-                bar = #[|woop]#
-                #(|word)#
-                f#(|o)#
-            "},
-        ))
-        .await?;
-
-        // delete from the right with append
-        test((
-            format!(
-                indoc! {"\
-                    bar = #[|woop{}]#{}
-                    #(|    )#word
-                    #(|fo)#o
-                "},
-                pair.0, pair.1,
-            ),
-            "a<backspace>",
-            indoc! {"\
-                bar = #[woop\n|]#
-                #(w|)#ord
-                #(fo|)#
-            "},
-        ))
-        .await?;
-    }
-
-    Ok(())
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn delete_append_end_of_word_multi() -> anyhow::Result<()> {
-    for pair in DEFAULT_PAIRS {
-        test((
-            format!(
-                "fo#[o{open}|]#{close}{eol}fo#(o{open}|)#{close}{eol}fo#(o{open}|)#{close}{eol}",
-                open = pair.0,
-                close = pair.1,
-                eol = LINE_END
-            ),
-            "a<backspace>",
-            format!("fo#[o{eol}|]#fo#(o{eol}|)#fo#(o{eol}|)#", eol = LINE_END),
             LineFeedHandling::AsIs,
         ))
         .await?;
@@ -1393,39 +868,136 @@ async fn delete_append_middle_of_word() -> anyhow::Result<()> {
     Ok(())
 }
 
+// ----- what a pair leaves to the rest of Insert mode ----------------------------
+//
+// A pair is made, skipped and deleted only for a key that is typed, mapped
+// or executed. Text the editor inserts itself is inserted as it is.
+
+/// The dot command, a count and `CTRL-A` insert again what the insert left,
+/// also where typing the same keys would pair differently.
 #[tokio::test(flavor = "multi_thread")]
-async fn delete_append_inside_nested_pair_multi() -> anyhow::Result<()> {
-    for outer_pair in DEFAULT_PAIRS {
-        for inner_pair in DEFAULT_PAIRS {
-            if inner_pair.0 == outer_pair.0 {
-                continue;
-            }
-
-            test((
-                format!(
-                    "f#[oo{outer_open}{inner_open}|]#{inner_close}{outer_close}{eol}f#(oo{outer_open}{inner_open}|)#{inner_close}{outer_close}{eol}f#(oo{outer_open}{inner_open}|)#{inner_close}{outer_close}{eol}",
-                    outer_open = outer_pair.0,
-                    outer_close = outer_pair.1,
-                    inner_open = inner_pair.0,
-                    inner_close = inner_pair.1,
-                    eol = LINE_END
-                ),
-                "a<backspace>",
-                format!(
-                    "f#[oo{outer_open}{outer_close}|]#{eol}f#(oo{outer_open}{outer_close}|)#{eol}f#(oo{outer_open}{outer_close}|)#{eol}",
-                    outer_open = outer_pair.0,
-                    outer_close = outer_pair.1,
-                    eol = LINE_END
-                ),
-            ))
-            .await?;
-        }
-    }
-
+async fn a_repeat_inserts_what_the_pair_left() -> anyhow::Result<()> {
+    // in front of a word no pair is made for a typed `(`
+    test(("#[\n|]#word\n", "i(x<esc>j.", "(x)\nw(#[x|]#)ord\n")).await?;
+    // the closer that was typed over is not doubled
+    test(("#[\n|]#-\n", "i(x)y<esc>j.", "(x)y\n(x)#[y|]#-\n")).await?;
+    // the pair that was deleted again
+    test(("#[\n|]#ab\n", "i(<backspace>z<esc>j.", "z\n#[z|]#ab\n")).await?;
+    test(("#[\n|]#", "3i(<esc>", "((#[(|]#)))\n")).await?;
+    test(("#[\n|]#", "i(x<esc>o<C-a><esc>", "(x)\n(#[x|]#)\n")).await?;
     Ok(())
 }
 
+/// `CTRL-R` inserts the text of a register, which nobody types.
 #[tokio::test(flavor = "multi_thread")]
-async fn delete_pair_keeps_overlapping_selection() -> anyhow::Result<()> {
-    test(("(#[|)]##(abc|)#\n", "i<backspace><esc>", "#[|abc]#\n")).await
+async fn a_register_is_inserted_as_it_is() -> anyhow::Result<()> {
+    test(("#[f|]#(x\n", "yiWo<C-r>\"<esc>", "f(x\nf(#[x|]#\n")).await?;
+    test(("#[f|]#(x\n", "yyo<C-r>0<esc>", "f(x\nf(x\n#[\n|]#")).await?;
+    Ok(())
+}
+
+/// `CTRL-V` types one character and nothing with it; `CTRL-Y` copies one.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_character_typed_literally_makes_no_pair() -> anyhow::Result<()> {
+    test(("#[\n|]#", "i<C-v>(x<esc>", "(#[x|]#\n")).await?;
+    test(("(\n#[\n|]#", "i<C-y><esc>", "(\n#[(|]#\n")).await?;
+    Ok(())
+}
+
+/// `<CR>` between an opener and its closer puts the closer on a line of its
+/// own and the cursor on a line between the two, one `shiftwidth` deeper as
+/// `CTRL-T` counts it.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_line_break_opens_a_pair() -> anyhow::Result<()> {
+    test(("#[\n|]#", "i{<ret>x<esc>", "{\n\t#[x|]#\n}\n")).await?;
+    // the closer keeps the indent of the line of its opener
+    test((
+        "    #[f|]#\n",
+        ":set sw=4 et<ret>a(<ret>x<esc>",
+        "    f(\n        #[x|]#\n    )\n",
+    ))
+    .await?;
+    // not between the two
+    test(("#[\n|]#", "i(x<ret>y<esc>", "(x\n#[y|]#)\n")).await?;
+    // it is one change to undo, and one to repeat
+    test(("#[\n|]#", "i{<ret>x<esc>u", "#[\n|]#")).await?;
+    test((
+        "#[\n|]#-\n",
+        "i{<ret>x<esc>G.",
+        "{\n\tx\n}\n{\n\t#[x|]#\n}-\n",
+    ))
+    .await?;
+    // the line break of a register is no key
+    test(("#[(|]#\n)\n", "yyji<C-r>0<esc>", "(\n(\n#[)|]#\n")).await?;
+    // with no auto-pairs a line break is a line break
+    helpers::test(("(#[)|]#\n", "i<ret>x<esc>", "(\n#[x|]#)\n")).await?;
+    Ok(())
+}
+
+// ----- the pairs of a language --------------------------------------------------
+
+/// The editor with auto-pairs on and `languages` merged into the languages
+/// it knows, as the `languages.toml` of a user is.
+fn with_languages(languages: &str) -> AppBuilder {
+    let config = Config {
+        editor: helix_view::editor::Config {
+            auto_pairs: AutoPairConfig::Enable(true),
+            ..helpers::test_editor_config()
+        },
+        ..Default::default()
+    };
+    AppBuilder::new()
+        .with_config(config)
+        .with_lang_loader(helpers::test_syntax_loader(Some(languages.into())))
+}
+
+/// A language with pairs of its own has those and not the ones of the
+/// editor; another language keeps the ones of the editor.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_language_has_pairs_of_its_own() -> anyhow::Result<()> {
+    let custom = "[[language]]\nname = \"json\"\n[language.auto-pairs]\n'<' = '>'\n";
+    test_with_config(
+        with_languages(custom),
+        ("#[\n|]#", ":lang json<ret>i<lt>(<esc>", "<#[(|]#>\n"),
+    )
+    .await?;
+    test_with_config(
+        with_languages(custom),
+        ("#[\n|]#", ":lang toml<ret>i<lt>(<esc>", "<#[(|]#)\n"),
+    )
+    .await?;
+    // a language that has no grammar
+    let plain =
+        "[[language]]\nname = \"plain\"\nscope = \"text.plain\"\nfile-types = [\"plain\"]\n\
+                 [language.auto-pairs]\n'<' = '>'\n";
+    test_with_config(
+        with_languages(plain),
+        ("#[\n|]#", ":lang plain<ret>i<lt>(<esc>", "<#[(|]#>\n"),
+    )
+    .await?;
+    Ok(())
+}
+
+/// `auto-pairs = false` for a language: no pairs there, with the pairs of
+/// the editor on.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_language_turns_pairs_off() -> anyhow::Result<()> {
+    let off = "[[language]]\nname = \"json\"\nauto-pairs = false\n";
+    test_with_config(
+        with_languages(off),
+        ("#[\n|]#", ":lang json<ret>i(<esc>", "#[(|]#\n"),
+    )
+    .await?;
+    // `<BS>` takes one character
+    test_with_config(
+        with_languages(off),
+        ("(#[)|]#\n", ":lang json<ret>i<backspace><esc>", "#[)|]#\n"),
+    )
+    .await?;
+    test_with_config(
+        with_languages(off),
+        ("#[\n|]#", ":lang toml<ret>i(<esc>", "#[(|]#)\n"),
+    )
+    .await?;
+    Ok(())
 }

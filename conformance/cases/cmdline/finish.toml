@@ -1,0 +1,292 @@
+# Finishing a command line: <CR>, CTRL-J (<NL>) and CTRL-M run it; <Esc>,
+# CTRL-[, CTRL-C, CTRL-\ CTRL-N and CTRL-\ CTRL-G abandon it.
+
+[defaults]
+buffer = """
+one two three four
+five six seven
+"""
+
+# --- <CR>, CTRL-M, CTRL-J, <NL> ----------------------------------------------
+
+[[case]]
+name = 'CR runs the command line'
+keys = ':s/one/X/<CR>'
+
+[[case]]
+name = 'CR with the cursor in the middle runs the whole command line'
+keys = ':s/one/X/<Left><Left><Left><CR>'
+
+[[case]]
+name = 'CR with the cursor at the begin'
+keys = ':s/one/X/<C-b><CR>'
+
+[[case]]
+name = 'CR on an empty command line'
+keys = ':<CR>x'
+
+[[case]]
+name = 'CR on an empty command line with a range'
+keys = ':2<CR>x'
+
+[[case]]
+name = 'CR twice: two command lines'
+keys = ':s/one/X/<CR>:s/two/Y/<CR>'
+
+[[case]]
+name = 'CR runs a search'
+keys = '/three<CR>'
+
+[[case]]
+name = 'CR runs a search with the cursor in the middle'
+keys = '/three<Left><Left><CR>'
+
+[[case]]
+name = 'CR runs a backward search'
+cursor = [2, 0]
+keys = '?three<CR>'
+
+[[case]]
+name = 'CR on an empty search uses the last pattern'
+keys = '/six<CR>gg/<CR>'
+
+[[case]]
+name = 'CR after an Operator and a search'
+keys = 'd/three<CR>'
+
+[[case]]
+name = 'CTRL-M runs the command line'
+keys = ':s/one/X/<C-m>'
+
+[[case]]
+name = 'CTRL-M with the cursor in the middle'
+keys = ':s/one/X/<Left><Left><Left><C-m>'
+
+[[case]]
+name = 'CTRL-M on an empty command line'
+keys = ':<C-m>x'
+
+[[case]]
+name = 'CTRL-M twice: two command lines'
+keys = ':s/one/X/<C-m>:s/two/Y/<C-m>'
+
+[[case]]
+name = 'CTRL-M runs a search'
+keys = '/three<C-m>'
+
+[[case]]
+name = 'CTRL-M runs a backward search'
+cursor = [2, 0]
+keys = '?three<C-m>'
+
+[[case]]
+name = 'CTRL-J runs the command line'
+keys = ':s/one/X/<C-j>'
+
+[[case]]
+name = 'CTRL-J with the cursor in the middle'
+keys = ':s/one/X/<Left><Left><Left><C-j>'
+
+[[case]]
+name = 'CTRL-J on an empty command line'
+keys = ':<C-j>x'
+
+[[case]]
+name = 'CTRL-J twice: two command lines'
+keys = ':s/one/X/<C-j>:s/two/Y/<C-j>'
+
+[[case]]
+name = 'CTRL-J runs a search'
+keys = '/three<C-j>'
+
+[[case]]
+name = 'CTRL-J runs a backward search'
+cursor = [2, 0]
+keys = '?three<C-j>'
+
+[[case]]
+name = 'NL runs the command line'
+keys = ':s/one/X/<NL>'
+
+[[case]]
+name = 'NL with the cursor in the middle'
+keys = ':s/one/X/<Left><Left><Left><NL>'
+
+[[case]]
+name = 'NL on an empty command line'
+keys = ':<NL>x'
+
+[[case]]
+name = 'NL runs a search'
+keys = '/three<NL>'
+
+# --- <Esc> and CTRL-[ --------------------------------------------------------
+
+[[case]]
+name = 'Esc abandons the command line'
+keys = ':s/one/X/<Esc>'
+
+[[case]]
+name = 'Esc on an empty command line'
+keys = ':<Esc>x'
+
+[[case]]
+name = 'Esc with the cursor in the middle'
+keys = ':s/one/X/<Left><Left><Esc>x'
+
+[[case]]
+name = 'Esc, then another command line'
+keys = ':s/one/X/<Esc>:s/two/Y/<CR>'
+
+[[case]]
+name = 'Esc keeps the last command line that ran'
+keys = ':s/one/X/<CR>:s/two/Y/<Esc>'
+
+[[case]]
+name = 'Esc abandons a command line of Visual mode'
+keys = 'vl:s/one/X/<Esc>'
+
+[[case]]
+name = 'Esc abandons a search'
+keys = '/three<Esc>'
+
+[[case]]
+name = 'Esc abandons a backward search'
+cursor = [2, 0]
+keys = '?three<Esc>'
+
+[[case]]
+name = 'Esc abandons a search after an Operator'
+keys = 'd/three<Esc>x'
+
+[[case]]
+name = 'Esc keeps the last search pattern'
+keys = '/six<CR>gg/three<Esc>n'
+
+[[case]]
+name = 'Esc abandons a search of Visual mode'
+keys = 'v/three<Esc>'
+
+[[case]]
+name = 'CTRL-[ abandons the command line'
+keys = ':s/one/X/<C-[>'
+
+[[case]]
+name = 'CTRL-[ on an empty command line'
+keys = ':<C-[>x'
+
+[[case]]
+name = 'CTRL-[, then another command line'
+keys = ':s/one/X/<C-[>:s/two/Y/<CR>'
+
+[[case]]
+name = 'CTRL-[ abandons a search'
+keys = '/three<C-[>'
+
+[[case]]
+name = 'CTRL-[ abandons a search after an Operator'
+keys = 'd/three<C-[>x'
+
+# --- CTRL-C ------------------------------------------------------------------
+#
+# In the Oracle CTRL-C also throws away the keys typed ahead, and a case is
+# typed ahead as a whole: every case ends with its CTRL-C. That typing goes
+# on after it is the Hand-written test
+# `cmdline.rs::ctrl_c_abandons_the_command_line_and_typing_goes_on`.
+# No case abandons a `:s`: the Oracle shows what it would do while it is
+# typed (`inccommand`, Excluded), and CTRL-C leaves marks of that behind.
+
+[[case]]
+name = 'CTRL-C abandons the command line'
+keys = ':2d<C-c>'
+
+[[case]]
+name = 'CTRL-C on an empty command line'
+keys = ':<C-c>'
+
+[[case]]
+name = 'CTRL-C with the cursor in the middle'
+keys = ':1,2d<Left><Left><C-c>'
+
+[[case]]
+name = 'CTRL-C keeps the last command line that ran'
+keys = ':2<CR>:1d<C-c>'
+
+[[case]]
+name = 'CTRL-C abandons a search'
+keys = '/three<C-c>'
+
+[[case]]
+name = 'CTRL-C abandons a backward search'
+cursor = [2, 0]
+keys = '?three<C-c>'
+
+[[case]]
+name = 'CTRL-C abandons a search after an Operator'
+keys = 'd/three<C-c>'
+
+[[case]]
+name = 'CTRL-C abandons a command line of Visual mode'
+keys = 'vl:d<C-c>'
+
+[[case]]
+name = 'CTRL-C abandons a search of Visual mode'
+keys = 'v/three<C-c>'
+
+# --- CTRL-\ CTRL-N and CTRL-\ CTRL-G -----------------------------------------
+
+[[case]]
+name = 'CTRL-\ CTRL-N abandons the command line'
+keys = ':s/one/X/<C-\><C-n>'
+
+[[case]]
+name = 'CTRL-\ CTRL-N on an empty command line'
+keys = ':<C-\><C-n>x'
+
+[[case]]
+name = 'CTRL-\ CTRL-N, then another command line'
+keys = ':s/one/X/<C-\><C-n>:s/two/Y/<CR>'
+
+[[case]]
+name = 'CTRL-\ CTRL-N abandons a search'
+keys = '/three<C-\><C-n>'
+
+[[case]]
+name = 'CTRL-\ CTRL-N abandons a search after an Operator'
+keys = 'd/three<C-\><C-n>x'
+
+[[case]]
+name = 'CTRL-\ CTRL-N abandons a command line of Visual mode'
+keys = 'vl:s/one/X/<C-\><C-n>'
+
+[[case]]
+name = 'CTRL-\ CTRL-G abandons the command line'
+keys = ':s/one/X/<C-\><C-g>'
+
+[[case]]
+name = 'CTRL-\ CTRL-G on an empty command line'
+keys = ':<C-\><C-g>x'
+
+[[case]]
+name = 'CTRL-\ CTRL-G, then another command line'
+keys = ':s/one/X/<C-\><C-g>:s/two/Y/<CR>'
+
+[[case]]
+name = 'CTRL-\ CTRL-G abandons a search'
+keys = '/three<C-\><C-g>'
+
+[[case]]
+name = 'CTRL-\ and another key are typed'
+keys = ':s/one/X<C-\>a/<CR>'
+
+[[case]]
+name = 'CTRL-\ CTRL-G abandons a search after an Operator'
+keys = 'd/three<C-\><C-g>x'
+
+[[case]]
+name = 'CTRL-\ CTRL-G abandons a command line of Visual mode'
+keys = 'vl:s/one/X/<C-\><C-g>'
+
+[[case]]
+name = 'CTRL-[ abandons a command line of Visual mode'
+keys = 'vl:s/one/X/<C-[>'

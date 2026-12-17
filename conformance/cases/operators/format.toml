@@ -1,0 +1,124 @@
+[defaults]
+buffer = "one two three\nfour five six\nseven\n"
+options = { textwidth = 9 }
+
+[[case]]
+name = 'gqq'
+keys = 'gqq'
+
+[[case]]
+name = '2gqq'
+keys = '2gqq'
+
+[[case]]
+name = 'gqgq'
+keys = 'gqgq'
+
+[[case]]
+name = 'gqw'
+keys = 'gqw'
+
+[[case]]
+name = 'gww'
+keys = 'gww'
+
+[[case]]
+name = '2gww'
+keys = '2gww'
+
+[[case]]
+name = 'gw retains the cursor column'
+keys = 'gww'
+cursor = [1, 6]
+
+[[case]]
+name = 'gqq at boundary'
+keys = 'gqq'
+buffer = ''
+
+[[case]]
+name = 'gww at boundary'
+keys = 'gww'
+buffer = ''
+
+[[case]]
+name = "format default width of 79"
+buffer = "word word word word word word word word word word word word word word word word end\n"
+keys = "gqq"
+options = { textwidth = 0 }
+
+[[case]]
+name = "explicit wrap is not insert auto-wrap"
+buffer = "alpha beta gamma\n"
+keys = "gqq"
+options = { formatoptions = "rl", textwidth = 10 }
+
+[[case]]
+name = "no autoindent for continuation"
+buffer = "   alpha beta gamma\n"
+keys = "gqq"
+options = { autoindent = false }
+
+[[case]]
+name = "retain one-letter word with the following word"
+buffer = "one a longer word\n"
+keys = "gqq"
+options = { formatoptions = "1", textwidth = 6 }
+
+[[case]]
+name = "second line supplies hanging indent"
+buffer = "one two\n    three four five\n"
+keys = "2gqq"
+options = { formatoptions = "2", autoindent = true, textwidth = 12 }
+
+[[case]]
+name = "numbered paragraphs"
+buffer = "1. one two three\nmore\n2. two three four\n"
+keys = "3gqq"
+options = { formatoptions = "n", autoindent = true, textwidth = 12 }
+
+[[case]]
+name = "explicit format keeps comment leader"
+buffer = "// one two\n// three four\n"
+keys = "2gqq"
+options = { formatoptions = "q", textwidth = 12 }
+
+[[case]]
+name = "ordinary text when q is absent"
+buffer = "// one two three\n"
+keys = "gww"
+options = { formatoptions = "tcjor", textwidth = 9 }
+
+[[case]]
+name = "gww inside word moved to new line"
+buffer = "one two three\n"
+keys = "gww"
+cursor = [1,10]
+
+[[case]]
+name = "numbered lines with hanging indent"
+buffer = "1. word\n2. word\n"
+keys = "2gqq"
+options = { formatoptions = "n", textwidth = 12 }
+
+[[case]]
+name = "keep first-line-only bullet in first line"
+buffer = "- words to wrap here\n"
+keys = "gqq"
+
+[[case]]
+name = "block comment start wraps with middle leader"
+buffer = "/* words to wrap here\n"
+keys = "gqq"
+
+[[case]]
+name = 'format consecutive lines of a block comment'
+buffer = "/* one\n * two three\n */\n"
+keys = '3gqq'
+options = { textwidth = 13 }
+
+[[case]]
+name = 'a change of leader starts a paragraph'
+buffer = "# one two\n// three four\n"
+keys = '2gqq'
+options = { textwidth = 20 }

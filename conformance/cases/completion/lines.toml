@@ -1,0 +1,304 @@
+# `CTRL-X CTRL-L`: whole lines.
+
+[defaults]
+buffer = """
+alpha one
+
+  alpha two
+alpha two more
+   
+beta
+x
+alpha one
+	gamma
+al
+"""
+cursor = [7, 0]
+
+[[case]]
+name = 'CTRL-X CTRL-L then CTRL-L 0 times'
+keys = 'Sal<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then CTRL-L 1 times'
+keys = 'Sal<C-x><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then CTRL-L 2 times'
+keys = 'Sal<C-x><C-l><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then CTRL-L 3 times'
+keys = 'Sal<C-x><C-l><C-l><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then CTRL-L 4 times'
+keys = 'Sal<C-x><C-l><C-l><C-l><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then CTRL-L 5 times'
+keys = 'Sal<C-x><C-l><C-l><C-l><C-l><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then CTRL-L 6 times'
+keys = 'Sal<C-x><C-l><C-l><C-l><C-l><C-l><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then CTRL-P 1 times'
+keys = 'Sal<C-x><C-l><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then CTRL-P 2 times'
+keys = 'Sal<C-x><C-l><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then CTRL-P 3 times'
+keys = 'Sal<C-x><C-l><C-p><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then CTRL-N'
+keys = 'Sal<C-x><C-l><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-L with no text'
+keys = 'S<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L with no text, three lines on'
+keys = 'S<C-x><C-l><C-l><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L with no text, all the lines'
+keys = 'S<C-x><C-l><C-l><C-l><C-l><C-l><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L with no text in a line with text'
+keys = 'Abc<Esc>0i<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L in front of text'
+keys = 'Abc<Esc>0ib<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L of a whole line'
+keys = 'Salpha one<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L of more than a word'
+keys = 'Salpha t<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L of a line that is the start of another'
+keys = 'Salpha two<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L no match'
+keys = 'Szz<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L no match then text'
+keys = 'Szz<C-x><C-l>a'
+
+[[case]]
+name = 'CTRL-X CTRL-L no match then CTRL-L'
+keys = 'Szz<C-x><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L no match for a blank after the text'
+keys = 'Sal <C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L one match'
+keys = 'Sb<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L one match then CTRL-L'
+keys = 'Sb<C-x><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L one match then CTRL-L twice'
+keys = 'Sb<C-x><C-l><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L keeps the indent typed'
+keys = 'S   al<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L drops the indent of the line found'
+keys = 'S  ga<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L in the first line'
+keys = 'ggOal<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L in the last line'
+keys = 'Goal<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L in the last line, on'
+keys = 'Goal<C-x><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L with a count'
+keys = '2ob<C-x><C-l><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-L with a count of S'
+keys = '3Sb<C-x><C-l><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then Esc'
+keys = 'Sal<C-x><C-l><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then text'
+keys = 'Sal<C-x><C-l>!<Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then CTRL-Y'
+keys = 'Sal<C-x><C-l><C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then CTRL-E'
+keys = 'Sal<C-x><C-l><C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-L then CR'
+keys = 'Sal<C-x><C-l><CR>'
+
+[[case]]
+name = 'CTRL-X CTRL-L repeated with the dot command'
+keys = 'Sal<C-x><C-l><C-l><Esc>j.'
+
+[[case]]
+name = 'CTRL-X CTRL-L undone'
+keys = 'Sal<C-x><C-l><Esc>u'
+
+[[case]]
+name = 'CTRL-X CTRL-L in Replace mode'
+keys = 'Rb<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L after CTRL-X CTRL-N'
+keys = 'Sal<C-x><C-n><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L after CTRL-N'
+keys = 'Sal<C-n><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-N after CTRL-X CTRL-L'
+keys = 'Sal<C-x><C-l><C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X after CTRL-X CTRL-L'
+keys = 'Sal<C-x><C-l><C-x>'
+
+[[case]]
+name = 'CTRL-X and text after CTRL-X CTRL-L'
+keys = 'Sal<C-x><C-l><C-x>a'
+
+[[case]]
+name = 'CTRL-X CTRL-L finds the line of another buffer'
+keys = ':new<CR>ialto<Esc><C-w>pSalt<C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L lists the lines of another buffer last'
+keys = ':new<CR>ialto<Esc><C-w>pSal<C-x><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L twice goes on with the next line'
+keys = 'Sal<C-x><C-l><C-l><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L three times'
+keys = 'Sal<C-x><C-l><C-l><C-x><C-l><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on after a line whose next is blank'
+keys = 'Sal<C-x><C-l><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on after a line whose next is blank, then on'
+keys = 'Sal<C-x><C-l><C-x><C-l><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on with the indent of the line'
+keys = 'S  al<C-x><C-l><C-l><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on with the indent and no line'
+keys = 'S  al<C-x><C-l><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on from two lines'
+keys = 'Salpha o<C-x><C-l><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on from two lines, the other'
+keys = 'Salpha o<C-x><C-l><C-x><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on from two lines, back'
+keys = 'Salpha o<C-x><C-l><C-x><C-l><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on from the last line'
+keys = 'Sga<C-x><C-l><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on from the last line, then again'
+keys = 'Sga<C-x><C-l><C-x><C-l><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on with its own lines'
+keys = 'Sb<C-x><C-l><C-x><C-l><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on, undone'
+keys = 'Sb<C-x><C-l><C-x><C-l><C-x><C-l><Esc>u'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on, repeated with the dot command'
+keys = 'Sb<C-x><C-l><C-x><C-l><C-x><C-l><Esc>j.'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on, then Esc'
+keys = 'Sal<C-x><C-l><C-l><C-x><C-l><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on, then CTRL-E'
+keys = 'Sal<C-x><C-l><C-l><C-x><C-l><C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on, then CTRL-L is back at the empty line'
+keys = 'Sal<C-x><C-l><C-l><C-x><C-l><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on, then text'
+keys = 'Sal<C-x><C-l><C-l><C-x><C-l>!<Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on with a count'
+keys = '2ob<C-x><C-l><C-x><C-l><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-X CTRL-L does not go on'
+keys = 'Sal<C-x><C-l><C-x><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on from the text that was typed'
+keys = 'Sal<C-x><C-l><C-n><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on from the text that was typed, a line'
+keys = 'Sbeta<C-x><C-l><C-l><C-x><C-l>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on in Replace mode'
+keys = 'Rb<C-x><C-l><C-x><C-l><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-L goes on in the last line of the buffer'
+keys = 'Gob<C-x><C-l><C-x><C-l>'

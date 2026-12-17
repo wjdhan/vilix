@@ -1,0 +1,13 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"lj on 'xy\\n0123456789'","input":"ec5b1db43f9bce57","text":"xy\n0123456789\n","cursor":[2,1]},
+    {"name":"3lj on 'xy\\n0123456789'","input":"292c4c363f1764b2","text":"xy\n0123456789\n","cursor":[2,3]},
+    {"name":"6lj on 'xy\\n0123456789'","input":"01d47b94a42b489d","text":"xy\n0123456789\n","cursor":[2,6]},
+    {"name":"6l2hj on 'xy\\n0123456789'","input":"e399d20c049de0eb","text":"xy\n0123456789\n","cursor":[2,4]},
+    {"name":"6liX<Esc> on 'xy\\n0123456789'","input":"08e08436b81ccea5","text":"xy    X\n0123456789\n","cursor":[1,6],"registers":{".":{"text":"X","type":"charwise"}},"marks":{".":[1,6],"[":[1,2],"]":[1,7],"^":[1,7]}},
+    {"name":"5lj on '\\n0123456789'","input":"cefca5a32d2b239b","text":"\n0123456789\n","cursor":[2,5]},
+    {"name":"5lj on 한글 with virtualedit = \"all\"","input":"d7bb9c2df0254cc7","text":"한글\n0123456789\n","cursor":[2,7]},
+    {"name":"5liX<Esc> on 한글 with virtualedit = \"all\"","input":"ffca29308c2e3cf7","text":"한글   X\n0123456789\n","cursor":[1,9],"registers":{".":{"text":"X","type":"charwise"}},"marks":{".":[1,9],"[":[1,6],"]":[1,10],"^":[1,10]}}
+  ]
+}

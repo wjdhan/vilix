@@ -1,0 +1,27 @@
+# A buffer that holds no line (`:new`, `:enew`, `:tabnew`): there is nothing
+# to delete, so a delete writes no register and sets no mark.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+"""
+cursor = [2, 3]
+
+[[case]]
+name = ':new<CR>ix<Esc>dddd'
+keys = ':new<CR>ix<Esc>dddd'
+
+[[case]]
+name = ':new<CR>ix<Esc>ddu'
+keys = ':new<CR>ix<Esc>ddu'
+
+[[case]]
+name = ':new<CR>ix<Esc>dddd"1p'
+keys = ':new<CR>ix<Esc>dddd"1p'
+
+[[case]]
+name = ':new<CR>o<Esc>dddd'
+keys = ':new<CR>o<Esc>dddd'
+

@@ -1,0 +1,268 @@
+# `:[range]s[ubstitute]/{pattern}/{string}/[flags] [count]` (`:help :substitute`):
+# ranges, delimiters, flags and the count, and where the cursor and the marks
+# are left.
+
+[defaults]
+buffer = """
+  one two one
+\tthree One one
+four
+    one ONE one one
+five one
+"""
+cursor = [2, 3]
+
+[[product]]
+name = 'plain: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/one/X/<CR>' },
+  { keys = ':s/one/X/g<CR>' },
+  { keys = ':s/one/X<CR>' },
+  { keys = ':s/one<CR>' },
+  { keys = ':s/one/<CR>' },
+  { keys = ':s/one//g<CR>' },
+  { keys = ':su/one/X/<CR>' },
+  { keys = ':substitute/one/X/<CR>' },
+  { keys = ':s /one/X/<CR>' },
+  { keys = ':s/One/long text/<CR>' },
+  { keys = ':s/e\>/E/g<CR>' },
+  { keys = ':s/\<lt>o/0/g<CR>' },
+  { keys = ':s/\v(o)(n)e/\2\1/g<CR>' },
+  { keys = ':s/o.\{-}e/X/g<CR>' },
+  { keys = ':s/^\s*/> /<CR>' },
+  { keys = ':s/$/ !/<CR>' },
+  { keys = ':s/\s\+/_/g<CR>' },
+  { keys = ':s/x*/-/g<CR>' },
+  { keys = ':s/e\zs /_/g<CR>' },
+  { keys = ':s/thr\zeee/X/<CR>' },
+]]
+
+[[product]]
+name = 'range: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':%s/one/X/<CR>' },
+  { keys = ':%s/one/X/g<CR>' },
+  { keys = ':1s/one/X/<CR>' },
+  { keys = ':$s/one/X/<CR>' },
+  { keys = ':1,2s/one/X/g<CR>' },
+  { keys = ':3,5s/one/X/<CR>' },
+  { keys = ':2,4s/one/X/g<CR>' },
+  { keys = ':.,$s/one/X/<CR>' },
+  { keys = ':.,+2s/one/X/<CR>' },
+  { keys = ':-1,.s/one/X/<CR>' },
+  { keys = ':1,3s/four/X/<CR>' },
+  { keys = ':%s/four/X/<CR>' },
+  { keys = ':%s/five/X/<CR>' },
+  { keys = ':%s/two\|four/X/<CR>' },
+  { keys = ':/four/s/o/0/<CR>' },
+  { keys = ':/four/;+1s/o/0/g<CR>' },
+  { keys = "ma3Gmb:'a,'bs/o/0/<CR>" },
+  { keys = 'Vj:s/one/X/<CR>' },
+  { keys = 'vjj<Esc>:*s/one/X/g<CR>' },
+  { keys = '3:s/one/X/<CR>' },
+  { keys = 'gg:%s/one/X/g<CR>' },
+  { keys = 'G:%s/one/X/g<CR>' },
+  { keys = 'G:1s/one/X/g<CR>' },
+]]
+
+[[product]]
+name = 'count: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/one/X/ 2<CR>' },
+  { keys = ':s/one/X/g 3<CR>' },
+  { keys = ':s/one/X/g3<CR>' },
+  { keys = ':s/one/X/3<CR>' },
+  { keys = ':1s/one/X/g 2<CR>' },
+  { keys = ':1,2s/one/X/g 2<CR>' },
+  { keys = ':s/one/X/g 99<CR>' },
+  { keys = ':4s/one/X/ 9<CR>' },
+  { keys = ':s/one/X/ 1<CR>' },
+  { keys = ':s/one/X/ 0<CR>' },
+  { keys = ':$s/one/X/ 3<CR>' },
+]]
+
+[[product]]
+name = 'delimiter: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s#one#X#<CR>' },
+  { keys = ':s+one+/+g<CR>' },
+  { keys = ':s,one,a/b,<CR>' },
+  { keys = ':s!one!X!g<CR>' },
+  { keys = ':s=one=X=<CR>' },
+  { keys = ':s@one@X@g<CR>' },
+  { keys = ':s&one&X&g<CR>' },
+  { keys = ':s~one~X~g<CR>' },
+  { keys = ':s#one#\##<CR>' },
+  { keys = ':s/one/a\/b/<CR>' },
+  { keys = ':s/[e/]/X/g<CR>' },
+  { keys = ':s#[e#]#X#g<CR>' },
+  { keys = ':s/[^/ ]*e/X/<CR>' },
+  { keys = ':s/[]e]/X/<CR>' },
+  { keys = ':s/[e/X/<CR>' },
+  { keys = ':s x<CR>' },
+  { keys = ':s\one\X\<CR>' },
+  { keys = ':s"one"X"<CR>' },
+  { keys = ':s/one/X/ "comment<CR>' },
+  { keys = ':s/one/X/x<CR>' },
+  { keys = ':s/one/X/ g<CR>' },
+]]
+
+[[product]]
+name = 'flags: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/one/X/gg<CR>' },
+  { keys = ':s/one/X/ggg<CR>' },
+  { keys = ':s/one/X/i<CR>' },
+  { keys = ':s/one/X/gi<CR>' },
+  { keys = ':s/ONE/X/gi<CR>' },
+  { keys = ':s/ONE/X/I<CR>' },
+  { keys = ':s/one/X/gI<CR>' },
+  { keys = ':%s/one/X/gi<CR>' },
+  { keys = ':s/one/X/n<CR>' },
+  { keys = ':%s/one/X/gn<CR>' },
+  { keys = ':%s/one//n<CR>' },
+  { keys = ':%s/zzz//n<CR>' },
+  { keys = ':s/zzz/X/<CR>' },
+  { keys = ':s/zzz/X/e<CR>' },
+  { keys = ':%s/zzz/X/ge<CR>' },
+  { keys = ':%s/four/X/e<CR>' },
+  { keys = ':s/one/X/p<CR>' },
+  { keys = ':s/one/X/g#<CR>' },
+  { keys = ':s/one/X/l<CR>' },
+  { keys = ':%s/one/X/gp<CR>' },
+  { keys = ':s/one/X/r<CR>' },
+  { keys = ':s/one/X/&<CR>' },
+  { keys = ':s/one/X/gie<CR>' },
+  { keys = ':s/zzz/X/e<CR>:s/one/Y/<CR>' },
+  { keys = ':4s/zzz/X/e<CR>' },
+  { keys = ':4s/zzz/X/<CR>' },
+  { keys = ':4s/one/X/n<CR>' },
+]]
+
+[[product]]
+name = 'options: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':set ic<CR>:s/ONE/X/g<CR>' },
+  { keys = ':set ic<CR>:s/ONE/X/gI<CR>' },
+  { keys = ':set ic scs<CR>:s/one/X/g<CR>' },
+  { keys = ':set ic scs<CR>:s/One/X/g<CR>' },
+  { keys = ':set ic scs<CR>:s/One/X/gi<CR>' },
+  { keys = ':s/\cONE/X/g<CR>' },
+  { keys = ':set ic<CR>:s/\Cone/X/g<CR>' },
+  { keys = ':set nomagic<CR>:s/o.e/X/g<CR>' },
+  { keys = ':set nomagic<CR>:s/o\.e/[&]/g<CR>' },
+  { keys = ':set nomagic<CR>:s/one/[\&]/g<CR>' },
+  { keys = ':set sol<CR>:%s/one/X/<CR>' },
+  { keys = ':set nosol<CR>:%s/one/X/<CR>' },
+]]
+
+[[product]]
+name = 'then: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/one/X/<CR>n' },
+  { keys = ':s/one/X/<CR>N' },
+  { keys = ':s/One/X/<CR>ggn' },
+  { keys = ':%s/one/X/<CR>j' },
+  { keys = ':%s/one/X/<CR>k' },
+  { keys = ":%s/one/X/<CR>''" },
+  { keys = ':%s/one/X/<CR>``' },
+  { keys = ':s/one/X/<CR>``' },
+  { keys = ':1s/one/X/<CR><C-o>' },
+  { keys = ':%s/zzz/X/e<CR>``' },
+  { keys = ':%s/one/X/gn<CR>``' },
+  { keys = ":%s/one/X/<CR>'[" },
+  { keys = ":%s/one/X/<CR>']" },
+  { keys = ":3,4s/one/X/<CR>`[" },
+  { keys = ":1,3s/one/X/<CR>`]" },
+  { keys = ':%s/one/X/<CR>`.' },
+  { keys = ':3,5s/one/X/<CR>g;' },
+  { keys = ':s/one/X/<CR>.' },
+  { keys = 'x:s/one/X/<CR>j.' },
+  { keys = ':s/one/X/<CR>@:' },
+  { keys = ':s/one/X/<CR>j@:' },
+  { keys = 'mx:s/^/abc/<CR>`x' },
+  { keys = '4Gwmx:%s/^/abc/<CR>`x' },
+]]
+
+[[product]]
+name = 'bar: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/one/X/|s/three/Y/<CR>' },
+  { keys = ':s/one/X/g|s/three/Y/<CR>' },
+  { keys = ':s/one/X/ | s/three/Y/<CR>' },
+  { keys = ':s/one/X/g 2|s/four/Y/<CR>' },
+  { keys = ':s/one/X|s/three/Y/<CR>' },
+  { keys = ':s/one\|three/X/g<CR>' },
+  { keys = ':s/one|three/X/g<CR>' },
+  { keys = ':s/one/a|b/<CR>' },
+  { keys = ':s/one/a\|b/<CR>' },
+  { keys = ':s/zzz/X/|s/three/Y/<CR>' },
+  { keys = ':s/zzz/X/e|s/three/Y/<CR>' },
+  { keys = ':s/one/X/|1d<CR>' },
+  { keys = ':1d|s/one/X/<CR>' },
+  { keys = ':s/one/X/|&&<CR>' },
+  { keys = ':s/one/X/|&g|~<CR>' },
+]]
+
+[[product]]
+name = 'text: {keys}'
+buffer = """
+한글 one 漢字 one
+e\u0301 one 👨‍👩‍👧 one
+"""
+cursor = [1, 0]
+keys = '{keys}'
+axes = [[
+  { keys = ':%s/one/X/g<CR>' },
+  { keys = ':s/한글/x/<CR>' },
+  { keys = ':s/one/한/g<CR>' },
+  { keys = ':s/漢/[&]/<CR>' },
+  { keys = ':%s/ o/_/g<CR>' },
+  { keys = ':2s/[n-o]/X/g<CR>' },
+  { keys = ':2s/[^ ]\+$/X/<CR>' },
+  { keys = ':s/글\zs /_/<CR>' },
+]]
+
+[[product]]
+name = 'boundary: {keys}'
+buffer = """
+
+a
+
+"""
+cursor = [1, 0]
+keys = '{keys}'
+axes = [[
+  { keys = ':s/^/X/<CR>' },
+  { keys = ':s/$/X/<CR>' },
+  { keys = ':%s/^/X/<CR>' },
+  { keys = ':%s/$/X/<CR>' },
+  { keys = ':%s/^$/X/<CR>' },
+  { keys = ':s/a/X/<CR>' },
+  { keys = ':%s/a//<CR>' },
+  { keys = ':%s/a*/X/g<CR>' },
+  { keys = ':%s/.*/X/<CR>' },
+  { keys = ':$s/^/X/<CR>' },
+  { keys = ':3s/x*/Y/g<CR>' },
+]]
+
+[[product]]
+name = 'one line: {keys}'
+buffer = "a"
+cursor = [1, 0]
+keys = '{keys}'
+axes = [[
+  { keys = ':s/a/b/<CR>' },
+  { keys = ':s/a//<CR>' },
+  { keys = ':%s/a/bcd/g<CR>' },
+  { keys = ':s/b/c/<CR>' },
+  { keys = ':s/a/b/ 5<CR>' },
+]]

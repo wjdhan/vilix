@@ -1,0 +1,47 @@
+# `:m` (`:help :move`) at folds: the folds go with the lines they start in.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = 'E: 8G:m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo8G:m4<CR>'
+
+[[case]]
+name = 'E: 8G:.,+1m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo8G:.,+1m4<CR>'
+
+[[case]]
+name = 'E: 9G:m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo9G:m4<CR>'
+
+[[case]]
+name = 'E: 9G:.,+1m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo9G:.,+1m4<CR>'
+
+[[case]]
+name = 'E: 9G:-1,.m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo9G:-1,.m4<CR>'
+
+[[case]]
+name = 'E: 10G:m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo10G:m4<CR>'
+
+[[case]]
+name = 'E: 10G:-1,.m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo10G:-1,.m4<CR>'
+
+[[case]]
+name = 'E: :9,10m4<CR>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo:9,10m4<CR>'

@@ -1,0 +1,256 @@
+# Conformance matrix, family `fold`: the entries owned by ticket 27.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = '[z'
+tag = '[z'
+description = 'move to start of open fold'
+ticket = 27
+status = "supported"
+cases = ['fold/open-start.toml']
+
+[[entry]]
+mode = 'normal'
+keys = ']z'
+tag = ']z'
+description = 'move to end of open fold'
+ticket = 27
+status = "supported"
+cases = ['fold/open-end.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zA'
+tag = 'zA'
+description = 'open a closed fold or close an open fold recursively'
+ticket = 27
+status = "supported"
+cases = ['fold/zA.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zC'
+tag = 'zC'
+description = 'close folds recursively'
+ticket = 27
+status = "supported"
+cases = ['fold/zC.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zD'
+tag = 'zD'
+description = 'delete folds recursively'
+ticket = 27
+status = "supported"
+cases = ['fold/zD.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zE'
+tag = 'zE'
+description = 'eliminate all folds'
+ticket = 27
+status = "supported"
+cases = ['fold/zE.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zF'
+tag = 'zF'
+description = 'create a fold for N lines'
+ticket = 27
+status = "supported"
+cases = ['fold/zF.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zM'
+tag = 'zM'
+description = "set 'foldlevel' to zero"
+ticket = 27
+status = "supported"
+cases = ['fold/zM.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zN'
+tag = 'zN'
+description = "set 'foldenable'"
+ticket = 27
+status = "supported"
+cases = ['fold/zN.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zO'
+tag = 'zO'
+description = 'open folds recursively'
+ticket = 27
+status = "supported"
+cases = ['fold/zO.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zR'
+tag = 'zR'
+description = "set 'foldlevel' to the deepest fold"
+ticket = 27
+status = "supported"
+cases = ['fold/zR.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zX'
+tag = 'zX'
+description = "re-apply 'foldlevel'"
+ticket = 27
+status = "supported"
+cases = ['fold/zX.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'za'
+tag = 'za'
+description = 'open a closed fold, close an open fold'
+ticket = 27
+status = "supported"
+cases = ['fold/za.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zc'
+tag = 'zc'
+description = 'close a fold'
+ticket = 27
+status = "supported"
+cases = [
+    'fold/zc.toml',
+    'fold/foldclose.toml',
+    'fold/options.toml',
+    'fold/closed-motions.toml',
+    'fold/closed-operators.toml',
+    'fold/closed-changes.toml',
+    'fold/closed-ex.toml',
+    'fold/closed-words.toml',
+    'fold/closed-visual.toml',
+    'fold/edits-deleted.toml',
+    'fold/edits-added.toml',
+    'fold/edits-ex.toml',
+    'fold/edits-changed.toml',
+    'fold/fdo-default.toml',
+    'fold/fdo-none.toml',
+    'fold/fdo-hor.toml',
+    'fold/fdo-jump.toml',
+    'fold/fdo-search.toml',
+    'fold/fdo-mark.toml',
+    'fold/fdo-undo.toml',
+    'fold/fdo-insert.toml',
+    'fold/fdo-block.toml',
+    'fold/fdo-percent.toml',
+    'fold/fdo-all.toml',
+    'fold/fdo-two.toml',
+    'fold/fdo-others.toml',
+    'fold/fdo-every.toml',
+]
+
+[[entry]]
+mode = 'normal'
+keys = 'zd'
+tag = 'zd'
+description = 'delete a fold'
+ticket = 27
+status = "supported"
+cases = ['fold/zd.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zf{motion}'
+tag = 'zf'
+description = 'create a fold for Nmove text'
+ticket = 27
+status = "supported"
+cases = ['fold/zf.toml', 'fold/fold.toml']
+hand_written = 'helix-term/tests/test/vim/fold.rs::a_closed_fold_is_drawn_as_one_line_with_the_fold_text'
+
+[[entry]]
+mode = 'normal'
+keys = 'zi'
+tag = 'zi'
+description = "toggle 'foldenable'"
+ticket = 27
+status = "supported"
+cases = ['fold/zi.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zj'
+tag = 'zj'
+description = 'move to the start of the next fold'
+ticket = 27
+status = "supported"
+cases = ['fold/zj.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zk'
+tag = 'zk'
+description = 'move to the end of the previous fold'
+ticket = 27
+status = "supported"
+cases = ['fold/zk.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zm'
+tag = 'zm'
+description = "subtract one from 'foldlevel'"
+ticket = 27
+status = "supported"
+cases = ['fold/zm.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zn'
+tag = 'zn'
+description = "reset 'foldenable'"
+ticket = 27
+status = "supported"
+cases = ['fold/zn.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zo'
+tag = 'zo'
+description = 'open fold'
+ticket = 27
+status = "supported"
+cases = ['fold/zo.toml', 'fold/foldopen.toml', 'fold/indent.toml', 'fold/sequences.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zr'
+tag = 'zr'
+description = "add one to 'foldlevel'"
+ticket = 27
+status = "supported"
+cases = ['fold/zr.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zv'
+tag = 'zv'
+description = 'open enough folds to view the cursor line'
+ticket = 27
+status = "supported"
+cases = ['fold/zv.toml', 'fold/folddo.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zx'
+tag = 'zx'
+description = "re-apply 'foldlevel' and do \"zv\""
+ticket = 27
+status = "supported"
+cases = ['fold/zx.toml']

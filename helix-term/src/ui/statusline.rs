@@ -155,6 +155,7 @@ where
         helix_view::editor::StatusLineElement::Separator => render_separator,
         helix_view::editor::StatusLineElement::Spacer => render_spacer,
         helix_view::editor::StatusLineElement::VersionControl => render_version_control,
+        helix_view::editor::StatusLineElement::PendingKeys => render_pending_keys,
         helix_view::editor::StatusLineElement::Register => render_register,
         helix_view::editor::StatusLineElement::CurrentWorkingDirectory => render_cwd,
         helix_view::editor::StatusLineElement::CodeActionHint => render_code_action_hint,
@@ -169,9 +170,13 @@ where
     let config = context.editor.config();
     let modenames = &config.statusline.mode;
     let mode_str = match context.editor.mode() {
+        Mode::Insert if context.editor.replace_mode().is_some() => &modenames.replace,
         Mode::Insert => &modenames.insert,
-        Mode::Select => &modenames.select,
+        Mode::OperatorPending => &modenames.operator_pending,
         Mode::Normal => &modenames.normal,
+        Mode::Visual => &modenames.visual,
+        Mode::VisualLine => &modenames.visual_line,
+        Mode::VisualBlock => &modenames.visual_block,
     };
     let content = if visible {
         format!(" {mode_str} ")
@@ -182,8 +187,12 @@ where
     let style = if visible && config.color_modes {
         match context.editor.mode() {
             Mode::Insert => context.editor.theme.get("ui.statusline.insert"),
-            Mode::Select => context.editor.theme.get("ui.statusline.select"),
-            Mode::Normal => context.editor.theme.get("ui.statusline.normal"),
+            Mode::Visual | Mode::VisualLine | Mode::VisualBlock => {
+                context.editor.theme.get("ui.statusline.select")
+            }
+            Mode::Normal | Mode::OperatorPending => {
+                context.editor.theme.get("ui.statusline.normal")
+            }
         }
     } else {
         Style::default()
@@ -414,7 +423,7 @@ where
     F: Fn(&mut RenderContext<'a>, Span<'a>) + Copy,
 {
     use helix_core::LineEnding::*;
-    let line_ending = match context.doc.line_ending {
+    let line_ending = match context.doc.write_ending() {
         Crlf => "CRLF",
         LF => "LF",
         #[cfg(feature = "unicode-lines")]
@@ -550,8 +559,24 @@ fn render_register<'a, F>(context: &mut RenderContext<'a>, write: F)
 where
     F: Fn(&mut RenderContext<'a>, Span<'a>) + Copy,
 {
-    if let Some(reg) = context.editor.selected_register {
+    // the register of an Inherited command, or the one named with `"`
+    // for the command being typed
+    let register = context.editor.selected_register.or(if context.focused {
+        context.editor.pending_register
+    } else {
+        None
+    });
+    if let Some(reg) = register {
         write(context, format!(" reg={} ", reg).into())
+    }
+}
+
+fn render_pending_keys<'a, F>(context: &mut RenderContext<'a>, write: F)
+where
+    F: Fn(&mut RenderContext<'a>, Span<'a>) + Copy,
+{
+    if context.focused && !context.editor.pending_keys.is_empty() {
+        write(context, format!(" {} ", context.editor.pending_keys).into())
     }
 }
 

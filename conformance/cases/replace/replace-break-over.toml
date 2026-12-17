@@ -1,0 +1,79 @@
+# Replace mode and `textwidth` (ticket 91, item 1): the line is broken where
+# the blank at the break and the characters after it had themselves replaced
+# text. `<BS>` back over the break puts back what the Oracle puts back.
+
+[defaults]
+buffer = "aaa bbbbcc\nnext\n"
+options = { textwidth = 10 }
+# A case with `<BS>` ends in Replace mode: after `<Esc>` the register `.` holds
+# the key, which has no character form.
+
+[[product]]
+name = 'over text: {keys}{back}{then}'
+keys = '{keys}{back}{then}'
+axes = [
+  [{ keys = 'Rxxx yyy zzz' }, { keys = 'Rxxx yyy zz' }, { keys = 'Rxxx yyy z' }, { keys = 'Rxxxx yyyy zzzz' }, { keys = 'Rxx yy zz ww' }, { keys = '2Rxxx yyy zzz' }, { keys = 'lRxx yyyy zzz' }],
+  [{ back = '<BS>' }, { back = '<BS><BS>' }, { back = '<BS><BS><BS>' }, { back = '<BS><BS><BS><BS>' }, { back = '<BS><BS><BS><BS><BS>' }, { back = '<BS><BS><BS><BS><BS><BS><BS><BS>' }],
+  [{ then = '' }],
+]
+
+[[product]]
+name = 'over text, left: {keys}{back}{then}'
+keys = '{keys}{back}{then}'
+axes = [
+  [{ keys = 'Rxxx yyy zzz' }, { keys = 'Rxxx yyy zz' }, { keys = 'Rxxx yyy z' }, { keys = 'Rxxxx yyyy zzzz' }, { keys = 'Rxx yy zz ww' }, { keys = '2Rxxx yyy zzz' }, { keys = 'lRxx yyyy zzz' }],
+  [{ back = '' }, { back = '<C-w>' }, { back = '<C-u>' }],
+  [{ then = '' }, { then = '<Esc>' }, { then = '<Esc>u' }],
+]
+
+[[product]]
+name = 'a longer line: {keys}{back}{then}'
+keys = '{keys}{back}{then}'
+buffer = "aaa bbbb cccc dddd\nnext\n"
+axes = [
+  [{ keys = 'Rxxx yyy zzz' }, { keys = 'Rxxx yyy zzz www' }, { keys = '$Rxxx yyy' }, { keys = 'wRxxxxxxxx yy' }],
+  [{ back = '<BS>' }, { back = '<BS><BS><BS>' }, { back = '<BS><BS><BS><BS>' }, { back = '<BS><BS><BS><BS><BS><BS>' }],
+  [{ then = '' }],
+]
+
+[[product]]
+name = 'a longer line, left: {keys}{back}{then}'
+keys = '{keys}{back}{then}'
+buffer = "aaa bbbb cccc dddd\nnext\n"
+axes = [
+  [{ keys = 'Rxxx yyy zzz' }, { keys = 'Rxxx yyy zzz www' }, { keys = 'wRxxxxxxxx yy' }],
+  [{ back = '' }, { back = '<C-w>' }, { back = '<C-u>' }],
+  [{ then = '' }, { then = '<Esc>' }],
+]
+
+[[product]]
+name = 'a longer line, from its end: {keys}{back}{then}'
+keys = '{keys}{back}{then}'
+buffer = "aaa bbbb cccc dddd\nnext\n"
+axes = [
+  [{ keys = '$Rxxx yyy' }],
+  [{ back = '' }, { back = '<C-w>' }],
+  [{ then = '' }, { then = '<Esc>' }],
+]
+
+[[product]]
+name = 'the last line: {keys}{back}{then}'
+keys = '{keys}{back}{then}'
+buffer = "aaa bbbbcc\n"
+axes = [
+  [{ keys = 'Rxxx yyy zzz' }, { keys = 'Rxxx yyy zzzzzzzz www' }],
+  [{ back = '' }, { back = '<BS><BS><BS>' }, { back = '<BS><BS><BS><BS>' }, { back = '<BS><BS><BS><BS><BS><BS><BS><BS><BS><BS><BS><BS>' }],
+  [{ then = '' }],
+]
+
+# every character of the line is another one, so that what is put back shows
+# where it was
+[[product]]
+name = 'other characters: {keys}{back}{then}'
+keys = '{keys}{back}{then}'
+buffer = "0123456789\nnext\n"
+axes = [
+  [{ keys = 'Rxxx yyy zzz' }, { keys = 'Rxx yy zz ww' }, { keys = 'Rxxxx yyyy zzzz' }, { keys = 'Rxxx yy zzzz' }, { keys = 'Rxx y zzzzzz' }, { keys = 'Rxx y zzzzzzQ' }, { keys = 'Rxxxxxx  zzz' }, { keys = 'Rxxxxx   zzz' }, { keys = 'Rxx y zzzzzzQ PPPPPPPPP' }],
+  [{ back = '<BS>' }, { back = '<BS><BS>' }, { back = '<BS><BS><BS>' }, { back = '<BS><BS><BS><BS>' }, { back = '<BS><BS><BS><BS><BS>' }, { back = '<BS><BS><BS><BS><BS><BS>' }, { back = '<BS><BS><BS><BS><BS><BS><BS>' }, { back = '<BS><BS><BS><BS><BS><BS><BS><BS>' }, { back = '<BS><BS><BS><BS><BS><BS><BS><BS><BS>' }, { back = '<BS><BS><BS><BS><BS><BS><BS><BS><BS><BS>' }, { back = '<BS><BS><BS><BS><BS><BS><BS><BS><BS><BS><BS>' }, { back = '<BS><BS><BS><BS><BS><BS><BS><BS><BS><BS><BS><BS>' }, { back = '<BS><BS><BS><BS><BS><BS><BS><BS><BS><BS><BS><BS><BS>' }],
+  [{ then = '' }],
+]

@@ -1,0 +1,316 @@
+# `:[range]foldd[oopen] {cmd}` and `:[range]folddoc[losed] {cmd}`
+# (`:help :folddoopen`): runs an Ex command at every line of the range that
+# is not in a closed fold, or that is in one. Without a range the lines are
+# those of the buffer. The lines are found before the command runs, and a
+# closed fold at an end of the range is taken whole.
+
+[defaults]
+buffer = """
+one
+  two words here
+three
+
+  five
+six
+seven seven
+eight
+nine
+ten
+"""
+
+# with no fold every line is open: here the command may move the lines
+[[product]]
+name = 'folddoopen, no fold: {keys}'
+keys = '{keys}'
+axes = [
+  [
+    { keys = ':folddoopen s/$/!/<CR>' },
+    { keys = ':folddoopen<CR>' },
+    { keys = ':3folddoopen s/$/!/<CR>' },
+    { keys = ':2,4folddoopen s/$/!/<CR>' },
+    { keys = ':folddoopen xyz<CR>' },
+    { keys = ':folddoopen! d<CR>' },
+    { keys = ':99folddoopen d<CR>' },
+    { keys = ':foldd s/$/!/<CR>' },
+    { keys = ':folddoopen d<CR>' },
+    { keys = ':folddoopen d x<CR>' },
+    { keys = ':2,4folddoopen d<CR>' },
+    { keys = ':folddoopen j<CR>' },
+    { keys = ':3,7folddoopen j<CR>' },
+    { keys = ':folddoopen m0<CR>' },
+    { keys = ':folddoopen t.<CR>' },
+    { keys = ':2,3folddoopen t$<CR>' },
+    { keys = ':folddoopen ><CR>' },
+    { keys = ':folddoopen s/e/E/|s/n/N/<CR>' },
+    { keys = ':folddoopen s/n/\r/<CR>' },
+    { keys = '4G:folddoopen k a<CR>' },
+  ],
+]
+
+# what the commands change is one undo step
+[[product]]
+name = 'folddoopen, no fold: {keys} then u'
+keys = '{keys}u'
+axes = [
+  [
+    { keys = ':folddoopen s/$/!/<CR>' },
+    { keys = ':folddoopen<CR>' },
+    { keys = ':3folddoopen s/$/!/<CR>' },
+    { keys = ':2,4folddoopen s/$/!/<CR>' },
+    { keys = ':folddoopen xyz<CR>' },
+    { keys = ':foldd s/$/!/<CR>' },
+    { keys = ':folddoopen m0<CR>' },
+    { keys = ':folddoopen t.<CR>' },
+    { keys = ':folddoopen ><CR>' },
+    { keys = ':folddoopen s/e/E/|s/n/N/<CR>' },
+    { keys = '4G:folddoopen k a<CR>' },
+  ],
+]
+
+[[case]]
+name = 'folddoopen in an empty buffer'
+keys = ':folddoopen s/$/!/<CR>'
+buffer = ""
+
+[[case]]
+name = 'folddoopen at a fold of one line in an empty buffer'
+keys = ':fold<CR>:set fml=0<CR>:folddoopen s/$/!/<CR>'
+buffer = ""
+
+# four folds: 2-8 holds 3-6, which holds 4-5; and 9-10
+[[product]]
+name = 'folddoopen, {state}: {range} {cmd}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{state}:{range}folddoopen {cmd}<CR>'
+axes = [
+  [
+    { state = '' },
+    { state = '7Gzo' },
+    { state = '4GzO' },
+    { state = '4GzOzc' },
+    { state = 'zR' },
+  ],
+  [
+    { range = '' },
+    { range = '3,9' },
+    { range = '7' },
+    { range = '1' },
+    { range = '4,5' },
+  ],
+  [
+    { cmd = 's/$/!/' },
+    { cmd = 's/e/E/g' },
+    { cmd = 'y A' },
+    { cmd = 'k a' },
+    { cmd = 'foldopen' },
+    { cmd = 'foldclose' },
+    { cmd = 'foldopen!' },
+    { cmd = 's/zzz/y/' },
+    { cmd = 's/^/> /|s/$/ !/' },
+    { cmd = 'xyz' },
+  ],
+]
+
+[[product]]
+name = 'folddoopen, nofoldenable: {range} {cmd}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>:set nofen<CR>:{range}folddoopen {cmd}<CR>'
+axes = [
+  [
+    { range = '' },
+    { range = '3,9' },
+  ],
+  [
+    { cmd = 's/$/!/' },
+    { cmd = 's/e/E/g' },
+    { cmd = 'y A' },
+    { cmd = 'k a' },
+  ],
+]
+
+[[product]]
+name = 'folddoopen, foldminlines {fml}: {cmd}'
+keys = ':set fml={fml}<CR>:4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>:folddoopen {cmd}<CR>'
+axes = [
+  [
+    { fml = '0' },
+    { fml = '2' },
+    { fml = '4' },
+    { fml = '7' },
+  ],
+  [
+    { cmd = 's/$/!/' },
+    { cmd = 's/e/E/g' },
+    { cmd = 'y A' },
+  ],
+]
+
+[[product]]
+name = 'folddoopen, pinned foldlevel: {cmd}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>:folddoopen {cmd}<CR>'
+options = { foldlevel = 1 }
+axes = [
+  [
+    { cmd = 's/$/!/' },
+    { cmd = 's/e/E/g' },
+    { cmd = 'y A' },
+    { cmd = 'k a' },
+  ],
+]
+
+# with no fold every line is open: here the command may move the lines
+[[product]]
+name = 'folddoclosed, no fold: {keys}'
+keys = '{keys}'
+axes = [
+  [
+    { keys = ':folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoclosed<CR>' },
+    { keys = ':3folddoclosed s/$/!/<CR>' },
+    { keys = ':2,4folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoclosed xyz<CR>' },
+    { keys = ':folddoclosed! d<CR>' },
+    { keys = ':99folddoclosed d<CR>' },
+    { keys = ':folddoc s/$/!/<CR>' },
+    { keys = ':folddoclosed d<CR>' },
+    { keys = ':folddoclosed d x<CR>' },
+    { keys = ':2,4folddoclosed d<CR>' },
+    { keys = ':folddoclosed j<CR>' },
+    { keys = ':3,7folddoclosed j<CR>' },
+    { keys = ':folddoclosed m0<CR>' },
+    { keys = ':folddoclosed t.<CR>' },
+    { keys = ':2,3folddoclosed t$<CR>' },
+    { keys = ':folddoclosed ><CR>' },
+    { keys = ':folddoclosed s/e/E/|s/n/N/<CR>' },
+    { keys = ':folddoclosed s/n/\r/<CR>' },
+    { keys = '4G:folddoclosed k a<CR>' },
+  ],
+]
+
+# what the commands change is one undo step
+[[product]]
+name = 'folddoclosed, no fold: {keys} then u'
+keys = '{keys}u'
+axes = [
+  [
+    { keys = ':folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoclosed<CR>' },
+    { keys = ':3folddoclosed s/$/!/<CR>' },
+    { keys = ':2,4folddoclosed s/$/!/<CR>' },
+    { keys = ':folddoclosed xyz<CR>' },
+    { keys = ':folddoc s/$/!/<CR>' },
+    { keys = ':folddoclosed m0<CR>' },
+    { keys = ':folddoclosed t.<CR>' },
+    { keys = ':folddoclosed ><CR>' },
+    { keys = ':folddoclosed s/e/E/|s/n/N/<CR>' },
+    { keys = '4G:folddoclosed k a<CR>' },
+  ],
+]
+
+[[case]]
+name = 'folddoclosed in an empty buffer'
+keys = ':folddoclosed s/$/!/<CR>'
+buffer = ""
+
+[[case]]
+name = 'folddoclosed at a fold of one line in an empty buffer'
+keys = ':fold<CR>:set fml=0<CR>:folddoclosed s/$/!/<CR>'
+buffer = ""
+
+# four folds: 2-8 holds 3-6, which holds 4-5; and 9-10
+[[product]]
+name = 'folddoclosed, {state}: {range} {cmd}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{state}:{range}folddoclosed {cmd}<CR>'
+axes = [
+  [
+    { state = '' },
+    { state = '7Gzo' },
+    { state = '4GzO' },
+    { state = '4GzOzc' },
+    { state = 'zR' },
+  ],
+  [
+    { range = '' },
+    { range = '3,9' },
+    { range = '7' },
+    { range = '1' },
+    { range = '4,5' },
+  ],
+  [
+    { cmd = 's/$/!/' },
+    { cmd = 's/e/E/g' },
+    { cmd = 'y A' },
+    { cmd = 'k a' },
+    { cmd = 'foldopen' },
+    { cmd = 'foldclose' },
+    { cmd = 'foldopen!' },
+    { cmd = 's/zzz/y/' },
+    { cmd = 's/^/> /|s/$/ !/' },
+    { cmd = 'xyz' },
+  ],
+]
+
+[[product]]
+name = 'folddoclosed, nofoldenable: {range} {cmd}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>:set nofen<CR>:{range}folddoclosed {cmd}<CR>'
+axes = [
+  [
+    { range = '' },
+    { range = '3,9' },
+  ],
+  [
+    { cmd = 's/$/!/' },
+    { cmd = 's/e/E/g' },
+    { cmd = 'y A' },
+    { cmd = 'k a' },
+  ],
+]
+
+[[product]]
+name = 'folddoclosed, foldminlines {fml}: {cmd}'
+keys = ':set fml={fml}<CR>:4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>:folddoclosed {cmd}<CR>'
+axes = [
+  [
+    { fml = '0' },
+    { fml = '2' },
+    { fml = '4' },
+    { fml = '7' },
+  ],
+  [
+    { cmd = 's/$/!/' },
+    { cmd = 's/e/E/g' },
+    { cmd = 'y A' },
+  ],
+]
+
+[[product]]
+name = 'folddoclosed, pinned foldlevel: {cmd}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>:folddoclosed {cmd}<CR>'
+options = { foldlevel = 1 }
+axes = [
+  [
+    { cmd = 's/$/!/' },
+    { cmd = 's/e/E/g' },
+    { cmd = 'y A' },
+    { cmd = 'k a' },
+  ],
+]
+
+[[product]]
+name = 'folddoopen, {state}: {range} {cmd} then u'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{state}:{range}folddoopen {cmd}<CR>u'
+axes = [
+  [
+    { state = '' },
+    { state = '7Gzo' },
+    { state = '4GzO' },
+    { state = 'zR' },
+  ],
+  [
+    { range = '' },
+    { range = '3,9' },
+    { range = '1' },
+    { range = '%' },
+  ],
+  [
+    { cmd = 's/$/!/' },
+  ],
+]

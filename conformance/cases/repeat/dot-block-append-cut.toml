@@ -1,0 +1,220 @@
+# `.` after blockwise `A`, and `A` itself, where the block cuts a wide
+# character in its first line and has lines below it. The Oracle puts the
+# last byte of the cut character in front of the appended text in those
+# lines: a byte that is no text. A Golden writes it as U+FFFD, and vilix
+# puts U+FFFD there (ticket 86, t86-01/A1): three bytes for the Oracle's
+# one, so the byte columns behind it in its line are two higher in vilix.
+# The cases that record such a column do not compare it (t86-01/A2):
+# `helix-term/tests/test/vim/visual_block.rs::the_byte_that_is_no_text_is_the_replacement_character`
+# pins what vilix has there.
+
+[defaults]
+buffer = "abcdefghijklmnop\nabcdefghijklmnop\na\tbcdefghi\n\tabcdefghi\n\ud55c\uae00\ud55c\uae00\ud55c\uae00\ud55c\uae00\na\ud55c\uae00\ud55c\uae00\ud55c\uae00\ud55c\uae00\nab\n\t\n"
+
+
+# Every field is compared
+[[product]]
+name = '{name}'
+keys = '{keys}'
+axes = [[
+  { name = 'AX<Esc> then 5j0l.', keys = 'l<C-v>j3lAX<Esc>5j0l.' },
+  { name = 'AX<Esc> then 5j0.u', keys = 'l<C-v>j3lAX<Esc>5j0.u' },
+  { name = 'AX<Esc> then 5j0.u<C-r>', keys = 'l<C-v>j3lAX<Esc>5j0.u<C-r>' },
+  { name = 'AX<Esc> then 5j0.yy', keys = 'l<C-v>j3lAX<Esc>5j0.yy' },
+  { name = 'AX<Esc> then 5j0.jyl', keys = 'l<C-v>j3lAX<Esc>5j0.jyl' },
+  { name = 'AX<Esc> then 5j0.jx', keys = 'l<C-v>j3lAX<Esc>5j0.jx' },
+  { name = 'AX<Esc> then 5j0.:s/X/Y/<CR>', keys = 'l<C-v>j3lAX<Esc>5j0.:s/X/Y/<CR>' },
+  { name = 'AX<Esc> then 5j0.j~', keys = 'l<C-v>j3lAX<Esc>5j0.j~' },
+  { name = 'AX<Esc> then 5j0.jrZ', keys = 'l<C-v>j3lAX<Esc>5j0.jrZ' },
+  { name = '<C-v>jAX<Esc> then 5j0.', keys = '<C-v>jAX<Esc>5j0.' },
+  { name = '<C-v>jAX<Esc> then 4j0.jj0.', keys = '<C-v>jAX<Esc>4j0.jj0.' },
+  { name = '<C-v>jAX<Esc> then 6j0.', keys = '<C-v>jAX<Esc>6j0.' },
+  { name = '<C-v>jAX<Esc> then 6j$.', keys = '<C-v>jAX<Esc>6j$.' },
+  { name = '<C-v>jAX<Esc> then 5j0.G.', keys = '<C-v>jAX<Esc>5j0.G.' },
+  { name = '<C-v>jlAX<Esc> then 5j0l.', keys = '<C-v>jlAX<Esc>5j0l.' },
+  { name = '<C-v>jlAX<Esc> then 4j0.', keys = '<C-v>jlAX<Esc>4j0.' },
+  { name = '<C-v>jlAX<Esc> then 4j0l.', keys = '<C-v>jlAX<Esc>4j0l.' },
+  { name = '<C-v>jlAX<Esc> then 4j0.jj0.', keys = '<C-v>jlAX<Esc>4j0.jj0.' },
+  { name = '<C-v>jlAX<Esc> then 6j0.', keys = '<C-v>jlAX<Esc>6j0.' },
+  { name = '<C-v>jlAX<Esc> then 6j$.', keys = '<C-v>jlAX<Esc>6j$.' },
+  { name = '<C-v>jlAX<Esc> then 5j0.G.', keys = '<C-v>jlAX<Esc>5j0.G.' },
+  { name = 'l<C-v>jlAX<Esc> then 5j0l.', keys = 'l<C-v>jlAX<Esc>5j0l.' },
+  { name = 'l<C-v>jlAX<Esc> then 4j0.', keys = 'l<C-v>jlAX<Esc>4j0.' },
+  { name = 'l<C-v>jlAX<Esc> then 4j0l.', keys = 'l<C-v>jlAX<Esc>4j0l.' },
+  { name = 'l<C-v>jlAX<Esc> then 4j0.jj0.', keys = 'l<C-v>jlAX<Esc>4j0.jj0.' },
+  { name = 'l<C-v>jlAX<Esc> then 6j0.', keys = 'l<C-v>jlAX<Esc>6j0.' },
+  { name = 'l<C-v>jlAX<Esc> then 6j$.', keys = 'l<C-v>jlAX<Esc>6j$.' },
+  { name = 'l<C-v>jlAX<Esc> then 5j0.G.', keys = 'l<C-v>jlAX<Esc>5j0.G.' },
+  { name = 'l<C-v>jllAX<Esc> then 5j0.', keys = 'l<C-v>jllAX<Esc>5j0.' },
+  { name = 'l<C-v>jllAX<Esc> then 4j0.jj0.', keys = 'l<C-v>jllAX<Esc>4j0.jj0.' },
+  { name = 'l<C-v>jllAX<Esc> then 6j0.', keys = 'l<C-v>jllAX<Esc>6j0.' },
+  { name = 'l<C-v>jllAX<Esc> then 6j$.', keys = 'l<C-v>jllAX<Esc>6j$.' },
+  { name = 'l<C-v>jllAX<Esc> then 5j0.G.', keys = 'l<C-v>jllAX<Esc>5j0.G.' },
+  { name = 'l<C-v>2j3lAX<Esc> then 5j0l.', keys = 'l<C-v>2j3lAX<Esc>5j0l.' },
+  { name = 'l<C-v>2j3lAX<Esc> then 4j0.', keys = 'l<C-v>2j3lAX<Esc>4j0.' },
+  { name = 'l<C-v>2j3lAX<Esc> then 4j0l.', keys = 'l<C-v>2j3lAX<Esc>4j0l.' },
+  { name = 'l<C-v>2j3lAX<Esc> then 4j0.jj0.', keys = 'l<C-v>2j3lAX<Esc>4j0.jj0.' },
+  { name = 'l<C-v>2j3lAX<Esc> then 6j0.', keys = 'l<C-v>2j3lAX<Esc>6j0.' },
+  { name = 'l<C-v>2j3lAX<Esc> then 6j$.', keys = 'l<C-v>2j3lAX<Esc>6j$.' },
+  { name = 'l<C-v>2j3lAX<Esc> then 5j0.G.', keys = 'l<C-v>2j3lAX<Esc>5j0.G.' },
+  { name = 'l<C-v>j3l3AX<Esc> then 5j0l.', keys = 'l<C-v>j3l3AX<Esc>5j0l.' },
+  { name = 'l<C-v>j3l3AX<Esc> then 4j0.', keys = 'l<C-v>j3l3AX<Esc>4j0.' },
+  { name = 'l<C-v>j3l3AX<Esc> then 4j0l.', keys = 'l<C-v>j3l3AX<Esc>4j0l.' },
+  { name = 'l<C-v>j3l3AX<Esc> then 4j0.jj0.', keys = 'l<C-v>j3l3AX<Esc>4j0.jj0.' },
+  { name = 'l<C-v>j3l3AX<Esc> then 6j0.', keys = 'l<C-v>j3l3AX<Esc>6j0.' },
+  { name = 'l<C-v>j3l3AX<Esc> then 6j$.', keys = 'l<C-v>j3l3AX<Esc>6j$.' },
+  { name = 'l<C-v>j3l3AX<Esc> then 5j0.G.', keys = 'l<C-v>j3l3AX<Esc>5j0.G.' },
+  { name = 'l<C-v>j3lA한<Esc> then 5j0l.', keys = 'l<C-v>j3lA한<Esc>5j0l.' },
+  { name = 'l<C-v>j3lA한<Esc> then 4j0.', keys = 'l<C-v>j3lA한<Esc>4j0.' },
+  { name = 'l<C-v>j3lA한<Esc> then 4j0l.', keys = 'l<C-v>j3lA한<Esc>4j0l.' },
+  { name = 'l<C-v>j3lA한<Esc> then 4j0.jj0.', keys = 'l<C-v>j3lA한<Esc>4j0.jj0.' },
+  { name = 'l<C-v>j3lA한<Esc> then 6j0.', keys = 'l<C-v>j3lA한<Esc>6j0.' },
+  { name = 'l<C-v>j3lA한<Esc> then 6j$.', keys = 'l<C-v>j3lA한<Esc>6j$.' },
+  { name = 'l<C-v>j3lA한<Esc> then 5j0.G.', keys = 'l<C-v>j3lA한<Esc>5j0.G.' },
+  { name = 'l<C-v>j3lA<Esc> then 5j0l.', keys = 'l<C-v>j3lA<Esc>5j0l.' },
+  { name = 'l<C-v>j3lA<Esc> then 4j0.', keys = 'l<C-v>j3lA<Esc>4j0.' },
+  { name = 'l<C-v>j3lA<Esc> then 4j0l.', keys = 'l<C-v>j3lA<Esc>4j0l.' },
+  { name = 'l<C-v>j3lA<Esc> then 4j0.jj0.', keys = 'l<C-v>j3lA<Esc>4j0.jj0.' },
+  { name = 'l<C-v>j3lA<Esc> then 6j0.', keys = 'l<C-v>j3lA<Esc>6j0.' },
+  { name = 'l<C-v>j3lA<Esc> then 6j$.', keys = 'l<C-v>j3lA<Esc>6j$.' },
+  { name = 'l<C-v>j3lA<Esc> then 5j0.G.', keys = 'l<C-v>j3lA<Esc>5j0.G.' },
+  { name = 'l<C-v>j5lAX<Esc> then 5j0l.', keys = 'l<C-v>j5lAX<Esc>5j0l.' },
+  { name = 'l<C-v>j5lAX<Esc> then 4j0.', keys = 'l<C-v>j5lAX<Esc>4j0.' },
+  { name = 'l<C-v>j5lAX<Esc> then 4j0l.', keys = 'l<C-v>j5lAX<Esc>4j0l.' },
+  { name = 'l<C-v>j5lAX<Esc> then 4j0.jj0.', keys = 'l<C-v>j5lAX<Esc>4j0.jj0.' },
+  { name = 'l<C-v>j5lAX<Esc> then 6j0.', keys = 'l<C-v>j5lAX<Esc>6j0.' },
+  { name = 'l<C-v>j5lAX<Esc> then 6j$.', keys = 'l<C-v>j5lAX<Esc>6j$.' },
+  { name = 'l<C-v>j5lAX<Esc> then 5j0.G.', keys = 'l<C-v>j5lAX<Esc>5j0.G.' },
+  { name = 'no dot: 5j<C-v>j3lAX<Esc>', keys = '5j<C-v>j3lAX<Esc>' },
+  { name = 'no dot: 5j<C-v>jllAX<Esc>', keys = '5j<C-v>jllAX<Esc>' },
+  { name = 'no dot: 5j<C-v>2j3lAX<Esc>', keys = '5j<C-v>2j3lAX<Esc>' },
+  { name = 'no dot: 5jl<C-v>jlAX<Esc>', keys = '5jl<C-v>jlAX<Esc>' },
+  { name = 'no dot: 4j<C-v>2jlAX<Esc>', keys = '4j<C-v>2jlAX<Esc>' },
+  { name = 'no dot: 4jl<C-v>2jAX<Esc>', keys = '4jl<C-v>2jAX<Esc>' },
+  { name = 'no dot: 6j<C-v>kllAX<Esc>', keys = '6j<C-v>kllAX<Esc>' },
+  { name = 'no dot: 6j<C-v>klllAX<Esc>', keys = '6j<C-v>klllAX<Esc>' },
+  { name = 'no dot: 6jl<C-v>kkAX<Esc>', keys = '6jl<C-v>kkAX<Esc>' },
+]]
+
+# Every field is compared: an empty line under the cut character
+[[product]]
+name = '{name}'
+keys = '{keys}'
+buffer = "abcdefghijklmnop\nabcdefghijklmnop\na\ud55c\uae00\ud55c\uae00\ud55c\uae00\ud55c\uae00\n\na\ud55c\uae00\nb\n\u6f22\u5b57\n"
+axes = [[
+  { name = 'an empty line under it: l<C-v>j3lAX<Esc> then 4j0l.', keys = 'l<C-v>j3lAX<Esc>4j0l.' },
+  { name = 'an empty line under it: l<C-v>j3lAX<Esc> then G.', keys = 'l<C-v>j3lAX<Esc>G.' },
+  { name = 'an empty line under it: l<C-v>j3lAX<Esc> then 2j0.u', keys = 'l<C-v>j3lAX<Esc>2j0.u' },
+  { name = 'an empty line under it: l<C-v>j3lAX<Esc> then 4j0.jyl', keys = 'l<C-v>j3lAX<Esc>4j0.jyl' },
+  { name = 'an empty line under it: l<C-v>jlAX<Esc> then 4j0l.', keys = 'l<C-v>jlAX<Esc>4j0l.' },
+  { name = 'an empty line under it: l<C-v>jlAX<Esc> then G.', keys = 'l<C-v>jlAX<Esc>G.' },
+  { name = 'an empty line under it: l<C-v>jlAX<Esc> then 2j0.u', keys = 'l<C-v>jlAX<Esc>2j0.u' },
+  { name = 'an empty line under it: l<C-v>jlAX<Esc> then 4j0.jyl', keys = 'l<C-v>jlAX<Esc>4j0.jyl' },
+  { name = 'an empty line under it: l<C-v>jllAX<Esc> then 2j0.', keys = 'l<C-v>jllAX<Esc>2j0.' },
+  { name = 'an empty line under it: l<C-v>jllAX<Esc> then 4j0.', keys = 'l<C-v>jllAX<Esc>4j0.' },
+  { name = 'an empty line under it: l<C-v>jllAX<Esc> then G.', keys = 'l<C-v>jllAX<Esc>G.' },
+  { name = 'an empty line under it: l<C-v>jllAX<Esc> then 2j0.u', keys = 'l<C-v>jllAX<Esc>2j0.u' },
+  { name = 'an empty line under it: l<C-v>jllAX<Esc> then 4j0.jyl', keys = 'l<C-v>jllAX<Esc>4j0.jyl' },
+  { name = 'an empty line under it: <C-v>jllAX<Esc> then 2j0.', keys = '<C-v>jllAX<Esc>2j0.' },
+  { name = 'an empty line under it: <C-v>jllAX<Esc> then 4j0.', keys = '<C-v>jllAX<Esc>4j0.' },
+  { name = 'an empty line under it: <C-v>jllAX<Esc> then G.', keys = '<C-v>jllAX<Esc>G.' },
+  { name = 'an empty line under it: <C-v>jllAX<Esc> then 2j0.u', keys = '<C-v>jllAX<Esc>2j0.u' },
+  { name = 'an empty line under it: <C-v>jllAX<Esc> then 4j0.jyl', keys = '<C-v>jllAX<Esc>4j0.jyl' },
+]]
+
+# Not compared: marks.]
+[[product]]
+name = '{name}'
+keys = '{keys}'
+skip = ['marks.]']
+skip_reason = 'the byte of the Oracle that is no text is U+FFFD in vilix, three bytes for one'
+axes = [[
+  { name = 'AX<Esc> then 5j0.', keys = 'l<C-v>j3lAX<Esc>5j0.' },
+  { name = 'AX<Esc> then 5j0..', keys = 'l<C-v>j3lAX<Esc>5j0..' },
+  { name = 'AX<Esc> then 5j02.', keys = 'l<C-v>j3lAX<Esc>5j02.' },
+  { name = 'AX<Esc> then 5j0.j0y$', keys = 'l<C-v>j3lAX<Esc>5j0.j0y$' },
+  { name = 'AX<Esc> then 5j0.j$h', keys = 'l<C-v>j3lAX<Esc>5j0.j$h' },
+  { name = '<C-v>jAX<Esc> then 5j0l.', keys = '<C-v>jAX<Esc>5j0l.' },
+  { name = '<C-v>jAX<Esc> then 4j0.', keys = '<C-v>jAX<Esc>4j0.' },
+  { name = '<C-v>jAX<Esc> then 4j0l.', keys = '<C-v>jAX<Esc>4j0l.' },
+  { name = '<C-v>jlAX<Esc> then 5j0.', keys = '<C-v>jlAX<Esc>5j0.' },
+  { name = 'l<C-v>jlAX<Esc> then 5j0.', keys = 'l<C-v>jlAX<Esc>5j0.' },
+  { name = 'l<C-v>jllAX<Esc> then 5j0l.', keys = 'l<C-v>jllAX<Esc>5j0l.' },
+  { name = 'l<C-v>jllAX<Esc> then 4j0.', keys = 'l<C-v>jllAX<Esc>4j0.' },
+  { name = 'l<C-v>jllAX<Esc> then 4j0l.', keys = 'l<C-v>jllAX<Esc>4j0l.' },
+  { name = 'l<C-v>2j3lAX<Esc> then 5j0.', keys = 'l<C-v>2j3lAX<Esc>5j0.' },
+  { name = 'l<C-v>j3l3AX<Esc> then 5j0.', keys = 'l<C-v>j3l3AX<Esc>5j0.' },
+  { name = 'l<C-v>j3lA한<Esc> then 5j0.', keys = 'l<C-v>j3lA한<Esc>5j0.' },
+  { name = 'l<C-v>j3lA<Esc> then 5j0.', keys = 'l<C-v>j3lA<Esc>5j0.' },
+  { name = 'l<C-v>j5lAX<Esc> then 5j0.', keys = 'l<C-v>j5lAX<Esc>5j0.' },
+  { name = 'no dot: 5j<C-v>jlAX<Esc>', keys = '5j<C-v>jlAX<Esc>' },
+]]
+
+# Not compared: marks.]
+[[product]]
+name = '{name}'
+keys = '{keys}'
+buffer = "abcdefghijklmnop\nabcdefghijklmnop\na\ud55c\uae00\ud55c\uae00\ud55c\uae00\ud55c\uae00\n\na\ud55c\uae00\nb\n\u6f22\u5b57\n"
+skip = ['marks.]']
+skip_reason = 'the byte of the Oracle that is no text is U+FFFD in vilix, three bytes for one'
+axes = [[
+  { name = 'an empty line under it: l<C-v>j3lAX<Esc> then 2j0.', keys = 'l<C-v>j3lAX<Esc>2j0.' },
+  { name = 'an empty line under it: l<C-v>j3lAX<Esc> then 4j0.', keys = 'l<C-v>j3lAX<Esc>4j0.' },
+  { name = 'an empty line under it: l<C-v>jlAX<Esc> then 2j0.', keys = 'l<C-v>jlAX<Esc>2j0.' },
+  { name = 'an empty line under it: l<C-v>jlAX<Esc> then 4j0.', keys = 'l<C-v>jlAX<Esc>4j0.' },
+  { name = 'an empty line under it: l<C-v>jllAX<Esc> then 4j0l.', keys = 'l<C-v>jllAX<Esc>4j0l.' },
+  { name = 'an empty line under it: <C-v>jllAX<Esc> then 4j0l.', keys = '<C-v>jllAX<Esc>4j0l.' },
+]]
+
+# Not compared: cursor, marks.]
+[[product]]
+name = '{name}'
+keys = '{keys}'
+skip = ['cursor', 'marks.]']
+skip_reason = 'the byte of the Oracle that is no text is U+FFFD in vilix, three bytes for one'
+axes = [[
+  { name = 'AX<Esc> then 5j0.j$ga', keys = 'l<C-v>j3lAX<Esc>5j0.j$ga' },
+]]
+
+# Not compared: cursor, marks.[, marks.]
+[[product]]
+name = '{name}'
+keys = '{keys}'
+skip = ['cursor', 'marks.[', 'marks.]']
+skip_reason = 'the byte of the Oracle that is no text is U+FFFD in vilix, three bytes for one'
+axes = [[
+  { name = 'AX<Esc> then 5j0.j$yl', keys = 'l<C-v>j3lAX<Esc>5j0.j$yl' },
+  { name = 'AX<Esc> then 5j0.jJ', keys = 'l<C-v>j3lAX<Esc>5j0.jJ' },
+]]
+
+# Not compared: marks.., marks.[, marks.]
+[[product]]
+name = '{name}'
+keys = '{keys}'
+skip = ['marks..', 'marks.[', 'marks.]']
+skip_reason = 'the byte of the Oracle that is no text is U+FFFD in vilix, three bytes for one'
+axes = [[
+  { name = 'AX<Esc> then 5j0.j$x', keys = 'l<C-v>j3lAX<Esc>5j0.j$x' },
+]]
+
+# Not compared: cursor, marks.., marks.[, marks.]
+[[product]]
+name = '{name}'
+keys = '{keys}'
+skip = ['cursor', 'marks..', 'marks.[', 'marks.]']
+skip_reason = 'the byte of the Oracle that is no text is U+FFFD in vilix, three bytes for one'
+axes = [[
+  { name = 'AX<Esc> then 5j0.j$~', keys = 'l<C-v>j3lAX<Esc>5j0.j$~' },
+  { name = 'AX<Esc> then 5j0.j$rZ', keys = 'l<C-v>j3lAX<Esc>5j0.j$rZ' },
+]]
+
+# Not compared: cursor, marks.., marks.[, marks.], marks.^
+[[product]]
+name = '{name}'
+keys = '{keys}'
+skip = ['cursor', 'marks..', 'marks.[', 'marks.]', 'marks.^']
+skip_reason = 'the byte of the Oracle that is no text is U+FFFD in vilix, three bytes for one'
+axes = [[
+  { name = 'AX<Esc> then 5j0.j$i!<Esc>', keys = 'l<C-v>j3lAX<Esc>5j0.j$i!<Esc>' },
+  { name = 'AX<Esc> then 5j0.jA!<Esc>', keys = 'l<C-v>j3lAX<Esc>5j0.jA!<Esc>' },
+]]

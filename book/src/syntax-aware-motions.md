@@ -1,66 +1,27 @@
-## Moving the selection with syntax-aware motions
+# Syntax navigation
 
-`Alt-p`, `Alt-o`, `Alt-i`, and `Alt-n` (or `Alt` and arrow keys) allow you to move the 
-selection according to its location in the syntax tree. For example, many languages have the
-following syntax for function calls:
+Vim motions such as `{` remain textual. To navigate by syntax tree instead, use the [Leader menu](./mappings.md#the-leader-menu). For example, `<Leader>]f` jumps to the next function and `<Leader>[f` to the previous one. `<Leader>to` selects the enclosing syntax node in Visual mode; `<Leader>ti` shrinks the area again. These commands need a grammar for the buffer's language.
 
-```js
-func(arg1, arg2, arg3);
-```
+## To the next or previous object
 
-A function call might be parsed by tree-sitter into a tree like the following.
+| Keys | Ex command | Goes to the start of the next / previous |
+| --- | --- | --- |
+| `<Leader>]f`, `<Leader>[f` | `:goto-next-function`, `:goto-previous-function` | function |
+| `<Leader>]t`, `<Leader>[t` | `:goto-next-class`, `:goto-previous-class` | class or type definition |
+| `<Leader>]a`, `<Leader>[a` | `:goto-next-argument`, `:goto-previous-argument` | argument or parameter |
+| `<Leader>]c`, `<Leader>[c` | `:goto-next-comment`, `:goto-previous-comment` | comment |
+| `<Leader>]T`, `<Leader>[T` | `:goto-next-test`, `:goto-previous-test` | test |
+| `<Leader>]e`, `<Leader>[e` | `:goto-next-entry`, `:goto-previous-entry` | entry of a data structure |
+| `<Leader>]x`, `<Leader>[x` | `:goto-next-xml-element`, `:goto-previous-xml-element` | (X)HTML element |
 
-```tsq
-(call
-  function: (identifier) ; func
-  arguments:
-    (arguments           ; (arg1, arg2, arg3)
-      (identifier)       ; arg1
-      (identifier)       ; arg2
-      (identifier)))     ; arg3
-```
+A count goes that many objects on, `Ctrl-o` goes back, and `<Leader>.` repeats the motion. The objects are the ones the textobject query of the language captures, the same as for the [Text objects](./textobjects.md) `af`, `ac`, `aa`, `aC`, `aT`, `ae` and `ax`: so `<Leader>]f` followed by `vaf` selects the function the cursor went to.
 
-Use `:tree-sitter-subtree` to view the syntax tree of the primary selection. In
-a more intuitive tree format:
+In Visual mode these motions take whole objects in. Going forward, the area reaches to the last character of the next object: `v<Leader>]f<Leader>]f` selects from the cursor through the second function after it. Going back from there gives the last function up again, and the area ends with the one before it. An object that ends before the place the area was started from is gone backwards to: the area then reaches from that place back to the first character of the object.
 
-```text
-            ┌────┐
-            │call│
-      ┌─────┴────┴─────┐
-      │                │
-┌─────▼────┐      ┌────▼────┐
-│identifier│      │arguments│
-│  "func"  │ ┌────┴───┬─────┴───┐
-└──────────┘ │        │         │
-             │        │         │
-   ┌─────────▼┐  ┌────▼─────┐  ┌▼─────────┐
-   │identifier│  │identifier│  │identifier│
-   │  "arg1"  │  │  "arg2"  │  │  "arg3"  │
-   └──────────┘  └──────────┘  └──────────┘
-```
+## The matching bracket
 
-If you have a selection that wraps `arg1` (see the tree above), and you use
-`Alt-n`, it will select the next sibling in the syntax tree: `arg2`.
+`%` is Vim's and matches brackets by the text. `<Leader>tm` (`:match-brackets`) asks the syntax tree: a bracket in a string or a comment matches none, and from inside a pair the cursor goes to the bracket that closes it. In a buffer with no grammar it matches by the text, from a bracket only.
 
-```js
-// before
-func([arg1], arg2, arg3)
-// after
-func(arg1, [arg2], arg3);
-```
+## Symbols of the syntax tree
 
-Similarly, `Alt-o` will expand the selection to the parent node, in this case, the
-arguments node.
-
-```js
-func[(arg1, arg2, arg3)];
-```
-
-There is also some nuanced behavior that prevents you from getting stuck on a
-node with no sibling. When using `Alt-p` with a selection on `arg1`, the previous
-child node will be selected. In the event that `arg1` does not have a previous
-sibling, the selection will move up the syntax tree and select the previous
-element. As a result, using `Alt-p` with a selection on `arg1` will move the
-selection to the "func" `identifier`.
-
-[lang-support]: ./lang-support.md
+`<Leader>s` and `<Leader>S` list the symbols a language server reports, and those of the syntax tree where no server does. `:syntax-symbol-picker` and `:syntax-workspace-symbol-picker` always ask the syntax tree: they list what the tags query of the grammar finds, in the buffer and in the files of the workspace.

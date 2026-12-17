@@ -1,0 +1,187 @@
+# `:{range}!{filter}` and `:!{cmd}` (`:help :range!`, `:help :!`). The filters
+# are commands any POSIX system has.
+
+[defaults]
+buffer = """
+pear
+  Apple
+fig tree
+apple
+banana
+
+cherry
+"""
+cursor = [3, 4]
+
+[[product]]
+name = 'plain: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':.!tr a-z A-Z<CR>' },
+  { keys = ':!tr a-z A-Z<CR>' },
+  { keys = ':%!LC_ALL=C sort<CR>' },
+  { keys = ':%!LC_ALL=C sort -r<CR>' },
+  { keys = ':2,4!LC_ALL=C sort<CR>' },
+  { keys = ':2,4 !LC_ALL=C sort<CR>' },
+  { keys = ':2,4! LC_ALL=C sort<CR>' },
+  { keys = ':.,+2!cat<CR>' },
+  { keys = ':.!cat<CR>' },
+  { keys = ':1!cat<CR>' },
+  { keys = ':$!tr a-z A-Z<CR>' },
+  { keys = ':1!tr a-z A-Z<CR>' },
+  { keys = ':6!cat<CR>' },
+  { keys = ':%!cat<CR>' },
+  { keys = ':%!tr -d a | LC_ALL=C sort<CR>' },
+  { keys = ':2,3!sed s/e/E/<CR>' },
+  { keys = ":2,3!sed 's/e/|/'<CR>" },
+  { keys = ':4,$!LC_ALL=C sort|head -n 1<CR>' },
+]]
+
+[[product]]
+name = 'more lines and fewer: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ":2,3!printf 'x\\ny\\nz\\n'<CR>" },
+  { keys = ":.!printf '  x\\ny\\n'<CR>" },
+  { keys = ":2,3!printf 'x'<CR>" },
+  { keys = ":2,3!printf 'x\\n\\n'<CR>" },
+  { keys = ":2,3!printf '\\n'<CR>" },
+  { keys = ':2,3!true<CR>' },
+  { keys = ':.!true<CR>' },
+  { keys = ':1!true<CR>' },
+  { keys = ':$!true<CR>' },
+  { keys = ':6,$!true<CR>' },
+  { keys = ':%!true<CR>' },
+  { keys = ':1,2!true<CR>' },
+  { keys = ':%!head -n 2<CR>' },
+  { keys = ":$!printf 'x\\ny\\n'<CR>" },
+  { keys = ":1!printf 'x\\ny\\n'<CR>" },
+  { keys = ':2,5!uniq<CR>' },
+  { keys = ":%!printf '한글\\n漢字 e\\314\\201\\n'<CR>" },
+]]
+
+[[product]]
+name = 'a count, Visual mode and marks: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = '3:!LC_ALL=C sort<CR>' },
+  { keys = 'Vj:!LC_ALL=C sort -r<CR>' },
+  { keys = 'vjj:!LC_ALL=C sort<CR>' },
+  { keys = 'vG:!true<CR>' },
+  { keys = 'majmbjmc:2,4!LC_ALL=C sort<CR>' },
+  { keys = 'majmbjmc:3,4!true<CR>' },
+  { keys = 'majmbjmc:2,3!cat<CR>' },
+  { keys = "majmbjmc:3!printf 'x\\ny\\n'<CR>" },
+  { keys = "ma:1!printf 'x\\ny\\n'<CR>" },
+  { keys = "ma:.!cat<CR>" },
+  { keys = ':set startofline<CR>:2,4!LC_ALL=C sort<CR>' },
+  { keys = ':set nostartofline<CR>:2,4!LC_ALL=C sort<CR>' },
+  { keys = ':.,+1!tr a-z A-Z<CR>:.!!<CR>' },
+  { keys = ':.!tr a-z A-Z<CR>j:.!!<CR>' },
+  { keys = ':.!tr a-z A-Z<CR>j!!!<CR>' },
+  { keys = ':.!echo \!<CR>' },
+  { keys = ':.!echo a<CR>j:.!! b<CR>' },
+  { keys = ':2,4!LC_ALL=C sort<CR>:<C-r>:<CR>' },
+  { keys = 'majmbjmc:3,5!head -n 2<CR>' },
+  { keys = ':.!echo a<CR>j:.!!xb<CR>' },
+  { keys = ':.!echo a<CR>j:.!echo ! b<CR>' },
+  { keys = ':.!echo a<CR>j:.!echo c!d<CR>' },
+  { keys = ':.!echo a<CR>:!echo b<CR>j:.!!<CR>' },
+  { keys = ':2,4!LC_ALL=C sort<CR>o<C-r>:<Esc>' },
+]]
+
+[[product]]
+name = 'undone and redone: {keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [
+    { keys = ':%!LC_ALL=C sort<CR>' },
+    { keys = ':2,4!LC_ALL=C sort<CR>' },
+    { keys = ':.!tr a-z A-Z<CR>' },
+    { keys = ':5,$!LC_ALL=C sort<CR>' },
+    { keys = ":2,3!printf 'x\\ny\\nz\\n'<CR>" },
+    { keys = ':4,5!true<CR>' },
+    { keys = ':.!true<CR>' },
+    { keys = ':6,$!true<CR>' },
+    { keys = ':%!true<CR>' },
+    { keys = ':.,+1!cat<CR>' },
+    { keys = 'gg:5,6!cat<CR>' },
+    { keys = 'G:1,2!LC_ALL=C sort<CR>' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }, { then = 'uu' }, { then = 'j' }, { then = 'x' }],
+]
+
+[[product]]
+name = 'a command that is no filter: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':!true<CR>' },
+  { keys = ':!true<CR>x' },
+  { keys = ':!true|x<CR>' },
+  { keys = ':!false<CR>' },
+  { keys = ':!<CR>' },
+  { keys = ':!!<CR>' },
+  { keys = ':.!!<CR>' },
+  { keys = ':.!<CR>' },
+  { keys = ':.!false<CR>' },
+  { keys = ":.!printf 'x\\n'; false<CR>" },
+  { keys = ':.!no-such-command-of-vilix 2>/dev/null<CR>' },
+  { keys = ':9!cat<CR>' },
+  { keys = ':0!cat<CR>' },
+  { keys = ':0,1!tr a-z A-Z<CR>' },
+  { keys = ':set nomodifiable<CR>:.!tr a-z A-Z<CR>' },
+  { keys = ':set nomodifiable<CR>:%!LC_ALL=C sort<CR>' },
+  { keys = ':set nomodifiable<CR>:!true<CR>' },
+  { keys = ':set nomodifiable<CR>:.!<CR>' },
+  { keys = ':set nomodifiable<CR>!!tr a-z A-Z<CR>' },
+  { keys = ':set nomodifiable<CR>!jtr a-z A-Z<CR>' },
+  { keys = ':set nomodifiable<CR>!ktr a-z A-Z<CR>' },
+  { keys = ':set nomodifiable<CR>vj!tr a-z A-Z<CR>' },
+  { keys = ':set nomodifiable<CR>vk!tr a-z A-Z<CR>' },
+  { keys = '!ktr a-z A-Z<CR>' },
+  { keys = 'vk!tr a-z A-Z<CR>' },
+  { keys = ':set nomodifiable<CR>Vj!tr a-z A-Z<CR>' },
+  { keys = ':.!echo x; echo y >&2<CR>' },
+]]
+
+[[product]]
+name = 'an empty buffer: {keys}'
+keys = '{keys}'
+buffer = ""
+cursor = [1, 0]
+axes = [[
+  { keys = ':.!cat<CR>' },
+  { keys = ':.!true<CR>' },
+  { keys = ":.!printf 'x\\ny\\n'<CR>" },
+  { keys = ":.!printf 'x\\ny\\n'<CR>u" },
+  { keys = ':%!true<CR>u' },
+]]
+
+# An undo of a filter puts the lines back above what the filter wrote and
+# deletes that: the lowercase marks and the Visual area are what they were
+# before the filter, an uppercase mark in the lines that go is in the line
+# below the lines put back. A redo leaves an uppercase mark of the lines
+# that go in the first of them.
+[[product]]
+name = 'marks: {marks}{keys}'
+keys = '{marks}{keys}'
+axes = [
+  [{ marks = '2G3lmamA3GmbmB5GmcmC' }],
+  [
+    { keys = ':2,3!tr a-z A-Z<CR>u' },
+    { keys = ':2,3!tr a-z A-Z<CR>u<C-r>' },
+    { keys = ':2,3!tr a-z A-Z<CR>u<C-r>u' },
+    { keys = ':2,3!sed p<CR>u' },
+    { keys = ':2,3!sed p<CR>u<C-r>' },
+    { keys = ':2,4!head -2<CR>u' },
+    { keys = ':2,4!head -2<CR>u<C-r>' },
+    { keys = ':2,3!sed p<CR>4GlmA5Gmau' },
+    { keys = ':2,3!sed p<CR>4GlmA5Gmau<C-r>' },
+    { keys = ':2,3!sed p<CR>u3GlmAma<C-r>' },
+    { keys = ':2,3!sed p<CR>u3GlmAma<C-r>u' },
+    { keys = 'Vk<Esc>:2,6!sed p<CR>u' },
+    { keys = 'Vk<Esc>:2,6!sed p<CR>u<C-r>' },
+    { keys = "Vk<Esc>:'<lt>,'>!tr a-z A-Z<CR>u" },
+    { keys = '!ktr a-z A-Z<CR>u' },
+  ],
+]

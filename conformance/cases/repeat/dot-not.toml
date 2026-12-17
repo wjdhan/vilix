@@ -1,0 +1,118 @@
+# What is no Change: a Motion, a yank, an Ex command, undo, a scroll. `.`
+# repeats the Change before it. And `.` in a mapping.
+
+[defaults]
+buffer = """
+one two three four five six seven eight nine ten
+second line with some words in it
+third line
+fourth line
+last line
+"""
+
+[[product]]
+name = 'x{keys}.'
+keys = 'x{keys}.'
+cursor = [1, 4]
+axes = [
+  [
+    { keys = 'w' }, { keys = '3w' }, { keys = 'j' }, { keys = 'G' }, { keys = 'fe' }, { keys = '/line<CR>' },
+    { keys = 'yw' }, { keys = 'yy' }, { keys = '"ayiw' }, { keys = 'Y' }, { keys = 'vey' }, { keys = 'Vjy' },
+    { keys = ':set sw=4<CR>' }, { keys = ':undo<CR>' }, { keys = ':undo<CR>:redo<CR>' }, { keys = ':noh<CR>' },
+    { keys = ':delmarks a<CR>' }, { keys = ':nmap Q dd<CR>' }, { keys = ':earlier 1<CR>' }, { keys = 'u' }, { keys = 'u<C-r>' }, { keys = '<C-e>' },
+    { keys = 'zz' }, { keys = 'ma' }, { keys = 'mawd`au' }, { keys = 'v<Esc>' }, { keys = 'vj<Esc>' },
+    { keys = 'd<Esc>' }, { keys = 'dfQ' }, { keys = '"a' }, { keys = 'g~<Esc>' },
+    { keys = '*' }, { keys = '<C-g>' }, { keys = 'ga' }, { keys = 'gv<Esc>' }, { keys = ':<Esc>' },
+  ],
+]
+
+# `U` in the second line: the Oracle remembers of the line it is given first
+# what it was before the buffer of the case was put there.
+[[case]]
+name = 'xU.'
+cursor = [2, 4]
+keys = 'xU.'
+
+# Typed, CTRL-C makes the Oracle drop the keys typed after it: it comes from
+# a mapping here.
+[[case]]
+name = 'xi<C-c>.'
+cursor = [1, 4]
+keys = ':inoremap <lt>F2> <lt>C-c><CR>xi<F2>.'
+
+[[case]]
+name = '. with nothing to repeat after a yank'
+keys = 'yw.'
+
+[[case]]
+name = '. with nothing to repeat after an Ex command'
+keys = ':set sw=4<CR>.'
+
+[[case]]
+name = '. with nothing to repeat after a Motion'
+keys = 'w.'
+
+[[case]]
+name = '. after an Operator that was given up'
+keys = 'dwd<Esc>.'
+
+[[case]]
+name = '. after a Change that was undone'
+keys = 'dwuu.'
+
+[[case]]
+name = '. after . that failed'
+keys = 'dfeG$.gg.'
+
+# Mappings
+[[case]]
+name = '. in a mapping'
+keys = ':nmap Q x.<CR>Q'
+
+[[case]]
+name = '. in a mapping after a Change'
+keys = ':nmap Q j.<CR>dwQQ'
+
+[[case]]
+name = '. in a mapping with a count'
+keys = ':nmap Q 2.<CR>xQ'
+
+[[case]]
+name = 'a count on a mapping that is .'
+keys = ':nmap Q .<CR>x3Q'
+
+[[case]]
+name = '. repeats what a mapping did last'
+keys = ':nmap Q dwx<CR>Q.'
+
+[[case]]
+name = '. repeats a mapping that is one Change'
+keys = ':nmap Q ciwfoo<lt>Esc><CR>Qww.'
+
+[[case]]
+name = '. repeats the keys a mapping stands for, not the mapping'
+keys = ':nmap x dw<CR>x:nunmap x<CR>.'
+
+[[case]]
+name = '. does not apply mappings to what it repeats'
+keys = 'dw:nmap d x<CR>:nmap w x<CR>.'
+
+[[case]]
+name = '. does not apply Insert-mode mappings to the text it repeats'
+keys = 'ifoo<Esc>:imap f xyz<CR>j.'
+
+[[case]]
+name = '. repeats the text of an Insert-mode mapping'
+keys = ':imap f xyz<CR>ifoo<Esc>:iunmap f<CR>j.'
+
+[[case]]
+name = '. in a mapping after an insert in the mapping'
+keys = ':nmap Q Ax<lt>Esc>j.<CR>Q'
+
+[[case]]
+name = '. mapped to something else'
+keys = ':nnoremap . x<CR>dw.'
+
+[[case]]
+name = 'a mapping to . with noremap'
+keys = ':nnoremap Q .<CR>dwQ'

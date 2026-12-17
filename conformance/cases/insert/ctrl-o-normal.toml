@@ -1,0 +1,50 @@
+# Insert-mode `CTRL-O` with an Ex command that types keys (ticket 91, item
+# 5): the keys of `:normal` are typed in Normal mode, and Insert mode goes on
+# after them.
+
+[defaults]
+buffer = "abc def\nnext line\nlast\n"
+
+[[product]]
+name = '{enter}<C-o>:{cmd}<CR>{then}'
+keys = '{enter}<C-o>:{cmd}<CR>{then}'
+axes = [
+  [{ enter = 'i' }, { enter = 'A' }, { enter = 'iZ' }, { enter = 'wiZ' }, { enter = 'R' }, { enter = 'o' }, { enter = '3ix' }],
+  [{ cmd = 'normal x' }, { cmd = 'normal dd' }, { cmd = 'normal 2x' }, { cmd = 'normal w' }, { cmd = 'normal ix' }, { cmd = 'normal Aend' }, { cmd = 'normal! x' }, { cmd = '2normal x' }, { cmd = 'normal dw' }, { cmd = 'normal $' }],
+  [{ then = '' }, { then = 'Q' }, { then = 'Q<Esc>' }, { then = 'Q<Esc>j.' }, { then = '<Esc>u' }],
+]
+
+[[product]]
+name = '{enter}<C-o>:{cmd}<CR>{then}'
+keys = '{enter}<C-o>:{cmd}<CR>{then}'
+axes = [
+  [{ enter = 'i' }, { enter = 'A' }, { enter = 'iZ' }, { enter = 'wiZ' }, { enter = 'R' }, { enter = 'o' }, { enter = '3ix' }],
+  [{ cmd = 'normal yiwP' }],
+  [{ then = '' }, { then = 'Q' }, { then = 'Q<Esc>' }, { then = 'Q<Esc>j.' }],
+]
+
+[[product]]
+name = '{enter}<C-o>:{cmd}<CR>{then}'
+keys = '{enter}<C-o>:{cmd}<CR>{then}'
+axes = [
+  [{ enter = 'i' }, { enter = 'A' }, { enter = 'iZ' }, { enter = 'wiZ' }, { enter = 'R' }, { enter = '3ix' }],
+  [{ cmd = 'normal yiwP' }],
+  [{ then = '<Esc>u' }],
+]
+
+# the keys are typed at every line of a range
+[[product]]
+name = '{enter}<C-o>:{cmd}<CR>{then}'
+keys = '{enter}<C-o>:{cmd}<CR>{then}'
+axes = [
+  [{ enter = 'i' }, { enter = 'iZ' }, { enter = 'wiZ' }, { enter = 'R' }, { enter = 'o' }, { enter = '3ix' }],
+  [{ cmd = '1,2normal Ax' }],
+  [{ then = '' }, { then = 'Q' }, { then = 'Q<Esc>' }, { then = 'Q<Esc>j.' }],
+]
+
+[[product]]
+name = 'a macro: {keys}'
+keys = '{keys}'
+axes = [
+  [{ keys = 'qqxq0i<C-o>@q' }, { keys = 'qqxq0iZ<C-o>@qQ<Esc>' }, { keys = 'qqxq0iZ<C-o>2@qQ<Esc>' }, { keys = 'qqixy<Esc>q0iZ<C-o>@qQ<Esc>' }, { keys = 'qqxq0iZ<C-o>@qQ<Esc>j.' }, { keys = 'xiZ<C-o>.Q<Esc>' }, { keys = 'xiZ<C-o>2.Q<Esc>' }],
+]

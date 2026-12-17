@@ -1,0 +1,22 @@
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+options = { foldopen = "hor,block,jump,mark,percent,search,undo" }
+
+[[case]]
+name = '4Gztzc fdo=hor,block,jump,mark,percent,search,undo'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>4Gztzc'
+
+[[case]]
+name = '4Gz<CR>zc fdo=hor,block,jump,mark,percent,search,undo'
+keys = ':3,5fold<CR>:7,8fold<CR>majmb/six<CR>4Gz<CR>zc'

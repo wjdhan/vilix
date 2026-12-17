@@ -91,18 +91,34 @@ impl Display for Grapheme<'_> {
     }
 }
 
+/// Whether `c` is drawn as `^` and a character: a control character of
+/// ASCII that is neither a tab nor a line feed.
+#[inline]
+fn is_caret_control(c: char) -> bool {
+    matches!(c, '\0'..='\x1f' | '\x7f') && c != '\t' && c != '\n'
+}
+
 /// Returns a terminal-safe representation of a grapheme while preserving its cell width.
 ///
 /// Control characters are editable text, but writing them directly to a terminal can move the
-/// cursor or trigger terminal behavior without advancing the cell grid. Replace them with the
-/// one-cell replacement character when rendering.
+/// cursor or trigger terminal behavior without advancing the cell grid. A control character of
+/// ASCII is drawn as vim draws it, in two cells: `^A` for CTRL-A, `^?` for DEL. Any other one
+/// becomes the one-cell replacement character.
 #[must_use]
 pub fn render_grapheme(g: &str) -> Cow<'_, str> {
     if g.chars().any(char::is_control) {
-        g.chars()
-            .map(|ch| if ch.is_control() { '\u{FFFD}' } else { ch })
-            .collect::<String>()
-            .into()
+        let mut out = String::new();
+        for ch in g.chars() {
+            if is_caret_control(ch) {
+                out.push('^');
+                out.push((ch as u8 ^ 0x40) as char);
+            } else if ch.is_control() {
+                out.push('\u{FFFD}');
+            } else {
+                out.push(ch);
+            }
+        }
+        out.into()
     } else {
         g.into()
     }
@@ -110,20 +126,23 @@ pub fn render_grapheme(g: &str) -> Cow<'_, str> {
 
 #[must_use]
 pub fn grapheme_width(g: &str) -> usize {
-    if g.as_bytes()[0] <= 127 {
+    let first = g.as_bytes()[0];
+    if first <= 127 {
         // Fast-path ascii.
-        // Point 1: theoretically, ascii control characters should have zero
-        // width, but in our case we actually want them to have width: if they
-        // show up in text, we want to treat them as textual elements that can
-        // be edited.  So we can get away with making all ascii single width
-        // here.
+        // Point 1: a control character of ASCII is text that can be edited,
+        // and is drawn in two cells (see `render_grapheme`). A tab is
+        // measured by the caller, and a line break is one cell.
         // Point 2: we're only examining the first codepoint here, which means
         // we're ignoring graphemes formed with combining characters.  However,
         // if it starts with ascii, it's going to be a single-width grapeheme
         // regardless, so, again, we can get away with that here.
         // Point 3: we're only examining the first _byte_.  But for utf8, when
         // checking for ascii range values only, that works.
-        1
+        if is_caret_control(first as char) && g != "\r\n" {
+            2
+        } else {
+            1
+        }
     } else {
         // We use max(1) here because all grapeheme clusters--even illformed
         // ones--should have at least some width so they can be edited
@@ -361,12 +380,21 @@ mod tests {
     use std::borrow::Cow;
 
     #[test]
-    fn render_control_characters_as_one_cell() {
-        for control in ["\0", "\x01", "\x1f", "\x7f"] {
-            let rendered = render_grapheme(control);
-            assert_eq!(rendered, "\u{FFFD}");
-            assert_eq!(grapheme_width(&rendered), 1);
+    fn render_control_characters_of_ascii_in_two_cells() {
+        for (control, drawn) in [
+            ("\0", "^@"),
+            ("\x01", "^A"),
+            ("\x1f", "^_"),
+            ("\x7f", "^?"),
+            ("\r", "^M"),
+        ] {
+            assert_eq!(render_grapheme(control), drawn);
+            assert_eq!(grapheme_width(control), 2);
         }
+        assert_eq!(render_grapheme("\u{85}"), "\u{FFFD}");
+        assert_eq!(grapheme_width("\t"), 1);
+        assert_eq!(grapheme_width("\n"), 1);
+        assert_eq!(grapheme_width("\r\n"), 1);
     }
 
     #[test]

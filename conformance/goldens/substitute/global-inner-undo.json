@@ -1,0 +1,7 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"matched line between two undone edits","input":"01b7be4d4886dfaf","text":"Aone\nBtwo\nCthree\nDfour\nEfive\n","cursor":[2,0],"registers":{"\"":{"text":"D","type":"charwise"},"-":{"text":"D","type":"charwise"},"/":{"text":"^[ABC]","type":"charwise"},":":{"text":"g/^[ABC]/normal xjjxu","type":"charwise"}},"marks":{"'":[1,0],".":[2,0],"[":[2,0],"]":[4,0]}},
+    {"name":"redo of inner undo retains byte column on replacement line","input":"7d949a4bc36e776e","text":"0123456789\nz\n","cursor":[1,4],"registers":{"\"":{"text":"åäö\n","type":"linewise"},"/":{"text":"^z","type":"charwise"},"1":{"text":"åäö\n","type":"linewise"},":":{"text":"g/^z/normal gg$ddu","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}}
+  ]
+}

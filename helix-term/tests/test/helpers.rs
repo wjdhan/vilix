@@ -1,6 +1,5 @@
 use std::{
     io::{Read, Write},
-    mem::replace,
     path::PathBuf,
     time::Duration,
 };
@@ -8,7 +7,7 @@ use std::{
 use anyhow::bail;
 use helix_core::{diagnostic::Severity, test, Selection, Transaction};
 use helix_loader::workspace_trust::WorkspaceTrust;
-use helix_term::{application::Application, args::Args, config::Config, keymap::merge_keys};
+use helix_term::{application::Application, args::Args, config::Config};
 use helix_view::{
     current_ref, doc,
     editor::{LspConfig, WordCompletion, WorkspaceTrustConfig},
@@ -122,7 +121,6 @@ pub async fn test_key_sequences(
     inputs: Vec<(Option<&str>, Option<&dyn Fn(&Application)>)>,
     should_exit: bool,
 ) -> anyhow::Result<()> {
-    const TIMEOUT: Duration = Duration::from_millis(500);
     let (tx, rx) = tokio::sync::mpsc::unbounded_channel();
     let mut rx_stream = UnboundedReceiverStream::new(rx);
     let num_inputs = inputs.len();
@@ -170,14 +168,37 @@ pub async fn test_key_sequences(
     }
 
     if !should_exit {
-        for key_event in parse_macro("<esc>:q!<ret>")?.into_iter() {
-            tx.send(Ok(Event::Key(KeyEvent::from(key_event))))?;
-        }
-
-        let event_loop = app.event_loop(&mut rx_stream);
-        tokio::time::timeout(TIMEOUT, event_loop).await?;
+        quit(app, &tx, &mut rx_stream).await?;
     }
 
+    close(app).await
+}
+
+/// The terminal event of a key press.
+pub fn terminal_key(key: helix_view::input::KeyEvent) -> Event {
+    Event::Key(KeyEvent::from(key))
+}
+
+/// Quits a running application without saving, by the keys a user would type.
+pub async fn quit(
+    app: &mut Application,
+    tx: &tokio::sync::mpsc::UnboundedSender<std::io::Result<Event>>,
+    rx_stream: &mut UnboundedReceiverStream<std::io::Result<Event>>,
+) -> anyhow::Result<()> {
+    const TIMEOUT: Duration = Duration::from_millis(500);
+
+    // every window: a test may have split some
+    for key_event in parse_macro("<esc>:qa!<ret>")?.into_iter() {
+        tx.send(Ok(Event::Key(KeyEvent::from(key_event))))?;
+    }
+
+    let event_loop = app.event_loop(rx_stream);
+    tokio::time::timeout(TIMEOUT, event_loop).await?;
+    Ok(())
+}
+
+/// Closes an application that has left its event loop.
+pub async fn close(app: &mut Application) -> anyhow::Result<()> {
     let errs = app.close().await;
 
     if !errs.is_empty() {
@@ -264,8 +285,17 @@ pub async fn test_with_config<T: Into<TestCase>>(
             let mut selections: Vec<_> = doc.selections().values().cloned().collect();
             assert_eq!(1, selections.len());
 
+            // There is one cursor, and what a user sees of it is where it
+            // is: the shape of the selection behind it is not compared.
             let sel = selections.pop().unwrap();
-            assert_eq!(test_case.out_selection, sel);
+            assert_eq!(1, sel.len(), "more than one cursor: {sel:?}");
+            let text = doc.text().slice(..);
+            assert_eq!(
+                test_case.out_selection.primary().cursor(text),
+                sel.primary().cursor(text),
+                "the cursor is not where it is expected, in {:?}",
+                doc.text()
+            );
         },
         false,
     )
@@ -294,7 +324,6 @@ pub fn temp_file_with_contents<S: AsRef<str>>(
 pub fn test_config() -> Config {
     Config {
         editor: test_editor_config(),
-        keys: helix_term::keymap::default(),
         ..Default::default()
     }
 }
@@ -384,18 +413,67 @@ impl AppBuilder {
         self
     }
 
+    /// The files are opened side by side or stacked, as with `--vsplit`
+    /// and `--hsplit`.
+    pub fn with_split(mut self, layout: helix_view::tree::Layout) -> Self {
+        self.args.split = Some(layout);
+        self
+    }
+
     // Remove this attribute once `with_config` is used in a test:
     #[allow(dead_code)]
-    pub fn with_config(mut self, mut config: Config) -> Self {
-        let keys = replace(&mut config.keys, helix_term::keymap::default());
-        merge_keys(&mut config.keys, keys);
+    pub fn with_config(mut self, config: Config) -> Self {
         self.config = config;
+        self
+    }
+
+    /// Gives the application a data directory: it reads its state file
+    /// from there when it starts and writes it there when it is closed.
+    /// Without one a test application keeps no state.
+    pub fn with_data_dir<P: Into<PathBuf>>(mut self, dir: P) -> Self {
+        self.args.data_directory = Some(dir.into());
+        self
+    }
+
+    /// The application starts on the lesson, as with `--tutor`.
+    pub fn with_tutor(mut self) -> Self {
+        self.args.load_tutor = true;
         self
     }
 
     pub fn with_input_text<S: Into<String>>(mut self, input_text: S) -> Self {
         self.input = Some(test::print(&input_text.into()));
         self
+    }
+
+    /// Replace the process started for `.scripted` documents with the canned
+    /// stdio peer built alongside the integration-test executable. A
+    /// `.highlighted` document gets the peer that gives document highlights
+    /// and no references.
+    pub fn with_scripted_server(mut self) -> Self {
+        let command = toml::Value::String(env!("CARGO_BIN_EXE_scripted-language-server").into());
+        self.config.editor.lsp.enable = true;
+        self.with_lang_loader(test_syntax_loader(Some(format!(
+            r#"
+            [[language]]
+            name = "scripted"
+            scope = "source.scripted"
+            file-types = ["scripted"]
+            roots = []
+            language-servers = ["scripted"]
+            [language-server.scripted]
+            command = {command}
+            [[language]]
+            name = "highlighted"
+            scope = "source.highlighted"
+            file-types = ["highlighted"]
+            roots = []
+            language-servers = ["highlighted"]
+            [language-server.highlighted]
+            command = {command}
+            args = ["--highlight"]
+        "#
+        ))))
     }
 
     pub fn with_lang_loader(mut self, syn_loader: helix_core::syntax::Loader) -> Self {

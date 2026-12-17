@@ -1,0 +1,11 @@
+# The name of a buffer as it was typed.
+
+[defaults]
+buffer = """
+one two
+three
+"""
+
+[[case]]
+name = ':e ./zzd/../zzd/x.lua<CR>:r !echo % %:h %:. %:t<CR>'
+keys = ':e ./zzd/../zzd/x.lua<CR>:r !echo % %:h %:. %:t<CR>'

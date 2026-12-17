@@ -1,0 +1,306 @@
+# The cursor of the cmdline window when it opens. CTRL-F puts it where the
+# cursor of the command line was, and that can be after the last character
+# of the line, where the cursor of Normal mode is nowhere else; so does `q:`
+# in Visual mode, after the range the line begins with. Each case types one
+# command there.
+#
+# The register `a` holds a line, and the history the line `2`.
+
+[defaults]
+buffer = "one two\n"
+
+[[case]]
+name = 'CTRL-F: the cursor is after the line'
+keys = ':2<CR>"ayy:2,3<C-f>'
+
+[[case]]
+name = 'Visual q: the cursor is after the range'
+keys = ':2<CR>"ayyvq:'
+
+[[case]]
+name = 'after CTRL-F: i'
+keys = ':2<CR>"ayy:2,3<C-f>i'
+
+[[case]]
+name = 'after CTRL-F: a'
+keys = ':2<CR>"ayy:2,3<C-f>a'
+
+[[case]]
+name = 'after CTRL-F: h'
+keys = ':2<CR>"ayy:2,3<C-f>h'
+
+[[case]]
+name = 'after CTRL-F: b'
+keys = ':2<CR>"ayy:2,3<C-f>b'
+
+[[case]]
+name = 'after CTRL-F: dw'
+keys = ':2<CR>"ayy:2,3<C-f>dw'
+
+[[case]]
+name = 'after CTRL-F: cwX<Esc>'
+keys = ':2<CR>"ayy:2,3<C-f>cwX<Esc>'
+
+[[case]]
+name = 'after CTRL-F: $'
+keys = ':2<CR>"ayy:2,3<C-f>$'
+
+[[case]]
+name = 'after CTRL-F: rX'
+keys = ':2<CR>"ayy:2,3<C-f>rX'
+
+[[case]]
+name = 'after CTRL-F: X'
+keys = ':2<CR>"ayy:2,3<C-f>X'
+
+[[case]]
+name = 'after CTRL-F: db'
+keys = ':2<CR>"ayy:2,3<C-f>db'
+
+[[case]]
+name = 'after CTRL-F: p'
+keys = ':2<CR>"ayy:2,3<C-f>p'
+
+[[case]]
+name = 'after CTRL-F: dh'
+keys = ':2<CR>"ayy:2,3<C-f>dh'
+
+[[case]]
+name = 'after CTRL-F: A'
+keys = ':2<CR>"ayy:2,3<C-f>A'
+
+[[case]]
+name = 'after CTRL-F: I'
+keys = ':2<CR>"ayy:2,3<C-f>I'
+
+[[case]]
+name = 'after CTRL-F: 0'
+keys = ':2<CR>"ayy:2,3<C-f>0'
+
+[[case]]
+name = 'after CTRL-F: yl'
+keys = ':2<CR>"ayy:2,3<C-f>yl'
+
+[[case]]
+name = 'after CTRL-F: ix<Esc>'
+keys = ':2<CR>"ayy:2,3<C-f>ix<Esc>'
+
+[[case]]
+name = 'after CTRL-F: ax<Esc>'
+keys = ':2<CR>"ayy:2,3<C-f>ax<Esc>'
+
+[[case]]
+name = 'after CTRL-F: .'
+keys = ':2<CR>"ayy:2,3<C-f>.'
+
+[[case]]
+name = 'after CTRL-F: u'
+keys = ':2<CR>"ayy:2,3<C-f>u'
+
+[[case]]
+name = 'after CTRL-F: J'
+keys = ':2<CR>"ayy:2,3<C-f>J'
+
+[[case]]
+name = 'after CTRL-F: diw'
+keys = ':2<CR>"ayy:2,3<C-f>diw'
+
+[[case]]
+name = 'after CTRL-F: ciwX<Esc>'
+keys = ':2<CR>"ayy:2,3<C-f>ciwX<Esc>'
+
+[[case]]
+name = 'after CTRL-F: ge'
+keys = ':2<CR>"ayy:2,3<C-f>ge'
+
+[[case]]
+name = 'after CTRL-F: B'
+keys = ':2<CR>"ayy:2,3<C-f>B'
+
+[[case]]
+name = 'after CTRL-F: ^'
+keys = ':2<CR>"ayy:2,3<C-f>^'
+
+[[case]]
+name = 'after CTRL-F: yyp'
+keys = ':2<CR>"ayy:2,3<C-f>yyp'
+
+[[case]]
+name = 'after CTRL-F: P'
+keys = ':2<CR>"ayy:2,3<C-f>P'
+
+[[case]]
+name = 'after CTRL-F: R'
+keys = ':2<CR>"ayy:2,3<C-f>R'
+
+[[case]]
+name = 'after CTRL-F: RX<Esc>'
+keys = ':2<CR>"ayy:2,3<C-f>RX<Esc>'
+
+[[case]]
+name = 'after CTRL-F: d$'
+keys = ':2<CR>"ayy:2,3<C-f>d$'
+
+[[case]]
+name = 'after CTRL-F: d0'
+keys = ':2<CR>"ayy:2,3<C-f>d0'
+
+[[case]]
+name = 'after CTRL-F: yw'
+keys = ':2<CR>"ayy:2,3<C-f>yw'
+
+[[case]]
+name = 'after CTRL-F: k'
+keys = ':2<CR>"ayy:2,3<C-f>k'
+
+[[case]]
+name = 'after CTRL-F: j'
+keys = ':2<CR>"ayy:2,3<C-f>j'
+
+[[case]]
+name = 'after CTRL-F: kj'
+keys = ':2<CR>"ayy:2,3<C-f>kj'
+
+[[case]]
+name = 'after Visual q: i'
+keys = ':2<CR>"ayyvq:i'
+
+[[case]]
+name = 'after Visual q: a'
+keys = ':2<CR>"ayyvq:a'
+
+[[case]]
+name = 'after Visual q: h'
+keys = ':2<CR>"ayyvq:h'
+
+[[case]]
+name = 'after Visual q: b'
+keys = ':2<CR>"ayyvq:b'
+
+[[case]]
+name = 'after Visual q: dw'
+keys = ':2<CR>"ayyvq:dw'
+
+[[case]]
+name = 'after Visual q: cwX<Esc>'
+keys = ':2<CR>"ayyvq:cwX<Esc>'
+
+[[case]]
+name = 'after Visual q: $'
+keys = ':2<CR>"ayyvq:$'
+
+[[case]]
+name = 'after Visual q: rX'
+keys = ':2<CR>"ayyvq:rX'
+
+[[case]]
+name = 'after Visual q: X'
+keys = ':2<CR>"ayyvq:X'
+
+[[case]]
+name = 'after Visual q: db'
+keys = ':2<CR>"ayyvq:db'
+
+[[case]]
+name = 'after Visual q: p'
+keys = ':2<CR>"ayyvq:p'
+
+[[case]]
+name = 'after Visual q: dh'
+keys = ':2<CR>"ayyvq:dh'
+
+[[case]]
+name = 'after Visual q: A'
+keys = ':2<CR>"ayyvq:A'
+
+[[case]]
+name = 'after Visual q: I'
+keys = ':2<CR>"ayyvq:I'
+
+[[case]]
+name = 'after Visual q: 0'
+keys = ':2<CR>"ayyvq:0'
+
+[[case]]
+name = 'after Visual q: yl'
+keys = ':2<CR>"ayyvq:yl'
+
+[[case]]
+name = 'after Visual q: ix<Esc>'
+keys = ':2<CR>"ayyvq:ix<Esc>'
+
+[[case]]
+name = 'after Visual q: ax<Esc>'
+keys = ':2<CR>"ayyvq:ax<Esc>'
+
+[[case]]
+name = 'after Visual q: .'
+keys = ':2<CR>"ayyvq:.'
+
+[[case]]
+name = 'after Visual q: u'
+keys = ':2<CR>"ayyvq:u'
+
+[[case]]
+name = 'after Visual q: J'
+keys = ':2<CR>"ayyvq:J'
+
+[[case]]
+name = 'after Visual q: diw'
+keys = ':2<CR>"ayyvq:diw'
+
+[[case]]
+name = 'after Visual q: ciwX<Esc>'
+keys = ':2<CR>"ayyvq:ciwX<Esc>'
+
+[[case]]
+name = 'after Visual q: ge'
+keys = ':2<CR>"ayyvq:ge'
+
+[[case]]
+name = 'after Visual q: B'
+keys = ':2<CR>"ayyvq:B'
+
+[[case]]
+name = 'after Visual q: ^'
+keys = ':2<CR>"ayyvq:^'
+
+[[case]]
+name = 'after Visual q: yyp'
+keys = ':2<CR>"ayyvq:yyp'
+
+[[case]]
+name = 'after Visual q: P'
+keys = ':2<CR>"ayyvq:P'
+
+[[case]]
+name = 'after Visual q: R'
+keys = ':2<CR>"ayyvq:R'
+
+[[case]]
+name = 'after Visual q: RX<Esc>'
+keys = ':2<CR>"ayyvq:RX<Esc>'
+
+[[case]]
+name = 'after Visual q: d$'
+keys = ':2<CR>"ayyvq:d$'
+
+[[case]]
+name = 'after Visual q: d0'
+keys = ':2<CR>"ayyvq:d0'
+
+[[case]]
+name = 'after Visual q: yw'
+keys = ':2<CR>"ayyvq:yw'
+
+[[case]]
+name = 'after Visual q: k'
+keys = ':2<CR>"ayyvq:k'
+
+[[case]]
+name = 'after Visual q: j'
+keys = ':2<CR>"ayyvq:j'
+
+[[case]]
+name = 'after Visual q: kj'
+keys = ':2<CR>"ayyvq:kj'

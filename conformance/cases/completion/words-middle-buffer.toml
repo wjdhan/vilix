@@ -1,0 +1,13 @@
+# Ticket 60's completion from a buffer in the middle of the list. Compare
+# the context mark too, both on entering and after the completion.
+[defaults]
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[product]]
+name = '{back}{complete}'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc>{back}{complete}'
+axes = [
+  [{back = ':b4<CR>'}, {back = '<C-^>'}],
+  [{complete = ''}, {complete = 'oaa<C-n>'}, {complete = 'oaa<C-n><C-n>'}, {complete = 'oaa<C-n><C-n><C-n>'}, {complete = 'oaa<C-n><C-n><C-n><C-n>'}],
+]

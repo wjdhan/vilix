@@ -1,0 +1,38 @@
+# Conformance matrix, family `repeat`: the entries owned by ticket 16.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'U'
+tag = 'U'
+description = 'undo all latest changes on one line'
+ticket = 16
+status = "supported"
+cases = ['repeat/undo-line.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<Undo>'
+tag = '<Undo>'
+description = 'same as "u"'
+ticket = 16
+status = "supported"
+cases = ['repeat/undo-key.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g+'
+tag = 'g+'
+description = 'go to newer text state N times'
+ticket = 16
+status = "supported"
+cases = ['repeat/undo-states.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'g-'
+tag = 'g-'
+description = 'go to older text state N times'
+ticket = 16
+status = "supported"
+cases = ['repeat/undo-states.toml']

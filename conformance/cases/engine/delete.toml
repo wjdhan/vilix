@@ -1,0 +1,319 @@
+# `d{motion}`, `dd` and `x`, plain, with a count and at a boundary.
+
+[defaults]
+buffer = """
+one two three four five
+  indented line here
+(punct) foo.bar baz
+
+short
+last line of the buffer
+"""
+
+# ----- x -----
+[[case]]
+name = 'x'
+keys = 'x'
+
+[[case]]
+name = '3x'
+cursor = [1, 4]
+keys = '3x'
+
+[[case]]
+name = 'x on the last character'
+cursor = [1, 22]
+keys = 'x'
+
+[[case]]
+name = 'x with a count past the end of the line'
+cursor = [1, 20]
+keys = '9x'
+
+[[case]]
+name = 'x on an empty line'
+cursor = [4, 0]
+keys = 'x'
+
+[[case]]
+name = 'x on a wide character'
+buffer = "가나다\n"
+cursor = [1, 3]
+keys = 'x'
+
+[[case]]
+name = 'x into a named register'
+keys = '"qx'
+
+[[case]]
+name = 'x into the black hole register'
+keys = '"_x'
+
+# ----- d with word Motions -----
+[[case]]
+name = 'dw'
+keys = 'dw'
+
+[[case]]
+name = '3dw'
+keys = '3dw'
+
+[[case]]
+name = 'd2w'
+keys = 'd2w'
+
+[[case]]
+name = 'dw in the middle of a word'
+cursor = [1, 5]
+keys = 'dw'
+
+[[case]]
+name = 'dw on the last word of a line'
+cursor = [1, 19]
+keys = 'dw'
+
+[[case]]
+name = 'd2w over the end of a line'
+cursor = [1, 14]
+keys = 'd2w'
+
+[[case]]
+name = 'd3w over the end of a line'
+cursor = [1, 14]
+keys = 'd3w'
+
+[[case]]
+name = 'dw on the last character of the buffer'
+cursor = [6, 22]
+keys = 'dw'
+
+[[case]]
+name = 'dw on an empty line'
+cursor = [4, 0]
+keys = 'dw'
+
+[[case]]
+name = 'dw before an empty line'
+cursor = [3, 16]
+keys = 'dw'
+
+[[case]]
+name = 'd2w from the indent takes the lines'
+cursor = [2, 0]
+keys = 'd4w'
+
+[[case]]
+name = 'dw with a count past the end of the buffer'
+cursor = [5, 0]
+keys = 'd20w'
+
+[[case]]
+name = 'de'
+keys = 'de'
+
+[[case]]
+name = 'd2e'
+keys = 'd2e'
+
+[[case]]
+name = 'de over the end of a line'
+cursor = [1, 22]
+keys = 'de'
+
+[[case]]
+name = 'de on the last character of the buffer'
+cursor = [6, 22]
+keys = 'de'
+
+[[case]]
+name = 'db'
+cursor = [1, 10]
+keys = 'db'
+
+[[case]]
+name = 'd2b'
+cursor = [1, 15]
+keys = 'd2b'
+
+[[case]]
+name = 'db over the start of a line'
+cursor = [2, 2]
+keys = 'db'
+
+[[case]]
+name = 'db at the start of the buffer'
+keys = 'db'
+
+[[case]]
+name = 'db with a count past the start of the buffer'
+cursor = [1, 10]
+keys = 'd9b'
+
+# ----- d with h l 0 $ -----
+[[case]]
+name = 'dl'
+keys = 'dl'
+
+[[case]]
+name = 'd3l'
+keys = 'd3l'
+
+[[case]]
+name = 'dl on the last character'
+cursor = [1, 22]
+keys = 'dl'
+
+[[case]]
+name = 'dh'
+cursor = [1, 5]
+keys = 'dh'
+
+[[case]]
+name = 'd3h'
+cursor = [1, 5]
+keys = 'd3h'
+
+[[case]]
+name = 'dh in the first column'
+keys = 'dh'
+
+[[case]]
+name = 'd0'
+cursor = [2, 10]
+keys = 'd0'
+
+[[case]]
+name = 'd0 in the first column'
+keys = 'd0'
+
+[[case]]
+name = 'd$'
+cursor = [1, 8]
+keys = 'd$'
+
+[[case]]
+name = 'd2$'
+cursor = [1, 8]
+keys = 'd2$'
+
+[[case]]
+name = 'd$ on an empty line'
+cursor = [4, 0]
+keys = 'd$'
+
+[[case]]
+name = 'd$ with a count on the last line'
+cursor = [6, 3]
+keys = 'd2$'
+
+# ----- d with j k -----
+[[case]]
+name = 'dj'
+cursor = [1, 5]
+keys = 'dj'
+
+[[case]]
+name = 'd2j'
+cursor = [2, 5]
+keys = 'd2j'
+
+[[case]]
+name = 'dj on the last line'
+cursor = [6, 3]
+keys = 'dj'
+
+[[case]]
+name = 'dj to the last line'
+cursor = [5, 2]
+keys = 'dj'
+
+[[case]]
+name = 'dk'
+cursor = [3, 5]
+keys = 'dk'
+
+[[case]]
+name = 'd2k'
+cursor = [4, 0]
+keys = 'd2k'
+
+[[case]]
+name = 'dk on the first line'
+cursor = [1, 5]
+keys = 'dk'
+
+# ----- dd -----
+[[case]]
+name = 'dd'
+keys = 'dd'
+
+[[case]]
+name = '2dd'
+cursor = [2, 6]
+keys = '2dd'
+
+[[case]]
+name = 'd2d'
+cursor = [2, 6]
+keys = 'd2d'
+
+[[case]]
+name = '2d2d'
+cursor = [1, 3]
+keys = '2d2d'
+
+[[case]]
+name = 'dd on the last line'
+cursor = [6, 5]
+keys = 'dd'
+
+[[case]]
+name = 'dd with a count past the last line'
+cursor = [5, 0]
+keys = '9dd'
+
+[[case]]
+name = 'dd with a count on the last line'
+cursor = [6, 0]
+keys = '2dd'
+
+[[case]]
+name = 'dd on the only line'
+buffer = "only\n"
+keys = 'dd'
+
+[[case]]
+name = 'dd on an empty buffer'
+buffer = ""
+keys = 'dd'
+
+[[case]]
+name = 'dd on an empty line'
+cursor = [4, 0]
+keys = 'dd'
+
+[[case]]
+name = 'dd lands on the first non-blank'
+cursor = [1, 10]
+keys = 'dd'
+
+[[case]]
+name = 'dd twice moves the numbered registers'
+keys = 'dddd'
+
+[[case]]
+name = 'dd into a named register'
+keys = '"add'
+
+# ----- giving up -----
+[[case]]
+name = 'd<Esc> deletes nothing'
+keys = 'd<Esc>'
+
+[[case]]
+name = 'd waits for a Motion'
+keys = 'd'
+
+[[case]]
+name = 'd followed by a key that is no Motion deletes nothing'
+keys = 'dZx'

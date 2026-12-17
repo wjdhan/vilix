@@ -1,0 +1,41 @@
+# `:sort l` (`:help :sort`): the collation of the locale, which is `C` where
+# nothing sets another.
+
+[defaults]
+buffer = """
+pear
+Apple
+  fig
+apple
+ábaco
+Zebra
+banana
+éclair
+_under
+10
+9
+"""
+cursor = [3, 2]
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':sort l<CR>' },
+  { keys = ':sort! l<CR>' },
+  { keys = ':sort li<CR>' },
+  { keys = ':sort lu<CR>' },
+  { keys = ':sort ln<CR>' },
+  { keys = ':2,6sort l<CR>' },
+  { keys = ':sort l<CR>u' },
+  { keys = ':sort l /a/<CR>' },
+  { keys = ':sort lr /a./<CR>' },
+  { keys = ':sort liu<CR>' },
+  { keys = ':sort il<CR>' },
+  { keys = ':sort! li<CR>' },
+  { keys = ':sort li /p/<CR>' },
+  { keys = ':sort lir /[a-zA-Z]/<CR>' },
+  { keys = 'ggOAPPLE<Esc>:sort liu<CR>' },
+  { keys = 'ggOAPPLE<Esc>:sort iu<CR>' },
+  { keys = 'ggOapple<Esc>:sort lu<CR>' },
+]]

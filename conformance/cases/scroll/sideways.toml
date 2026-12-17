@@ -1,0 +1,129 @@
+# The final scroll pushes the cursor against the window edge, making its
+# horizontal position observable in a Golden.
+
+[defaults]
+buffer = """
+012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
+"""
+options = { wrap = false }
+
+[[case]]
+name = 'plain zh'
+keys = '140lzszhzL'
+
+[[case]]
+name = 'counted zh'
+keys = '140lzs3zhzL'
+
+[[case]]
+name = 'at edge zh'
+keys = '999lzhzL'
+
+[[case]]
+name = 'plain zl'
+keys = '120lzezlzH'
+
+[[case]]
+name = 'counted zl'
+keys = '120lze3zlzH'
+
+[[case]]
+name = 'at edge zl'
+keys = '999lzlzH'
+
+[[case]]
+name = 'plain zH'
+keys = '140lzszHzL'
+
+[[case]]
+name = 'counted zH'
+keys = '140lzs3zHzL'
+
+[[case]]
+name = 'at edge zH'
+keys = '999lzHzL'
+
+[[case]]
+name = 'plain zL'
+keys = '120lzezLzH'
+
+[[case]]
+name = 'counted zL'
+keys = '120lze3zLzH'
+
+[[case]]
+name = 'at edge zL'
+keys = '999lzLzH'
+
+[[case]]
+name = 'plain z<Left>'
+keys = '140lzsz<Left>zL'
+
+[[case]]
+name = 'counted z<Left>'
+keys = '140lzs3z<Left>zL'
+
+[[case]]
+name = 'at edge z<Left>'
+keys = '999lz<Left>zL'
+
+[[case]]
+name = 'plain z<Right>'
+keys = '120lzez<Right>zH'
+
+[[case]]
+name = 'counted z<Right>'
+keys = '120lze3z<Right>zH'
+
+[[case]]
+name = 'at edge z<Right>'
+keys = '999lz<Right>zH'
+
+[[case]]
+name = 'plain zs'
+keys = '120lzezszL'
+
+[[case]]
+name = 'counted zs'
+keys = '120lze3zszL'
+
+[[case]]
+name = 'at edge zs'
+keys = '999lzszL'
+
+[[case]]
+name = 'plain ze'
+keys = '140lzszezL'
+
+[[case]]
+name = 'counted ze'
+keys = '140lzs3zezL'
+
+[[case]]
+name = 'at edge ze'
+keys = '999lzezL'
+
+[[case]]
+name = 'side margins: 2z4l'
+keys = '2z4l'
+options = { sidescrolloff = 4, sidescroll = 8 }
+
+[[case]]
+name = 'side margins: 80lzL'
+keys = '80lzL'
+options = { sidescrolloff = 4, sidescroll = 8 }
+
+[[case]]
+name = 'side margins: 100lze2zl'
+keys = '100lze2zl'
+options = { sidescrolloff = 4, sidescroll = 8 }
+
+[[case]]
+name = 'side margins: 90lzs2zh'
+keys = '90lzs2zh'
+options = { sidescrolloff = 4, sidescroll = 8 }
+
+[[case]]
+name = 'side margins: 90lze80zh'
+keys = '90lze80zh'
+options = { sidescrolloff = 4, sidescroll = 8 }

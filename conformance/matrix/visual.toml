@@ -1,0 +1,731 @@
+# Conformance matrix, family `visual`: the entries owned by ticket 14.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'V'
+tag = 'V'
+description = 'start linewise Visual mode'
+ticket = 14
+status = "supported"
+cases = ['visual/lifecycle.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'v'
+tag = 'v'
+description = 'start charwise Visual mode'
+ticket = 14
+status = "supported"
+cases = ['visual/lifecycle.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'gv'
+tag = 'gv'
+description = 'reselect the previous Visual area'
+ticket = 14
+status = "supported"
+cases = ['visual/lifecycle.toml']
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'v'
+tag = 'o_v'
+description = 'force operator to work charwise'
+ticket = 14
+status = "supported"
+cases = ['visual/force.toml']
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'V'
+tag = 'o_V'
+description = 'force operator to work linewise'
+ticket = 14
+status = "supported"
+cases = ['visual/force.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'CTRL-\ CTRL-N'
+tag = 'v_CTRL-\_CTRL-N'
+description = 'stop Visual mode'
+ticket = 14
+status = "supported"
+cases = ['visual/selection.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'CTRL-\ CTRL-G'
+tag = 'v_CTRL-\_CTRL-G'
+description = 'go to Normal mode'
+ticket = 14
+status = "supported"
+cases = ['visual/selection.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'CTRL-A'
+tag = 'v_CTRL-A'
+description = 'add N to number in highlighted text'
+ticket = 14
+status = "supported"
+cases = ['visual/numbers.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'CTRL-C'
+tag = 'v_CTRL-C'
+description = 'stop Visual mode'
+ticket = 14
+status = "supported"
+cases = ['visual/lifecycle.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'CTRL-G'
+tag = 'v_CTRL-G'
+description = 'toggle between Visual mode and Select mode'
+ticket = 14
+status = "excluded"
+reason = '''Switches from Visual mode to Select mode (`:help v_CTRL-G`). The spec's Out of Scope covers it with Select mode: "Spell checking; diff mode; the built-in terminal and Terminal mode; Select mode; Ex mode; sessions and views; `langmap`, right-to-left, GUI-only keys; netrw." (design-02/A11).'''
+
+[[entry]]
+mode = 'visual'
+keys = '<BS>'
+tag = 'v_<BS>'
+description = 'Select mode: delete highlighted area'
+ticket = 14
+status = "supported"
+cases = ['visual/select-keys.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'CTRL-H'
+tag = 'v_CTRL-H'
+description = 'same as <BS>'
+ticket = 14
+status = "supported"
+cases = ['visual/select-keys.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'CTRL-O'
+tag = 'v_CTRL-O'
+description = 'switch from Select to Visual mode for one command'
+ticket = 14
+status = "supported"
+cases = ['visual/select-keys.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'CTRL-X'
+tag = 'v_CTRL-X'
+description = 'subtract N from number in highlighted text'
+ticket = 14
+status = "supported"
+cases = ['visual/numbers.toml']
+
+[[entry]]
+mode = 'visual'
+keys = '<Esc>'
+tag = 'v_<Esc>'
+description = 'stop Visual mode'
+ticket = 14
+status = "supported"
+cases = ['visual/lifecycle.toml']
+
+[[entry]]
+mode = 'visual'
+keys = '!{filter}'
+tag = 'v_!'
+description = 'filter the highlighted lines through the external command {filter}'
+ticket = 14
+status = "supported"
+cases = ['visual/selection.toml']
+
+[[entry]]
+mode = 'visual'
+keys = '<'
+tag = 'v_<'
+description = "shift the highlighted lines one 'shiftwidth' left"
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = '='
+tag = 'v_='
+description = "filter the highlighted lines through the external program given with the 'equalprg' option"
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = '>'
+tag = 'v_>'
+description = "shift the highlighted lines one 'shiftwidth' right"
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'C'
+tag = 'v_C'
+description = 'delete the highlighted lines and start insert'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'D'
+tag = 'v_D'
+description = 'delete the highlighted lines'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'J'
+tag = 'v_J'
+description = 'join the highlighted lines'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'P'
+tag = 'v_P'
+description = 'replace highlighted area with register contents; registers are unchanged'
+ticket = 14
+status = "supported"
+cases = ['visual/put.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'R'
+tag = 'v_R'
+description = 'delete the highlighted lines and start insert'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'S'
+tag = 'v_S'
+description = 'delete the highlighted lines and start insert'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'U'
+tag = 'v_U'
+description = 'make highlighted area uppercase'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'V'
+tag = 'v_V'
+description = 'make Visual mode linewise or stop Visual mode'
+ticket = 14
+status = "supported"
+cases = ['visual/lifecycle.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'X'
+tag = 'v_X'
+description = 'delete the highlighted lines'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'Y'
+tag = 'v_Y'
+description = 'yank the highlighted lines'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'a"'
+tag = 'v_aquote'
+description = 'extend highlighted area with a double quoted string'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = "a'"
+tag = "v_a'"
+description = 'extend highlighted area with a single quoted string'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'a('
+tag = 'v_a('
+description = 'same as ab'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'a)'
+tag = 'v_a)'
+description = 'same as ab'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'a<'
+tag = 'v_a<'
+description = 'extend highlighted area with a <> block'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'a>'
+tag = 'v_a>'
+description = 'same as a<'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'aB'
+tag = 'v_aB'
+description = 'extend highlighted area with a {} block'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'aW'
+tag = 'v_aW'
+description = 'extend highlighted area with "a WORD"'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml', 'visual/grow.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'a['
+tag = 'v_a['
+description = 'extend highlighted area with a [] block'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'a]'
+tag = 'v_a]'
+description = 'same as a['
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'a`'
+tag = 'v_a`'
+description = 'extend highlighted area with a backtick quoted string'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'ab'
+tag = 'v_ab'
+description = 'extend highlighted area with a () block'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'ap'
+tag = 'v_ap'
+description = 'extend highlighted area with a paragraph'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml', 'visual/grow.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'as'
+tag = 'v_as'
+description = 'extend highlighted area with a sentence'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml', 'visual/grow.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'at'
+tag = 'v_at'
+description = 'extend highlighted area with a tag block'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'aw'
+tag = 'v_aw'
+description = 'extend highlighted area with "a word"'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml', 'visual/grow.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'a{'
+tag = 'v_a{'
+description = 'same as aB'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'a}'
+tag = 'v_a}'
+description = 'same as aB'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'c'
+tag = 'v_c'
+description = 'delete highlighted area and start insert'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'd'
+tag = 'v_d'
+description = 'delete highlighted area'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml', 'visual/exact.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'g CTRL-A'
+tag = 'v_g_CTRL-A'
+description = 'add N to number in highlighted text'
+ticket = 14
+status = "supported"
+cases = ['visual/numbers.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'g CTRL-X'
+tag = 'v_g_CTRL-X'
+description = 'subtract N from number in highlighted text'
+ticket = 14
+status = "supported"
+cases = ['visual/numbers.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'gJ'
+tag = 'v_gJ'
+description = 'join the highlighted lines without inserting spaces'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'gq'
+tag = 'v_gq'
+description = 'format the highlighted lines'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'gv'
+tag = 'v_gv'
+description = 'exchange current and previous highlighted area'
+ticket = 14
+status = "supported"
+cases = ['visual/selection.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'i"'
+tag = 'v_iquote'
+description = 'extend highlighted area with a double quoted string (without quotes)'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = "i'"
+tag = "v_i'"
+description = 'extend highlighted area with a single quoted string (without quotes)'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'i('
+tag = 'v_i('
+description = 'same as ib'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'i)'
+tag = 'v_i)'
+description = 'same as ib'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'i<'
+tag = 'v_i<'
+description = 'extend highlighted area with inner <> block'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'i>'
+tag = 'v_i>'
+description = 'same as i<'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'iB'
+tag = 'v_iB'
+description = 'extend highlighted area with inner {} block'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'iW'
+tag = 'v_iW'
+description = 'extend highlighted area with "inner WORD"'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml', 'visual/grow.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'i['
+tag = 'v_i['
+description = 'extend highlighted area with inner [] block'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'i]'
+tag = 'v_i]'
+description = 'same as i['
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'i`'
+tag = 'v_i`'
+description = 'extend highlighted area with a backtick quoted string (without the backticks)'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'ib'
+tag = 'v_ib'
+description = 'extend highlighted area with inner () block'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'ip'
+tag = 'v_ip'
+description = 'extend highlighted area with inner paragraph'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml', 'visual/grow.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'is'
+tag = 'v_is'
+description = 'extend highlighted area with inner sentence'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml', 'visual/grow.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'it'
+tag = 'v_it'
+description = 'extend highlighted area with inner tag block'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'iw'
+tag = 'v_iw'
+description = 'extend highlighted area with "inner word"'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml', 'visual/grow.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'i{'
+tag = 'v_i{'
+description = 'same as iB'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'i}'
+tag = 'v_i}'
+description = 'same as iB'
+ticket = 14
+status = "supported"
+cases = ['visual/objects.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'o'
+tag = 'v_o'
+description = 'move cursor to other corner of area'
+ticket = 14
+status = "supported"
+cases = ['visual/lifecycle.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'p'
+tag = 'v_p'
+description = 'replace highlighted area with register contents; deleted text in unnamed register'
+ticket = 14
+status = "supported"
+cases = ['visual/put.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'r'
+tag = 'v_r'
+description = 'replace highlighted area with a character'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 's'
+tag = 'v_s'
+description = 'delete highlighted area and start insert'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'u'
+tag = 'v_u'
+description = 'make highlighted area lowercase'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'v'
+tag = 'v_v'
+description = 'make Visual mode charwise or stop Visual mode'
+ticket = 14
+status = "supported"
+cases = ['visual/lifecycle.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'x'
+tag = 'v_x'
+description = 'delete the highlighted area'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml', 'visual/exact.toml']
+
+[[entry]]
+mode = 'visual'
+keys = 'y'
+tag = 'v_y'
+description = 'yank the highlighted area'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']
+
+[[entry]]
+mode = 'visual'
+keys = '~'
+tag = 'v_~'
+description = 'swap case for the highlighted area'
+ticket = 14
+status = "supported"
+cases = ['visual/operators.toml']

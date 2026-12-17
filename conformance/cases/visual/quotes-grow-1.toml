@@ -1,0 +1,4804 @@
+# Quote objects on a Visual region of more than one character, within one
+# line: the string beyond the cursor is taken, the other end of the region
+# stays unless the region held no quote, and a region that is just what is
+# between two quotes takes them as well.
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''"
+buffer = "''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'a"
+buffer = "'a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in '''"
+buffer = "'''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in '''"
+buffer = "'''"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in '''"
+buffer = "'''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in '''"
+buffer = "'''"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''a"
+buffer = "''a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''a"
+buffer = "''a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''a"
+buffer = "''a"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in 'a'"
+buffer = "'a'"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'a'"
+buffer = "'a'"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in 'a'"
+buffer = "'a'"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'a'"
+buffer = "'a'"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in 'a'"
+buffer = "'a'"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in 'a'"
+buffer = "'a'"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in 'a'"
+buffer = "'a'"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'aa"
+buffer = "'aa"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'aa"
+buffer = "'aa"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in ' '"
+buffer = "' '"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ' '"
+buffer = "' '"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in ' '"
+buffer = "' '"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ' '"
+buffer = "' '"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in ' '"
+buffer = "' '"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ' '"
+buffer = "' '"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in ' '"
+buffer = "' '"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ' a"
+buffer = "' a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ' a"
+buffer = "' a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in a''"
+buffer = "a''"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in a''"
+buffer = "a''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in a''"
+buffer = "a''"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in a''"
+buffer = "a''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in a''"
+buffer = "a''"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in  ''"
+buffer = " ''"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in  ''"
+buffer = " ''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in  ''"
+buffer = " ''"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in  ''"
+buffer = " ''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in  ''"
+buffer = " ''"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in  ''"
+buffer = " ''"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in ''''"
+buffer = "''''"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''''"
+buffer = "''''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in ''''"
+buffer = "''''"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in ''''"
+buffer = "''''"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''''"
+buffer = "''''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''''"
+buffer = "''''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''''"
+buffer = "''''"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in ''''"
+buffer = "''''"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''''"
+buffer = "''''"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in ''''"
+buffer = "''''"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''''"
+buffer = "''''"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in '''a"
+buffer = "'''a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in '''a"
+buffer = "'''a"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in '''a"
+buffer = "'''a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in '''a"
+buffer = "'''a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in '''a"
+buffer = "'''a"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in '''a"
+buffer = "'''a"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in '''a"
+buffer = "'''a"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in '''a"
+buffer = "'''a"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in ''a'"
+buffer = "''a'"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''a'"
+buffer = "''a'"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in ''a'"
+buffer = "''a'"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in ''a'"
+buffer = "''a'"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''a'"
+buffer = "''a'"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in ''a'"
+buffer = "''a'"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''a'"
+buffer = "''a'"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in ''a'"
+buffer = "''a'"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''a'"
+buffer = "''a'"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in ''a'"
+buffer = "''a'"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in ''a'"
+buffer = "''a'"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''a'"
+buffer = "''a'"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''a'"
+buffer = "''a'"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''aa"
+buffer = "''aa"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''aa"
+buffer = "''aa"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''aa"
+buffer = "''aa"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''aa"
+buffer = "''aa"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''aa"
+buffer = "''aa"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in ''aa"
+buffer = "''aa"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''aa"
+buffer = "''aa"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in '' '"
+buffer = "'' '"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in '' '"
+buffer = "'' '"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in '' '"
+buffer = "'' '"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in '' '"
+buffer = "'' '"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in '' '"
+buffer = "'' '"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in '' '"
+buffer = "'' '"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in '' '"
+buffer = "'' '"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in '' '"
+buffer = "'' '"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in '' '"
+buffer = "'' '"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in '' '"
+buffer = "'' '"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in '' '"
+buffer = "'' '"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in '' '"
+buffer = "'' '"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in '' '"
+buffer = "'' '"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in '' '"
+buffer = "'' '"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in '' a"
+buffer = "'' a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in '' a"
+buffer = "'' a"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in '' a"
+buffer = "'' a"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in '' a"
+buffer = "'' a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in '' a"
+buffer = "'' a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in '' a"
+buffer = "'' a"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in '' a"
+buffer = "'' a"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in '' a"
+buffer = "'' a"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in '' a"
+buffer = "'' a"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in 'a''"
+buffer = "'a''"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'a''"
+buffer = "'a''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in 'a''"
+buffer = "'a''"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'a''"
+buffer = "'a''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in 'a''"
+buffer = "'a''"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in 'a''"
+buffer = "'a''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in 'a''"
+buffer = "'a''"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in 'a''"
+buffer = "'a''"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in 'a''"
+buffer = "'a''"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in 'a'a"
+buffer = "'a'a"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'a'a"
+buffer = "'a'a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in 'a'a"
+buffer = "'a'a"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'a'a"
+buffer = "'a'a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in 'a'a"
+buffer = "'a'a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in 'a'a"
+buffer = "'a'a"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in 'a'a"
+buffer = "'a'a"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in 'a'a"
+buffer = "'a'a"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in 'a'a"
+buffer = "'a'a"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'aa'"
+buffer = "'aa'"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in 'aa'"
+buffer = "'aa'"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in 'aa'"
+buffer = "'aa'"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'aa'"
+buffer = "'aa'"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in 'aa'"
+buffer = "'aa'"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in 'aa'"
+buffer = "'aa'"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,1 in 'aa'"
+buffer = "'aa'"
+cursor = [1, 1]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in 'aa'"
+buffer = "'aa'"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in 'aa'"
+buffer = "'aa'"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in 'aa'"
+buffer = "'aa'"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in 'aa'"
+buffer = "'aa'"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'aaa"
+buffer = "'aaa"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'aaa"
+buffer = "'aaa"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in 'aaa"
+buffer = "'aaa"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'a '"
+buffer = "'a '"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in 'a '"
+buffer = "'a '"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in 'a '"
+buffer = "'a '"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'a '"
+buffer = "'a '"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in 'a '"
+buffer = "'a '"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in 'a '"
+buffer = "'a '"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,1 in 'a '"
+buffer = "'a '"
+cursor = [1, 1]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in 'a '"
+buffer = "'a '"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in 'a '"
+buffer = "'a '"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in 'a '"
+buffer = "'a '"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in 'a '"
+buffer = "'a '"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'a a"
+buffer = "'a a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'a a"
+buffer = "'a a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in 'a a"
+buffer = "'a a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in ' ''"
+buffer = "' ''"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ' ''"
+buffer = "' ''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in ' ''"
+buffer = "' ''"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ' ''"
+buffer = "' ''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in ' ''"
+buffer = "' ''"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ' ''"
+buffer = "' ''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in ' ''"
+buffer = "' ''"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in ' ''"
+buffer = "' ''"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ' ''"
+buffer = "' ''"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in ' 'a"
+buffer = "' 'a"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ' 'a"
+buffer = "' 'a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in ' 'a"
+buffer = "' 'a"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ' 'a"
+buffer = "' 'a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ' 'a"
+buffer = "' 'a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in ' 'a"
+buffer = "' 'a"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ' 'a"
+buffer = "' 'a"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in ' 'a"
+buffer = "' 'a"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ' 'a"
+buffer = "' 'a"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ' a'"
+buffer = "' a'"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in ' a'"
+buffer = "' a'"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in ' a'"
+buffer = "' a'"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ' a'"
+buffer = "' a'"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in ' a'"
+buffer = "' a'"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ' a'"
+buffer = "' a'"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,1 in ' a'"
+buffer = "' a'"
+cursor = [1, 1]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ' a'"
+buffer = "' a'"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in ' a'"
+buffer = "' a'"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in ' a'"
+buffer = "' a'"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in ' a'"
+buffer = "' a'"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ' aa"
+buffer = "' aa"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ' aa"
+buffer = "' aa"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ' aa"
+buffer = "' aa"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in '  '"
+buffer = "'  '"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in '  '"
+buffer = "'  '"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in '  '"
+buffer = "'  '"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in '  '"
+buffer = "'  '"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in '  '"
+buffer = "'  '"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in '  '"
+buffer = "'  '"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,1 in '  '"
+buffer = "'  '"
+cursor = [1, 1]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in '  '"
+buffer = "'  '"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in '  '"
+buffer = "'  '"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in '  '"
+buffer = "'  '"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in '  '"
+buffer = "'  '"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in '  a"
+buffer = "'  a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in '  a"
+buffer = "'  a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in '  a"
+buffer = "'  a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in a'''"
+buffer = "a'''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in a'''"
+buffer = "a'''"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in a'''"
+buffer = "a'''"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in a'''"
+buffer = "a'''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in a'''"
+buffer = "a'''"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in a'''"
+buffer = "a'''"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in a'''"
+buffer = "a'''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3ha'<Esc> at 1,3 in a'''"
+buffer = "a'''"
+cursor = [1, 3]
+keys = "v3ha'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in a'''"
+buffer = "a'''"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in a'''"
+buffer = "a'''"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in a''a"
+buffer = "a''a"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in a''a"
+buffer = "a''a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in a''a"
+buffer = "a''a"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in a''a"
+buffer = "a''a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in a''a"
+buffer = "a''a"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in a''a"
+buffer = "a''a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3ha'<Esc> at 1,3 in a''a"
+buffer = "a''a"
+cursor = [1, 3]
+keys = "v3ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in a''a"
+buffer = "a''a"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in a'a'"
+buffer = "a'a'"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in a'a'"
+buffer = "a'a'"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in a'a'"
+buffer = "a'a'"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in a'a'"
+buffer = "a'a'"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in a'a'"
+buffer = "a'a'"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in a'a'"
+buffer = "a'a'"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3ha'<Esc> at 1,3 in a'a'"
+buffer = "a'a'"
+cursor = [1, 3]
+keys = "v3ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in a'a'"
+buffer = "a'a'"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in a'a'"
+buffer = "a'a'"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in a'a'"
+buffer = "a'a'"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in a'a'"
+buffer = "a'a'"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in a'a'"
+buffer = "a'a'"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in a'a'"
+buffer = "a'a'"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in a' '"
+buffer = "a' '"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in a' '"
+buffer = "a' '"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in a' '"
+buffer = "a' '"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in a' '"
+buffer = "a' '"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in a' '"
+buffer = "a' '"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in a' '"
+buffer = "a' '"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3ha'<Esc> at 1,3 in a' '"
+buffer = "a' '"
+cursor = [1, 3]
+keys = "v3ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in a' '"
+buffer = "a' '"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in a' '"
+buffer = "a' '"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in a' '"
+buffer = "a' '"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in a' '"
+buffer = "a' '"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in a' '"
+buffer = "a' '"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in a' '"
+buffer = "a' '"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in aa''"
+buffer = "aa''"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in aa''"
+buffer = "aa''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in aa''"
+buffer = "aa''"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in aa''"
+buffer = "aa''"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in aa''"
+buffer = "aa''"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in aa''"
+buffer = "aa''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in aa''"
+buffer = "aa''"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in aa''"
+buffer = "aa''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3ha'<Esc> at 1,3 in aa''"
+buffer = "aa''"
+cursor = [1, 3]
+keys = "v3ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in aa''"
+buffer = "aa''"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in aa''"
+buffer = "aa''"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in aa''"
+buffer = "aa''"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in aa''"
+buffer = "aa''"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in aa''"
+buffer = "aa''"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in a ''"
+buffer = "a ''"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in a ''"
+buffer = "a ''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in a ''"
+buffer = "a ''"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in a ''"
+buffer = "a ''"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in a ''"
+buffer = "a ''"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in a ''"
+buffer = "a ''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in a ''"
+buffer = "a ''"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in a ''"
+buffer = "a ''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3ha'<Esc> at 1,3 in a ''"
+buffer = "a ''"
+cursor = [1, 3]
+keys = "v3ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in a ''"
+buffer = "a ''"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in a ''"
+buffer = "a ''"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in a ''"
+buffer = "a ''"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in a ''"
+buffer = "a ''"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in a ''"
+buffer = "a ''"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in a ''"
+buffer = "a ''"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in  '''"
+buffer = " '''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in  '''"
+buffer = " '''"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in  '''"
+buffer = " '''"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in  '''"
+buffer = " '''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in  '''"
+buffer = " '''"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in  '''"
+buffer = " '''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in  '''"
+buffer = " '''"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in  '''"
+buffer = " '''"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in  '''"
+buffer = " '''"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in  '''"
+buffer = " '''"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in  ''a"
+buffer = " ''a"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in  ''a"
+buffer = " ''a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in  ''a"
+buffer = " ''a"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in  ''a"
+buffer = " ''a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in  ''a"
+buffer = " ''a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in  ''a"
+buffer = " ''a"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in  ''a"
+buffer = " ''a"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in  ''a"
+buffer = " ''a"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in  ''a"
+buffer = " ''a"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in  'a'"
+buffer = " 'a'"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in  'a'"
+buffer = " 'a'"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in  'a'"
+buffer = " 'a'"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in  'a'"
+buffer = " 'a'"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in  'a'"
+buffer = " 'a'"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in  'a'"
+buffer = " 'a'"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in  'a'"
+buffer = " 'a'"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in  'a'"
+buffer = " 'a'"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in  'a'"
+buffer = " 'a'"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in  'a'"
+buffer = " 'a'"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in  'a'"
+buffer = " 'a'"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in  'a'"
+buffer = " 'a'"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in  'a'"
+buffer = " 'a'"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in  'a'"
+buffer = " 'a'"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in  'a'"
+buffer = " 'a'"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in  ' '"
+buffer = " ' '"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in  ' '"
+buffer = " ' '"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in  ' '"
+buffer = " ' '"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in  ' '"
+buffer = " ' '"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in  ' '"
+buffer = " ' '"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in  ' '"
+buffer = " ' '"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in  ' '"
+buffer = " ' '"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in  ' '"
+buffer = " ' '"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in  ' '"
+buffer = " ' '"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in  ' '"
+buffer = " ' '"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in  ' '"
+buffer = " ' '"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in  ' '"
+buffer = " ' '"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in  ' '"
+buffer = " ' '"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in  ' '"
+buffer = " ' '"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in  ' '"
+buffer = " ' '"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in  a''"
+buffer = " a''"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in  a''"
+buffer = " a''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in  a''"
+buffer = " a''"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in  a''"
+buffer = " a''"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in  a''"
+buffer = " a''"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in  a''"
+buffer = " a''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in  a''"
+buffer = " a''"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in  a''"
+buffer = " a''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3ha'<Esc> at 1,3 in  a''"
+buffer = " a''"
+cursor = [1, 3]
+keys = "v3ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in  a''"
+buffer = " a''"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in  a''"
+buffer = " a''"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in  a''"
+buffer = " a''"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in  a''"
+buffer = " a''"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in  a''"
+buffer = " a''"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in   ''"
+buffer = "  ''"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in   ''"
+buffer = "  ''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in   ''"
+buffer = "  ''"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in   ''"
+buffer = "  ''"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in   ''"
+buffer = "  ''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in   ''"
+buffer = "  ''"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in   ''"
+buffer = "  ''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in   ''"
+buffer = "  ''"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in   ''"
+buffer = "  ''"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in   ''"
+buffer = "  ''"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in   ''"
+buffer = "  ''"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in   ''"
+buffer = "  ''"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in   ''"
+buffer = "  ''"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in   ''"
+buffer = "  ''"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in   ''"
+buffer = "  ''"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in   ''"
+buffer = "  ''"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in '''''"
+buffer = "'''''"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in '''''"
+buffer = "'''''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in '''''"
+buffer = "'''''"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in '''''"
+buffer = "'''''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in '''''"
+buffer = "'''''"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in '''''"
+buffer = "'''''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3la'<Esc> at 1,0 in '''''"
+buffer = "'''''"
+cursor = [1, 0]
+keys = "v3la'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in '''''"
+buffer = "'''''"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in '''''"
+buffer = "'''''"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in '''''"
+buffer = "'''''"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in '''''"
+buffer = "'''''"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in '''''"
+buffer = "'''''"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,1 in '''''"
+buffer = "'''''"
+cursor = [1, 1]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in '''''"
+buffer = "'''''"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in '''''"
+buffer = "'''''"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in '''''"
+buffer = "'''''"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in '''''"
+buffer = "'''''"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in '''''"
+buffer = "'''''"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in '''''"
+buffer = "'''''"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in '''''"
+buffer = "'''''"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in '''''"
+buffer = "'''''"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,4 in '''''"
+buffer = "'''''"
+cursor = [1, 4]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in '''''"
+buffer = "'''''"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in '''''"
+buffer = "'''''"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in ''''a"
+buffer = "''''a"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''''a"
+buffer = "''''a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in ''''a"
+buffer = "''''a"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in ''''a"
+buffer = "''''a"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''''a"
+buffer = "''''a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''''a"
+buffer = "''''a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in ''''a"
+buffer = "''''a"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''''a"
+buffer = "''''a"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in ''''a"
+buffer = "''''a"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''''a"
+buffer = "''''a"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in ''''a"
+buffer = "''''a"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in ''''a"
+buffer = "''''a"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''''a"
+buffer = "''''a"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,4 in ''''a"
+buffer = "''''a"
+cursor = [1, 4]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in ''''a"
+buffer = "''''a"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in ''''a"
+buffer = "''''a"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in '''a'"
+buffer = "'''a'"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in '''a'"
+buffer = "'''a'"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in '''a'"
+buffer = "'''a'"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in '''a'"
+buffer = "'''a'"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3li'<Esc> at 1,0 in '''a'"
+buffer = "'''a'"
+cursor = [1, 0]
+keys = "v3li'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in '''a'"
+buffer = "'''a'"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in '''a'"
+buffer = "'''a'"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in '''a'"
+buffer = "'''a'"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in '''a'"
+buffer = "'''a'"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in '''a'"
+buffer = "'''a'"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in '''a'"
+buffer = "'''a'"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in '''a'"
+buffer = "'''a'"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in '''a'"
+buffer = "'''a'"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,4 in '''a'"
+buffer = "'''a'"
+cursor = [1, 4]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in '''a'"
+buffer = "'''a'"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,3 in '''a'"
+buffer = "'''a'"
+cursor = [1, 3]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in '''a'"
+buffer = "'''a'"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,3 in '''a'"
+buffer = "'''a'"
+cursor = [1, 3]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in '''aa"
+buffer = "'''aa"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in '''aa"
+buffer = "'''aa"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in '''aa"
+buffer = "'''aa"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in '''aa"
+buffer = "'''aa"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in '''aa"
+buffer = "'''aa"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in '''aa"
+buffer = "'''aa"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in '''aa"
+buffer = "'''aa"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in '''aa"
+buffer = "'''aa"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in '''aa"
+buffer = "'''aa"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in '''aa"
+buffer = "'''aa"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,4 in '''aa"
+buffer = "'''aa"
+cursor = [1, 4]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in '''aa"
+buffer = "'''aa"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in ''' '"
+buffer = "''' '"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''' '"
+buffer = "''' '"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in ''' '"
+buffer = "''' '"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''' '"
+buffer = "''' '"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3li'<Esc> at 1,0 in ''' '"
+buffer = "''' '"
+cursor = [1, 0]
+keys = "v3li'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''' '"
+buffer = "''' '"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in ''' '"
+buffer = "''' '"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''' '"
+buffer = "''' '"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''' '"
+buffer = "''' '"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in ''' '"
+buffer = "''' '"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in ''' '"
+buffer = "''' '"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in ''' '"
+buffer = "''' '"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''' '"
+buffer = "''' '"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,4 in ''' '"
+buffer = "''' '"
+cursor = [1, 4]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in ''' '"
+buffer = "''' '"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,3 in ''' '"
+buffer = "''' '"
+cursor = [1, 3]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in ''' '"
+buffer = "''' '"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,3 in ''' '"
+buffer = "''' '"
+cursor = [1, 3]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''' a"
+buffer = "''' a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in ''' a"
+buffer = "''' a"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''' a"
+buffer = "''' a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''' a"
+buffer = "''' a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in ''' a"
+buffer = "''' a"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''' a"
+buffer = "''' a"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''' a"
+buffer = "''' a"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in ''' a"
+buffer = "''' a"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in ''' a"
+buffer = "''' a"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''' a"
+buffer = "''' a"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,4 in ''' a"
+buffer = "''' a"
+cursor = [1, 4]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in ''' a"
+buffer = "''' a"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in ''a''"
+buffer = "''a''"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''a''"
+buffer = "''a''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in ''a''"
+buffer = "''a''"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''a''"
+buffer = "''a''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in ''a''"
+buffer = "''a''"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3li'<Esc> at 1,0 in ''a''"
+buffer = "''a''"
+cursor = [1, 0]
+keys = "v3li'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''a''"
+buffer = "''a''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in ''a''"
+buffer = "''a''"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in ''a''"
+buffer = "''a''"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''a''"
+buffer = "''a''"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in ''a''"
+buffer = "''a''"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in ''a''"
+buffer = "''a''"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''a''"
+buffer = "''a''"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in ''a''"
+buffer = "''a''"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in ''a''"
+buffer = "''a''"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in ''a''"
+buffer = "''a''"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''a''"
+buffer = "''a''"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in ''a''"
+buffer = "''a''"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in ''a''"
+buffer = "''a''"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in ''a''"
+buffer = "''a''"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in ''a'a"
+buffer = "''a'a"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3li'<Esc> at 1,0 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 0]
+keys = "v3li'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3la'<Esc> at 1,0 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 0]
+keys = "v3la'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,1 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 1]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in ''aa'"
+buffer = "''aa'"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''aaa"
+buffer = "''aaa"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''aaa"
+buffer = "''aaa"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''aaa"
+buffer = "''aaa"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in ''aaa"
+buffer = "''aaa"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''aaa"
+buffer = "''aaa"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''aaa"
+buffer = "''aaa"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in ''aaa"
+buffer = "''aaa"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in ''aaa"
+buffer = "''aaa"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''aaa"
+buffer = "''aaa"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,4 in ''aaa"
+buffer = "''aaa"
+cursor = [1, 4]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in ''aaa"
+buffer = "''aaa"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in ''aaa"
+buffer = "''aaa"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in ''aaa"
+buffer = "''aaa"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in ''a '"
+buffer = "''a '"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''a '"
+buffer = "''a '"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in ''a '"
+buffer = "''a '"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in ''a '"
+buffer = "''a '"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''a '"
+buffer = "''a '"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in ''a '"
+buffer = "''a '"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3li'<Esc> at 1,0 in ''a '"
+buffer = "''a '"
+cursor = [1, 0]
+keys = "v3li'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''a '"
+buffer = "''a '"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3la'<Esc> at 1,0 in ''a '"
+buffer = "''a '"
+cursor = [1, 0]
+keys = "v3la'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in ''a '"
+buffer = "''a '"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in ''a '"
+buffer = "''a '"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''a '"
+buffer = "''a '"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in ''a '"
+buffer = "''a '"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,1 in ''a '"
+buffer = "''a '"
+cursor = [1, 1]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''a '"
+buffer = "''a '"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in ''a '"
+buffer = "''a '"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in ''a '"
+buffer = "''a '"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in ''a '"
+buffer = "''a '"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in ''a '"
+buffer = "''a '"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in ''a '"
+buffer = "''a '"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in ''a '"
+buffer = "''a '"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''a '"
+buffer = "''a '"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in ''a '"
+buffer = "''a '"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in ''a '"
+buffer = "''a '"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in ''a '"
+buffer = "''a '"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''a a"
+buffer = "''a a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''a a"
+buffer = "''a a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''a a"
+buffer = "''a a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in ''a a"
+buffer = "''a a"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''a a"
+buffer = "''a a"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''a a"
+buffer = "''a a"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in ''a a"
+buffer = "''a a"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in ''a a"
+buffer = "''a a"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''a a"
+buffer = "''a a"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,4 in ''a a"
+buffer = "''a a"
+cursor = [1, 4]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in ''a a"
+buffer = "''a a"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in ''a a"
+buffer = "''a a"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in ''a a"
+buffer = "''a a"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in '' ''"
+buffer = "'' ''"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in '' ''"
+buffer = "'' ''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in '' ''"
+buffer = "'' ''"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in '' ''"
+buffer = "'' ''"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in '' ''"
+buffer = "'' ''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in '' ''"
+buffer = "'' ''"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3li'<Esc> at 1,0 in '' ''"
+buffer = "'' ''"
+cursor = [1, 0]
+keys = "v3li'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in '' ''"
+buffer = "'' ''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in '' ''"
+buffer = "'' ''"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in '' ''"
+buffer = "'' ''"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in '' ''"
+buffer = "'' ''"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in '' ''"
+buffer = "'' ''"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in '' ''"
+buffer = "'' ''"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in '' ''"
+buffer = "'' ''"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in '' ''"
+buffer = "'' ''"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in '' ''"
+buffer = "'' ''"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in '' ''"
+buffer = "'' ''"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in '' ''"
+buffer = "'' ''"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in '' ''"
+buffer = "'' ''"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in '' ''"
+buffer = "'' ''"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,3 in '' ''"
+buffer = "'' ''"
+cursor = [1, 3]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in '' ''"
+buffer = "'' ''"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in '' 'a"
+buffer = "'' 'a"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in '' a'"
+buffer = "'' a'"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in '' a'"
+buffer = "'' a'"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in '' a'"
+buffer = "'' a'"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in '' a'"
+buffer = "'' a'"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in '' a'"
+buffer = "'' a'"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in '' a'"
+buffer = "'' a'"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in '' a'"
+buffer = "'' a'"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3li'<Esc> at 1,0 in '' a'"
+buffer = "'' a'"
+cursor = [1, 0]
+keys = "v3li'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in '' a'"
+buffer = "'' a'"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3la'<Esc> at 1,0 in '' a'"
+buffer = "'' a'"
+cursor = [1, 0]
+keys = "v3la'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in '' a'"
+buffer = "'' a'"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in '' a'"
+buffer = "'' a'"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in '' a'"
+buffer = "'' a'"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in '' a'"
+buffer = "'' a'"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,1 in '' a'"
+buffer = "'' a'"
+cursor = [1, 1]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in '' a'"
+buffer = "'' a'"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in '' a'"
+buffer = "'' a'"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in '' a'"
+buffer = "'' a'"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in '' a'"
+buffer = "'' a'"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in '' a'"
+buffer = "'' a'"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in '' a'"
+buffer = "'' a'"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in '' a'"
+buffer = "'' a'"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in '' a'"
+buffer = "'' a'"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in '' a'"
+buffer = "'' a'"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in '' a'"
+buffer = "'' a'"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in '' a'"
+buffer = "'' a'"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in '' aa"
+buffer = "'' aa"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in '' aa"
+buffer = "'' aa"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in '' aa"
+buffer = "'' aa"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in '' aa"
+buffer = "'' aa"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in '' aa"
+buffer = "'' aa"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in '' aa"
+buffer = "'' aa"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in '' aa"
+buffer = "'' aa"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in '' aa"
+buffer = "'' aa"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in '' aa"
+buffer = "'' aa"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in '' aa"
+buffer = "'' aa"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in '' aa"
+buffer = "'' aa"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,4 in '' aa"
+buffer = "'' aa"
+cursor = [1, 4]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in '' aa"
+buffer = "'' aa"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in '' aa"
+buffer = "'' aa"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in '' aa"
+buffer = "'' aa"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in ''  '"
+buffer = "''  '"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''  '"
+buffer = "''  '"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in ''  '"
+buffer = "''  '"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in ''  '"
+buffer = "''  '"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in ''  '"
+buffer = "''  '"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''  '"
+buffer = "''  '"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in ''  '"
+buffer = "''  '"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in ''  '"
+buffer = "''  '"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3li'<Esc> at 1,0 in ''  '"
+buffer = "''  '"
+cursor = [1, 0]
+keys = "v3li'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''  '"
+buffer = "''  '"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3la'<Esc> at 1,0 in ''  '"
+buffer = "''  '"
+cursor = [1, 0]
+keys = "v3la'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in ''  '"
+buffer = "''  '"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in ''  '"
+buffer = "''  '"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''  '"
+buffer = "''  '"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in ''  '"
+buffer = "''  '"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in ''  '"
+buffer = "''  '"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,1 in ''  '"
+buffer = "''  '"
+cursor = [1, 1]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''  '"
+buffer = "''  '"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in ''  '"
+buffer = "''  '"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in ''  '"
+buffer = "''  '"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in ''  '"
+buffer = "''  '"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in ''  '"
+buffer = "''  '"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in ''  '"
+buffer = "''  '"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in ''  '"
+buffer = "''  '"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''  '"
+buffer = "''  '"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in ''  '"
+buffer = "''  '"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in ''  '"
+buffer = "''  '"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in ''  '"
+buffer = "''  '"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in ''  a"
+buffer = "''  a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,0 in ''  a"
+buffer = "''  a"
+cursor = [1, 0]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in ''  a"
+buffer = "''  a"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in ''  a"
+buffer = "''  a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in ''  a"
+buffer = "''  a"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in ''  a"
+buffer = "''  a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in ''  a"
+buffer = "''  a"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in ''  a"
+buffer = "''  a"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in ''  a"
+buffer = "''  a"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in ''  a"
+buffer = "''  a"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in ''  a"
+buffer = "''  a"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,3 in ''  a"
+buffer = "''  a"
+cursor = [1, 3]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,3 in ''  a"
+buffer = "''  a"
+cursor = [1, 3]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,4 in ''  a"
+buffer = "''  a"
+cursor = [1, 4]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,4 in ''  a"
+buffer = "''  a"
+cursor = [1, 4]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in ''  a"
+buffer = "''  a"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in ''  a"
+buffer = "''  a"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3li'<Esc> at 1,0 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 0]
+keys = "v3li'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in 'a'''"
+buffer = "'a'''"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in 'a''a"
+buffer = "'a''a"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'a''a"
+buffer = "'a''a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in 'a''a"
+buffer = "'a''a"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'a''a"
+buffer = "'a''a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in 'a''a"
+buffer = "'a''a"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in 'a''a"
+buffer = "'a''a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in 'a''a"
+buffer = "'a''a"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in 'a''a"
+buffer = "'a''a"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in 'a''a"
+buffer = "'a''a"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in 'a''a"
+buffer = "'a''a"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in 'a''a"
+buffer = "'a''a"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in 'a''a"
+buffer = "'a''a"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in 'a''a"
+buffer = "'a''a"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3li'<Esc> at 1,0 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 0]
+keys = "v3li'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3la'<Esc> at 1,0 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 0]
+keys = "v3la'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,1 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 1]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,3 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 3]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in 'a'a'"
+buffer = "'a'a'"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in 'a'aa"
+buffer = "'a'aa"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'a'aa"
+buffer = "'a'aa"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in 'a'aa"
+buffer = "'a'aa"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'a'aa"
+buffer = "'a'aa"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in 'a'aa"
+buffer = "'a'aa"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in 'a'aa"
+buffer = "'a'aa"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in 'a'aa"
+buffer = "'a'aa"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in 'a'aa"
+buffer = "'a'aa"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in 'a'aa"
+buffer = "'a'aa"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in 'a'aa"
+buffer = "'a'aa"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in 'a'aa"
+buffer = "'a'aa"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in 'a'aa"
+buffer = "'a'aa"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in 'a'aa"
+buffer = "'a'aa"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3li'<Esc> at 1,0 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 0]
+keys = "v3li'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3la'<Esc> at 1,0 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 0]
+keys = "v3la'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,1 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 1]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,2 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 2]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,2 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 2]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in 'a' '"
+buffer = "'a' '"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,0 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 0]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,0 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 0]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v1li'<Esc> at 1,1 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 1]
+keys = "v1li'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,2 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 2]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1la'<Esc> at 1,1 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 1]
+keys = "v1la'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,2 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 2]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,3 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 3]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,4 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 4]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,4 in 'a' a"
+buffer = "'a' a"
+cursor = [1, 4]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v1hi'<Esc> at 1,1 in 'aa''"
+buffer = "'aa''"
+cursor = [1, 1]
+keys = "v1hi'<Esc>"
+
+[[case]]
+name = "v1ha'<Esc> at 1,1 in 'aa''"
+buffer = "'aa''"
+cursor = [1, 1]
+keys = "v1ha'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,0 in 'aa''"
+buffer = "'aa''"
+cursor = [1, 0]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2hi'<Esc> at 1,2 in 'aa''"
+buffer = "'aa''"
+cursor = [1, 2]
+keys = "v2hi'<Esc>"
+
+[[case]]
+name = "v2ha'<Esc> at 1,2 in 'aa''"
+buffer = "'aa''"
+cursor = [1, 2]
+keys = "v2ha'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,3 in 'aa''"
+buffer = "'aa''"
+cursor = [1, 3]
+keys = "v3hi'<Esc>"
+
+[[case]]
+name = "v3la'<Esc> at 1,0 in 'aa''"
+buffer = "'aa''"
+cursor = [1, 0]
+keys = "v3la'<Esc>"
+
+[[case]]
+name = "v4hi'<Esc> at 1,4 in 'aa''"
+buffer = "'aa''"
+cursor = [1, 4]
+keys = "v4hi'<Esc>"
+
+[[case]]
+name = "v2li'<Esc> at 1,1 in 'aa''"
+buffer = "'aa''"
+cursor = [1, 1]
+keys = "v2li'<Esc>"
+
+[[case]]
+name = "v2la'<Esc> at 1,1 in 'aa''"
+buffer = "'aa''"
+cursor = [1, 1]
+keys = "v2la'<Esc>"
+
+[[case]]
+name = "v3hi'<Esc> at 1,4 in 'aa''"
+buffer = "'aa''"
+cursor = [1, 4]
+keys = "v3hi'<Esc>"

@@ -1,0 +1,83 @@
+# `iw aw iW aW`, `is as` and `ip ap` after `d` and `y` where the buffer or a
+# line ends (ticket 68): an object that ends on an empty line or before the
+# first character of a line, the empty line that ends the buffer, a count
+# the buffer cannot satisfy and where it leaves the cursor, the mark `'`
+# after a sentence object, and paragraphs that nroff macros start.
+
+[defaults]
+buffer = """
+one two  three, four.five
+  six seven 
+
+eight nine
+  
+end
+"""
+
+# ----- words -----
+
+[[product]]
+name = '{op}{object} from the first word after the indent'
+keys = '{op}{object}'
+cursor = [2, 3]
+axes = [
+  [{ op = 'd' }, { op = 'y' }],
+  [{ object = '3iw' }, { object = '4iw' }, { object = '5iw' }, { object = '6iw' }, { object = '2aw' }, { object = '3aw' }, { object = '4aw' }, { object = '5aw' }],
+]
+
+[[product]]
+name = '{op}{object} from the blanks that end a line'
+keys = '{op}{object}'
+cursor = [2, 11]
+axes = [
+  [{ op = 'd' }, { op = 'y' }],
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '3iw' }, { object = '2aw' }, { object = '3aw' }, { object = '4aw' }],
+]
+
+[[product]]
+name = '{op}{object} from an empty line'
+keys = '{op}{object}'
+cursor = [3, 0]
+axes = [
+  [{ op = 'd' }, { op = 'y' }],
+  [{ object = '3iw' }, { object = '4iw' }, { object = '5iw' }, { object = '6iw' }, { object = '3aw' }, { object = '4aw' }],
+]
+
+[[product]]
+name = '{op}{object} from a line of blanks'
+keys = '{op}{object}'
+cursor = [5, 1]
+axes = [
+  [{ op = 'd' }, { op = 'y' }],
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '3iw' }, { object = '2aw' }],
+]
+
+[[product]]
+name = '{op}{object} on the empty line that ends the buffer, line {line}'
+keys = '{line}G{op}{object}'
+buffer = "ab cd\n\n\n"
+axes = [
+  [{ line = '1' }, { line = '2' }, { line = '3' }],
+  [{ op = 'd' }, { op = 'y' }],
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '3iw' }, { object = '4iw' }, { object = '2aw' }],
+]
+
+[[product]]
+name = '{op}{object} on blanks that end the buffer, col {col}'
+keys = '{col}|{op}{object}'
+buffer = "ab  \n"
+axes = [
+  [{ col = '1' }, { col = '3' }, { col = '4' }],
+  [{ op = 'd' }, { op = 'y' }],
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '2aw' }, { object = '3iw' }],
+]
+
+[[product]]
+name = 'y{object} with another `iskeyword`'
+keys = 'y{object}'
+cursor = [1, 17]
+options = { iskeyword = '@,48-57,_,.' }
+axes = [
+  [{ object = 'iw' }, { object = 'aw' }, { object = '2iw' }, { object = '2aw' }],
+]
+

@@ -1,0 +1,12 @@
+[defaults]
+buffer = "one two\nthree four\nfive\n"
+
+[[product]]
+name = 'force characterwise {motion}'
+keys = 'd{motion}'
+axes = [[{ motion = 'vw' }, { motion = '2vw' }, { motion = 'v$' }, { motion = 'vj' }]]
+
+[[product]]
+name = 'force linewise {motion}'
+keys = 'd{motion}'
+axes = [[{ motion = 'Vw' }, { motion = '2Vw' }, { motion = 'V$' }]]

@@ -1,0 +1,42 @@
+[[case]]
+name = "gUU on '   one\\n   two'"
+keys = "gUU"
+buffer = "   one\n   two"
+
+[[case]]
+name = "2gUU on '   one\\n   two'"
+keys = "2gUU"
+buffer = "   one\n   two"
+
+[[case]]
+name = "G0gUU on '   one\\n   two'"
+keys = "G0gUU"
+buffer = "   one\n   two"
+
+[[case]]
+name = "2lgUU on '   one\\n   two'"
+keys = "2lgUU"
+buffer = "   one\n   two"
+
+[[case]]
+name = "gUU on ''"
+keys = "gUU"
+buffer = ""
+
+[[case]]
+name = "gUU on    first with startofline = true"
+keys = "gUU"
+buffer = "   first\n   second"
+options = { startofline = true }
+
+[[case]]
+name = "2gUU on    first with startofline = true"
+keys = "2gUU"
+buffer = "   first\n   second"
+options = { startofline = true }
+
+[[case]]
+name = "4l2gUU on    first with startofline = true"
+keys = "4l2gUU"
+buffer = "   first\n   second"
+options = { startofline = true }

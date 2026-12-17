@@ -1,0 +1,13 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"ya\" on '\"foo\"\\u3000\"bar\"\\u3000'","input":"28b5878166a785c5","text":"\"foo\"　\"bar\"　\n","cursor":[1,0],"registers":{"\"":{"text":"\"foo\"","type":"charwise"},"0":{"text":"\"foo\"","type":"charwise"}},"marks":{"[":[1,0],"]":[1,4]}},
+    {"name":"y2a\" on '\"foo\"\\u3000\"bar\"\\u3000'","input":"195a7ce073b4aa7f","text":"\"foo\"　\"bar\"　\n","cursor":[1,0],"registers":{"\"":{"text":"\"foo\"","type":"charwise"},"0":{"text":"\"foo\"","type":"charwise"}},"marks":{"[":[1,0],"]":[1,4]}},
+    {"name":"6lya\" on '\"foo\"\\u3000\"bar\"\\u3000'","input":"8052ce19638db0cb","text":"\"foo\"　\"bar\"　\n","cursor":[1,8],"registers":{"\"":{"text":"\"bar\"","type":"charwise"},"0":{"text":"\"bar\"","type":"charwise"}},"marks":{"[":[1,8],"]":[1,12]}},
+    {"name":"vly on '一二三'","input":"ee8466304f1b22c9","text":"一二三\n","cursor":[1,0],"registers":{"\"":{"text":"一","type":"charwise"},"0":{"text":"一","type":"charwise"}},"marks":{"<":[1,0],">":[1,3],"[":[1,0],"]":[1,2]}},
+    {"name":"v2ly on '一二三'","input":"7d0f6f6710cc8d79","text":"一二三\n","cursor":[1,0],"registers":{"\"":{"text":"一二","type":"charwise"},"0":{"text":"一二","type":"charwise"}},"marks":{"<":[1,0],">":[1,6],"[":[1,0],"]":[1,5]}},
+    {"name":"v$y on '一二三'","input":"83cce9067e3a6df1","text":"一二三\n","cursor":[1,0],"registers":{"\"":{"text":"一二三","type":"charwise"},"0":{"text":"一二三","type":"charwise"}},"marks":{"<":[1,0],">":[1,9],"[":[1,0],"]":[1,8]}},
+    {"name":"$vhy on '一二三'","input":"501ab0014b205e5f","text":"一二三\n","cursor":[1,3],"registers":{"\"":{"text":"二","type":"charwise"},"0":{"text":"二","type":"charwise"}},"marks":{"<":[1,6],">":[1,3],"[":[1,3],"]":[1,5]}},
+    {"name":"vhy on '一二三'","input":"64f4fb7137405edd","text":"一二三\n","cursor":[1,0],"registers":{"\"":{"text":"一","type":"charwise"},"0":{"text":"一","type":"charwise"}},"marks":{"<":[1,0],">":[1,0],"[":[1,0],"]":[1,2]}}
+  ]
+}

@@ -1,0 +1,31 @@
+# Single-line folds at the boundary of the block exchanged by undo.
+[defaults]
+buffer = "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n"
+
+[[case]]
+name = 'a second move cuts the fold beside the first removal'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:g/^[68]$/m$<CR>'
+
+[[case]]
+name = 'a second move cuts a fold shifted past the first removal'
+keys = ':3,5fold<CR>:7,8fold<CR>1G:g/^[58]$/m$<CR>'
+
+[[case]]
+name = 'deleting the line beside a fold cut short by undo'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/^4$/d<CR>u:4d<CR>'
+
+[[case]]
+name = 'deleting one line farther away leaves the shortened fold displayed'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/^4$/d<CR>u:5d<CR>'
+
+[[case]]
+name = 'undo insertion at the start of a parent preserves the end of a visible child'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1Gddu'
+
+[[case]]
+name = 'two changes typed at each marked line of a global, undone together'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/^[26]$/normal ddp<CR>u'
+
+[[case]]
+name = 'two changes typed at each marked line of a global, redone together'
+keys = ':3,5fold<CR>:7,8fold<CR>:g/^[26]$/normal ddp<CR>u<C-r>'

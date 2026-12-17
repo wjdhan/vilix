@@ -1,0 +1,340 @@
+# `zf{motion}` and `zf` in Visual mode (`:help zf`): a closed fold of the
+# lines of the Motion. The Golden holds the closed folds; a fold of one
+# line is not drawn closed while `foldminlines` is 1, so cases that make
+# one set it to 0 afterwards.
+
+[defaults]
+buffer = """
+one
+  two words here
+three
+
+  five
+six
+seven seven
+eight
+nine
+ten
+"""
+
+[[product]]
+name = 'plain: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'zfj' },
+  { keys = 'zf2j' },
+  { keys = '2zfj' },
+  { keys = '2zf2j' },
+  { keys = 'zf9j' },
+  { keys = 'zf20j' },
+  { keys = 'zfG' },
+  { keys = 'zf3G' },
+  { keys = 'zf}' },
+  { keys = 'zf2}' },
+  { keys = 'zfip' },
+  { keys = 'zfap' },
+  { keys = 'zf2ap' },
+  { keys = 'zf2$' },
+  { keys = 'zf2_' },
+  { keys = 'zf3_' },
+  { keys = 'zf+' },
+  { keys = 'zf<CR>' },
+  { keys = 'zf2w' },
+  { keys = 'zf5w' },
+  { keys = 'zf/seven<CR>' },
+  { keys = 'zf/ten<CR>' },
+  { keys = 'zfL' },
+  { keys = 'zfzf' },
+  { keys = '3zfzf' },
+  { keys = 'zf3zf' },
+  { keys = '2zf3zf' },
+  { keys = '"azfj' },
+  { keys = 'zfvj' },
+  { keys = 'zfVj' },
+  { keys = 'zf<C-v>j' },
+  { keys = 'zfk' },
+  { keys = 'zfgg' },
+  { keys = 'zf<Esc>' },
+  { keys = 'zfx' },
+  { keys = 'zfzfzf' },
+]]
+
+# a fold of one line
+[[product]]
+name = 'one line: {keys}'
+keys = '{keys}:set fml=0<CR>'
+axes = [[
+  { keys = 'zfl' },
+  { keys = 'zfw' },
+  { keys = 'zfe' },
+  { keys = 'zf$' },
+  { keys = 'zf_' },
+  { keys = 'zfiw' },
+  { keys = 'zfzf' },
+  { keys = '1zfzf' },
+  { keys = 'zfvl' },
+  { keys = 'zfgg' },
+]]
+
+[[product]]
+name = 'from the middle: {keys}'
+keys = '{keys}'
+cursor = [5, 3]
+axes = [[
+  { keys = 'zfj' },
+  { keys = 'zfk' },
+  { keys = 'zf2k' },
+  { keys = '2zfk' },
+  { keys = 'zfgg' },
+  { keys = 'zfG' },
+  { keys = 'zf2G' },
+  { keys = 'zf8G' },
+  { keys = 'zf-' },
+  { keys = 'zf+' },
+  { keys = 'zf{' },
+  { keys = 'zf}' },
+  { keys = 'zfip' },
+  { keys = 'zfap' },
+  { keys = 'zfH' },
+  { keys = 'zf2zf' },
+  { keys = 'zf2_' },
+  { keys = 'zf?two<CR>' },
+  { keys = 'zf/eight<CR>' },
+  { keys = 'mazfgg' },
+  { keys = "maggzf'a" },
+  { keys = 'maggzf`a' },
+  { keys = "ma9Gzf'a" },
+  { keys = 'ma9Gzf`a' },
+]]
+
+[[product]]
+name = 'from the middle, one line: {keys}'
+keys = '{keys}:set fml=0<CR>'
+cursor = [5, 3]
+axes = [[
+  { keys = 'zfzf' },
+  { keys = 'zf_' },
+  { keys = 'zfiw' },
+  { keys = 'zfl' },
+  { keys = 'zfh' },
+  { keys = 'zf0' },
+  { keys = 'zf^' },
+  { keys = 'zf$' },
+]]
+
+[[product]]
+name = 'before the indent, one line: {keys}'
+keys = '{keys}:set fml=0<CR>'
+cursor = [5, 0]
+axes = [[
+  { keys = 'zfzf' },
+  { keys = 'zf_' },
+  { keys = 'zf$' },
+]]
+
+[[product]]
+name = 'in the last line: {keys}'
+keys = '{keys}'
+cursor = [10, 1]
+axes = [[
+  { keys = 'zfj' },
+  { keys = 'zfk' },
+  { keys = 'zf3k' },
+  { keys = 'zfG' },
+  { keys = 'zfgg' },
+  { keys = '2zfzf' },
+  { keys = 'zfzf:set fml=0<CR>' },
+  { keys = 'zfip' },
+]]
+
+[[product]]
+name = 'in an empty line: {keys}'
+keys = '{keys}'
+cursor = [4, 0]
+axes = [[
+  { keys = 'zfj' },
+  { keys = 'zfk' },
+  { keys = 'zfip' },
+  { keys = 'zfap' },
+  { keys = 'zfl:set fml=0<CR>' },
+  { keys = 'zfzf:set fml=0<CR>' },
+  { keys = 'vzf:set fml=0<CR>' },
+  { keys = 'Vzf:set fml=0<CR>' },
+  { keys = '<C-v>zf:set fml=0<CR>' },
+  { keys = 'vkzf' },
+  { keys = 'vjzf' },
+]]
+
+[[product]]
+name = 'in an empty buffer: {keys}'
+keys = '{keys}:set fml=0<CR>'
+buffer = ""
+axes = [[
+  { keys = 'zfj' },
+  { keys = 'zfk' },
+  { keys = 'zfG' },
+  { keys = 'zfl' },
+  { keys = 'zfzf' },
+  { keys = '2zfzf' },
+]]
+
+# a fold is no text: it is no Change, and an undo leaves it
+[[product]]
+name = 'no Change: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'xzfj4G.' },
+  { keys = 'zfj4G.' },
+  { keys = 'zfju' },
+  { keys = 'zfj7Gzfj' },
+  { keys = 'zfj7Gzfjggzd' },
+  { keys = 'zfj7GzfjGzf8G' },
+]]
+
+# The lines of a closed fold are taken whole, and the cursor goes to the
+# first of them. What is in the new fold shows when it is deleted.
+[[product]]
+name = 'at a closed fold: {keys} then {then}'
+keys = ':3,5fold<CR>{keys}{then}'
+axes = [
+  [
+    { keys = '2Gzfj' },
+    { keys = '6Gzfk' },
+    { keys = '4Gzfzf' },
+    { keys = '4G2zfzf' },
+    { keys = '2G3zfzf' },
+    { keys = '9zfzf' },
+    { keys = '3Gzfzf' },
+    { keys = '5Gzfzf' },
+    { keys = '4Gzf7G' },
+    { keys = '7Gzf4G' },
+    { keys = '4Gzfgg' },
+    { keys = '4GzfG' },
+    { keys = '9Gzf5G' },
+    { keys = 'zfG' },
+    { keys = 'zfj' },
+    { keys = '7Gzfj' },
+    { keys = '2Gzfzf' },
+  ],
+  [{ then = '' }, { then = 'zd' }, { then = 'zdzd' }, { then = 'zD' }],
+]
+
+[[product]]
+name = '{option}: {keys}'
+keys = '{keys}'
+options = { foldenable = false }
+axes = [
+  [{ option = 'nofoldenable' }],
+  [
+    { keys = 'zfj' },
+    { keys = '3zfzf' },
+    { keys = 'Vjzf' },
+    { keys = ':3,5fold<CR>zfj' },
+    { keys = ':3,5fold<CR>4Gzf6G' },
+    { keys = ':3,5fold<CR>4Gzf6G4Gzd' },
+    { keys = ':3,5fold<CR>zf<Esc>' },
+    { keys = ':3,5fold<CR>zfx' },
+    { keys = ':3,5fold<CR>Gzfj' },
+    { keys = ':3,5fold<CR>Vzf' },
+    { keys = ':3,5fold<CR>4G2zfzf' },
+    { keys = ':3,5fold<CR>2G3zfzf' },
+  ],
+]
+
+[[product]]
+name = 'foldlevel=3: {keys}'
+keys = '{keys}'
+options = { foldlevel = 3 }
+axes = [[{ keys = 'zfj' }, { keys = 'zf2j3Gzd' }, { keys = '4zfzf' }]]
+
+[[product]]
+name = 'Visual: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'Vjzf' },
+  { keys = 'vjzf' },
+  { keys = '<C-v>jzf' },
+  { keys = 'V2jzf' },
+  { keys = 'v3jzf' },
+  { keys = 'VGzf' },
+  { keys = 'Vj3zf' },
+  { keys = 'Vjozf' },
+  { keys = 'vjozf' },
+  { keys = 'Vzf:set fml=0<CR>' },
+  { keys = 'vzf:set fml=0<CR>' },
+  { keys = '<C-v>zf:set fml=0<CR>' },
+  { keys = 'vipzf' },
+  { keys = 'Vjzf7GVjzf' },
+  { keys = 'Vjzf7GVjzfggzd' },
+]]
+
+[[product]]
+name = 'Visual from the middle: {keys}'
+keys = '{keys}'
+cursor = [5, 3]
+axes = [[
+  { keys = 'Vjzf' },
+  { keys = 'Vkzf' },
+  { keys = 'vjzf' },
+  { keys = 'vkzf' },
+  { keys = '<C-v>jzf' },
+  { keys = '<C-v>kzf' },
+  { keys = 'V2kzf' },
+  { keys = 'Vkozf' },
+  { keys = 'Vzf:set fml=0<CR>' },
+  { keys = 'vzf:set fml=0<CR>' },
+]]
+
+[[product]]
+name = 'Visual to an end of the buffer: {keys}'
+keys = '{keys}'
+cursor = [5, 2]
+axes = [[
+  { keys = 'VGzf' },
+  { keys = 'Vggzf' },
+  { keys = 'vGzf' },
+  { keys = 'vggzf' },
+  { keys = '<C-v>Gzf' },
+  { keys = '<C-v>ggzf' },
+]]
+
+# what is selected ends after the last character of a line
+[[product]]
+name = 'Visual to the end of a line: {keys}'
+keys = '{keys}'
+cursor = [5, 3]
+axes = [[
+  { keys = 'v$zf' },
+  { keys = 'vj$zf' },
+  { keys = 'vkzf' },
+  { keys = 'v2jzf' },
+  { keys = 'v$zf:set fml=0<CR>' },
+  { keys = 'V$zf:set fml=0<CR>' },
+  { keys = 'v$zd' },
+]]
+
+[[product]]
+name = 'Visual in the last line: {keys}'
+keys = '{keys}'
+cursor = [10, 1]
+axes = [[
+  { keys = 'Vkzf' },
+  { keys = 'vkzf' },
+  { keys = 'Vjzf:set fml=0<CR>' },
+  { keys = 'Vzf:set fml=0<CR>' },
+]]
+
+# what is selected ends outside the closed fold
+[[product]]
+name = 'Visual at a closed fold: {keys} then {then}'
+keys = ':3,5fold<CR>{keys}{then}'
+axes = [
+  [
+    { keys = '2GV6Gzf' },
+    { keys = '6GV2Gzf' },
+    { keys = '2Gv7Gzf' },
+    { keys = 'ggVGzf' },
+    { keys = '6GVjzf' },
+  ],
+  [{ then = '' }, { then = 'zd' }, { then = 'zD' }],
+]

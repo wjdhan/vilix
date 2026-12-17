@@ -1,0 +1,146 @@
+# `textwidth` and the `formatoptions` flags `t`, `l` and `1` while typing
+# plain text. Comments are in `comments.toml`.
+
+[defaults]
+buffer = """
+aaaa bbbb cccc
+
+    indented dddd
+"""
+options = { textwidth = 20 }
+
+[[case]]
+name = 'a line is broken before the word that goes over textwidth'
+keys = 'A dddd eeee<Esc>'
+
+[[case]]
+name = 'a line is not broken while it fits'
+keys = 'A dddd<Esc>'
+
+[[case]]
+name = 'a line of exactly textwidth is not broken'
+keys = 'A ddddd<Esc>'
+
+[[case]]
+name = 'a line is broken more than once'
+keys = 'A dddd eeee ffff gggg hhhh iiii jjjj<Esc>'
+
+[[case]]
+name = 'typing blanks at textwidth breaks nothing'
+keys = 'A dddd          <Esc>'
+
+[[case]]
+name = 'a blank and then a character after textwidth'
+keys = 'A dddd          x<Esc>'
+
+[[case]]
+name = 'a word longer than textwidth is not broken'
+cursor = [2, 0]
+keys = 'iaaaaaaaaaabbbbbbbbbbcccccccccc dd<Esc>'
+
+[[case]]
+name = 'a broken line keeps the indent'
+cursor = [3, 0]
+keys = 'A eeee ffff<Esc>'
+
+[[case]]
+name = 'a broken line without autoindent'
+cursor = [3, 0]
+keys = 'A eeee ffff<Esc>'
+options = { autoindent = false }
+
+[[case]]
+name = 'a line is broken when text is typed in its middle'
+cursor = [1, 5]
+keys = 'ixxxx yyyy <Esc>'
+
+[[case]]
+name = 'typing in the middle breaks before the cursor'
+cursor = [1, 10]
+keys = 'ixxxx yyyy zzzz<Esc>'
+
+[[case]]
+name = 'the blank under the cursor without autoindent stays'
+cursor = [1, 9]
+keys = 'ixxxxxxxxxxxxx<Esc>'
+options = { autoindent = false }
+
+[[case]]
+name = 'the blank under the cursor with autoindent'
+cursor = [1, 9]
+keys = 'ixxxxxxxxxxxxx<Esc>'
+
+[[case]]
+name = 'a line is broken with a count'
+keys = '3A dddd<Esc>'
+
+[[case]]
+name = 'wide characters count two columns'
+buffer = "가나다라 마바사\n"
+keys = 'A 아자차 카<Esc>'
+options = { textwidth = 20 }
+
+[[case]]
+name = 'a tab counts up to the next tabstop'
+buffer = "\taaaa bbbb\n"
+keys = 'A cccc<Esc>'
+
+[[case]]
+name = 'textwidth 0 breaks nothing'
+keys = 'A dddd eeee ffff gggg hhhh<Esc>'
+options = { textwidth = 0 }
+
+[[case]]
+name = 'a broken line then the dot command'
+keys = 'A dddd eeee<Esc>jj.'
+
+[[case]]
+name = 'a broken line then undo'
+keys = 'A dddd eeee<Esc>u'
+
+[[case]]
+name = 'a broken line leaves Insert mode in the new line'
+keys = 'A dddd eeee'
+
+[[case]]
+name = '<CR> and typing on in a broken line'
+keys = 'A dddd eeee<CR>ffff gggg hhhh iiii<Esc>'
+
+[[case]]
+name = '<BS> in a broken line'
+keys = 'A dddd eeee<C-h><C-h><C-h><C-h><C-h><C-h>x<Esc>'
+
+# ----- formatoptions -----
+
+[[product]]
+name = 'typing over textwidth with formatoptions={fo}'
+keys = ':set fo={fo}<CR>A dddd eeee ffff<Esc>'
+axes = [[{ fo = '' }, { fo = 't' }, { fo = 'c' }, { fo = 'tc' }, { fo = 'tcqj' }, { fo = 'q' }]]
+
+[[product]]
+name = 'typing in a line that was too long with formatoptions={fo}'
+buffer = "aaaa bbbb cccc dddd eeee ffff\n"
+keys = ':set fo={fo}<CR>A gggg hhhh<Esc>'
+axes = [[{ fo = 't' }, { fo = 'tl' }, { fo = 'tcl' }]]
+
+[[product]]
+name = 'typing in a line that fit with formatoptions={fo}'
+keys = ':set fo={fo}<CR>A gggg hhhh<Esc>'
+axes = [[{ fo = 't' }, { fo = 'tl' }]]
+
+[[product]]
+name = 'a new line after a line that was too long with formatoptions={fo}'
+buffer = "aaaa bbbb cccc dddd eeee ffff\n"
+keys = ':set fo={fo}<CR>A<CR>gggg hhhh iiii jjjj kkkk<Esc>'
+axes = [[{ fo = 't' }, { fo = 'tl' }]]
+
+[[product]]
+name = 'a word of one letter at the margin with formatoptions={fo}'
+keys = ':set fo={fo}<CR>A ddd a eeee<Esc>'
+axes = [[{ fo = 't' }, { fo = 't1' }]]
+
+[[product]]
+name = 'words of one letter with formatoptions={fo}'
+buffer = "a b c d e f g h i\n"
+keys = ':set fo={fo}<CR>A j k l m n<Esc>'
+axes = [[{ fo = 't' }, { fo = 't1' }]]

@@ -1,0 +1,2019 @@
+# `u` typed by the command of a `:global` after a change of that `:global`.
+
+[defaults]
+buffer = """
+  one two one
+\tthree One one
+four
+    one ONE one one
+five one
+"""
+cursor = [2, 3]
+
+[[case]]
+name = ':g/five/normal ggxu<CR>'
+keys = ':g/five/normal ggxu<CR>'
+
+[[case]]
+name = ':g/five/normal ggxu<CR>u'
+keys = ':g/five/normal ggxu<CR>u'
+
+[[case]]
+name = ':g/five/normal ggxu<CR>u<C-r>'
+keys = ':g/five/normal ggxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/five/normal xu<CR>'
+keys = ':g/five/normal xu<CR>'
+
+[[case]]
+name = ':g/five/normal xu<CR>u'
+keys = ':g/five/normal xu<CR>u'
+
+[[case]]
+name = ':g/five/normal xu<CR>u<C-r>'
+keys = ':g/five/normal xu<CR>u<C-r>'
+
+[[case]]
+name = ':g/five/normal ggxxu<CR>'
+keys = ':g/five/normal ggxxu<CR>'
+
+[[case]]
+name = ':g/five/normal ggxxu<CR>u'
+keys = ':g/five/normal ggxxu<CR>u'
+
+[[case]]
+name = ':g/five/normal ggxxu<CR>u<C-r>'
+keys = ':g/five/normal ggxxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/five/normal Gxu<CR>'
+keys = ':g/five/normal Gxu<CR>'
+
+[[case]]
+name = ':g/five/normal Gxu<CR>u'
+keys = ':g/five/normal Gxu<CR>u'
+
+[[case]]
+name = ':g/five/normal Gxu<CR>u<C-r>'
+keys = ':g/five/normal Gxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/five/normal ddu<CR>'
+keys = ':g/five/normal ddu<CR>'
+
+[[case]]
+name = ':g/five/normal ddu<CR>u'
+keys = ':g/five/normal ddu<CR>u'
+
+[[case]]
+name = ':g/five/normal ggddu<CR>'
+keys = ':g/five/normal ggddu<CR>'
+
+[[case]]
+name = ':g/five/normal ggddu<CR>u'
+keys = ':g/five/normal ggddu<CR>u'
+
+[[case]]
+name = ':g/five/normal xuu<CR>'
+keys = ':g/five/normal xuu<CR>'
+
+[[case]]
+name = ':g/five/normal xuu<CR>u'
+keys = ':g/five/normal xuu<CR>u'
+
+[[case]]
+name = ':g/five/normal xuu<CR>u<C-r>'
+keys = ':g/five/normal xuu<CR>u<C-r>'
+
+[[case]]
+name = ':g/five/normal ggxux<CR>'
+keys = ':g/five/normal ggxux<CR>'
+
+[[case]]
+name = ':g/five/normal ggxux<CR>u'
+keys = ':g/five/normal ggxux<CR>u'
+
+[[case]]
+name = ':g/five/normal ggxux<CR>u<C-r>'
+keys = ':g/five/normal ggxux<CR>u<C-r>'
+
+[[case]]
+name = ':g/five/normal ggxu<C-r><CR>'
+keys = ':g/five/normal ggxu<C-r><CR>'
+
+[[case]]
+name = ':g/five/normal ggxu<C-r><CR>u'
+keys = ':g/five/normal ggxu<C-r><CR>u'
+
+[[case]]
+name = ':g/five/normal ggix<Esc>u<CR>'
+keys = ':g/five/normal ggix<Esc>u<CR>'
+
+[[case]]
+name = ':g/five/normal ggix<Esc>u<CR>u'
+keys = ':g/five/normal ggix<Esc>u<CR>u'
+
+[[case]]
+name = ':g/five/normal ggix<Esc>u<CR>u<C-r>'
+keys = ':g/five/normal ggix<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = ':g/five/normal kxu<CR>'
+keys = ':g/five/normal kxu<CR>'
+
+[[case]]
+name = ':g/five/normal kxu<CR>u'
+keys = ':g/five/normal kxu<CR>u'
+
+[[case]]
+name = ':g/five/normal kxu<CR>u<C-r>'
+keys = ':g/five/normal kxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/five/normal jxu<CR>'
+keys = ':g/five/normal jxu<CR>'
+
+[[case]]
+name = ':g/five/normal jxu<CR>u'
+keys = ':g/five/normal jxu<CR>u'
+
+[[case]]
+name = ':g/five/normal jxu<CR>u<C-r>'
+keys = ':g/five/normal jxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/five/normal ggJu<CR>'
+keys = ':g/five/normal ggJu<CR>'
+
+[[case]]
+name = ':g/five/normal ggJu<CR>u'
+keys = ':g/five/normal ggJu<CR>u'
+
+[[case]]
+name = ':g/five/normal ggOx<Esc>u<CR>'
+keys = ':g/five/normal ggOx<Esc>u<CR>'
+
+[[case]]
+name = ':g/five/normal ggOx<Esc>u<CR>u'
+keys = ':g/five/normal ggOx<Esc>u<CR>u'
+
+[[case]]
+name = ':g/five/normal ggOx<Esc>u<CR>u<C-r>'
+keys = ':g/five/normal ggOx<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = ':g/five/normal x2u<CR>'
+keys = ':g/five/normal x2u<CR>'
+
+[[case]]
+name = ':g/five/normal x2u<CR>u'
+keys = ':g/five/normal x2u<CR>u'
+
+[[case]]
+name = ':g/five/normal x2u<CR>u<C-r>'
+keys = ':g/five/normal x2u<CR>u<C-r>'
+
+[[case]]
+name = ':g/one/normal ggxu<CR>'
+keys = ':g/one/normal ggxu<CR>'
+
+[[case]]
+name = ':g/one/normal ggxu<CR>u'
+keys = ':g/one/normal ggxu<CR>u'
+
+[[case]]
+name = ':g/one/normal ggxu<CR>u<C-r>'
+keys = ':g/one/normal ggxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/one/normal xu<CR>'
+keys = ':g/one/normal xu<CR>'
+
+[[case]]
+name = ':g/one/normal xu<CR>u'
+keys = ':g/one/normal xu<CR>u'
+
+[[case]]
+name = ':g/one/normal xu<CR>u<C-r>'
+keys = ':g/one/normal xu<CR>u<C-r>'
+
+[[case]]
+name = ':g/one/normal ggxxu<CR>'
+keys = ':g/one/normal ggxxu<CR>'
+
+[[case]]
+name = ':g/one/normal ggxxu<CR>u'
+keys = ':g/one/normal ggxxu<CR>u'
+
+[[case]]
+name = ':g/one/normal ggxxu<CR>u<C-r>'
+keys = ':g/one/normal ggxxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/one/normal Gxu<CR>'
+keys = ':g/one/normal Gxu<CR>'
+
+[[case]]
+name = ':g/one/normal Gxu<CR>u'
+keys = ':g/one/normal Gxu<CR>u'
+
+[[case]]
+name = ':g/one/normal Gxu<CR>u<C-r>'
+keys = ':g/one/normal Gxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/one/normal ddu<CR>'
+keys = ':g/one/normal ddu<CR>'
+
+[[case]]
+name = ':g/one/normal ddu<CR>u'
+keys = ':g/one/normal ddu<CR>u'
+
+[[case]]
+name = ':g/one/normal ddu<CR>u<C-r>'
+keys = ':g/one/normal ddu<CR>u<C-r>'
+
+[[case]]
+name = ':g/one/normal ggddu<CR>'
+keys = ':g/one/normal ggddu<CR>'
+
+[[case]]
+name = ':g/one/normal ggddu<CR>u'
+keys = ':g/one/normal ggddu<CR>u'
+
+[[case]]
+name = ':g/one/normal xuu<CR>'
+keys = ':g/one/normal xuu<CR>'
+
+[[case]]
+name = ':g/one/normal xuu<CR>u'
+keys = ':g/one/normal xuu<CR>u'
+
+[[case]]
+name = ':g/one/normal xuu<CR>u<C-r>'
+keys = ':g/one/normal xuu<CR>u<C-r>'
+
+[[case]]
+name = ':g/one/normal ggxux<CR>'
+keys = ':g/one/normal ggxux<CR>'
+
+[[case]]
+name = ':g/one/normal ggxux<CR>u'
+keys = ':g/one/normal ggxux<CR>u'
+
+[[case]]
+name = ':g/one/normal ggxux<CR>u<C-r>'
+keys = ':g/one/normal ggxux<CR>u<C-r>'
+
+[[case]]
+name = ':g/one/normal ggxu<C-r><CR>'
+keys = ':g/one/normal ggxu<C-r><CR>'
+
+[[case]]
+name = ':g/one/normal ggxu<C-r><CR>u'
+keys = ':g/one/normal ggxu<C-r><CR>u'
+
+[[case]]
+name = ':g/one/normal ggix<Esc>u<CR>'
+keys = ':g/one/normal ggix<Esc>u<CR>'
+
+[[case]]
+name = ':g/one/normal ggix<Esc>u<CR>u'
+keys = ':g/one/normal ggix<Esc>u<CR>u'
+
+[[case]]
+name = ':g/one/normal ggix<Esc>u<CR>u<C-r>'
+keys = ':g/one/normal ggix<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = ':g/one/normal kxu<CR>'
+keys = ':g/one/normal kxu<CR>'
+
+[[case]]
+name = ':g/one/normal kxu<CR>u'
+keys = ':g/one/normal kxu<CR>u'
+
+[[case]]
+name = ':g/one/normal kxu<CR>u<C-r>'
+keys = ':g/one/normal kxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/one/normal ggJu<CR>'
+keys = ':g/one/normal ggJu<CR>'
+
+[[case]]
+name = ':g/one/normal ggJu<CR>u'
+keys = ':g/one/normal ggJu<CR>u'
+
+[[case]]
+name = ':g/one/normal ggOx<Esc>u<CR>'
+keys = ':g/one/normal ggOx<Esc>u<CR>'
+
+[[case]]
+name = ':g/one/normal ggOx<Esc>u<CR>u'
+keys = ':g/one/normal ggOx<Esc>u<CR>u'
+
+[[case]]
+name = ':g/one/normal ggOx<Esc>u<CR>u<C-r>'
+keys = ':g/one/normal ggOx<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = ':g/one/normal x2u<CR>'
+keys = ':g/one/normal x2u<CR>'
+
+[[case]]
+name = ':g/one/normal x2u<CR>u'
+keys = ':g/one/normal x2u<CR>u'
+
+[[case]]
+name = ':g/one/normal x2u<CR>u<C-r>'
+keys = ':g/one/normal x2u<CR>u<C-r>'
+
+[[case]]
+name = ':g/four/normal ggxu<CR>'
+keys = ':g/four/normal ggxu<CR>'
+
+[[case]]
+name = ':g/four/normal ggxu<CR>u'
+keys = ':g/four/normal ggxu<CR>u'
+
+[[case]]
+name = ':g/four/normal ggxu<CR>u<C-r>'
+keys = ':g/four/normal ggxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/four/normal xu<CR>'
+keys = ':g/four/normal xu<CR>'
+
+[[case]]
+name = ':g/four/normal xu<CR>u'
+keys = ':g/four/normal xu<CR>u'
+
+[[case]]
+name = ':g/four/normal xu<CR>u<C-r>'
+keys = ':g/four/normal xu<CR>u<C-r>'
+
+[[case]]
+name = ':g/four/normal ggxxu<CR>'
+keys = ':g/four/normal ggxxu<CR>'
+
+[[case]]
+name = ':g/four/normal ggxxu<CR>u'
+keys = ':g/four/normal ggxxu<CR>u'
+
+[[case]]
+name = ':g/four/normal ggxxu<CR>u<C-r>'
+keys = ':g/four/normal ggxxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/four/normal Gxu<CR>'
+keys = ':g/four/normal Gxu<CR>'
+
+[[case]]
+name = ':g/four/normal Gxu<CR>u'
+keys = ':g/four/normal Gxu<CR>u'
+
+[[case]]
+name = ':g/four/normal Gxu<CR>u<C-r>'
+keys = ':g/four/normal Gxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/four/normal ddu<CR>'
+keys = ':g/four/normal ddu<CR>'
+
+[[case]]
+name = ':g/four/normal ddu<CR>u'
+keys = ':g/four/normal ddu<CR>u'
+
+[[case]]
+name = ':g/four/normal ggddu<CR>'
+keys = ':g/four/normal ggddu<CR>'
+
+[[case]]
+name = ':g/four/normal ggddu<CR>u'
+keys = ':g/four/normal ggddu<CR>u'
+
+[[case]]
+name = ':g/four/normal xuu<CR>'
+keys = ':g/four/normal xuu<CR>'
+
+[[case]]
+name = ':g/four/normal xuu<CR>u'
+keys = ':g/four/normal xuu<CR>u'
+
+[[case]]
+name = ':g/four/normal xuu<CR>u<C-r>'
+keys = ':g/four/normal xuu<CR>u<C-r>'
+
+[[case]]
+name = ':g/four/normal ggxux<CR>'
+keys = ':g/four/normal ggxux<CR>'
+
+[[case]]
+name = ':g/four/normal ggxux<CR>u'
+keys = ':g/four/normal ggxux<CR>u'
+
+[[case]]
+name = ':g/four/normal ggxux<CR>u<C-r>'
+keys = ':g/four/normal ggxux<CR>u<C-r>'
+
+[[case]]
+name = ':g/four/normal ggxu<C-r><CR>'
+keys = ':g/four/normal ggxu<C-r><CR>'
+
+[[case]]
+name = ':g/four/normal ggxu<C-r><CR>u'
+keys = ':g/four/normal ggxu<C-r><CR>u'
+
+[[case]]
+name = ':g/four/normal ggix<Esc>u<CR>'
+keys = ':g/four/normal ggix<Esc>u<CR>'
+
+[[case]]
+name = ':g/four/normal ggix<Esc>u<CR>u'
+keys = ':g/four/normal ggix<Esc>u<CR>u'
+
+[[case]]
+name = ':g/four/normal ggix<Esc>u<CR>u<C-r>'
+keys = ':g/four/normal ggix<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = ':g/four/normal kxu<CR>'
+keys = ':g/four/normal kxu<CR>'
+
+[[case]]
+name = ':g/four/normal kxu<CR>u'
+keys = ':g/four/normal kxu<CR>u'
+
+[[case]]
+name = ':g/four/normal kxu<CR>u<C-r>'
+keys = ':g/four/normal kxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/four/normal jxu<CR>'
+keys = ':g/four/normal jxu<CR>'
+
+[[case]]
+name = ':g/four/normal jxu<CR>u'
+keys = ':g/four/normal jxu<CR>u'
+
+[[case]]
+name = ':g/four/normal jxu<CR>u<C-r>'
+keys = ':g/four/normal jxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/four/normal ggJu<CR>'
+keys = ':g/four/normal ggJu<CR>'
+
+[[case]]
+name = ':g/four/normal ggJu<CR>u'
+keys = ':g/four/normal ggJu<CR>u'
+
+[[case]]
+name = ':g/four/normal ggOx<Esc>u<CR>'
+keys = ':g/four/normal ggOx<Esc>u<CR>'
+
+[[case]]
+name = ':g/four/normal ggOx<Esc>u<CR>u'
+keys = ':g/four/normal ggOx<Esc>u<CR>u'
+
+[[case]]
+name = ':g/four/normal ggOx<Esc>u<CR>u<C-r>'
+keys = ':g/four/normal ggOx<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = ':g/four/normal x2u<CR>'
+keys = ':g/four/normal x2u<CR>'
+
+[[case]]
+name = ':g/four/normal x2u<CR>u'
+keys = ':g/four/normal x2u<CR>u'
+
+[[case]]
+name = ':g/four/normal x2u<CR>u<C-r>'
+keys = ':g/four/normal x2u<CR>u<C-r>'
+
+[[case]]
+name = ':g/three\|four/normal ggxu<CR>'
+keys = ':g/three\|four/normal ggxu<CR>'
+
+[[case]]
+name = ':g/three\|four/normal ggxu<CR>u'
+keys = ':g/three\|four/normal ggxu<CR>u'
+
+[[case]]
+name = ':g/three\|four/normal ggxu<CR>u<C-r>'
+keys = ':g/three\|four/normal ggxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/three\|four/normal xu<CR>'
+keys = ':g/three\|four/normal xu<CR>'
+
+[[case]]
+name = ':g/three\|four/normal xu<CR>u'
+keys = ':g/three\|four/normal xu<CR>u'
+
+[[case]]
+name = ':g/three\|four/normal xu<CR>u<C-r>'
+keys = ':g/three\|four/normal xu<CR>u<C-r>'
+
+[[case]]
+name = ':g/three\|four/normal ggxxu<CR>'
+keys = ':g/three\|four/normal ggxxu<CR>'
+
+[[case]]
+name = ':g/three\|four/normal ggxxu<CR>u'
+keys = ':g/three\|four/normal ggxxu<CR>u'
+
+[[case]]
+name = ':g/three\|four/normal ggxxu<CR>u<C-r>'
+keys = ':g/three\|four/normal ggxxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/three\|four/normal Gxu<CR>'
+keys = ':g/three\|four/normal Gxu<CR>'
+
+[[case]]
+name = ':g/three\|four/normal Gxu<CR>u'
+keys = ':g/three\|four/normal Gxu<CR>u'
+
+[[case]]
+name = ':g/three\|four/normal Gxu<CR>u<C-r>'
+keys = ':g/three\|four/normal Gxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/three\|four/normal ddu<CR>'
+keys = ':g/three\|four/normal ddu<CR>'
+
+[[case]]
+name = ':g/three\|four/normal ddu<CR>u'
+keys = ':g/three\|four/normal ddu<CR>u'
+
+[[case]]
+name = ':g/three\|four/normal ggddu<CR>'
+keys = ':g/three\|four/normal ggddu<CR>'
+
+[[case]]
+name = ':g/three\|four/normal ggddu<CR>u'
+keys = ':g/three\|four/normal ggddu<CR>u'
+
+[[case]]
+name = ':g/three\|four/normal xuu<CR>'
+keys = ':g/three\|four/normal xuu<CR>'
+
+[[case]]
+name = ':g/three\|four/normal xuu<CR>u'
+keys = ':g/three\|four/normal xuu<CR>u'
+
+[[case]]
+name = ':g/three\|four/normal xuu<CR>u<C-r>'
+keys = ':g/three\|four/normal xuu<CR>u<C-r>'
+
+[[case]]
+name = ':g/three\|four/normal ggxux<CR>'
+keys = ':g/three\|four/normal ggxux<CR>'
+
+[[case]]
+name = ':g/three\|four/normal ggxux<CR>u'
+keys = ':g/three\|four/normal ggxux<CR>u'
+
+[[case]]
+name = ':g/three\|four/normal ggxux<CR>u<C-r>'
+keys = ':g/three\|four/normal ggxux<CR>u<C-r>'
+
+[[case]]
+name = ':g/three\|four/normal ggxu<C-r><CR>'
+keys = ':g/three\|four/normal ggxu<C-r><CR>'
+
+[[case]]
+name = ':g/three\|four/normal ggxu<C-r><CR>u'
+keys = ':g/three\|four/normal ggxu<C-r><CR>u'
+
+[[case]]
+name = ':g/three\|four/normal ggix<Esc>u<CR>'
+keys = ':g/three\|four/normal ggix<Esc>u<CR>'
+
+[[case]]
+name = ':g/three\|four/normal ggix<Esc>u<CR>u'
+keys = ':g/three\|four/normal ggix<Esc>u<CR>u'
+
+[[case]]
+name = ':g/three\|four/normal ggix<Esc>u<CR>u<C-r>'
+keys = ':g/three\|four/normal ggix<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = ':g/three\|four/normal kxu<CR>'
+keys = ':g/three\|four/normal kxu<CR>'
+
+[[case]]
+name = ':g/three\|four/normal kxu<CR>u'
+keys = ':g/three\|four/normal kxu<CR>u'
+
+[[case]]
+name = ':g/three\|four/normal kxu<CR>u<C-r>'
+keys = ':g/three\|four/normal kxu<CR>u<C-r>'
+
+[[case]]
+name = ':g/three\|four/normal ggJu<CR>'
+keys = ':g/three\|four/normal ggJu<CR>'
+
+[[case]]
+name = ':g/three\|four/normal ggJu<CR>u'
+keys = ':g/three\|four/normal ggJu<CR>u'
+
+[[case]]
+name = ':g/three\|four/normal ggOx<Esc>u<CR>'
+keys = ':g/three\|four/normal ggOx<Esc>u<CR>'
+
+[[case]]
+name = ':g/three\|four/normal ggOx<Esc>u<CR>u'
+keys = ':g/three\|four/normal ggOx<Esc>u<CR>u'
+
+[[case]]
+name = ':g/three\|four/normal ggOx<Esc>u<CR>u<C-r>'
+keys = ':g/three\|four/normal ggOx<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = ':g/three\|four/normal x2u<CR>'
+keys = ':g/three\|four/normal x2u<CR>'
+
+[[case]]
+name = ':g/three\|four/normal x2u<CR>u'
+keys = ':g/three\|four/normal x2u<CR>u'
+
+[[case]]
+name = ':g/three\|four/normal x2u<CR>u<C-r>'
+keys = ':g/three\|four/normal x2u<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal ggxu<CR>'
+keys = 'x:g/five/normal ggxu<CR>'
+
+[[case]]
+name = 'x:g/five/normal ggxu<CR>u'
+keys = 'x:g/five/normal ggxu<CR>u'
+
+[[case]]
+name = 'x:g/five/normal ggxu<CR>u<C-r>'
+keys = 'x:g/five/normal ggxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal xu<CR>'
+keys = 'x:g/five/normal xu<CR>'
+
+[[case]]
+name = 'x:g/five/normal xu<CR>u'
+keys = 'x:g/five/normal xu<CR>u'
+
+[[case]]
+name = 'x:g/five/normal xu<CR>u<C-r>'
+keys = 'x:g/five/normal xu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal ggxxu<CR>'
+keys = 'x:g/five/normal ggxxu<CR>'
+
+[[case]]
+name = 'x:g/five/normal ggxxu<CR>u'
+keys = 'x:g/five/normal ggxxu<CR>u'
+
+[[case]]
+name = 'x:g/five/normal ggxxu<CR>u<C-r>'
+keys = 'x:g/five/normal ggxxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal Gxu<CR>'
+keys = 'x:g/five/normal Gxu<CR>'
+
+[[case]]
+name = 'x:g/five/normal Gxu<CR>u'
+keys = 'x:g/five/normal Gxu<CR>u'
+
+[[case]]
+name = 'x:g/five/normal Gxu<CR>u<C-r>'
+keys = 'x:g/five/normal Gxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal ddu<CR>'
+keys = 'x:g/five/normal ddu<CR>'
+
+[[case]]
+name = 'x:g/five/normal ddu<CR>u'
+keys = 'x:g/five/normal ddu<CR>u'
+
+[[case]]
+name = 'x:g/five/normal ddu<CR>u<C-r>'
+keys = 'x:g/five/normal ddu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal ggddu<CR>'
+keys = 'x:g/five/normal ggddu<CR>'
+
+[[case]]
+name = 'x:g/five/normal ggddu<CR>u'
+keys = 'x:g/five/normal ggddu<CR>u'
+
+[[case]]
+name = 'x:g/five/normal ggddu<CR>u<C-r>'
+keys = 'x:g/five/normal ggddu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal xuu<CR>'
+keys = 'x:g/five/normal xuu<CR>'
+
+[[case]]
+name = 'x:g/five/normal xuu<CR>u'
+keys = 'x:g/five/normal xuu<CR>u'
+
+[[case]]
+name = 'x:g/five/normal xuu<CR>u<C-r>'
+keys = 'x:g/five/normal xuu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal ggxux<CR>'
+keys = 'x:g/five/normal ggxux<CR>'
+
+[[case]]
+name = 'x:g/five/normal ggxux<CR>u'
+keys = 'x:g/five/normal ggxux<CR>u'
+
+[[case]]
+name = 'x:g/five/normal ggxux<CR>u<C-r>'
+keys = 'x:g/five/normal ggxux<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal ggxu<C-r><CR>'
+keys = 'x:g/five/normal ggxu<C-r><CR>'
+
+[[case]]
+name = 'x:g/five/normal ggxu<C-r><CR>u'
+keys = 'x:g/five/normal ggxu<C-r><CR>u'
+
+[[case]]
+name = 'x:g/five/normal ggix<Esc>u<CR>'
+keys = 'x:g/five/normal ggix<Esc>u<CR>'
+
+[[case]]
+name = 'x:g/five/normal ggix<Esc>u<CR>u'
+keys = 'x:g/five/normal ggix<Esc>u<CR>u'
+
+[[case]]
+name = 'x:g/five/normal ggix<Esc>u<CR>u<C-r>'
+keys = 'x:g/five/normal ggix<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal kxu<CR>'
+keys = 'x:g/five/normal kxu<CR>'
+
+[[case]]
+name = 'x:g/five/normal kxu<CR>u'
+keys = 'x:g/five/normal kxu<CR>u'
+
+[[case]]
+name = 'x:g/five/normal kxu<CR>u<C-r>'
+keys = 'x:g/five/normal kxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal jxu<CR>'
+keys = 'x:g/five/normal jxu<CR>'
+
+[[case]]
+name = 'x:g/five/normal jxu<CR>u'
+keys = 'x:g/five/normal jxu<CR>u'
+
+[[case]]
+name = 'x:g/five/normal jxu<CR>u<C-r>'
+keys = 'x:g/five/normal jxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal ggJu<CR>'
+keys = 'x:g/five/normal ggJu<CR>'
+
+[[case]]
+name = 'x:g/five/normal ggJu<CR>u'
+keys = 'x:g/five/normal ggJu<CR>u'
+
+[[case]]
+name = 'x:g/five/normal ggJu<CR>u<C-r>'
+keys = 'x:g/five/normal ggJu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal ggOx<Esc>u<CR>'
+keys = 'x:g/five/normal ggOx<Esc>u<CR>'
+
+[[case]]
+name = 'x:g/five/normal ggOx<Esc>u<CR>u'
+keys = 'x:g/five/normal ggOx<Esc>u<CR>u'
+
+[[case]]
+name = 'x:g/five/normal ggOx<Esc>u<CR>u<C-r>'
+keys = 'x:g/five/normal ggOx<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/five/normal x2u<CR>'
+keys = 'x:g/five/normal x2u<CR>'
+
+[[case]]
+name = 'x:g/five/normal x2u<CR>u'
+keys = 'x:g/five/normal x2u<CR>u'
+
+[[case]]
+name = 'x:g/five/normal x2u<CR>u<C-r>'
+keys = 'x:g/five/normal x2u<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/one/normal ggxu<CR>'
+keys = 'x:g/one/normal ggxu<CR>'
+
+[[case]]
+name = 'x:g/one/normal ggxu<CR>u'
+keys = 'x:g/one/normal ggxu<CR>u'
+
+[[case]]
+name = 'x:g/one/normal ggxu<CR>u<C-r>'
+keys = 'x:g/one/normal ggxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/one/normal xu<CR>'
+keys = 'x:g/one/normal xu<CR>'
+
+[[case]]
+name = 'x:g/one/normal xu<CR>u'
+keys = 'x:g/one/normal xu<CR>u'
+
+[[case]]
+name = 'x:g/one/normal xu<CR>u<C-r>'
+keys = 'x:g/one/normal xu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/one/normal ggxxu<CR>'
+keys = 'x:g/one/normal ggxxu<CR>'
+
+[[case]]
+name = 'x:g/one/normal ggxxu<CR>u'
+keys = 'x:g/one/normal ggxxu<CR>u'
+
+[[case]]
+name = 'x:g/one/normal ggxxu<CR>u<C-r>'
+keys = 'x:g/one/normal ggxxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/one/normal Gxu<CR>'
+keys = 'x:g/one/normal Gxu<CR>'
+
+[[case]]
+name = 'x:g/one/normal Gxu<CR>u'
+keys = 'x:g/one/normal Gxu<CR>u'
+
+[[case]]
+name = 'x:g/one/normal Gxu<CR>u<C-r>'
+keys = 'x:g/one/normal Gxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/one/normal ddu<CR>'
+keys = 'x:g/one/normal ddu<CR>'
+
+[[case]]
+name = 'x:g/one/normal ddu<CR>u'
+keys = 'x:g/one/normal ddu<CR>u'
+
+[[case]]
+name = 'x:g/one/normal ddu<CR>u<C-r>'
+keys = 'x:g/one/normal ddu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/one/normal ggddu<CR>'
+keys = 'x:g/one/normal ggddu<CR>'
+
+[[case]]
+name = 'x:g/one/normal ggddu<CR>u'
+keys = 'x:g/one/normal ggddu<CR>u'
+
+[[case]]
+name = 'x:g/one/normal ggddu<CR>u<C-r>'
+keys = 'x:g/one/normal ggddu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/one/normal xuu<CR>'
+keys = 'x:g/one/normal xuu<CR>'
+
+[[case]]
+name = 'x:g/one/normal xuu<CR>u'
+keys = 'x:g/one/normal xuu<CR>u'
+
+[[case]]
+name = 'x:g/one/normal xuu<CR>u<C-r>'
+keys = 'x:g/one/normal xuu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/one/normal ggxux<CR>'
+keys = 'x:g/one/normal ggxux<CR>'
+
+[[case]]
+name = 'x:g/one/normal ggxux<CR>u'
+keys = 'x:g/one/normal ggxux<CR>u'
+
+[[case]]
+name = 'x:g/one/normal ggxux<CR>u<C-r>'
+keys = 'x:g/one/normal ggxux<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/one/normal ggxu<C-r><CR>'
+keys = 'x:g/one/normal ggxu<C-r><CR>'
+
+[[case]]
+name = 'x:g/one/normal ggxu<C-r><CR>u'
+keys = 'x:g/one/normal ggxu<C-r><CR>u'
+
+[[case]]
+name = 'x:g/one/normal ggix<Esc>u<CR>'
+keys = 'x:g/one/normal ggix<Esc>u<CR>'
+
+[[case]]
+name = 'x:g/one/normal ggix<Esc>u<CR>u'
+keys = 'x:g/one/normal ggix<Esc>u<CR>u'
+
+[[case]]
+name = 'x:g/one/normal ggix<Esc>u<CR>u<C-r>'
+keys = 'x:g/one/normal ggix<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/one/normal kxu<CR>'
+keys = 'x:g/one/normal kxu<CR>'
+
+[[case]]
+name = 'x:g/one/normal kxu<CR>u'
+keys = 'x:g/one/normal kxu<CR>u'
+
+[[case]]
+name = 'x:g/one/normal kxu<CR>u<C-r>'
+keys = 'x:g/one/normal kxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/one/normal ggJu<CR>'
+keys = 'x:g/one/normal ggJu<CR>'
+
+[[case]]
+name = 'x:g/one/normal ggJu<CR>u'
+keys = 'x:g/one/normal ggJu<CR>u'
+
+[[case]]
+name = 'x:g/one/normal ggJu<CR>u<C-r>'
+keys = 'x:g/one/normal ggJu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/one/normal ggOx<Esc>u<CR>'
+keys = 'x:g/one/normal ggOx<Esc>u<CR>'
+
+[[case]]
+name = 'x:g/one/normal ggOx<Esc>u<CR>u'
+keys = 'x:g/one/normal ggOx<Esc>u<CR>u'
+
+[[case]]
+name = 'x:g/one/normal ggOx<Esc>u<CR>u<C-r>'
+keys = 'x:g/one/normal ggOx<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/one/normal x2u<CR>'
+keys = 'x:g/one/normal x2u<CR>'
+
+[[case]]
+name = 'x:g/one/normal x2u<CR>u'
+keys = 'x:g/one/normal x2u<CR>u'
+
+[[case]]
+name = 'x:g/one/normal x2u<CR>u<C-r>'
+keys = 'x:g/one/normal x2u<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal ggxu<CR>'
+keys = 'x:g/four/normal ggxu<CR>'
+
+[[case]]
+name = 'x:g/four/normal ggxu<CR>u'
+keys = 'x:g/four/normal ggxu<CR>u'
+
+[[case]]
+name = 'x:g/four/normal ggxu<CR>u<C-r>'
+keys = 'x:g/four/normal ggxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal xu<CR>'
+keys = 'x:g/four/normal xu<CR>'
+
+[[case]]
+name = 'x:g/four/normal xu<CR>u'
+keys = 'x:g/four/normal xu<CR>u'
+
+[[case]]
+name = 'x:g/four/normal xu<CR>u<C-r>'
+keys = 'x:g/four/normal xu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal ggxxu<CR>'
+keys = 'x:g/four/normal ggxxu<CR>'
+
+[[case]]
+name = 'x:g/four/normal ggxxu<CR>u'
+keys = 'x:g/four/normal ggxxu<CR>u'
+
+[[case]]
+name = 'x:g/four/normal ggxxu<CR>u<C-r>'
+keys = 'x:g/four/normal ggxxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal Gxu<CR>'
+keys = 'x:g/four/normal Gxu<CR>'
+
+[[case]]
+name = 'x:g/four/normal Gxu<CR>u'
+keys = 'x:g/four/normal Gxu<CR>u'
+
+[[case]]
+name = 'x:g/four/normal Gxu<CR>u<C-r>'
+keys = 'x:g/four/normal Gxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal ddu<CR>'
+keys = 'x:g/four/normal ddu<CR>'
+
+[[case]]
+name = 'x:g/four/normal ddu<CR>u'
+keys = 'x:g/four/normal ddu<CR>u'
+
+[[case]]
+name = 'x:g/four/normal ddu<CR>u<C-r>'
+keys = 'x:g/four/normal ddu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal ggddu<CR>'
+keys = 'x:g/four/normal ggddu<CR>'
+
+[[case]]
+name = 'x:g/four/normal ggddu<CR>u'
+keys = 'x:g/four/normal ggddu<CR>u'
+
+[[case]]
+name = 'x:g/four/normal ggddu<CR>u<C-r>'
+keys = 'x:g/four/normal ggddu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal xuu<CR>'
+keys = 'x:g/four/normal xuu<CR>'
+
+[[case]]
+name = 'x:g/four/normal xuu<CR>u'
+keys = 'x:g/four/normal xuu<CR>u'
+
+[[case]]
+name = 'x:g/four/normal xuu<CR>u<C-r>'
+keys = 'x:g/four/normal xuu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal ggxux<CR>'
+keys = 'x:g/four/normal ggxux<CR>'
+
+[[case]]
+name = 'x:g/four/normal ggxux<CR>u'
+keys = 'x:g/four/normal ggxux<CR>u'
+
+[[case]]
+name = 'x:g/four/normal ggxux<CR>u<C-r>'
+keys = 'x:g/four/normal ggxux<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal ggxu<C-r><CR>'
+keys = 'x:g/four/normal ggxu<C-r><CR>'
+
+[[case]]
+name = 'x:g/four/normal ggxu<C-r><CR>u'
+keys = 'x:g/four/normal ggxu<C-r><CR>u'
+
+[[case]]
+name = 'x:g/four/normal ggix<Esc>u<CR>'
+keys = 'x:g/four/normal ggix<Esc>u<CR>'
+
+[[case]]
+name = 'x:g/four/normal ggix<Esc>u<CR>u'
+keys = 'x:g/four/normal ggix<Esc>u<CR>u'
+
+[[case]]
+name = 'x:g/four/normal ggix<Esc>u<CR>u<C-r>'
+keys = 'x:g/four/normal ggix<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal kxu<CR>'
+keys = 'x:g/four/normal kxu<CR>'
+
+[[case]]
+name = 'x:g/four/normal kxu<CR>u'
+keys = 'x:g/four/normal kxu<CR>u'
+
+[[case]]
+name = 'x:g/four/normal kxu<CR>u<C-r>'
+keys = 'x:g/four/normal kxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal jxu<CR>'
+keys = 'x:g/four/normal jxu<CR>'
+
+[[case]]
+name = 'x:g/four/normal jxu<CR>u'
+keys = 'x:g/four/normal jxu<CR>u'
+
+[[case]]
+name = 'x:g/four/normal jxu<CR>u<C-r>'
+keys = 'x:g/four/normal jxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal ggJu<CR>'
+keys = 'x:g/four/normal ggJu<CR>'
+
+[[case]]
+name = 'x:g/four/normal ggJu<CR>u'
+keys = 'x:g/four/normal ggJu<CR>u'
+
+[[case]]
+name = 'x:g/four/normal ggJu<CR>u<C-r>'
+keys = 'x:g/four/normal ggJu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal ggOx<Esc>u<CR>'
+keys = 'x:g/four/normal ggOx<Esc>u<CR>'
+
+[[case]]
+name = 'x:g/four/normal ggOx<Esc>u<CR>u'
+keys = 'x:g/four/normal ggOx<Esc>u<CR>u'
+
+[[case]]
+name = 'x:g/four/normal ggOx<Esc>u<CR>u<C-r>'
+keys = 'x:g/four/normal ggOx<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/four/normal x2u<CR>'
+keys = 'x:g/four/normal x2u<CR>'
+
+[[case]]
+name = 'x:g/four/normal x2u<CR>u'
+keys = 'x:g/four/normal x2u<CR>u'
+
+[[case]]
+name = 'x:g/four/normal x2u<CR>u<C-r>'
+keys = 'x:g/four/normal x2u<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggxu<CR>'
+keys = 'x:g/three\|four/normal ggxu<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggxu<CR>u'
+keys = 'x:g/three\|four/normal ggxu<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal ggxu<CR>u<C-r>'
+keys = 'x:g/three\|four/normal ggxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal xu<CR>'
+keys = 'x:g/three\|four/normal xu<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal xu<CR>u'
+keys = 'x:g/three\|four/normal xu<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal xu<CR>u<C-r>'
+keys = 'x:g/three\|four/normal xu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggxxu<CR>'
+keys = 'x:g/three\|four/normal ggxxu<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggxxu<CR>u'
+keys = 'x:g/three\|four/normal ggxxu<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal ggxxu<CR>u<C-r>'
+keys = 'x:g/three\|four/normal ggxxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal Gxu<CR>'
+keys = 'x:g/three\|four/normal Gxu<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal Gxu<CR>u'
+keys = 'x:g/three\|four/normal Gxu<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal Gxu<CR>u<C-r>'
+keys = 'x:g/three\|four/normal Gxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal ddu<CR>'
+keys = 'x:g/three\|four/normal ddu<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal ddu<CR>u'
+keys = 'x:g/three\|four/normal ddu<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal ddu<CR>u<C-r>'
+keys = 'x:g/three\|four/normal ddu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggddu<CR>'
+keys = 'x:g/three\|four/normal ggddu<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggddu<CR>u'
+keys = 'x:g/three\|four/normal ggddu<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal ggddu<CR>u<C-r>'
+keys = 'x:g/three\|four/normal ggddu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal xuu<CR>'
+keys = 'x:g/three\|four/normal xuu<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal xuu<CR>u'
+keys = 'x:g/three\|four/normal xuu<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal xuu<CR>u<C-r>'
+keys = 'x:g/three\|four/normal xuu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggxux<CR>'
+keys = 'x:g/three\|four/normal ggxux<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggxux<CR>u'
+keys = 'x:g/three\|four/normal ggxux<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal ggxux<CR>u<C-r>'
+keys = 'x:g/three\|four/normal ggxux<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggxu<C-r><CR>'
+keys = 'x:g/three\|four/normal ggxu<C-r><CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggxu<C-r><CR>u'
+keys = 'x:g/three\|four/normal ggxu<C-r><CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal ggix<Esc>u<CR>'
+keys = 'x:g/three\|four/normal ggix<Esc>u<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggix<Esc>u<CR>u'
+keys = 'x:g/three\|four/normal ggix<Esc>u<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal ggix<Esc>u<CR>u<C-r>'
+keys = 'x:g/three\|four/normal ggix<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal kxu<CR>'
+keys = 'x:g/three\|four/normal kxu<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal kxu<CR>u'
+keys = 'x:g/three\|four/normal kxu<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal kxu<CR>u<C-r>'
+keys = 'x:g/three\|four/normal kxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal jxu<CR>'
+keys = 'x:g/three\|four/normal jxu<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal jxu<CR>u'
+keys = 'x:g/three\|four/normal jxu<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal jxu<CR>u<C-r>'
+keys = 'x:g/three\|four/normal jxu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggJu<CR>'
+keys = 'x:g/three\|four/normal ggJu<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggJu<CR>u'
+keys = 'x:g/three\|four/normal ggJu<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal ggJu<CR>u<C-r>'
+keys = 'x:g/three\|four/normal ggJu<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggOx<Esc>u<CR>'
+keys = 'x:g/three\|four/normal ggOx<Esc>u<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal ggOx<Esc>u<CR>u'
+keys = 'x:g/three\|four/normal ggOx<Esc>u<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal ggOx<Esc>u<CR>u<C-r>'
+keys = 'x:g/three\|four/normal ggOx<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'x:g/three\|four/normal x2u<CR>'
+keys = 'x:g/three\|four/normal x2u<CR>'
+
+[[case]]
+name = 'x:g/three\|four/normal x2u<CR>u'
+keys = 'x:g/three\|four/normal x2u<CR>u'
+
+[[case]]
+name = 'x:g/three\|four/normal x2u<CR>u<C-r>'
+keys = 'x:g/three\|four/normal x2u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal ggxu<CR>'
+keys = 'Gx:g/five/normal ggxu<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal ggxu<CR>u'
+keys = 'Gx:g/five/normal ggxu<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal ggxu<CR>u<C-r>'
+keys = 'Gx:g/five/normal ggxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal xu<CR>'
+keys = 'Gx:g/five/normal xu<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal xu<CR>u'
+keys = 'Gx:g/five/normal xu<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal xu<CR>u<C-r>'
+keys = 'Gx:g/five/normal xu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal ggxxu<CR>'
+keys = 'Gx:g/five/normal ggxxu<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal ggxxu<CR>u'
+keys = 'Gx:g/five/normal ggxxu<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal ggxxu<CR>u<C-r>'
+keys = 'Gx:g/five/normal ggxxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal Gxu<CR>'
+keys = 'Gx:g/five/normal Gxu<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal Gxu<CR>u'
+keys = 'Gx:g/five/normal Gxu<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal Gxu<CR>u<C-r>'
+keys = 'Gx:g/five/normal Gxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal ddu<CR>'
+keys = 'Gx:g/five/normal ddu<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal ddu<CR>u'
+keys = 'Gx:g/five/normal ddu<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal ddu<CR>u<C-r>'
+keys = 'Gx:g/five/normal ddu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal ggddu<CR>'
+keys = 'Gx:g/five/normal ggddu<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal ggddu<CR>u'
+keys = 'Gx:g/five/normal ggddu<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal ggddu<CR>u<C-r>'
+keys = 'Gx:g/five/normal ggddu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal xuu<CR>'
+keys = 'Gx:g/five/normal xuu<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal xuu<CR>u'
+keys = 'Gx:g/five/normal xuu<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal xuu<CR>u<C-r>'
+keys = 'Gx:g/five/normal xuu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal ggxux<CR>'
+keys = 'Gx:g/five/normal ggxux<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal ggxux<CR>u'
+keys = 'Gx:g/five/normal ggxux<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal ggxux<CR>u<C-r>'
+keys = 'Gx:g/five/normal ggxux<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal ggxu<C-r><CR>'
+keys = 'Gx:g/five/normal ggxu<C-r><CR>'
+
+[[case]]
+name = 'Gx:g/five/normal ggxu<C-r><CR>u'
+keys = 'Gx:g/five/normal ggxu<C-r><CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal ggix<Esc>u<CR>'
+keys = 'Gx:g/five/normal ggix<Esc>u<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal ggix<Esc>u<CR>u'
+keys = 'Gx:g/five/normal ggix<Esc>u<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal ggix<Esc>u<CR>u<C-r>'
+keys = 'Gx:g/five/normal ggix<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal kxu<CR>'
+keys = 'Gx:g/five/normal kxu<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal kxu<CR>u'
+keys = 'Gx:g/five/normal kxu<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal kxu<CR>u<C-r>'
+keys = 'Gx:g/five/normal kxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal jxu<CR>'
+keys = 'Gx:g/five/normal jxu<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal jxu<CR>u'
+keys = 'Gx:g/five/normal jxu<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal jxu<CR>u<C-r>'
+keys = 'Gx:g/five/normal jxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal ggJu<CR>'
+keys = 'Gx:g/five/normal ggJu<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal ggJu<CR>u'
+keys = 'Gx:g/five/normal ggJu<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal ggJu<CR>u<C-r>'
+keys = 'Gx:g/five/normal ggJu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal ggOx<Esc>u<CR>'
+keys = 'Gx:g/five/normal ggOx<Esc>u<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal ggOx<Esc>u<CR>u'
+keys = 'Gx:g/five/normal ggOx<Esc>u<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal ggOx<Esc>u<CR>u<C-r>'
+keys = 'Gx:g/five/normal ggOx<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/five/normal x2u<CR>'
+keys = 'Gx:g/five/normal x2u<CR>'
+
+[[case]]
+name = 'Gx:g/five/normal x2u<CR>u'
+keys = 'Gx:g/five/normal x2u<CR>u'
+
+[[case]]
+name = 'Gx:g/five/normal x2u<CR>u<C-r>'
+keys = 'Gx:g/five/normal x2u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/one/normal ggxu<CR>'
+keys = 'Gx:g/one/normal ggxu<CR>'
+
+[[case]]
+name = 'Gx:g/one/normal ggxu<CR>u'
+keys = 'Gx:g/one/normal ggxu<CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal ggxu<CR>u<C-r>'
+keys = 'Gx:g/one/normal ggxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/one/normal xu<CR>'
+keys = 'Gx:g/one/normal xu<CR>'
+
+[[case]]
+name = 'Gx:g/one/normal xu<CR>u'
+keys = 'Gx:g/one/normal xu<CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal xu<CR>u<C-r>'
+keys = 'Gx:g/one/normal xu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/one/normal ggxxu<CR>'
+keys = 'Gx:g/one/normal ggxxu<CR>'
+
+[[case]]
+name = 'Gx:g/one/normal ggxxu<CR>u'
+keys = 'Gx:g/one/normal ggxxu<CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal ggxxu<CR>u<C-r>'
+keys = 'Gx:g/one/normal ggxxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/one/normal Gxu<CR>'
+keys = 'Gx:g/one/normal Gxu<CR>'
+
+[[case]]
+name = 'Gx:g/one/normal Gxu<CR>u'
+keys = 'Gx:g/one/normal Gxu<CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal Gxu<CR>u<C-r>'
+keys = 'Gx:g/one/normal Gxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/one/normal ddu<CR>'
+keys = 'Gx:g/one/normal ddu<CR>'
+
+[[case]]
+name = 'Gx:g/one/normal ddu<CR>u'
+keys = 'Gx:g/one/normal ddu<CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal ddu<CR>u<C-r>'
+keys = 'Gx:g/one/normal ddu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/one/normal ggddu<CR>'
+keys = 'Gx:g/one/normal ggddu<CR>'
+
+[[case]]
+name = 'Gx:g/one/normal ggddu<CR>u'
+keys = 'Gx:g/one/normal ggddu<CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal ggddu<CR>u<C-r>'
+keys = 'Gx:g/one/normal ggddu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/one/normal xuu<CR>'
+keys = 'Gx:g/one/normal xuu<CR>'
+
+[[case]]
+name = 'Gx:g/one/normal xuu<CR>u'
+keys = 'Gx:g/one/normal xuu<CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal xuu<CR>u<C-r>'
+keys = 'Gx:g/one/normal xuu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/one/normal ggxux<CR>'
+keys = 'Gx:g/one/normal ggxux<CR>'
+
+[[case]]
+name = 'Gx:g/one/normal ggxux<CR>u'
+keys = 'Gx:g/one/normal ggxux<CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal ggxux<CR>u<C-r>'
+keys = 'Gx:g/one/normal ggxux<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/one/normal ggxu<C-r><CR>'
+keys = 'Gx:g/one/normal ggxu<C-r><CR>'
+
+[[case]]
+name = 'Gx:g/one/normal ggxu<C-r><CR>u'
+keys = 'Gx:g/one/normal ggxu<C-r><CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal ggix<Esc>u<CR>'
+keys = 'Gx:g/one/normal ggix<Esc>u<CR>'
+
+[[case]]
+name = 'Gx:g/one/normal ggix<Esc>u<CR>u'
+keys = 'Gx:g/one/normal ggix<Esc>u<CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal ggix<Esc>u<CR>u<C-r>'
+keys = 'Gx:g/one/normal ggix<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/one/normal kxu<CR>'
+keys = 'Gx:g/one/normal kxu<CR>'
+
+[[case]]
+name = 'Gx:g/one/normal kxu<CR>u'
+keys = 'Gx:g/one/normal kxu<CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal kxu<CR>u<C-r>'
+keys = 'Gx:g/one/normal kxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/one/normal ggJu<CR>'
+keys = 'Gx:g/one/normal ggJu<CR>'
+
+[[case]]
+name = 'Gx:g/one/normal ggJu<CR>u'
+keys = 'Gx:g/one/normal ggJu<CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal ggJu<CR>u<C-r>'
+keys = 'Gx:g/one/normal ggJu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/one/normal ggOx<Esc>u<CR>'
+keys = 'Gx:g/one/normal ggOx<Esc>u<CR>'
+
+[[case]]
+name = 'Gx:g/one/normal ggOx<Esc>u<CR>u'
+keys = 'Gx:g/one/normal ggOx<Esc>u<CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal ggOx<Esc>u<CR>u<C-r>'
+keys = 'Gx:g/one/normal ggOx<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/one/normal x2u<CR>'
+keys = 'Gx:g/one/normal x2u<CR>'
+
+[[case]]
+name = 'Gx:g/one/normal x2u<CR>u'
+keys = 'Gx:g/one/normal x2u<CR>u'
+
+[[case]]
+name = 'Gx:g/one/normal x2u<CR>u<C-r>'
+keys = 'Gx:g/one/normal x2u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal ggxu<CR>'
+keys = 'Gx:g/four/normal ggxu<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal ggxu<CR>u'
+keys = 'Gx:g/four/normal ggxu<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal ggxu<CR>u<C-r>'
+keys = 'Gx:g/four/normal ggxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal xu<CR>'
+keys = 'Gx:g/four/normal xu<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal xu<CR>u'
+keys = 'Gx:g/four/normal xu<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal xu<CR>u<C-r>'
+keys = 'Gx:g/four/normal xu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal ggxxu<CR>'
+keys = 'Gx:g/four/normal ggxxu<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal ggxxu<CR>u'
+keys = 'Gx:g/four/normal ggxxu<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal ggxxu<CR>u<C-r>'
+keys = 'Gx:g/four/normal ggxxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal Gxu<CR>'
+keys = 'Gx:g/four/normal Gxu<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal Gxu<CR>u'
+keys = 'Gx:g/four/normal Gxu<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal Gxu<CR>u<C-r>'
+keys = 'Gx:g/four/normal Gxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal ddu<CR>'
+keys = 'Gx:g/four/normal ddu<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal ddu<CR>u'
+keys = 'Gx:g/four/normal ddu<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal ddu<CR>u<C-r>'
+keys = 'Gx:g/four/normal ddu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal ggddu<CR>'
+keys = 'Gx:g/four/normal ggddu<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal ggddu<CR>u'
+keys = 'Gx:g/four/normal ggddu<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal ggddu<CR>u<C-r>'
+keys = 'Gx:g/four/normal ggddu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal xuu<CR>'
+keys = 'Gx:g/four/normal xuu<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal xuu<CR>u'
+keys = 'Gx:g/four/normal xuu<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal xuu<CR>u<C-r>'
+keys = 'Gx:g/four/normal xuu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal ggxux<CR>'
+keys = 'Gx:g/four/normal ggxux<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal ggxux<CR>u'
+keys = 'Gx:g/four/normal ggxux<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal ggxux<CR>u<C-r>'
+keys = 'Gx:g/four/normal ggxux<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal ggxu<C-r><CR>'
+keys = 'Gx:g/four/normal ggxu<C-r><CR>'
+
+[[case]]
+name = 'Gx:g/four/normal ggxu<C-r><CR>u'
+keys = 'Gx:g/four/normal ggxu<C-r><CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal ggix<Esc>u<CR>'
+keys = 'Gx:g/four/normal ggix<Esc>u<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal ggix<Esc>u<CR>u'
+keys = 'Gx:g/four/normal ggix<Esc>u<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal ggix<Esc>u<CR>u<C-r>'
+keys = 'Gx:g/four/normal ggix<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal kxu<CR>'
+keys = 'Gx:g/four/normal kxu<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal kxu<CR>u'
+keys = 'Gx:g/four/normal kxu<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal kxu<CR>u<C-r>'
+keys = 'Gx:g/four/normal kxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal jxu<CR>'
+keys = 'Gx:g/four/normal jxu<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal jxu<CR>u'
+keys = 'Gx:g/four/normal jxu<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal jxu<CR>u<C-r>'
+keys = 'Gx:g/four/normal jxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal ggJu<CR>'
+keys = 'Gx:g/four/normal ggJu<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal ggJu<CR>u'
+keys = 'Gx:g/four/normal ggJu<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal ggJu<CR>u<C-r>'
+keys = 'Gx:g/four/normal ggJu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal ggOx<Esc>u<CR>'
+keys = 'Gx:g/four/normal ggOx<Esc>u<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal ggOx<Esc>u<CR>u'
+keys = 'Gx:g/four/normal ggOx<Esc>u<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal ggOx<Esc>u<CR>u<C-r>'
+keys = 'Gx:g/four/normal ggOx<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/four/normal x2u<CR>'
+keys = 'Gx:g/four/normal x2u<CR>'
+
+[[case]]
+name = 'Gx:g/four/normal x2u<CR>u'
+keys = 'Gx:g/four/normal x2u<CR>u'
+
+[[case]]
+name = 'Gx:g/four/normal x2u<CR>u<C-r>'
+keys = 'Gx:g/four/normal x2u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggxu<CR>'
+keys = 'Gx:g/three\|four/normal ggxu<CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggxu<CR>u'
+keys = 'Gx:g/three\|four/normal ggxu<CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggxu<CR>u<C-r>'
+keys = 'Gx:g/three\|four/normal ggxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal xu<CR>'
+keys = 'Gx:g/three\|four/normal xu<CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal xu<CR>u'
+keys = 'Gx:g/three\|four/normal xu<CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal xu<CR>u<C-r>'
+keys = 'Gx:g/three\|four/normal xu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggxxu<CR>'
+keys = 'Gx:g/three\|four/normal ggxxu<CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggxxu<CR>u'
+keys = 'Gx:g/three\|four/normal ggxxu<CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggxxu<CR>u<C-r>'
+keys = 'Gx:g/three\|four/normal ggxxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal Gxu<CR>'
+keys = 'Gx:g/three\|four/normal Gxu<CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal Gxu<CR>u'
+keys = 'Gx:g/three\|four/normal Gxu<CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal Gxu<CR>u<C-r>'
+keys = 'Gx:g/three\|four/normal Gxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ddu<CR>'
+keys = 'Gx:g/three\|four/normal ddu<CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ddu<CR>u'
+keys = 'Gx:g/three\|four/normal ddu<CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ddu<CR>u<C-r>'
+keys = 'Gx:g/three\|four/normal ddu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggddu<CR>'
+keys = 'Gx:g/three\|four/normal ggddu<CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggddu<CR>u'
+keys = 'Gx:g/three\|four/normal ggddu<CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggddu<CR>u<C-r>'
+keys = 'Gx:g/three\|four/normal ggddu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal xuu<CR>'
+keys = 'Gx:g/three\|four/normal xuu<CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal xuu<CR>u'
+keys = 'Gx:g/three\|four/normal xuu<CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal xuu<CR>u<C-r>'
+keys = 'Gx:g/three\|four/normal xuu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggxux<CR>'
+keys = 'Gx:g/three\|four/normal ggxux<CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggxux<CR>u'
+keys = 'Gx:g/three\|four/normal ggxux<CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggxux<CR>u<C-r>'
+keys = 'Gx:g/three\|four/normal ggxux<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggxu<C-r><CR>'
+keys = 'Gx:g/three\|four/normal ggxu<C-r><CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggxu<C-r><CR>u'
+keys = 'Gx:g/three\|four/normal ggxu<C-r><CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggix<Esc>u<CR>'
+keys = 'Gx:g/three\|four/normal ggix<Esc>u<CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggix<Esc>u<CR>u'
+keys = 'Gx:g/three\|four/normal ggix<Esc>u<CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggix<Esc>u<CR>u<C-r>'
+keys = 'Gx:g/three\|four/normal ggix<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal kxu<CR>'
+keys = 'Gx:g/three\|four/normal kxu<CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal kxu<CR>u'
+keys = 'Gx:g/three\|four/normal kxu<CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal kxu<CR>u<C-r>'
+keys = 'Gx:g/three\|four/normal kxu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggJu<CR>'
+keys = 'Gx:g/three\|four/normal ggJu<CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggJu<CR>u'
+keys = 'Gx:g/three\|four/normal ggJu<CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggJu<CR>u<C-r>'
+keys = 'Gx:g/three\|four/normal ggJu<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggOx<Esc>u<CR>'
+keys = 'Gx:g/three\|four/normal ggOx<Esc>u<CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggOx<Esc>u<CR>u'
+keys = 'Gx:g/three\|four/normal ggOx<Esc>u<CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal ggOx<Esc>u<CR>u<C-r>'
+keys = 'Gx:g/three\|four/normal ggOx<Esc>u<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal x2u<CR>'
+keys = 'Gx:g/three\|four/normal x2u<CR>'
+
+[[case]]
+name = 'Gx:g/three\|four/normal x2u<CR>u'
+keys = 'Gx:g/three\|four/normal x2u<CR>u'
+
+[[case]]
+name = 'Gx:g/three\|four/normal x2u<CR>u<C-r>'
+keys = 'Gx:g/three\|four/normal x2u<CR>u<C-r>'

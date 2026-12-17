@@ -1,0 +1,199 @@
+# `zr` (`:help zr`): adds the count to `foldlevel`, up to the level of the
+# deepest fold. Every fold is then as `foldlevel` says; where the option
+# does not change, the folds stay as they are.
+
+[defaults]
+buffer = """
+one
+  two words here
+three
+
+  five
+six
+seven seven
+eight
+nine
+ten
+"""
+
+[[product]]
+name = 'no fold: {keys}'
+keys = '{keys}'
+axes = [
+  [
+    { keys = 'zr' },
+    { keys = '3zr' },
+    { keys = 'Gzr' },
+    { keys = 'zr:2,3fold<CR>' },
+    { keys = 'zr:2,3fold<CR>zX' },
+    { keys = ':set fdl=5<CR>zr:2,3fold<CR>zX' },
+    { keys = ':set fdl=5<CR>3zr:2,3fold<CR>zX' },
+  ],
+]
+
+[[case]]
+name = 'in an empty buffer'
+keys = 'zr:fold<CR>:set fml=0<CR>'
+buffer = ""
+
+[[case]]
+name = 'a fold of one line in an empty buffer'
+keys = ':fold<CR>:set fml=0<CR>zr'
+buffer = ""
+
+# four folds: 2-8 holds 3-6, which holds 4-5; and 9-10
+[[product]]
+name = 'closed, nested: {keys} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}{then}'
+axes = [
+  [
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3zr' },
+    { keys = '9zr' },
+    { keys = 'zrzr' },
+    { keys = 'zrzrzr' },
+    { keys = '4Gzr' },
+    { keys = '4Gzozr' },
+    { keys = '4GzOzr' },
+    { keys = '4GzOzczr' },
+    { keys = '4GzCzr' },
+    { keys = '7Gzozr' },
+    { keys = 'zRzr' },
+    { keys = 'zR4Gzczr' },
+  ],
+  [
+    { then = '' },
+    { then = 'zr' },
+    { then = 'zm' },
+    { then = '4Gzo' },
+    { then = '4Gzc' },
+  ],
+]
+
+[[product]]
+name = 'open, nested: {keys} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>4GzO{keys}{then}'
+axes = [
+  [
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3zr' },
+    { keys = '9zr' },
+    { keys = 'zrzr' },
+    { keys = 'zrzrzr' },
+    { keys = '4Gzr' },
+    { keys = '4Gzozr' },
+    { keys = '4GzOzr' },
+    { keys = '4GzOzczr' },
+    { keys = '4GzCzr' },
+    { keys = '7Gzozr' },
+  ],
+  [
+    { then = '' },
+    { then = 'zr' },
+    { then = 'zm' },
+    { then = '4Gzo' },
+  ],
+]
+
+[[product]]
+name = 'foldlevel {level}: {keys} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>:set fdl={level}<CR>{keys}{then}'
+axes = [
+  [
+    { level = '1' },
+    { level = '2' },
+    { level = '9' },
+  ],
+  [
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3zr' },
+    { keys = '9zr' },
+    { keys = 'zrzr' },
+    { keys = 'zrzrzr' },
+    { keys = '4Gzr' },
+    { keys = '4Gzozr' },
+    { keys = '4GzOzr' },
+  ],
+  [
+    { then = '' },
+    { then = 'zr' },
+    { then = 'zm' },
+  ],
+]
+
+[[product]]
+name = 'nofoldenable: {keys} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>:set nofen<CR>{keys}{then}'
+axes = [
+  [
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '9zr' },
+    { keys = '4Gzozr' },
+  ],
+  [
+    { then = '' },
+    { then = 'zN' },
+    { then = 'zi' },
+    { then = '4Gzc' },
+  ],
+]
+
+[[product]]
+name = 'foldminlines {fml}: {keys}'
+keys = ':set fml={fml}<CR>:4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+axes = [
+  [
+    { fml = '0' },
+    { fml = '2' },
+    { fml = '4' },
+    { fml = '7' },
+  ],
+  [
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3zr' },
+    { keys = '9zr' },
+  ],
+]
+
+[[product]]
+name = 'pinned foldlevel {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldlevel = 2 }
+axes = [
+  [
+    { keys = '' },
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3zr' },
+    { keys = '9zr' },
+  ],
+]
+
+[[product]]
+name = 'pinned nofoldenable: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldenable = false }
+axes = [
+  [
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '9zr' },
+  ],
+]
+
+[[product]]
+name = 'pinned foldminlines: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldminlines = 4 }
+axes = [
+  [
+    { keys = 'zr' },
+    { keys = '2zr' },
+    { keys = '3zr' },
+  ],
+]

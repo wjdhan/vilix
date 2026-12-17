@@ -261,12 +261,15 @@ pub fn syntax_workspace_symbol_picker(cx: &mut Context) {
         .max_depth(config.file_picker.max_depth)
         .filter_entry(move |entry| filter_picker_entry(entry, &absolute_root, dedup_symlinks))
         .add_custom_ignore_filename(helix_loader::config_dir().join("ignore"))
-        .add_custom_ignore_filename(".helix/ignore");
+        .add_custom_ignore_filename(".vilix/ignore");
 
     let mut regex_matcher_builder = RegexMatcherBuilder::new();
-    regex_matcher_builder.case_smart(config.search.smart_case);
+    let (ignorecase, smartcase) = (cx.editor.options.ignorecase, cx.editor.options.smartcase);
+    regex_matcher_builder
+        .case_insensitive(ignorecase && !smartcase)
+        .case_smart(ignorecase && smartcase);
     let mut rope_regex_builder = rope::RegexBuilder::new();
-    rope_regex_builder.syntax(rope::Config::new().case_insensitive(config.search.smart_case));
+    rope_regex_builder.syntax(rope::Config::new().case_insensitive(ignorecase));
     let state = SearchState {
         searcher_builder,
         walk_builder,

@@ -1,0 +1,1617 @@
+# Sequences of the commands of folding, made at random: what a command
+# leaves is what the next one starts from. They leave the lines where they
+# are.
+
+[defaults]
+buffer = """
+one
+  two words here
+three
+
+  five
+six
+seven seven
+eight
+nine
+ten
+"""
+
+[[case]]
+name = 'sequence 1'
+keys = 'zvzxzv4G:foldopen!<CR>zRzM:foldopen!<CR>zo:2,6foldclose<CR>zNzn:2,3fold<CR>'
+
+[[case]]
+name = 'sequence 2'
+keys = '3GzR:set fdl=1<CR>zmza:foldopen<CR>zX5G'
+
+[[case]]
+name = 'sequence 3'
+keys = '2zo3zrzDzizOzMzx:8,8foldclose<CR>'
+
+[[case]]
+name = 'sequence 4'
+keys = ':foldclose!<CR>:foldopen!<CR>:2,2foldclose<CR>zX5G'
+
+[[case]]
+name = 'sequence 5'
+keys = '4G:2,2fold<CR>:9,10fold<CR>:foldclose!<CR>'
+
+[[case]]
+name = 'sequence 6'
+keys = 'zE:3,3fold<CR>zxzn'
+
+[[case]]
+name = 'sequence 7'
+keys = '2zozCzx1G3zC:6,7fold<CR>:6,6foldclose<CR>zi:foldclose!<CR>3zc'
+
+[[case]]
+name = 'sequence 8'
+keys = 'zxzN3zOzczNzczx3zozizm:7,7foldclose<CR>zR3zc:set fdl=0<CR>'
+
+[[case]]
+name = 'sequence 9'
+keys = '8G10Gzv:6,6foldclose!<CR>zmzczD:set nofen<CR>zdzC'
+
+[[case]]
+name = 'sequence 10'
+keys = ':set fdl=4<CR>zMzn:7,9fold<CR>3GzEzazD3zazv:6,6foldopen<CR>'
+
+[[case]]
+name = 'sequence 11'
+keys = ':8,8foldclose!<CR>3zA3zCzd'
+
+[[case]]
+name = 'sequence 12'
+keys = ':3,4fold<CR>zD:set nofen<CR>zi:set fen<CR>zrzozo:4,5foldclose!<CR>zR2zAzn:4,5foldclose<CR>'
+
+[[case]]
+name = 'sequence 13'
+keys = ':8,8fold<CR>8G:3,3fold<CR>:set fml=1<CR>zizEzd3G7G:foldopen!<CR>9GzA'
+
+[[case]]
+name = 'sequence 14'
+keys = ':set fdl=2<CR>2zaza:foldclose<CR>zv3GzN8G:foldopen!<CR>znzczo'
+
+[[case]]
+name = 'sequence 15'
+keys = 'za2zczA:set nofen<CR>:7,8fold<CR>znzA2zAzEzi4Gzi'
+
+[[case]]
+name = 'sequence 16'
+keys = ':set fdl=0<CR>:7,10fold<CR>:4,4fold<CR>:9,9foldopen<CR>:6,6foldopen<CR>7G'
+
+[[case]]
+name = 'sequence 17'
+keys = ':9,10fold<CR>zdzO6G'
+
+[[case]]
+name = 'sequence 18'
+keys = ':foldopen!<CR>:5,6fold<CR>:2,2fold<CR>:5,5fold<CR>zN'
+
+[[case]]
+name = 'sequence 19'
+keys = 'zE:set fml=1<CR>:foldopen<CR>:7,9foldopen!<CR>2zO:8,10foldclose!<CR>zv'
+
+[[case]]
+name = 'sequence 20'
+keys = 'zv:foldclose<CR>zX5GzC:10,10foldclose<CR>'
+
+[[case]]
+name = 'sequence 21'
+keys = 'zCzv:foldopen!<CR>2zCzR:foldopen!<CR>2zczA:foldopen!<CR>:set fml=3<CR>7G'
+
+[[case]]
+name = 'sequence 22'
+keys = ':7,7foldclose!<CR>zM7G:set fml=1<CR>zE:foldopen<CR>:set fml=1<CR>zNzvzizDzdzN:set fml=1<CR>'
+
+[[case]]
+name = 'sequence 23'
+keys = 'zRzE:7,7foldclose!<CR>zM:set fdl=3<CR>zM:5,5fold<CR>zr:5,5fold<CR>3zc3zozx:10,10foldopen!<CR>'
+
+[[case]]
+name = 'sequence 24'
+keys = ':foldopen!<CR>:2,3fold<CR>:7,7foldopen<CR>:set fen<CR>'
+
+[[case]]
+name = 'sequence 25'
+keys = ':set fdl=0<CR>3zm:set fml=1<CR>zC2zAzE:foldclose!<CR>zR'
+
+[[case]]
+name = 'sequence 26'
+keys = 'zDzXzr:10,10foldclose<CR>zo8GzvzNzD:9,10fold<CR>zE:set fdl=1<CR>zn:foldclose!<CR>'
+
+[[case]]
+name = 'sequence 27'
+keys = 'zozdzv:10,10fold<CR>:set fdl=3<CR>zdzOzR2zA:6,8fold<CR>:foldopen!<CR>2zmzi3zO'
+
+[[case]]
+name = 'sequence 28'
+keys = 'zd:10,10foldclose<CR>:8,8foldopen!<CR>:set fml=1<CR>5G:9,10fold<CR>'
+
+[[case]]
+name = 'sequence 29'
+keys = '5GzDzD3zo2zOza'
+
+[[case]]
+name = 'sequence 30'
+keys = 'zo:7,7foldopen!<CR>zi1G4G'
+
+[[case]]
+name = 'sequence 31'
+keys = ':2,2foldclose<CR>:set fml=0<CR>8Gzx:set fml=2<CR>:8,9fold<CR>zvzazd:5,8fold<CR>zo8G'
+
+[[case]]
+name = 'sequence 32'
+keys = ':5,10foldopen<CR>zn2zazE:set fen<CR>3zmzozazN:foldopen!<CR>:9,10fold<CR>zm'
+
+[[case]]
+name = 'sequence 33'
+keys = ':set fen<CR>zo3zAznznzN3zrzM3zc:2,2foldopen!<CR>'
+
+[[case]]
+name = 'sequence 34'
+keys = 'zv:5,5foldopen<CR>:10,10fold<CR>:foldclose<CR>zXzd2zrzdzdzdzN2zczv'
+
+[[case]]
+name = 'sequence 35'
+keys = '2zOzvzxzn2G2zAzxzAza:8,8foldopen!<CR>'
+
+[[case]]
+name = 'sequence 36'
+keys = '3zCzizd3zcznzn3zO:9,10fold<CR>1G'
+
+[[case]]
+name = 'sequence 37'
+keys = ':6,7foldclose!<CR>zxzv1G3zmzX:1,4fold<CR>:set fml=3<CR>:1,2foldopen<CR>zi2zc'
+
+[[case]]
+name = 'sequence 38'
+keys = 'zizdzr3zc5G:foldclose<CR>zn:5,5foldclose!<CR>10G3zC'
+
+[[case]]
+name = 'sequence 39'
+keys = ':foldopen!<CR>2zr10GzMza3zm:3,3fold<CR>:8,10fold<CR>'
+
+[[case]]
+name = 'sequence 40'
+keys = ':foldopen!<CR>:4,7fold<CR>zxznzr:set fdl=4<CR>:1,2foldopen<CR>zNzCzOzM2za'
+
+[[case]]
+name = 'sequence 41'
+keys = 'zN:foldopen<CR>zC3zozv:8,10foldopen<CR>2zc'
+
+[[case]]
+name = 'sequence 42'
+keys = 'zEzvzXzM:set fen<CR>zX:4,9foldopen!<CR>2zozEzD2zA2zOzx'
+
+[[case]]
+name = 'sequence 43'
+keys = 'zDzMzA2zr:set nofen<CR>zizx'
+
+[[case]]
+name = 'sequence 44'
+keys = 'zCzEzxzX3zo:5,6fold<CR>:foldopen<CR>:1,1foldclose!<CR>'
+
+[[case]]
+name = 'sequence 45'
+keys = 'zR:1,1fold<CR>:foldopen!<CR>zO2zczO:4,4foldclose!<CR>:set fml=1<CR>'
+
+[[case]]
+name = 'sequence 46'
+keys = 'zx2G:set fml=0<CR>6G:foldclose!<CR>'
+
+[[case]]
+name = 'sequence 47'
+keys = ':set nofen<CR>2zA:4,5foldclose!<CR>:set fdl=1<CR>zO:foldopen<CR>zr'
+
+[[case]]
+name = 'sequence 48'
+keys = 'zizn:foldclose!<CR>:8,8foldclose<CR>znzNzE:2,5fold<CR>:4,5fold<CR>zc:set fen<CR>3zozx'
+
+[[case]]
+name = 'sequence 49'
+keys = ':foldopen<CR>:10,10fold<CR>zozX5GzE'
+
+[[case]]
+name = 'sequence 50'
+keys = '3zo3zA:set fml=1<CR>:2,2fold<CR>:set nofen<CR>zM'
+
+[[case]]
+name = 'sequence 51'
+keys = ':4,6fold<CR>zizE:foldclose<CR>zRzOzv:set fml=1<CR>zi:set nofen<CR>zX'
+
+[[case]]
+name = 'sequence 52'
+keys = 'zRzOzCzOza:7,8fold<CR>3G3zC:9,10foldclose!<CR>'
+
+[[case]]
+name = 'sequence 53'
+keys = 'zAzCzizizvzr'
+
+[[case]]
+name = 'sequence 54'
+keys = 'zi:5,5fold<CR>zo:set fml=3<CR>:set fdl=2<CR>:set fdl=2<CR>zi2zc3zazOzXzA:foldclose<CR>'
+
+[[case]]
+name = 'sequence 55'
+keys = ':5,5fold<CR>zN:set fml=3<CR>zD1G:7,9fold<CR>'
+
+[[case]]
+name = 'sequence 56'
+keys = 'zMzC2zO:set fen<CR>znzazN2zCznzizD10G:10,10fold<CR>'
+
+[[case]]
+name = 'sequence 57'
+keys = 'zv:9,9fold<CR>:1,1foldclose!<CR>zdzr:foldclose!<CR>'
+
+[[case]]
+name = 'sequence 58'
+keys = 'zEzv:set nofen<CR>:set nofen<CR>:8,8fold<CR>za:set fml=1<CR>:3,5fold<CR>2zCzn:7,8fold<CR>'
+
+[[case]]
+name = 'sequence 59'
+keys = ':2,6fold<CR>:set nofen<CR>:set fdl=2<CR>zNzv:foldopen<CR>zizX3za'
+
+[[case]]
+name = 'sequence 60'
+keys = 'zXzNzx:4,4fold<CR>1G:6,9fold<CR>zx:6,7foldopen<CR>7G2zczAzO:10,10foldclose<CR>:10,10fold<CR>'
+
+[[case]]
+name = 'sequence 61'
+keys = ':1,6fold<CR>7G8G:foldclose<CR>za:foldopen!<CR>5Gzr'
+
+[[case]]
+name = 'sequence 62'
+keys = '3zmzn:set fen<CR>8GzEzvzOzDzn:8,10foldclose!<CR>zN'
+
+[[case]]
+name = 'sequence 63'
+keys = ':foldclose<CR>zvzi:1,1foldclose<CR>:10,10fold<CR>zxzm'
+
+[[case]]
+name = 'sequence 64'
+keys = '7G2zAzN2zCzi3zOzdzN2zmzXzX'
+
+[[case]]
+name = 'sequence 65'
+keys = ':4,4fold<CR>za:set fen<CR>zx2zCzMzxzRzEzM3zc'
+
+[[case]]
+name = 'sequence 66'
+keys = ':set fml=3<CR>zx3zO:foldopen<CR>zO:foldclose<CR>7G:1,1fold<CR>zMzN:7,7fold<CR>zX'
+
+[[case]]
+name = 'sequence 67'
+keys = ':foldclose<CR>6G8G7G:6,10foldclose!<CR>5G3zm'
+
+[[case]]
+name = 'sequence 68'
+keys = 'zN:8,8fold<CR>zXzEzn2zOzC4G:9,9fold<CR>:8,9foldclose!<CR>:8,9fold<CR>2zA:set nofen<CR>'
+
+[[case]]
+name = 'sequence 69'
+keys = ':1,4fold<CR>:set nofen<CR>za:8,10fold<CR>:foldclose!<CR>:foldclose!<CR>:2,4fold<CR>zXzMzi'
+
+[[case]]
+name = 'sequence 70'
+keys = ':set fdl=3<CR>:7,10fold<CR>zazX:3,4fold<CR>zO'
+
+[[case]]
+name = 'sequence 71'
+keys = ':10,10foldopen!<CR>zDzczvzR3GzE3zmzrzv:set fml=2<CR>zM2za3zA'
+
+[[case]]
+name = 'sequence 72'
+keys = ':set fml=3<CR>:set fen<CR>:7,8foldclose!<CR>:set fen<CR>zRzDzOzvzn2GzRzXzc'
+
+[[case]]
+name = 'sequence 73'
+keys = ':6,8foldclose<CR>zxzNzd:set fml=1<CR>:6,6fold<CR>2zazDzR'
+
+[[case]]
+name = 'sequence 74'
+keys = '7GzdzN2GzDzd:7,7foldopen!<CR>3zczn2zA:set nofen<CR>:set nofen<CR>'
+
+[[case]]
+name = 'sequence 75'
+keys = 'zNzi:foldclose<CR>:set fml=0<CR>:2,3fold<CR>zX:set fdl=0<CR>zv'
+
+[[case]]
+name = 'sequence 76'
+keys = '2zm2zCzozxzn3G6Gzn'
+
+[[case]]
+name = 'sequence 77'
+keys = 'zvzR:foldopen<CR>zO3GzA:7,9foldopen!<CR>:5,6fold<CR>zNzXzE'
+
+[[case]]
+name = 'sequence 78'
+keys = 'zozmzN:3,3foldclose!<CR>zc:set fen<CR>zc2GzxzRzX'
+
+[[case]]
+name = 'sequence 79'
+keys = 'zX:10,10foldclose<CR>6Gzr:5,6fold<CR>10GzDzN9G:6,9foldopen!<CR>:foldopen<CR>:set fdl=0<CR>'
+
+[[case]]
+name = 'sequence 80'
+keys = 'zA4G3zA:set fml=3<CR>zXzv:9,10fold<CR>zR4G:set fml=0<CR>zM:set fml=2<CR>'
+
+[[case]]
+name = 'sequence 81'
+keys = 'zczXzR3zAzxznzi'
+
+[[case]]
+name = 'sequence 82'
+keys = 'zr3zC:set fdl=4<CR>zMzMzAzxzvzA:2,3fold<CR>zDzv'
+
+[[case]]
+name = 'sequence 83'
+keys = 'zdzn3zrzOzozxzNzC'
+
+[[case]]
+name = 'sequence 84'
+keys = 'zczEzvzA:foldopen<CR>4GzX:2,2fold<CR>zvzXzDzD:8,9foldclose<CR>7G'
+
+[[case]]
+name = 'sequence 85'
+keys = 'zm:set fdl=0<CR>:set fdl=1<CR>zx:foldopen<CR>'
+
+[[case]]
+name = 'sequence 86'
+keys = ':4,5fold<CR>zO5GzMzNzizo:set fml=3<CR>:10,10fold<CR>:set fml=0<CR>1G2zr:set nofen<CR>:set nofen<CR>'
+
+[[case]]
+name = 'sequence 87'
+keys = ':set fdl=0<CR>zx:foldopen!<CR>:set nofen<CR>zN:set fml=3<CR>zr'
+
+[[case]]
+name = 'sequence 88'
+keys = 'zR:9,9foldopen<CR>zX2GzO:5,6foldopen!<CR>zN'
+
+[[case]]
+name = 'sequence 89'
+keys = '3zozx2zo:2,2fold<CR>zM1GzNzx7GzM:1,1fold<CR>zR'
+
+[[case]]
+name = 'sequence 90'
+keys = ':set fen<CR>zazXzv:8,8foldopen<CR>zo'
+
+[[case]]
+name = 'sequence 91'
+keys = 'zozxzMzi2zAzx6Gzx:set nofen<CR>:5,5fold<CR>zE8G:foldopen!<CR>'
+
+[[case]]
+name = 'sequence 92'
+keys = 'zDzi:set fen<CR>zv'
+
+[[case]]
+name = 'sequence 93'
+keys = 'zN:4,5fold<CR>:set fml=2<CR>3zr:set fml=1<CR>zM'
+
+[[case]]
+name = 'sequence 94'
+keys = '9Gzx3zmzmzD:4,9foldclose<CR>zC:5,6fold<CR>3zc6Gza2zo'
+
+[[case]]
+name = 'sequence 95'
+keys = '4G:5,5fold<CR>:set fdl=4<CR>:foldclose!<CR>zizv:set fdl=4<CR>zn:10,10fold<CR>zDzC'
+
+[[case]]
+name = 'sequence 96'
+keys = 'zA:foldopen<CR>8GzOzR:5,6fold<CR>zEzd:10,10foldclose<CR>zM:set nofen<CR>zO:10,10foldopen<CR>'
+
+[[case]]
+name = 'sequence 97'
+keys = ':set fen<CR>4G:8,8fold<CR>:4,5fold<CR>zozn'
+
+[[case]]
+name = 'sequence 98'
+keys = 'zOzEzdzDzN3zrzxzc:foldclose<CR>:set nofen<CR>zN'
+
+[[case]]
+name = 'sequence 99'
+keys = ':5,10fold<CR>zx2zrzvzD:set fdl=1<CR>zd:set fdl=1<CR>zE'
+
+[[case]]
+name = 'sequence 100'
+keys = ':7,7fold<CR>zO:1,5fold<CR>:set fdl=4<CR>10G:6,6fold<CR>zE:set fml=2<CR>'
+
+[[case]]
+name = 'sequence 101'
+keys = 'zM:4,6foldopen<CR>zXzr:6,9foldopen!<CR>zE:4,8foldopen!<CR>zM'
+
+[[case]]
+name = 'sequence 102'
+keys = 'zM:9,9foldopen!<CR>zM:foldclose!<CR>2zC:4,5fold<CR>:1,1foldopen<CR>'
+
+[[case]]
+name = 'sequence 103'
+keys = '2zrzAzxzC'
+
+[[case]]
+name = 'sequence 104'
+keys = 'zn6G:set fml=2<CR>zRzizd'
+
+[[case]]
+name = 'sequence 105'
+keys = 'zX2zrzDzv8G:foldclose!<CR>:set fdl=3<CR>zN3zozm:foldclose!<CR>:10,10fold<CR>:set fml=0<CR>'
+
+[[case]]
+name = 'sequence 106'
+keys = 'zDzDzd:9,10foldopen!<CR>'
+
+[[case]]
+name = 'sequence 107'
+keys = 'zmzE:foldclose!<CR>zozv'
+
+[[case]]
+name = 'sequence 108'
+keys = 'zCzn:2,7foldopen<CR>:3,6foldclose!<CR>zE:foldclose<CR>zXzD:4,4foldclose!<CR>'
+
+[[case]]
+name = 'sequence 109'
+keys = 'zDzazC:7,7fold<CR>2zozR:foldclose!<CR>3za:2,3fold<CR>zA'
+
+[[case]]
+name = 'sequence 110'
+keys = 'zDzR:9,10foldopen!<CR>:6,9fold<CR>'
+
+[[case]]
+name = 'sequence 111'
+keys = ':set fdl=1<CR>:2,2fold<CR>4GzAzDzNzmzX10G'
+
+[[case]]
+name = 'sequence 112'
+keys = 'zXzx1Gzr:6,7foldopen<CR>:8,8foldclose!<CR>zA:4,4foldclose<CR>:foldopen<CR>zRzMzv3zA:set fml=0<CR>'
+
+[[case]]
+name = 'sequence 113'
+keys = 'zmzi:8,8foldopen!<CR>3zOznza:8,9foldopen!<CR>:set fml=1<CR>9GzDzd3zC'
+
+[[case]]
+name = 'sequence 114'
+keys = '2zC2zOzEzM:set fdl=4<CR>:set fdl=0<CR>zo:set fen<CR>zrza:foldclose<CR>3zm3zazX'
+
+[[case]]
+name = 'sequence 115'
+keys = 'zdzMzN2zrzO'
+
+[[case]]
+name = 'sequence 116'
+keys = 'zMznzDzxznzM3zAzizM'
+
+[[case]]
+name = 'sequence 117'
+keys = '10GzMzXzR3zm3GzNzn:2,3foldopen<CR>'
+
+[[case]]
+name = 'sequence 118'
+keys = 'zD:3,3foldclose!<CR>zDzi'
+
+[[case]]
+name = 'sequence 119'
+keys = 'zMzmzEzCzOzd:set fdl=4<CR>7Gzvzx:set fdl=2<CR>7Gzv'
+
+[[case]]
+name = 'sequence 120'
+keys = ':foldopen!<CR>:7,7fold<CR>2zozx3zO1G:8,9fold<CR>:7,7fold<CR>:7,9fold<CR>:8,8fold<CR>zizx2Gzd'
+
+[[case]]
+name = 'sequence 121'
+keys = ':set fml=2<CR>zdzR:9,9fold<CR>zd2zOzRzn:foldopen!<CR>2G4Gzd2zazi'
+
+[[case]]
+name = 'sequence 122'
+keys = ':foldopen<CR>zM:3,3fold<CR>:10,10fold<CR>zRzd:foldopen<CR>zdzi'
+
+[[case]]
+name = 'sequence 123'
+keys = 'zn1GzCzOzo:set fen<CR>zOzczozrzE:9,10fold<CR>'
+
+[[case]]
+name = 'sequence 124'
+keys = 'zc:foldopen<CR>:set fdl=4<CR>:2,2fold<CR>:2,2foldopen!<CR>2zAzE'
+
+[[case]]
+name = 'sequence 125'
+keys = '4GzxzvzD:4,4foldclose!<CR>zAzR:set fml=0<CR>zxzA:set nofen<CR>zv'
+
+[[case]]
+name = 'sequence 126'
+keys = ':set fdl=0<CR>zEzX:1,2fold<CR>:4,4foldclose!<CR>:2,2fold<CR>3zo:8,8foldclose<CR>2zC:3,4foldopen<CR>zA:foldclose<CR>7GzM'
+
+[[case]]
+name = 'sequence 127'
+keys = 'zxzDzDzazNzC'
+
+[[case]]
+name = 'sequence 128'
+keys = 'zxzdza:set nofen<CR>:set fdl=2<CR>zv:set fml=0<CR>4GzMzMzE:2,3fold<CR>9G'
+
+[[case]]
+name = 'sequence 129'
+keys = '2zo:5,7fold<CR>2zc:1,2foldclose!<CR>zizA'
+
+[[case]]
+name = 'sequence 130'
+keys = '3za:9,9fold<CR>zn:set fdl=0<CR>5GzXznzM1Gzr3zmzvzx'
+
+[[case]]
+name = 'sequence 131'
+keys = 'zizNzEzO6Gzn:set nofen<CR>zC3zC'
+
+[[case]]
+name = 'sequence 132'
+keys = 'zCzazv:foldopen!<CR>:set fml=2<CR>3zczRzMzCzX'
+
+[[case]]
+name = 'sequence 133'
+keys = '7GzX:2,2fold<CR>:foldopen!<CR>zD2G:3,3foldclose!<CR>zN'
+
+[[case]]
+name = 'sequence 134'
+keys = ':4,4foldopen<CR>:set nofen<CR>:10,10foldclose!<CR>2zC3Gzrzizx3zC2zC:9,9fold<CR>:7,7fold<CR>3zr:set fdl=2<CR>'
+
+[[case]]
+name = 'sequence 135'
+keys = 'zDzdzN3zC:foldopen<CR>2zOzR:foldopen<CR>zdzrzo:foldclose<CR>6G'
+
+[[case]]
+name = 'sequence 136'
+keys = '2zo:5,6foldclose<CR>2zO:4,4foldclose<CR>'
+
+[[case]]
+name = 'sequence 137'
+keys = 'zA:7,10foldopen<CR>zizd:set fen<CR>3zc6G'
+
+[[case]]
+name = 'sequence 138'
+keys = 'zi:8,8foldopen<CR>zA2zc8G4G:foldclose<CR>:4,5fold<CR>:6,7fold<CR>:7,7foldclose!<CR>'
+
+[[case]]
+name = 'sequence 139'
+keys = 'zc:set nofen<CR>zD:1,1fold<CR>zEzrzc:set fdl=3<CR>2zr:set fdl=2<CR>zr:6,8fold<CR>'
+
+[[case]]
+name = 'sequence 140'
+keys = 'zrzC:1,2foldopen<CR>:set fdl=0<CR>6G:5,5foldclose<CR>zo3zrzOzDzD7G:3,4fold<CR>4G'
+
+[[case]]
+name = 'sequence 141'
+keys = '3zC:3,8foldclose!<CR>znzRzd:4,5fold<CR>'
+
+[[case]]
+name = 'sequence 142'
+keys = ':4,4fold<CR>:3,3fold<CR>:10,10fold<CR>:set fml=1<CR>zM:set fml=3<CR>zc'
+
+[[case]]
+name = 'sequence 143'
+keys = ':foldclose<CR>:5,5foldopen<CR>:9,9foldclose!<CR>zd'
+
+[[case]]
+name = 'sequence 144'
+keys = 'zNzMzXzc3zm:2,3foldopen<CR>'
+
+[[case]]
+name = 'sequence 145'
+keys = 'zmzm:8,9fold<CR>:7,9fold<CR>3G:7,7fold<CR>3zCzR'
+
+[[case]]
+name = 'sequence 146'
+keys = ':2,2fold<CR>:set fen<CR>zX2za'
+
+[[case]]
+name = 'sequence 147'
+keys = '2zm:set fdl=1<CR>zx3zm:4,4foldopen!<CR>10GzN:1,2fold<CR>zDzO:foldopen<CR>zmzR'
+
+[[case]]
+name = 'sequence 148'
+keys = ':set fml=2<CR>:foldopen<CR>zO:3,3foldclose!<CR>:2,2foldopen!<CR>zRzozmzx'
+
+[[case]]
+name = 'sequence 149'
+keys = ':5,10foldopen!<CR>3zA1Gzr:3,5foldopen!<CR>:4,4fold<CR>zmzizA2zr:9,9foldopen!<CR>zA'
+
+[[case]]
+name = 'sequence 150'
+keys = ':4,6foldclose!<CR>zN3zA:10,10foldopen<CR>2zm:7,8foldopen<CR>'
+
+[[case]]
+name = 'sequence 151'
+keys = '2zmzEzdzD2zO:4,4foldclose!<CR>zX2za'
+
+[[case]]
+name = 'sequence 152'
+keys = 'zx2G3zr:5,6fold<CR>3GzMzczm:foldclose!<CR>'
+
+[[case]]
+name = 'sequence 153'
+keys = 'zR:8,8foldclose!<CR>1G3zazMzRzm:3,3fold<CR>8G'
+
+[[case]]
+name = 'sequence 154'
+keys = ':6,6fold<CR>7GzDzD:foldclose!<CR>za:set fdl=1<CR>3zm6G:2,4foldopen!<CR>2zrzazA'
+
+[[case]]
+name = 'sequence 155'
+keys = 'zc5GzN:set fdl=3<CR>zA:set fdl=3<CR>:set fdl=4<CR>zNzD:foldopen!<CR>3za:5,5foldclose!<CR>:foldopen<CR>:set nofen<CR>'
+
+[[case]]
+name = 'sequence 156'
+keys = 'zv:7,7fold<CR>3za:set nofen<CR>:8,8fold<CR>zN:10,10fold<CR>:10,10fold<CR>zX2zm:set fml=3<CR>'
+
+[[case]]
+name = 'sequence 157'
+keys = 'zx2zr:set fml=1<CR>10G:3,5fold<CR>zR:6,7fold<CR>:4,4foldclose!<CR>zXzozR6G:10,10fold<CR>'
+
+[[case]]
+name = 'sequence 158'
+keys = 'zXzOzO:4,4foldclose<CR>:8,9fold<CR>zD:10,10foldopen!<CR>zx:foldclose<CR>zX'
+
+[[case]]
+name = 'sequence 159'
+keys = 'zi2zAzxzv:foldopen<CR>:7,7fold<CR>zNzEzvzdzN:set fml=1<CR>'
+
+[[case]]
+name = 'sequence 160'
+keys = 'zE9GzNzR'
+
+[[case]]
+name = 'sequence 161'
+keys = ':set fdl=1<CR>10Gzd:7,8fold<CR>:set fml=1<CR>zd:3,5fold<CR>:6,9fold<CR>zizN'
+
+[[case]]
+name = 'sequence 162'
+keys = ':set fml=2<CR>zxzAzMzNzXzn2zOzM'
+
+[[case]]
+name = 'sequence 163'
+keys = ':10,10foldopen!<CR>:9,9fold<CR>2zC:7,7fold<CR>'
+
+[[case]]
+name = 'sequence 164'
+keys = 'zm:9,10fold<CR>zE:foldopen<CR>2zAzrzM:5,6fold<CR>3zaza:6,6fold<CR>:8,9fold<CR>:5,5fold<CR>zR'
+
+[[case]]
+name = 'sequence 165'
+keys = ':7,7fold<CR>za:set fml=1<CR>zczN:5,5foldclose!<CR>:8,9fold<CR>zdzr:10,10foldopen!<CR>:2,4fold<CR>zm:set fdl=1<CR>zN'
+
+[[case]]
+name = 'sequence 166'
+keys = ':2,3fold<CR>zN:set fml=1<CR>zR:set fml=1<CR>zxzC:7,7foldopen<CR>5G10G:10,10foldclose!<CR>'
+
+[[case]]
+name = 'sequence 167'
+keys = ':set fdl=3<CR>zc1G:set fml=1<CR>:7,8foldclose<CR>:9,9foldopen<CR>zN:foldopen!<CR>zc7GzDzR:foldclose<CR>zD'
+
+[[case]]
+name = 'sequence 168'
+keys = '2zr:set fml=2<CR>zX:set fen<CR>zazazO'
+
+[[case]]
+name = 'sequence 169'
+keys = 'zXzo:set fml=3<CR>3G:set nofen<CR>zD'
+
+[[case]]
+name = 'sequence 170'
+keys = ':set fen<CR>zczvzx:set fdl=3<CR>6G5G:set fdl=1<CR>zc2zAznzn:3,3foldclose<CR>:8,9foldclose<CR>'
+
+[[case]]
+name = 'sequence 171'
+keys = ':foldclose<CR>zO2G:5,6fold<CR>:set fen<CR>'
+
+[[case]]
+name = 'sequence 172'
+keys = ':set nofen<CR>2zczvzNzA4Gzd:5,5foldclose<CR>2za:set fml=3<CR>:set nofen<CR>10G'
+
+[[case]]
+name = 'sequence 173'
+keys = '2zC2zCzEzAzM:3,4fold<CR>zv'
+
+[[case]]
+name = 'sequence 174'
+keys = 'zNzo:set nofen<CR>3zc3zO2za2zCzR'
+
+[[case]]
+name = 'sequence 175'
+keys = 'zM:set fdl=3<CR>zN:9,9fold<CR>zO'
+
+[[case]]
+name = 'sequence 176'
+keys = ':foldopen<CR>:foldclose!<CR>zC:4,6fold<CR>zEzXzczazo:5,9foldopen!<CR>:8,9fold<CR>:4,4foldclose!<CR>:10,10fold<CR>:foldopen<CR>'
+
+[[case]]
+name = 'sequence 177'
+keys = 'zE:foldclose<CR>zxzDzDzM'
+
+[[case]]
+name = 'sequence 178'
+keys = ':9,9fold<CR>2zm3zczvzM:foldopen!<CR>:10,10foldopen!<CR>2zc'
+
+[[case]]
+name = 'sequence 179'
+keys = '4G3zazd:1,1foldopen!<CR>8G:1,3foldclose<CR>2zC1Gzozo:9,10foldopen!<CR>'
+
+[[case]]
+name = 'sequence 180'
+keys = '3zCzi:set fml=1<CR>zd2GzX3Gznzm'
+
+[[case]]
+name = 'sequence 181'
+keys = 'zDzrzA:set fen<CR>:5,7fold<CR>'
+
+[[case]]
+name = 'sequence 182'
+keys = ':foldclose!<CR>zvzCza2zazi3zc'
+
+[[case]]
+name = 'sequence 183'
+keys = ':set fen<CR>zX:foldclose!<CR>zc2zm:3,4foldclose<CR>:set fml=2<CR>zD:set fdl=1<CR>:set fdl=1<CR>:2,4fold<CR>6G:3,4foldopen!<CR>'
+
+[[case]]
+name = 'sequence 184'
+keys = 'zRznznzC:5,5foldopen<CR>zv:set fen<CR>'
+
+[[case]]
+name = 'sequence 185'
+keys = 'zE:9,9fold<CR>zx:foldclose<CR>:set fml=1<CR>zn:foldclose!<CR>zR'
+
+[[case]]
+name = 'sequence 186'
+keys = ':set fml=1<CR>zD3zAzDzEzXzO:6,6fold<CR>znzM'
+
+[[case]]
+name = 'sequence 187'
+keys = '3zczNzR:9,10foldclose<CR>:9,9foldopen<CR>zv'
+
+[[case]]
+name = 'sequence 188'
+keys = '2zr:10,10foldclose<CR>:7,7fold<CR>2zrzxznzi3zc7G3zO:2,2foldclose!<CR>:foldclose<CR>:set fdl=0<CR>'
+
+[[case]]
+name = 'sequence 189'
+keys = 'zd:set nofen<CR>zizAzDzx:set fml=3<CR>zxzizx:3,3fold<CR>zo2zozR'
+
+[[case]]
+name = 'sequence 190'
+keys = 'zx:set fdl=3<CR>:set fdl=1<CR>zczo:3,3foldclose<CR>3G:set fml=2<CR>:5,5fold<CR>:5,7fold<CR>zDza'
+
+[[case]]
+name = 'sequence 191'
+keys = ':4,7foldclose<CR>znzvzc2zczm:set fdl=2<CR>zr:set fml=3<CR>:set fdl=2<CR>:1,2foldclose<CR>6G:10,10foldopen!<CR>1G'
+
+[[case]]
+name = 'sequence 192'
+keys = '3zmzMzN:8,9fold<CR>6GzAzM:1,2fold<CR>zD'
+
+[[case]]
+name = 'sequence 193'
+keys = 'zDzEzx3G:foldclose<CR>9G10G:set fdl=3<CR>'
+
+[[case]]
+name = 'sequence 194'
+keys = 'zd:8,8foldopen!<CR>zo:9,10fold<CR>zozXzR:set fdl=0<CR>2zC:8,8foldopen<CR>zD:5,5fold<CR>zD'
+
+[[case]]
+name = 'sequence 195'
+keys = 'zO:4,5fold<CR>3zAzE2zC2G:5,5foldclose!<CR>zN3G4G2Gzv'
+
+[[case]]
+name = 'sequence 196'
+keys = 'zD:2,2foldclose<CR>:foldopen<CR>:foldclose<CR>zM:foldopen<CR>zc:8,9fold<CR>:set fdl=0<CR>zc:4,5foldclose<CR>'
+
+[[case]]
+name = 'sequence 197'
+keys = ':set fml=1<CR>zX:foldclose<CR>zMzD:set fdl=2<CR>:1,1fold<CR>'
+
+[[case]]
+name = 'sequence 198'
+keys = 'zozD3zAznzc2zAzizizR:set fdl=3<CR>2G:9,9fold<CR>2zc'
+
+[[case]]
+name = 'sequence 199'
+keys = ':10,10fold<CR>zM4G2zmzN3zCzn:1,1foldclose<CR>:set fml=3<CR>:6,7foldopen!<CR>3zO:7,7fold<CR>9G:5,8fold<CR>'
+
+[[case]]
+name = 'sequence 200'
+keys = 'zm:6,7fold<CR>zc3zozdzizX'
+
+[[case]]
+name = 'sequence 201'
+keys = 'zEza:4,4fold<CR>3zCzizXzCzE2zr'
+
+[[case]]
+name = 'sequence 202'
+keys = ':3,6fold<CR>zXzM:foldclose<CR>zczE'
+
+[[case]]
+name = 'sequence 203'
+keys = ':8,10foldopen!<CR>zNzn3za:foldopen<CR>2zr5GzAzE:10,10foldclose!<CR>:set nofen<CR>zRzr'
+
+[[case]]
+name = 'sequence 204'
+keys = ':1,1foldclose!<CR>zE2zc:9,9foldopen<CR>zvzrzR:9,10fold<CR>zvzM:8,10fold<CR>zD'
+
+[[case]]
+name = 'sequence 205'
+keys = '9GzO3zO:set fen<CR>3zAzRzO2zczv2GzEzE'
+
+[[case]]
+name = 'sequence 206'
+keys = 'zDzvzo:4,5foldopen<CR>zXzRzizR'
+
+[[case]]
+name = 'sequence 207'
+keys = 'zA:set fdl=0<CR>:foldclose<CR>zR3zr:6,7fold<CR>zx10G'
+
+[[case]]
+name = 'sequence 208'
+keys = ':foldclose!<CR>zazMzrzNzE:3,7fold<CR>zX:set fml=3<CR>:set nofen<CR>:4,5fold<CR>'
+
+[[case]]
+name = 'sequence 209'
+keys = ':1,2fold<CR>:set fdl=3<CR>2zAzm:7,8fold<CR>5G2za'
+
+[[case]]
+name = 'sequence 210'
+keys = 'zRzD:foldopen!<CR>9G:set fdl=4<CR>3zr:4,5fold<CR>:set fdl=4<CR>zNzrzXzMzi'
+
+[[case]]
+name = 'sequence 211'
+keys = ':4,5fold<CR>3zozNzD2zOzd'
+
+[[case]]
+name = 'sequence 212'
+keys = 'zD:4,4fold<CR>znzD:foldopen!<CR>'
+
+[[case]]
+name = 'sequence 213'
+keys = 'zC:foldclose!<CR>:set fdl=3<CR>zEzv:set fml=2<CR>'
+
+[[case]]
+name = 'sequence 214'
+keys = ':4,4fold<CR>zO:set fml=3<CR>zN'
+
+[[case]]
+name = 'sequence 215'
+keys = 'zNzn:foldopen!<CR>:set fml=1<CR>zA'
+
+[[case]]
+name = 'sequence 216'
+keys = 'zx5GzX:set fdl=1<CR>:4,4fold<CR>'
+
+[[case]]
+name = 'sequence 217'
+keys = ':10,10fold<CR>zo:2,3foldclose!<CR>1G'
+
+[[case]]
+name = 'sequence 218'
+keys = ':6,7fold<CR>3zrzi8G'
+
+[[case]]
+name = 'sequence 219'
+keys = ':foldopen!<CR>zxzE:4,4fold<CR>zdzAzE:set fml=2<CR>zMzm:foldopen!<CR>:foldclose<CR>:3,4fold<CR>'
+
+[[case]]
+name = 'sequence 220'
+keys = ':6,6fold<CR>zv2G:set fml=3<CR>:4,4foldopen<CR>zDzMzX:6,6fold<CR>:set nofen<CR>'
+
+[[case]]
+name = 'sequence 221'
+keys = 'zi2zozazR:set fml=1<CR>zMzm:set fen<CR>:6,6foldopen!<CR>:set fml=3<CR>:set fdl=0<CR>:6,7foldopen!<CR>'
+
+[[case]]
+name = 'sequence 222'
+keys = 'zd5GzO:9,9fold<CR>zr:6,6foldclose<CR>zd'
+
+[[case]]
+name = 'sequence 223'
+keys = 'zdzazDzAzozn5G'
+
+[[case]]
+name = 'sequence 224'
+keys = ':foldopen!<CR>za:5,5fold<CR>zC'
+
+[[case]]
+name = 'sequence 225'
+keys = '4G5G:3,4foldopen<CR>3zozi:3,3fold<CR>:foldclose!<CR>2Gzvzi3zozvzO:6,6fold<CR>'
+
+[[case]]
+name = 'sequence 226'
+keys = 'zazrzmzNzEzNzN'
+
+[[case]]
+name = 'sequence 227'
+keys = 'zrzdzM2zmzx7G2zmzE:4,4fold<CR>:set nofen<CR>1Gzizozv'
+
+[[case]]
+name = 'sequence 228'
+keys = 'zn3zo:9,9foldopen<CR>:9,9foldclose!<CR>4G'
+
+[[case]]
+name = 'sequence 229'
+keys = '1G2zrzMzm:9,10fold<CR>:2,6foldclose!<CR>:1,1foldclose<CR>zN:10,10foldopen<CR>zxzx:set fml=1<CR>:6,7fold<CR>8G'
+
+[[case]]
+name = 'sequence 230'
+keys = 'zO:set fen<CR>zDzR4GzA:set nofen<CR>zm5G:set fdl=0<CR>zR2GzczE'
+
+[[case]]
+name = 'sequence 231'
+keys = 'zN1G10G:1,2fold<CR>zvzd2zr:7,8fold<CR>'
+
+[[case]]
+name = 'sequence 232'
+keys = 'zRzo:4,6fold<CR>zX'
+
+[[case]]
+name = 'sequence 233'
+keys = 'zvzDzn:9,9fold<CR>:set fdl=4<CR>8G:set fml=0<CR>:set fdl=1<CR>zR3zm'
+
+[[case]]
+name = 'sequence 234'
+keys = ':7,7foldclose!<CR>2zA:7,7foldopen<CR>zR:2,3foldclose!<CR>:set nofen<CR>:set fml=1<CR>zrzv:10,10fold<CR>2zc'
+
+[[case]]
+name = 'sequence 235'
+keys = 'zdzczO:3,3foldopen<CR>zn:5,6fold<CR>6Gzd2zCzN:set fdl=0<CR>zA'
+
+[[case]]
+name = 'sequence 236'
+keys = 'zvzMzC10GzCzxzd:5,5foldopen<CR>'
+
+[[case]]
+name = 'sequence 237'
+keys = ':set fen<CR>zO2zazAzAzD:2,2foldopen!<CR>zR:2,2foldclose!<CR>'
+
+[[case]]
+name = 'sequence 238'
+keys = '3zc:8,8fold<CR>:set fdl=3<CR>zi'
+
+[[case]]
+name = 'sequence 239'
+keys = ':set fml=1<CR>zn:6,8foldopen<CR>2Gzi2zrzD'
+
+[[case]]
+name = 'sequence 240'
+keys = 'zA:foldopen<CR>zMzmzD'
+
+[[case]]
+name = 'sequence 241'
+keys = ':foldclose<CR>:set fdl=0<CR>zvzn'
+
+[[case]]
+name = 'sequence 242'
+keys = 'znzR2zazN'
+
+[[case]]
+name = 'sequence 243'
+keys = 'zm3Gzizn:foldclose!<CR>zAzv'
+
+[[case]]
+name = 'sequence 244'
+keys = '2zm:set fdl=3<CR>:9,10fold<CR>:5,5fold<CR>:foldclose!<CR>3zazOzX:6,6foldopen<CR>2zAzi'
+
+[[case]]
+name = 'sequence 245'
+keys = 'zXzC:set fdl=3<CR>:9,9fold<CR>:1,2foldopen<CR>:set fen<CR>1GznzvzE2G7G:foldclose<CR>'
+
+[[case]]
+name = 'sequence 246'
+keys = 'zDzD:set fml=3<CR>zxzR:8,10foldopen<CR>:3,4fold<CR>:3,3fold<CR>zv'
+
+[[case]]
+name = 'sequence 247'
+keys = 'znzn:6,6fold<CR>2GzC2zA:1,2fold<CR>5Gzr'
+
+[[case]]
+name = 'sequence 248'
+keys = '2zC5G3zo8Gzrzizm'
+
+[[case]]
+name = 'sequence 249'
+keys = 'zr:2,2fold<CR>:set fdl=4<CR>3zazNzEzO'
+
+[[case]]
+name = 'sequence 250'
+keys = '3zazv6G:set fml=2<CR>zvzNzNzC:set fdl=3<CR>10G:9,10fold<CR>:3,4foldclose<CR>'
+
+[[case]]
+name = 'sequence 251'
+keys = 'zXzAzAzazvzA:3,3foldclose<CR>:8,10fold<CR>'
+
+[[case]]
+name = 'sequence 252'
+keys = 'zNzX:10,10foldopen<CR>zN:1,2foldopen!<CR>:set fml=2<CR>zC:5,5fold<CR>'
+
+[[case]]
+name = 'sequence 253'
+keys = ':5,5fold<CR>zxzo:set fml=0<CR>zO:foldopen!<CR>10GzEza'
+
+[[case]]
+name = 'sequence 254'
+keys = 'zMzc2zczRzn10GzX5G:foldclose<CR>'
+
+[[case]]
+name = 'sequence 255'
+keys = 'zaznzn3zAznzRzM:5,5fold<CR>3zO:1,2foldopen!<CR>zC1G'
+
+[[case]]
+name = 'sequence 256'
+keys = ':set fml=2<CR>:2,2fold<CR>5G:6,6fold<CR>:3,3fold<CR>:foldopen!<CR>'
+
+[[case]]
+name = 'sequence 257'
+keys = ':set fdl=4<CR>zCzizX:foldopen<CR>:set fdl=2<CR>zm2zAzDzv9G'
+
+[[case]]
+name = 'sequence 258'
+keys = ':8,8fold<CR>zx2zA:9,10fold<CR>zNza3zozEzA2zm'
+
+[[case]]
+name = 'sequence 259'
+keys = ':set fdl=0<CR>:6,7fold<CR>2zAzrzE3zazEzxzd5G'
+
+[[case]]
+name = 'sequence 260'
+keys = 'zM:foldclose<CR>3G5G'
+
+[[case]]
+name = 'sequence 261'
+keys = 'zN:set fml=1<CR>za:foldclose<CR>:foldclose<CR>zRzD'
+
+[[case]]
+name = 'sequence 262'
+keys = '4GzN:set fml=2<CR>zd3zozxzXzozD'
+
+[[case]]
+name = 'sequence 263'
+keys = ':foldopen!<CR>2G:foldopen<CR>:10,10fold<CR>zxzDzD:2,3fold<CR>:foldclose!<CR>zA:4,4fold<CR>:9,9fold<CR>zo:7,10foldopen<CR>'
+
+[[case]]
+name = 'sequence 264'
+keys = '2zOzdzdzNzCzm2GzRzR'
+
+[[case]]
+name = 'sequence 265'
+keys = 'zOzv:9,10fold<CR>zAzN'
+
+[[case]]
+name = 'sequence 266'
+keys = '3zCzx2zO3GzDzRzozDzc'
+
+[[case]]
+name = 'sequence 267'
+keys = 'zd:1,1fold<CR>zXzXza'
+
+[[case]]
+name = 'sequence 268'
+keys = 'znzA:8,8fold<CR>:foldopen!<CR>3zCzi:1,2foldopen!<CR>zRzm:foldopen!<CR>zR:2,3fold<CR>8G'
+
+[[case]]
+name = 'sequence 269'
+keys = '5Gzc2zc:10,10foldclose!<CR>zA'
+
+[[case]]
+name = 'sequence 270'
+keys = ':1,6fold<CR>zEzDzn:9,10foldclose!<CR>'
+
+[[case]]
+name = 'sequence 271'
+keys = ':6,7fold<CR>10G:10,10foldclose!<CR>zvzxzdzn:3,7foldclose<CR>zozN:set fdl=3<CR>zX:set fdl=3<CR>4G'
+
+[[case]]
+name = 'sequence 272'
+keys = 'zEzC9G:6,7foldopen!<CR>5G:6,7foldopen!<CR>2GzAzv'
+
+[[case]]
+name = 'sequence 273'
+keys = 'zC2zC:7,7foldopen<CR>zX10G3zCzxzC:8,8foldopen<CR>:set fml=2<CR>2zmzxzE'
+
+[[case]]
+name = 'sequence 274'
+keys = ':set fml=0<CR>zMzDzn'
+
+[[case]]
+name = 'sequence 275'
+keys = '2zCzd3zazD:5,6foldopen!<CR>:6,6fold<CR>6GzdzA'
+
+[[case]]
+name = 'sequence 276'
+keys = 'zD:set fml=3<CR>:7,7fold<CR>zv7G:4,4fold<CR>zC2GzRzM:10,10foldopen<CR>:9,10foldclose<CR>'
+
+[[case]]
+name = 'sequence 277'
+keys = ':foldopen!<CR>:10,10foldopen<CR>zi:9,9foldclose<CR>zD:2,3fold<CR>:set nofen<CR>:set fdl=2<CR>2zOzDzOzrzo'
+
+[[case]]
+name = 'sequence 278'
+keys = 'zO:7,7fold<CR>:foldopen<CR>zDzm:9,9foldclose<CR>3G'
+
+[[case]]
+name = 'sequence 279'
+keys = 'zc:10,10foldclose!<CR>zdzM'
+
+[[case]]
+name = 'sequence 280'
+keys = ':7,7fold<CR>zr:2,3foldclose<CR>:set fml=1<CR>zE2G:7,8fold<CR>zo:5,6fold<CR>'
+
+[[case]]
+name = 'sequence 281'
+keys = ':set nofen<CR>2zOzo:3,3fold<CR>zc:set nofen<CR>zN2G5GzC:set fml=3<CR>zNzdzi'
+
+[[case]]
+name = 'sequence 282'
+keys = ':6,6fold<CR>zAzc:set fdl=0<CR>:foldclose!<CR>:3,5fold<CR>:3,4foldclose<CR>zO2zr:1,1fold<CR>:8,8foldclose<CR>'
+
+[[case]]
+name = 'sequence 283'
+keys = ':foldopen<CR>zRzDzR3zazXznzC:set nofen<CR>7G1G3zOzd'
+
+[[case]]
+name = 'sequence 284'
+keys = 'zn:set fdl=3<CR>:2,3fold<CR>zr1GzDzX:foldopen<CR>:9,9fold<CR>:5,5foldclose<CR>:9,10foldclose!<CR>zMzrzm'
+
+[[case]]
+name = 'sequence 285'
+keys = 'zn:4,8fold<CR>:6,7foldclose<CR>2zAzn:set fml=1<CR>2zO'
+
+[[case]]
+name = 'sequence 286'
+keys = 'zNzmzN:9,10fold<CR>'
+
+[[case]]
+name = 'sequence 287'
+keys = 'zA:2,2foldclose<CR>7GzE10G:4,4fold<CR>zCzM'
+
+[[case]]
+name = 'sequence 288'
+keys = '9G:set fml=2<CR>:foldclose<CR>:set fen<CR>zCzdzA:set fml=1<CR>zEzAzc:4,6foldopen!<CR>zn'
+
+[[case]]
+name = 'sequence 289'
+keys = ':set fdl=4<CR>znzD8GzizAzDznzn:set fen<CR>:8,10fold<CR>zD:set fen<CR>6G'
+
+[[case]]
+name = 'sequence 290'
+keys = 'zc5G:1,6fold<CR>zd'
+
+[[case]]
+name = 'sequence 291'
+keys = 'zizR2zm2zA:4,5fold<CR>zMzczN'
+
+[[case]]
+name = 'sequence 292'
+keys = '3GznzRzM:8,8foldopen!<CR>zDzR'
+
+[[case]]
+name = 'sequence 293'
+keys = '5G:set fen<CR>:set fml=1<CR>zRzXzXzvzMzi'
+
+[[case]]
+name = 'sequence 294'
+keys = ':5,6foldopen<CR>zxzEzAzn'
+
+[[case]]
+name = 'sequence 295'
+keys = 'zEznzM:foldopen<CR>:set fdl=1<CR>10G:2,2foldclose!<CR>:set fml=1<CR>:7,7fold<CR>zvzE:set nofen<CR>:2,3fold<CR>zi'
+
+[[case]]
+name = 'sequence 296'
+keys = '8GzX2zo:set fdl=3<CR>3G:7,7foldclose!<CR>3zazv7G:9,9foldopen<CR>6G:10,10fold<CR>zRzE'
+
+[[case]]
+name = 'sequence 297'
+keys = '6GzX2zm:foldclose<CR>:1,2foldclose<CR>'
+
+[[case]]
+name = 'sequence 298'
+keys = '6GzNzx:foldclose<CR>9G:set fml=0<CR>'
+
+[[case]]
+name = 'sequence 299'
+keys = 'zE:2,2foldopen<CR>:5,10fold<CR>zczN3zazNzAzazMzA3zrzN'
+
+[[case]]
+name = 'sequence 300'
+keys = 'zizizRzczX:3,3foldclose<CR>zO:foldclose!<CR>:foldopen!<CR>:4,9fold<CR>'
+
+[[case]]
+name = 'sequence 301'
+keys = 'zX5GzOzv'
+
+[[case]]
+name = 'sequence 302'
+keys = 'zdzCzr4Gzi:set nofen<CR>3zm9G:8,8fold<CR>:set nofen<CR>:set fml=0<CR>zx'
+
+[[case]]
+name = 'sequence 303'
+keys = '3zr3G:set fdl=3<CR>:6,6fold<CR>:3,3fold<CR>6Gzrzr3Gzv:8,9foldclose!<CR>'
+
+[[case]]
+name = 'sequence 304'
+keys = ':set fdl=1<CR>zD:7,7foldopen<CR>zd:6,6foldclose!<CR>:6,7fold<CR>zi:5,5fold<CR>zX:foldopen!<CR>znzA'
+
+[[case]]
+name = 'sequence 305'
+keys = ':3,3fold<CR>zdzDzi3Gzm:8,9foldclose!<CR>:6,6fold<CR>zn1Gzozi'
+
+[[case]]
+name = 'sequence 306'
+keys = ':9,10fold<CR>:3,4foldclose!<CR>zN7G2zmzO2za'
+
+[[case]]
+name = 'sequence 307'
+keys = ':9,9foldclose<CR>zn:foldclose<CR>zA:9,9fold<CR>:foldclose<CR>zi3zO'
+
+[[case]]
+name = 'sequence 308'
+keys = '3zozXzE10G7G:6,6foldclose!<CR>zCza'
+
+[[case]]
+name = 'sequence 309'
+keys = 'zvzN1G3G'
+
+[[case]]
+name = 'sequence 310'
+keys = '3zOza2zr:7,10fold<CR>5G:1,1fold<CR>:7,8fold<CR>zczm:6,6foldopen!<CR>'
+
+[[case]]
+name = 'sequence 311'
+keys = 'zm:set fml=0<CR>:5,6fold<CR>zRzR:5,8foldopen!<CR>zxzCzAzd2zr2G9G:1,1fold<CR>'
+
+[[case]]
+name = 'sequence 312'
+keys = 'zN3zOzD:foldopen!<CR>za2zOzr7G'
+
+[[case]]
+name = 'sequence 313'
+keys = 'zN:set fdl=3<CR>zNzNzd'
+
+[[case]]
+name = 'sequence 314'
+keys = 'zozEzD:foldclose!<CR>zdzczO5Gzx:set fdl=0<CR>zD:7,9foldclose<CR>'
+
+[[case]]
+name = 'sequence 315'
+keys = ':5,8fold<CR>:1,1foldopen!<CR>zazx2Gzv10G'
+
+[[case]]
+name = 'sequence 316'
+keys = ':10,10fold<CR>zNzrzO:1,2fold<CR>zNzvzozM5Gzv1G'
+
+[[case]]
+name = 'sequence 317'
+keys = '4G2zmzizXzvzizr'
+
+[[case]]
+name = 'sequence 318'
+keys = ':set fml=1<CR>1GzMzEzNzC6GzA:set fen<CR>zozo'
+
+[[case]]
+name = 'sequence 319'
+keys = 'zn:3,3foldopen<CR>zxzxzRzc'
+
+[[case]]
+name = 'sequence 320'
+keys = '3za:set nofen<CR>zEzMzDzrzX10G:foldopen<CR>zMzazN'
+
+[[case]]
+name = 'sequence 321'
+keys = 'zo9G:set nofen<CR>zi:set fml=0<CR>zEzd:set fml=1<CR>:set fml=0<CR>:set fdl=0<CR>3zc'
+
+[[case]]
+name = 'sequence 322'
+keys = ':set fml=3<CR>3GzM2zmzc10G:2,2fold<CR>'
+
+[[case]]
+name = 'sequence 323'
+keys = 'zX:5,6fold<CR>:foldclose!<CR>:1,5foldopen<CR>2G1Gzd:3,3fold<CR>zN'
+
+[[case]]
+name = 'sequence 324'
+keys = '6G2zc:7,9fold<CR>zd7GzEzRznzv'
+
+[[case]]
+name = 'sequence 325'
+keys = ':6,6foldopen!<CR>zX:2,4fold<CR>:8,9fold<CR>:6,6foldclose!<CR>zdzR'
+
+[[case]]
+name = 'sequence 326'
+keys = ':8,9fold<CR>zozD:foldclose!<CR>'
+
+[[case]]
+name = 'sequence 327'
+keys = ':set fdl=4<CR>3G:10,10fold<CR>:foldclose<CR>zEzXzDzCzvzO:foldclose<CR>'
+
+[[case]]
+name = 'sequence 328'
+keys = 'zO9GzOznzD:1,4fold<CR>zr:foldclose<CR>:set fml=3<CR>'
+
+[[case]]
+name = 'sequence 329'
+keys = ':set fdl=4<CR>zMzn:set fen<CR>:6,6fold<CR>zazc:foldopen!<CR>:set fen<CR>'
+
+[[case]]
+name = 'sequence 330'
+keys = 'zi2zCzmzA'
+
+[[case]]
+name = 'sequence 331'
+keys = ':foldclose<CR>:10,10fold<CR>:foldopen<CR>zizR1GzN'
+
+[[case]]
+name = 'sequence 332'
+keys = ':set fdl=3<CR>zizvzXzOza2zrzX'
+
+[[case]]
+name = 'sequence 333'
+keys = 'zMzizazmzxzEzDzi:set fdl=0<CR>'
+
+[[case]]
+name = 'sequence 334'
+keys = ':9,10fold<CR>zv:foldopen<CR>zE:9,9fold<CR>zR1G'
+
+[[case]]
+name = 'sequence 335'
+keys = 'zX:foldopen!<CR>zn:foldclose<CR>zMzdzMzd:set fen<CR>:8,9foldclose<CR>zEza'
+
+[[case]]
+name = 'sequence 336'
+keys = '3za:foldopen<CR>zO7G2zA:3,3fold<CR>2zOzX'
+
+[[case]]
+name = 'sequence 337'
+keys = ':9,10foldopen<CR>:4,5fold<CR>2Gzi3zOzdza'
+
+[[case]]
+name = 'sequence 338'
+keys = 'zC1Gzi2zC'
+
+[[case]]
+name = 'sequence 339'
+keys = '2GzR:set fdl=1<CR>zr:8,10foldopen<CR>:foldclose<CR>zO5G6G:4,5fold<CR>'
+
+[[case]]
+name = 'sequence 340'
+keys = 'zOzazxzx:8,8fold<CR>:2,3foldopen!<CR>3zAzC'
+
+[[case]]
+name = 'sequence 341'
+keys = ':10,10foldopen!<CR>zXzizEzEzvzD'
+
+[[case]]
+name = 'sequence 342'
+keys = 'zN:set fdl=1<CR>3za:3,5fold<CR>:8,8fold<CR>'
+
+[[case]]
+name = 'sequence 343'
+keys = ':8,8fold<CR>:set fdl=3<CR>zD:3,5fold<CR>'
+
+[[case]]
+name = 'sequence 344'
+keys = ':10,10fold<CR>:set fml=1<CR>2G:10,10fold<CR>2zr'
+
+[[case]]
+name = 'sequence 345'
+keys = 'zNzvzr1G3GzNzr9G'
+
+[[case]]
+name = 'sequence 346'
+keys = '9GzOzx:7,8foldclose<CR>zE3zm'
+
+[[case]]
+name = 'sequence 347'
+keys = ':set fml=0<CR>zmzR:5,5foldclose<CR>zo:2,4fold<CR>'
+
+[[case]]
+name = 'sequence 348'
+keys = 'zXzdzn1Gzn:1,2foldclose<CR>zM7G:8,9fold<CR>:9,10fold<CR>'
+
+[[case]]
+name = 'sequence 349'
+keys = ':foldclose<CR>:foldopen!<CR>:foldopen<CR>3zCzD3zCzo:set fml=1<CR>:7,8fold<CR>'
+
+[[case]]
+name = 'sequence 350'
+keys = 'zv3zm8GzA10G:foldclose!<CR>zDznzx:set fml=3<CR>zNzDzE:foldclose!<CR>'
+
+[[case]]
+name = 'sequence 351'
+keys = 'zAzD:9,9foldopen!<CR>9GzA'
+
+[[case]]
+name = 'sequence 352'
+keys = ':foldclose<CR>zEzAzx'
+
+[[case]]
+name = 'sequence 353'
+keys = ':7,8fold<CR>:set fen<CR>zo2zo:3,4fold<CR>:10,10fold<CR>:3,5foldclose<CR>zo4Gzv2zOzo:set nofen<CR>'
+
+[[case]]
+name = 'sequence 354'
+keys = 'zv:3,5fold<CR>zx:set fml=2<CR>3zmzd:set fen<CR>7G9G1G'
+
+[[case]]
+name = 'sequence 355'
+keys = ':8,9foldopen!<CR>:4,7foldclose!<CR>zDznzMzr:1,1fold<CR>zMzRzE:8,10fold<CR>zDzN'
+
+[[case]]
+name = 'sequence 356'
+keys = '1GzX2zczozo2zr5G4G2zCzO'
+
+[[case]]
+name = 'sequence 357'
+keys = '2Gzn3zC8GzN'
+
+[[case]]
+name = 'sequence 358'
+keys = '3GzvzAzi3zC:7,10fold<CR>'
+
+[[case]]
+name = 'sequence 359'
+keys = 'zc:set fml=0<CR>3zOzMzn2G3zC9G:4,5fold<CR>'
+
+[[case]]
+name = 'sequence 360'
+keys = '2zCzEzXzozEzo:2,4fold<CR>zC:6,7fold<CR>za:2,4fold<CR>zXzD'
+
+[[case]]
+name = 'sequence 361'
+keys = 'zA5G8Gzr:2,4fold<CR>zxzv:foldclose<CR>zX'
+
+[[case]]
+name = 'sequence 362'
+keys = '3zOzDzvzdzczi'
+
+[[case]]
+name = 'sequence 363'
+keys = 'zO:set fdl=2<CR>:foldclose<CR>:foldclose!<CR>3zo:9,10foldopen<CR>'
+
+[[case]]
+name = 'sequence 364'
+keys = '7GzE:set fml=0<CR>:9,10foldopen!<CR>zC'
+
+[[case]]
+name = 'sequence 365'
+keys = ':set fdl=3<CR>:set nofen<CR>3zOzd:set fml=1<CR>zE'
+
+[[case]]
+name = 'sequence 366'
+keys = ':2,3foldopen<CR>zn2zo:foldclose!<CR>zx'
+
+[[case]]
+name = 'sequence 367'
+keys = ':foldopen<CR>:8,9fold<CR>:set nofen<CR>zi:7,10foldclose<CR>zN'
+
+[[case]]
+name = 'sequence 368'
+keys = ':2,2fold<CR>:foldclose!<CR>zd:7,8fold<CR>:7,8fold<CR>zM4G:foldclose<CR>'
+
+[[case]]
+name = 'sequence 369'
+keys = '3zmzN:foldopen<CR>zczNzmzD2za:set fen<CR>'
+
+[[case]]
+name = 'sequence 370'
+keys = ':foldopen<CR>:1,1foldopen<CR>zm10Gzx:8,8foldopen<CR>zX:set fml=0<CR>:7,8fold<CR>zaza'
+
+[[case]]
+name = 'sequence 371'
+keys = 'zR:set fdl=2<CR>:set fdl=4<CR>zizczmzm:8,8fold<CR>:9,10fold<CR>zR:5,5foldopen!<CR>'
+
+[[case]]
+name = 'sequence 372'
+keys = 'zM:4,4fold<CR>:8,10foldopen<CR>:foldopen<CR>zDzE2zc6Gzv2zc9G'
+
+[[case]]
+name = 'sequence 373'
+keys = 'zn:7,7foldopen<CR>:set fdl=2<CR>zxzxzizN:10,10foldclose<CR>zX9G:9,10fold<CR>zczM'
+
+[[case]]
+name = 'sequence 374'
+keys = 'zx:set fen<CR>:5,6fold<CR>zRzazrzXzC2zA:3,6foldopen!<CR>'
+
+[[case]]
+name = 'sequence 375'
+keys = 'zA:foldopen<CR>2zC1G:foldopen<CR>zd3za'
+
+[[case]]
+name = 'sequence 376'
+keys = 'zM3G3za:set fdl=0<CR>'
+
+[[case]]
+name = 'sequence 377'
+keys = '3zC:8,9fold<CR>:1,1foldopen!<CR>zO:foldclose<CR>:6,7fold<CR>:10,10fold<CR>1Gzn:set fml=2<CR>:foldclose<CR>3zC6G'
+
+[[case]]
+name = 'sequence 378'
+keys = 'zXzN:set fdl=4<CR>8G2zCza3zAzdzEzi7G:8,8foldopen!<CR>zEzc'
+
+[[case]]
+name = 'sequence 379'
+keys = '3zczC:7,7foldopen<CR>:set fml=2<CR>zMzN:10,10fold<CR>2zczX:8,8foldopen<CR>7GzO'
+
+[[case]]
+name = 'sequence 380'
+keys = ':set fdl=3<CR>3zCza:2,2foldopen<CR>:foldclose<CR>zNzEzM3zazD'
+
+[[case]]
+name = 'sequence 381'
+keys = 'zNznzC:foldopen<CR>2zrzv:7,7fold<CR>9G3G:set fen<CR>'
+
+[[case]]
+name = 'sequence 382'
+keys = 'zMzXznzo9Gzv:9,9foldopen<CR>:7,8foldclose<CR>'
+
+[[case]]
+name = 'sequence 383'
+keys = 'zxzr7G6G2zozizn:3,3foldclose<CR>:3,5foldopen!<CR>3zo:5,5fold<CR>:4,4fold<CR>:6,9foldopen<CR>zD'
+
+[[case]]
+name = 'sequence 384'
+keys = 'zAzazx3Gzi:set nofen<CR>:1,3foldclose<CR>:2,2fold<CR>7G'
+
+[[case]]
+name = 'sequence 385'
+keys = ':set fen<CR>:4,4fold<CR>zE:set fdl=1<CR>zn'
+
+[[case]]
+name = 'sequence 386'
+keys = ':set fml=1<CR>:4,5fold<CR>zE:7,7fold<CR>zr'
+
+[[case]]
+name = 'sequence 387'
+keys = ':5,5fold<CR>3G2zOzR:set fdl=0<CR>zizv:8,9fold<CR>2zo:2,3foldopen<CR>'
+
+[[case]]
+name = 'sequence 388'
+keys = 'zn:2,4foldclose<CR>zNzMzDzNzC:1,1foldopen<CR>:2,4fold<CR>:9,10foldopen<CR>zX'
+
+[[case]]
+name = 'sequence 389'
+keys = 'zA:foldclose<CR>zXzn:1,2foldclose!<CR>zazE3zr3zC'
+
+[[case]]
+name = 'sequence 390'
+keys = 'zRzizM:5,7foldclose!<CR>3zazC'
+
+[[case]]
+name = 'sequence 391'
+keys = '4G:8,8fold<CR>zxzc'
+
+[[case]]
+name = 'sequence 392'
+keys = ':set fdl=2<CR>:3,3foldopen!<CR>10G7G:foldopen!<CR>'
+
+[[case]]
+name = 'sequence 393'
+keys = ':foldclose<CR>:foldopen<CR>3zozd7Gzn3G'
+
+[[case]]
+name = 'sequence 394'
+keys = 'zd9Gzv2G:5,7fold<CR>3Gza:foldclose!<CR>zRzDzdzCzR1G'
+
+[[case]]
+name = 'sequence 395'
+keys = ':5,5fold<CR>zx:set fdl=3<CR>:set fdl=0<CR>zi:8,8foldclose<CR>'
+
+[[case]]
+name = 'sequence 396'
+keys = 'zRzR:set fml=1<CR>5GzC10G2za2zo:set fdl=4<CR>zizv'
+
+[[case]]
+name = 'sequence 397'
+keys = '3zczNznzvzxzv:4,4foldclose!<CR>zozR'
+
+[[case]]
+name = 'sequence 398'
+keys = 'zR:1,2fold<CR>zD:set fdl=3<CR>zX:set fen<CR>za:7,9foldclose!<CR>zi:set fen<CR>3G:foldclose!<CR>zC'
+
+[[case]]
+name = 'sequence 399'
+keys = 'zN:set fen<CR>:1,2fold<CR>zDzn:set nofen<CR>3zCzX:5,6fold<CR>'
+
+[[case]]
+name = 'sequence 400'
+keys = ':set fml=1<CR>:6,6foldopen<CR>2zazD3G6G'

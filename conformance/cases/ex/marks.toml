@@ -1,0 +1,231 @@
+# `:[range]k{a-zA-Z'}` and `:[range]ma[rk] {a-zA-Z'}`, `:[range]=`, and
+# `:{number}`, which goes to a line (`:help :k`, `:help :=`, `:help :range`).
+
+[defaults]
+buffer = """
+one
+  two
+three four
+    five
+six
+
+eight
+"""
+cursor = [3, 6]
+
+[[product]]
+name = 'k: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':ka<CR>' },
+  { keys = ':k a<CR>' },
+  { keys = ':kz<CR>' },
+  { keys = ':kA<CR>' },
+  { keys = ':k Z<CR>' },
+  { keys = ":k'<CR>" },
+  { keys = ':k `<CR>' },
+  { keys = ':k<lt><CR>' },
+  { keys = ':k ><CR>' },
+  { keys = ':k[<CR>' },
+  { keys = ':k ]<CR>' },
+  { keys = ':2ka<CR>' },
+  { keys = ':2k a<CR>' },
+  { keys = ':2,4ka<CR>' },
+  { keys = ':%kb<CR>' },
+  { keys = ':$kc<CR>' },
+  { keys = ':0ka<CR>' },
+  { keys = ':4ka<CR>' },
+  { keys = ':6ka<CR>' },
+  { keys = ':7k a<CR>' },
+  { keys = ':.kq<CR>' },
+  { keys = ':+2kq<CR>' },
+  { keys = ':k a|k b<CR>' },
+  { keys = ':2ka|4kb|6kc<CR>' },
+  { keys = 'ma:ka<CR>' },
+  { keys = 'jma:1ka<CR>' },
+  { keys = ":ka<CR>G'a" },
+  { keys = ':2ka<CR>`a' },
+  { keys = ":4ka<CR>'a" },
+  { keys = ':4ka<CR>`a' },
+  { keys = ":k'<CR>G''" },
+  { keys = ':4ka<CR>:d<CR>`a' },
+  { keys = ':4ka<CR>ggd`a' },
+]]
+
+[[product]]
+name = 'mark: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':mark a<CR>' },
+  { keys = ':ma a<CR>' },
+  { keys = ':mar a<CR>' },
+  { keys = ':mark z<CR>' },
+  { keys = ':mark A<CR>' },
+  { keys = ":mark '<CR>" },
+  { keys = ':mark `<CR>' },
+  { keys = ':mark <lt><CR>' },
+  { keys = ':mark ><CR>' },
+  { keys = ':mark [<CR>' },
+  { keys = ':mark ]<CR>' },
+  { keys = ':2mark a<CR>' },
+  { keys = ':2,4mark a<CR>' },
+  { keys = ':%mark b<CR>' },
+  { keys = ':$mark c<CR>' },
+  { keys = ':0mark a<CR>' },
+  { keys = ':4mark a<CR>' },
+  { keys = ':6mark a<CR>' },
+  { keys = ':mark a|mark b<CR>' },
+  { keys = ":mark a<CR>G'a" },
+  { keys = ':4mark a<CR>`a' },
+  { keys = ':4ma a<CR>yy`a' },
+]]
+
+[[product]]
+name = 'what k and mark refuse: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':k<CR>' },
+  { keys = ':mark<CR>' },
+  { keys = ':k 1<CR>' },
+  { keys = ':mark 1<CR>' },
+  { keys = ':k ab<CR>' },
+  { keys = ':mark ab<CR>' },
+  { keys = ':k a b<CR>' },
+  { keys = ':8ka<CR>' },
+  { keys = ':8mark a<CR>' },
+  { keys = ':k!<CR>' },
+  { keys = ':k.<CR>' },
+  { keys = ':mark .<CR>' },
+  { keys = ':k^<CR>' },
+  { keys = ':k "<CR>' },
+  { keys = ':mark "<CR>' },
+  { keys = ':k0<CR>' },
+  { keys = ':mark 0<CR>' },
+  { keys = ':k-<CR>' },
+  { keys = ':mark a b<CR>' },
+  { keys = ':2,9ka<CR>' },
+  { keys = ':set noma<CR>:ka<CR>' },
+  { keys = ':set noma<CR>:2mark b<CR>' },
+]]
+
+[[product]]
+name = 'the line number: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':=<CR>' },
+  { keys = ':.=<CR>' },
+  { keys = ':$=<CR>' },
+  { keys = ':2=<CR>' },
+  { keys = ':2,4=<CR>' },
+  { keys = ':%=<CR>' },
+  { keys = ':0=<CR>' },
+  { keys = ':= <CR>' },
+  { keys = ':=|2<CR>' },
+  { keys = ':2=|4<CR>' },
+  { keys = ':8=<CR>' },
+  { keys = ':=x<CR>' },
+  { keys = ':=!<CR>' },
+  { keys = ':2,9=<CR>' },
+  { keys = ':=#<CR>' },
+  { keys = ':set noma<CR>:=<CR>' },
+  { keys = ':=<CR>j' },
+  { keys = ':$=<CR>k' },
+  { keys = 'x:=<CR>.' },
+]]
+
+[[product]]
+name = 'to a line: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':1<CR>' },
+  { keys = ':2<CR>' },
+  { keys = ':4<CR>' },
+  { keys = ':6<CR>' },
+  { keys = ':7<CR>' },
+  { keys = ':$<CR>' },
+  { keys = ':0<CR>' },
+  { keys = ':8<CR>' },
+  { keys = ':99<CR>' },
+  { keys = ':+<CR>' },
+  { keys = ':-<CR>' },
+  { keys = ':+2<CR>' },
+  { keys = ':-2<CR>' },
+  { keys = ':2,4<CR>' },
+  { keys = ':4,2<CR>' },
+  { keys = ':%<CR>' },
+  { keys = ':.<CR>' },
+  { keys = ':2|<CR>' },
+  { keys = ':4|6<CR>' },
+  { keys = ':+9<CR>' },
+  { keys = ':-9<CR>' },
+  { keys = ':$-1<CR>' },
+  { keys = ':1+1<CR>' },
+  { keys = ':5 <CR>' },
+  { keys = ': 5<CR>' },
+  { keys = ':5|<CR>' },
+  { keys = '::5<CR>' },
+  { keys = ':05<CR>' },
+  { keys = ':2;+1<CR>' },
+  { keys = ':4<CR>j' },
+  { keys = ':4<CR>k' },
+  { keys = ':2<CR>u' },
+  { keys = 'x:4<CR>.' },
+  { keys = ":4<CR>''" },
+  { keys = ':4<CR>``' },
+  { keys = ':7<CR><C-o>' },
+  { keys = ':1<CR>:$<CR>:4<CR>' },
+  { keys = '$:4<CR>' },
+  { keys = '$:4<CR>j' },
+  { keys = ':4<CR>`[' },
+  { keys = 'ma:4<CR>`a' },
+  { keys = ':set noma<CR>:4<CR>' },
+  { keys = '3:<CR>' },
+]]
+
+[[product]]
+name = 'to a line, startofline: {keys}'
+keys = '{keys}'
+options = { startofline = true }
+axes = [[
+  { keys = ':2<CR>' },
+  { keys = ':4<CR>' },
+  { keys = ':$<CR>' },
+  { keys = ':2,4<CR>' },
+  { keys = ':+1<CR>' },
+  { keys = ':0<CR>' },
+  { keys = '$:4<CR>' },
+  { keys = ':4<CR>j' },
+]]
+
+[[product]]
+name = 'a count before and Visual mode: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = '2:ka<CR>' },
+  { keys = 'Vj:ka<CR>' },
+  { keys = 'Vj:mark b<CR>' },
+  { keys = 'Vj:=<CR>' },
+  { keys = '2:=<CR>' },
+  { keys = 'Vj:<CR>' },
+  { keys = 'Vk:<CR>' },
+  { keys = '3:<CR>' },
+  { keys = '99:<CR>' },
+  { keys = "Vj<Esc>:'<lt><CR>" },
+  { keys = "Vj<Esc>:'><CR>" },
+]]
+
+[[product]]
+name = 'a cursor out of the column vertical Motions aim for: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'k:4<CR>' },
+  { keys = 'k:4<CR>j' },
+  { keys = 'k:4ka<CR>j' },
+  { keys = 'k:=<CR>j' },
+  { keys = 'k:3,4<CR>' },
+  { keys = 'k:ka<CR>j' },
+  { keys = 'k:2ka<CR>j' },
+  { keys = 'k:4mark a<CR>j' },
+  { keys = 'k:1,4ka<CR>j' },
+  { keys = 'k:1,2ka<CR>j' },
+]]

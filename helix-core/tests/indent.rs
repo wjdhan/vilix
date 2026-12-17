@@ -151,7 +151,7 @@ fn test_treesitter_format_reindents_messy_rust() {
     let loader = Loader::new(indent_tests_config()).unwrap();
     let mut runtime = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     runtime.push("../runtime");
-    std::env::set_var("HELIX_RUNTIME", runtime.to_str().unwrap());
+    std::env::set_var("VILIX_RUNTIME", runtime.to_str().unwrap());
     let language = loader.language_for_scope("source.rust").unwrap();
     let indent_style = IndentStyle::Spaces(4);
     let tab_width = 4;
@@ -191,7 +191,7 @@ fn test_new_line_after_trailing_comment_with_crlf() {
     let loader = Loader::new(indent_tests_config()).unwrap();
     let mut runtime = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     runtime.push("../runtime");
-    std::env::set_var("HELIX_RUNTIME", runtime.to_str().unwrap());
+    std::env::set_var("VILIX_RUNTIME", runtime.to_str().unwrap());
     let language = loader.language_for_scope("source.cpp").unwrap();
     let query = loader.indent_query(language).unwrap();
     let doc = Rope::from_str("if (x) // c\r\n    foo();\r\n");
@@ -229,7 +229,7 @@ fn test_treesitter_indent(
     // set runtime path so we can find the queries
     let mut runtime = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     runtime.push("../runtime");
-    std::env::set_var("HELIX_RUNTIME", runtime.to_str().unwrap());
+    std::env::set_var("VILIX_RUNTIME", runtime.to_str().unwrap());
 
     let language = loader.language_for_scope(lang_scope).unwrap();
     let language_config = loader.language(language).config();

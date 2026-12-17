@@ -20,6 +20,10 @@ Updated languages and queries:
 Packaging:
 -->
 
+# 26.12 (2026-12-15)
+
+* Command-line hints describe what each command does without repeating Vim comparisons. Examples, arguments and shortcuts remain available in the hints and `:help`.
+
 # 25.07.1 (2025-07-18)
 
 This is a patch release which lowers the GLIBC requirements of the release artifacts published to GitHub ([#13983](https://github.com/helix-editor/helix/pull/13983))

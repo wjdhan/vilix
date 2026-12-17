@@ -1,0 +1,15 @@
+# `A` and `I` on a charwise or linewise region, and `.` after them: on several lines, on a
+# region made with `$` and on one selected upwards.
+
+[defaults]
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[product]]
+name = '{at}{select}{insert}X<Esc>{then}'
+keys = '{at}{select}{insert}X<Esc>{then}'
+axes = [
+    [{ at = '4G3l' }, { at = '5G5l' }, { at = 'G$' }],
+    [{ select = 'v' }, { select = 've' }, { select = 'vj' }, { select = 'vk' }, { select = 'v2j' }, { select = 'v$' }, { select = 'vj$' }, { select = 'vk$' }, { select = 'V' }, { select = 'Vj' }, { select = 'Vk' }, { select = 'vjo' }, { select = 'vko' }, { select = 'vip' }, { select = 'vjl' }, { select = 'vkh' }],
+    [{ insert = 'A' }, { insert = 'I' }, { insert = '2A' }, { insert = '3I' }],
+    [{ then = '' }, { then = '.' }, { then = 'j.' }, { then = 'k.' }, { then = 'gg.' }, { then = 'G.' }, { then = '2.' }, { then = 'u' }, { then = 'j0.' }, { then = 'j$.' }, { then = '..' }, { then = 'gv<Esc>' }, { then = 'j.j.' }],
+]

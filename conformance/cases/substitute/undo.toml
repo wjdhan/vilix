@@ -1,0 +1,44 @@
+# What an undo and a redo of a substitute leave.
+
+[defaults]
+buffer = """
+  one two one
+\tthree One one
+four
+    one ONE one one
+five one
+"""
+cursor = [2, 3]
+
+[[product]]
+name = '{keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [
+    { keys = ':s/one/X/<CR>' },
+    { keys = ':s/one/X/g<CR>' },
+    { keys = ':%s/one/X/g<CR>' },
+    { keys = ':1s/one/X/<CR>' },
+    { keys = ':4,5s/one/X/<CR>' },
+    { keys = ':3,5s/one/X/<CR>' },
+    { keys = ':1,3s/four/X/<CR>' },
+    { keys = ':$s/one/X/<CR>' },
+    { keys = 'G:%s/one/X/<CR>' },
+    { keys = 'gg:%s/one/X/<CR>' },
+    { keys = 'gg:2,4s/one/X/<CR>' },
+    { keys = ':s/one/X/ 3<CR>' },
+    { keys = ':%s/one/long text/g<CR>' },
+    { keys = ':%s/one//g<CR>' },
+  ],
+  [
+    { then = 'u' },
+    { then = 'u<C-r>' },
+    { then = 'uu' },
+    { then = "u'[" },
+    { then = "u']" },
+    { then = 'u`.' },
+    { then = 'u<C-r>`]' },
+    { then = 'u<C-r>`.' },
+    { then = 'ix<Esc>uu' },
+  ],
+]

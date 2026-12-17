@@ -1,0 +1,12 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"force characterwise vw","input":"942b1dacdd9f11e5","text":"wo\nthree four\nfive\n","cursor":[1,0],"registers":{"\"":{"text":"one t","type":"charwise"},"-":{"text":"one t","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"force characterwise 2vw","input":"5c7d72bb6ed0f4cb","text":"o\nthree four\nfive\n","cursor":[1,0],"registers":{"\"":{"text":"one tw","type":"charwise"},"-":{"text":"one tw","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"force characterwise v$","input":"942b6aacdd9f94bc","text":"o\nthree four\nfive\n","cursor":[1,0],"registers":{"\"":{"text":"one tw","type":"charwise"},"-":{"text":"one tw","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"force characterwise vj","input":"942b30acdd9f322e","text":"three four\nfive\n","cursor":[1,0],"registers":{"\"":{"text":"one two\n","type":"linewise"},"1":{"text":"one two\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"force linewise Vw","input":"94981dacddfbe3c5","text":"three four\nfive\n","cursor":[1,0],"registers":{"\"":{"text":"one two\n","type":"linewise"},"1":{"text":"one two\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"force linewise 2Vw","input":"5cea72bb6f2dc6ab","text":"three four\nfive\n","cursor":[1,0],"registers":{"\"":{"text":"one two\n","type":"linewise"},"1":{"text":"one two\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"force linewise V$","input":"94986aacddfc669c","text":"three four\nfive\n","cursor":[1,0],"registers":{"\"":{"text":"one two\n","type":"linewise"},"1":{"text":"one two\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}}
+  ]
+}

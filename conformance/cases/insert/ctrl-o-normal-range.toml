@@ -1,0 +1,32 @@
+# Insert-mode `CTRL-O` with `:normal` (ticket 91, item 5): the keys typed at
+# the lines of a range from the end of a line, and what an undo leaves.
+
+[defaults]
+buffer = "abc def\nnext line\nlast\n"
+
+[[product]]
+name = '{enter}<C-o>:{cmd}<CR>{then}'
+keys = '{enter}<C-o>:{cmd}<CR>{then}'
+axes = [
+  [{ enter = 'o' }],
+  [{ cmd = 'normal yiwP' }],
+  [{ then = '<Esc>u' }],
+]
+
+[[product]]
+name = '{enter}<C-o>:{cmd}<CR>{then}'
+keys = '{enter}<C-o>:{cmd}<CR>{then}'
+axes = [
+  [{ enter = 'A' }],
+  [{ cmd = '1,2normal Ax' }],
+  [{ then = '' }, { then = 'Q' }, { then = 'Q<Esc>' }, { then = 'Q<Esc>j.' }, { then = '<Esc>u' }],
+]
+
+[[product]]
+name = '{enter}<C-o>:{cmd}<CR>{then}'
+keys = '{enter}<C-o>:{cmd}<CR>{then}'
+axes = [
+  [{ enter = 'i' }, { enter = 'iZ' }, { enter = 'wiZ' }, { enter = 'R' }, { enter = 'o' }, { enter = '3ix' }],
+  [{ cmd = '1,2normal Ax' }],
+  [{ then = '<Esc>u' }],
+]

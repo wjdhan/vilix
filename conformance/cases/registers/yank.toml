@@ -1,0 +1,328 @@
+# `y{motion}`, `yy` and `Y`, plain, with a count and at a boundary.
+
+[defaults]
+buffer = """
+one two three four five
+  indented line here
+(punct) foo.bar baz
+
+short
+last line of the buffer
+"""
+
+# ----- y with word Motions -----
+[[case]]
+name = 'yw'
+keys = 'yw'
+
+[[case]]
+name = '3yw'
+keys = '3yw'
+
+[[case]]
+name = 'y2w'
+keys = 'y2w'
+
+[[case]]
+name = '2y2w'
+keys = '2y2w'
+
+[[case]]
+name = 'yw in the middle of a word'
+cursor = [1, 5]
+keys = 'yw'
+
+[[case]]
+name = 'yw on the last word of a line'
+cursor = [1, 19]
+keys = 'yw'
+
+[[case]]
+name = 'y2w over the end of a line'
+cursor = [1, 19]
+keys = 'y2w'
+
+[[case]]
+name = 'y3w over the end of a line'
+cursor = [1, 14]
+keys = 'y3w'
+
+[[case]]
+name = 'yw on the last character of the buffer'
+cursor = [6, 22]
+keys = 'yw'
+
+[[case]]
+name = 'yw on an empty line'
+cursor = [4, 0]
+keys = 'yw'
+
+[[case]]
+name = 'y4w from the indent takes the lines'
+cursor = [2, 0]
+keys = 'y4w'
+
+[[case]]
+name = 'yw with a count past the end of the buffer'
+cursor = [5, 0]
+keys = 'y20w'
+
+[[case]]
+name = 'ye'
+keys = 'ye'
+
+[[case]]
+name = 'y2e'
+keys = 'y2e'
+
+[[case]]
+name = 'ye over the end of a line'
+cursor = [1, 22]
+keys = 'ye'
+
+[[case]]
+name = 'ye on the last character of the buffer'
+cursor = [6, 22]
+keys = 'ye'
+
+[[case]]
+name = 'yb'
+cursor = [1, 10]
+keys = 'yb'
+
+[[case]]
+name = 'y2b'
+cursor = [1, 15]
+keys = 'y2b'
+
+[[case]]
+name = 'yb over the start of a line'
+cursor = [2, 2]
+keys = 'yb'
+
+[[case]]
+name = 'yb at the start of the buffer'
+keys = 'yb'
+
+# ----- y with h l 0 $ -----
+[[case]]
+name = 'yl'
+keys = 'yl'
+
+[[case]]
+name = 'y3l'
+keys = 'y3l'
+
+[[case]]
+name = 'yl on the last character'
+cursor = [1, 22]
+keys = 'yl'
+
+[[case]]
+name = 'yl on an empty line'
+cursor = [4, 0]
+keys = 'yl'
+
+[[case]]
+name = 'yh'
+cursor = [1, 5]
+keys = 'yh'
+
+[[case]]
+name = 'y3h'
+cursor = [1, 5]
+keys = 'y3h'
+
+[[case]]
+name = 'yh in the first column'
+keys = 'yh'
+
+[[case]]
+name = 'y0'
+cursor = [2, 10]
+keys = 'y0'
+
+[[case]]
+name = 'y0 in the first column'
+keys = 'y0'
+
+[[case]]
+name = 'y$'
+cursor = [1, 8]
+keys = 'y$'
+
+[[case]]
+name = 'y2$'
+cursor = [1, 8]
+keys = 'y2$'
+
+[[case]]
+name = 'y$ on an empty line'
+cursor = [4, 0]
+keys = 'y$'
+
+[[case]]
+name = 'y$ with a count on the last line'
+cursor = [6, 3]
+keys = 'y2$'
+
+[[case]]
+name = 'y$ on wide characters'
+buffer = "가나다 라마\nabc\n"
+cursor = [1, 3]
+keys = 'y$'
+
+# ----- y with j k -----
+[[case]]
+name = 'yj'
+cursor = [1, 5]
+keys = 'yj'
+
+[[case]]
+name = 'y2j'
+cursor = [2, 5]
+keys = 'y2j'
+
+[[case]]
+name = 'yj on the last line'
+cursor = [6, 3]
+keys = 'yj'
+
+[[case]]
+name = 'yj to the last line'
+cursor = [5, 2]
+keys = 'yj'
+
+[[case]]
+name = 'yk'
+cursor = [3, 5]
+keys = 'yk'
+
+[[case]]
+name = 'y2k'
+cursor = [4, 0]
+keys = 'y2k'
+
+[[case]]
+name = 'yk on the first line'
+cursor = [1, 5]
+keys = 'yk'
+
+[[case]]
+name = 'yk moves the cursor up'
+cursor = [2, 12]
+keys = 'yk'
+
+# ----- yy -----
+[[case]]
+name = 'yy'
+keys = 'yy'
+
+[[case]]
+name = '2yy'
+cursor = [2, 6]
+keys = '2yy'
+
+[[case]]
+name = 'y2y'
+cursor = [2, 6]
+keys = 'y2y'
+
+[[case]]
+name = '2y2y'
+cursor = [1, 3]
+keys = '2y2y'
+
+[[case]]
+name = 'yy on the last line'
+cursor = [6, 5]
+keys = 'yy'
+
+[[case]]
+name = 'yy with a count past the last line'
+cursor = [5, 0]
+keys = '9yy'
+
+[[case]]
+name = 'yy with a count on the last line'
+cursor = [6, 0]
+keys = '2yy'
+
+[[case]]
+name = 'yy on an empty line'
+cursor = [4, 0]
+keys = 'yy'
+
+[[case]]
+name = 'yy on an empty buffer'
+buffer = ""
+keys = 'yy'
+
+[[case]]
+name = 'yy on wide characters'
+buffer = "가나다\nabc\n"
+cursor = [1, 3]
+keys = 'yy'
+
+# ----- Y -----
+[[case]]
+name = 'Y'
+cursor = [1, 8]
+keys = 'Y'
+
+[[case]]
+name = '2Y'
+cursor = [1, 8]
+keys = '2Y'
+
+[[case]]
+name = 'Y in the first column'
+keys = 'Y'
+
+[[case]]
+name = 'Y on the last character'
+cursor = [1, 22]
+keys = 'Y'
+
+[[case]]
+name = 'Y on an empty line'
+cursor = [4, 0]
+keys = 'Y'
+
+[[case]]
+name = 'Y with a count on the last line'
+cursor = [6, 3]
+keys = '2Y'
+
+[[case]]
+name = 'Y with a count past the last line'
+cursor = [5, 2]
+keys = '9Y'
+
+[[case]]
+name = 'Y into a named register'
+cursor = [1, 8]
+keys = '"qY'
+
+# ----- what a yank leaves alone -----
+[[case]]
+name = 'a yank is not repeated by the dot command'
+cursor = [1, 4]
+keys = 'xjyw.'
+
+[[case]]
+name = 'u after a yank undoes the Change before it'
+cursor = [1, 4]
+keys = 'xywu'
+
+[[case]]
+name = 'y<Esc> yanks nothing'
+keys = 'y<Esc>'
+
+[[case]]
+name = 'y waits for a Motion'
+keys = 'y'
+
+[[case]]
+name = 'y followed by a key that is no Motion yanks nothing'
+keys = 'yZx'

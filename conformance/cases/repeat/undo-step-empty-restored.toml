@@ -1,0 +1,141 @@
+# The undo step of a command on the only, empty line of a buffer.
+
+[[case]]
+name = 'ddpu'
+keys = 'ddpu'
+buffer = ""
+
+[[case]]
+name = 'ddpu<C-r>'
+keys = 'ddpu<C-r>'
+buffer = ""
+
+[[case]]
+name = 'ddPu<C-r>'
+keys = 'ddPu<C-r>'
+buffer = ""
+
+[[case]]
+name = 'yypu'
+keys = 'yypu'
+buffer = ""
+
+[[case]]
+name = 'yypuu'
+keys = 'yypuu'
+buffer = ""
+
+[[case]]
+name = 'yypu<C-r>'
+keys = 'yypu<C-r>'
+buffer = ""
+
+[[case]]
+name = 'yypuu<C-r>'
+keys = 'yypuu<C-r>'
+buffer = ""
+
+[[case]]
+name = 'ix<Esc>xddpu'
+keys = 'ix<Esc>xddpu'
+buffer = ""
+
+[[case]]
+name = 'ix<Esc>xddpu<C-r>'
+keys = 'ix<Esc>xddpu<C-r>'
+buffer = ""
+
+[[case]]
+name = 'ix<Esc>xddPu<C-r>'
+keys = 'ix<Esc>xddPu<C-r>'
+buffer = ""
+
+[[case]]
+name = 'ix<Esc>xyyp'
+keys = 'ix<Esc>xyyp'
+buffer = ""
+
+[[case]]
+name = 'ix<Esc>xyypu'
+keys = 'ix<Esc>xyypu'
+buffer = ""
+
+[[case]]
+name = 'ix<Esc>xyypuu'
+keys = 'ix<Esc>xyypuu'
+buffer = ""
+
+[[case]]
+name = 'ix<Esc>xyypu<C-r>'
+keys = 'ix<Esc>xyypu<C-r>'
+buffer = ""
+
+[[case]]
+name = 'ix<Esc>xyypuu<C-r>'
+keys = 'ix<Esc>xyypuu<C-r>'
+buffer = ""
+
+[[case]]
+name = 'ione<CR><Esc>kddddpu'
+keys = 'ione<CR><Esc>kddddpu'
+buffer = ""
+
+[[case]]
+name = 'ione<CR><Esc>kddddpu<C-r>'
+keys = 'ione<CR><Esc>kddddpu<C-r>'
+buffer = ""
+
+[[case]]
+name = 'ione<CR><Esc>kddddPu<C-r>'
+keys = 'ione<CR><Esc>kddddPu<C-r>'
+buffer = ""
+
+[[case]]
+name = 'ione<CR><Esc>kddyyp'
+keys = 'ione<CR><Esc>kddyyp'
+buffer = ""
+
+[[case]]
+name = 'ione<CR><Esc>kddyypu'
+keys = 'ione<CR><Esc>kddyypu'
+buffer = ""
+
+[[case]]
+name = 'ione<CR><Esc>kddyypuu'
+keys = 'ione<CR><Esc>kddyypuu'
+buffer = ""
+
+[[case]]
+name = 'ione<CR><Esc>kddyypu<C-r>'
+keys = 'ione<CR><Esc>kddyypu<C-r>'
+buffer = ""
+
+[[case]]
+name = 'ione<CR><Esc>kddyypuu<C-r>'
+keys = 'ione<CR><Esc>kddyypuu<C-r>'
+buffer = ""
+
+[[case]]
+name = 'xjgu$<Esc>'
+keys = 'xjgu$<Esc>'
+buffer = "one\n\nthree\n"
+
+[[case]]
+name = 'xjck<Esc>u<C-r>'
+keys = 'xjck<Esc>u<C-r>'
+buffer = "one\n\nthree\n"
+
+[[case]]
+name = 'xjcgg<Esc>u<C-r>'
+keys = 'xjcgg<Esc>u<C-r>'
+buffer = "one\n\nthree\n"
+
+[[case]]
+name = 'xGdG<Esc>u<C-r>'
+keys = 'xGdG<Esc>u<C-r>'
+buffer = "one\n\nthree\n"
+
+[[case]]
+name = 'jxkcj<Esc>u<C-r>'
+keys = 'jxkcj<Esc>u<C-r>'
+buffer = "one\n\nthree\n"

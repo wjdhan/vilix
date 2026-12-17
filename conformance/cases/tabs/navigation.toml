@@ -1,0 +1,190 @@
+[defaults]
+buffer = "first page\nsecond line\n"
+
+[[case]]
+name = 'gt from third page'
+keys = ':tabnew<CR>:tabnew<CR>gt'
+
+[[case]]
+name = 'gt with count'
+keys = ':tabnew<CR>:tabnew<CR>2gt'
+
+[[case]]
+name = 'gt on only page'
+keys = 'gt'
+
+[[case]]
+name = 'gT from third page'
+keys = ':tabnew<CR>:tabnew<CR>gT'
+
+[[case]]
+name = 'gT with count'
+keys = ':tabnew<CR>:tabnew<CR>2gT'
+
+[[case]]
+name = 'gT on only page'
+keys = 'gT'
+
+[[case]]
+name = '<C-w>gt from third page'
+keys = ':tabnew<CR>:tabnew<CR><C-w>gt'
+
+[[case]]
+name = '<C-w>gt with count'
+keys = ':tabnew<CR>:tabnew<CR>2<C-w>gt'
+
+[[case]]
+name = '<C-w>gt on only page'
+keys = '<C-w>gt'
+
+[[case]]
+name = '<C-w>gT from third page'
+keys = ':tabnew<CR>:tabnew<CR><C-w>gT'
+
+[[case]]
+name = '<C-w>gT with count'
+keys = ':tabnew<CR>:tabnew<CR>2<C-w>gT'
+
+[[case]]
+name = '<C-w>gT on only page'
+keys = '<C-w>gT'
+
+[[case]]
+name = '<C-PageUp> from third page'
+keys = ':tabnew<CR>:tabnew<CR><C-PageUp>'
+
+[[case]]
+name = '<C-PageUp> with count'
+keys = ':tabnew<CR>:tabnew<CR>2<C-PageUp>'
+
+[[case]]
+name = '<C-PageUp> on only page'
+keys = '<C-PageUp>'
+
+[[case]]
+name = '<C-PageDown> from third page'
+keys = ':tabnew<CR>:tabnew<CR><C-PageDown>'
+
+[[case]]
+name = '<C-PageDown> with count'
+keys = ':tabnew<CR>:tabnew<CR>2<C-PageDown>'
+
+[[case]]
+name = '<C-PageDown> on only page'
+keys = '<C-PageDown>'
+
+[[case]]
+name = 'g<Tab> from third page'
+keys = ':tabnew<CR>:tabnew<CR>g<Tab>'
+
+[[case]]
+name = 'g<Tab> with count'
+keys = ':tabnew<CR>:tabnew<CR>2g<Tab>'
+
+[[case]]
+name = 'g<Tab> on only page'
+keys = 'g<Tab>'
+
+[[case]]
+name = '<C-Tab> from third page'
+keys = ':tabnew<CR>:tabnew<CR><C-Tab>'
+
+[[case]]
+name = '<C-Tab> with count'
+keys = ':tabnew<CR>:tabnew<CR>2<C-Tab>'
+
+[[case]]
+name = '<C-Tab> on only page'
+keys = '<C-Tab>'
+
+[[case]]
+name = '<C-w>g<Tab> from third page'
+keys = ':tabnew<CR>:tabnew<CR><C-w>g<Tab>'
+
+[[case]]
+name = '<C-w>g<Tab> with count'
+keys = ':tabnew<CR>:tabnew<CR>2<C-w>g<Tab>'
+
+[[case]]
+name = '<C-w>g<Tab> on only page'
+keys = '<C-w>g<Tab>'
+
+[[case]]
+name = 'detach a vertical window'
+keys = '<C-w>v<C-w>T'
+
+[[case]]
+name = 'detach before first page'
+keys = ':tabnew<CR>:tabnew<CR><C-w>s1<C-w>T'
+
+[[case]]
+name = 'cannot detach only window'
+keys = '<C-w>T'
+
+[[case]]
+name = 'restore window layout and cursor'
+keys = 'j<C-w>vgg:tabnew<CR>gT'
+
+[[case]]
+name = 'edit shared buffer in another page'
+keys = ':tab split<CR>ix<Esc>gT'
+
+[[case]]
+name = 'close last window on second page'
+keys = ':tabnew<CR>:q<CR>'
+
+[[case]]
+name = 'only page with count'
+keys = ':tabnew<CR>:tabnew<CR>:1tabonly!<CR>'
+
+[[case]]
+name = 'close previous page'
+keys = ':tabnew<CR>:tabnew<CR>:tabclose -<CR>'
+
+[[case]]
+name = 'first page'
+keys = ':tabnew<CR>:tabnew<CR>:tabrewind<CR>'
+
+[[case]]
+name = 'last page'
+keys = ':tabnew<CR>:tabnew<CR>1gt:tablast<CR>'
+
+[[case]]
+name = 'relative next'
+keys = ':tabnew<CR>:tabnew<CR>1gt:tabnext +2<CR>'
+
+[[case]]
+name = 'previous with count'
+keys = ':tabnew<CR>:tabnew<CR>:tabNext 2<CR>'
+
+[[case]]
+name = 'move to start'
+keys = ':tabnew<CR>:tabnew<CR>:tabmove 0<CR>'
+
+[[case]]
+name = 'move before previous'
+keys = ':tabnew<CR>:tabnew<CR>:tabmove -<CR>'
+
+[[case]]
+name = 'move after alternate'
+keys = ':tabnew<CR>:tabnew<CR>1gt:tabmove #<CR>'
+
+[[case]]
+name = 'addressed tab split'
+keys = ':tabnew<CR>:tabnew<CR>:0tab split<CR>'
+
+[[case]]
+name = 'tabdo in range'
+keys = ':tabnew<CR>:tabnew<CR>:1,2tabdo split<CR>'
+
+[[case]]
+name = 'tabclose at boundary'
+keys = ':tabclose<CR>'
+
+[[case]]
+name = 'tab line always'
+keys = ':set showtabline=2<CR>'
+
+[[case]]
+name = 'tab line never'
+keys = ':set showtabline=0<CR>:tabnew<CR>'

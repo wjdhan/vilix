@@ -1,0 +1,137 @@
+# The mark `"` of a buffer (item 1 of ticket 99): where the cursor was when
+# the buffer was left last. A buffer that was never left has it at the
+# start of its first line, where no change of the lines moves it; anywhere
+# else it follows the lines and goes with its line. The buffers are the one
+# the case starts in (1) and the files `zza` (2) and `zzb` (3), which do
+# not exist. A Golden holds the marks of the buffer the case ends in.
+
+[defaults]
+buffer = """
+one two
+three
+four
+"""
+
+# ----- a buffer that was never left ------------------------------------------
+
+[[product]]
+name = '{made}{change}'
+keys = '{made}{change}'
+axes = [
+  [
+    { made = ':e zza<CR>ione<CR>two<CR>three<Esc>' },
+    { made = ':new<CR>ione<CR>two<CR>three<Esc>' },
+    { made = ':enew<CR>ione<CR>two<CR>three<Esc>' },
+    { made = ':tabnew<CR>ione<CR>two<CR>three<Esc>' },
+    { made = ':e zza<CR>' },
+    { made = ':new<CR>ix<Esc>' },
+  ],
+  [
+    { change = '' },
+    { change = 'ggOx<Esc>' },
+    { change = 'gg3Ox<Esc>' },
+    { change = 'ggox<Esc>' },
+    { change = 'ggdd' },
+    { change = 'gg2dd' },
+    { change = 'ggdG' },
+    { change = 'ggddu' },
+    { change = 'ggJ' },
+    { change = 'ggyyP' },
+    { change = ':1d<CR>' },
+    { change = ':0put<CR>' },
+    { change = ':2m0<CR>' },
+    { change = 'Gdd' },
+    { change = ':delmarks \"<CR>' },
+    { change = ':delmarks!<CR>' },
+    { change = ':delmarks \"<CR>ggOx<Esc>' },
+  ],
+]
+
+# ----- a buffer that was left and is shown again -----------------------------
+
+[[product]]
+name = '{left} {back}{change}'
+keys = ':e zza<CR>ia1 x<CR>a2 x<CR>a3 x<CR>a4 x<Esc>{left}:e zzb<CR>ib1<CR>b2<Esc>{back}{change}'
+axes = [
+  [
+    { left = 'gg' },
+    { left = 'gg$' },
+    { left = '2G' },
+    { left = '3G$' },
+    { left = '' },
+  ],
+  [
+    { back = ':b2<CR>' },
+    { back = '<C-^>' },
+  ],
+  [
+    { change = '' },
+    { change = 'ggOx<Esc>' },
+    { change = 'gg2Ox<Esc>' },
+    { change = 'Ox<Esc>' },
+    { change = 'ox<Esc>' },
+    { change = 'dd' },
+    { change = 'ddu' },
+    { change = 'ggdd' },
+    { change = 'ggddOx<Esc>' },
+    { change = 'ggdddd' },
+    { change = 'gg2dd' },
+    { change = 'ggdG' },
+    { change = 'ggdGu' },
+    { change = 'ggJ' },
+    { change = 'ggJu' },
+    { change = 'kJ' },
+    { change = 'yyP' },
+    { change = 'yyp' },
+    { change = ':1d<CR>' },
+    { change = ':2d<CR>' },
+    { change = ':2d<CR>u' },
+    { change = ':3m0<CR>' },
+    { change = ':2m$<CR>' },
+    { change = ':1,3d<CR>' },
+    { change = 'ix<CR><Esc>' },
+    { change = 'ggix<CR><Esc>' },
+    { change = ':%s/a/c/<CR>' },
+    { change = ':delmarks \"<CR>' },
+    { change = ':delmarks \"<CR>:e zzb<CR>:b2<CR>' },
+    { change = ':delmarks!<CR>' },
+    { change = 'dd:e zzb<CR>:b2<CR>' },
+    { change = 'ddgg:e zzb<CR>:b2<CR>' },
+    { change = 'G`"' },
+    { change = "G'\"" },
+  ],
+]
+
+# ----- windows that close ------------------------------------------------------
+
+[[product]]
+name = '{windows}'
+keys = ':e zza<CR>ia1 x<CR>a2 x<CR>a3 x<CR>a4 x<Esc>:e zzb<CR>ib1<CR>b2<Esc>{windows}'
+axes = [
+  [
+    # the other window shows `zza` and is closed: by `CTRL-W o`, `:only`,
+    # `CTRL-W c`, `:q`, `:close`, and as a tab page
+    { windows = ':sp<CR>:b2<CR>2G<C-w>w<C-w>o:b2<CR>' },
+    { windows = ':sp<CR>:b2<CR>2Gl<C-w>w:only<CR>:b2<CR>' },
+    { windows = ':sp<CR>:b2<CR>2G<C-w>c:b2<CR>' },
+    { windows = ':sp<CR>:b2<CR>2G:q<CR>:b2<CR>' },
+    { windows = ':sp<CR>:b2<CR>2G:close<CR>:b2<CR>' },
+    { windows = ':sp<CR>:b2<CR>gg:q<CR>:b2<CR>' },
+    { windows = ':sp<CR>:b2<CR>gg:q<CR>:b2<CR>Ox<Esc>' },
+    { windows = ':sp<CR>:b2<CR>2G:q<CR>:b2<CR>ggOx<Esc>' },
+    { windows = ':sp<CR>:b2<CR>2G:q<CR>:b2<CR>dd' },
+    { windows = ':tab sb 2<CR>2G:tabclose<CR>:b2<CR>' },
+    { windows = ':tab sb 2<CR>2Ggt:tabonly<CR>:b2<CR>' },
+    { windows = ':sb 2<CR>2G<C-w>w<C-w>o:b2<CR>' },
+    { windows = ':sb 2<CR>2G<C-w>w3<C-w>o<C-w>o:b2<CR>' },
+    # a window of two on the buffer closes: the mark stays
+    { windows = ':b2<CR>:sp<CR>2G:q<CR>' },
+    { windows = ':b2<CR>:sp<CR>2G<C-w>o' },
+    { windows = ':b2<CR>:sp<CR>2G<C-w>w<C-w>c' },
+    { windows = ':b2<CR>:tab split<CR>2G:tabclose<CR>' },
+    { windows = ':b2<CR>2G:sp<CR>gg<C-w>w:q<CR>' },
+    # the buffer is deleted and its file edited again (with a file that
+    # is there: the Hand-written tests)
+    { windows = ':b2<CR>2G:bd!<CR>:e zza<CR>' },
+  ],
+]

@@ -1,0 +1,52 @@
+# `linebreak` under a non-default value (review finding P5): a wrapped line
+# is broken between words, and the keys that move over the lines of the
+# window follow those breaks. Each line is 259 columns wide, the window 80.
+
+[defaults]
+buffer = """
+word01x00 word01x01 word01x02 word01x03 word01x04 word01x05 word01x06 word01x07 word01x08 word01x09 word01x10 word01x11 word01x12 word01x13 word01x14 word01x15 word01x16 word01x17 word01x18 word01x19 word01x20 word01x21 word01x22 word01x23 word01x24 word01x25
+word02x00 word02x01 word02x02 word02x03 word02x04 word02x05 word02x06 word02x07 word02x08 word02x09 word02x10 word02x11 word02x12 word02x13 word02x14 word02x15 word02x16 word02x17 word02x18 word02x19 word02x20 word02x21 word02x22 word02x23 word02x24 word02x25
+word03x00 word03x01 word03x02 word03x03 word03x04 word03x05 word03x06 word03x07 word03x08 word03x09 word03x10 word03x11 word03x12 word03x13 word03x14 word03x15 word03x16 word03x17 word03x18 word03x19 word03x20 word03x21 word03x22 word03x23 word03x24 word03x25
+"""
+options = { linebreak = true }
+
+[[product]]
+name = 'linebreak: {keys}'
+keys = '{keys}'
+axes = [
+  [
+    { keys = 'gj' },
+    { keys = '2gj' },
+    { keys = 'gjgj' },
+    { keys = 'g$' },
+    { keys = 'gjg$' },
+    { keys = 'gjg0' },
+    { keys = 'gjg^' },
+    { keys = 'gm' },
+    { keys = 'gjgm' },
+    { keys = 'gjgk' },
+    { keys = '3gjgk' },
+    { keys = 'dgj' },
+    { keys = 'gjdg$' },
+    { keys = 'gjyg0' },
+    { keys = 'vgjd' },
+    { keys = 'gjgjdg0' },
+  ],
+]
+
+[[product]]
+name = 'linebreak: {keys} from the middle'
+keys = '{keys}'
+cursor = [1, 100]
+axes = [
+  [
+    { keys = 'gj' },
+    { keys = 'gk' },
+    { keys = 'g$' },
+    { keys = 'g0' },
+    { keys = 'gm' },
+    { keys = 'dgk' },
+    { keys = '2gj' },
+    { keys = 'gjgjgj' },
+  ],
+]

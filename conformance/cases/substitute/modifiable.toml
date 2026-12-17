@@ -1,0 +1,30 @@
+# `:s` where `modifiable` is off (`:help 'modifiable'`).
+
+[defaults]
+buffer = """
+one two one
+three one
+"""
+cursor = [1, 4]
+options = { modifiable = false }
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/one/X/<CR>' },
+  { keys = ':%s/one/X/g<CR>' },
+  { keys = ':s/zzz/X/<CR>' },
+  { keys = ':s/zzz/X/e<CR>' },
+  { keys = ':s/one/X/n<CR>' },
+  { keys = ':%s/one/X/gn<CR>' },
+  { keys = ':2s/one/X/<CR>' },
+  { keys = ':s/one/X/<CR>n' },
+  { keys = ':s/one/X/n<CR>n' },
+  { keys = ':s/one/X/<CR>:set ma<CR>:&<CR>' },
+  { keys = ':s/one/X/n<CR>:set ma<CR>:&<CR>' },
+  { keys = ':set ma<CR>:s/one/X/<CR>:set noma<CR>j:&&<CR>' },
+  { keys = ':set ma<CR>:s/one/X/<CR>:set noma<CR>j&' },
+  { keys = ':set ma<CR>:s/one/X/<CR>:set noma<CR>g&' },
+  { keys = ':s/one/X/|2<CR>' },
+]]

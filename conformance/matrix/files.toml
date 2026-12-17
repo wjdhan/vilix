@@ -1,0 +1,202 @@
+# Conformance matrix, family `files`: the entries owned by ticket 26.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-^'
+tag = 'CTRL-^'
+description = 'edit Nth alternate file (equivalent to ":e #N")'
+ticket = 26
+status = "supported"
+cases = ['files/buffers.toml']
+hand_written = 'helix-term/tests/test/vim/buffers.rs::ctrl_caret_edits_the_alternate_file'
+
+[[entry]]
+mode = 'normal'
+keys = 'ZZ'
+tag = 'ZZ'
+description = 'write if buffer changed and close window'
+ticket = 26
+status = "supported"
+cases = ['files/zz-zq.toml']
+hand_written = 'helix-term/tests/test/vim/files.rs::wq_and_x_write_and_quit'
+
+[[entry]]
+mode = 'normal'
+keys = 'ZQ'
+tag = 'ZQ'
+description = 'close window without writing'
+ticket = 26
+status = "supported"
+cases = ['files/zz-zq.toml']
+hand_written = 'helix-term/tests/test/vim/files.rs::quit_closes_a_window_and_keeps_changes_from_being_lost'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-F'
+tag = 'CTRL-W_CTRL-F'
+description = 'same as "CTRL-W f"'
+ticket = 26
+status = "supported"
+cases = ['files/gf.toml']
+hand_written = 'helix-term/tests/test/vim/goto_file.rs::ctrl_w_f_edits_the_file_in_a_new_window_and_ctrl_w_gf_in_a_new_tab_page'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W f'
+tag = 'CTRL-W_f'
+description = 'split window and edit file name under the cursor'
+ticket = 26
+status = "supported"
+cases = ['files/gf.toml']
+hand_written = 'helix-term/tests/test/vim/goto_file.rs::ctrl_w_f_edits_the_file_in_a_new_window_and_ctrl_w_gf_in_a_new_tab_page'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W F'
+tag = 'CTRL-W_F'
+description = 'split window and edit file name under the cursor and jump to the line number following the file name.'
+ticket = 26
+status = "supported"
+cases = ['files/gf.toml']
+hand_written = 'helix-term/tests/test/vim/goto_file.rs::ctrl_w_f_edits_the_file_in_a_new_window_and_ctrl_w_gf_in_a_new_tab_page'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W g f'
+tag = 'CTRL-W_gf'
+description = 'edit file name under the cursor in a new tab page'
+ticket = 26
+status = "supported"
+cases = ['files/gf.toml']
+hand_written = 'helix-term/tests/test/vim/goto_file.rs::ctrl_w_f_edits_the_file_in_a_new_window_and_ctrl_w_gf_in_a_new_tab_page'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W g F'
+tag = 'CTRL-W_gF'
+description = 'edit file name under the cursor in a new tab page and jump to the line number following the file name.'
+ticket = 26
+status = "supported"
+cases = ['files/gf.toml']
+hand_written = 'helix-term/tests/test/vim/goto_file.rs::ctrl_w_f_edits_the_file_in_a_new_window_and_ctrl_w_gf_in_a_new_tab_page'
+
+[[entry]]
+mode = 'normal'
+keys = '[f'
+tag = '[f'
+description = 'same as "gf"'
+ticket = 26
+status = "supported"
+cases = ['files/gf.toml']
+hand_written = 'helix-term/tests/test/vim/goto_file.rs::gf_edits_the_file_whose_name_is_under_the_cursor'
+
+[[entry]]
+mode = 'normal'
+keys = ']f'
+tag = ']f'
+description = 'same as "gf"'
+ticket = 26
+status = "supported"
+cases = ['files/gf.toml']
+hand_written = 'helix-term/tests/test/vim/goto_file.rs::gf_edits_the_file_whose_name_is_under_the_cursor'
+
+[[entry]]
+mode = 'normal'
+keys = 'gf'
+tag = 'gf'
+description = 'start editing the file whose name is under the cursor'
+ticket = 26
+status = "supported"
+cases = ['files/gf.toml']
+hand_written = 'helix-term/tests/test/vim/goto_file.rs::gf_edits_the_file_whose_name_is_under_the_cursor'
+
+[[entry]]
+mode = 'normal'
+keys = 'gF'
+tag = 'gF'
+description = 'start editing the file whose name is under the cursor and jump to the line number following the filename.'
+ticket = 26
+status = "supported"
+cases = ['files/gf.toml']
+hand_written = 'helix-term/tests/test/vim/goto_file.rs::gf_upper_goes_to_the_line_whose_number_follows_the_name'
+
+[[entry]]
+mode = 'normal'
+keys = '[a'
+tag = '[a'
+description = 'mapped to :previous'
+ticket = 26
+status = "supported"
+cases = ['files/arglist.toml']
+hand_written = 'helix-term/tests/test/vim/buffers.rs::the_files_of_the_command_line_are_the_argument_list'
+
+[[entry]]
+mode = 'normal'
+keys = ']a'
+tag = ']a'
+description = 'mapped to :next'
+ticket = 26
+status = "supported"
+cases = ['files/arglist.toml']
+hand_written = 'helix-term/tests/test/vim/buffers.rs::the_files_of_the_command_line_are_the_argument_list'
+
+[[entry]]
+mode = 'normal'
+keys = '[A'
+tag = '[A'
+description = 'mapped to :rewind'
+ticket = 26
+status = "supported"
+cases = ['files/arglist.toml']
+hand_written = 'helix-term/tests/test/vim/buffers.rs::the_files_of_the_command_line_are_the_argument_list'
+
+[[entry]]
+mode = 'normal'
+keys = ']A'
+tag = ']A'
+description = 'mapped to :last'
+ticket = 26
+status = "supported"
+cases = ['files/arglist.toml']
+hand_written = 'helix-term/tests/test/vim/buffers.rs::the_files_of_the_command_line_are_the_argument_list'
+
+[[entry]]
+mode = 'normal'
+keys = '[b'
+tag = '[b'
+description = 'mapped to :bprevious'
+ticket = 26
+status = "supported"
+cases = ['files/buffers.toml']
+hand_written = 'helix-term/tests/test/vim/buffers.rs::the_buffer_list_is_on_the_keys_of_neovims_default_mappings'
+
+[[entry]]
+mode = 'normal'
+keys = ']b'
+tag = ']b'
+description = 'mapped to :bnext'
+ticket = 26
+status = "supported"
+cases = ['files/buffers.toml']
+hand_written = 'helix-term/tests/test/vim/buffers.rs::the_buffer_list_is_on_the_keys_of_neovims_default_mappings'
+
+[[entry]]
+mode = 'normal'
+keys = '[B'
+tag = '[B'
+description = 'mapped to :brewind'
+ticket = 26
+status = "supported"
+cases = ['files/buffers.toml']
+hand_written = 'helix-term/tests/test/vim/buffers.rs::the_buffer_list_is_on_the_keys_of_neovims_default_mappings'
+
+[[entry]]
+mode = 'normal'
+keys = ']B'
+tag = ']B'
+description = 'mapped to :blast'
+ticket = 26
+status = "supported"
+cases = ['files/buffers.toml']
+hand_written = 'helix-term/tests/test/vim/buffers.rs::the_buffer_list_is_on_the_keys_of_neovims_default_mappings'

@@ -1,0 +1,41 @@
+# `:{range}r !{cmd}` with a range of more than one line: where an undo and a
+# redo leave the cursor.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+"""
+cursor = [2, 3]
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':2,4r !echo x<CR>u' },
+  { keys = ':1,4r !echo x<CR>u' },
+  { keys = ':4,4r !echo x<CR>u' },
+  { keys = ':3,4r !echo x<CR>u' },
+  { keys = ':4r !echo x<CR>u' },
+  { keys = '4G:2,4r !echo x<CR>u' },
+  { keys = '4G:1,2r !echo x<CR>u' },
+  { keys = '4G:1,3r !echo x<CR>u' },
+  { keys = ':2,5r !echo x<CR>u' },
+  { keys = ':2,6r !echo x<CR>u' },
+  { keys = ':1,2r !echo x<CR>u' },
+  { keys = ':2,3r !echo x<CR>u' },
+  { keys = ':2,3r !true<CR>u' },
+  { keys = ':.,+1r !echo x<CR>u' },
+  { keys = ':%r !echo x<CR>u' },
+  { keys = ':2,4r !echo x<CR>u<C-r>' },
+  { keys = ':2,4r !echo x<CR>' },
+  { keys = ':2,4r !echo x<CR>uu' },
+  { keys = ':2,4r !echo x<CR>u<C-r>u' },
+  { keys = ':2,6r !echo x<CR>u<C-r>' },
+  { keys = ':2,4r !true<CR>u<C-r>' },
+  { keys = ':1,2r !echo x; echo y<CR>u' },
+]]

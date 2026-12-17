@@ -1,0 +1,69 @@
+# `zE` (`:help zE`): deletes every fold of the window.
+
+[defaults]
+buffer = """
+one
+  two words here
+three
+
+  five
+six
+seven seven
+eight
+nine
+ten
+"""
+
+[[product]]
+name = 'plain: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'zE' },
+  { keys = '3zE' },
+  { keys = 'zfjzE' },
+  { keys = 'zfj3zE' },
+  { keys = 'zfj7GzfjzE' },
+  { keys = 'zfj7GzfjGzE' },
+  { keys = 'zfj7Gzfj4GzE' },
+  { keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>zE' },
+  { keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>4GzE' },
+  { keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>4GzE:2,8fold<CR>zd' },
+  { keys = ':%fold<CR>zE' },
+  { keys = 'zfjzEzfj' },
+  { keys = 'zfjzEzE' },
+  { keys = '"azfj"azE' },
+  { keys = 'xzfjzE4G.' },
+  { keys = 'zfjzEu' },
+  { keys = 'zfj7GVzE' },
+  { keys = 'zfj7GvjzE' },
+  { keys = 'zfj7G<C-v>jzE' },
+  { keys = 'zfj7GVjzE<Esc>' },
+  { keys = 'zEx' },
+]]
+
+[[product]]
+name = 'folds of one line: {keys}'
+keys = '{keys}:set fml=0<CR>'
+axes = [[
+  { keys = 'zfzfzE' },
+  { keys = 'zfzf3Gzfzf' },
+  { keys = 'zfzf3GzfzfGzE' },
+]]
+
+[[product]]
+name = 'in an empty buffer: {keys}'
+keys = '{keys}:set fml=0<CR>'
+buffer = ""
+axes = [[{ keys = 'zE' }, { keys = 'zfzfzE' }, { keys = '2zE' }]]
+
+[[product]]
+name = 'folds drawn open: {keys}'
+keys = ':2,8fold<CR>:3,6fold<CR>:4,5fold<CR>{keys}:set fml=0<CR>'
+options = { foldminlines = 20 }
+axes = [[{ keys = '' }, { keys = 'zE' }, { keys = '9GzE' }, { keys = '4GzE:3,4fold<CR>' }]]
+
+[[product]]
+name = 'nofoldenable: {keys}'
+keys = ':2,8fold<CR>:3,6fold<CR>{keys}:set fen<CR>'
+options = { foldenable = false }
+axes = [[{ keys = '' }, { keys = 'zE' }, { keys = '4GzE:9,10fold<CR>' }]]

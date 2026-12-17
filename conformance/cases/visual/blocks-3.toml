@@ -1,0 +1,1205 @@
+# Block objects in Visual mode. On a region of one character they select as
+# after an Operator; a longer region is the cursor at its start, an inner
+# block that is all inside the region gives way to the one around it, and a
+# block with nothing or only lines of blanks in it leaves the region or
+# turns it around.
+
+[[case]]
+name = "vi(<Esc> at 2,2 in (\\n  )"
+buffer = "(\n  )"
+cursor = [2, 2]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 2,2 in (\\n  )"
+buffer = "(\n  )"
+cursor = [2, 2]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 2,2 in (\\n  )"
+buffer = "(\n  )"
+cursor = [2, 2]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 2,2 in (\\n  )"
+buffer = "(\n  )"
+cursor = [2, 2]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 2,2 in (\\n  )"
+buffer = "(\n  )"
+cursor = [2, 2]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 2,2 in (\\n  )"
+buffer = "(\n  )"
+cursor = [2, 2]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 2,2 in (\\n  )"
+buffer = "(\n  )"
+cursor = [2, 2]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 2,2 in (\\n  )"
+buffer = "(\n  )"
+cursor = [2, 2]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 1,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 0]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 1,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 0]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 1,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 0]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 1,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 0]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 1,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 0]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 1,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 0]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 1,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 0]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 1,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 0]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 1,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 1]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 1,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 1]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 1,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 1]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 1,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 1]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 1,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 1]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 1,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 1]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 1,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 1]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 1,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [1, 1]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 2,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 0]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 2,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 0]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 2,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 0]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 2,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 0]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 2,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 0]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 2,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 0]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 2,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 0]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 2,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 0]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 2,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 1]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 2,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 1]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 2,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 1]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 2,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 1]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 2,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 1]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 2,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 1]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 2,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 1]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 2,1 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [2, 1]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 3,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [3, 0]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 3,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [3, 0]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 3,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [3, 0]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 3,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [3, 0]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 3,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [3, 0]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 3,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [3, 0]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 3,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [3, 0]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 3,0 in (a\\n  \\n)"
+buffer = "(a\n  \n)"
+cursor = [3, 0]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 1,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 0]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 1,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 0]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 1,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 0]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 1,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 0]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 1,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 0]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 1,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 0]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 1,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 0]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 1,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 0]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 1,1 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 1]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 1,1 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 1]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 1,1 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 1]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 1,1 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 1]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 1,1 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 1]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 1,1 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 1]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 1,1 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 1]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 1,1 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [1, 1]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 2,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [2, 0]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 2,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [2, 0]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 2,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [2, 0]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 2,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [2, 0]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 2,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [2, 0]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 2,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [2, 0]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 2,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [2, 0]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 2,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [2, 0]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 3,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [3, 0]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 3,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [3, 0]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 3,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [3, 0]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 3,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [3, 0]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 3,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [3, 0]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 3,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [3, 0]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 3,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [3, 0]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 3,0 in (a\\n\\n)"
+buffer = "(a\n\n)"
+cursor = [3, 0]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 1,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 0]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 1,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 0]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 1,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 0]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 1,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 0]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 1,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 0]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 1,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 0]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 1,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 0]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 1,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 0]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 1,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 1]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 1,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 1]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 1,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 1]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 1,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 1]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 1,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 1]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 1,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 1]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 1,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 1]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 1,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 1]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 1,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 2]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 1,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 2]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 1,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 2]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 1,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 2]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 1,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 2]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 1,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 2]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 1,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 2]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 1,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [1, 2]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 2,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 0]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 2,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 0]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 2,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 0]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 2,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 0]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 2,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 0]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 2,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 0]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 2,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 0]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 2,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 0]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 2,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 1]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 2,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 1]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 2,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 1]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 2,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 1]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 2,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 1]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 2,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 1]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 2,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 1]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 2,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 1]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 2,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 2]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 2,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 2]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 2,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 2]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 2,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 2]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 2,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 2]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 2,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 2]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 2,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 2]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 2,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [2, 2]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 3,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 0]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 3,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 0]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 3,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 0]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 3,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 0]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 3,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 0]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 3,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 0]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 3,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 0]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 3,0 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 0]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 3,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 1]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 3,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 1]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 3,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 1]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 3,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 1]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 3,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 1]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 3,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 1]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 3,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 1]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 3,1 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 1]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 3,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 2]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 3,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 2]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 3,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 2]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 3,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 2]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 3,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 2]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 3,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 2]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 3,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 2]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 3,2 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 2]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 3,3 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 3]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 3,3 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 3]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 3,3 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 3]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 3,3 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 3]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 3,3 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 3]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 3,3 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 3]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 3,3 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 3]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 3,3 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 3]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 3,4 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 4]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 3,4 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 4]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 3,4 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 4]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 3,4 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 4]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 3,4 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 4]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 3,4 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 4]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 3,4 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 4]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 3,4 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 4]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vi(<Esc> at 3,5 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 5]
+keys = "vi(<Esc>"
+
+[[case]]
+name = "va(<Esc> at 3,5 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 5]
+keys = "va(<Esc>"
+
+[[case]]
+name = "vi(y at 3,5 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 5]
+keys = "vi(y"
+
+[[case]]
+name = "v2i(<Esc> at 3,5 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 5]
+keys = "v2i(<Esc>"
+
+[[case]]
+name = "Vi(<Esc> at 3,5 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 5]
+keys = "Vi(<Esc>"
+
+[[case]]
+name = "vi(i(<Esc> at 3,5 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 5]
+keys = "vi(i(<Esc>"
+
+[[case]]
+name = "vi(a(<Esc> at 3,5 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 5]
+keys = "vi(a(<Esc>"
+
+[[case]]
+name = "<C-v>i(y at 3,5 in ((a\\n  x\\n)) (b)"
+buffer = "((a\n  x\n)) (b)"
+cursor = [3, 5]
+keys = "<C-v>i(y"
+
+[[case]]
+name = "vabi(<Esc> at 1,0 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 0]
+keys = "vabi(<Esc>"
+
+[[case]]
+name = "va(a(a(<Esc> at 1,0 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 0]
+keys = "va(a(a(<Esc>"
+
+[[case]]
+name = "vi(i(i(<Esc> at 1,0 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 0]
+keys = "vi(i(i(<Esc>"
+
+[[case]]
+name = "vi(oi(<Esc> at 1,0 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 0]
+keys = "vi(oi(<Esc>"
+
+[[case]]
+name = "vi(2a(<Esc> at 1,0 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 0]
+keys = "vi(2a(<Esc>"
+
+[[case]]
+name = "vabi(<Esc> at 1,1 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 1]
+keys = "vabi(<Esc>"
+
+[[case]]
+name = "va(a(a(<Esc> at 1,1 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 1]
+keys = "va(a(a(<Esc>"
+
+[[case]]
+name = "vi(i(i(<Esc> at 1,1 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 1]
+keys = "vi(i(i(<Esc>"
+
+[[case]]
+name = "vi(oi(<Esc> at 1,1 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 1]
+keys = "vi(oi(<Esc>"
+
+[[case]]
+name = "vi(2a(<Esc> at 1,1 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 1]
+keys = "vi(2a(<Esc>"
+
+[[case]]
+name = "vabi(<Esc> at 1,2 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 2]
+keys = "vabi(<Esc>"
+
+[[case]]
+name = "va(a(a(<Esc> at 1,2 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 2]
+keys = "va(a(a(<Esc>"
+
+[[case]]
+name = "vi(i(i(<Esc> at 1,2 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 2]
+keys = "vi(i(i(<Esc>"
+
+[[case]]
+name = "vi(oi(<Esc> at 1,2 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 2]
+keys = "vi(oi(<Esc>"
+
+[[case]]
+name = "vi(2a(<Esc> at 1,2 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 2]
+keys = "vi(2a(<Esc>"
+
+[[case]]
+name = "vabi(<Esc> at 1,3 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 3]
+keys = "vabi(<Esc>"
+
+[[case]]
+name = "va(a(a(<Esc> at 1,3 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 3]
+keys = "va(a(a(<Esc>"
+
+[[case]]
+name = "vi(i(i(<Esc> at 1,3 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 3]
+keys = "vi(i(i(<Esc>"
+
+[[case]]
+name = "vi(oi(<Esc> at 1,3 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 3]
+keys = "vi(oi(<Esc>"
+
+[[case]]
+name = "vi(2a(<Esc> at 1,3 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 3]
+keys = "vi(2a(<Esc>"
+
+[[case]]
+name = "vabi(<Esc> at 1,4 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 4]
+keys = "vabi(<Esc>"
+
+[[case]]
+name = "va(a(a(<Esc> at 1,4 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 4]
+keys = "va(a(a(<Esc>"
+
+[[case]]
+name = "vi(i(i(<Esc> at 1,4 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 4]
+keys = "vi(i(i(<Esc>"
+
+[[case]]
+name = "vi(oi(<Esc> at 1,4 in aa(b)(a(ba) )"
+buffer = "aa(b)(a(ba) )"
+cursor = [1, 4]
+keys = "vi(oi(<Esc>"

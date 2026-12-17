@@ -1,0 +1,339 @@
+# Each line is one sequence, starting at (1,1) in seed.txt. [section] = matrix family.
+[engine]
+2w3x2u
+Gdd2u<C-r>
+2dd2.u
+G2k2dd2u
+w2iQ<Esc>ju.
+2sZ<Esc>3.
+GCz<Esc>u<C-r>
+gg3ddGPu
+[marks]
+jmaOinsert<Esc>u`a
+jmaOinsert<Esc>u<C-r>`a
+4Gma3Gddu`a
+4Gma4Gddu`a
+4Gma5Gddu`a
+4Gma2G2ddu`a
+4Gma2G2ddu<C-r>`a
+3Gwma0dw u`a
+jmaOdup<Esc>u'a
+Gma2GJGu`a
+2Gma3Gmb2Gdd`b
+j2wma0yypu`a
+2Gma2Gdd2Gmaumu`a
+2GmaggdGuu`a
+3Gma0Cdup<Esc>u`a
+4Gma:3,5sort u<CR>u`a
+4Gma:2,4move $<CR>u`a
+[visual]
+wviwawd
+wwviwoawd
+wvawiwcX<Esc>
+wviw2awU
+2wv2hio<Esc>
+vj$hod
+jVjok>
+jV2jJ
+wv2wod
+2GvGgU
+vjd
+vjjkoyP
+[textobjects]
+wviwawawd
+2wviwo2awd
+2wviW2aWd
+wvisasd
+jvipapd
+2GvipiP<Esc>
+2Gf(vi)a)d
+2Gf(va)oi)d
+2Gf"vi"a"d
+2Gf(2ci(X<Esc>
+GdiwP
+G$2daw
+2Gf(wviwoa(d
+2Gf(wvi(o2i)d
+2Gf"vi"oa"c!<Esc>
+2G$viwo2awd
+GGvipoapd
+6Gvipoipd
+2GvisoasU
+wviw2iwg?
+[visual-block]
+<C-v>2j3ld
+l<C-v>3j2lI!<Esc>
+w<C-v>2j$A?<Esc>
+<C-v>jjlory
+2G<C-v>jj2l~
+3G<C-v>2j3lsX<Esc>
+G<C-v>2k2hD
+<C-v>2j2lyGp
+[registers]
+"ayy:2delete<CR>"ap
+"ayw:2yank A<CR>"ap
+:2,3delete a<CR>"aP
+:1,2yank<CR>G"0p
+2dd:2delete<CR>"2P
+x:2delete<CR>"-p
+"byy:3put b<CR>"bp
+:2,4delete _<CR>p
+:2yank a<CR>:4yank A<CR>G"ap
+:2,3yank<CR>:4move 0<CR>p
+:3copy 0<CR>"0P
+:2join<CR>"1p
+:2,3yank a<CR>:4delete A<CR>"ap
+:2delete a<CR>:3delete<CR>"1P
+:2,3yank<CR>:4join<CR>"0P
+:2delete<CR>:undo<CR>"1P
+:2,3delete a<CR>u"aP
+:2,3yank b<CR>:4put b<CR>"0P
+:2yank<CR>:3copy 1<CR>"0p
+:2delete _<CR>:3put<CR>
+[operators]
+w2gUiw
+2Ggui(
+2Gf(g?i(
+2G>ip
+3G3<<
+2Ggqap
+G=ap
+j2g~w
+2G2d$
+2G2c0Q<Esc>
+2Gd2t)
+3Gdgg
+[motions]
+2G2f);,
+2Gf(%
+3G0g_
+4G2ge
+G2(
+2G2}
+G3b2E
+2G$99|
+2G2T(
+2G2w2ge
+2Gf(;,
+3G2+
+[repeat]
+wdawj2.
+Jj2.
+2Gf(ci(Q<Esc>j.
+yypj2.
+2G2>>j.
+wvawUj.
+<C-v>2jlyjp.
+A!<Esc>2j2.
+[insert]
+2Giabc<C-w>X<Esc>
+wia<C-u>bc<Esc>
+2GoX<CR>Y<Esc>
+3G2o.<Esc>
+2G2A!<Esc>
+Gi<C-r>0x<Esc>
+2Gf(i<C-t>Z<Esc>
+2G0i<C-d>Z<Esc>
+[replace]
+wRhello<Esc>j.
+2G$RXX<BS>Y<Esc>
+G2r!
+2G2grX
+2Gf(Rabc<BS><BS>!<Esc>
+4GgRabc<Esc>
+2G3Rxy<Esc>
+3G$r<CR>
+[macros]
+qawxi!<Esc>q2@a
+qaA!<Esc>jq3@a
+qaq@a
+qawq2@a@@
+qbddPjq2@b
+qa2>>jq2@a
+qavwUjq@a
+qaxuq2@a
+qa2Gf(ci(z<Esc>qj@a
+qawviwUjq2@a
+qa:2delete<CR>q@a
+qa2>>qj@a.
+[windows]
+j<C-w>s2j<C-w>w
+2G<C-w>vG<C-w>p
+<C-w>sG<C-w>c
+<C-w>v2w<C-w>h
+j<C-w>s<C-w>J<C-w>k
+<C-w>v2j<C-w>o
+<C-w>s<C-w>x<C-w>w
+<C-w>sj<C-w>p<C-w>w
+[tabs]
+j:tab split<CR>Ggt
+:tab split<CR>2w1gt
+:tab split<CR>GgT
+:tab split<CR>G:tabclose<CR>
+<C-w>sj<C-w>TgT
+:tab split<CR>2j2gt
+:tab split<CR>j<C-w>gt
+:tab split<CR>j<C-w>gT
+[fold]
+2Gzf2jgg2j
+2Gzf2jggjzo
+2Gzf2jggjzAdw
+2Gzf2jggzj
+2Gzf2jGzk
+2Gzf2jggV2jd
+2Gzf2jgg2dd
+2Gzf2jgg/two<CR>n
+[search]
+/two<CR>2nN
+?alpha<CR>N
+G?two<CR>2N
+w*2n
+2G#N
+/dup<CR>dgn
+/dup<CR>cgnX<Esc>.
+/alpha/e<CR>n
+[substitute]
+:%s/two/x/g<CR>u
+:2,4s/dup/D/g<CR>G&
+:s/one/!/g<CR>j&
+:%s/^/q/<CR>u<C-r>
+:1,2s/o/O/g<CR>g&
+:/dup/s/u/ZZ/<CR>n
+:%s/dup//g<CR>u
+:%s/two/X/<CR>G
+[cmdline]
+:2deleex<BS><BS>te<CR>
+:2delete a<C-w>b<CR>"bp
+:2del<Home><Right>3<End><CR>
+:3copy 0<CR>:<Up><CR>
+/dup<CR>/<Up><CR>
+:2delete<C-u>3<CR>
+:3join<C-b><Right><Del>2<CR>
+yw/<C-r>0<CR>
+[ex]
+:2,4move 0<CR>u
+:2,4copy $<CR>G
+:2,4join<CR>u
+:2,5sort u<CR>u
+:2delete|put<CR>
+:2,3><CR>u
+:2mark a<CR>:4copy 'a<CR>
+:2,4yank a<CR>:'<lt>put a<CR>
+[mapping]
+:nmap Q dw<CR>2Q
+:nmap Q gUiw<CR>wQ
+:noremap Q x<CR>Qj.
+:imap QQ zz<CR>iQQ!<Esc>
+:vmap Q d<CR>vwQ
+:omap Q iw<CR>wdQ
+:nmap Q dd<CR>"aQ"ap
+:iab xx alpha<CR>ixx !<Esc>
+[files]
+:e second.txt<CR>G<C-^>
+:e second.txt<CR>:bprev<CR>
+:e second.txt<CR>[b
+:e second.txt<CR>]B
+:args seed.txt second.txt<CR>]a
+:args seed.txt second.txt<CR>]a[A
+G$gf
+G$<C-w>f<C-w>w
+[quickfix]
+:vimgrep /dup/ %<CR>]q
+:vimgrep /dup/ %<CR>]Q
+:vimgrep /dup/ %<CR>:clast<CR>[q
+:vimgrep /two/g %<CR>2]q
+:lvimgrep /dup/ %<CR>]l
+:lvimgrep /dup/ %<CR>]L
+:lvimgrep /two/g %<CR>:llast<CR>[l
+:vimgrep /two/j %<CR>:cfirst<CR>
+[lsp]
+2Ggd
+GgD
+2G<C-]>
+2G<C-t>
+2G]d
+G[d
+2G<C-w>d<Esc>
+2GgD
+[lsp-lists]
+2Ggrr
+2Ggri
+2GgO
+[completion]
+Gowor<C-n><C-y><Esc>
+Goi<C-p><C-e><Esc>
+Goal<C-x><C-n><C-y><Esc>
+Goo<C-x><C-l><C-y><Esc>
+Godu<C-n><C-n><C-y><Esc>
+Goal<C-n><C-p><C-y><Esc>
+Gow<C-x><C-p><C-e><Esc>
+Go<C-x><C-l><C-e><Esc>
+[language]
+2GJ
+2GgJ
+j2J
+GkgJ
+2G==
+2G=2j
+2Go!<Esc>
+2GO!<Esc>
+[scroll]
+GztH
+GzbM
+2GzzL
+2<C-d>H
+G2<C-u>L
+2G2<C-e>M
+G2<C-y>H
+Gzz2H
+[help]
+v<F1>d
+v<F1>jU
+d<F1>x
+2G<F1>:close<CR>
+G<F1>:q<CR>
+:help index<CR>:close<CR>
+[leader]
+# Inherited menu has no Oracle binding. Cancel before making a comparable edit.
+\<Esc>x
+[surround]
+# Inherited operator has no Oracle binding. Cancel pending input before comparison.
+ys<Esc>x
+[misc]
+2<Del>x
+22<Del>j
+2g<Esc>x
+2Gga2l
+2Gg8w
+2G<C-l>x
+2Gg<C-g>j
+G0<C-g>h
+[insert]
+2Gf(ia<C-o>wb<Esc>
+Go<C-r>%<Esc>
+2G0iabc<BS><C-w>x<Esc>
+2G$a<C-o>0!<Esc>
+[replace]
+2GR123<BS><C-w>z<Esc>
+G$2Rxy<BS>Q<Esc>
+2Gf(3r!
+4GgRabc<BS>!<Esc>
+[search]
+/dup<CR>2dgn
+/alpha<CR>gnU
+/dup<CR>Vnd
+G?last<CR>gNd
+[ex]
+:2,3copy 0<CR>:3,4delete<CR>u
+:2,3move 5<CR>u<C-r>
+:3,5sort! u<CR>u
+:3,5join!<CR>u
+[options]
+:set virtualedit=onemore<CR>$lx
+:set ignorecase<CR>/ALPHA<CR>n
+:set shiftwidth=3<CR>2>>j.
+:set expandtab shiftwidth=3<CR>3G>>
+:set nowrapscan<CR>G/dup<CR>
+:set joinspaces<CR>2GJ
+:set selection=exclusive<CR>vwodu
+:set nrformats=hex<CR>G0<C-a>

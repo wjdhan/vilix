@@ -1,0 +1,272 @@
+# Conformance matrix, family `scroll`: the entries owned by ticket 08.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-B'
+tag = 'CTRL-B'
+description = 'scroll N screens Backwards'
+ticket = 8
+status = "supported"
+cases = ['scroll/page.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-D'
+tag = 'CTRL-D'
+description = 'scroll Down N lines (default: half a screen)'
+ticket = 8
+status = "supported"
+cases = ['scroll/halfpage.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-E'
+tag = 'CTRL-E'
+description = 'scroll N lines upwards (N lines Extra)'
+ticket = 8
+status = "supported"
+cases = ['scroll/lines.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-F'
+tag = 'CTRL-F'
+description = 'scroll N screens Forward'
+ticket = 8
+status = "supported"
+cases = ['scroll/page.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<S-NL>'
+tag = '<S-NL>'
+description = 'same as CTRL-F'
+ticket = 8
+status = "supported"
+cases = ['scroll/page.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<S-CR>'
+tag = '<S-CR>'
+description = 'same as CTRL-F'
+ticket = 8
+status = "supported"
+cases = ['scroll/page.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-U'
+tag = 'CTRL-U'
+description = 'scroll N lines Upwards (default: half a screen)'
+ticket = 8
+status = "supported"
+cases = ['scroll/halfpage.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-Y'
+tag = 'CTRL-Y'
+description = 'scroll N lines downwards'
+ticket = 8
+status = "supported"
+cases = ['scroll/lines.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<S-+>'
+tag = '<S-Plus>'
+description = 'same as CTRL-F'
+ticket = 8
+status = "supported"
+cases = ['scroll/page.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<S-->'
+tag = '<S-Minus>'
+description = 'same as CTRL-B'
+ticket = 8
+status = "supported"
+cases = ['scroll/page.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<PageDown>'
+tag = '<PageDown>'
+description = 'same as CTRL-F'
+ticket = 8
+status = "supported"
+cases = ['scroll/page.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<PageUp>'
+tag = '<PageUp>'
+description = 'same as CTRL-B'
+ticket = 8
+status = "supported"
+cases = ['scroll/page.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<S-Down>'
+tag = '<S-Down>'
+description = 'same as CTRL-F'
+ticket = 8
+status = "supported"
+cases = ['scroll/page.toml']
+
+[[entry]]
+mode = 'normal'
+keys = '<S-Up>'
+tag = '<S-Up>'
+description = 'same as CTRL-B'
+ticket = 8
+status = "supported"
+cases = ['scroll/page.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'z<CR>'
+tag = 'z<CR>'
+description = 'redraw, cursor line to top of window, cursor on first non-blank'
+ticket = 8
+status = "supported"
+cases = ['scroll/place.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'z+'
+tag = 'z+'
+description = 'cursor on line N (default line below window), otherwise like "z<CR>"'
+ticket = 8
+status = "supported"
+cases = ['scroll/place.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'z-'
+tag = 'z-'
+description = 'redraw, cursor line at bottom of window, cursor on first non-blank'
+ticket = 8
+status = "supported"
+cases = ['scroll/place.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'z.'
+tag = 'z.'
+description = 'redraw, cursor line to center of window, cursor on first non-blank'
+ticket = 8
+status = "supported"
+cases = ['scroll/place.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zH'
+tag = 'zH'
+description = "when 'wrap' off scroll half a screenwidth to the right"
+ticket = 8
+status = "supported"
+cases = ['scroll/sideways.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zL'
+tag = 'zL'
+description = "when 'wrap' off scroll half a screenwidth to the left"
+ticket = 8
+status = "supported"
+cases = ['scroll/sideways.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'z^'
+tag = 'z^'
+description = 'cursor on line N (default line above window), otherwise like "z-"'
+ticket = 8
+status = "supported"
+cases = ['scroll/place.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zb'
+tag = 'zb'
+description = 'redraw, cursor line at bottom of window'
+ticket = 8
+status = "supported"
+cases = ['scroll/place.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'ze'
+tag = 'ze'
+description = "when 'wrap' off scroll horizontally to position the cursor at the end (right side) of the screen"
+ticket = 8
+status = "supported"
+cases = ['scroll/sideways.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zh'
+tag = 'zh'
+description = "when 'wrap' off scroll screen N characters to the right"
+ticket = 8
+status = "supported"
+cases = ['scroll/sideways.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zl'
+tag = 'zl'
+description = "when 'wrap' off scroll screen N characters to the left"
+ticket = 8
+status = "supported"
+cases = ['scroll/sideways.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zs'
+tag = 'zs'
+description = "when 'wrap' off scroll horizontally to position the cursor at the start (left side) of the screen"
+ticket = 8
+status = "supported"
+cases = ['scroll/sideways.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zt'
+tag = 'zt'
+description = 'redraw, cursor line at top of window'
+ticket = 8
+status = "supported"
+cases = ['scroll/place.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'zz'
+tag = 'zz'
+description = 'redraw, cursor line at center of window'
+ticket = 8
+status = "supported"
+cases = ['scroll/place.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'z<Left>'
+tag = 'z<Left>'
+description = 'same as "zh"'
+ticket = 8
+status = "supported"
+cases = ['scroll/sideways.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'z<Right>'
+tag = 'z<Right>'
+description = 'same as "zl"'
+ticket = 8
+status = "supported"
+cases = ['scroll/sideways.toml']

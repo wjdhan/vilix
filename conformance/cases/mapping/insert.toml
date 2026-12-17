@@ -1,0 +1,76 @@
+# `:imap` and `:inoremap`: mappings of the keys typed in Insert mode.
+
+[defaults]
+buffer = """
+one two three
+four
+"""
+
+[[case]]
+name = 'imap to Esc'
+keys = ':imap jk <lt>Esc><CR>iabjk'
+
+[[case]]
+name = 'imap to text'
+keys = ':imap ;d done<CR>i;d <Esc>'
+
+[[case]]
+name = 'imap with a count on the insert'
+keys = ':imap ;d done<CR>3i;d<Esc>'
+
+[[case]]
+name = 'imap at the end of a line'
+cursor = [2, 3]
+keys = ':imap ;d done<CR>a;d<Esc>'
+
+[[case]]
+name = 'keys that begin an imap and do not go on are typed'
+keys = ':imap jk <lt>Esc><CR>ijak<Esc>'
+
+[[case]]
+name = 'the first key of an imap typed twice'
+keys = ':imap jk <lt>Esc><CR>ijjkx'
+
+[[case]]
+name = 'the keys of an imap are mapped again'
+keys = ':imap a b<CR>:imap b c<CR>ia<Esc>'
+
+[[case]]
+name = 'the keys of an inoremap are not mapped again'
+keys = ':inoremap a b<CR>:imap b c<CR>iab<Esc>'
+
+[[case]]
+name = 'imap is not for Normal mode'
+keys = ':imap x y<CR>xix<Esc>'
+
+[[case]]
+name = 'imap to Nop'
+keys = ':imap x <lt>Nop><CR>iaxb<Esc>'
+
+[[case]]
+name = 'iunmap'
+keys = ':imap x y<CR>:iunmap x<CR>ix<Esc>'
+
+[[case]]
+name = 'imapclear'
+keys = ':imap x y<CR>:imapclear<CR>ix<Esc>'
+
+[[case]]
+name = 'the short names of the Insert-mode map commands'
+keys = ':im x y<CR>:ino y z<CR>ixy<Esc>:iu x<CR>ix<Esc>'
+
+[[case]]
+name = 'map! is for Insert mode'
+keys = ':map! x y<CR>ix<Esc>x'
+
+[[case]]
+name = 'the dot command repeats what was inserted and maps nothing again'
+keys = ':inoremap a b<CR>:inoremap b c<CR>ia<Esc>:iunmap a<CR>w.'
+
+[[case]]
+name = 'the dot command repeats the keys of a mapping and maps nothing again'
+keys = ':nnoremap x dw<CR>:nnoremap d w<CR>x.'
+
+[[case]]
+name = 'the dot command with a count after a mapping'
+keys = ':nnoremap x dw<CR>:nnoremap d w<CR>x2.'

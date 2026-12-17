@@ -1,0 +1,334 @@
+# Replace mode: what `<BS>`, `CTRL-W` and `CTRL-U` put back, `<Tab>` and
+# `<CR>` with the options that change them, and `<Insert>`.
+
+[defaults]
+buffer = """
+one two three
+four
+	tab	bed
+"""
+
+[[case]]
+name = 'softtabstop: two Tabs become a tab'
+cursor = [1, 1]
+keys = 'R<Tab><Tab>'
+options = { softtabstop = 4 }
+
+[[case]]
+name = 'softtabstop: BS over the tab puts both characters back'
+cursor = [1, 1]
+keys = 'R<Tab><Tab><BS>'
+options = { softtabstop = 4 }
+
+[[case]]
+name = 'softtabstop: BS twice'
+cursor = [1, 1]
+keys = 'R<Tab><Tab><BS><BS>'
+options = { softtabstop = 4 }
+
+[[case]]
+name = 'softtabstop: BS three times'
+cursor = [1, 1]
+keys = 'R<Tab><Tab><BS><BS><BS>'
+options = { softtabstop = 4 }
+
+[[case]]
+name = 'softtabstop: BS over the blanks of a Tab'
+cursor = [1, 1]
+keys = 'R<Tab><BS>'
+options = { softtabstop = 4 }
+
+[[case]]
+name = 'softtabstop: BS over the blanks of a Tab and on'
+cursor = [1, 1]
+keys = 'R<Tab><BS><BS>'
+options = { softtabstop = 4 }
+
+[[case]]
+name = 'softtabstop: BS takes a typed blank alone'
+cursor = [1, 1]
+keys = 'Rab  <BS>'
+options = { softtabstop = 4 }
+
+[[case]]
+name = 'softtabstop: BS over blanks that were not typed only moves'
+buffer = "ab      cd\n"
+cursor = [1, 0]
+keys = 'A<Esc>0Rxy<Right><Right><Right><Right><Right><Right><BS>'
+options = { softtabstop = 4 }
+
+[[case]]
+name = 'autoindent: BS takes one blank of the indent'
+buffer = "    one two three\n"
+cursor = [1, 8]
+keys = 'R<CR>x<BS><BS>'
+options = { autoindent = true, smarttab = false }
+
+[[case]]
+name = 'autoindent: BS takes the indent'
+buffer = "    one two three\n"
+cursor = [1, 8]
+keys = 'R<CR>x<BS><BS><BS><BS><BS>'
+options = { autoindent = true, smarttab = false }
+
+[[case]]
+name = 'autoindent: BS takes the indent and the line break'
+buffer = "    one two three\n"
+cursor = [1, 8]
+keys = 'R<CR>x<BS><BS><BS><BS><BS><BS>'
+options = { autoindent = true, smarttab = false }
+
+[[case]]
+name = 'autoindent: BS with smarttab takes the indent at once'
+buffer = "    one two three\n"
+cursor = [1, 8]
+keys = 'R<CR>x<BS><BS>'
+options = { autoindent = true }
+
+[[case]]
+name = 'autoindent: CR in Insert mode, for comparison'
+buffer = "    one two three\n"
+cursor = [1, 8]
+keys = 'i<CR>x'
+options = { autoindent = true }
+
+[[case]]
+name = 'autoindent: CR and a character'
+buffer = "    one two three\n"
+cursor = [1, 8]
+keys = 'R<CR>x'
+options = { autoindent = true }
+
+[[case]]
+name = 'autoindent: CR and nothing typed'
+buffer = "    one two three\n"
+cursor = [1, 8]
+keys = 'R<CR><Esc>'
+options = { autoindent = true }
+
+[[case]]
+name = 'textwidth breaks no line that gets no longer'
+buffer = "aaa bbb ccc ddd eee fff\nnext\n"
+cursor = [1, 0]
+keys = 'Rxxx yyy zzz www'
+options = { textwidth = 10 }
+
+[[case]]
+name = 'textwidth breaks no line that gets no longer: left'
+buffer = "aaa bbb ccc ddd eee fff\nnext\n"
+cursor = [1, 0]
+keys = 'Rxxx yyy zzz www<Esc>'
+options = { textwidth = 10 }
+
+[[case]]
+name = 'textwidth: BS in a line that was not broken'
+buffer = "aaa bbb ccc ddd eee fff\nnext\n"
+cursor = [1, 0]
+keys = 'Rxxx yyy zzz<BS><BS><BS><BS><BS>'
+options = { textwidth = 10 }
+
+[[case]]
+name = 'textwidth breaks the line that gets longer'
+buffer = "aaa bbb\nnext\n"
+cursor = [1, 0]
+keys = 'Rxxx yyy zzz www'
+options = { textwidth = 10 }
+
+[[case]]
+name = 'textwidth: BS over the break puts the blank back'
+buffer = "aaa bbb\nnext\n"
+cursor = [1, 0]
+keys = 'Rxxx yyy zzz<BS><BS><BS><BS><BS><BS>'
+options = { textwidth = 10 }
+
+[[case]]
+name = 'BS in Insert mode puts nothing back'
+keys = 'Rab<Insert><BS>'
+
+[[case]]
+name = 'BS in Replace mode after BS in Insert mode'
+keys = 'Rab<Insert><BS><Insert><BS>'
+
+[[case]]
+name = 'BS in Replace mode after BS in Insert mode, twice'
+keys = 'Rab<Insert><BS><Insert><BS><BS>'
+
+[[case]]
+name = 'BS in the first column joins no line that was not broken'
+cursor = [2, 0]
+keys = 'Rx<Insert><BS><Insert><BS>'
+
+[[case]]
+name = 'BS in the first column, then a character'
+cursor = [2, 0]
+keys = 'Rx<Insert><BS><Insert><BS>y'
+
+[[case]]
+name = 'CR, then BS twice'
+cursor = [1, 4]
+keys = 'R<CR><BS><BS>'
+
+[[case]]
+name = 'CR at the end of a line'
+cursor = [2, 3]
+keys = 'Rx<CR>yz<Esc>'
+
+[[case]]
+name = 'BS after CTRL-G u still puts back'
+cursor = [1, 4]
+keys = 'Rab<C-g>ucd<BS><BS><BS>'
+
+[[case]]
+name = 'CTRL-W after the end of the line'
+cursor = [2, 2]
+keys = 'Rab cd ef<C-w>'
+
+[[case]]
+name = 'CTRL-W before the start only moves'
+cursor = [1, 6]
+keys = 'Ra<C-w><C-w>'
+
+[[case]]
+name = 'CTRL-U before the start only moves'
+cursor = [1, 6]
+keys = 'Ra<C-u><C-u>x'
+
+[[case]]
+name = 'CTRL-U puts all back'
+cursor = [1, 6]
+keys = 'Rabc<C-u>'
+
+[[case]]
+name = 'Del at the end of the line joins'
+cursor = [2, 3]
+keys = 'Rab<Del>'
+
+[[case]]
+name = 'a count repeats BS too'
+keys = '2Rabc<BS><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'a count with a line break at the end'
+keys = '2Rab<CR><Esc>'
+
+[[case]]
+name = 'R and Esc in the first column'
+keys = 'R<Esc>'
+
+[[case]]
+name = 'BS puts a tab back'
+cursor = [3, 0]
+keys = 'Rab<BS><BS>'
+
+[[case]]
+name = 'Insert in Normal mode starts Insert mode'
+keys = '<Insert>ab<Esc>'
+
+[[case]]
+name = 'Insert in Virtual Replace mode: the mode'
+keys = 'gR<Insert>'
+
+[[case]]
+name = 'Insert twice in Virtual Replace mode: the mode'
+keys = 'gR<Insert><Insert>'
+
+[[case]]
+name = 'Insert twice in Insert mode: the mode'
+keys = 'i<Insert><Insert>'
+
+[[case]]
+name = 'CTRL-O goes back to Virtual Replace mode'
+keys = 'gRab<C-o>w'
+
+[[case]]
+name = 'an abbreviation is replaced'
+keys = ':iab ab XY<CR>Rab <Esc>'
+
+[[case]]
+name = 'BS after an abbreviation'
+keys = ':iab ab XYZ<CR>Rab <BS><BS>'
+
+[[case]]
+name = 'a count and nothing typed'
+keys = '3R<Esc>'
+
+[[case]]
+name = 'a count is gone after CTRL-O'
+keys = '3Rab<C-o>lx<Esc>'
+
+[[case]]
+name = 'expandtab: Tab on the last character, BS'
+cursor = [2, 3]
+keys = 'R<Tab><BS>'
+options = { expandtab = true }
+
+[[case]]
+name = 'expandtab: Tab, a character, BS twice'
+cursor = [1, 1]
+keys = 'R<Tab>x<BS><BS>'
+options = { expandtab = true }
+
+[[case]]
+name = 'BS puts back what a Tab replaced'
+cursor = [1, 1]
+keys = 'R<Tab><BS>'
+
+[[case]]
+name = 'Insert after blockwise I'
+keys = '<C-v>jIab<Insert>cd<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'undo and redo'
+keys = 'Rab<CR>cd<Esc>u<C-r>'
+
+[[case]]
+name = 'CTRL-V u types a character by its value'
+keys = 'R<C-v>u20ac<Esc>'
+
+[[case]]
+name = 'Insert after cw'
+keys = 'cwab<Insert>cd<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'Insert after o with a count'
+keys = '2oab<Insert><Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = 'Up goes on replacing'
+cursor = [2, 0]
+keys = 'Rab<Up>cd<Esc>'
+
+[[case]]
+name = 'SHIFT-Right goes on replacing'
+keys = 'Ra<S-Right>b<Esc>'
+
+[[case]]
+name = 'PageDown goes on replacing'
+keys = 'Ra<PageDown>b<Esc>'
+
+[[case]]
+name = 'CTRL-G j goes on replacing'
+keys = 'Rab<C-g>jx<Esc>'
+
+[[case]]
+name = 'BS over a line break after a character'
+cursor = [1, 4]
+keys = 'Ra<CR>b<BS><BS>'
+
+[[case]]
+name = 'BS over a line break at the end of a line'
+cursor = [2, 3]
+keys = 'Rxy<CR>z<BS><BS><BS>'
+
+[[case]]
+name = 'a count repeats the line break'
+cursor = [2, 2]
+keys = '3Rab<CR><Esc>'

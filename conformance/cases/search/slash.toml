@@ -1,0 +1,99 @@
+# `/{pattern}<CR>` and `?{pattern}<CR>`: plain, with counts, at the ends of
+# the buffer, and as Motions after an Operator.
+
+[defaults]
+buffer = """
+one two three
+two three four
+  three four five
+four five six
+
+six one two
+"""
+
+[[product]]
+name = '{n}{key}{pat}'
+keys = '{n}{key}{pat}<CR>'
+cursor = [2, 4]
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = 'two' }, { pat = 'three' }, { pat = 'six' }, { pat = 'o' }, { pat = 'one two' }, { pat = '^' }, { pat = '$' }, { pat = 'e$' }, { pat = '^f' }],
+  [{ n = '' }, { n = '2' }, { n = '3' }, { n = '9' }],
+]
+
+[[product]]
+name = '{key}{pat} from the first character'
+keys = '{key}{pat}<CR>'
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = 'one' }, { pat = 'two' }, { pat = 'o' }, { pat = 'zzz' }, { pat = 'six one two' }, { pat = '^$' }, { pat = '.' }],
+]
+
+[[product]]
+name = '{key}{pat} from the last character'
+keys = '{key}{pat}<CR>'
+cursor = [6, 10]
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = 'one' }, { pat = 'two' }, { pat = 'o' }, { pat = 'zzz' }, { pat = '^$' }, { pat = '.' }, { pat = '$' }],
+]
+
+[[product]]
+name = '{key}{pat} from the empty line'
+keys = '{key}{pat}<CR>'
+cursor = [5, 0]
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '^$' }, { pat = '$' }, { pat = '^' }, { pat = 'six' }, { pat = '\n' }, { pat = 'x\n\n' }],
+]
+
+[[product]]
+name = '{key} inside a match: {pat}'
+keys = '{key}{pat}<CR>'
+cursor = [2, 6]
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = 'three' }, { pat = 'hre' }, { pat = 'r' }, { pat = 'two three four' }, { pat = 'e\+' }],
+]
+
+[[product]]
+name = 'the search is given up: {keys}'
+keys = '{keys}'
+cursor = [2, 4]
+axes = [[
+  { keys = '/two<Esc>' }, { keys = '?two<Esc>' }, { keys = '/two<C-c>' }, { keys = '/two<Esc>n' },
+  { keys = 'd/two<Esc>' }, { keys = '/zzz<CR>x' }, { keys = '?zzz<CR>x' }, { keys = '/two<CR>x' },
+  { keys = '/<CR>' }, { keys = '?<CR>' }, { keys = 'd/<CR>' },
+]]
+
+# ----- after an Operator -----
+[[product]]
+name = '{op}{n}{key}{pat}'
+keys = '{op}{n}{key}{pat}<CR>{finish}'
+cursor = [2, 4]
+axes = [
+  [{ op = 'd', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = 'y', finish = '' }, { op = 'gU', finish = '' }, { op = '>', finish = '' }],
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = 'two' }, { pat = 'three' }, { pat = 'four' }, { pat = '^' }, { pat = 'zzz' }],
+  [{ n = '' }, { n = '2' }],
+]
+
+[[product]]
+name = 'counts multiply: {keys}'
+keys = '{keys}'
+cursor = [1, 0]
+axes = [[{ keys = '2d2/o<CR>' }, { keys = '3d/t<CR>' }, { keys = 'd3/t<CR>' }, { keys = '"a2y/three<CR>' }]]
+
+[[product]]
+name = 'an Operator to a match in column 0: {keys}'
+keys = '{keys}'
+axes = [
+  [{ keys = 'd/four five<CR>' }, { keys = 'wd/four five<CR>' }, { keys = 'jjd/four five<CR>' }, { keys = 'jjwd/four five<CR>' }, { keys = 'd/six one<CR>' }, { keys = 'Gd?four five<CR>' }, { keys = 'y/^$<CR>' }, { keys = 'c/two three<CR>X<Esc>' }],
+]
+
+# ----- wide characters -----
+[[product]]
+name = '{keys} over wide characters'
+keys = '{keys}'
+buffer = "한글 한자 a한\nb한글\n"
+axes = [[{ keys = '/한<CR>' }, { keys = '2/한<CR>' }, { keys = '?한<CR>' }, { keys = '/글<CR>' }, { keys = 'd/자<CR>' }, { keys = '$?한<CR>' }, { keys = '/한글<CR>' }]]

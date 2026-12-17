@@ -1,0 +1,37 @@
+# `{count}:` starts the Ex line with `.,.+(count-1)`, and `:` in Visual mode
+# with `'<,'>` (`:help N:`, `:help v_:`).
+
+[defaults]
+buffer = """
+one
+two
+three
+four
+five
+six
+seven
+"""
+cursor = [3, 1]
+
+[[product]]
+name = 'a count before the colon: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = '1:><CR>' }, { keys = '2:><CR>' }, { keys = '3:><CR>' }, { keys = '5:><CR>' },
+  { keys = '6:><CR>' }, { keys = '99:><CR>' }, { keys = 'G1:><CR>' }, { keys = 'G3:><CR>' },
+  { keys = 'gg7:><CR>' }, { keys = 'gg8:><CR>' }, { keys = '3:<CR>' }, { keys = '3:<C-u>><CR>' },
+  { keys = '2:>2<CR>' }, { keys = '3:<BS><BS>1><CR>' }, { keys = '3:<Esc>' }, { keys = '2:k a<CR>' },
+  { keys = '3:<C-u>5<CR>' }, { keys = '2:<C-u><CR>' }, { keys = '"a3:><CR>' }, { keys = '3:>|><CR>' },
+]]
+
+[[product]]
+name = 'the colon in Visual mode: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'V:><CR>' }, { keys = 'Vj:><CR>' }, { keys = 'vjj:><CR>' }, { keys = '<C-v>jl:><CR>' },
+  { keys = 'Vk:><CR>' }, { keys = 'VG:><CR>' }, { keys = 'Vgg:><CR>' }, { keys = 'ggVG:><CR>' },
+  { keys = 'GV:><CR>' }, { keys = 'v:><CR>' }, { keys = 'Vj:<CR>' }, { keys = 'Vj:<Esc>' },
+  { keys = 'Vj:<C-u>><CR>' }, { keys = 'Vj:>2<CR>' }, { keys = 'Vj:<C-u>1<CR>' }, { keys = 'Vj:k a<CR>' },
+  { keys = 'Vj:><CR>gv' }, { keys = 'vj:<Esc>gv' }, { keys = 'Vj:>|><CR>' }, { keys = 'Vj3:><CR>' },
+  { keys = 'Vjo:><CR>' }, { keys = 'vl:<BS><BS><BS><BS><BS>2><CR>' }, { keys = 'Vj:foo<CR>' }, { keys = "Vj<Esc>G:'<lt>,'>><CR>" },
+]]

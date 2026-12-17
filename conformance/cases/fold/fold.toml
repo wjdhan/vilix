@@ -1,0 +1,155 @@
+# `:{range}fo[ld]` (`:help :fold`): a closed fold of the lines of the
+# range. It leaves the cursor and `foldenable` as they are.
+
+[defaults]
+buffer = """
+one
+  two words here
+three
+
+  five
+six
+seven seven
+eight
+nine
+ten
+"""
+cursor = [4, 0]
+
+[[product]]
+name = 'plain: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':2,4fold<CR>' },
+  { keys = ':2,4fo<CR>' },
+  { keys = ':%fold<CR>' },
+  { keys = ':.,$fold<CR>' },
+  { keys = ':1,.fold<CR>' },
+  { keys = ':.,+2fold<CR>' },
+  { keys = ':-2,.fold<CR>' },
+  { keys = ':4,2fold<CR>y' },
+  { keys = ':4,2fold<CR>n' },
+  { keys = ':9,10fold<CR>' },
+  { keys = ':1,2fold<CR>' },
+  { keys = ':2,4fo|7<CR>' },
+  { keys = ':2,4fold|8,9fold<CR>' },
+  { keys = ':/six/,/eight/fold<CR>' },
+  { keys = '3:fold<CR>' },
+  { keys = 'Vj:fold<CR>' },
+  { keys = 'vjj:fold<CR>' },
+  { keys = "kma3jmb:'a,'bfold<CR>" },
+  { keys = ':2,4f<CR>' },
+  { keys = ':2,4fold!<CR>' },
+  { keys = ':2,4fold x<CR>' },
+  { keys = ':2,4fold 3<CR>' },
+  { keys = ':11fold<CR>' },
+  { keys = ':2,11fold<CR>' },
+  { keys = ':0,2fold<CR>' },
+]]
+
+[[product]]
+name = 'one line: {keys}'
+keys = '{keys}:set fml=0<CR>'
+axes = [[
+  { keys = ':fold<CR>' },
+  { keys = ':fo<CR>' },
+  { keys = ':7fold<CR>' },
+  { keys = ':$fold<CR>' },
+  { keys = ':1fold<CR>' },
+  { keys = ':0fold<CR>' },
+  { keys = ':fold|fold<CR>' },
+]]
+
+[[product]]
+name = 'in an empty buffer: {keys}'
+keys = '{keys}:set fml=0<CR>'
+buffer = ""
+cursor = [1, 0]
+axes = [[{ keys = ':fold<CR>' }, { keys = ':%fold<CR>' }, { keys = ':1,2fold<CR>' }]]
+
+[[product]]
+name = 'nofoldenable: {keys}'
+keys = '{keys}'
+options = { foldenable = false }
+axes = [[
+  { keys = ':2,4fold<CR>' },
+  { keys = ':2,4fold<CR>:set fen<CR>' },
+  { keys = ':2,6fold<CR>:3,4fold<CR>:set fen<CR>' },
+  { keys = ':2,6fold<CR>:3,4fold<CR>:set fen<CR>zd' },
+  { keys = ':2,6fold<CR>:3,4fold<CR>zd:set fen<CR>' },
+]]
+
+# A closed fold at an end of the range is taken whole. What is in the new
+# fold shows when the folds around it are deleted.
+[[product]]
+name = 'closed folds: {keys} then {then}'
+keys = '{keys}{then}'
+axes = [
+  [
+    { keys = ':2,3fold<CR>:1,4fold<CR>' },
+    { keys = ':1,4fold<CR>:2,3fold<CR>' },
+    { keys = ':2,4fold<CR>:3,6fold<CR>' },
+    { keys = ':3,6fold<CR>:2,4fold<CR>' },
+    { keys = ':2,4fold<CR>:4,6fold<CR>' },
+    { keys = ':2,4fold<CR>:5,6fold<CR>' },
+    { keys = ':2,4fold<CR>:5,6fold<CR>:1,8fold<CR>' },
+    { keys = ':2,4fold<CR>:2,4fold<CR>' },
+    { keys = ':2,4fold<CR>:3fold<CR>' },
+    { keys = ':2,4fold<CR>:2,5fold<CR>' },
+    { keys = ':2,4fold<CR>:1,3fold<CR>' },
+    { keys = ':2,4fold<CR>:6,8fold<CR>:3,7fold<CR>' },
+    { keys = ':2,4fold<CR>:6,8fold<CR>:4,6fold<CR>' },
+    { keys = ':2,4fold<CR>:6,8fold<CR>:5fold<CR>' },
+    { keys = ':2,3fold<CR>:5,6fold<CR>:8,9fold<CR>:3,8fold<CR>' },
+    { keys = ':2,5fold<CR>:3,4fold<CR>:3,7fold<CR>' },
+  ],
+  [{ then = '' }, { then = 'zd' }, { then = 'zdzd' }, { then = 'zD' }, { then = '6Gzd' }],
+]
+
+# With `foldminlines` this high no fold is drawn closed, and none is taken
+# whole: the new fold goes into the innermost fold that holds its lines and
+# takes in the folds that share a line with it. The folds show again with
+# `foldminlines` 0, and what is in them when they are deleted.
+[[product]]
+name = 'folds drawn open: {keys} then {then}'
+keys = '{keys}:set fml=0<CR>{then}'
+options = { foldminlines = 20 }
+axes = [
+  [
+    { keys = ':2,5fold<CR>:3,4fold<CR>' },
+    { keys = ':2,5fold<CR>:3,4fold<CR>:3,4fold<CR>' },
+    { keys = ':2,5fold<CR>:4,7fold<CR>' },
+    { keys = ':4,7fold<CR>:2,5fold<CR>' },
+    { keys = ':2,5fold<CR>:1,3fold<CR>' },
+    { keys = ':2,5fold<CR>:2,5fold<CR>' },
+    { keys = ':2,5fold<CR>:1,6fold<CR>' },
+    { keys = ':2,5fold<CR>:2,6fold<CR>' },
+    { keys = ':2,5fold<CR>:1,5fold<CR>' },
+    { keys = ':2,5fold<CR>:2,3fold<CR>' },
+    { keys = ':2,5fold<CR>:4,5fold<CR>' },
+    { keys = ':2,5fold<CR>:5,6fold<CR>' },
+    { keys = ':2,5fold<CR>:6,7fold<CR>' },
+    { keys = ':2,3fold<CR>:5,6fold<CR>:3,5fold<CR>' },
+    { keys = ':2,3fold<CR>:5,6fold<CR>:3,4fold<CR>' },
+    { keys = ':2,3fold<CR>:5,6fold<CR>:4fold<CR>' },
+    { keys = ':2,3fold<CR>:5,6fold<CR>:8,9fold<CR>:3,8fold<CR>' },
+    { keys = ':2,8fold<CR>:3,4fold<CR>:6,7fold<CR>:4,6fold<CR>' },
+    { keys = ':2,8fold<CR>:3,4fold<CR>:6,7fold<CR>:4,9fold<CR>' },
+    { keys = ':2,8fold<CR>:3,4fold<CR>:6,7fold<CR>:1,3fold<CR>' },
+    { keys = ':2,8fold<CR>:3,6fold<CR>:4,5fold<CR>:5,7fold<CR>' },
+    { keys = ':2,8fold<CR>:3,6fold<CR>:4,5fold<CR>:5,9fold<CR>' },
+    { keys = ':2,8fold<CR>:3,6fold<CR>:4,5fold<CR>:1,4fold<CR>' },
+    { keys = ':2,8fold<CR>:3,6fold<CR>:4,5fold<CR>:4fold<CR>' },
+  ],
+  [
+    { then = '' },
+    { then = 'zd' },
+    { then = 'zdzd' },
+    { then = 'zdzdzd' },
+    { then = 'zD' },
+    { then = '6Gzd' },
+    { then = '6Gzdzd' },
+    { then = '2Gzd' },
+    { then = '2Gzdzd' },
+  ],
+]

@@ -90,6 +90,7 @@ fn request_auto_save(editor: &mut Editor) {
     let options = commands::WriteAllOptions {
         force: false,
         write_scratch: false,
+        skip_readonly: false,
         auto_format: false,
         code_actions: false,
     };

@@ -71,6 +71,11 @@ const HEADER_HEIGHT: u16 = 1;
 const SEPARATOR_HEIGHT: u16 = 1;
 
 impl Component for Hover {
+    /// Keys pass through to the layer behind.
+    fn typeahead_focus(&self, _editor: &helix_view::Editor) -> Option<crate::vim::Focus> {
+        None
+    }
+
     fn render(&mut self, area: Rect, surface: &mut Buffer, cx: &mut Context) {
         let margin = Margin::all(1);
         let area = area.inner(margin);

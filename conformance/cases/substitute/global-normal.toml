@@ -1,0 +1,134 @@
+# `:g/{pattern}/normal {keys}` (`:help :global`, `:help :normal`): the keys are
+# typed at each marked line.
+
+[defaults]
+buffer = """
+  one two one
+\tthree One one
+four
+    one ONE one one
+five one
+"""
+cursor = [2, 3]
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':g/one/normal x<CR>' },
+  { keys = ':g/one/norm x<CR>' },
+  { keys = ':g/one/normal! x<CR>' },
+  { keys = ':g/one/normal Ahi<CR>' },
+  { keys = ':g/one/normal A hi there<CR>' },
+  { keys = ':g/one/normal Ihi <CR>' },
+  { keys = ':g/one/normal dd<CR>' },
+  { keys = ':g/one/normal $x<CR>' },
+  { keys = ':g/one/normal wD<CR>' },
+  { keys = ':g/one/normal 2x<CR>' },
+  { keys = ':g/one/normal fnx<CR>' },
+  { keys = ':g/e/normal fwx<CR>' },
+  { keys = ':g/e/normal fwxx<CR>' },
+  { keys = ':g/e/normal fOrXfer3<CR>' },
+  { keys = ':g/one/normal kdd<CR>' },
+  { keys = ':g/one/normal ddp<CR>' },
+  { keys = ':g/one/normal yyp<CR>' },
+  { keys = ':g/one/normal Ofoo<CR>' },
+  { keys = ':g/one/normal ofoo<CR>' },
+  { keys = ':g/one/normal J<CR>' },
+  { keys = ':g/one/normal ~<CR>' },
+  { keys = ':g/one/normal gUiw<CR>' },
+  { keys = ':g/one/normal gg<CR>' },
+  { keys = ':g/one/normal G<CR>' },
+  { keys = ':g/one/normal Gx<CR>' },
+  { keys = ':g/one/normal ix<CR>' },
+  { keys = ':g/one/normal d<CR>' },
+  { keys = ':g/one/normal "ayy<CR>' },
+  { keys = ':g/one/normal "Ayy<CR>' },
+  { keys = ':g/one/normal ma<CR>' },
+  { keys = ':g/one/normal :s/one/X/<C-v><CR><CR>' },
+  { keys = ':g/one/normal :d<C-v><CR><CR>' },
+  { keys = ':g/one/normal /one<C-v><CR>x<CR>' },
+  { keys = ':g/one/normal nx<CR>' },
+  { keys = ':g/one/normal *x<CR>' },
+  { keys = ':g/one/normal u<CR>' },
+  { keys = 'x:g/one/normal .<CR>' },
+  { keys = 'dw:g/one/normal .<CR>' },
+  { keys = 'A!<Esc>:g/one/normal .<CR>' },
+  { keys = 'qqA!<Esc>q:g/one/normal @q<CR>' },
+  { keys = 'qqA!<Esc>jq:g/one/normal @q<CR>' },
+  { keys = 'qqxq:g/one/normal 2@q<CR>' },
+  { keys = 'qq0xq:g/one/normal @q@q<CR>' },
+  { keys = ':nnoremap x dd<CR>:g/one/normal x<CR>' },
+  { keys = ':nnoremap x dd<CR>:g/one/normal! x<CR>' },
+  { keys = ':g/one/s/one/X/|normal x<CR>' },
+  { keys = ':g/one/normal x|s/one/X/<CR>' },
+  { keys = ':g/one/normal x<CR>x' },
+  { keys = ':g/one/normal x<CR>.' },
+  { keys = ':g/one/normal x<CR>j.' },
+  { keys = ':g/one/normal Ahi<CR>j.' },
+  { keys = ':g/four/normal x<CR>' },
+  { keys = ':g/zzz/normal x<CR>' },
+  { keys = ':v/one/normal x<CR>' },
+  { keys = ':2,4g/one/normal x<CR>' },
+  { keys = ':g/one/.,+1normal x<CR>' },
+  { keys = ':g/four/%normal x<CR>' },
+  { keys = ':g/one/normal :normal x<C-v><CR><CR>' },
+  { keys = ':g/four/normal :g/one/normal x<C-v><CR><CR>' },
+  { keys = 'qq:g/one/normal x<CR>q' },
+  { keys = ':nnoremap Q :g/one/normal x<lt>CR>j<CR>Q' },
+  { keys = ':nnoremap Q :g/one/normal x<lt>CR>jx<CR>Q' },
+  { keys = ':normal :g/one/normal x<C-v><CR>jx<CR>' },
+  { keys = ':g/one/normal vly<CR>' },
+  { keys = ':g/one/normal v<CR>' },
+  { keys = ':g/one/normal vj<CR>x' },
+  { keys = ':g/one/normal <C-a><CR>' },
+  { keys = ':g/one/normal Rab<CR>' },
+  { keys = ':g/one/normal cwX<CR>' },
+  { keys = ':g/one/normal cwX<C-v><Esc>w.<CR>' },
+]]
+
+# The cases ticket 22 took out of the tree and ticket 78 put back, each as it
+# was saved.
+
+[[case]]
+name = ':g/one/normal >><CR>'
+keys = ':g/one/normal >><CR>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal jdd<CR>'
+keys = ':g/one/normal jdd<CR>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal x<CR>:<Up><CR>'
+keys = ':g/one/normal x<CR>:<Up><CR>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal x<CR>@:@@'
+keys = ':g/one/normal x<CR>@:@@'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = ':g/one/normal x<CR>@:'
+keys = ':g/one/normal x<CR>@:'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = 'qq:g/one/normal x<CR>qu@q'
+keys = 'qq:g/one/normal x<CR>qu@q'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+
+[[case]]
+name = 'x:g/one/normal u<CR>'
+keys = 'x:g/one/normal u<CR>'
+buffer = "  one two one\n\tthree One one\nfour\n    one ONE one one\nfive one\n"
+cursor = [2, 3]
+

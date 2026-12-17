@@ -1,0 +1,155 @@
+# `:[range]ret[ab][!] [new_tabstop]` (`:help :retab`). What `tabstop` is
+# afterwards shows in the column `|` goes to.
+
+[defaults]
+buffer = """
+\tone
+    two
+  \t three\tfour
+\t\t    five
+six  \t  seven   eight
+        nine
+\t
+"""
+cursor = [3, 4]
+
+[[product]]
+name = 'plain: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':retab<CR>' },
+  { keys = ':ret<CR>' },
+  { keys = ':retab!<CR>' },
+  { keys = ':retab 4<CR>' },
+  { keys = ':retab4<CR>' },
+  { keys = ':retab! 4<CR>' },
+  { keys = ':retab!4<CR>' },
+  { keys = ':retab 0<CR>' },
+  { keys = ':retab 3<CR>' },
+  { keys = ':retab! 3<CR>' },
+  { keys = ':retab 16<CR>' },
+  { keys = ':retab! 16<CR>' },
+  { keys = ':retab 8<CR>' },
+  { keys = ':retab! 2<CR>' },
+]]
+
+[[product]]
+name = 'expandtab and tabstop: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':set expandtab<CR>:retab<CR>' },
+  { keys = ':set expandtab<CR>:retab!<CR>' },
+  { keys = ':set expandtab<CR>:retab 4<CR>' },
+  { keys = ':set expandtab<CR>:retab! 4<CR>' },
+  { keys = ':set tabstop=4<CR>:retab<CR>' },
+  { keys = ':set tabstop=4<CR>:retab!<CR>' },
+  { keys = ':set tabstop=4<CR>:retab 8<CR>' },
+  { keys = ':set tabstop=4<CR>:retab! 8<CR>' },
+  { keys = ':set tabstop=4 expandtab<CR>:retab<CR>' },
+  { keys = ':set tabstop=4 expandtab<CR>:retab 2<CR>' },
+  { keys = ':set tabstop=3<CR>:retab! 5<CR>' },
+]]
+
+[[product]]
+name = 'the tabstop afterwards: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':retab 4<CR>gg10|' },
+  { keys = ':retab! 4<CR>gg10|' },
+  { keys = ':retab 4<CR>4G$' },
+  { keys = ':retab 4<CR>ggi<Tab><Esc>' },
+  { keys = ':2retab 4<CR>gg10|' },
+  { keys = ':set nomodifiable<CR>:retab 4<CR>gg10|' },
+  { keys = ':retab 4|2<CR>' },
+  { keys = ':retab 4<CR>ugg10|' },
+  { keys = ':retab! 4<CR>:retab! 8<CR>' },
+  { keys = ':retab 4<CR>:retab 8<CR>' },
+  { keys = ':retab 4<CR>:set tabstop?<CR>' },
+]]
+
+[[product]]
+name = 'a range and a count: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':1retab 4<CR>' },
+  { keys = ':3retab! 4<CR>' },
+  { keys = ':3,5retab 4<CR>' },
+  { keys = ':.,$retab! 4<CR>' },
+  { keys = ':$retab 4<CR>' },
+  { keys = ':2retab<CR>' },
+  { keys = ':2retab!<CR>' },
+  { keys = ':6retab!<CR>' },
+  { keys = '3:retab 4<CR>' },
+  { keys = 'Vj:retab 4<CR>' },
+  { keys = ':%retab 4<CR>' },
+  { keys = ':4,5retab! 4<CR>' },
+  { keys = 'majmbjmc:retab 4<CR>' },
+  { keys = "ma:retab! 4<CR>`a" },
+  { keys = ':set startofline<CR>:3,5retab 4<CR>' },
+  { keys = ':1retab<CR>' },
+  { keys = ':1retab<CR>u' },
+  { keys = ':2,6retab 4<CR>' },
+  { keys = ':2,6retab 4<CR>u' },
+  { keys = ':2,6retab 4<CR>u<C-r>' },
+  { keys = '3|:retab 4<CR>' },
+  { keys = '3|:retab<CR>' },
+  { keys = '$:retab 4<CR>' },
+  { keys = '$:1retab 4<CR>j' },
+  { keys = ':set expandtab<CR>:2retab!<CR>' },
+  { keys = ':set expandtab<CR>:2retab<CR>' },
+  { keys = ':set expandtab<CR>:2retab!<CR>u' },
+]]
+
+[[product]]
+name = 'undone and redone: {keys}{then}'
+keys = '{keys}{then}'
+axes = [
+  [
+    { keys = ':retab 4<CR>' },
+    { keys = ':retab! 4<CR>' },
+    { keys = ':retab<CR>' },
+    { keys = ':retab!<CR>' },
+    { keys = ':3,5retab 4<CR>' },
+    { keys = ':1retab 4<CR>' },
+    { keys = ':$retab! 4<CR>' },
+    { keys = ':2retab<CR>' },
+    { keys = ':6retab!<CR>' },
+    { keys = 'G:1,2retab 4<CR>' },
+    { keys = 'gg:5,6retab! 4<CR>' },
+    { keys = ':set expandtab<CR>:retab<CR>' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }, { then = 'uu' }, { then = 'j' }, { then = 'x' }],
+]
+
+[[product]]
+name = 'what is refused: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':retab x<CR>' },
+  { keys = ':retab -1<CR>' },
+  { keys = ':retab 4 5<CR>' },
+  { keys = ':retab 10000<CR>' },
+  { keys = ':retab 9999<CR>' },
+  { keys = ':9retab<CR>' },
+  { keys = ':set nomodifiable<CR>:retab<CR>' },
+  { keys = ':set nomodifiable<CR>:retab!<CR>' },
+  { keys = ':set nomodifiable<CR>:retab 4<CR>' },
+  { keys = ':set nomodifiable<CR>:3retab! 4<CR>' },
+  { keys = ':set nomodifiable<CR>:2retab 4<CR>' },
+  { keys = ':set nomodifiable<CR>:retab x<CR>' },
+]]
+
+[[product]]
+name = 'no tab and wide characters: {keys}'
+keys = '{keys}'
+buffer = "한글\t漢字\te\u0301\tx\n한 글        x\n\n  a  b\n"
+cursor = [1, 0]
+axes = [[
+  { keys = ':retab 4<CR>' },
+  { keys = ':retab! 4<CR>' },
+  { keys = ':retab!<CR>' },
+  { keys = ':set expandtab<CR>:retab<CR>' },
+  { keys = ':3,4retab!<CR>' },
+  { keys = ':3,4retab! 2<CR>' },
+  { keys = ':3retab<CR>u' },
+]]

@@ -1,0 +1,14 @@
+# A register with no contents is different from a charwise yank of an
+# empty line. :normal after CTRL-O resumes Insert after either put; undo
+# must not undo the change the Insert command made before CTRL-O.
+[defaults]
+buffer = "first line\nnext line\nlast\n"
+
+[[product]]
+name = '{enter}<C-o>:normal {put}<CR>{then}'
+keys = '{enter}<C-o>:normal {put}<CR>{then}'
+axes = [
+  [{ enter = 'o' }, { enter = 'A!' }],
+  [{ put = 'P' }, { put = '"zP' }, { put = 'yiwP' }],
+  [{ then = '' }, { then = '<Esc>u' }, { then = '<Esc>u<C-r>' }],
+]

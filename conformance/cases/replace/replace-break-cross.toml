@@ -1,0 +1,9 @@
+[defaults]
+buffer='''aaa bbbbcc
+next
+'''
+options={textwidth=10}
+[[product]]
+name='cross:{k}'
+keys='Rxxx yyy zzz<C-w><C-w>{k}'
+axes=[[{k=''},{k='<BS>'},{k='<BS><BS>'},{k='<BS><BS><BS>'},{k='<BS><BS><BS><BS>'},{k='<C-u>'},{k='<C-w>'}]]

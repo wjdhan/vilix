@@ -1,0 +1,164 @@
+# Leaving Insert mode: `<Esc>`, `CTRL-[`, `CTRL-\ CTRL-N`, `CTRL-\ CTRL-G`, and
+# the undo steps of `CTRL-G u`. `CTRL-C` cannot be a case: the Oracle reads it
+# as an interrupt that drops what was typed before it.
+
+[defaults]
+buffer = """
+hello world
+    indented
+last
+"""
+
+[[case]]
+name = '<Esc> puts the cursor on the last inserted character'
+cursor = [1, 5]
+keys = 'iabc<Esc>'
+
+[[case]]
+name = '<Esc> in the first column'
+keys = 'i<Esc>'
+
+[[case]]
+name = '<Esc> after the last character'
+cursor = [1, 10]
+keys = 'a<Esc>'
+
+[[case]]
+name = '<Esc> repeats the text for a count'
+cursor = [1, 5]
+keys = '4i-<Esc>'
+
+[[case]]
+name = '<Esc> repeats a line break for a count'
+cursor = [1, 5]
+keys = '2ia<CR>b<Esc>'
+
+[[case]]
+name = '<Esc> repeats the keys that are not text for a count'
+cursor = [1, 5]
+keys = '3ixy<C-h><Esc>'
+
+[[case]]
+name = '<Esc> then the dot command'
+cursor = [1, 5]
+keys = 'iab<Esc>j.'
+
+[[case]]
+name = '<Esc> then the dot command with a count'
+cursor = [1, 5]
+keys = 'iab<Esc>j3.'
+
+[[case]]
+name = 'a count and the dot command'
+cursor = [1, 5]
+keys = '2iab<Esc>j.'
+
+[[case]]
+name = 'one insert is one undo step'
+cursor = [1, 5]
+keys = 'iab<CR>cd<Esc>u'
+
+[[case]]
+name = 'a counted insert is one undo step'
+cursor = [1, 5]
+keys = '3iab<Esc>u'
+
+[[case]]
+name = 'CTRL-['
+cursor = [1, 5]
+keys = 'iabc<C-[>'
+
+[[case]]
+name = 'CTRL-[ repeats the text for a count'
+cursor = [1, 5]
+keys = '3iab<C-[>'
+
+[[case]]
+name = 'CTRL-[ in the first column'
+keys = 'i<C-[>'
+
+[[case]]
+name = 'CTRL-\ CTRL-N'
+cursor = [1, 5]
+keys = 'iabc<C-\><C-n>'
+
+[[case]]
+name = 'CTRL-\ CTRL-N does not repeat for a count'
+cursor = [1, 5]
+keys = '3iab<C-\><C-n>'
+
+[[case]]
+name = 'CTRL-\ CTRL-N in the first column'
+keys = 'i<C-\><C-n>'
+
+[[case]]
+name = 'CTRL-\ CTRL-N then the dot command'
+cursor = [1, 5]
+keys = 'iab<C-\><C-n>j.'
+
+[[case]]
+name = 'CTRL-\ CTRL-G'
+cursor = [1, 5]
+keys = 'iabc<C-\><C-g>'
+
+[[case]]
+name = 'CTRL-\ CTRL-G does not repeat for a count'
+cursor = [1, 5]
+keys = '3iab<C-\><C-g>'
+
+[[case]]
+name = 'CTRL-\ CTRL-G after the last character'
+cursor = [1, 10]
+keys = 'a!<C-\><C-g>'
+
+# ----- CTRL-G u -----
+
+[[case]]
+name = 'CTRL-G u'
+cursor = [1, 5]
+keys = 'iab<C-g>ucd<Esc>'
+
+[[case]]
+name = 'CTRL-G u starts an undo step'
+cursor = [1, 5]
+keys = 'iab<C-g>ucd<Esc>u'
+
+[[case]]
+name = 'CTRL-G u twice and two undos'
+cursor = [1, 5]
+keys = 'iab<C-g>ucd<C-g>uef<Esc>uu'
+
+[[case]]
+name = 'CTRL-G u then all undone'
+cursor = [1, 5]
+keys = 'iab<C-g>ucd<Esc>uu'
+
+[[case]]
+name = 'CTRL-G u then undo and redo'
+cursor = [1, 5]
+keys = 'iab<C-g>ucd<Esc>uu<C-r>'
+
+[[case]]
+name = 'CTRL-G u with nothing typed before'
+cursor = [1, 5]
+keys = 'i<C-g>uab<Esc>u'
+
+[[case]]
+name = 'CTRL-G u with a count'
+cursor = [1, 5]
+keys = '3ia<C-g>ub<Esc>'
+
+[[case]]
+name = 'CTRL-G u then the dot command'
+cursor = [1, 5]
+keys = 'iab<C-g>ucd<Esc>j.'
+
+[[case]]
+name = 'CTRL-G u at the end of a line'
+cursor = [1, 10]
+keys = 'a one<C-g>u two<Esc>u'
+
+[[case]]
+name = 'CTRL-G u over a line break'
+cursor = [1, 5]
+keys = 'iab<CR><C-g>ucd<Esc>u'

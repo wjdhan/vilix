@@ -1,0 +1,57 @@
+# The stack of location lists of a window: `:lolder`, `:lnewer` and
+# `:lhistory`, plain, with a count and at the ends of the stack, as
+# `stack.toml` has them for the quickfix lists. Three lists are made (three
+# entries, one entry, five entries); what follows the command shows which
+# list is the current one.
+
+[[product]]
+name = '{at}:{cmd} then {then}'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<Esc>gg:lvimgrep /two/g %<CR>:lvimgrep /one/ %<CR>:lvimgrep /e/g %<CR>{at}:{cmd}<CR>{then}'
+axes = [
+  [
+    { at = '' },
+    { at = ':lolder<CR>' },
+    { at = ':lolder 2<CR>' },
+  ],
+  [
+    { cmd = 'lolder' },
+    { cmd = 'lol' },
+    { cmd = '2lolder' },
+    { cmd = 'lolder 2' },
+    { cmd = '9lolder' },
+    { cmd = 'lnewer' },
+    { cmd = 'lnew' },
+    { cmd = '2lnewer' },
+    { cmd = 'lnewer 9' },
+    { cmd = 'lhistory' },
+    { cmd = 'lhi' },
+  ],
+  [
+    { then = ':llast<CR>' },
+    { then = ':lopen<CR>' },
+  ],
+]
+
+[[case]]
+name = 'a new list after lolder takes the place of the newer ones'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<Esc>gg:lvimgrep /two/g %<CR>:lvimgrep /one/ %<CR>:lvimgrep /e/g %<CR>:lolder 2<CR>:lvimgrep /four/ %<CR>:lnewer<CR>:lopen<CR>'
+
+[[case]]
+name = 'each list keeps its current entry'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<Esc>gg:lvimgrep /two/g %<CR>:lnext<CR>:lvimgrep /e/g %<CR>:llast<CR>:lolder<CR>:ll<CR>'
+
+[[case]]
+name = 'the open window follows lolder'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<Esc>gg:lvimgrep /two/g %<CR>:lvimgrep /one/ %<CR>:lopen<CR>:lolder<CR>'
+
+[[case]]
+name = 'the oldest of eleven lists is forgotten'
+keys = ':e zza<CR>ia b c d e f<CR>g h i j k<Esc>gg:lvimgrep /a/ %<CR>:lvimgrep /b/ %<CR>:lvimgrep /c/ %<CR>:lvimgrep /d/ %<CR>:lvimgrep /e/ %<CR>:lvimgrep /f/ %<CR>:lvimgrep /g/ %<CR>:lvimgrep /h/ %<CR>:lvimgrep /i/ %<CR>:lvimgrep /j/ %<CR>:lvimgrep /k/ %<CR>:lolder 9<CR>:lopen<CR>'
+
+[[case]]
+name = 'lolder goes through the lists of its window only'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<Esc>gg:lvimgrep /two/g %<CR><C-w>s:lvimgrep /one/ %<CR><C-w>j:lolder<CR>:lopen<CR>'
+
+[[case]]
+name = 'the lists of the window that was split off are a copy'
+keys = ':e zza<CR>ione two<CR>three two two<CR>four<Esc>gg:lvimgrep /two/g %<CR>:lvimgrep /one/ %<CR><C-w>s:lolder<CR>:lnext<CR><C-w>j:lopen<CR>'

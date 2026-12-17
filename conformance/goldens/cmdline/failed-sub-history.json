@@ -1,0 +1,8 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":":2<CR>:s/missing/y/|d<CR>q:","input":"5e8275933969c2c6","text":"2\ns/missing/y/|d\n\n","cursor":[3,0],"registers":{"/":{"text":"missing","type":"charwise"},":":{"text":"2","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":":s/missing/y/|d<CR>q:","input":"bec3bd4f600cce1d","text":"s/missing/y/|d\n\n","cursor":[2,0],"registers":{"/":{"text":"missing","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":":s/one/y/|d<CR>q:","input":"e7419a68d44df8c9","text":"s/one/y/|d\n\n","cursor":[2,0],"registers":{"\"":{"text":"y two\n","type":"linewise"},"/":{"text":"one","type":"charwise"},"1":{"text":"y two\n","type":"linewise"},":":{"text":"s/one/y/|d","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}}
+  ]
+}

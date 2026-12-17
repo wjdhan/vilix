@@ -1,0 +1,119 @@
+# Cursor-driven window movement, including far jumps and end-of-buffer.
+
+[defaults]
+buffer = """
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+"""
+
+[[case]]
+name = '60j'
+keys = '60j'
+options = { scrolloff = 3 }
+
+[[case]]
+name = '60j31k'
+keys = '60j31k'
+options = { scrolloff = 3 }
+
+[[case]]
+name = '30j'
+keys = '30j'
+options = { scrolloff = 3 }
+
+[[case]]
+name = '99j'
+keys = '99j'
+options = { scrolloff = 3 }
+
+[[case]]
+name = '30j:setlocal scrolloff=4<CR>'
+keys = '30j:setlocal scrolloff=4<CR>'
+
+[[case]]
+name = '30j9k:set scrolloff=5<CR>'
+keys = '30j9k:set scrolloff=5<CR>'
+
+[[case]]
+buffer = "abcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\nabcdef\n"
+name = 'split a line at the bottom margin'
+keys = '21j$i<CR><Esc>'
+options = { scrolloff = 3 }

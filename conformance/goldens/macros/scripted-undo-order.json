@@ -1,0 +1,7 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"undo register changing the lower line first","input":"a4f50c3ca2774217","text":"ne two\nhree four\nfive six\n","cursor":[2,0],"registers":{"\"":{"text":"n","type":"charwise"},"-":{"text":"n","type":"charwise"},":":{"text":"2","type":"charwise"},"a":{"text":":2\rxkx","type":"charwise"}},"marks":{"'":[1,0],".":[2,0],"[":[1,0],"]":[2,0]}},
+    {"name":"redo register changing the lower line first","input":"e8fe00013a3f1dd5","text":"e two\nree four\nfive six\n","cursor":[2,0],"registers":{"\"":{"text":"n","type":"charwise"},"-":{"text":"n","type":"charwise"},":":{"text":"2","type":"charwise"},"a":{"text":":2\rxkx","type":"charwise"}},"marks":{"'":[1,0],".":[1,0],"[":[1,0],"]":[2,0]}}
+  ]
+}

@@ -1,0 +1,7 @@
+[defaults]
+buffer = "one TWO 1\nthree FOUR 2\nfive SIX 3\n"
+
+[[product]]
+name = '{sel}{op}'
+keys = '{sel}{op}'
+axes = [[{ sel = 'vl' }, { sel = 'v2w' }, { sel = 'GV' }], [{ op = 'd' }, { op = 'x' }, { op = 'X' }, { op = 'D' }, { op = 'cX<Esc>' }, { op = 'sX<Esc>' }, { op = 'SX<Esc>' }, { op = 'CX<Esc>' }, { op = 'RX<Esc>' }, { op = 'y' }, { op = 'Y' }, { op = '<lt>' }, { op = '>' }, { op = '~' }, { op = 'u' }, { op = 'U' }, { op = 'g?' }, { op = 'J' }, { op = 'gJ' }, { op = 'gq' }, { op = 'gw' }, { op = '=' }, { op = 'r!' }]]

@@ -1,0 +1,11 @@
+[[product]]
+name = 'still on a wide character: {keys}'
+keys = '{keys}'
+buffer = '한글'
+axes = [[{keys='d<C-v>0'}, {keys='c<C-v>0'}, {keys='2d<C-v>0'}]]
+
+[[product]]
+name = 'still on a tab: {keys}'
+keys = '{keys}'
+buffer = "\tabc\n"
+axes = [[{keys='d<C-v>0'}, {keys='c<C-v>0'}]]

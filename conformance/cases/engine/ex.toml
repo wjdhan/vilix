@@ -1,0 +1,21 @@
+# `:` reaches the command line.
+
+[defaults]
+buffer = """
+one
+two
+three
+"""
+
+[[case]]
+name = ': and <Esc>'
+cursor = [2, 1]
+keys = ':<Esc>'
+
+[[case]]
+name = ': runs a command'
+keys = ':3<CR>'
+
+[[case]]
+name = ': after a pending Operator gives the Operator up'
+keys = 'd<Esc>:2<CR>'

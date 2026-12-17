@@ -1,0 +1,51 @@
+# `ignorecase` and `smartcase` under the values that are not the Oracle's:
+# `/` and `?` plain, with a count and with a count past the last match, and
+# the word searches, which `smartcase` does not reach.
+
+[[product]]
+name = '{n}{key}{pat} with smartcase alone'
+keys = '{n}{key}{pat}<CR>'
+buffer = "x Foo foo f.o foobar Foo\nFOO foo fOO\n  f*o Foo\n"
+cursor = [2, 4]
+options = { smartcase = true }
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = 'foo' }, { pat = 'Foo' }, { pat = '\cfoo' }],
+  [{ n = '' }, { n = '2' }, { n = '9' }],
+]
+
+[[product]]
+name = '{n}{key}{pat} with ignorecase'
+keys = '{n}{key}{pat}<CR>'
+buffer = "x Foo foo f.o foobar Foo\nFOO foo fOO\n  f*o Foo\n"
+cursor = [2, 4]
+options = { ignorecase = true }
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = 'foo' }, { pat = 'Foo' }, { pat = 'FOO' }, { pat = '\Cfoo' }, { pat = '\cFOO' }, { pat = 'f.o' }, { pat = '[a-f]oo' }, { pat = '\<lt>foo\>' }, { pat = '\u\l\l' }, { pat = '[[:upper:]]OO' }],
+  [{ n = '' }, { n = '2' }, { n = '9' }],
+]
+
+[[product]]
+name = '{n}{key}{pat} with ignorecase and smartcase'
+keys = '{n}{key}{pat}<CR>'
+buffer = "x Foo foo f.o foobar Foo\nFOO foo fOO\n  f*o Foo\n"
+cursor = [2, 4]
+options = { ignorecase = true, smartcase = true }
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = 'foo' }, { pat = 'Foo' }, { pat = 'FOO' }, { pat = 'fOO' }, { pat = '\Cfoo' }, { pat = '\cFOO' }, { pat = '\Sfoo' }, { pat = 'foo\>' }, { pat = '[F]oo' }, { pat = 'zOO' }],
+  [{ n = '' }, { n = '2' }, { n = '9' }],
+]
+
+[[product]]
+name = '{at}{n}{key} with {name}'
+keys = '{at}{n}{key}'
+buffer = "x Foo foo f.o foobar Foo\nFOO foo fOO f.o\n  f*o Foo foo f*o\n"
+options = { ignorecase = true, smartcase = true }
+axes = [
+  [{ name = 'ignorecase and smartcase' }],
+  [{ at = 'gg0w' }, { at = '2G0' }, { at = '2Gw' }, { at = 'G$' }],
+  [{ key = '*' }, { key = '#' }, { key = 'g*' }, { key = 'g#' }, { key = '*n' }, { key = '#N' }],
+  [{ n = '' }, { n = '2' }, { n = '9' }],
+]

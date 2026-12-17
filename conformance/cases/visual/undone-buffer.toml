@@ -1,0 +1,207 @@
+# The state after `u` of a Visual delete or yank that reaches the end of the buffer.# Cut by ticket 85: these differed from the Oracle when it ended. Keys, buffers and
+# Goldens are as probed.
+
+[[case]]
+name = "two lines: v$du"
+keys = "v$du"
+buffer = "one\ntwo\n"
+
+[[case]]
+name = "three lines: v$du"
+keys = "v$du"
+buffer = "one\ntwo\nthree\n"
+
+[[case]]
+name = "three lines: jv$du"
+keys = "jv$du"
+buffer = "one\ntwo\nthree\n"
+
+[[case]]
+name = "an empty last line: Vjdu"
+keys = "Vjdu"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: GVkdu"
+keys = "GVkdu"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: GVggdu"
+keys = "GVggdu"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: VGdu"
+keys = "VGdu"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: Gvdu"
+keys = "Gvdu"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: G$vdu"
+keys = "G$vdu"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: Gv$du"
+keys = "Gv$du"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: Gvkdu"
+keys = "Gvkdu"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: vGdu"
+keys = "vGdu"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: vG$du"
+keys = "vG$du"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: v$du"
+keys = "v$du"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: vjdu"
+keys = "vjdu"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: jv$du"
+keys = "jv$du"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: jvj$du"
+keys = "jvj$du"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty last line: Gv0du"
+keys = "Gv0du"
+buffer = "one\n\n"
+
+[[case]]
+name = "an empty line between: GVdu"
+keys = "GVdu"
+buffer = "one\n\ntwo\n"
+
+[[case]]
+name = "an empty line between: v$du"
+keys = "v$du"
+buffer = "one\n\ntwo\n"
+
+[[case]]
+name = "an empty line between: vjdu"
+keys = "vjdu"
+buffer = "one\n\ntwo\n"
+
+[[case]]
+name = "an empty line between: jv$du"
+keys = "jv$du"
+buffer = "one\n\ntwo\n"
+
+[[case]]
+name = "only empty lines: Vjdu"
+keys = "Vjdu"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: GVdu"
+keys = "GVdu"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: GVkdu"
+keys = "GVkdu"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: GVggdu"
+keys = "GVggdu"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: VGdu"
+keys = "VGdu"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: jVdu"
+keys = "jVdu"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: jVjdu"
+keys = "jVjdu"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: vdu"
+keys = "vdu"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: Gvdu"
+keys = "Gvdu"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: G$vdu"
+keys = "G$vdu"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: Gv$du"
+keys = "Gv$du"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: Gvkdu"
+keys = "Gvkdu"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: vGdu"
+keys = "vGdu"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: vG$du"
+keys = "vG$du"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: v$du"
+keys = "v$du"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: vjdu"
+keys = "vjdu"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: jv$du"
+keys = "jv$du"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: jvj$du"
+keys = "jvj$du"
+buffer = "\n\n"
+
+[[case]]
+name = "only empty lines: Gv0du"
+keys = "Gv0du"
+buffer = "\n\n"

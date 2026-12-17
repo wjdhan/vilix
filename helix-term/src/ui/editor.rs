@@ -1,72 +1,113 @@
 use crate::{
     commands::{self, OnKeyCallback, OnKeyCallbackKind},
     compositor::{Component, Context, Event, EventResult},
-    events::{OnModeSwitch, PostCommand},
     handlers::completion::CompletionItem,
-    key,
-    keymap::{KeymapResult, Keymaps},
+    key, shift,
     ui::{
         document::{render_document, LinePos, TextRenderer},
         statusline,
         text_decorations::{self, Decoration, DecorationManager, InlineDiagnostics},
         Completion, ProgressSpinners,
     },
+    vim::{self, Input},
 };
 
 use helix_core::{
     diagnostic::NumberOrString,
     graphemes::{next_grapheme_boundary, prev_grapheme_boundary},
-    movement::Direction,
     syntax::{self, OverlayHighlights},
     text_annotations::TextAnnotations,
     unicode::width::UnicodeWidthStr,
-    visual_offset_from_block, Change, Position, Range, Selection, Transaction,
+    visual_offset_from_block, Position, Selection,
 };
 use helix_view::{
     annotations::diagnostics::DiagnosticFilter,
-    document::{Mode, SCRATCH_BUFFER_NAME},
+    document::Mode,
     editor::{CompleteAction, CursorShapeConfig},
     graphics::{Color, CursorKind, Modifier, Rect, Style},
     input::{KeyEvent, MouseButton, MouseEvent, MouseEventKind},
     keyboard::{KeyCode, KeyModifiers},
     Document, Editor, Theme, View, ViewId,
 };
-use std::{mem::take, num::NonZeroUsize, ops, path::PathBuf, rc::Rc};
+use std::{mem::take, ops, rc::Rc};
 
 use tui::{buffer::Buffer as Surface, text::Span};
 
 pub struct EditorView {
-    pub keymaps: Keymaps,
+    /// The vim engine: every key that reaches the editor goes through it.
+    vim: vim::Engine,
     on_next_key: Option<(OnKeyCallback, OnKeyCallbackKind)>,
     pseudo_pending: Vec<KeyEvent>,
-    pub(crate) last_insert: (commands::MappableCommand, Vec<InsertEvent>),
     pub(crate) completion: Option<Completion>,
+    /// The line of the cursor, its number first, and the cursor in it, as
+    /// they were typed when `CTRL-N` or `CTRL-P` first went to a completion
+    /// of the automatic popup.
+    completion_typed: Option<(usize, String, usize)>,
     spinners: ProgressSpinners,
     /// Tracks if the terminal window is focused by reaction to terminal focus events
     terminal_focused: bool,
+    /// The mouse button that went down as a chord: it does nothing more
+    /// when it comes up.
+    chord_button: Option<MouseButton>,
 }
 
-#[derive(Debug, Clone)]
-pub enum InsertEvent {
-    Key(KeyEvent),
-    CompletionApply {
-        trigger_offset: usize,
-        changes: Vec<Change>,
+/// What a mouse event is of a chord.
+enum Click {
+    /// The button went down: `chord` after `typed`, on the position `pos`
+    /// of the text in `window`.
+    Chord {
+        chord: vim::misc::Chord,
+        typed: vim::misc::Typed,
+        pos: usize,
+        window: ViewId,
     },
-    TriggerCompletion,
-    RequestCompletion,
+    /// The button comes up again.
+    Release,
+}
+
+impl Default for EditorView {
+    fn default() -> Self {
+        Self {
+            vim: vim::Engine::default(),
+            on_next_key: None,
+            pseudo_pending: Vec::new(),
+            completion: None,
+            completion_typed: None,
+            spinners: ProgressSpinners::default(),
+            terminal_focused: true,
+            chord_button: None,
+        }
+    }
 }
 
 impl EditorView {
-    pub fn new(keymaps: Keymaps) -> Self {
-        Self {
-            keymaps,
-            on_next_key: None,
-            pseudo_pending: Vec::new(),
-            last_insert: (commands::MappableCommand::normal_mode, Vec::new()),
-            completion: None,
-            spinners: ProgressSpinners::default(),
-            terminal_focused: true,
+    pub(crate) fn render_next_input_hint(
+        &self,
+        prompt: Option<&super::Prompt>,
+        area: Rect,
+        surface: &mut Surface,
+        cx: &mut Context,
+    ) {
+        if self.terminal_focused
+            && self.completion.is_none()
+            && self.on_next_key.is_none()
+            && cx.editor.autoinfo.is_none()
+            && !cx
+                .editor
+                .get_status()
+                .is_some_and(|(message, _)| message.contains('\n'))
+            && cx.editor.ex.confirm.is_none()
+            && cx.editor.ex.confirming.is_none()
+            && cx.editor.ex.question.is_none()
+            && cx.editor.config().auto_info
+        {
+            let hint = match prompt {
+                Some(prompt) => prompt.next_input_hint(&self.vim, cx.editor),
+                None => self.vim.next_input_hint(cx.editor),
+            };
+            if let Some(hint) = hint {
+                super::info::render_hint(hint, area, surface, cx);
+            }
         }
     }
 
@@ -84,19 +125,28 @@ impl EditorView {
         is_focused: bool,
     ) {
         let inner = view.inner_area(doc);
-        let area = view.area;
         let theme = &editor.theme;
         let config = editor.config();
         let loader = editor.syn_loader.load();
+
+        // a window made so small that it has no room for text
+        // (`winminheight` and `winminwidth` can be 0) is its border and its
+        // status line
+        if inner.width == 0 || inner.height == 0 {
+            return self.render_view_frame(editor, doc, view, viewport, surface, is_focused);
+        }
 
         let view_offset = doc.view_offset(view.id);
 
         let text_annotations = view.text_annotations(doc, Some(theme));
         let mut decorations = DecorationManager::default();
 
-        if is_focused && config.cursorline {
+        // as in vim, in every window that has the option on, and with the
+        // colour columns painted over the cursor line
+        if view.options.values.cursorline {
             decorations.add_decoration(Self::cursorline(doc, view, theme));
         }
+        decorations.add_decoration(Self::colorcolumn(doc, view, theme, &text_annotations));
 
         if is_focused && config.cursorcolumn {
             Self::highlight_cursorcolumn(doc, view, surface, theme, inner, &text_annotations);
@@ -144,6 +194,7 @@ impl EditorView {
         }
 
         Self::doc_diagnostics_highlights_into(doc, theme, &mut overlays);
+        vim::search::highlights(editor, view, doc, &mut overlays);
 
         if is_focused {
             if config.lsp.auto_document_highlight {
@@ -154,14 +205,30 @@ impl EditorView {
             if let Some(tabstops) = Self::tabstop_highlights(doc, theme) {
                 overlays.push(tabstops);
             }
-            overlays.push(Self::doc_selection_highlights(
-                editor.mode(),
-                doc,
-                view,
-                theme,
-                &config.cursor_shape,
-                self.terminal_focused,
-            ));
+            let composing = vim::ranges::highlight(editor, view, doc, &mut overlays);
+            if !composing && editor.mode() == Mode::VisualLine {
+                let range = doc.selection(view.id).primary();
+                let text = doc.text().slice(..);
+                let start = text.line_to_char(text.char_to_line(range.from()));
+                let last = text.char_to_line(range.to().saturating_sub(1));
+                let end = text.line_to_char((last + 1).min(text.len_lines()));
+                if let Some(highlight) = theme.find_highlight("ui.selection.primary") {
+                    overlays.push(OverlayHighlights::Homogeneous {
+                        highlight,
+                        ranges: std::iter::once(start..end).collect(),
+                    });
+                }
+            }
+            if !composing {
+                overlays.push(Self::doc_selection_highlights(
+                    editor.mode(),
+                    doc,
+                    view,
+                    theme,
+                    &config.cursor_shape,
+                    self.terminal_focused,
+                ));
+            }
             if let Some(overlay) = Self::highlight_focused_view_elements(view, doc, theme) {
                 overlays.push(overlay);
             }
@@ -179,8 +246,6 @@ impl EditorView {
                 &mut decorations,
             );
         }
-
-        Self::render_rulers(editor, doc, view, inner, surface, theme);
 
         let primary_cursor = doc
             .selection(view.id)
@@ -217,10 +282,53 @@ impl EditorView {
             decorations,
         );
 
+        if config.inline_diagnostics.disabled()
+            && config.end_of_line_diagnostics == DiagnosticFilter::Disable
+        {
+            Self::render_diagnostics(doc, view, inner, surface, theme);
+        }
+
+        self.render_view_frame(editor, doc, view, viewport, surface, is_focused);
+    }
+
+    /// The one status line of `laststatus=3`: that of the current window,
+    /// below all windows and as wide as the screen.
+    fn render_global_status_line(&self, editor: &Editor, surface: &mut Surface) {
+        let Some((view, _)) = editor.tree.views().find(|(_, is_focused)| *is_focused) else {
+            return;
+        };
+        let Some(doc) = editor.document(view.doc) else {
+            return;
+        };
+        let area = editor.tree.area();
+        let Some(row) = editor.tree.bottom().checked_sub(1) else {
+            return;
+        };
+        let line = Rect::new(area.x, row, area.width, 1);
+        // the windows drew their borders down to this line
+        for x in line.left()..line.right() {
+            surface[(x, line.y)].set_symbol(" ");
+        }
+        let mut context = statusline::RenderContext::new(editor, doc, view, true, &self.spinners);
+        statusline::render(&mut context, line, surface);
+    }
+
+    /// What a window shows around its text: the border to its right and its
+    /// status line.
+    fn render_view_frame(
+        &self,
+        editor: &Editor,
+        doc: &Document,
+        view: &View,
+        viewport: Rect,
+        surface: &mut Surface,
+        is_focused: bool,
+    ) {
+        let area = view.area;
         // if we're not at the edge of the screen, draw a right border
-        if viewport.right() != view.area.right() {
+        if viewport.right() != area.right() {
             let x = area.right();
-            let border_style = theme.get("ui.window");
+            let border_style = editor.theme.get("ui.window");
             for y in area.top()..area.bottom() {
                 surface[(x, y)]
                     .set_symbol(tui::symbols::line::VERTICAL)
@@ -228,11 +336,21 @@ impl EditorView {
                     .set_style(border_style);
             }
         }
-
-        if config.inline_diagnostics.disabled()
-            && config.end_of_line_diagnostics == DiagnosticFilter::Disable
-        {
-            Self::render_diagnostics(doc, view, inner, surface, theme);
+        if area.width == 0 || area.height == 0 || !view.status_line {
+            return;
+        }
+        if editor.global_status_line() {
+            // the one status line is drawn after the windows; the line of
+            // a window that is not at the bottom separates it from the next
+            if area.bottom() < editor.tree.bottom() {
+                let style = editor.theme.get("ui.window");
+                for x in area.left()..area.right() {
+                    surface[(x, area.bottom() - 1)]
+                        .set_symbol(tui::symbols::line::HORIZONTAL)
+                        .set_style(style);
+                }
+            }
+            return;
         }
 
         let statusline_area = view
@@ -246,34 +364,86 @@ impl EditorView {
         statusline::render(&mut context, statusline_area, surface);
     }
 
-    pub fn render_rulers(
-        editor: &Editor,
+    /// Paints the columns of the option `colorcolumn` on the lines of the
+    /// text, as vim does: also where a line has ended, and not below the
+    /// last line. A column counts on through the screen rows of a wrapped
+    /// line, and moves with the text of a window scrolled sideways.
+    pub fn colorcolumn(
         doc: &Document,
         view: &View,
-        viewport: Rect,
-        surface: &mut Surface,
         theme: &Theme,
-    ) {
-        let editor_rulers = &editor.config().rulers;
-        let ruler_theme = theme
+        text_annotations: &TextAnnotations,
+    ) -> impl Decoration {
+        // the option `colorcolumn`, which a language may give with `rulers`
+        // while the window has not set it
+        let colorcolumn = helix_view::options::Options::colorcolumns(
+            &view.options.values.colorcolumn,
+            doc.text_width(),
+        );
+        let columns = doc
+            .language_config()
+            .and_then(|config| config.rulers.clone())
+            .filter(|_| !view.options.is_set(helix_view::options::Opt::Colorcolumn))
+            .unwrap_or(colorcolumn);
+        let style = theme
             .try_get("ui.virtual.ruler")
             .unwrap_or_else(|| Style::default().bg(Color::Red));
 
-        let rulers = doc
-            .language_config()
-            .and_then(|config| config.rulers.as_ref())
-            .unwrap_or(editor_rulers);
+        let text = doc.text().slice(..);
+        let inner = view.inner_area(doc);
+        let offset = doc.view_offset(view.id);
+        let text_format = doc.text_format(inner.width, None);
+        let wraps = text_format.soft_wrap;
+        // the screen rows of the first line that are above the window
+        let top_line = text.char_to_line(offset.anchor.min(text.len_chars()));
+        let mut rows_above = None;
+        if wraps && !columns.is_empty() {
+            let start = text.line_to_char(top_line);
+            let anchor_row = visual_offset_from_block(
+                text,
+                start,
+                offset.anchor,
+                &text_format,
+                text_annotations,
+            )
+            .0
+            .row;
+            rows_above = Some(anchor_row + offset.vertical_offset);
+        }
+        // the line after the last line break is no line of the text
+        let lines =
+            text.len_lines() - usize::from(text.line(text.len_lines() - 1).len_chars() == 0);
+        // the line the last row was of, and which of its rows that was
+        let mut last: Option<(usize, usize)> = None;
 
-        let view_offset = doc.view_offset(view.id);
-
-        rulers
-            .iter()
-            // View might be horizontally scrolled, convert from absolute distance
-            // from the 1st column to relative distance from left of viewport
-            .filter_map(|ruler| ruler.checked_sub(1 + view_offset.horizontal_offset as u16))
-            .filter(|ruler| ruler < &viewport.width)
-            .map(|ruler| viewport.clip_left(ruler).with_width(1))
-            .for_each(|area| surface.set_style(area, ruler_theme))
+        move |renderer: &mut TextRenderer, pos: LinePos| {
+            let row = match last {
+                Some((line, row)) if line == pos.doc_line => row + 1,
+                None if pos.doc_line == top_line => rows_above.unwrap_or(0),
+                _ => 0,
+            };
+            last = Some((pos.doc_line, row));
+            if pos.doc_line >= lines || inner.width == 0 {
+                return;
+            }
+            let width = usize::from(inner.width);
+            for column in &columns {
+                let Some(column) = usize::from(*column).checked_sub(1) else {
+                    continue;
+                };
+                let x = if wraps {
+                    (column / width == row).then_some(column % width)
+                } else {
+                    column
+                        .checked_sub(offset.horizontal_offset)
+                        .filter(|x| *x < width)
+                };
+                if let Some(x) = x {
+                    let cell = Rect::new(inner.x + x as u16, pos.visual_line, 1, 1);
+                    renderer.set_style(cell, style);
+                }
+            }
+        }
     }
 
     fn viewport_byte_range(
@@ -559,15 +729,21 @@ impl EditorView {
 
         let cursor_scope = match mode {
             Mode::Insert => theme.find_highlight_exact("ui.cursor.insert"),
-            Mode::Select => theme.find_highlight_exact("ui.cursor.select"),
-            Mode::Normal => theme.find_highlight_exact("ui.cursor.normal"),
+            Mode::Normal
+            | Mode::OperatorPending
+            | Mode::Visual
+            | Mode::VisualLine
+            | Mode::VisualBlock => theme.find_highlight_exact("ui.cursor.normal"),
         }
         .unwrap_or(base_cursor_scope);
 
         let primary_cursor_scope = match mode {
             Mode::Insert => theme.find_highlight_exact("ui.cursor.primary.insert"),
-            Mode::Select => theme.find_highlight_exact("ui.cursor.primary.select"),
-            Mode::Normal => theme.find_highlight_exact("ui.cursor.primary.normal"),
+            Mode::Normal
+            | Mode::OperatorPending
+            | Mode::Visual
+            | Mode::VisualLine
+            | Mode::VisualBlock => theme.find_highlight_exact("ui.cursor.primary.normal"),
         }
         .unwrap_or(base_primary_cursor_scope);
 
@@ -659,9 +835,9 @@ impl EditorView {
         Some(OverlayHighlights::Homogeneous { highlight, ranges })
     }
 
-    /// Render bufferline at the top
+    /// The `bufferline` setting: one label per open buffer, the one of the
+    /// current window marked, a changed one with `[+]`.
     pub fn render_bufferline(editor: &Editor, viewport: Rect, surface: &mut Surface) {
-        let scratch = PathBuf::from(SCRATCH_BUFFER_NAME); // default filename to use for scratch buffer
         surface.clear_with(
             viewport,
             editor
@@ -686,11 +862,9 @@ impl EditorView {
         for doc in editor.documents() {
             let fname = doc
                 .path()
-                .unwrap_or(&scratch)
-                .file_name()
-                .unwrap_or_default()
-                .to_str()
-                .unwrap_or_default();
+                .and_then(|p| p.file_name())
+                .and_then(|s| s.to_str())
+                .unwrap_or("[No Name]");
 
             let style = if current_doc == doc.id() {
                 bufferline_active
@@ -699,7 +873,79 @@ impl EditorView {
             };
 
             let text = format!(" {}{} ", fname, if doc.is_modified() { "[+]" } else { "" });
-            let used_width = viewport.x.saturating_sub(x);
+            let used_width = x.saturating_sub(viewport.x);
+            let rem_width = surface.area.width.saturating_sub(used_width);
+
+            x = surface
+                .set_stringn(x, viewport.y, &text, rem_width as usize, style)
+                .0;
+
+            if x >= surface.area.right() {
+                break;
+            }
+        }
+    }
+
+    /// One label per page, named for its current window. A change in any
+    /// window of the page marks the label, including on inactive pages.
+    pub fn render_tabline(editor: &Editor, viewport: Rect, surface: &mut Surface) {
+        surface.clear_with(
+            viewport,
+            editor
+                .theme
+                .try_get("ui.bufferline.background")
+                .unwrap_or_else(|| editor.theme.get("ui.statusline")),
+        );
+
+        let bufferline_active = editor
+            .theme
+            .try_get("ui.bufferline.active")
+            .unwrap_or_else(|| {
+                editor
+                    .theme
+                    .get("ui.statusline")
+                    .add_modifier(Modifier::BOLD)
+            });
+
+        let bufferline_inactive = editor
+            .theme
+            .try_get("ui.bufferline")
+            .unwrap_or_else(|| editor.theme.get("ui.statusline.inactive"));
+
+        let mut x = viewport.x;
+        for page in 0..editor.tree.tab_count() {
+            let view = editor.tree.get(editor.tree.tab_focus(page));
+            let doc = &editor.documents[&view.doc];
+            let modified = editor
+                .tree
+                .tab_windows(page)
+                .any(|(_, v)| editor.documents[&v.doc].is_modified());
+            let fname = doc
+                .path()
+                .and_then(|p| p.file_name())
+                .and_then(|s| s.to_str())
+                .unwrap_or("[No Name]");
+
+            let style = if page == editor.tree.tab_index() {
+                bufferline_active
+            } else {
+                bufferline_inactive
+            };
+
+            let count = editor.tree.tab_windows(page).count();
+            let count = if count > 1 {
+                count.to_string()
+            } else {
+                String::new()
+            };
+            let mark = if modified { "+" } else { "" };
+            let gap = if count.is_empty() && !modified {
+                ""
+            } else {
+                " "
+            };
+            let text = format!(" {count}{mark}{gap}{fname} ");
+            let used_width = x.saturating_sub(viewport.x);
             let rem_width = surface.area.width.saturating_sub(used_width);
 
             x = surface
@@ -926,175 +1172,269 @@ impl EditorView {
         }
     }
 
-    /// Handle events by looking them up in `self.keymaps`. Returns None
-    /// if event was handled (a command was executed or a subkeymap was
-    /// activated). Only KeymapResult::{NotFound, Cancelled} is returned
-    /// otherwise.
-    fn handle_keymap_event(
-        &mut self,
-        mode: Mode,
-        cxt: &mut commands::Context,
-        event: KeyEvent,
-    ) -> Option<KeymapResult> {
-        let mut last_mode = mode;
-        self.pseudo_pending.extend(self.keymaps.pending());
-        let key_result = self.keymaps.get(mode, event);
-        cxt.editor.autoinfo = self.keymaps.sticky().map(|node| node.infobox());
+    /// Hands one input of the typeahead queue to whatever takes it: a Helix
+    /// command that waits for its next key, the completion popup, or the vim
+    /// engine.
+    fn handle_input(&mut self, cx: &mut commands::Context, input: Input) {
+        let typed = match input {
+            Input::Key(key) => Some(key),
+            Input::Text(_) => None,
+        };
+        let waited_for =
+            typed.is_some_and(|key| self.on_next_key(OnKeyCallbackKind::PseudoPending, cx, key));
 
-        let mut execute_command = |command: &commands::MappableCommand| {
-            command.execute(cxt);
-            helix_event::dispatch(PostCommand { command, cx: cxt });
-
-            let current_mode = cxt.editor.mode();
-            if current_mode != last_mode {
-                helix_event::dispatch(OnModeSwitch {
-                    old_mode: last_mode,
-                    new_mode: current_mode,
-                    cx: cxt,
-                });
-
-                // HAXX: if we just entered insert mode from normal, clear key buf
-                // and record the command that got us into this mode.
-                if current_mode == Mode::Insert {
-                    // how we entered insert mode is important, and we should track that so
-                    // we can repeat the side effect.
-                    self.last_insert.0 = command.clone();
-                    self.last_insert.1.clear();
+        if !waited_for {
+            let mut consumed = false;
+            if let (Mode::Insert, Some(key)) = (cx.editor.mode(), typed) {
+                // a key read after `CTRL-V` or `CTRL-K` is no key of the popup
+                consumed = (!self.vim.reads_specially()
+                    && (self.completion_takes(cx, key) || snippet_takes(cx, key)))
+                    || (!self.vim.is_insert_command(key)
+                        && self.on_next_key(OnKeyCallbackKind::Fallback, cx, key));
+            }
+            if !consumed {
+                self.vim.handle(cx, input);
+                if self.completion.is_some() && self.vim.completes() {
+                    // a completion begun with a key takes the place of the
+                    // automatic popup
+                    self.clear_completion(cx.editor);
                 }
             }
+        }
 
-            last_mode = current_mode;
+        self.on_next_key = cx.on_next_key_callback.take();
+        match (&self.on_next_key, typed) {
+            (Some((_, OnKeyCallbackKind::PseudoPending)), Some(key)) => {
+                self.pseudo_pending.push(key)
+            }
+            _ => self.pseudo_pending.clear(),
+        }
+    }
+
+    /// The vim engine, whose typeahead queue every key goes through.
+    pub fn vim(&mut self) -> &mut vim::Engine {
+        &mut self.vim
+    }
+
+    /// Handles one input that the typeahead queue handed out.
+    pub fn handle_input_event(
+        &mut self,
+        input: Input,
+        context: &mut crate::compositor::Context,
+    ) -> EventResult {
+        self.with_commands(context, |view, cx| view.handle_input(cx, input))
+    }
+
+    /// Has the vim engine run the Inherited command an Ex line asked for
+    /// by its name.
+    pub fn inherited(
+        &mut self,
+        name: &'static str,
+        context: &mut crate::compositor::Context,
+    ) -> EventResult {
+        self.with_commands(context, |view, cx| {
+            view.vim.inherited(cx, name);
+            // the command may wait for its next key, as a jump label does
+            if let Some(waits) = cx.on_next_key_callback.take() {
+                view.on_next_key = Some(waits);
+                view.pseudo_pending.clear();
+            }
+        })
+    }
+
+    /// The keys of a `:normal` are next: if Insert mode is on, they are
+    /// typed in Normal mode all the same.
+    pub fn normal_begins(&mut self, context: &mut crate::compositor::Context) -> EventResult {
+        self.with_commands(context, |view, cx| view.vim.leave_insert_for_keys(cx))
+    }
+
+    /// The keys of a `:normal` are over: if it was the command typed after
+    /// Insert-mode `CTRL-O`, Insert mode goes on.
+    pub fn normal_ended(&mut self, context: &mut crate::compositor::Context) -> EventResult {
+        // Ending :normal is not another command. In particular it must
+        // not clear an error that the scripted keys just reported.
+        if !self.vim.insert_waits_for_keys() {
+            return EventResult::Ignored(None);
+        }
+        let status = context.editor.status_msg.take();
+        let result = self.with_commands(context, |view, cx| view.vim.restart_insert(cx));
+        if context.editor.status_msg.is_none() {
+            context.editor.status_msg = status;
+        }
+        result
+    }
+
+    /// Hands the vim engine the line one of its commands read on the
+    /// command line; `None` if the line was given up.
+    pub fn line_read(
+        &mut self,
+        line: Option<String>,
+        context: &mut crate::compositor::Context,
+    ) -> EventResult {
+        self.with_commands(context, |view, cx| view.vim.line_read(cx, line))
+    }
+
+    /// Opens the cmdline window for the command line that was being typed:
+    /// `line`, with its cursor at the byte `cursor`.
+    pub fn open_cmdwin(
+        &mut self,
+        kind: char,
+        line: String,
+        cursor: usize,
+        context: &mut crate::compositor::Context,
+    ) -> EventResult {
+        self.with_commands(context, |view, cx| {
+            view.vim.cmdwin_from_line(cx, kind, line, cursor)
+        })
+    }
+
+    /// Runs `run` as the handling of one input: with a context for
+    /// commands, and with what follows every input after it.
+    fn with_commands(
+        &mut self,
+        context: &mut crate::compositor::Context,
+        run: impl FnOnce(&mut Self, &mut commands::Context),
+    ) -> EventResult {
+        let mut cx = commands::Context {
+            editor: context.editor,
+            count: None,
+            register: None,
+            callback: Vec::new(),
+            on_next_key_callback: None,
+            jobs: context.jobs,
         };
 
-        match &key_result {
-            KeymapResult::Matched(command) => {
-                execute_command(command);
-            }
-            KeymapResult::Pending(node) => cxt.editor.autoinfo = Some(node.infobox()),
-            KeymapResult::MatchedSequence(commands) => {
-                for command in commands {
-                    execute_command(command);
-                }
-            }
-            KeymapResult::NotFound | KeymapResult::Cancelled(_) => return Some(key_result),
+        cx.editor.reset_idle_timer();
+
+        // clear status
+        cx.editor.status_msg = None;
+
+        run(self, &mut cx);
+        self.show_pending_keys(cx.editor);
+
+        // appease borrowck
+        let callbacks = take(&mut cx.callback);
+
+        // if the command consumed the last view, skip the render.
+        // on the next loop cycle the Application will then terminate.
+        if cx.editor.should_close() {
+            return EventResult::Ignored(None);
         }
-        None
+
+        let replaying = self.vim.replay_waits();
+        let scrolloff = cx.editor.options.scrolloff();
+        let mode = cx.editor.mode();
+        let (view, doc) = current!(cx.editor);
+
+        // what the engine replays is one command: the window follows
+        // the cursor when the replay is over
+        if !replaying {
+            view.ensure_cursor_in_view(doc, scrolloff);
+        }
+
+        // Store a history state if not in insert mode. This also takes care of
+        // committing changes when leaving insert mode.
+        if mode != Mode::Insert {
+            doc.append_changes_to_history(view);
+        }
+        let callback = if callbacks.is_empty() {
+            None
+        } else {
+            let callback: crate::compositor::Callback = Box::new(move |compositor, cx| {
+                for callback in callbacks {
+                    callback(compositor, cx)
+                }
+            });
+            Some(callback)
+        };
+
+        EventResult::Consumed(callback)
     }
 
-    fn insert_mode(&mut self, cx: &mut commands::Context, event: KeyEvent) {
-        if let Some(keyresult) = self.handle_keymap_event(Mode::Insert, cx, event) {
-            match keyresult {
-                KeymapResult::NotFound => {
-                    if !self.on_next_key(OnKeyCallbackKind::Fallback, cx, event) {
-                        if let Some(ch) = event.char() {
-                            commands::insert::insert_char(cx, ch)
-                        }
-                    }
+    /// Lets the automatic popup of completions take `key` if it is one of
+    /// its keys. Returns whether it was.
+    ///
+    /// The popup never changes what another key does: `CTRL-N` and `CTRL-P`
+    /// move in it and put the completion they go to in the text, `CTRL-Y`
+    /// accepts that completion and `CTRL-E` puts back what was typed; both
+    /// take the popup away. Any other key leaves the completion that is in
+    /// the text there, as it does in an Insert completion of the Oracle,
+    /// and is then the key it is with no popup.
+    fn completion_takes(&mut self, cx: &mut commands::Context, key: KeyEvent) -> bool {
+        let Some(completion) = &mut self.completion else {
+            return false;
+        };
+        if self.vim.completes() {
+            // a completion begun with a key has the keys
+            self.clear_completion(cx.editor);
+            return false;
+        }
+        let selected = completion.has_selection();
+        let moves = key == crate::ctrl!('n') || key == crate::ctrl!('p');
+        let cancels = key == crate::ctrl!('e');
+        let accepts = key == crate::ctrl!('y');
+        if !(moves || cancels || accepts || selected) {
+            return false;
+        }
+        let mut compositor_cx = Context {
+            editor: cx.editor,
+            jobs: cx.jobs,
+            scroll: None,
+        };
+        if moves {
+            if !selected {
+                self.completion_typed = Some(line_in_front(compositor_cx.editor));
+            }
+            completion.handle_event(&Event::Key(key), &mut compositor_cx);
+            return true;
+        }
+        let event = if cancels || !selected {
+            // nothing is put in the text
+            Event::Key(crate::ctrl!('c'))
+        } else {
+            Event::Key(key!(Enter))
+        };
+        completion.handle_event(&event, &mut compositor_cx);
+        let typed = self.completion_typed.take();
+        let placeholder = self.clear_completion(cx.editor);
+        if selected && !cancels {
+            // what the completion took the place of gives way to it in what
+            // the dot command repeats
+            let (line, text, cursor) = line_in_front(cx.editor);
+            if let Some((_, old, was)) = typed.filter(|typed| typed.0 == line) {
+                let old: Vec<char> = old.chars().collect();
+                let new: Vec<char> = text.chars().collect();
+                let common = old[..was]
+                    .iter()
+                    .zip(&new[..cursor])
+                    .take_while(|(a, b)| a == b)
+                    .count();
+                if old[was..] == new[cursor..] {
+                    let old: String = old[common..was].iter().collect();
+                    let new: String = new[common..cursor].iter().collect();
+                    self.vim.popup_completed(cx, &old, &new);
                 }
-                KeymapResult::Cancelled(pending) => {
-                    for ev in pending {
-                        match ev.char() {
-                            Some(ch) => commands::insert::insert_char(cx, ch),
-                            None => {
-                                if let KeymapResult::Matched(command) =
-                                    self.keymaps.get(Mode::Insert, ev)
-                                {
-                                    command.execute(cx);
-                                }
-                            }
-                        }
-                    }
-                }
-                _ => unreachable!(),
             }
         }
+        if let Some(callback) = placeholder {
+            // the key typed over the placeholder of a snippet
+            if cancels || accepts {
+                cx.on_next_key_callback = Some((callback, OnKeyCallbackKind::Fallback));
+            } else {
+                self.on_next_key = Some((callback, OnKeyCallbackKind::Fallback));
+            }
+        }
+        cancels || accepts
     }
 
-    fn command_mode(&mut self, mode: Mode, cxt: &mut commands::Context, event: KeyEvent) {
-        match (event, cxt.editor.count) {
-            // If the count is already started and the input is a number, always continue the count.
-            (key!(i @ '0'..='9'), Some(count)) => {
-                let i = i.to_digit(10).unwrap() as usize;
-                let count = count.get() * 10 + i;
-                if count > 100_000_000 {
-                    return;
-                }
-                cxt.editor.count = NonZeroUsize::new(count);
-            }
-            // A non-zero digit will start the count if that number isn't used by a keymap.
-            (key!(i @ '1'..='9'), None) if !self.keymaps.contains_key(mode, event) => {
-                let i = i.to_digit(10).unwrap() as usize;
-                cxt.editor.count = NonZeroUsize::new(i);
-            }
-            // special handling for repeat operator
-            (key!('.'), _) if self.keymaps.pending().is_empty() => {
-                for _ in 0..cxt.editor.count.map_or(1, NonZeroUsize::into) {
-                    // first execute whatever put us into insert mode
-                    self.last_insert.0.execute(cxt);
-                    let mut last_savepoint = None;
-                    let mut last_request_savepoint = None;
-                    // then replay the inputs
-                    for key in self.last_insert.1.clone() {
-                        match key {
-                            InsertEvent::Key(key) => self.insert_mode(cxt, key),
-                            InsertEvent::CompletionApply {
-                                trigger_offset,
-                                changes,
-                            } => {
-                                let (view, doc) = current!(cxt.editor);
-
-                                if let Some(last_savepoint) = last_savepoint.as_deref() {
-                                    doc.restore(view, last_savepoint, true);
-                                }
-
-                                let text = doc.text().slice(..);
-                                let cursor = doc.selection(view.id).primary().cursor(text);
-
-                                let shift_position = |pos: usize| -> usize {
-                                    (pos + cursor).saturating_sub(trigger_offset)
-                                };
-
-                                let tx = Transaction::change(
-                                    doc.text(),
-                                    changes.iter().cloned().map(|(start, end, t)| {
-                                        (shift_position(start), shift_position(end), t)
-                                    }),
-                                );
-                                doc.apply(&tx, view.id);
-                            }
-                            InsertEvent::TriggerCompletion => {
-                                last_savepoint = take(&mut last_request_savepoint);
-                            }
-                            InsertEvent::RequestCompletion => {
-                                let (view, doc) = current!(cxt.editor);
-                                last_request_savepoint = Some(doc.savepoint(view));
-                            }
-                        }
-                    }
-                }
-                cxt.editor.count = None;
-            }
-            _ => {
-                // set the count
-                cxt.count = cxt.editor.count;
-                // TODO: edge case: 0j -> reset to 1
-                // if this fails, count was Some(0)
-                // debug_assert!(cxt.count != 0);
-
-                // set the register
-                cxt.register = cxt.editor.selected_register.take();
-
-                let res = self.handle_keymap_event(mode, cxt, event);
-                if matches!(&res, Some(KeymapResult::NotFound)) {
-                    self.on_next_key(OnKeyCallbackKind::Fallback, cxt, event);
-                }
-                if self.keymaps.pending().is_empty() {
-                    cxt.editor.count = None
-                } else {
-                    cxt.editor.selected_register = cxt.register.take();
-                }
-            }
+    /// Shows the count and keys of the command being typed.
+    pub fn show_pending_keys(&self, editor: &mut Editor) {
+        let mut pending = self.vim.pending_keys();
+        for key in &self.pseudo_pending {
+            pending.push_str(&key.key_sequence_format());
         }
+        editor.pending_keys = pending;
+        editor.pending_register = self.vim.pending_register();
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -1114,7 +1454,6 @@ impl EditorView {
 
         let area = completion.area(size, editor);
         editor.last_completion = Some(CompleteAction::Triggered);
-        self.last_insert.1.push(InsertEvent::TriggerCompletion);
 
         // TODO : propagate required size on resize to completion too
         self.completion = Some(completion);
@@ -1123,30 +1462,15 @@ impl EditorView {
 
     pub fn clear_completion(&mut self, editor: &mut Editor) -> Option<OnKeyCallback> {
         self.completion = None;
+        self.completion_typed = None;
         let mut on_next_key: Option<OnKeyCallback> = None;
         editor.handlers.completions.request_controller.restart();
         editor.handlers.completions.active_completions.clear();
         if let Some(last_completion) = editor.last_completion.take() {
             match last_completion {
                 CompleteAction::Triggered => (),
-                CompleteAction::Applied {
-                    trigger_offset,
-                    changes,
-                    placeholder,
-                } => {
-                    self.last_insert.1.push(InsertEvent::CompletionApply {
-                        trigger_offset,
-                        changes,
-                    });
-                    on_next_key = placeholder.then_some(Box::new(|cx, key| {
-                        if let Some(c) = key.unmodified_char() {
-                            let (view, doc) = current!(cx.editor);
-                            if let Some(snippet) = &doc.active_snippet {
-                                doc.apply(&snippet.delete_placeholder(doc.text()), view.id);
-                            }
-                            commands::insert::insert_char(cx, c);
-                        }
-                    }))
+                CompleteAction::Applied { placeholder, .. } => {
+                    on_next_key = placeholder.then(over_placeholder)
                 }
                 CompleteAction::Selected { savepoint } => {
                     let (view, doc) = current!(editor);
@@ -1189,18 +1513,64 @@ impl EditorView {
     fn handle_non_key_input(&mut self, cxt: &mut commands::Context) {
         cxt.editor.status_msg = None;
         cxt.editor.reset_idle_timer();
-        // HACKS: create a fake key event that will never trigger any actual map
-        // and therefore simply acts as "dismiss"
+        // dismiss any pending keys: a key that no command reads acts as "dismiss"
         let null_key_event = KeyEvent {
             code: KeyCode::Null,
             modifiers: KeyModifiers::empty(),
         };
-        // dismiss any pending keys
         if let Some((on_next_key, _)) = self.on_next_key.take() {
             on_next_key(cxt, null_key_event);
         }
-        self.handle_keymap_event(cxt.editor.mode, cxt, null_key_event);
+        self.vim.cancel(cxt.editor);
         self.pseudo_pending.clear();
+        self.show_pending_keys(cxt.editor);
+    }
+
+    /// What `event` is of a chord, if anything: a mouse button going down
+    /// with CTRL or Shift held or after a key that begins a command, or
+    /// that button coming up again.
+    fn click_of(&mut self, event: &MouseEvent, editor: &Editor) -> Option<Click> {
+        use vim::misc::Chord;
+        let button = match event.kind {
+            MouseEventKind::Down(button) => button,
+            MouseEventKind::Up(button) if self.chord_button == Some(button) => {
+                self.chord_button = None;
+                return Some(Click::Release);
+            }
+            _ => return None,
+        };
+        self.chord_button = None;
+        if self.on_next_key.is_some() {
+            return None;
+        }
+        let typed = self.vim.typed();
+        let chord = Chord::of(
+            button,
+            event.modifiers == KeyModifiers::CONTROL,
+            event.modifiers == KeyModifiers::SHIFT,
+            typed.prefix,
+        )?;
+        // in Insert mode only `<S-LeftMouse>` is done
+        if editor.mode() == Mode::Insert && chord != Chord::Extend {
+            return None;
+        }
+        let at = editor.tree.views().find_map(|(view, _focus)| {
+            view.pos_at_screen_coords(&editor.documents[&view.doc], event.row, event.column, true)
+                .map(|pos| (pos, view.id))
+        });
+        // a chord that is done where nothing was clicked is done nowhere
+        let (pos, window) = match at {
+            None if chord.at_click() => return None,
+            None => (0, editor.tree.focus),
+            Some(at) => at,
+        };
+        self.chord_button = Some(button);
+        Some(Click::Chord {
+            chord,
+            typed,
+            pos,
+            window,
+        })
     }
 
     fn handle_mouse_event(
@@ -1249,36 +1619,18 @@ impl EditorView {
 
         match kind {
             MouseEventKind::Down(MouseButton::Left) => {
-                let editor = &mut cxt.editor;
-
-                if let Some((pos, view_id)) = pos_and_view(editor, row, column, true) {
+                if let Some((pos, view_id)) = pos_and_view(cxt.editor, row, column, true) {
+                    self.vim.mouse_down(cxt);
+                    let editor = &mut cxt.editor;
                     self.focus_view(editor, view_id);
-
-                    let doc = doc_mut!(editor, &view!(editor, view_id).doc);
-
-                    if modifiers == KeyModifiers::ALT {
-                        let selection = doc.selection(view_id).clone();
-                        doc.set_selection(view_id, selection.push(Range::point(pos)));
-                    } else if editor.mode == Mode::Select {
-                        // Discards non-primary selections for consistent UX with normal mode
-                        let primary = doc.selection(view_id).primary().put_cursor(
-                            doc.text().slice(..),
-                            pos,
-                            true,
-                        );
-                        editor.mouse_down_range = Some(primary);
-                        doc.set_selection(view_id, Selection::single(primary.anchor, primary.head));
-                    } else {
-                        doc.set_selection(view_id, Selection::point(pos));
-                    }
-
+                    self.vim.mouse_cursor(editor, pos);
                     editor.ensure_cursor_in_view(view_id);
 
                     return EventResult::Consumed(None);
                 }
 
-                if let Some((coords, view_id)) = gutter_coords_and_view(editor, row, column) {
-                    self.focus_view(editor, view_id);
+                if let Some((coords, view_id)) = gutter_coords_and_view(cxt.editor, row, column) {
+                    self.focus_view(cxt.editor, view_id);
 
                     let (view, doc) = current!(cxt.editor);
 
@@ -1306,34 +1658,28 @@ impl EditorView {
                     None => return EventResult::Ignored(None),
                 };
 
-                let mut selection = doc.selection(view.id).clone();
-                let primary = selection.primary_mut();
-                *primary = primary.put_cursor(doc.text().slice(..), pos, true);
-                doc.set_selection(view.id, selection);
                 let view_id = view.id;
+                self.vim.mouse_drag(cxt, pos);
                 cxt.editor.ensure_cursor_in_view(view_id);
                 EventResult::Consumed(None)
             }
 
-            MouseEventKind::ScrollUp | MouseEventKind::ScrollDown => {
-                let current_view = cxt.editor.tree.focus;
-
-                let direction = match event.kind {
-                    MouseEventKind::ScrollUp => Direction::Backward,
-                    MouseEventKind::ScrollDown => Direction::Forward,
-                    _ => unreachable!(),
+            MouseEventKind::ScrollUp
+            | MouseEventKind::ScrollDown
+            | MouseEventKind::ScrollLeft
+            | MouseEventKind::ScrollRight => {
+                let wheel = match event.kind {
+                    MouseEventKind::ScrollUp => vim::misc::Wheel::Up,
+                    MouseEventKind::ScrollDown => vim::misc::Wheel::Down,
+                    MouseEventKind::ScrollLeft => vim::misc::Wheel::Left,
+                    _ => vim::misc::Wheel::Right,
                 };
-
-                match pos_and_view(cxt.editor, row, column, false) {
-                    Some((_, view_id)) => cxt.editor.tree.focus = view_id,
-                    None => return EventResult::Ignored(None),
-                }
-
-                let offset = config.scroll_lines.unsigned_abs();
-                commands::scroll(cxt, offset, direction, false);
-
-                cxt.editor.tree.focus = current_view;
-                cxt.editor.ensure_cursor_in_view(current_view);
+                let Some((_, view_id)) = pos_and_view(cxt.editor, row, column, false) else {
+                    return EventResult::Ignored(None);
+                };
+                let page = modifiers.contains(KeyModifiers::SHIFT);
+                let lines = config.scroll_lines.unsigned_abs();
+                self.vim.wheel(cxt, view_id, wheel, page, lines);
 
                 EventResult::Consumed(None)
             }
@@ -1401,20 +1747,15 @@ impl EditorView {
                     return EventResult::Ignored(None);
                 }
 
-                if modifiers == KeyModifiers::ALT {
-                    commands::replace_selections_with_register(
-                        cxt.editor,
-                        config.mouse_yank_register,
-                        cxt.count(),
-                    );
-
-                    return EventResult::Consumed(None);
-                }
-
                 if let Some((pos, view_id)) = pos_and_view(editor, row, column, true) {
-                    let doc = doc_mut!(editor, &view!(editor, view_id).doc);
-                    doc.set_selection(view_id, Selection::point(pos));
+                    self.vim.mouse_down(cxt);
                     self.focus_view(cxt.editor, view_id);
+                    if cxt.editor.mode() != Mode::Insert {
+                        self.vim.middle_click(cxt, pos, config.mouse_yank_register);
+                        return EventResult::Consumed(None);
+                    }
+                    let doc = doc_mut!(cxt.editor, &view!(cxt.editor, view_id).doc);
+                    doc.set_selection(view_id, Selection::point(pos));
 
                     commands::paste(
                         cxt.editor,
@@ -1474,10 +1815,10 @@ impl Component for EditorView {
                 commands::paste_bracketed_value(&mut cx, contents.clone());
                 cx.editor.count = None;
 
-                let config = cx.editor.config();
+                let scrolloff = cx.editor.options.scrolloff();
                 let mode = cx.editor.mode();
                 let (view, doc) = current!(cx.editor);
-                view.ensure_cursor_in_view(doc, config.scrolloff);
+                view.ensure_cursor_in_view(doc, scrolloff);
 
                 // Store a history state if not in insert mode. Otherwise wait till we exit insert
                 // to include any edits to the paste in the history state.
@@ -1493,111 +1834,28 @@ impl Component for EditorView {
                 EventResult::Consumed(None)
             }
             Event::Key(mut key) => {
-                cx.editor.reset_idle_timer();
-                canonicalize_key(&mut key);
-
-                // clear status
-                cx.editor.status_msg = None;
-
-                let mode = cx.editor.mode();
-
-                if !self.on_next_key(OnKeyCallbackKind::PseudoPending, &mut cx, key) {
-                    match mode {
-                        Mode::Insert => {
-                            // let completion swallow the event if necessary
-                            let mut consumed = false;
-                            if let Some(completion) = &mut self.completion {
-                                let res = {
-                                    // use a fake context here
-                                    let mut cx = Context {
-                                        editor: cx.editor,
-                                        jobs: cx.jobs,
-                                        scroll: None,
-                                    };
-
-                                    if let EventResult::Consumed(callback) =
-                                        completion.handle_event(event, &mut cx)
-                                    {
-                                        consumed = true;
-                                        Some(callback)
-                                    } else if let EventResult::Consumed(callback) =
-                                        completion.handle_event(&Event::Key(key!(Enter)), &mut cx)
-                                    {
-                                        Some(callback)
-                                    } else {
-                                        None
-                                    }
-                                };
-
-                                if let Some(callback) = res {
-                                    if callback.is_some() {
-                                        // assume close_fn
-                                        if let Some(cb) = self.clear_completion(cx.editor) {
-                                            if consumed {
-                                                cx.on_next_key_callback =
-                                                    Some((cb, OnKeyCallbackKind::Fallback))
-                                            } else {
-                                                self.on_next_key =
-                                                    Some((cb, OnKeyCallbackKind::Fallback));
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-
-                            // if completion didn't take the event, we pass it onto commands
-                            if !consumed {
-                                self.insert_mode(&mut cx, key);
-
-                                // record last_insert key
-                                self.last_insert.1.push(InsertEvent::Key(key));
-                            }
-                        }
-                        mode => self.command_mode(mode, &mut cx, key),
-                    }
-                }
-
-                self.on_next_key = cx.on_next_key_callback.take();
-                match self.on_next_key {
-                    Some((_, OnKeyCallbackKind::PseudoPending)) => self.pseudo_pending.push(key),
-                    _ => self.pseudo_pending.clear(),
-                }
-
-                // appease borrowck
-                let callbacks = take(&mut cx.callback);
-
-                // if the command consumed the last view, skip the render.
-                // on the next loop cycle the Application will then terminate.
-                if cx.editor.should_close() {
-                    return EventResult::Ignored(None);
-                }
-
-                let config = cx.editor.config();
-                let mode = cx.editor.mode();
-                let (view, doc) = current!(cx.editor);
-
-                view.ensure_cursor_in_view(doc, config.scrolloff);
-
-                // Store a history state if not in insert mode. This also takes care of
-                // committing changes when leaving insert mode.
-                if mode != Mode::Insert {
-                    doc.append_changes_to_history(view);
-                }
-                let callback = if callbacks.is_empty() {
-                    None
-                } else {
-                    let callback: crate::compositor::Callback = Box::new(move |compositor, cx| {
-                        for callback in callbacks {
-                            callback(compositor, cx)
-                        }
-                    });
-                    Some(callback)
-                };
-
-                EventResult::Consumed(callback)
+                vim::keys::canonicalize(&mut key);
+                self.handle_input_event(Input::Key(key), context)
             }
 
-            Event::Mouse(event) => self.handle_mouse_event(event, &mut cx),
+            Event::Mouse(event) => match self.click_of(event, cx.editor) {
+                Some(Click::Chord {
+                    chord,
+                    typed,
+                    pos,
+                    window,
+                }) => self.with_commands(context, |view, cx| {
+                    view.handle_non_key_input(cx);
+                    view.clear_completion(cx.editor);
+                    if chord.at_click() {
+                        view.focus_view(cx.editor, window);
+                    }
+                    let register = cx.editor.config().mouse_yank_register;
+                    view.vim.chord(cx, chord, pos, typed, register);
+                }),
+                Some(Click::Release) => EventResult::Consumed(None),
+                None => self.handle_mouse_event(event, &mut cx),
+            },
             Event::IdleTimeout => self.handle_idle_timeout(&mut cx),
             Event::FocusGained => {
                 self.terminal_focused = true;
@@ -1608,6 +1866,7 @@ impl Component for EditorView {
                     let options = commands::WriteAllOptions {
                         force: false,
                         write_scratch: false,
+                        skip_readonly: false,
                         auto_format: false,
                         code_actions: false,
                     };
@@ -1621,35 +1880,45 @@ impl Component for EditorView {
         }
     }
 
+    /// The mappings of the mode the engine is in apply, unless a command
+    /// inherited from Helix waits for its next key.
+    fn typeahead_focus(&self, editor: &Editor) -> Option<vim::Focus> {
+        let waited_for = matches!(
+            self.on_next_key,
+            Some((_, OnKeyCallbackKind::PseudoPending))
+        );
+        Some(if waited_for {
+            vim::Focus::default()
+        } else {
+            self.vim.focus(editor)
+        })
+    }
+
     fn render(&mut self, area: Rect, surface: &mut Surface, cx: &mut Context) {
         // clear with background color
         surface.set_style(area, cx.editor.theme.get("ui.background"));
         let config = cx.editor.config();
 
-        // check if bufferline should be rendered
-        use helix_view::editor::BufferLine;
-        let use_bufferline = match config.bufferline {
-            BufferLine::Always => true,
-            BufferLine::Multiple if cx.editor.documents.len() > 1 => true,
-            _ => false,
-        };
-
-        // -1 for commandline and -1 for bufferline
-        let mut editor_area = area.clip_bottom(1);
-        if use_bufferline {
-            editor_area = editor_area.clip_top(1);
-        }
+        let show_tabline = cx.editor.show_tabline();
+        let editor_area = area.clip_bottom(1);
 
         // if the terminal size suddenly changed, we need to trigger a resize
         cx.editor.resize(editor_area);
+        // what is drawn are the folds of the text as it is now
+        cx.editor.sync_folds();
 
-        if use_bufferline {
+        if cx.editor.show_tab_pages() {
+            Self::render_tabline(cx.editor, area.with_height(1), surface);
+        } else if show_tabline {
             Self::render_bufferline(cx.editor, area.with_height(1), surface);
         }
 
         for (view, is_focused) in cx.editor.tree.views() {
             let doc = cx.editor.document(view.doc).unwrap();
             self.render_view(cx.editor, doc, view, area, surface, is_focused);
+        }
+        if cx.editor.global_status_line() {
+            self.render_global_status_line(cx.editor, surface);
         }
 
         if config.auto_info {
@@ -1659,12 +1928,15 @@ impl Component for EditorView {
             }
         }
 
-        let key_width = 15u16; // for showing pending keys
+        let key_width = 15u16; // for the indicators at the right
         let mut status_msg_width = 0;
 
         // render status msg
         if let Some((status_msg, severity)) = &cx.editor.status_msg {
-            status_msg_width = status_msg.width();
+            status_msg_width = status_msg
+                .lines()
+                .next_back()
+                .map_or(0, UnicodeWidthStr::width);
             use helix_view::editor::Severity;
             let style = if *severity == Severity::Error {
                 cx.editor.theme.get("error")
@@ -1672,64 +1944,53 @@ impl Component for EditorView {
                 cx.editor.theme.get("ui.text")
             };
 
-            surface.set_string(
-                area.x,
-                area.y + area.height.saturating_sub(1),
-                status_msg,
-                style,
-            );
+            // Listings such as :tabs occupy as many command rows as they need.
+            let multiline = status_msg.contains('\n');
+            for (y, line) in (area.top()..area.bottom())
+                .rev()
+                .zip(status_msg.lines().rev())
+            {
+                if multiline {
+                    surface.clear_with(
+                        Rect::new(area.x, y, area.width, 1),
+                        cx.editor.theme.get("ui.background"),
+                    );
+                }
+                surface.set_string(area.x, y, line, style);
+            }
         }
 
         if area.width.saturating_sub(status_msg_width as u16) > key_width {
-            let mut disp = String::new();
-            if let Some(count) = cx.editor.count {
-                disp.push_str(&count.to_string())
-            }
-            for key in self.keymaps.pending() {
-                disp.push_str(&key.key_sequence_format());
-            }
-            for key in &self.pseudo_pending {
-                disp.push_str(&key.key_sequence_format());
-            }
             let style = cx.editor.theme.get("ui.text");
-            let macro_width = if cx.editor.macro_recording.is_some() {
-                3
-            } else {
-                0
-            };
+            // as the Oracle says it: `recording @q`
+            let recording = cx
+                .editor
+                .macro_recording
+                .as_ref()
+                .map(|(register, _)| format!("recording @{register}"));
+            let macro_width = recording.as_deref().map_or(0, |shown| shown.width() as u16);
             let restricted = workspace_trust_indicator_visible(cx.editor);
-            let trust_width = if restricted { 3 } else { 0 };
-            surface.set_string(
-                area.x
-                    + area
-                        .width
-                        .saturating_sub(key_width + macro_width + trust_width),
-                area.y + area.height.saturating_sub(1),
-                disp.get(disp.len().saturating_sub(key_width as usize)..)
-                    .unwrap_or(&disp),
-                style,
-            );
+            let gap = u16::from(macro_width > 0);
             if restricted {
                 let style = style
                     .fg(helix_view::graphics::Color::Yellow)
                     .add_modifier(Modifier::BOLD);
                 surface.set_string(
                     area.x
-                        .saturating_add(area.width.saturating_sub(3 + macro_width)),
+                        .saturating_add(area.width.saturating_sub(3 + gap + macro_width)),
                     area.y + area.height.saturating_sub(1),
                     "[⚠]",
                     style,
                 );
             }
-            if let Some((reg, _)) = cx.editor.macro_recording {
-                let disp = format!("[{}]", reg);
+            if let Some(recording) = recording {
                 let style = style
                     .fg(helix_view::graphics::Color::Yellow)
                     .add_modifier(Modifier::BOLD);
                 surface.set_string(
-                    area.x + area.width.saturating_sub(3),
+                    area.x + area.width.saturating_sub(macro_width),
                     area.y + area.height.saturating_sub(1),
-                    &disp,
+                    &recording,
                     style,
                 );
             }
@@ -1756,12 +2017,65 @@ impl Component for EditorView {
     }
 }
 
-fn canonicalize_key(key: &mut KeyEvent) {
-    if let KeyEvent {
-        code: KeyCode::Char(_),
-        modifiers: _,
-    } = key
-    {
-        key.modifiers.remove(KeyModifiers::SHIFT)
+/// What the next key does with the placeholder of a snippet the cursor
+/// was put in: a character typed there takes its place.
+fn over_placeholder() -> OnKeyCallback {
+    Box::new(|cx, key| {
+        if let Some(c) = key.unmodified_char() {
+            let (view, doc) = current!(cx.editor);
+            if let Some(snippet) = &doc.active_snippet {
+                doc.apply(&snippet.delete_placeholder(doc.text()), view.id);
+            }
+            commands::insert::insert_char(cx, c);
+        }
+    })
+}
+
+/// Lets the snippet a completion put in the text take `key`: `<Tab>` goes
+/// to its next placeholder and `<S-Tab>` to the one before. Returns whether
+/// the key was taken.
+///
+/// With no snippet, and where there is no placeholder to go back to, the
+/// keys are what they are in Insert mode. The snippet is over once its
+/// last placeholder is gone to.
+fn snippet_takes(cx: &mut commands::Context, key: KeyEvent) -> bool {
+    let forward = if key == key!(Tab) {
+        true
+    } else if key == shift!(Tab) {
+        false
+    } else {
+        return false;
+    };
+    let (view, doc) = current!(cx.editor);
+    let Some(mut snippet) = doc.active_snippet.take() else {
+        return false;
+    };
+    let selection = doc.selection(view.id);
+    let (selection, last) = if forward {
+        snippet.next_tabstop(selection)
+    } else if let Some(selection) = snippet.prev_tabstop(selection) {
+        (selection, false)
+    } else {
+        doc.active_snippet = Some(snippet);
+        return false;
+    };
+    doc.set_selection(view.id, selection);
+    if !last {
+        doc.active_snippet = Some(snippet);
+        cx.on_next_key_callback = Some((over_placeholder(), OnKeyCallbackKind::Fallback));
     }
+    true
+}
+
+/// The number of the line of the cursor, the line without its ending, and
+/// the character column of the cursor in it.
+fn line_in_front(editor: &Editor) -> (usize, String, usize) {
+    let (view, doc) = current_ref!(editor);
+    let text = doc.text().slice(..);
+    let cursor = doc.selection(view.id).primary().cursor(text);
+    let line = text.char_to_line(cursor);
+    let start = text.line_to_char(line);
+    let content: String = text.line(line).chars().collect();
+    let content = content.trim_end_matches(['\n', '\r']).to_string();
+    (line, content, cursor - start)
 }

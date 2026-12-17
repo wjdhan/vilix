@@ -1,0 +1,3907 @@
+# The answers to the flag `c` where the match goes over lines or the string
+# breaks a line: what `l`, `q`, `n`, `a` and `<Esc>` leave.
+
+[defaults]
+buffer = """
+one two
+three four
+five one
+six
+seven one
+"""
+
+[[case]]
+name = ':%s/e\n/E /c<CR>l'
+keys = ':%s/e\n/E /c<CR>l'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>lu'
+keys = ':%s/e\n/E /c<CR>lu'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>lu<C-r>'
+keys = ':%s/e\n/E /c<CR>lu<C-r>'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>yl'
+keys = ':%s/e\n/E /c<CR>yl'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>ylu'
+keys = ':%s/e\n/E /c<CR>ylu'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>ylu<C-r>'
+keys = ':%s/e\n/E /c<CR>ylu<C-r>'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>yyl'
+keys = ':%s/e\n/E /c<CR>yyl'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>yylu'
+keys = ':%s/e\n/E /c<CR>yylu'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>yylu<C-r>'
+keys = ':%s/e\n/E /c<CR>yylu<C-r>'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>nl'
+keys = ':%s/e\n/E /c<CR>nl'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>nlu'
+keys = ':%s/e\n/E /c<CR>nlu'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>nlu<C-r>'
+keys = ':%s/e\n/E /c<CR>nlu<C-r>'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>ynl'
+keys = ':%s/e\n/E /c<CR>ynl'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>ynlu'
+keys = ':%s/e\n/E /c<CR>ynlu'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>ynlu<C-r>'
+keys = ':%s/e\n/E /c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>yq'
+keys = ':%s/e\n/E /c<CR>yq'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>yqu'
+keys = ':%s/e\n/E /c<CR>yqu'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>yqu<C-r>'
+keys = ':%s/e\n/E /c<CR>yqu<C-r>'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>q'
+keys = ':%s/e\n/E /c<CR>q'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>qu'
+keys = ':%s/e\n/E /c<CR>qu'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>qu<C-r>'
+keys = ':%s/e\n/E /c<CR>qu<C-r>'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>y<Esc>'
+keys = ':%s/e\n/E /c<CR>y<Esc>'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>y<Esc>u'
+keys = ':%s/e\n/E /c<CR>y<Esc>u'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>y<Esc>u<C-r>'
+keys = ':%s/e\n/E /c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>a'
+keys = ':%s/e\n/E /c<CR>a'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>au'
+keys = ':%s/e\n/E /c<CR>au'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>au<C-r>'
+keys = ':%s/e\n/E /c<CR>au<C-r>'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>ya'
+keys = ':%s/e\n/E /c<CR>ya'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>yau'
+keys = ':%s/e\n/E /c<CR>yau'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>yau<C-r>'
+keys = ':%s/e\n/E /c<CR>yau<C-r>'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>yn'
+keys = ':%s/e\n/E /c<CR>yn'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>ynu'
+keys = ':%s/e\n/E /c<CR>ynu'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>ynu<C-r>'
+keys = ':%s/e\n/E /c<CR>ynu<C-r>'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>nyl'
+keys = ':%s/e\n/E /c<CR>nyl'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>nylu'
+keys = ':%s/e\n/E /c<CR>nylu'
+
+[[case]]
+name = ':%s/e\n/E /c<CR>nylu<C-r>'
+keys = ':%s/e\n/E /c<CR>nylu<C-r>'
+
+[[case]]
+name = ':%s/\n/+/c<CR>l'
+keys = ':%s/\n/+/c<CR>l'
+
+[[case]]
+name = ':%s/\n/+/c<CR>lu'
+keys = ':%s/\n/+/c<CR>lu'
+
+[[case]]
+name = ':%s/\n/+/c<CR>lu<C-r>'
+keys = ':%s/\n/+/c<CR>lu<C-r>'
+
+[[case]]
+name = ':%s/\n/+/c<CR>yl'
+keys = ':%s/\n/+/c<CR>yl'
+
+[[case]]
+name = ':%s/\n/+/c<CR>ylu'
+keys = ':%s/\n/+/c<CR>ylu'
+
+[[case]]
+name = ':%s/\n/+/c<CR>ylu<C-r>'
+keys = ':%s/\n/+/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':%s/\n/+/c<CR>yyl'
+keys = ':%s/\n/+/c<CR>yyl'
+
+[[case]]
+name = ':%s/\n/+/c<CR>yylu'
+keys = ':%s/\n/+/c<CR>yylu'
+
+[[case]]
+name = ':%s/\n/+/c<CR>yylu<C-r>'
+keys = ':%s/\n/+/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':%s/\n/+/c<CR>nl'
+keys = ':%s/\n/+/c<CR>nl'
+
+[[case]]
+name = ':%s/\n/+/c<CR>nlu'
+keys = ':%s/\n/+/c<CR>nlu'
+
+[[case]]
+name = ':%s/\n/+/c<CR>nlu<C-r>'
+keys = ':%s/\n/+/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':%s/\n/+/c<CR>ynl'
+keys = ':%s/\n/+/c<CR>ynl'
+
+[[case]]
+name = ':%s/\n/+/c<CR>ynlu'
+keys = ':%s/\n/+/c<CR>ynlu'
+
+[[case]]
+name = ':%s/\n/+/c<CR>ynlu<C-r>'
+keys = ':%s/\n/+/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':%s/\n/+/c<CR>yq'
+keys = ':%s/\n/+/c<CR>yq'
+
+[[case]]
+name = ':%s/\n/+/c<CR>yqu'
+keys = ':%s/\n/+/c<CR>yqu'
+
+[[case]]
+name = ':%s/\n/+/c<CR>yqu<C-r>'
+keys = ':%s/\n/+/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':%s/\n/+/c<CR>q'
+keys = ':%s/\n/+/c<CR>q'
+
+[[case]]
+name = ':%s/\n/+/c<CR>qu'
+keys = ':%s/\n/+/c<CR>qu'
+
+[[case]]
+name = ':%s/\n/+/c<CR>qu<C-r>'
+keys = ':%s/\n/+/c<CR>qu<C-r>'
+
+[[case]]
+name = ':%s/\n/+/c<CR>y<Esc>'
+keys = ':%s/\n/+/c<CR>y<Esc>'
+
+[[case]]
+name = ':%s/\n/+/c<CR>y<Esc>u'
+keys = ':%s/\n/+/c<CR>y<Esc>u'
+
+[[case]]
+name = ':%s/\n/+/c<CR>y<Esc>u<C-r>'
+keys = ':%s/\n/+/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':%s/\n/+/c<CR>a'
+keys = ':%s/\n/+/c<CR>a'
+
+[[case]]
+name = ':%s/\n/+/c<CR>au'
+keys = ':%s/\n/+/c<CR>au'
+
+[[case]]
+name = ':%s/\n/+/c<CR>au<C-r>'
+keys = ':%s/\n/+/c<CR>au<C-r>'
+
+[[case]]
+name = ':%s/\n/+/c<CR>ya'
+keys = ':%s/\n/+/c<CR>ya'
+
+[[case]]
+name = ':%s/\n/+/c<CR>yau'
+keys = ':%s/\n/+/c<CR>yau'
+
+[[case]]
+name = ':%s/\n/+/c<CR>yau<C-r>'
+keys = ':%s/\n/+/c<CR>yau<C-r>'
+
+[[case]]
+name = ':%s/\n/+/c<CR>yn'
+keys = ':%s/\n/+/c<CR>yn'
+
+[[case]]
+name = ':%s/\n/+/c<CR>ynu'
+keys = ':%s/\n/+/c<CR>ynu'
+
+[[case]]
+name = ':%s/\n/+/c<CR>ynu<C-r>'
+keys = ':%s/\n/+/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':%s/\n/+/c<CR>nyl'
+keys = ':%s/\n/+/c<CR>nyl'
+
+[[case]]
+name = ':%s/\n/+/c<CR>nylu'
+keys = ':%s/\n/+/c<CR>nylu'
+
+[[case]]
+name = ':%s/\n/+/c<CR>nylu<C-r>'
+keys = ':%s/\n/+/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>l'
+keys = ':%s/o\n/O\r/c<CR>l'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>lu'
+keys = ':%s/o\n/O\r/c<CR>lu'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>lu<C-r>'
+keys = ':%s/o\n/O\r/c<CR>lu<C-r>'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>yl'
+keys = ':%s/o\n/O\r/c<CR>yl'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>ylu'
+keys = ':%s/o\n/O\r/c<CR>ylu'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>ylu<C-r>'
+keys = ':%s/o\n/O\r/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>yyl'
+keys = ':%s/o\n/O\r/c<CR>yyl'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>yylu'
+keys = ':%s/o\n/O\r/c<CR>yylu'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>yylu<C-r>'
+keys = ':%s/o\n/O\r/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>nl'
+keys = ':%s/o\n/O\r/c<CR>nl'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>nlu'
+keys = ':%s/o\n/O\r/c<CR>nlu'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>nlu<C-r>'
+keys = ':%s/o\n/O\r/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>ynl'
+keys = ':%s/o\n/O\r/c<CR>ynl'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>ynlu'
+keys = ':%s/o\n/O\r/c<CR>ynlu'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>ynlu<C-r>'
+keys = ':%s/o\n/O\r/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>yqu'
+keys = ':%s/o\n/O\r/c<CR>yqu'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>yqu<C-r>'
+keys = ':%s/o\n/O\r/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>q'
+keys = ':%s/o\n/O\r/c<CR>q'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>qu'
+keys = ':%s/o\n/O\r/c<CR>qu'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>qu<C-r>'
+keys = ':%s/o\n/O\r/c<CR>qu<C-r>'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>y<Esc>'
+keys = ':%s/o\n/O\r/c<CR>y<Esc>'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>y<Esc>u'
+keys = ':%s/o\n/O\r/c<CR>y<Esc>u'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>y<Esc>u<C-r>'
+keys = ':%s/o\n/O\r/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>a'
+keys = ':%s/o\n/O\r/c<CR>a'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>au'
+keys = ':%s/o\n/O\r/c<CR>au'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>au<C-r>'
+keys = ':%s/o\n/O\r/c<CR>au<C-r>'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>ya'
+keys = ':%s/o\n/O\r/c<CR>ya'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>yau'
+keys = ':%s/o\n/O\r/c<CR>yau'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>yn'
+keys = ':%s/o\n/O\r/c<CR>yn'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>ynu'
+keys = ':%s/o\n/O\r/c<CR>ynu'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>ynu<C-r>'
+keys = ':%s/o\n/O\r/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>nyl'
+keys = ':%s/o\n/O\r/c<CR>nyl'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>nylu'
+keys = ':%s/o\n/O\r/c<CR>nylu'
+
+[[case]]
+name = ':%s/o\n/O\r/c<CR>nylu<C-r>'
+keys = ':%s/o\n/O\r/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':%s/e/E/c<CR>l'
+keys = ':%s/e/E/c<CR>l'
+
+[[case]]
+name = ':%s/e/E/c<CR>lu'
+keys = ':%s/e/E/c<CR>lu'
+
+[[case]]
+name = ':%s/e/E/c<CR>lu<C-r>'
+keys = ':%s/e/E/c<CR>lu<C-r>'
+
+[[case]]
+name = ':%s/e/E/c<CR>yl'
+keys = ':%s/e/E/c<CR>yl'
+
+[[case]]
+name = ':%s/e/E/c<CR>ylu'
+keys = ':%s/e/E/c<CR>ylu'
+
+[[case]]
+name = ':%s/e/E/c<CR>ylu<C-r>'
+keys = ':%s/e/E/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':%s/e/E/c<CR>yyl'
+keys = ':%s/e/E/c<CR>yyl'
+
+[[case]]
+name = ':%s/e/E/c<CR>yylu'
+keys = ':%s/e/E/c<CR>yylu'
+
+[[case]]
+name = ':%s/e/E/c<CR>yylu<C-r>'
+keys = ':%s/e/E/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':%s/e/E/c<CR>nl'
+keys = ':%s/e/E/c<CR>nl'
+
+[[case]]
+name = ':%s/e/E/c<CR>nlu'
+keys = ':%s/e/E/c<CR>nlu'
+
+[[case]]
+name = ':%s/e/E/c<CR>nlu<C-r>'
+keys = ':%s/e/E/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':%s/e/E/c<CR>ynl'
+keys = ':%s/e/E/c<CR>ynl'
+
+[[case]]
+name = ':%s/e/E/c<CR>ynlu'
+keys = ':%s/e/E/c<CR>ynlu'
+
+[[case]]
+name = ':%s/e/E/c<CR>ynlu<C-r>'
+keys = ':%s/e/E/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':%s/e/E/c<CR>yq'
+keys = ':%s/e/E/c<CR>yq'
+
+[[case]]
+name = ':%s/e/E/c<CR>yqu'
+keys = ':%s/e/E/c<CR>yqu'
+
+[[case]]
+name = ':%s/e/E/c<CR>yqu<C-r>'
+keys = ':%s/e/E/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':%s/e/E/c<CR>q'
+keys = ':%s/e/E/c<CR>q'
+
+[[case]]
+name = ':%s/e/E/c<CR>qu'
+keys = ':%s/e/E/c<CR>qu'
+
+[[case]]
+name = ':%s/e/E/c<CR>qu<C-r>'
+keys = ':%s/e/E/c<CR>qu<C-r>'
+
+[[case]]
+name = ':%s/e/E/c<CR>y<Esc>'
+keys = ':%s/e/E/c<CR>y<Esc>'
+
+[[case]]
+name = ':%s/e/E/c<CR>y<Esc>u'
+keys = ':%s/e/E/c<CR>y<Esc>u'
+
+[[case]]
+name = ':%s/e/E/c<CR>y<Esc>u<C-r>'
+keys = ':%s/e/E/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':%s/e/E/c<CR>a'
+keys = ':%s/e/E/c<CR>a'
+
+[[case]]
+name = ':%s/e/E/c<CR>au'
+keys = ':%s/e/E/c<CR>au'
+
+[[case]]
+name = ':%s/e/E/c<CR>au<C-r>'
+keys = ':%s/e/E/c<CR>au<C-r>'
+
+[[case]]
+name = ':%s/e/E/c<CR>ya'
+keys = ':%s/e/E/c<CR>ya'
+
+[[case]]
+name = ':%s/e/E/c<CR>yau'
+keys = ':%s/e/E/c<CR>yau'
+
+[[case]]
+name = ':%s/e/E/c<CR>yau<C-r>'
+keys = ':%s/e/E/c<CR>yau<C-r>'
+
+[[case]]
+name = ':%s/e/E/c<CR>yn'
+keys = ':%s/e/E/c<CR>yn'
+
+[[case]]
+name = ':%s/e/E/c<CR>ynu'
+keys = ':%s/e/E/c<CR>ynu'
+
+[[case]]
+name = ':%s/e/E/c<CR>ynu<C-r>'
+keys = ':%s/e/E/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':%s/e/E/c<CR>nyl'
+keys = ':%s/e/E/c<CR>nyl'
+
+[[case]]
+name = ':%s/e/E/c<CR>nylu'
+keys = ':%s/e/E/c<CR>nylu'
+
+[[case]]
+name = ':%s/e/E/c<CR>nylu<C-r>'
+keys = ':%s/e/E/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':%s/ /\r/c<CR>l'
+keys = ':%s/ /\r/c<CR>l'
+
+[[case]]
+name = ':%s/ /\r/c<CR>lu'
+keys = ':%s/ /\r/c<CR>lu'
+
+[[case]]
+name = ':%s/ /\r/c<CR>lu<C-r>'
+keys = ':%s/ /\r/c<CR>lu<C-r>'
+
+[[case]]
+name = ':%s/ /\r/c<CR>yl'
+keys = ':%s/ /\r/c<CR>yl'
+
+[[case]]
+name = ':%s/ /\r/c<CR>ylu'
+keys = ':%s/ /\r/c<CR>ylu'
+
+[[case]]
+name = ':%s/ /\r/c<CR>ylu<C-r>'
+keys = ':%s/ /\r/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':%s/ /\r/c<CR>yyl'
+keys = ':%s/ /\r/c<CR>yyl'
+
+[[case]]
+name = ':%s/ /\r/c<CR>yylu'
+keys = ':%s/ /\r/c<CR>yylu'
+
+[[case]]
+name = ':%s/ /\r/c<CR>yylu<C-r>'
+keys = ':%s/ /\r/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':%s/ /\r/c<CR>nl'
+keys = ':%s/ /\r/c<CR>nl'
+
+[[case]]
+name = ':%s/ /\r/c<CR>nlu'
+keys = ':%s/ /\r/c<CR>nlu'
+
+[[case]]
+name = ':%s/ /\r/c<CR>nlu<C-r>'
+keys = ':%s/ /\r/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':%s/ /\r/c<CR>ynl'
+keys = ':%s/ /\r/c<CR>ynl'
+
+[[case]]
+name = ':%s/ /\r/c<CR>ynlu'
+keys = ':%s/ /\r/c<CR>ynlu'
+
+[[case]]
+name = ':%s/ /\r/c<CR>ynlu<C-r>'
+keys = ':%s/ /\r/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':%s/ /\r/c<CR>yq'
+keys = ':%s/ /\r/c<CR>yq'
+
+[[case]]
+name = ':%s/ /\r/c<CR>yqu'
+keys = ':%s/ /\r/c<CR>yqu'
+
+[[case]]
+name = ':%s/ /\r/c<CR>yqu<C-r>'
+keys = ':%s/ /\r/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':%s/ /\r/c<CR>q'
+keys = ':%s/ /\r/c<CR>q'
+
+[[case]]
+name = ':%s/ /\r/c<CR>qu'
+keys = ':%s/ /\r/c<CR>qu'
+
+[[case]]
+name = ':%s/ /\r/c<CR>qu<C-r>'
+keys = ':%s/ /\r/c<CR>qu<C-r>'
+
+[[case]]
+name = ':%s/ /\r/c<CR>y<Esc>'
+keys = ':%s/ /\r/c<CR>y<Esc>'
+
+[[case]]
+name = ':%s/ /\r/c<CR>y<Esc>u'
+keys = ':%s/ /\r/c<CR>y<Esc>u'
+
+[[case]]
+name = ':%s/ /\r/c<CR>y<Esc>u<C-r>'
+keys = ':%s/ /\r/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':%s/ /\r/c<CR>a'
+keys = ':%s/ /\r/c<CR>a'
+
+[[case]]
+name = ':%s/ /\r/c<CR>au'
+keys = ':%s/ /\r/c<CR>au'
+
+[[case]]
+name = ':%s/ /\r/c<CR>au<C-r>'
+keys = ':%s/ /\r/c<CR>au<C-r>'
+
+[[case]]
+name = ':%s/ /\r/c<CR>ya'
+keys = ':%s/ /\r/c<CR>ya'
+
+[[case]]
+name = ':%s/ /\r/c<CR>yau'
+keys = ':%s/ /\r/c<CR>yau'
+
+[[case]]
+name = ':%s/ /\r/c<CR>yau<C-r>'
+keys = ':%s/ /\r/c<CR>yau<C-r>'
+
+[[case]]
+name = ':%s/ /\r/c<CR>yn'
+keys = ':%s/ /\r/c<CR>yn'
+
+[[case]]
+name = ':%s/ /\r/c<CR>ynu'
+keys = ':%s/ /\r/c<CR>ynu'
+
+[[case]]
+name = ':%s/ /\r/c<CR>ynu<C-r>'
+keys = ':%s/ /\r/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':%s/ /\r/c<CR>nyl'
+keys = ':%s/ /\r/c<CR>nyl'
+
+[[case]]
+name = ':%s/ /\r/c<CR>nylu'
+keys = ':%s/ /\r/c<CR>nylu'
+
+[[case]]
+name = ':%s/ /\r/c<CR>nylu<C-r>'
+keys = ':%s/ /\r/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>l'
+keys = ':%s/e\nf/E-F/c<CR>l'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>lu'
+keys = ':%s/e\nf/E-F/c<CR>lu'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>lu<C-r>'
+keys = ':%s/e\nf/E-F/c<CR>lu<C-r>'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>yl'
+keys = ':%s/e\nf/E-F/c<CR>yl'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>ylu'
+keys = ':%s/e\nf/E-F/c<CR>ylu'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>ylu<C-r>'
+keys = ':%s/e\nf/E-F/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>yyl'
+keys = ':%s/e\nf/E-F/c<CR>yyl'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>yylu'
+keys = ':%s/e\nf/E-F/c<CR>yylu'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>yylu<C-r>'
+keys = ':%s/e\nf/E-F/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>nl'
+keys = ':%s/e\nf/E-F/c<CR>nl'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>nlu'
+keys = ':%s/e\nf/E-F/c<CR>nlu'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>nlu<C-r>'
+keys = ':%s/e\nf/E-F/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>ynl'
+keys = ':%s/e\nf/E-F/c<CR>ynl'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>ynlu'
+keys = ':%s/e\nf/E-F/c<CR>ynlu'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>ynlu<C-r>'
+keys = ':%s/e\nf/E-F/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>yq'
+keys = ':%s/e\nf/E-F/c<CR>yq'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>yqu'
+keys = ':%s/e\nf/E-F/c<CR>yqu'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>yqu<C-r>'
+keys = ':%s/e\nf/E-F/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>qu'
+keys = ':%s/e\nf/E-F/c<CR>qu'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>qu<C-r>'
+keys = ':%s/e\nf/E-F/c<CR>qu<C-r>'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>y<Esc>'
+keys = ':%s/e\nf/E-F/c<CR>y<Esc>'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>y<Esc>u'
+keys = ':%s/e\nf/E-F/c<CR>y<Esc>u'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>y<Esc>u<C-r>'
+keys = ':%s/e\nf/E-F/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>a'
+keys = ':%s/e\nf/E-F/c<CR>a'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>au'
+keys = ':%s/e\nf/E-F/c<CR>au'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>yau'
+keys = ':%s/e\nf/E-F/c<CR>yau'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>yau<C-r>'
+keys = ':%s/e\nf/E-F/c<CR>yau<C-r>'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>yn'
+keys = ':%s/e\nf/E-F/c<CR>yn'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>ynu'
+keys = ':%s/e\nf/E-F/c<CR>ynu'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>ynu<C-r>'
+keys = ':%s/e\nf/E-F/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>nyl'
+keys = ':%s/e\nf/E-F/c<CR>nyl'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>nylu'
+keys = ':%s/e\nf/E-F/c<CR>nylu'
+
+[[case]]
+name = ':%s/e\nf/E-F/c<CR>nylu<C-r>'
+keys = ':%s/e\nf/E-F/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>l'
+keys = ':%s/\n\(.\)/\1/c<CR>l'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>lu'
+keys = ':%s/\n\(.\)/\1/c<CR>lu'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>lu<C-r>'
+keys = ':%s/\n\(.\)/\1/c<CR>lu<C-r>'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>yl'
+keys = ':%s/\n\(.\)/\1/c<CR>yl'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>ylu'
+keys = ':%s/\n\(.\)/\1/c<CR>ylu'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>ylu<C-r>'
+keys = ':%s/\n\(.\)/\1/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>yyl'
+keys = ':%s/\n\(.\)/\1/c<CR>yyl'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>yylu'
+keys = ':%s/\n\(.\)/\1/c<CR>yylu'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>yylu<C-r>'
+keys = ':%s/\n\(.\)/\1/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>nl'
+keys = ':%s/\n\(.\)/\1/c<CR>nl'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>nlu'
+keys = ':%s/\n\(.\)/\1/c<CR>nlu'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>nlu<C-r>'
+keys = ':%s/\n\(.\)/\1/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>ynl'
+keys = ':%s/\n\(.\)/\1/c<CR>ynl'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>ynlu'
+keys = ':%s/\n\(.\)/\1/c<CR>ynlu'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>ynlu<C-r>'
+keys = ':%s/\n\(.\)/\1/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>yq'
+keys = ':%s/\n\(.\)/\1/c<CR>yq'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>yqu'
+keys = ':%s/\n\(.\)/\1/c<CR>yqu'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>yqu<C-r>'
+keys = ':%s/\n\(.\)/\1/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>q'
+keys = ':%s/\n\(.\)/\1/c<CR>q'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>qu'
+keys = ':%s/\n\(.\)/\1/c<CR>qu'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>qu<C-r>'
+keys = ':%s/\n\(.\)/\1/c<CR>qu<C-r>'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>y<Esc>'
+keys = ':%s/\n\(.\)/\1/c<CR>y<Esc>'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>y<Esc>u'
+keys = ':%s/\n\(.\)/\1/c<CR>y<Esc>u'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>y<Esc>u<C-r>'
+keys = ':%s/\n\(.\)/\1/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>a'
+keys = ':%s/\n\(.\)/\1/c<CR>a'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>au'
+keys = ':%s/\n\(.\)/\1/c<CR>au'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>au<C-r>'
+keys = ':%s/\n\(.\)/\1/c<CR>au<C-r>'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>ya'
+keys = ':%s/\n\(.\)/\1/c<CR>ya'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>yau'
+keys = ':%s/\n\(.\)/\1/c<CR>yau'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>yau<C-r>'
+keys = ':%s/\n\(.\)/\1/c<CR>yau<C-r>'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>yn'
+keys = ':%s/\n\(.\)/\1/c<CR>yn'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>ynu'
+keys = ':%s/\n\(.\)/\1/c<CR>ynu'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>ynu<C-r>'
+keys = ':%s/\n\(.\)/\1/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>nyl'
+keys = ':%s/\n\(.\)/\1/c<CR>nyl'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>nylu'
+keys = ':%s/\n\(.\)/\1/c<CR>nylu'
+
+[[case]]
+name = ':%s/\n\(.\)/\1/c<CR>nylu<C-r>'
+keys = ':%s/\n\(.\)/\1/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>l'
+keys = ':1,3s/e\n/E /c<CR>l'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>lu'
+keys = ':1,3s/e\n/E /c<CR>lu'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>lu<C-r>'
+keys = ':1,3s/e\n/E /c<CR>lu<C-r>'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>yl'
+keys = ':1,3s/e\n/E /c<CR>yl'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>ylu'
+keys = ':1,3s/e\n/E /c<CR>ylu'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>ylu<C-r>'
+keys = ':1,3s/e\n/E /c<CR>ylu<C-r>'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>yyl'
+keys = ':1,3s/e\n/E /c<CR>yyl'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>yylu'
+keys = ':1,3s/e\n/E /c<CR>yylu'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>yylu<C-r>'
+keys = ':1,3s/e\n/E /c<CR>yylu<C-r>'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>nl'
+keys = ':1,3s/e\n/E /c<CR>nl'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>nlu'
+keys = ':1,3s/e\n/E /c<CR>nlu'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>nlu<C-r>'
+keys = ':1,3s/e\n/E /c<CR>nlu<C-r>'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>ynl'
+keys = ':1,3s/e\n/E /c<CR>ynl'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>ynlu'
+keys = ':1,3s/e\n/E /c<CR>ynlu'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>ynlu<C-r>'
+keys = ':1,3s/e\n/E /c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>yqu'
+keys = ':1,3s/e\n/E /c<CR>yqu'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>yqu<C-r>'
+keys = ':1,3s/e\n/E /c<CR>yqu<C-r>'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>q'
+keys = ':1,3s/e\n/E /c<CR>q'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>qu'
+keys = ':1,3s/e\n/E /c<CR>qu'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>qu<C-r>'
+keys = ':1,3s/e\n/E /c<CR>qu<C-r>'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>y<Esc>'
+keys = ':1,3s/e\n/E /c<CR>y<Esc>'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>y<Esc>u'
+keys = ':1,3s/e\n/E /c<CR>y<Esc>u'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>y<Esc>u<C-r>'
+keys = ':1,3s/e\n/E /c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>a'
+keys = ':1,3s/e\n/E /c<CR>a'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>au'
+keys = ':1,3s/e\n/E /c<CR>au'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>au<C-r>'
+keys = ':1,3s/e\n/E /c<CR>au<C-r>'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>ya'
+keys = ':1,3s/e\n/E /c<CR>ya'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>yau'
+keys = ':1,3s/e\n/E /c<CR>yau'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>yn'
+keys = ':1,3s/e\n/E /c<CR>yn'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>ynu'
+keys = ':1,3s/e\n/E /c<CR>ynu'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>ynu<C-r>'
+keys = ':1,3s/e\n/E /c<CR>ynu<C-r>'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>nyl'
+keys = ':1,3s/e\n/E /c<CR>nyl'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>nylu'
+keys = ':1,3s/e\n/E /c<CR>nylu'
+
+[[case]]
+name = ':1,3s/e\n/E /c<CR>nylu<C-r>'
+keys = ':1,3s/e\n/E /c<CR>nylu<C-r>'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>l'
+keys = ':1,3s/\n/+/c<CR>l'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>lu'
+keys = ':1,3s/\n/+/c<CR>lu'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>lu<C-r>'
+keys = ':1,3s/\n/+/c<CR>lu<C-r>'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>yl'
+keys = ':1,3s/\n/+/c<CR>yl'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>ylu'
+keys = ':1,3s/\n/+/c<CR>ylu'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>ylu<C-r>'
+keys = ':1,3s/\n/+/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>yyl'
+keys = ':1,3s/\n/+/c<CR>yyl'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>yylu'
+keys = ':1,3s/\n/+/c<CR>yylu'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>yylu<C-r>'
+keys = ':1,3s/\n/+/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>nl'
+keys = ':1,3s/\n/+/c<CR>nl'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>nlu'
+keys = ':1,3s/\n/+/c<CR>nlu'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>nlu<C-r>'
+keys = ':1,3s/\n/+/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>ynl'
+keys = ':1,3s/\n/+/c<CR>ynl'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>ynlu'
+keys = ':1,3s/\n/+/c<CR>ynlu'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>ynlu<C-r>'
+keys = ':1,3s/\n/+/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>yq'
+keys = ':1,3s/\n/+/c<CR>yq'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>yqu'
+keys = ':1,3s/\n/+/c<CR>yqu'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>yqu<C-r>'
+keys = ':1,3s/\n/+/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>q'
+keys = ':1,3s/\n/+/c<CR>q'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>qu'
+keys = ':1,3s/\n/+/c<CR>qu'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>qu<C-r>'
+keys = ':1,3s/\n/+/c<CR>qu<C-r>'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>y<Esc>'
+keys = ':1,3s/\n/+/c<CR>y<Esc>'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>y<Esc>u'
+keys = ':1,3s/\n/+/c<CR>y<Esc>u'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>y<Esc>u<C-r>'
+keys = ':1,3s/\n/+/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>a'
+keys = ':1,3s/\n/+/c<CR>a'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>au'
+keys = ':1,3s/\n/+/c<CR>au'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>au<C-r>'
+keys = ':1,3s/\n/+/c<CR>au<C-r>'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>ya'
+keys = ':1,3s/\n/+/c<CR>ya'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>yau'
+keys = ':1,3s/\n/+/c<CR>yau'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>yau<C-r>'
+keys = ':1,3s/\n/+/c<CR>yau<C-r>'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>yn'
+keys = ':1,3s/\n/+/c<CR>yn'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>ynu'
+keys = ':1,3s/\n/+/c<CR>ynu'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>ynu<C-r>'
+keys = ':1,3s/\n/+/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>nyl'
+keys = ':1,3s/\n/+/c<CR>nyl'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>nylu'
+keys = ':1,3s/\n/+/c<CR>nylu'
+
+[[case]]
+name = ':1,3s/\n/+/c<CR>nylu<C-r>'
+keys = ':1,3s/\n/+/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>l'
+keys = ':1,3s/o\n/O\r/c<CR>l'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>lu'
+keys = ':1,3s/o\n/O\r/c<CR>lu'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>lu<C-r>'
+keys = ':1,3s/o\n/O\r/c<CR>lu<C-r>'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>yl'
+keys = ':1,3s/o\n/O\r/c<CR>yl'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>ylu'
+keys = ':1,3s/o\n/O\r/c<CR>ylu'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>ylu<C-r>'
+keys = ':1,3s/o\n/O\r/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>yyl'
+keys = ':1,3s/o\n/O\r/c<CR>yyl'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>yylu'
+keys = ':1,3s/o\n/O\r/c<CR>yylu'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>yylu<C-r>'
+keys = ':1,3s/o\n/O\r/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>nl'
+keys = ':1,3s/o\n/O\r/c<CR>nl'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>nlu'
+keys = ':1,3s/o\n/O\r/c<CR>nlu'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>nlu<C-r>'
+keys = ':1,3s/o\n/O\r/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>ynl'
+keys = ':1,3s/o\n/O\r/c<CR>ynl'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>ynlu'
+keys = ':1,3s/o\n/O\r/c<CR>ynlu'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>ynlu<C-r>'
+keys = ':1,3s/o\n/O\r/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>yqu'
+keys = ':1,3s/o\n/O\r/c<CR>yqu'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>yqu<C-r>'
+keys = ':1,3s/o\n/O\r/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>q'
+keys = ':1,3s/o\n/O\r/c<CR>q'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>qu'
+keys = ':1,3s/o\n/O\r/c<CR>qu'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>qu<C-r>'
+keys = ':1,3s/o\n/O\r/c<CR>qu<C-r>'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>y<Esc>'
+keys = ':1,3s/o\n/O\r/c<CR>y<Esc>'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>y<Esc>u'
+keys = ':1,3s/o\n/O\r/c<CR>y<Esc>u'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>y<Esc>u<C-r>'
+keys = ':1,3s/o\n/O\r/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>a'
+keys = ':1,3s/o\n/O\r/c<CR>a'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>au'
+keys = ':1,3s/o\n/O\r/c<CR>au'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>au<C-r>'
+keys = ':1,3s/o\n/O\r/c<CR>au<C-r>'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>ya'
+keys = ':1,3s/o\n/O\r/c<CR>ya'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>yau'
+keys = ':1,3s/o\n/O\r/c<CR>yau'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>yn'
+keys = ':1,3s/o\n/O\r/c<CR>yn'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>ynu'
+keys = ':1,3s/o\n/O\r/c<CR>ynu'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>ynu<C-r>'
+keys = ':1,3s/o\n/O\r/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>nyl'
+keys = ':1,3s/o\n/O\r/c<CR>nyl'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>nylu'
+keys = ':1,3s/o\n/O\r/c<CR>nylu'
+
+[[case]]
+name = ':1,3s/o\n/O\r/c<CR>nylu<C-r>'
+keys = ':1,3s/o\n/O\r/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>l'
+keys = ':1,3s/e/E/c<CR>l'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>lu'
+keys = ':1,3s/e/E/c<CR>lu'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>lu<C-r>'
+keys = ':1,3s/e/E/c<CR>lu<C-r>'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>yl'
+keys = ':1,3s/e/E/c<CR>yl'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>ylu'
+keys = ':1,3s/e/E/c<CR>ylu'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>ylu<C-r>'
+keys = ':1,3s/e/E/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>yyl'
+keys = ':1,3s/e/E/c<CR>yyl'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>yylu'
+keys = ':1,3s/e/E/c<CR>yylu'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>yylu<C-r>'
+keys = ':1,3s/e/E/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>nl'
+keys = ':1,3s/e/E/c<CR>nl'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>nlu'
+keys = ':1,3s/e/E/c<CR>nlu'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>nlu<C-r>'
+keys = ':1,3s/e/E/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>ynl'
+keys = ':1,3s/e/E/c<CR>ynl'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>ynlu'
+keys = ':1,3s/e/E/c<CR>ynlu'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>ynlu<C-r>'
+keys = ':1,3s/e/E/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>yq'
+keys = ':1,3s/e/E/c<CR>yq'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>yqu'
+keys = ':1,3s/e/E/c<CR>yqu'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>yqu<C-r>'
+keys = ':1,3s/e/E/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>q'
+keys = ':1,3s/e/E/c<CR>q'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>qu'
+keys = ':1,3s/e/E/c<CR>qu'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>qu<C-r>'
+keys = ':1,3s/e/E/c<CR>qu<C-r>'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>y<Esc>'
+keys = ':1,3s/e/E/c<CR>y<Esc>'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>y<Esc>u'
+keys = ':1,3s/e/E/c<CR>y<Esc>u'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>y<Esc>u<C-r>'
+keys = ':1,3s/e/E/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>a'
+keys = ':1,3s/e/E/c<CR>a'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>au'
+keys = ':1,3s/e/E/c<CR>au'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>au<C-r>'
+keys = ':1,3s/e/E/c<CR>au<C-r>'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>ya'
+keys = ':1,3s/e/E/c<CR>ya'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>yau'
+keys = ':1,3s/e/E/c<CR>yau'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>yau<C-r>'
+keys = ':1,3s/e/E/c<CR>yau<C-r>'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>yn'
+keys = ':1,3s/e/E/c<CR>yn'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>ynu'
+keys = ':1,3s/e/E/c<CR>ynu'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>ynu<C-r>'
+keys = ':1,3s/e/E/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>nyl'
+keys = ':1,3s/e/E/c<CR>nyl'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>nylu'
+keys = ':1,3s/e/E/c<CR>nylu'
+
+[[case]]
+name = ':1,3s/e/E/c<CR>nylu<C-r>'
+keys = ':1,3s/e/E/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>l'
+keys = ':1,3s/ /\r/c<CR>l'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>lu'
+keys = ':1,3s/ /\r/c<CR>lu'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>lu<C-r>'
+keys = ':1,3s/ /\r/c<CR>lu<C-r>'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>yl'
+keys = ':1,3s/ /\r/c<CR>yl'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>ylu'
+keys = ':1,3s/ /\r/c<CR>ylu'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>ylu<C-r>'
+keys = ':1,3s/ /\r/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>yyl'
+keys = ':1,3s/ /\r/c<CR>yyl'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>yylu'
+keys = ':1,3s/ /\r/c<CR>yylu'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>yylu<C-r>'
+keys = ':1,3s/ /\r/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>nl'
+keys = ':1,3s/ /\r/c<CR>nl'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>nlu'
+keys = ':1,3s/ /\r/c<CR>nlu'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>nlu<C-r>'
+keys = ':1,3s/ /\r/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>ynl'
+keys = ':1,3s/ /\r/c<CR>ynl'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>ynlu'
+keys = ':1,3s/ /\r/c<CR>ynlu'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>ynlu<C-r>'
+keys = ':1,3s/ /\r/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>yq'
+keys = ':1,3s/ /\r/c<CR>yq'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>yqu'
+keys = ':1,3s/ /\r/c<CR>yqu'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>yqu<C-r>'
+keys = ':1,3s/ /\r/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>q'
+keys = ':1,3s/ /\r/c<CR>q'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>qu'
+keys = ':1,3s/ /\r/c<CR>qu'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>qu<C-r>'
+keys = ':1,3s/ /\r/c<CR>qu<C-r>'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>y<Esc>'
+keys = ':1,3s/ /\r/c<CR>y<Esc>'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>y<Esc>u'
+keys = ':1,3s/ /\r/c<CR>y<Esc>u'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>y<Esc>u<C-r>'
+keys = ':1,3s/ /\r/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>a'
+keys = ':1,3s/ /\r/c<CR>a'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>au'
+keys = ':1,3s/ /\r/c<CR>au'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>au<C-r>'
+keys = ':1,3s/ /\r/c<CR>au<C-r>'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>ya'
+keys = ':1,3s/ /\r/c<CR>ya'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>yau'
+keys = ':1,3s/ /\r/c<CR>yau'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>yau<C-r>'
+keys = ':1,3s/ /\r/c<CR>yau<C-r>'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>yn'
+keys = ':1,3s/ /\r/c<CR>yn'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>ynu'
+keys = ':1,3s/ /\r/c<CR>ynu'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>ynu<C-r>'
+keys = ':1,3s/ /\r/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>nyl'
+keys = ':1,3s/ /\r/c<CR>nyl'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>nylu'
+keys = ':1,3s/ /\r/c<CR>nylu'
+
+[[case]]
+name = ':1,3s/ /\r/c<CR>nylu<C-r>'
+keys = ':1,3s/ /\r/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>l'
+keys = ':1,3s/e\nf/E-F/c<CR>l'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>lu'
+keys = ':1,3s/e\nf/E-F/c<CR>lu'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>lu<C-r>'
+keys = ':1,3s/e\nf/E-F/c<CR>lu<C-r>'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>yl'
+keys = ':1,3s/e\nf/E-F/c<CR>yl'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>ylu'
+keys = ':1,3s/e\nf/E-F/c<CR>ylu'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>ylu<C-r>'
+keys = ':1,3s/e\nf/E-F/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>yyl'
+keys = ':1,3s/e\nf/E-F/c<CR>yyl'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>yylu'
+keys = ':1,3s/e\nf/E-F/c<CR>yylu'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>yylu<C-r>'
+keys = ':1,3s/e\nf/E-F/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>nl'
+keys = ':1,3s/e\nf/E-F/c<CR>nl'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>nlu'
+keys = ':1,3s/e\nf/E-F/c<CR>nlu'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>nlu<C-r>'
+keys = ':1,3s/e\nf/E-F/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>ynl'
+keys = ':1,3s/e\nf/E-F/c<CR>ynl'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>ynlu'
+keys = ':1,3s/e\nf/E-F/c<CR>ynlu'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>ynlu<C-r>'
+keys = ':1,3s/e\nf/E-F/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>yq'
+keys = ':1,3s/e\nf/E-F/c<CR>yq'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>yqu'
+keys = ':1,3s/e\nf/E-F/c<CR>yqu'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>yqu<C-r>'
+keys = ':1,3s/e\nf/E-F/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>qu'
+keys = ':1,3s/e\nf/E-F/c<CR>qu'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>qu<C-r>'
+keys = ':1,3s/e\nf/E-F/c<CR>qu<C-r>'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>y<Esc>'
+keys = ':1,3s/e\nf/E-F/c<CR>y<Esc>'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>y<Esc>u'
+keys = ':1,3s/e\nf/E-F/c<CR>y<Esc>u'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>y<Esc>u<C-r>'
+keys = ':1,3s/e\nf/E-F/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>a'
+keys = ':1,3s/e\nf/E-F/c<CR>a'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>au'
+keys = ':1,3s/e\nf/E-F/c<CR>au'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>yau'
+keys = ':1,3s/e\nf/E-F/c<CR>yau'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>yau<C-r>'
+keys = ':1,3s/e\nf/E-F/c<CR>yau<C-r>'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>yn'
+keys = ':1,3s/e\nf/E-F/c<CR>yn'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>ynu'
+keys = ':1,3s/e\nf/E-F/c<CR>ynu'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>ynu<C-r>'
+keys = ':1,3s/e\nf/E-F/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>nyl'
+keys = ':1,3s/e\nf/E-F/c<CR>nyl'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>nylu'
+keys = ':1,3s/e\nf/E-F/c<CR>nylu'
+
+[[case]]
+name = ':1,3s/e\nf/E-F/c<CR>nylu<C-r>'
+keys = ':1,3s/e\nf/E-F/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>l'
+keys = ':1,3s/\n\(.\)/\1/c<CR>l'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>lu'
+keys = ':1,3s/\n\(.\)/\1/c<CR>lu'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>lu<C-r>'
+keys = ':1,3s/\n\(.\)/\1/c<CR>lu<C-r>'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>yl'
+keys = ':1,3s/\n\(.\)/\1/c<CR>yl'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>ylu'
+keys = ':1,3s/\n\(.\)/\1/c<CR>ylu'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>ylu<C-r>'
+keys = ':1,3s/\n\(.\)/\1/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>yyl'
+keys = ':1,3s/\n\(.\)/\1/c<CR>yyl'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>yylu'
+keys = ':1,3s/\n\(.\)/\1/c<CR>yylu'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>yylu<C-r>'
+keys = ':1,3s/\n\(.\)/\1/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>nl'
+keys = ':1,3s/\n\(.\)/\1/c<CR>nl'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>nlu'
+keys = ':1,3s/\n\(.\)/\1/c<CR>nlu'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>nlu<C-r>'
+keys = ':1,3s/\n\(.\)/\1/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>ynl'
+keys = ':1,3s/\n\(.\)/\1/c<CR>ynl'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>ynlu'
+keys = ':1,3s/\n\(.\)/\1/c<CR>ynlu'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>ynlu<C-r>'
+keys = ':1,3s/\n\(.\)/\1/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>yq'
+keys = ':1,3s/\n\(.\)/\1/c<CR>yq'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>yqu'
+keys = ':1,3s/\n\(.\)/\1/c<CR>yqu'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>yqu<C-r>'
+keys = ':1,3s/\n\(.\)/\1/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>q'
+keys = ':1,3s/\n\(.\)/\1/c<CR>q'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>qu'
+keys = ':1,3s/\n\(.\)/\1/c<CR>qu'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>qu<C-r>'
+keys = ':1,3s/\n\(.\)/\1/c<CR>qu<C-r>'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>y<Esc>'
+keys = ':1,3s/\n\(.\)/\1/c<CR>y<Esc>'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>y<Esc>u'
+keys = ':1,3s/\n\(.\)/\1/c<CR>y<Esc>u'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>y<Esc>u<C-r>'
+keys = ':1,3s/\n\(.\)/\1/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>a'
+keys = ':1,3s/\n\(.\)/\1/c<CR>a'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>au'
+keys = ':1,3s/\n\(.\)/\1/c<CR>au'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>au<C-r>'
+keys = ':1,3s/\n\(.\)/\1/c<CR>au<C-r>'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>ya'
+keys = ':1,3s/\n\(.\)/\1/c<CR>ya'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>yau'
+keys = ':1,3s/\n\(.\)/\1/c<CR>yau'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>yau<C-r>'
+keys = ':1,3s/\n\(.\)/\1/c<CR>yau<C-r>'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>yn'
+keys = ':1,3s/\n\(.\)/\1/c<CR>yn'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>ynu'
+keys = ':1,3s/\n\(.\)/\1/c<CR>ynu'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>ynu<C-r>'
+keys = ':1,3s/\n\(.\)/\1/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>nyl'
+keys = ':1,3s/\n\(.\)/\1/c<CR>nyl'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>nylu'
+keys = ':1,3s/\n\(.\)/\1/c<CR>nylu'
+
+[[case]]
+name = ':1,3s/\n\(.\)/\1/c<CR>nylu<C-r>'
+keys = ':1,3s/\n\(.\)/\1/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':s/e\n/E /c<CR>l'
+keys = ':s/e\n/E /c<CR>l'
+
+[[case]]
+name = ':s/e\n/E /c<CR>lu'
+keys = ':s/e\n/E /c<CR>lu'
+
+[[case]]
+name = ':s/e\n/E /c<CR>lu<C-r>'
+keys = ':s/e\n/E /c<CR>lu<C-r>'
+
+[[case]]
+name = ':s/e\n/E /c<CR>yl'
+keys = ':s/e\n/E /c<CR>yl'
+
+[[case]]
+name = ':s/e\n/E /c<CR>ylu'
+keys = ':s/e\n/E /c<CR>ylu'
+
+[[case]]
+name = ':s/e\n/E /c<CR>ylu<C-r>'
+keys = ':s/e\n/E /c<CR>ylu<C-r>'
+
+[[case]]
+name = ':s/e\n/E /c<CR>yyl'
+keys = ':s/e\n/E /c<CR>yyl'
+
+[[case]]
+name = ':s/e\n/E /c<CR>yylu'
+keys = ':s/e\n/E /c<CR>yylu'
+
+[[case]]
+name = ':s/e\n/E /c<CR>yylu<C-r>'
+keys = ':s/e\n/E /c<CR>yylu<C-r>'
+
+[[case]]
+name = ':s/e\n/E /c<CR>nl'
+keys = ':s/e\n/E /c<CR>nl'
+
+[[case]]
+name = ':s/e\n/E /c<CR>nlu'
+keys = ':s/e\n/E /c<CR>nlu'
+
+[[case]]
+name = ':s/e\n/E /c<CR>nlu<C-r>'
+keys = ':s/e\n/E /c<CR>nlu<C-r>'
+
+[[case]]
+name = ':s/e\n/E /c<CR>ynl'
+keys = ':s/e\n/E /c<CR>ynl'
+
+[[case]]
+name = ':s/e\n/E /c<CR>ynlu'
+keys = ':s/e\n/E /c<CR>ynlu'
+
+[[case]]
+name = ':s/e\n/E /c<CR>ynlu<C-r>'
+keys = ':s/e\n/E /c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':s/e\n/E /c<CR>yq'
+keys = ':s/e\n/E /c<CR>yq'
+
+[[case]]
+name = ':s/e\n/E /c<CR>yqu'
+keys = ':s/e\n/E /c<CR>yqu'
+
+[[case]]
+name = ':s/e\n/E /c<CR>yqu<C-r>'
+keys = ':s/e\n/E /c<CR>yqu<C-r>'
+
+[[case]]
+name = ':s/e\n/E /c<CR>qu'
+keys = ':s/e\n/E /c<CR>qu'
+
+[[case]]
+name = ':s/e\n/E /c<CR>qu<C-r>'
+keys = ':s/e\n/E /c<CR>qu<C-r>'
+
+[[case]]
+name = ':s/e\n/E /c<CR>y<Esc>'
+keys = ':s/e\n/E /c<CR>y<Esc>'
+
+[[case]]
+name = ':s/e\n/E /c<CR>y<Esc>u'
+keys = ':s/e\n/E /c<CR>y<Esc>u'
+
+[[case]]
+name = ':s/e\n/E /c<CR>y<Esc>u<C-r>'
+keys = ':s/e\n/E /c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':s/e\n/E /c<CR>a'
+keys = ':s/e\n/E /c<CR>a'
+
+[[case]]
+name = ':s/e\n/E /c<CR>au'
+keys = ':s/e\n/E /c<CR>au'
+
+[[case]]
+name = ':s/e\n/E /c<CR>yau'
+keys = ':s/e\n/E /c<CR>yau'
+
+[[case]]
+name = ':s/e\n/E /c<CR>yau<C-r>'
+keys = ':s/e\n/E /c<CR>yau<C-r>'
+
+[[case]]
+name = ':s/e\n/E /c<CR>yn'
+keys = ':s/e\n/E /c<CR>yn'
+
+[[case]]
+name = ':s/e\n/E /c<CR>ynu'
+keys = ':s/e\n/E /c<CR>ynu'
+
+[[case]]
+name = ':s/e\n/E /c<CR>ynu<C-r>'
+keys = ':s/e\n/E /c<CR>ynu<C-r>'
+
+[[case]]
+name = ':s/e\n/E /c<CR>nyl'
+keys = ':s/e\n/E /c<CR>nyl'
+
+[[case]]
+name = ':s/e\n/E /c<CR>nylu'
+keys = ':s/e\n/E /c<CR>nylu'
+
+[[case]]
+name = ':s/e\n/E /c<CR>nylu<C-r>'
+keys = ':s/e\n/E /c<CR>nylu<C-r>'
+
+[[case]]
+name = ':s/\n/+/c<CR>l'
+keys = ':s/\n/+/c<CR>l'
+
+[[case]]
+name = ':s/\n/+/c<CR>lu'
+keys = ':s/\n/+/c<CR>lu'
+
+[[case]]
+name = ':s/\n/+/c<CR>lu<C-r>'
+keys = ':s/\n/+/c<CR>lu<C-r>'
+
+[[case]]
+name = ':s/\n/+/c<CR>yl'
+keys = ':s/\n/+/c<CR>yl'
+
+[[case]]
+name = ':s/\n/+/c<CR>ylu'
+keys = ':s/\n/+/c<CR>ylu'
+
+[[case]]
+name = ':s/\n/+/c<CR>ylu<C-r>'
+keys = ':s/\n/+/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':s/\n/+/c<CR>yyl'
+keys = ':s/\n/+/c<CR>yyl'
+
+[[case]]
+name = ':s/\n/+/c<CR>yylu'
+keys = ':s/\n/+/c<CR>yylu'
+
+[[case]]
+name = ':s/\n/+/c<CR>yylu<C-r>'
+keys = ':s/\n/+/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':s/\n/+/c<CR>nl'
+keys = ':s/\n/+/c<CR>nl'
+
+[[case]]
+name = ':s/\n/+/c<CR>nlu'
+keys = ':s/\n/+/c<CR>nlu'
+
+[[case]]
+name = ':s/\n/+/c<CR>nlu<C-r>'
+keys = ':s/\n/+/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':s/\n/+/c<CR>ynl'
+keys = ':s/\n/+/c<CR>ynl'
+
+[[case]]
+name = ':s/\n/+/c<CR>ynlu'
+keys = ':s/\n/+/c<CR>ynlu'
+
+[[case]]
+name = ':s/\n/+/c<CR>ynlu<C-r>'
+keys = ':s/\n/+/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':s/\n/+/c<CR>yqu'
+keys = ':s/\n/+/c<CR>yqu'
+
+[[case]]
+name = ':s/\n/+/c<CR>yqu<C-r>'
+keys = ':s/\n/+/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':s/\n/+/c<CR>q'
+keys = ':s/\n/+/c<CR>q'
+
+[[case]]
+name = ':s/\n/+/c<CR>qu'
+keys = ':s/\n/+/c<CR>qu'
+
+[[case]]
+name = ':s/\n/+/c<CR>qu<C-r>'
+keys = ':s/\n/+/c<CR>qu<C-r>'
+
+[[case]]
+name = ':s/\n/+/c<CR>y<Esc>'
+keys = ':s/\n/+/c<CR>y<Esc>'
+
+[[case]]
+name = ':s/\n/+/c<CR>y<Esc>u'
+keys = ':s/\n/+/c<CR>y<Esc>u'
+
+[[case]]
+name = ':s/\n/+/c<CR>y<Esc>u<C-r>'
+keys = ':s/\n/+/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':s/\n/+/c<CR>a'
+keys = ':s/\n/+/c<CR>a'
+
+[[case]]
+name = ':s/\n/+/c<CR>au'
+keys = ':s/\n/+/c<CR>au'
+
+[[case]]
+name = ':s/\n/+/c<CR>au<C-r>'
+keys = ':s/\n/+/c<CR>au<C-r>'
+
+[[case]]
+name = ':s/\n/+/c<CR>ya'
+keys = ':s/\n/+/c<CR>ya'
+
+[[case]]
+name = ':s/\n/+/c<CR>yau'
+keys = ':s/\n/+/c<CR>yau'
+
+[[case]]
+name = ':s/\n/+/c<CR>yn'
+keys = ':s/\n/+/c<CR>yn'
+
+[[case]]
+name = ':s/\n/+/c<CR>ynu'
+keys = ':s/\n/+/c<CR>ynu'
+
+[[case]]
+name = ':s/\n/+/c<CR>ynu<C-r>'
+keys = ':s/\n/+/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':s/\n/+/c<CR>nyl'
+keys = ':s/\n/+/c<CR>nyl'
+
+[[case]]
+name = ':s/\n/+/c<CR>nylu'
+keys = ':s/\n/+/c<CR>nylu'
+
+[[case]]
+name = ':s/\n/+/c<CR>nylu<C-r>'
+keys = ':s/\n/+/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>l'
+keys = ':s/o\n/O\r/c<CR>l'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>lu'
+keys = ':s/o\n/O\r/c<CR>lu'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>lu<C-r>'
+keys = ':s/o\n/O\r/c<CR>lu<C-r>'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>yl'
+keys = ':s/o\n/O\r/c<CR>yl'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>ylu'
+keys = ':s/o\n/O\r/c<CR>ylu'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>ylu<C-r>'
+keys = ':s/o\n/O\r/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>yyl'
+keys = ':s/o\n/O\r/c<CR>yyl'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>yylu'
+keys = ':s/o\n/O\r/c<CR>yylu'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>yylu<C-r>'
+keys = ':s/o\n/O\r/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>nl'
+keys = ':s/o\n/O\r/c<CR>nl'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>nlu'
+keys = ':s/o\n/O\r/c<CR>nlu'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>nlu<C-r>'
+keys = ':s/o\n/O\r/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>ynl'
+keys = ':s/o\n/O\r/c<CR>ynl'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>ynlu'
+keys = ':s/o\n/O\r/c<CR>ynlu'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>ynlu<C-r>'
+keys = ':s/o\n/O\r/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>yqu'
+keys = ':s/o\n/O\r/c<CR>yqu'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>yqu<C-r>'
+keys = ':s/o\n/O\r/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>q'
+keys = ':s/o\n/O\r/c<CR>q'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>qu'
+keys = ':s/o\n/O\r/c<CR>qu'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>qu<C-r>'
+keys = ':s/o\n/O\r/c<CR>qu<C-r>'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>y<Esc>'
+keys = ':s/o\n/O\r/c<CR>y<Esc>'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>y<Esc>u'
+keys = ':s/o\n/O\r/c<CR>y<Esc>u'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>y<Esc>u<C-r>'
+keys = ':s/o\n/O\r/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>a'
+keys = ':s/o\n/O\r/c<CR>a'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>au'
+keys = ':s/o\n/O\r/c<CR>au'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>au<C-r>'
+keys = ':s/o\n/O\r/c<CR>au<C-r>'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>ya'
+keys = ':s/o\n/O\r/c<CR>ya'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>yau'
+keys = ':s/o\n/O\r/c<CR>yau'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>yn'
+keys = ':s/o\n/O\r/c<CR>yn'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>ynu'
+keys = ':s/o\n/O\r/c<CR>ynu'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>ynu<C-r>'
+keys = ':s/o\n/O\r/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>nyl'
+keys = ':s/o\n/O\r/c<CR>nyl'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>nylu'
+keys = ':s/o\n/O\r/c<CR>nylu'
+
+[[case]]
+name = ':s/o\n/O\r/c<CR>nylu<C-r>'
+keys = ':s/o\n/O\r/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':s/e/E/c<CR>l'
+keys = ':s/e/E/c<CR>l'
+
+[[case]]
+name = ':s/e/E/c<CR>lu'
+keys = ':s/e/E/c<CR>lu'
+
+[[case]]
+name = ':s/e/E/c<CR>lu<C-r>'
+keys = ':s/e/E/c<CR>lu<C-r>'
+
+[[case]]
+name = ':s/e/E/c<CR>yl'
+keys = ':s/e/E/c<CR>yl'
+
+[[case]]
+name = ':s/e/E/c<CR>ylu'
+keys = ':s/e/E/c<CR>ylu'
+
+[[case]]
+name = ':s/e/E/c<CR>ylu<C-r>'
+keys = ':s/e/E/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':s/e/E/c<CR>yyl'
+keys = ':s/e/E/c<CR>yyl'
+
+[[case]]
+name = ':s/e/E/c<CR>yylu'
+keys = ':s/e/E/c<CR>yylu'
+
+[[case]]
+name = ':s/e/E/c<CR>yylu<C-r>'
+keys = ':s/e/E/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':s/e/E/c<CR>nl'
+keys = ':s/e/E/c<CR>nl'
+
+[[case]]
+name = ':s/e/E/c<CR>nlu'
+keys = ':s/e/E/c<CR>nlu'
+
+[[case]]
+name = ':s/e/E/c<CR>nlu<C-r>'
+keys = ':s/e/E/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':s/e/E/c<CR>ynl'
+keys = ':s/e/E/c<CR>ynl'
+
+[[case]]
+name = ':s/e/E/c<CR>ynlu'
+keys = ':s/e/E/c<CR>ynlu'
+
+[[case]]
+name = ':s/e/E/c<CR>ynlu<C-r>'
+keys = ':s/e/E/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':s/e/E/c<CR>yqu'
+keys = ':s/e/E/c<CR>yqu'
+
+[[case]]
+name = ':s/e/E/c<CR>yqu<C-r>'
+keys = ':s/e/E/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':s/e/E/c<CR>q'
+keys = ':s/e/E/c<CR>q'
+
+[[case]]
+name = ':s/e/E/c<CR>qu'
+keys = ':s/e/E/c<CR>qu'
+
+[[case]]
+name = ':s/e/E/c<CR>qu<C-r>'
+keys = ':s/e/E/c<CR>qu<C-r>'
+
+[[case]]
+name = ':s/e/E/c<CR>y<Esc>'
+keys = ':s/e/E/c<CR>y<Esc>'
+
+[[case]]
+name = ':s/e/E/c<CR>y<Esc>u'
+keys = ':s/e/E/c<CR>y<Esc>u'
+
+[[case]]
+name = ':s/e/E/c<CR>y<Esc>u<C-r>'
+keys = ':s/e/E/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':s/e/E/c<CR>a'
+keys = ':s/e/E/c<CR>a'
+
+[[case]]
+name = ':s/e/E/c<CR>au'
+keys = ':s/e/E/c<CR>au'
+
+[[case]]
+name = ':s/e/E/c<CR>au<C-r>'
+keys = ':s/e/E/c<CR>au<C-r>'
+
+[[case]]
+name = ':s/e/E/c<CR>ya'
+keys = ':s/e/E/c<CR>ya'
+
+[[case]]
+name = ':s/e/E/c<CR>yau'
+keys = ':s/e/E/c<CR>yau'
+
+[[case]]
+name = ':s/e/E/c<CR>yn'
+keys = ':s/e/E/c<CR>yn'
+
+[[case]]
+name = ':s/e/E/c<CR>ynu'
+keys = ':s/e/E/c<CR>ynu'
+
+[[case]]
+name = ':s/e/E/c<CR>ynu<C-r>'
+keys = ':s/e/E/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':s/e/E/c<CR>nyl'
+keys = ':s/e/E/c<CR>nyl'
+
+[[case]]
+name = ':s/e/E/c<CR>nylu'
+keys = ':s/e/E/c<CR>nylu'
+
+[[case]]
+name = ':s/e/E/c<CR>nylu<C-r>'
+keys = ':s/e/E/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':s/ /\r/c<CR>l'
+keys = ':s/ /\r/c<CR>l'
+
+[[case]]
+name = ':s/ /\r/c<CR>lu'
+keys = ':s/ /\r/c<CR>lu'
+
+[[case]]
+name = ':s/ /\r/c<CR>lu<C-r>'
+keys = ':s/ /\r/c<CR>lu<C-r>'
+
+[[case]]
+name = ':s/ /\r/c<CR>yl'
+keys = ':s/ /\r/c<CR>yl'
+
+[[case]]
+name = ':s/ /\r/c<CR>ylu'
+keys = ':s/ /\r/c<CR>ylu'
+
+[[case]]
+name = ':s/ /\r/c<CR>ylu<C-r>'
+keys = ':s/ /\r/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':s/ /\r/c<CR>yyl'
+keys = ':s/ /\r/c<CR>yyl'
+
+[[case]]
+name = ':s/ /\r/c<CR>yylu'
+keys = ':s/ /\r/c<CR>yylu'
+
+[[case]]
+name = ':s/ /\r/c<CR>yylu<C-r>'
+keys = ':s/ /\r/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':s/ /\r/c<CR>nl'
+keys = ':s/ /\r/c<CR>nl'
+
+[[case]]
+name = ':s/ /\r/c<CR>nlu'
+keys = ':s/ /\r/c<CR>nlu'
+
+[[case]]
+name = ':s/ /\r/c<CR>nlu<C-r>'
+keys = ':s/ /\r/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':s/ /\r/c<CR>ynl'
+keys = ':s/ /\r/c<CR>ynl'
+
+[[case]]
+name = ':s/ /\r/c<CR>ynlu'
+keys = ':s/ /\r/c<CR>ynlu'
+
+[[case]]
+name = ':s/ /\r/c<CR>ynlu<C-r>'
+keys = ':s/ /\r/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':s/ /\r/c<CR>yqu'
+keys = ':s/ /\r/c<CR>yqu'
+
+[[case]]
+name = ':s/ /\r/c<CR>yqu<C-r>'
+keys = ':s/ /\r/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':s/ /\r/c<CR>q'
+keys = ':s/ /\r/c<CR>q'
+
+[[case]]
+name = ':s/ /\r/c<CR>qu'
+keys = ':s/ /\r/c<CR>qu'
+
+[[case]]
+name = ':s/ /\r/c<CR>qu<C-r>'
+keys = ':s/ /\r/c<CR>qu<C-r>'
+
+[[case]]
+name = ':s/ /\r/c<CR>y<Esc>'
+keys = ':s/ /\r/c<CR>y<Esc>'
+
+[[case]]
+name = ':s/ /\r/c<CR>y<Esc>u'
+keys = ':s/ /\r/c<CR>y<Esc>u'
+
+[[case]]
+name = ':s/ /\r/c<CR>y<Esc>u<C-r>'
+keys = ':s/ /\r/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':s/ /\r/c<CR>a'
+keys = ':s/ /\r/c<CR>a'
+
+[[case]]
+name = ':s/ /\r/c<CR>au'
+keys = ':s/ /\r/c<CR>au'
+
+[[case]]
+name = ':s/ /\r/c<CR>au<C-r>'
+keys = ':s/ /\r/c<CR>au<C-r>'
+
+[[case]]
+name = ':s/ /\r/c<CR>ya'
+keys = ':s/ /\r/c<CR>ya'
+
+[[case]]
+name = ':s/ /\r/c<CR>yau'
+keys = ':s/ /\r/c<CR>yau'
+
+[[case]]
+name = ':s/ /\r/c<CR>yn'
+keys = ':s/ /\r/c<CR>yn'
+
+[[case]]
+name = ':s/ /\r/c<CR>ynu'
+keys = ':s/ /\r/c<CR>ynu'
+
+[[case]]
+name = ':s/ /\r/c<CR>ynu<C-r>'
+keys = ':s/ /\r/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':s/ /\r/c<CR>nyl'
+keys = ':s/ /\r/c<CR>nyl'
+
+[[case]]
+name = ':s/ /\r/c<CR>nylu'
+keys = ':s/ /\r/c<CR>nylu'
+
+[[case]]
+name = ':s/ /\r/c<CR>nylu<C-r>'
+keys = ':s/ /\r/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>l'
+keys = ':s/e\nf/E-F/c<CR>l'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>lu'
+keys = ':s/e\nf/E-F/c<CR>lu'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>lu<C-r>'
+keys = ':s/e\nf/E-F/c<CR>lu<C-r>'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>yl'
+keys = ':s/e\nf/E-F/c<CR>yl'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>ylu'
+keys = ':s/e\nf/E-F/c<CR>ylu'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>ylu<C-r>'
+keys = ':s/e\nf/E-F/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>yyl'
+keys = ':s/e\nf/E-F/c<CR>yyl'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>yylu'
+keys = ':s/e\nf/E-F/c<CR>yylu'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>yylu<C-r>'
+keys = ':s/e\nf/E-F/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>nl'
+keys = ':s/e\nf/E-F/c<CR>nl'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>nlu'
+keys = ':s/e\nf/E-F/c<CR>nlu'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>nlu<C-r>'
+keys = ':s/e\nf/E-F/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>ynl'
+keys = ':s/e\nf/E-F/c<CR>ynl'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>ynlu'
+keys = ':s/e\nf/E-F/c<CR>ynlu'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>ynlu<C-r>'
+keys = ':s/e\nf/E-F/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>yq'
+keys = ':s/e\nf/E-F/c<CR>yq'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>yqu'
+keys = ':s/e\nf/E-F/c<CR>yqu'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>yqu<C-r>'
+keys = ':s/e\nf/E-F/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>qu'
+keys = ':s/e\nf/E-F/c<CR>qu'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>qu<C-r>'
+keys = ':s/e\nf/E-F/c<CR>qu<C-r>'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>y<Esc>'
+keys = ':s/e\nf/E-F/c<CR>y<Esc>'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>y<Esc>u'
+keys = ':s/e\nf/E-F/c<CR>y<Esc>u'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>y<Esc>u<C-r>'
+keys = ':s/e\nf/E-F/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>a'
+keys = ':s/e\nf/E-F/c<CR>a'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>au'
+keys = ':s/e\nf/E-F/c<CR>au'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>yau'
+keys = ':s/e\nf/E-F/c<CR>yau'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>yau<C-r>'
+keys = ':s/e\nf/E-F/c<CR>yau<C-r>'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>yn'
+keys = ':s/e\nf/E-F/c<CR>yn'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>ynu'
+keys = ':s/e\nf/E-F/c<CR>ynu'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>ynu<C-r>'
+keys = ':s/e\nf/E-F/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>nyl'
+keys = ':s/e\nf/E-F/c<CR>nyl'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>nylu'
+keys = ':s/e\nf/E-F/c<CR>nylu'
+
+[[case]]
+name = ':s/e\nf/E-F/c<CR>nylu<C-r>'
+keys = ':s/e\nf/E-F/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>l'
+keys = ':s/\n\(.\)/\1/c<CR>l'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>lu'
+keys = ':s/\n\(.\)/\1/c<CR>lu'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>lu<C-r>'
+keys = ':s/\n\(.\)/\1/c<CR>lu<C-r>'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>yl'
+keys = ':s/\n\(.\)/\1/c<CR>yl'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>ylu'
+keys = ':s/\n\(.\)/\1/c<CR>ylu'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>ylu<C-r>'
+keys = ':s/\n\(.\)/\1/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>yyl'
+keys = ':s/\n\(.\)/\1/c<CR>yyl'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>yylu'
+keys = ':s/\n\(.\)/\1/c<CR>yylu'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>yylu<C-r>'
+keys = ':s/\n\(.\)/\1/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>nl'
+keys = ':s/\n\(.\)/\1/c<CR>nl'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>nlu'
+keys = ':s/\n\(.\)/\1/c<CR>nlu'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>nlu<C-r>'
+keys = ':s/\n\(.\)/\1/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>ynl'
+keys = ':s/\n\(.\)/\1/c<CR>ynl'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>ynlu'
+keys = ':s/\n\(.\)/\1/c<CR>ynlu'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>ynlu<C-r>'
+keys = ':s/\n\(.\)/\1/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>yqu'
+keys = ':s/\n\(.\)/\1/c<CR>yqu'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>yqu<C-r>'
+keys = ':s/\n\(.\)/\1/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>q'
+keys = ':s/\n\(.\)/\1/c<CR>q'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>qu'
+keys = ':s/\n\(.\)/\1/c<CR>qu'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>qu<C-r>'
+keys = ':s/\n\(.\)/\1/c<CR>qu<C-r>'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>y<Esc>'
+keys = ':s/\n\(.\)/\1/c<CR>y<Esc>'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>y<Esc>u'
+keys = ':s/\n\(.\)/\1/c<CR>y<Esc>u'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>y<Esc>u<C-r>'
+keys = ':s/\n\(.\)/\1/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>a'
+keys = ':s/\n\(.\)/\1/c<CR>a'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>au'
+keys = ':s/\n\(.\)/\1/c<CR>au'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>au<C-r>'
+keys = ':s/\n\(.\)/\1/c<CR>au<C-r>'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>ya'
+keys = ':s/\n\(.\)/\1/c<CR>ya'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>yau'
+keys = ':s/\n\(.\)/\1/c<CR>yau'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>yn'
+keys = ':s/\n\(.\)/\1/c<CR>yn'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>ynu'
+keys = ':s/\n\(.\)/\1/c<CR>ynu'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>ynu<C-r>'
+keys = ':s/\n\(.\)/\1/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>nyl'
+keys = ':s/\n\(.\)/\1/c<CR>nyl'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>nylu'
+keys = ':s/\n\(.\)/\1/c<CR>nylu'
+
+[[case]]
+name = ':s/\n\(.\)/\1/c<CR>nylu<C-r>'
+keys = ':s/\n\(.\)/\1/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>l'
+keys = ':2,$s/e\n/E /c<CR>l'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>lu'
+keys = ':2,$s/e\n/E /c<CR>lu'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>lu<C-r>'
+keys = ':2,$s/e\n/E /c<CR>lu<C-r>'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>yl'
+keys = ':2,$s/e\n/E /c<CR>yl'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>ylu'
+keys = ':2,$s/e\n/E /c<CR>ylu'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>ylu<C-r>'
+keys = ':2,$s/e\n/E /c<CR>ylu<C-r>'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>yyl'
+keys = ':2,$s/e\n/E /c<CR>yyl'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>yylu'
+keys = ':2,$s/e\n/E /c<CR>yylu'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>yylu<C-r>'
+keys = ':2,$s/e\n/E /c<CR>yylu<C-r>'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>nl'
+keys = ':2,$s/e\n/E /c<CR>nl'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>nlu'
+keys = ':2,$s/e\n/E /c<CR>nlu'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>nlu<C-r>'
+keys = ':2,$s/e\n/E /c<CR>nlu<C-r>'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>ynl'
+keys = ':2,$s/e\n/E /c<CR>ynl'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>ynlu'
+keys = ':2,$s/e\n/E /c<CR>ynlu'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>ynlu<C-r>'
+keys = ':2,$s/e\n/E /c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>yq'
+keys = ':2,$s/e\n/E /c<CR>yq'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>yqu'
+keys = ':2,$s/e\n/E /c<CR>yqu'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>yqu<C-r>'
+keys = ':2,$s/e\n/E /c<CR>yqu<C-r>'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>q'
+keys = ':2,$s/e\n/E /c<CR>q'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>qu'
+keys = ':2,$s/e\n/E /c<CR>qu'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>qu<C-r>'
+keys = ':2,$s/e\n/E /c<CR>qu<C-r>'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>y<Esc>'
+keys = ':2,$s/e\n/E /c<CR>y<Esc>'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>y<Esc>u'
+keys = ':2,$s/e\n/E /c<CR>y<Esc>u'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>y<Esc>u<C-r>'
+keys = ':2,$s/e\n/E /c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>a'
+keys = ':2,$s/e\n/E /c<CR>a'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>au'
+keys = ':2,$s/e\n/E /c<CR>au'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>au<C-r>'
+keys = ':2,$s/e\n/E /c<CR>au<C-r>'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>ya'
+keys = ':2,$s/e\n/E /c<CR>ya'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>yau'
+keys = ':2,$s/e\n/E /c<CR>yau'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>yau<C-r>'
+keys = ':2,$s/e\n/E /c<CR>yau<C-r>'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>yn'
+keys = ':2,$s/e\n/E /c<CR>yn'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>ynu'
+keys = ':2,$s/e\n/E /c<CR>ynu'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>ynu<C-r>'
+keys = ':2,$s/e\n/E /c<CR>ynu<C-r>'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>nyl'
+keys = ':2,$s/e\n/E /c<CR>nyl'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>nylu'
+keys = ':2,$s/e\n/E /c<CR>nylu'
+
+[[case]]
+name = ':2,$s/e\n/E /c<CR>nylu<C-r>'
+keys = ':2,$s/e\n/E /c<CR>nylu<C-r>'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>l'
+keys = ':2,$s/\n/+/c<CR>l'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>lu'
+keys = ':2,$s/\n/+/c<CR>lu'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>lu<C-r>'
+keys = ':2,$s/\n/+/c<CR>lu<C-r>'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>yl'
+keys = ':2,$s/\n/+/c<CR>yl'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>ylu'
+keys = ':2,$s/\n/+/c<CR>ylu'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>ylu<C-r>'
+keys = ':2,$s/\n/+/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>yyl'
+keys = ':2,$s/\n/+/c<CR>yyl'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>yylu'
+keys = ':2,$s/\n/+/c<CR>yylu'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>yylu<C-r>'
+keys = ':2,$s/\n/+/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>nl'
+keys = ':2,$s/\n/+/c<CR>nl'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>nlu'
+keys = ':2,$s/\n/+/c<CR>nlu'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>nlu<C-r>'
+keys = ':2,$s/\n/+/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>ynl'
+keys = ':2,$s/\n/+/c<CR>ynl'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>ynlu'
+keys = ':2,$s/\n/+/c<CR>ynlu'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>ynlu<C-r>'
+keys = ':2,$s/\n/+/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>yq'
+keys = ':2,$s/\n/+/c<CR>yq'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>yqu'
+keys = ':2,$s/\n/+/c<CR>yqu'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>yqu<C-r>'
+keys = ':2,$s/\n/+/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>q'
+keys = ':2,$s/\n/+/c<CR>q'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>qu'
+keys = ':2,$s/\n/+/c<CR>qu'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>qu<C-r>'
+keys = ':2,$s/\n/+/c<CR>qu<C-r>'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>y<Esc>'
+keys = ':2,$s/\n/+/c<CR>y<Esc>'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>y<Esc>u'
+keys = ':2,$s/\n/+/c<CR>y<Esc>u'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>y<Esc>u<C-r>'
+keys = ':2,$s/\n/+/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>a'
+keys = ':2,$s/\n/+/c<CR>a'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>au'
+keys = ':2,$s/\n/+/c<CR>au'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>au<C-r>'
+keys = ':2,$s/\n/+/c<CR>au<C-r>'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>ya'
+keys = ':2,$s/\n/+/c<CR>ya'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>yau'
+keys = ':2,$s/\n/+/c<CR>yau'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>yau<C-r>'
+keys = ':2,$s/\n/+/c<CR>yau<C-r>'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>yn'
+keys = ':2,$s/\n/+/c<CR>yn'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>ynu'
+keys = ':2,$s/\n/+/c<CR>ynu'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>ynu<C-r>'
+keys = ':2,$s/\n/+/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>nyl'
+keys = ':2,$s/\n/+/c<CR>nyl'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>nylu'
+keys = ':2,$s/\n/+/c<CR>nylu'
+
+[[case]]
+name = ':2,$s/\n/+/c<CR>nylu<C-r>'
+keys = ':2,$s/\n/+/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>l'
+keys = ':2,$s/o\n/O\r/c<CR>l'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>lu'
+keys = ':2,$s/o\n/O\r/c<CR>lu'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>lu<C-r>'
+keys = ':2,$s/o\n/O\r/c<CR>lu<C-r>'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>yl'
+keys = ':2,$s/o\n/O\r/c<CR>yl'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>ylu'
+keys = ':2,$s/o\n/O\r/c<CR>ylu'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>ylu<C-r>'
+keys = ':2,$s/o\n/O\r/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>yyl'
+keys = ':2,$s/o\n/O\r/c<CR>yyl'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>yylu'
+keys = ':2,$s/o\n/O\r/c<CR>yylu'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>yylu<C-r>'
+keys = ':2,$s/o\n/O\r/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>nl'
+keys = ':2,$s/o\n/O\r/c<CR>nl'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>nlu'
+keys = ':2,$s/o\n/O\r/c<CR>nlu'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>nlu<C-r>'
+keys = ':2,$s/o\n/O\r/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>ynl'
+keys = ':2,$s/o\n/O\r/c<CR>ynl'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>ynlu'
+keys = ':2,$s/o\n/O\r/c<CR>ynlu'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>ynlu<C-r>'
+keys = ':2,$s/o\n/O\r/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>yq'
+keys = ':2,$s/o\n/O\r/c<CR>yq'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>yqu'
+keys = ':2,$s/o\n/O\r/c<CR>yqu'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>yqu<C-r>'
+keys = ':2,$s/o\n/O\r/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>qu'
+keys = ':2,$s/o\n/O\r/c<CR>qu'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>qu<C-r>'
+keys = ':2,$s/o\n/O\r/c<CR>qu<C-r>'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>y<Esc>'
+keys = ':2,$s/o\n/O\r/c<CR>y<Esc>'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>y<Esc>u'
+keys = ':2,$s/o\n/O\r/c<CR>y<Esc>u'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>y<Esc>u<C-r>'
+keys = ':2,$s/o\n/O\r/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>a'
+keys = ':2,$s/o\n/O\r/c<CR>a'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>au'
+keys = ':2,$s/o\n/O\r/c<CR>au'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>yau'
+keys = ':2,$s/o\n/O\r/c<CR>yau'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>yau<C-r>'
+keys = ':2,$s/o\n/O\r/c<CR>yau<C-r>'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>yn'
+keys = ':2,$s/o\n/O\r/c<CR>yn'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>ynu'
+keys = ':2,$s/o\n/O\r/c<CR>ynu'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>ynu<C-r>'
+keys = ':2,$s/o\n/O\r/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>nyl'
+keys = ':2,$s/o\n/O\r/c<CR>nyl'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>nylu'
+keys = ':2,$s/o\n/O\r/c<CR>nylu'
+
+[[case]]
+name = ':2,$s/o\n/O\r/c<CR>nylu<C-r>'
+keys = ':2,$s/o\n/O\r/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>l'
+keys = ':2,$s/e/E/c<CR>l'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>lu'
+keys = ':2,$s/e/E/c<CR>lu'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>lu<C-r>'
+keys = ':2,$s/e/E/c<CR>lu<C-r>'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>yl'
+keys = ':2,$s/e/E/c<CR>yl'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>ylu'
+keys = ':2,$s/e/E/c<CR>ylu'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>ylu<C-r>'
+keys = ':2,$s/e/E/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>yyl'
+keys = ':2,$s/e/E/c<CR>yyl'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>yylu'
+keys = ':2,$s/e/E/c<CR>yylu'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>yylu<C-r>'
+keys = ':2,$s/e/E/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>nl'
+keys = ':2,$s/e/E/c<CR>nl'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>nlu'
+keys = ':2,$s/e/E/c<CR>nlu'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>nlu<C-r>'
+keys = ':2,$s/e/E/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>ynl'
+keys = ':2,$s/e/E/c<CR>ynl'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>ynlu'
+keys = ':2,$s/e/E/c<CR>ynlu'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>ynlu<C-r>'
+keys = ':2,$s/e/E/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>yq'
+keys = ':2,$s/e/E/c<CR>yq'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>yqu'
+keys = ':2,$s/e/E/c<CR>yqu'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>yqu<C-r>'
+keys = ':2,$s/e/E/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>q'
+keys = ':2,$s/e/E/c<CR>q'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>qu'
+keys = ':2,$s/e/E/c<CR>qu'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>qu<C-r>'
+keys = ':2,$s/e/E/c<CR>qu<C-r>'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>y<Esc>'
+keys = ':2,$s/e/E/c<CR>y<Esc>'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>y<Esc>u'
+keys = ':2,$s/e/E/c<CR>y<Esc>u'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>y<Esc>u<C-r>'
+keys = ':2,$s/e/E/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>a'
+keys = ':2,$s/e/E/c<CR>a'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>au'
+keys = ':2,$s/e/E/c<CR>au'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>au<C-r>'
+keys = ':2,$s/e/E/c<CR>au<C-r>'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>ya'
+keys = ':2,$s/e/E/c<CR>ya'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>yau'
+keys = ':2,$s/e/E/c<CR>yau'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>yau<C-r>'
+keys = ':2,$s/e/E/c<CR>yau<C-r>'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>yn'
+keys = ':2,$s/e/E/c<CR>yn'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>ynu'
+keys = ':2,$s/e/E/c<CR>ynu'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>ynu<C-r>'
+keys = ':2,$s/e/E/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>nyl'
+keys = ':2,$s/e/E/c<CR>nyl'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>nylu'
+keys = ':2,$s/e/E/c<CR>nylu'
+
+[[case]]
+name = ':2,$s/e/E/c<CR>nylu<C-r>'
+keys = ':2,$s/e/E/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>l'
+keys = ':2,$s/ /\r/c<CR>l'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>lu'
+keys = ':2,$s/ /\r/c<CR>lu'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>lu<C-r>'
+keys = ':2,$s/ /\r/c<CR>lu<C-r>'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>yl'
+keys = ':2,$s/ /\r/c<CR>yl'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>ylu'
+keys = ':2,$s/ /\r/c<CR>ylu'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>ylu<C-r>'
+keys = ':2,$s/ /\r/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>yyl'
+keys = ':2,$s/ /\r/c<CR>yyl'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>yylu'
+keys = ':2,$s/ /\r/c<CR>yylu'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>yylu<C-r>'
+keys = ':2,$s/ /\r/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>nl'
+keys = ':2,$s/ /\r/c<CR>nl'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>nlu'
+keys = ':2,$s/ /\r/c<CR>nlu'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>nlu<C-r>'
+keys = ':2,$s/ /\r/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>ynl'
+keys = ':2,$s/ /\r/c<CR>ynl'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>ynlu'
+keys = ':2,$s/ /\r/c<CR>ynlu'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>ynlu<C-r>'
+keys = ':2,$s/ /\r/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>yq'
+keys = ':2,$s/ /\r/c<CR>yq'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>yqu'
+keys = ':2,$s/ /\r/c<CR>yqu'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>yqu<C-r>'
+keys = ':2,$s/ /\r/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>q'
+keys = ':2,$s/ /\r/c<CR>q'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>qu'
+keys = ':2,$s/ /\r/c<CR>qu'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>qu<C-r>'
+keys = ':2,$s/ /\r/c<CR>qu<C-r>'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>y<Esc>'
+keys = ':2,$s/ /\r/c<CR>y<Esc>'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>y<Esc>u'
+keys = ':2,$s/ /\r/c<CR>y<Esc>u'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>y<Esc>u<C-r>'
+keys = ':2,$s/ /\r/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>a'
+keys = ':2,$s/ /\r/c<CR>a'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>au'
+keys = ':2,$s/ /\r/c<CR>au'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>au<C-r>'
+keys = ':2,$s/ /\r/c<CR>au<C-r>'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>ya'
+keys = ':2,$s/ /\r/c<CR>ya'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>yau'
+keys = ':2,$s/ /\r/c<CR>yau'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>yau<C-r>'
+keys = ':2,$s/ /\r/c<CR>yau<C-r>'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>yn'
+keys = ':2,$s/ /\r/c<CR>yn'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>ynu'
+keys = ':2,$s/ /\r/c<CR>ynu'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>ynu<C-r>'
+keys = ':2,$s/ /\r/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>nyl'
+keys = ':2,$s/ /\r/c<CR>nyl'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>nylu'
+keys = ':2,$s/ /\r/c<CR>nylu'
+
+[[case]]
+name = ':2,$s/ /\r/c<CR>nylu<C-r>'
+keys = ':2,$s/ /\r/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>l'
+keys = ':2,$s/e\nf/E-F/c<CR>l'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>lu'
+keys = ':2,$s/e\nf/E-F/c<CR>lu'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>lu<C-r>'
+keys = ':2,$s/e\nf/E-F/c<CR>lu<C-r>'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>yl'
+keys = ':2,$s/e\nf/E-F/c<CR>yl'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>ylu'
+keys = ':2,$s/e\nf/E-F/c<CR>ylu'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>ylu<C-r>'
+keys = ':2,$s/e\nf/E-F/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>yyl'
+keys = ':2,$s/e\nf/E-F/c<CR>yyl'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>yylu'
+keys = ':2,$s/e\nf/E-F/c<CR>yylu'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>yylu<C-r>'
+keys = ':2,$s/e\nf/E-F/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>nl'
+keys = ':2,$s/e\nf/E-F/c<CR>nl'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>nlu'
+keys = ':2,$s/e\nf/E-F/c<CR>nlu'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>nlu<C-r>'
+keys = ':2,$s/e\nf/E-F/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>ynl'
+keys = ':2,$s/e\nf/E-F/c<CR>ynl'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>ynlu'
+keys = ':2,$s/e\nf/E-F/c<CR>ynlu'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>ynlu<C-r>'
+keys = ':2,$s/e\nf/E-F/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>yq'
+keys = ':2,$s/e\nf/E-F/c<CR>yq'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>yqu'
+keys = ':2,$s/e\nf/E-F/c<CR>yqu'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>yqu<C-r>'
+keys = ':2,$s/e\nf/E-F/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>qu'
+keys = ':2,$s/e\nf/E-F/c<CR>qu'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>qu<C-r>'
+keys = ':2,$s/e\nf/E-F/c<CR>qu<C-r>'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>y<Esc>'
+keys = ':2,$s/e\nf/E-F/c<CR>y<Esc>'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>y<Esc>u'
+keys = ':2,$s/e\nf/E-F/c<CR>y<Esc>u'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>y<Esc>u<C-r>'
+keys = ':2,$s/e\nf/E-F/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>a'
+keys = ':2,$s/e\nf/E-F/c<CR>a'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>au'
+keys = ':2,$s/e\nf/E-F/c<CR>au'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>yau'
+keys = ':2,$s/e\nf/E-F/c<CR>yau'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>yau<C-r>'
+keys = ':2,$s/e\nf/E-F/c<CR>yau<C-r>'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>yn'
+keys = ':2,$s/e\nf/E-F/c<CR>yn'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>ynu'
+keys = ':2,$s/e\nf/E-F/c<CR>ynu'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>ynu<C-r>'
+keys = ':2,$s/e\nf/E-F/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>nyl'
+keys = ':2,$s/e\nf/E-F/c<CR>nyl'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>nylu'
+keys = ':2,$s/e\nf/E-F/c<CR>nylu'
+
+[[case]]
+name = ':2,$s/e\nf/E-F/c<CR>nylu<C-r>'
+keys = ':2,$s/e\nf/E-F/c<CR>nylu<C-r>'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>l'
+keys = ':2,$s/\n\(.\)/\1/c<CR>l'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>lu'
+keys = ':2,$s/\n\(.\)/\1/c<CR>lu'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>lu<C-r>'
+keys = ':2,$s/\n\(.\)/\1/c<CR>lu<C-r>'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>yl'
+keys = ':2,$s/\n\(.\)/\1/c<CR>yl'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>ylu'
+keys = ':2,$s/\n\(.\)/\1/c<CR>ylu'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>ylu<C-r>'
+keys = ':2,$s/\n\(.\)/\1/c<CR>ylu<C-r>'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>yyl'
+keys = ':2,$s/\n\(.\)/\1/c<CR>yyl'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>yylu'
+keys = ':2,$s/\n\(.\)/\1/c<CR>yylu'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>yylu<C-r>'
+keys = ':2,$s/\n\(.\)/\1/c<CR>yylu<C-r>'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>nl'
+keys = ':2,$s/\n\(.\)/\1/c<CR>nl'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>nlu'
+keys = ':2,$s/\n\(.\)/\1/c<CR>nlu'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>nlu<C-r>'
+keys = ':2,$s/\n\(.\)/\1/c<CR>nlu<C-r>'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>ynl'
+keys = ':2,$s/\n\(.\)/\1/c<CR>ynl'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>ynlu'
+keys = ':2,$s/\n\(.\)/\1/c<CR>ynlu'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>ynlu<C-r>'
+keys = ':2,$s/\n\(.\)/\1/c<CR>ynlu<C-r>'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>yq'
+keys = ':2,$s/\n\(.\)/\1/c<CR>yq'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>yqu'
+keys = ':2,$s/\n\(.\)/\1/c<CR>yqu'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>yqu<C-r>'
+keys = ':2,$s/\n\(.\)/\1/c<CR>yqu<C-r>'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>q'
+keys = ':2,$s/\n\(.\)/\1/c<CR>q'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>qu'
+keys = ':2,$s/\n\(.\)/\1/c<CR>qu'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>qu<C-r>'
+keys = ':2,$s/\n\(.\)/\1/c<CR>qu<C-r>'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>y<Esc>'
+keys = ':2,$s/\n\(.\)/\1/c<CR>y<Esc>'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>y<Esc>u'
+keys = ':2,$s/\n\(.\)/\1/c<CR>y<Esc>u'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>y<Esc>u<C-r>'
+keys = ':2,$s/\n\(.\)/\1/c<CR>y<Esc>u<C-r>'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>a'
+keys = ':2,$s/\n\(.\)/\1/c<CR>a'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>au'
+keys = ':2,$s/\n\(.\)/\1/c<CR>au'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>au<C-r>'
+keys = ':2,$s/\n\(.\)/\1/c<CR>au<C-r>'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>ya'
+keys = ':2,$s/\n\(.\)/\1/c<CR>ya'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>yau'
+keys = ':2,$s/\n\(.\)/\1/c<CR>yau'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>yau<C-r>'
+keys = ':2,$s/\n\(.\)/\1/c<CR>yau<C-r>'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>yn'
+keys = ':2,$s/\n\(.\)/\1/c<CR>yn'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>ynu'
+keys = ':2,$s/\n\(.\)/\1/c<CR>ynu'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>ynu<C-r>'
+keys = ':2,$s/\n\(.\)/\1/c<CR>ynu<C-r>'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>nyl'
+keys = ':2,$s/\n\(.\)/\1/c<CR>nyl'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>nylu'
+keys = ':2,$s/\n\(.\)/\1/c<CR>nylu'
+
+[[case]]
+name = ':2,$s/\n\(.\)/\1/c<CR>nylu<C-r>'
+keys = ':2,$s/\n\(.\)/\1/c<CR>nylu<C-r>'

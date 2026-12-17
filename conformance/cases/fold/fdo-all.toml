@@ -1,0 +1,303 @@
+# The commands that open the closed fold the cursor comes into or is in, as
+# `foldopen` says. Each case makes closed folds of the lines 3 to 5 and 7 to 8
+# first.
+# `foldopen` is `all`.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+options = { foldopen = "all" }
+
+[[case]]
+name = '4Gl with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl'
+
+[[case]]
+name = '4Gh with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gh'
+
+[[case]]
+name = '4G$ with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$'
+
+[[case]]
+name = '4G0 with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G0'
+
+[[case]]
+name = '4G^ with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G^'
+
+[[case]]
+name = '4Gfx with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gfx'
+
+[[case]]
+name = '4G$Fs with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$Fs'
+
+[[case]]
+name = '4Gtx with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gtx'
+
+[[case]]
+name = '4Gfi; with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gfi;'
+
+[[case]]
+name = '4G$Fi, with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$Fi,'
+
+[[case]]
+name = '4G<Space> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<Space>'
+
+[[case]]
+name = '4Gl<BS> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl<BS>'
+
+[[case]]
+name = '4G<Right> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<Right>'
+
+[[case]]
+name = '4Gl<Left> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl<Left>'
+
+[[case]]
+name = '4G<End> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<End>'
+
+[[case]]
+name = '4G<Home> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<Home>'
+
+[[case]]
+name = '2Gw with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gw'
+
+[[case]]
+name = '2G$l with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>2G$l'
+
+[[case]]
+name = '6Gb with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gb'
+
+[[case]]
+name = '6Gh with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gh'
+
+[[case]]
+name = '2Ge with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ge'
+
+[[case]]
+name = '2GW with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>2GW'
+
+[[case]]
+name = '6GB with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>6GB'
+
+[[case]]
+name = '2GE with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>2GE'
+
+[[case]]
+name = '4G with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G'
+
+[[case]]
+name = '4gg with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4gg'
+
+[[case]]
+name = '/six<CR> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>/six<CR>'
+
+[[case]]
+name = '?six<CR> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>?six<CR>'
+
+[[case]]
+name = '/x<CR> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>'
+
+[[case]]
+name = '?y<CR> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>?y<CR>'
+
+[[case]]
+name = '6G* with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>6G*'
+
+[[case]]
+name = '6G# with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>6G#'
+
+[[case]]
+name = '6Gg* with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gg*'
+
+[[case]]
+name = '6Gg# with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gg#'
+
+[[case]]
+name = '/six<CR>ggn with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>/six<CR>ggn'
+
+[[case]]
+name = '/six<CR>GN with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>/six<CR>GN'
+
+[[case]]
+name = "4Gmaggzj'a with foldopen=all"
+keys = ":3,5fold<CR>:7,8fold<CR>4Gmaggzj'a"
+
+[[case]]
+name = '4Gmagg`a with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gmagg`a'
+
+[[case]]
+name = '4Grxgg`. with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Grxgg`.'
+
+[[case]]
+name = "4Grxgg'. with foldopen=all"
+keys = ":3,5fold<CR>:7,8fold<CR>4Grxgg'."
+
+[[case]]
+name = '4Grxggg; with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Grxggg;'
+
+[[case]]
+name = '4Grxggu with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Grxggu'
+
+[[case]]
+name = '4Grxuggzj<C-r> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Grxuggzj<C-r>'
+
+[[case]]
+name = '4Gix<Esc> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gix<Esc>'
+
+[[case]]
+name = '4Gax<Esc> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gax<Esc>'
+
+[[case]]
+name = '4GAx<Esc> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4GAx<Esc>'
+
+[[case]]
+name = '4GIx<Esc> with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4GIx<Esc>'
+
+[[case]]
+name = '4Gi with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi'
+
+[[case]]
+name = '4Ga with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga'
+
+[[case]]
+name = '4GR with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR'
+
+[[case]]
+name = '2GA<Down>x with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Down>x'
+
+[[case]]
+name = '6GA<Up>x with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up>x'
+
+[[case]]
+name = '4Gzz with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzz'
+
+[[case]]
+name = '2Gj with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gj'
+
+[[case]]
+name = '4G| with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G|'
+
+[[case]]
+name = '4G3| with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G3|'
+
+[[case]]
+name = '4G_ with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G_'
+
+[[case]]
+name = '2G) with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>2G)'
+
+[[case]]
+name = '6G( with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>6G('
+
+[[case]]
+name = '4G~ with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4G~'
+
+[[case]]
+name = '4Grz with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Grz'
+
+[[case]]
+name = '4GJ with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4GJ'
+
+[[case]]
+name = '4Gp with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gp'
+
+[[case]]
+name = '4Gzv with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzv'
+
+[[case]]
+name = '4Gzc with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzc'
+
+[[case]]
+name = '4GzN with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4GzN'
+
+[[case]]
+name = 'j with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>j'
+
+[[case]]
+name = '2j with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>2j'
+
+[[case]]
+name = '3j with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>3j'
+
+[[case]]
+name = '4Gge with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gge'
+
+[[case]]
+name = '4Gg_ with foldopen=all'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gg_'

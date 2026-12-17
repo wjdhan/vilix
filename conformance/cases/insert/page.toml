@@ -1,0 +1,243 @@
+# `<PageUp>`, `<PageDown>`, `<S-Up>` and `<S-Down>`: one page up or down. As in
+# the Oracle, the insert goes on where the cursor lands and ends only if
+# nothing could be scrolled.
+
+[defaults]
+buffer = """
+line 1
+line 2
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+line 30
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+line 51
+line 52
+line 53
+line 54
+line 55
+line 56
+line 57
+line 58
+line 59
+line 60
+line 61
+line 62
+line 63
+line 64
+line 65
+line 66
+line 67
+line 68
+line 69
+line 70
+line 71
+line 72
+line 73
+line 74
+line 75
+line 76
+line 77
+line 78
+line 79
+line 80
+line 81
+line 82
+line 83
+line 84
+line 85
+line 86
+line 87
+line 88
+line 89
+line 90
+line 91
+line 92
+line 93
+line 94
+line 95
+line 96
+line 97
+line 98
+line 99
+line 100
+"""
+
+[[case]]
+name = '<PageDown>'
+keys = 'ix<PageDown>y<Esc>'
+
+[[case]]
+name = '<PageDown> twice'
+keys = 'ix<PageDown><PageDown>y<Esc>'
+
+[[case]]
+name = '<PageDown> with a count on the insert'
+keys = '3ix<PageDown>y<Esc>'
+
+[[case]]
+name = '<PageDown> near the end of the buffer'
+cursor = [95, 0]
+keys = 'ix<PageDown>y<Esc>'
+
+[[case]]
+name = '<PageDown> on the last line'
+cursor = [100, 0]
+keys = 'ix<PageDown>y<Esc>'
+
+[[case]]
+name = '<PageDown> keeps the column'
+cursor = [5, 3]
+keys = 'A<PageDown>y<Esc>'
+
+[[case]]
+name = '<PageDown> stays in Insert mode'
+keys = 'ix<PageDown>'
+
+[[case]]
+name = '<PageDown> then the dot command'
+keys = 'ix<PageDown>y<Esc>j.'
+
+[[case]]
+name = '<PageUp>'
+cursor = [50, 0]
+keys = 'ix<PageUp>y<Esc>'
+
+[[case]]
+name = '<PageUp> twice'
+cursor = [70, 2]
+keys = 'ix<PageUp><PageUp>y<Esc>'
+
+[[case]]
+name = '<PageUp> with a count on the insert'
+cursor = [50, 0]
+keys = '3ix<PageUp>y<Esc>'
+
+[[case]]
+name = '<PageUp> on the first line ends the insert'
+keys = 'ix<PageUp>y<Esc>'
+
+[[case]]
+name = '<PageUp> near the start of the buffer'
+cursor = [5, 0]
+keys = 'ix<PageUp>y<Esc>'
+
+[[case]]
+name = '<PageUp> after <PageDown>'
+keys = 'ix<PageDown><PageUp>y<Esc>'
+
+[[case]]
+name = '<PageUp> then the dot command'
+cursor = [50, 0]
+keys = 'ix<PageUp>y<Esc>j.'
+
+[[case]]
+name = '<S-Down>'
+keys = 'ix<S-Down>y<Esc>'
+
+[[case]]
+name = '<S-Down> twice'
+keys = 'ix<S-Down><S-Down>y<Esc>'
+
+[[case]]
+name = '<S-Down> with a count on the insert'
+keys = '3ix<S-Down>y<Esc>'
+
+[[case]]
+name = '<S-Down> near the end of the buffer'
+cursor = [95, 0]
+keys = 'ix<S-Down>y<Esc>'
+
+[[case]]
+name = '<S-Down> on the last line'
+cursor = [100, 0]
+keys = 'ix<S-Down>y<Esc>'
+
+[[case]]
+name = '<S-Down> keeps the column'
+cursor = [5, 3]
+keys = 'A<S-Down>y<Esc>'
+
+[[case]]
+name = '<S-Down> stays in Insert mode'
+keys = 'ix<S-Down>'
+
+[[case]]
+name = '<S-Down> then the dot command'
+keys = 'ix<S-Down>y<Esc>j.'
+
+[[case]]
+name = '<S-Up>'
+cursor = [50, 0]
+keys = 'ix<S-Up>y<Esc>'
+
+[[case]]
+name = '<S-Up> twice'
+cursor = [70, 2]
+keys = 'ix<S-Up><S-Up>y<Esc>'
+
+[[case]]
+name = '<S-Up> with a count on the insert'
+cursor = [50, 0]
+keys = '3ix<S-Up>y<Esc>'
+
+[[case]]
+name = '<S-Up> on the first line ends the insert'
+keys = 'ix<S-Up>y<Esc>'
+
+[[case]]
+name = '<S-Up> near the start of the buffer'
+cursor = [5, 0]
+keys = 'ix<S-Up>y<Esc>'
+
+[[case]]
+name = '<S-Up> after <S-Down>'
+keys = 'ix<S-Down><S-Up>y<Esc>'
+
+[[case]]
+name = '<S-Up> then the dot command'
+cursor = [50, 0]
+keys = 'ix<S-Up>y<Esc>j.'

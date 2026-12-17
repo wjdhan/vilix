@@ -1,0 +1,237 @@
+# `.` after a Visual-mode Operator: the same amount of text from the cursor.
+# Charwise in one line: as many characters. Charwise over several lines: as
+# many lines, and the last one as far as it was. Linewise: as many lines.
+
+[defaults]
+buffer = """
+one two three four five six seven eight nine ten
+  second line with some words in it
+third line
+
+fifth line is the longest line of all in here
+sixth
+seventh line here
+last line
+"""
+
+# Linewise regions (charwise ones are in `dot-visual-1.toml`)
+[[product]]
+name = '{select}{op}{then}'
+keys = '{select}{op}{then}'
+cursor = [1, 4]
+axes = [
+  [
+    { select = 'V' }, { select = 'Vj' }, { select = 'jVk' }, { select = 'vip' },
+  ],
+  [
+    { op = 'd' }, { op = 'cX<Esc>' }, { op = '>' }, { op = 'U' }, { op = 'J' }, { op = 'rZ' }, { op = 'D' },
+    { op = 'gq' },
+  ],
+  [{ then = '.' }, { then = 'j0.' }, { then = '4j0w.' }, { then = '2.' }],
+]
+
+# Other Visual-mode commands on a linewise region (on a charwise one they
+# are in `dot-visual-2.toml`)
+[[product]]
+name = '{select}{op}{then}'
+keys = '{select}{op}{then}'
+cursor = [2, 4]
+axes = [
+  [{ select = 'Vj' }],
+  [
+    { op = 'u' }, { op = 'gU' }, { op = 'gu' }, { op = 'g~' }, { op = '<lt>' }, { op = '=' }, { op = 'gJ' },
+    { op = 's<Esc>' }, { op = 'SX<Esc>' }, { op = 'CX<Esc>' }, { op = 'RX<Esc>' }, { op = 'X' }, { op = 'gw' },
+    { op = '!tr a-z A-Z<CR>' }, { op = '2>' }, { op = 'y' }, { op = 'Y' }, { op = 'x' }, { op = '~' }, { op = 'g?' },
+    { op = '<C-a>' }, { op = 'g<C-a>' }, { op = '3<C-x>' },
+  ],
+  [{ then = '.' }, { then = 'jw.' }, { then = '3.' }, { then = 'G$.' }],
+]
+
+# Puts over a Visual region
+[[product]]
+name = '{yank}{select}{put}{then}'
+keys = '{yank}{select}{put}{then}'
+cursor = [1, 4]
+axes = [
+  [{ yank = 'yiw' }, { yank = 'yy' }],
+  [{ select = 'wve' }, { select = 'jVj' }, { select = 'wvj' }],
+  [{ put = 'p' }, { put = 'P' }, { put = '2p' }],
+  [{ then = '.' }, { then = 'j0.' }, { then = '2.' }],
+]
+
+[[case]]
+name = 'as many characters as there are in the line'
+cursor = [1, 0]
+keys = 'v9ld5j.'
+
+[[case]]
+name = 'a line with too few characters'
+cursor = [1, 0]
+keys = 'v9ld5j0.'
+
+[[case]]
+name = 'characters, not columns: a tab'
+buffer = "abcdefghij\na\tbcdefghi\nabcdefghij\n"
+keys = 'v3ldj.'
+
+[[case]]
+name = 'characters, not columns: wide characters'
+buffer = "abcdefghij\n한글한글한글\nabcdefghij\n"
+keys = 'v3ldj.'
+
+[[case]]
+name = 'characters, not bytes: accents'
+buffer = "abcdefghij\néèàùéèàù\nabcdefghij\n"
+keys = 'v3ldj.'
+
+[[case]]
+name = 'a combining mark'
+buffer = "abcdefghij\ne\u0301e\u0301e\u0301e\u0301e\u0301\nabcdefghij\n"
+keys = 'v2ldj.'
+
+[[case]]
+name = 'several lines: the last line as far as it was, with a tab'
+buffer = "abcdefghij\nabcdefghij\na\tbcdefghi\na\tbcdefghi\nabcdefghij\n"
+keys = 'lvjlldj0.'
+
+[[case]]
+name = 'several lines: the last line as far as it was, with wide characters'
+buffer = "abcdefghij\nabcdefghij\n한글한글한글\n한글한글한글\nabcdefghij\n"
+keys = 'lvjlldj0.'
+
+[[case]]
+name = 'several lines from another column'
+cursor = [1, 0]
+keys = 'vjlld2j$.'
+
+[[case]]
+name = 'several lines: more lines than there are'
+cursor = [1, 0]
+keys = 'vjjjdG.'
+
+[[case]]
+name = 'lines: more lines than there are'
+cursor = [1, 0]
+keys = 'VjjdG.'
+
+[[case]]
+name = 'lines: on the line before the last'
+cursor = [1, 0]
+keys = 'VjjdGk.'
+
+[[case]]
+name = 'to the end of the line with $'
+cursor = [1, 4]
+keys = 'v$dj0.'
+
+[[case]]
+name = 'to the end of the line with $ then h'
+cursor = [1, 4]
+keys = 'v$hdj0.'
+
+[[case]]
+name = 'the line break at the end'
+cursor = [3, 6]
+keys = 'v$dgg.'
+
+[[case]]
+name = 'on an empty line'
+cursor = [1, 0]
+keys = 'vlld3j.'
+
+[[case]]
+name = 'an empty line selected'
+cursor = [4, 0]
+keys = 'vdgg.'
+
+[[case]]
+name = 'the other end with o'
+cursor = [1, 4]
+keys = 'vllodj.'
+
+[[case]]
+name = 'from linewise to charwise'
+cursor = [1, 4]
+keys = 'Vjvdj.'
+
+[[case]]
+name = 'from charwise to linewise'
+cursor = [1, 4]
+keys = 'vjVdj.'
+
+[[case]]
+name = 'a Text object that grew'
+cursor = [2, 6]
+keys = 'viwiwdj.'
+
+[[case]]
+name = 'c with text then . elsewhere'
+cursor = [1, 4]
+keys = 'vecfoo bar<Esc>jj0.'
+
+[[case]]
+name = 'c over lines then .'
+cursor = [1, 4]
+keys = 'Vjcfoo<CR>bar<Esc>jj.'
+
+[[case]]
+name = 'a register in Visual mode then .'
+cursor = [1, 4]
+keys = 've"adj0."ap'
+
+[[case]]
+name = 'a register before Visual mode then .'
+cursor = [1, 4]
+keys = '"avedj0."ap'
+
+[[case]]
+name = 'gv then d then .'
+cursor = [1, 4]
+keys = 've<Esc>jgvdj.'
+
+[[case]]
+name = 'a Visual-mode yank is no Change'
+cursor = [1, 4]
+keys = 'xvey.'
+
+[[case]]
+name = 'Visual mode left with Esc is no Change'
+cursor = [1, 4]
+keys = 'xve<Esc>.'
+
+[[case]]
+name = '. in Visual mode'
+cursor = [1, 4]
+keys = 'xvj.'
+
+[[case]]
+name = 'a Change in Normal mode after one in Visual mode'
+cursor = [1, 4]
+keys = 'vjdxj.'
+
+[[case]]
+name = 'selection exclusive'
+options = { selection = 'exclusive' }
+cursor = [1, 4]
+keys = 'vlldj.'
+
+[[case]]
+name = 'selection exclusive over lines'
+options = { selection = 'exclusive' }
+cursor = [1, 4]
+keys = 'vjlldjj0.'
+
+[[case]]
+name = '1v selects as much again after .'
+cursor = [1, 4]
+keys = 'vlldj.j1vd'
+
+[[case]]
+name = 'I in linewise Visual mode then .'
+cursor = [1, 4]
+keys = 'VjIX<Esc>jj.'
+
+[[case]]
+name = 'A in charwise Visual mode then .'
+cursor = [1, 4]
+keys = 'veAX<Esc>j0.'

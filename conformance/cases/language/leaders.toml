@@ -1,0 +1,122 @@
+# Comment leaders on plain text with no language: the Oracle's default
+# `comments` value is a fixed built-in rule (ADR 0005). `J` with the flag `j`
+# of `formatoptions`, `gq`, and `o`, `O` and `<CR>` with the flags `o` and `r`,
+# on the leaders `#`, `//`, `>`, `-` and `/* */`.
+
+[defaults]
+buffer = """
+# one hash
+# two hash
+// one slash
+// two slash
+> one quote
+> > two quote
+- one item
+- two item
+/* one star
+ * two star
+ * three star */
+no leader
+    # indented hash
+    # indented again
+"""
+
+# ----- J -----
+
+[[product]]
+name = '{count}J on line {line} with formatoptions={fo}'
+keys = ':set fo={fo}<CR>{down}{count}J'
+axes = [
+  [{ line = '1', down = '' }, { line = '2', down = 'j' }, { line = '3', down = 'jj' }, { line = '5', down = '4j' }, { line = '6', down = '5j' }, { line = '7', down = '6j' }, { line = '9', down = '8j' }, { line = '10', down = '9j' }, { line = '11', down = '10j' }, { line = '12', down = '11j' }, { line = '13', down = '12j' }, { line = '14', down = '13j' }],
+  [{ count = '' }, { count = '3' }],
+  [{ fo = 'tcqj' }, { fo = 'tcq' }],
+]
+
+[[case]]
+name = 'J over the whole buffer'
+keys = '99J'
+
+[[case]]
+name = 'Visual J over the leaders'
+keys = 'VGJ'
+
+[[case]]
+name = 'gJ keeps the leader'
+keys = 'gJ'
+
+[[product]]
+name = '{count}gJ on line {line} with formatoptions={fo}'
+keys = ':set fo={fo}<CR>{down}{count}gJ'
+axes = [
+  [{ line = '1', down = '' }, { line = '3', down = 'jj' }, { line = '5', down = '4j' }, { line = '7', down = '6j' }, { line = '9', down = '8j' }, { line = '10', down = '9j' }, { line = '12', down = '11j' }, { line = '13', down = '12j' }, { line = '14', down = '13j' }],
+  [{ count = '' }, { count = '3' }],
+  [{ fo = 'tcqj' }, { fo = 'tcq' }],
+]
+
+[[case]]
+name = 'J then . and u'
+keys = 'Jjj.u'
+
+# ----- gq -----
+
+[[product]]
+name = 'gq{motion} from line {line} with textwidth=12'
+keys = '{down}gq{motion}'
+options = { textwidth = 12 }
+axes = [
+  [{ line = '1', down = '' }, { line = '3', down = 'jj' }, { line = '5', down = '4j' }, { line = '7', down = '6j' }, { line = '9', down = '8j' }, { line = '13', down = '12j' }],
+  [{ motion = 'q' }, { motion = 'j' }, { motion = '2j' }],
+]
+
+[[product]]
+name = 'gq{motion} from line {line} joins with a wide textwidth'
+keys = '{down}gq{motion}'
+options = { textwidth = 70 }
+axes = [
+  [{ line = '1', down = '' }, { line = '3', down = 'jj' }, { line = '5', down = '4j' }, { line = '7', down = '6j' }, { line = '9', down = '8j' }, { line = '13', down = '12j' }],
+  [{ motion = 'j' }, { motion = '2j' }, { motion = 'G' }],
+]
+
+[[case]]
+name = 'gqG without the flag q'
+keys = ':set fo=tcj<CR>gqG'
+options = { textwidth = 12 }
+
+[[case]]
+name = 'Visual gq over the hash lines'
+keys = 'Vjgq'
+options = { textwidth = 12 }
+
+# ----- o, O, <CR> -----
+
+[[product]]
+name = '{key} on line {line} with formatoptions={fo}'
+keys = ':set fo={fo}<CR>{down}{key}x<Esc>'
+axes = [
+  [{ key = 'o' }, { key = 'O' }, { key = 'A<CR>' }],
+  [{ line = '1', down = '' }, { line = '3', down = 'jj' }, { line = '5', down = '4j' }, { line = '6', down = '5j' }, { line = '7', down = '6j' }, { line = '9', down = '8j' }, { line = '10', down = '9j' }, { line = '11', down = '10j' }, { line = '12', down = '11j' }, { line = '13', down = '12j' }],
+  [{ fo = 'tcqj' }, { fo = 'ro' }, { fo = 'r' }, { fo = 'o' }],
+]
+
+[[product]]
+name = '{count}{key} with a count on line {line} with formatoptions=ro'
+keys = ':set fo=ro<CR>{down}{count}{key}x<Esc>'
+axes = [
+  [{ key = 'o' }, { key = 'O' }],
+  [{ line = '1', down = '' }, { line = '10', down = '9j' }],
+  [{ count = '2' }, { count = '3' }],
+]
+
+[[case]]
+name = '<CR> in the middle of a hash comment'
+cursor = [1, 5]
+keys = ':set fo=ro<CR>i<CR>x<Esc>'
+
+[[case]]
+name = '<CR> before the hash'
+cursor = [1, 0]
+keys = ':set fo=ro<CR>i<CR>x<Esc>'
+
+[[case]]
+name = 'a slash ends the C comment'
+keys = ':set fo=ro<CR>9jo/<Esc>'

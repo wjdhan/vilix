@@ -1,0 +1,232 @@
+# Closing windows: `CTRL-W c q o` and their `CTRL-W CTRL-{x}` forms, with
+# counts, in the last window, and which neighbour gets the space under
+# `equalalways`, `splitbelow`, `splitright` and `hidden`. `CTRL-W q` in the
+# last window quits the editor: that is a Hand-written test.
+
+[defaults]
+buffer = """
+one
+two
+three
+"""
+
+# CTRL-W c: the window goes, a neighbour gets its lines or columns
+[[case]]
+name = 'c'
+keys = '<C-w>s<C-w>c'
+
+[[case]]
+name = 'c of the lower window'
+keys = '<C-w>s<C-w>j<C-w>c'
+
+[[case]]
+name = 'c of the left window'
+keys = '<C-w>v<C-w>c'
+
+[[case]]
+name = 'c of the right window'
+keys = '<C-w>v<C-w>l<C-w>c'
+
+[[case]]
+name = 'c with a count: that window is closed'
+keys = '<C-w>s<C-w>s2<C-w>c'
+
+[[case]]
+name = 'c with the count after CTRL-W'
+keys = '<C-w>s<C-w>s<C-w>3c'
+
+[[case]]
+name = 'c with the number of the current window'
+keys = '<C-w>s<C-w>s1<C-w>c'
+
+[[case]]
+name = 'c with a count larger than the number of windows: the last one'
+keys = '<C-w>s<C-w>s9<C-w>c'
+
+[[case]]
+name = 'c of the last window does nothing'
+keys = '<C-w>c'
+
+[[case]]
+name = 'c twice: the second one fails'
+keys = '<C-w>s<C-w>c<C-w>c'
+
+[[case]]
+name = 'c of the middle window: the windows are equal again'
+keys = '<C-w>s<C-w>s<C-w>j<C-w>c'
+
+[[case]]
+name = 'c of the middle window without equalalways: the next one gets the lines'
+keys = '<C-w>s<C-w>s<C-w>j<C-w>c'
+options = { equalalways = false }
+
+[[case]]
+name = 'c of the first window without equalalways'
+keys = '<C-w>s<C-w>s<C-w>c'
+options = { equalalways = false }
+
+[[case]]
+name = 'c of the last window of a column without equalalways: the one above gets the lines'
+keys = '<C-w>s<C-w>s<C-w>b<C-w>c'
+options = { equalalways = false }
+
+[[case]]
+name = 'c of the middle window with splitbelow: the one above gets the lines'
+keys = '<C-w>s<C-w>s<C-w>k<C-w>c'
+options = { splitbelow = true, equalalways = false }
+
+[[case]]
+name = 'c of the middle window with splitright: the left one gets the columns'
+keys = '<C-w>v<C-w>v<C-w>h<C-w>c'
+options = { splitright = true, equalalways = false }
+
+[[case]]
+name = 'c of the middle of three columns without equalalways'
+keys = '<C-w>v<C-w>v<C-w>l<C-w>c'
+options = { equalalways = false }
+
+[[case]]
+name = 'c of a window beside a column: the column fills the screen'
+keys = '<C-w>s<C-w>v<C-w>s<C-w>l<C-w>c'
+
+[[case]]
+name = 'c of the only window of a row: the rows join the column'
+keys = '<C-w>s<C-w>v<C-w>c'
+
+[[case]]
+name = 'c of a nested window gives its lines to its neighbour only'
+keys = '<C-w>v<C-w>s<C-w>s<C-w>c'
+
+[[case]]
+name = 'c of a window that was made high'
+keys = '<C-w>s<C-w>s<C-w>15_<C-w>c'
+
+[[case]]
+name = 'c of a window that was made high without equalalways'
+keys = '<C-w>s<C-w>s<C-w>15_<C-w>c'
+options = { equalalways = false }
+
+[[case]]
+name = 'c when the next window is wider than winwidth leaves it'
+keys = '<C-w>v<C-w>10|<C-w>c'
+options = { equalalways = false }
+
+[[case]]
+name = 'c gives the focus to the window that got the space, which grows to winheight'
+keys = '<C-w>s<C-w>s<C-w>_<C-w>c'
+options = { winheight = 10, equalalways = false }
+
+[[case]]
+name = 'c of a window with a changed buffer that is in another window'
+keys = '<C-w>sx<C-w>c'
+options = { hidden = false }
+
+[[case]]
+name = 'c of the only window of a changed buffer without hidden fails'
+keys = '<C-w>nix<Esc><C-w>c'
+options = { hidden = false }
+
+[[case]]
+name = 'c of the only window of a changed buffer with hidden'
+keys = '<C-w>nix<Esc><C-w>c'
+
+# CTRL-W CTRL-C: nothing is closed. In the Oracle CTRL-C also drops the keys
+# that arrived with it, so that only this much can be a Conformance case;
+# the rest is a Hand-written test.
+[[case]]
+name = 'CTRL-C in the only window'
+keys = '<C-w><C-c>'
+
+# CTRL-W q, CTRL-W CTRL-Q: as CTRL-W c while there is another window
+[[case]]
+name = 'q'
+keys = '<C-w>s<C-w>q'
+
+[[case]]
+name = 'q of the lower window'
+keys = '<C-w>s<C-w>j<C-w>q'
+
+[[case]]
+name = 'q with a count: that window is closed'
+keys = '<C-w>s<C-w>s2<C-w>q'
+
+[[case]]
+name = 'q with a count larger than the number of windows'
+keys = '<C-w>s<C-w>s9<C-w>q'
+
+[[case]]
+name = 'q of the only window of a changed buffer without hidden fails'
+keys = '<C-w>nix<Esc><C-w>q'
+options = { hidden = false }
+
+[[case]]
+name = 'CTRL-Q'
+keys = '<C-w>s<C-w><C-q>'
+
+[[case]]
+name = 'CTRL-Q of the lower window'
+keys = '<C-w>s<C-w>j<C-w><C-q>'
+
+[[case]]
+name = 'CTRL-Q with a count: that window is closed'
+keys = '<C-w>s<C-w>s2<C-w><C-q>'
+
+[[case]]
+name = 'CTRL-Q with a count larger than the number of windows'
+keys = '<C-w>s<C-w>s9<C-w><C-q>'
+
+[[case]]
+name = 'CTRL-Q of the only window of a changed buffer without hidden fails'
+keys = '<C-w>nix<Esc><C-w><C-q>'
+options = { hidden = false }
+
+# CTRL-W o, CTRL-W CTRL-O: only the current window stays
+[[case]]
+name = 'o'
+keys = '<C-w>s<C-w>v<C-w>o'
+
+[[case]]
+name = 'o in the lower window'
+keys = '<C-w>s<C-w>j<C-w>o'
+
+[[case]]
+name = 'o with a count: that window stays'
+keys = '<C-w>s<C-w>nifoo<Esc>3<C-w>o'
+
+[[case]]
+name = 'o with a count larger than the number of windows'
+keys = '<C-w>nifoo<Esc><C-w>s9<C-w>o'
+
+[[case]]
+name = 'o in the only window'
+keys = '<C-w>o'
+
+[[case]]
+name = 'o leaves a window with a changed buffer without hidden'
+keys = '<C-w>nix<Esc><C-w>j<C-w>v<C-w>o'
+options = { hidden = false }
+
+[[case]]
+name = 'CTRL-O'
+keys = '<C-w>s<C-w>v<C-w><C-o>'
+
+[[case]]
+name = 'CTRL-O in the lower window'
+keys = '<C-w>s<C-w>j<C-w><C-o>'
+
+[[case]]
+name = 'CTRL-O with a count: that window stays'
+keys = '<C-w>s<C-w>nifoo<Esc>3<C-w><C-o>'
+
+[[case]]
+name = 'CTRL-O with a count larger than the number of windows'
+keys = '<C-w>nifoo<Esc><C-w>s9<C-w><C-o>'
+
+[[case]]
+name = 'CTRL-O in the only window'
+keys = '<C-w><C-o>'
+
+[[case]]
+name = 'CTRL-O leaves a window with a changed buffer without hidden'
+keys = '<C-w>nix<Esc><C-w>j<C-w>v<C-w><C-o>'
+options = { hidden = false }

@@ -1,0 +1,2404 @@
+# Tag objects on a Visual region of more than one character, every region
+# of each buffer: selected forwards and, in the first buffer, backwards;
+# plain and with a count. A region that is just what is between two tags
+# takes them as well.
+
+[[case]]
+name = "v12<Space>2it<Esc> at 1,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 1]
+keys = "v12<Space>2it<Esc>"
+
+[[case]]
+name = "v13<Space>it<Esc> at 1,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 1]
+keys = "v13<Space>it<Esc>"
+
+[[case]]
+name = "v13<Space>at<Esc> at 1,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 1]
+keys = "v13<Space>at<Esc>"
+
+[[case]]
+name = "v13<Space>2it<Esc> at 1,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 1]
+keys = "v13<Space>2it<Esc>"
+
+[[case]]
+name = "v14<Space>it<Esc> at 1,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 1]
+keys = "v14<Space>it<Esc>"
+
+[[case]]
+name = "v14<Space>at<Esc> at 1,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 1]
+keys = "v14<Space>at<Esc>"
+
+[[case]]
+name = "v14<Space>2it<Esc> at 1,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 1]
+keys = "v14<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v6<Space>it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v6<Space>it<Esc>"
+
+[[case]]
+name = "v6<Space>at<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v6<Space>at<Esc>"
+
+[[case]]
+name = "v6<Space>2it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v6<Space>2it<Esc>"
+
+[[case]]
+name = "v7<Space>it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v7<Space>it<Esc>"
+
+[[case]]
+name = "v7<Space>at<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v7<Space>at<Esc>"
+
+[[case]]
+name = "v7<Space>2it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v7<Space>2it<Esc>"
+
+[[case]]
+name = "v8<Space>it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v8<Space>it<Esc>"
+
+[[case]]
+name = "v8<Space>at<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v8<Space>at<Esc>"
+
+[[case]]
+name = "v8<Space>2it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v8<Space>2it<Esc>"
+
+[[case]]
+name = "v9<Space>it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v9<Space>it<Esc>"
+
+[[case]]
+name = "v9<Space>at<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v9<Space>at<Esc>"
+
+[[case]]
+name = "v9<Space>2it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v9<Space>2it<Esc>"
+
+[[case]]
+name = "v10<Space>it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v10<Space>it<Esc>"
+
+[[case]]
+name = "v10<Space>at<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v10<Space>at<Esc>"
+
+[[case]]
+name = "v10<Space>2it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v10<Space>2it<Esc>"
+
+[[case]]
+name = "v11<Space>it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v11<Space>it<Esc>"
+
+[[case]]
+name = "v11<Space>at<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v11<Space>at<Esc>"
+
+[[case]]
+name = "v11<Space>2it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v11<Space>2it<Esc>"
+
+[[case]]
+name = "v12<Space>it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v12<Space>it<Esc>"
+
+[[case]]
+name = "v12<Space>at<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v12<Space>at<Esc>"
+
+[[case]]
+name = "v12<Space>2it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v12<Space>2it<Esc>"
+
+[[case]]
+name = "v13<Space>it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v13<Space>it<Esc>"
+
+[[case]]
+name = "v13<Space>at<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v13<Space>at<Esc>"
+
+[[case]]
+name = "v13<Space>2it<Esc> at 1,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [1, 2]
+keys = "v13<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v6<Space>it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v6<Space>it<Esc>"
+
+[[case]]
+name = "v6<Space>at<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v6<Space>at<Esc>"
+
+[[case]]
+name = "v6<Space>2it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v6<Space>2it<Esc>"
+
+[[case]]
+name = "v7<Space>it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v7<Space>it<Esc>"
+
+[[case]]
+name = "v7<Space>at<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v7<Space>at<Esc>"
+
+[[case]]
+name = "v7<Space>2it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v7<Space>2it<Esc>"
+
+[[case]]
+name = "v8<Space>it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v8<Space>it<Esc>"
+
+[[case]]
+name = "v8<Space>at<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v8<Space>at<Esc>"
+
+[[case]]
+name = "v8<Space>2it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v8<Space>2it<Esc>"
+
+[[case]]
+name = "v9<Space>it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v9<Space>it<Esc>"
+
+[[case]]
+name = "v9<Space>at<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v9<Space>at<Esc>"
+
+[[case]]
+name = "v9<Space>2it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v9<Space>2it<Esc>"
+
+[[case]]
+name = "v10<Space>it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v10<Space>it<Esc>"
+
+[[case]]
+name = "v10<Space>at<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v10<Space>at<Esc>"
+
+[[case]]
+name = "v10<Space>2it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v10<Space>2it<Esc>"
+
+[[case]]
+name = "v11<Space>it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v11<Space>it<Esc>"
+
+[[case]]
+name = "v11<Space>at<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v11<Space>at<Esc>"
+
+[[case]]
+name = "v11<Space>2it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v11<Space>2it<Esc>"
+
+[[case]]
+name = "v12<Space>it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v12<Space>it<Esc>"
+
+[[case]]
+name = "v12<Space>at<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v12<Space>at<Esc>"
+
+[[case]]
+name = "v12<Space>2it<Esc> at 2,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 0]
+keys = "v12<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v6<Space>it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v6<Space>it<Esc>"
+
+[[case]]
+name = "v6<Space>at<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v6<Space>at<Esc>"
+
+[[case]]
+name = "v6<Space>2it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v6<Space>2it<Esc>"
+
+[[case]]
+name = "v7<Space>it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v7<Space>it<Esc>"
+
+[[case]]
+name = "v7<Space>at<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v7<Space>at<Esc>"
+
+[[case]]
+name = "v7<Space>2it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v7<Space>2it<Esc>"
+
+[[case]]
+name = "v8<Space>it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v8<Space>it<Esc>"
+
+[[case]]
+name = "v8<Space>at<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v8<Space>at<Esc>"
+
+[[case]]
+name = "v8<Space>2it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v8<Space>2it<Esc>"
+
+[[case]]
+name = "v9<Space>it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v9<Space>it<Esc>"
+
+[[case]]
+name = "v9<Space>at<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v9<Space>at<Esc>"
+
+[[case]]
+name = "v9<Space>2it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v9<Space>2it<Esc>"
+
+[[case]]
+name = "v10<Space>it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v10<Space>it<Esc>"
+
+[[case]]
+name = "v10<Space>at<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v10<Space>at<Esc>"
+
+[[case]]
+name = "v10<Space>2it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v10<Space>2it<Esc>"
+
+[[case]]
+name = "v11<Space>it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v11<Space>it<Esc>"
+
+[[case]]
+name = "v11<Space>at<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v11<Space>at<Esc>"
+
+[[case]]
+name = "v11<Space>2it<Esc> at 2,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 1]
+keys = "v11<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v6<Space>it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v6<Space>it<Esc>"
+
+[[case]]
+name = "v6<Space>at<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v6<Space>at<Esc>"
+
+[[case]]
+name = "v6<Space>2it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v6<Space>2it<Esc>"
+
+[[case]]
+name = "v7<Space>it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v7<Space>it<Esc>"
+
+[[case]]
+name = "v7<Space>at<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v7<Space>at<Esc>"
+
+[[case]]
+name = "v7<Space>2it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v7<Space>2it<Esc>"
+
+[[case]]
+name = "v8<Space>it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v8<Space>it<Esc>"
+
+[[case]]
+name = "v8<Space>at<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v8<Space>at<Esc>"
+
+[[case]]
+name = "v8<Space>2it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v8<Space>2it<Esc>"
+
+[[case]]
+name = "v9<Space>it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v9<Space>it<Esc>"
+
+[[case]]
+name = "v9<Space>at<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v9<Space>at<Esc>"
+
+[[case]]
+name = "v9<Space>2it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v9<Space>2it<Esc>"
+
+[[case]]
+name = "v10<Space>it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v10<Space>it<Esc>"
+
+[[case]]
+name = "v10<Space>at<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v10<Space>at<Esc>"
+
+[[case]]
+name = "v10<Space>2it<Esc> at 2,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 2]
+keys = "v10<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v6<Space>it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v6<Space>it<Esc>"
+
+[[case]]
+name = "v6<Space>at<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v6<Space>at<Esc>"
+
+[[case]]
+name = "v6<Space>2it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v6<Space>2it<Esc>"
+
+[[case]]
+name = "v7<Space>it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v7<Space>it<Esc>"
+
+[[case]]
+name = "v7<Space>at<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v7<Space>at<Esc>"
+
+[[case]]
+name = "v7<Space>2it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v7<Space>2it<Esc>"
+
+[[case]]
+name = "v8<Space>it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v8<Space>it<Esc>"
+
+[[case]]
+name = "v8<Space>at<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v8<Space>at<Esc>"
+
+[[case]]
+name = "v8<Space>2it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v8<Space>2it<Esc>"
+
+[[case]]
+name = "v9<Space>it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v9<Space>it<Esc>"
+
+[[case]]
+name = "v9<Space>at<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v9<Space>at<Esc>"
+
+[[case]]
+name = "v9<Space>2it<Esc> at 2,3 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 3]
+keys = "v9<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v6<Space>it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v6<Space>it<Esc>"
+
+[[case]]
+name = "v6<Space>at<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v6<Space>at<Esc>"
+
+[[case]]
+name = "v6<Space>2it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v6<Space>2it<Esc>"
+
+[[case]]
+name = "v7<Space>it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v7<Space>it<Esc>"
+
+[[case]]
+name = "v7<Space>at<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v7<Space>at<Esc>"
+
+[[case]]
+name = "v7<Space>2it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v7<Space>2it<Esc>"
+
+[[case]]
+name = "v8<Space>it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v8<Space>it<Esc>"
+
+[[case]]
+name = "v8<Space>at<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v8<Space>at<Esc>"
+
+[[case]]
+name = "v8<Space>2it<Esc> at 2,4 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 4]
+keys = "v8<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v6<Space>it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v6<Space>it<Esc>"
+
+[[case]]
+name = "v6<Space>at<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v6<Space>at<Esc>"
+
+[[case]]
+name = "v6<Space>2it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v6<Space>2it<Esc>"
+
+[[case]]
+name = "v7<Space>it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v7<Space>it<Esc>"
+
+[[case]]
+name = "v7<Space>at<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v7<Space>at<Esc>"
+
+[[case]]
+name = "v7<Space>2it<Esc> at 2,5 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 5]
+keys = "v7<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v6<Space>it<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v6<Space>it<Esc>"
+
+[[case]]
+name = "v6<Space>at<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v6<Space>at<Esc>"
+
+[[case]]
+name = "v6<Space>2it<Esc> at 2,6 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 6]
+keys = "v6<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 2,7 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 7]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 2,8 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 8]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 2,8 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 8]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 2,8 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 8]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 2,8 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 8]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 2,8 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 8]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 2,8 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 8]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 2,8 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 8]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 2,8 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 8]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 2,8 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 8]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 2,8 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 8]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 2,8 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 8]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 2,8 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [2, 8]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 3,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 0]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 3,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 0]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 3,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 0]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 3,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 0]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 3,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 0]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 3,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 0]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 3,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 0]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 3,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 0]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 3,0 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 0]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 3,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 1]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 3,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 1]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 3,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 1]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 3,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 1]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 3,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 1]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 3,1 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 1]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 3,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 2]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 3,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 2]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 3,2 in <b>\\n<a>xy</a>\\n</b>"
+buffer = "<b>\n<a>xy</a>\n</b>"
+cursor = [3, 2]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v6<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v6<Space>it<Esc>"
+
+[[case]]
+name = "v6<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v6<Space>at<Esc>"
+
+[[case]]
+name = "v6<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v6<Space>2it<Esc>"
+
+[[case]]
+name = "v7<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v7<Space>it<Esc>"
+
+[[case]]
+name = "v7<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v7<Space>at<Esc>"
+
+[[case]]
+name = "v7<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v7<Space>2it<Esc>"
+
+[[case]]
+name = "v8<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v8<Space>it<Esc>"
+
+[[case]]
+name = "v8<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v8<Space>at<Esc>"
+
+[[case]]
+name = "v8<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v8<Space>2it<Esc>"
+
+[[case]]
+name = "v9<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v9<Space>it<Esc>"
+
+[[case]]
+name = "v9<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v9<Space>at<Esc>"
+
+[[case]]
+name = "v9<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v9<Space>2it<Esc>"
+
+[[case]]
+name = "v10<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v10<Space>it<Esc>"
+
+[[case]]
+name = "v10<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v10<Space>at<Esc>"
+
+[[case]]
+name = "v10<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v10<Space>2it<Esc>"
+
+[[case]]
+name = "v11<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v11<Space>it<Esc>"
+
+[[case]]
+name = "v11<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v11<Space>at<Esc>"
+
+[[case]]
+name = "v11<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v11<Space>2it<Esc>"
+
+[[case]]
+name = "v12<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v12<Space>it<Esc>"
+
+[[case]]
+name = "v12<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v12<Space>at<Esc>"
+
+[[case]]
+name = "v12<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v12<Space>2it<Esc>"
+
+[[case]]
+name = "v13<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v13<Space>it<Esc>"
+
+[[case]]
+name = "v13<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v13<Space>at<Esc>"
+
+[[case]]
+name = "v13<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v13<Space>2it<Esc>"
+
+[[case]]
+name = "v14<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v14<Space>it<Esc>"
+
+[[case]]
+name = "v14<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v14<Space>at<Esc>"
+
+[[case]]
+name = "v14<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v14<Space>2it<Esc>"
+
+[[case]]
+name = "v15<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v15<Space>it<Esc>"
+
+[[case]]
+name = "v15<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v15<Space>at<Esc>"
+
+[[case]]
+name = "v15<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v15<Space>2it<Esc>"
+
+[[case]]
+name = "v16<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v16<Space>it<Esc>"
+
+[[case]]
+name = "v16<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v16<Space>at<Esc>"
+
+[[case]]
+name = "v16<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v16<Space>2it<Esc>"
+
+[[case]]
+name = "v17<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v17<Space>it<Esc>"
+
+[[case]]
+name = "v17<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v17<Space>at<Esc>"
+
+[[case]]
+name = "v17<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v17<Space>2it<Esc>"
+
+[[case]]
+name = "v18<Space>it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v18<Space>it<Esc>"
+
+[[case]]
+name = "v18<Space>at<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v18<Space>at<Esc>"
+
+[[case]]
+name = "v18<Space>2it<Esc> at 1,0 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 0]
+keys = "v18<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v6<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v6<Space>it<Esc>"
+
+[[case]]
+name = "v6<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v6<Space>at<Esc>"
+
+[[case]]
+name = "v6<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v6<Space>2it<Esc>"
+
+[[case]]
+name = "v7<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v7<Space>it<Esc>"
+
+[[case]]
+name = "v7<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v7<Space>at<Esc>"
+
+[[case]]
+name = "v7<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v7<Space>2it<Esc>"
+
+[[case]]
+name = "v8<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v8<Space>it<Esc>"
+
+[[case]]
+name = "v8<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v8<Space>at<Esc>"
+
+[[case]]
+name = "v8<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v8<Space>2it<Esc>"
+
+[[case]]
+name = "v9<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v9<Space>it<Esc>"
+
+[[case]]
+name = "v9<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v9<Space>at<Esc>"
+
+[[case]]
+name = "v9<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v9<Space>2it<Esc>"
+
+[[case]]
+name = "v10<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v10<Space>it<Esc>"
+
+[[case]]
+name = "v10<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v10<Space>at<Esc>"
+
+[[case]]
+name = "v10<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v10<Space>2it<Esc>"
+
+[[case]]
+name = "v11<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v11<Space>it<Esc>"
+
+[[case]]
+name = "v11<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v11<Space>at<Esc>"
+
+[[case]]
+name = "v11<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v11<Space>2it<Esc>"
+
+[[case]]
+name = "v12<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v12<Space>it<Esc>"
+
+[[case]]
+name = "v12<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v12<Space>at<Esc>"
+
+[[case]]
+name = "v12<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v12<Space>2it<Esc>"
+
+[[case]]
+name = "v13<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v13<Space>it<Esc>"
+
+[[case]]
+name = "v13<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v13<Space>at<Esc>"
+
+[[case]]
+name = "v13<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v13<Space>2it<Esc>"
+
+[[case]]
+name = "v14<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v14<Space>it<Esc>"
+
+[[case]]
+name = "v14<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v14<Space>at<Esc>"
+
+[[case]]
+name = "v14<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v14<Space>2it<Esc>"
+
+[[case]]
+name = "v15<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v15<Space>it<Esc>"
+
+[[case]]
+name = "v15<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v15<Space>at<Esc>"
+
+[[case]]
+name = "v15<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v15<Space>2it<Esc>"
+
+[[case]]
+name = "v16<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v16<Space>it<Esc>"
+
+[[case]]
+name = "v16<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v16<Space>at<Esc>"
+
+[[case]]
+name = "v16<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v16<Space>2it<Esc>"
+
+[[case]]
+name = "v17<Space>it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v17<Space>it<Esc>"
+
+[[case]]
+name = "v17<Space>at<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v17<Space>at<Esc>"
+
+[[case]]
+name = "v17<Space>2it<Esc> at 1,1 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 1]
+keys = "v17<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 1,2 in x<a>y<b>z</b>w</a>v"
+buffer = "x<a>y<b>z</b>w</a>v"
+cursor = [1, 2]
+keys = "v5<Space>2it<Esc>"

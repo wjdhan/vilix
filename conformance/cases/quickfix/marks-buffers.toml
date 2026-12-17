@@ -1,0 +1,39 @@
+# The marks `'` and `"` across the buffers of a quickfix list (items 1 and
+# 2 of ticket 99). The list has six entries in three buffers (`zza`: 1 to
+# 3, `zzb`: 4 and 5, `zzc`: 6), files that do not exist.
+
+[[product]]
+name = '{then}'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>:e zzc<CR>ic two<Esc>:vimgrep /two/g zza zzb zzc<CR>{then}'
+axes = [
+  [
+    # back and forth through the jumplist after the jumps of the list
+    { then = '<C-o>' },
+    { then = '<C-o><C-o>' },
+    { then = '<C-o><C-i>' },
+    { then = ':cc 4<CR><C-o>' },
+    { then = ':cc 4<CR><C-o><C-o>' },
+    { then = ':cc 4<CR><C-o><C-i>' },
+    { then = ':cc 6<CR><C-o>' },
+    { then = ':cc 6<CR>2<C-o>' },
+    { then = ':cc 5<CR>:cc 2<CR><C-o>' },
+    { then = ':cnf<CR><C-o>' },
+    { then = ':cnf<CR>:cpf<CR>' },
+    { then = ':cnf<CR>:cpf<CR><C-o>' },
+    { then = ':clast<CR>:cfirst<CR>' },
+    { then = ':clast<CR>:cfirst<CR><C-o>' },
+    { then = ':cc 4<CR>:bfirst<CR>' },
+    { then = ':cc 4<CR>:b2<CR>' },
+    { then = ':cc 5<CR><C-^>' },
+    # what a command of `:cfdo` and `:cdo` changed, seen from the buffer list
+    { then = ':cfdo normal! ggOx<CR>:bfirst<CR>' },
+    { then = ':cfdo normal! ggOx<CR>:b2<CR>' },
+    { then = ':cfdo normal! ggOx<CR>:b3<CR>' },
+    { then = ':cfdo normal! ggOx<CR>' },
+    { then = ':cfdo normal! Gox<CR>:b2<CR>' },
+    { then = ':cfdo normal! ggdd<CR>:b2<CR>' },
+    { then = ':cdo normal! Ax<CR>:b2<CR>' },
+    { then = ':cdo normal! Ax<CR>:bfirst<CR>' },
+    { then = ':cfdo normal! ggOx<CR>:blast<CR>:bfirst<CR>:bn<CR>' },
+  ],
+]

@@ -1,0 +1,12 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"one ddpu","input":"ba83f3d5cc29fc1b","text":"\n","cursor":[1,0],"registers":{"\"":{"text":"one\n","type":"linewise"},"1":{"text":"one\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"two jyypu","input":"43828bea055b5f27","text":"one\n\n","cursor":[2,0],"registers":{"\"":{"text":"\n","type":"linewise"},"0":{"text":"\n","type":"linewise"}},"marks":{".":[3,0],"[":[2,0],"]":[2,0]}},
+    {"name":"two jyypu<C-r>","input":"4b1ebcbbedd53625","text":"one\n\n\n","cursor":[2,0],"registers":{"\"":{"text":"\n","type":"linewise"},"0":{"text":"\n","type":"linewise"}},"marks":{"'":[2,0],".":[3,0],"[":[2,0],"]":[3,0]}},
+    {"name":"none yypu","input":"0b35b359a91e08c3","text":"\n","cursor":[1,0],"registers":{"\"":{"text":"\n","type":"linewise"},"0":{"text":"\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"none yypu<C-r>","input":"c285c825785f6331","text":"\n\n","cursor":[1,0],"registers":{"\"":{"text":"\n","type":"linewise"},"0":{"text":"\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[2,0]}},
+    {"name":"none ddpu","input":"e365b56a24ddf135","text":"\n","cursor":[1,0],"registers":{"\"":{"text":"\n","type":"linewise"},"1":{"text":"\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"none ddPu<C-r>","input":"436a5c634ea3061b","text":"\n\n","cursor":[1,0],"registers":{"\"":{"text":"\n","type":"linewise"},"1":{"text":"\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[2,0]}}
+  ]
+}

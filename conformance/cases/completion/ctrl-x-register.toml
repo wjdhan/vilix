@@ -1,0 +1,80 @@
+# `CTRL-R {register}` typed after `CTRL-X` and while a completion goes on
+# (ticket 98). The Oracle takes `CTRL-R` for the key of Insert mode it is:
+# the register is put in, the sub-mode of `CTRL-X` is over and so is the
+# completion, with the match it had put in left in the text. The key typed
+# next is a key of Insert mode: `CTRL-L` and `CTRL-F` are typed as the
+# characters they are, `CTRL-E` and `CTRL-Y` copy the character below and
+# above, `CTRL-N` and `CTRL-P` begin a completion with the words of all
+# buffers. A register that holds nothing puts nothing in, and then the
+# sub-mode and the completion are still there: `CTRL-L` after `CTRL-X` looks
+# for a line, `CTRL-E` after `CTRL-X CTRL-E` scrolls on, `CTRL-N` goes to
+# the next match. (`CTRL-F` after a register that holds nothing would
+# complete a file name of the current directory, which no Golden has.)
+
+[defaults]
+buffer = """
+one two three
+onyx line here
+four once
+"""
+cursor = [1, 0]
+
+[[product]]
+name = '{begin} CTRL-R {register} {next}{end}'
+keys = '"ayl"byiwjo{begin}<C-r>{register}{next}{end}'
+axes = [
+  [
+    { begin = 'on<C-x>' },
+    { begin = '<C-x>' },
+    { begin = 'on<C-x><C-n>' },
+    { begin = 'on<C-n>' },
+    { begin = 'on<C-p>' },
+    { begin = 'on<C-x><C-l>' },
+    { begin = 'on<C-x><C-e>' },
+  ],
+  [{ register = 'a' }, { register = 'b' }],
+  [
+    { next = '' }, { next = '<C-l>' }, { next = '<C-n>' }, { next = '<C-p>' }, { next = '<C-e>' },
+    { next = '<C-y>' }, { next = '<C-x><C-l>' },
+  ],
+  [{ end = '<Esc>' }, { end = '<Esc>j.' }],
+]
+
+# a register that holds nothing
+[[product]]
+name = '{begin} CTRL-R {register} {next}{end}'
+keys = '"ayl"byiwjo{begin}<C-r>{register}{next}{end}'
+axes = [
+  [
+    { begin = 'on<C-x>' },
+    { begin = '<C-x>' },
+    { begin = 'on<C-x><C-n>' },
+    { begin = 'on<C-n>' },
+    { begin = 'on<C-p>' },
+    { begin = 'on<C-x><C-l>' },
+    { begin = 'on<C-x><C-e>' },
+  ],
+  [{ register = 'z' }],
+  [
+    { next = '' }, { next = '<C-l>' }, { next = '<C-n>' }, { next = '<C-p>' }, { next = '<C-e>' },
+    { next = '<C-y>' }, { next = '<C-x><C-l>' },
+  ],
+  [{ end = '<Esc>' }, { end = '<Esc>j.' }],
+]
+
+[[product]]
+name = '{begin} CTRL-R {register} <C-f>{end}'
+keys = '"ayl"byiwjo{begin}<C-r>{register}<C-f>{end}'
+axes = [
+  [
+    { begin = 'on<C-x>' },
+    { begin = '<C-x>' },
+    { begin = 'on<C-x><C-n>' },
+    { begin = 'on<C-n>' },
+    { begin = 'on<C-p>' },
+    { begin = 'on<C-x><C-l>' },
+    { begin = 'on<C-x><C-e>' },
+  ],
+  [{ register = 'a' }, { register = 'b' }],
+  [{ end = '<Esc>' }, { end = '<Esc>j.' }],
+]

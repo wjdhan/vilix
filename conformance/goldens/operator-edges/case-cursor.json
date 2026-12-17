@@ -1,0 +1,13 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"gUU on '   one\\n   two'","input":"72db7c0948479cc3","text":"   ONE\n   two\n","cursor":[1,0],"marks":{".":[1,0],"[":[1,0],"]":[1,5]}},
+    {"name":"2gUU on '   one\\n   two'","input":"c874ba4e5b5a96b1","text":"   ONE\n   TWO\n","cursor":[1,0],"marks":{".":[1,0],"[":[1,0],"]":[2,5]}},
+    {"name":"G0gUU on '   one\\n   two'","input":"bcc65a651c8f04c2","text":"   one\n   TWO\n","cursor":[2,0],"marks":{"'":[1,0],".":[2,0],"[":[2,0],"]":[2,5]}},
+    {"name":"2lgUU on '   one\\n   two'","input":"7dcb3971558b4849","text":"   ONE\n   two\n","cursor":[1,2],"marks":{".":[1,0],"[":[1,0],"]":[1,5]}},
+    {"name":"gUU on ''","input":"2a9b93a0e1246405","text":"\n","cursor":[1,0],"marks":{"[":[1,0],"]":[1,0]}},
+    {"name":"gUU on    first with startofline = true","input":"9e26e46695b94e79","text":"   FIRST\n   second\n","cursor":[1,0],"marks":{".":[1,0],"[":[1,0],"]":[1,7]}},
+    {"name":"2gUU on    first with startofline = true","input":"e56fcfd88c682043","text":"   FIRST\n   SECOND\n","cursor":[1,0],"marks":{".":[1,0],"[":[1,0],"]":[2,8]}},
+    {"name":"4l2gUU on    first with startofline = true","input":"88bcc30a7acff0cb","text":"   FIRST\n   SECOND\n","cursor":[1,4],"marks":{".":[1,0],"[":[1,0],"]":[2,8]}}
+  ]
+}

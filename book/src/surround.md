@@ -1,24 +1,7 @@
-## Surround
+# Surround
 
-Helix includes built-in functionality similar to [vim-surround](https://github.com/tpope/vim-surround).
-The keymappings have been inspired from [vim-sandwich](https://github.com/machakann/vim-sandwich):
+To wrap a word in parentheses, place the cursor in the word and type `ysiw)`: `ys` takes a Motion or Text object, followed by the delimiter. Use `yss)` to wrap the current line. Inside a pair, `cs)]` changes parentheses to brackets; `ds]` removes the brackets. Each edit can be undone with `u` or repeated with `.`.
 
-![Surround demo](https://user-images.githubusercontent.com/23398472/122865801-97073180-d344-11eb-8142-8f43809982c6.gif)
+To wrap a Visual area, use `<Leader>s` followed by the delimiter.
 
-| Key Sequence                      | Action                                  |
-| --------------------------------- | --------------------------------------- |
-| `ms<char>` (after selecting text) | Add surround characters to selection    |
-| `mr<char_to_replace><new_char>`   | Replace the closest surround characters |
-| `md<char_to_delete>`              | Delete the closest surround characters  |
-
-You can use counts to act on outer pairs.
-
-Surround can also act on multiple selections. For example, to change every occurrence of `(use)` to `[use]`:
-
-1. `%` to select the whole file
-2. `s` to split the selections on a search term
-3. Input `use` and hit Enter
-4. `mr([` to replace the parentheses with square brackets
-
-Multiple characters are currently not supported, but planned for future release.
-
+A bracket names its pair from either side. `m` in place of the old delimiter stands for the nearest pair (`dsm`, `csm"`), and a count for the pair that many out (`2ds(`). With a grammar the nearest pair is the one the syntax tree has. `<CR>` as the new delimiter puts a line break before and after the text. The same pairs are the Text objects `am` and `im`: see [Text objects](./textobjects.md).

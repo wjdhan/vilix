@@ -1,0 +1,940 @@
+# `[ CTRL-I` and `] CTRL-I` jump to a line of the current buffer that holds
+# the word under the cursor: the first one from the start of the buffer, or
+# from the line after the cursor. `include` is empty, as in the Oracle, so no
+# other file is looked at. Lines that look like a comment are not looked at
+# unless there is a count; `word-comments.toml` says which lines those are.
+
+[defaults]
+buffer = """
+// foo in comment
+  int foo = 1;
+bar foo baz
+#define foo 3
+foobar foo_x
+   foo(bar)
+/* foo */
+last Foo
+end foo
+"""
+cursor = [3, 5]
+
+[[case]]
+name = '[ CTRL-I'
+keys = '[<Tab>'
+
+[[case]]
+name = '] CTRL-I'
+keys = ']<Tab>'
+
+[[case]]
+name = '[ CTRL-I typed with CTRL'
+keys = '[<C-i>'
+
+[[case]]
+name = '] CTRL-I typed with CTRL'
+keys = ']<C-i>'
+
+[[case]]
+name = '1[ CTRL-I finds a comment'
+keys = '1[<Tab>'
+
+[[case]]
+name = '2[ CTRL-I'
+keys = '2[<Tab>'
+
+[[case]]
+name = '3[ CTRL-I is the line of the cursor'
+keys = '3[<Tab>'
+
+[[case]]
+name = '4[ CTRL-I'
+keys = '4[<Tab>'
+
+[[case]]
+name = '7[ CTRL-I'
+keys = '7[<Tab>'
+
+[[case]]
+name = '8[ CTRL-I is more than there is'
+keys = '8[<Tab>'
+
+[[case]]
+name = '1] CTRL-I'
+keys = '1]<Tab>'
+
+[[case]]
+name = '2] CTRL-I'
+keys = '2]<Tab>'
+
+[[case]]
+name = '3] CTRL-I finds a comment'
+keys = '3]<Tab>'
+
+[[case]]
+name = '4] CTRL-I'
+keys = '4]<Tab>'
+
+[[case]]
+name = '5] CTRL-I is more than there is'
+keys = '5]<Tab>'
+
+[[case]]
+name = '] CTRL-I in the last line'
+keys = ']<Tab>'
+cursor = [9, 4]
+
+[[case]]
+name = '2] CTRL-I in the last line'
+keys = '2]<Tab>'
+cursor = [9, 4]
+
+[[case]]
+name = '[ CTRL-I in the last line'
+keys = '[<Tab>'
+cursor = [9, 4]
+
+[[case]]
+name = '[ CTRL-I in the first line'
+keys = '[<Tab>'
+cursor = [1, 3]
+
+[[case]]
+name = '] CTRL-I in the first line'
+keys = ']<Tab>'
+cursor = [1, 3]
+
+[[case]]
+name = '1[ CTRL-I in the first line'
+keys = '1[<Tab>'
+cursor = [1, 3]
+
+[[case]]
+name = '[ CTRL-I on the first match'
+keys = '[<Tab>'
+cursor = [2, 7]
+
+[[case]]
+name = '] CTRL-I on the first match'
+keys = ']<Tab>'
+cursor = [2, 7]
+
+[[case]]
+name = '[ CTRL-I on a word that is there once'
+keys = '[<Tab>'
+cursor = [2, 3]
+
+[[case]]
+name = '] CTRL-I on a word that is there once'
+keys = ']<Tab>'
+cursor = [2, 3]
+
+[[case]]
+name = '] CTRL-I with no match after the cursor'
+keys = ']<Tab>'
+cursor = [3, 9]
+
+[[case]]
+name = '[ CTRL-I matches the case'
+keys = '[<Tab>'
+cursor = [8, 6]
+
+[[case]]
+name = '[ CTRL-I with ignorecase'
+keys = '[<Tab>'
+cursor = [8, 6]
+options = { ignorecase = true }
+
+[[case]]
+name = '] CTRL-I with ignorecase'
+keys = '2]<Tab>'
+cursor = [6, 3]
+options = { ignorecase = true }
+
+[[case]]
+name = '[ CTRL-I with smartcase'
+keys = '[<Tab>'
+cursor = [8, 6]
+options = { ignorecase = true, smartcase = true }
+
+[[case]]
+name = '[ CTRL-I with smartcase on a lower-case word'
+keys = '7[<Tab>'
+cursor = [9, 4]
+options = { ignorecase = true, smartcase = true }
+
+[[case]]
+name = '[ CTRL-I before the word'
+keys = '[<Tab>'
+cursor = [6, 0]
+
+[[case]]
+name = '[ CTRL-I takes the next word'
+keys = '[<Tab>'
+cursor = [6, 6]
+
+[[case]]
+name = '[ CTRL-I after the last word'
+keys = '[<Tab>'
+cursor = [6, 10]
+
+[[case]]
+name = '] CTRL-I after the last word'
+keys = ']<Tab>'
+cursor = [6, 10]
+
+[[case]]
+name = '[ CTRL-I on an empty line'
+keys = '[<Tab>'
+buffer = """
+foo
+
+foo
+"""
+cursor = [2, 0]
+
+[[case]]
+name = '] CTRL-I on an empty line'
+keys = ']<Tab>'
+buffer = """
+foo
+
+foo
+"""
+cursor = [2, 0]
+
+[[case]]
+name = '[ CTRL-I in an empty buffer'
+keys = '[<Tab>'
+buffer = """
+
+"""
+cursor = [1, 0]
+
+[[case]]
+name = '[ CTRL-I finds whole words'
+keys = '[<Tab>'
+buffer = """
+foobar xfoo foo_ foo1
+foo.bar
+	foo
+foo
+"""
+cursor = [4, 1]
+
+[[case]]
+name = '2[ CTRL-I counts lines'
+keys = '2[<Tab>'
+buffer = """
+foo foo foo
+x
+foo
+a foo
+"""
+cursor = [3, 0]
+
+[[case]]
+name = '[ CTRL-I goes to the first match of a line'
+keys = '[<Tab>'
+buffer = """
+a foo foo
+x
+foo
+"""
+cursor = [3, 0]
+
+[[case]]
+name = '[ CTRL-I on the second match of the line'
+keys = '[<Tab>'
+buffer = """
+bar foo foo
+foo
+"""
+cursor = [1, 9]
+
+[[case]]
+name = '2[ CTRL-I on the second match of the line'
+keys = '2[<Tab>'
+buffer = """
+bar foo foo
+foo
+"""
+cursor = [1, 9]
+
+[[case]]
+name = '] CTRL-I on the second match of the line'
+keys = ']<Tab>'
+buffer = """
+bar foo foo
+foo
+"""
+cursor = [1, 9]
+
+[[case]]
+name = '[ CTRL-I on Hangul'
+keys = '[<Tab>'
+buffer = """
+가 한글 x
+y 한글
+"""
+cursor = [2, 2]
+
+[[case]]
+name = '] CTRL-I on Hangul'
+keys = ']<Tab>'
+buffer = """
+가 한글 x
+y 한글
+한글
+"""
+cursor = [1, 4]
+
+[[case]]
+name = '[ CTRL-I in a long buffer'
+keys = '[<Tab>'
+buffer = """
+line 1
+x foo y
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+x foo y
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+line 51
+line 52
+line 53
+line 54
+line 55
+line 56
+line 57
+x foo y
+line 59
+line 60
+"""
+cursor = [58, 2]
+
+[[case]]
+name = '2[ CTRL-I in a long buffer'
+keys = '2[<Tab>'
+buffer = """
+line 1
+x foo y
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+x foo y
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+line 51
+line 52
+line 53
+line 54
+line 55
+line 56
+line 57
+x foo y
+line 59
+line 60
+"""
+cursor = [58, 2]
+
+[[case]]
+name = '] CTRL-I in a long buffer'
+keys = ']<Tab>'
+buffer = """
+line 1
+x foo y
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+x foo y
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+line 51
+line 52
+line 53
+line 54
+line 55
+line 56
+line 57
+x foo y
+line 59
+line 60
+"""
+cursor = [2, 2]
+
+[[case]]
+name = '2] CTRL-I in a long buffer'
+keys = '2]<Tab>'
+buffer = """
+line 1
+x foo y
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+x foo y
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+line 51
+line 52
+line 53
+line 54
+line 55
+line 56
+line 57
+x foo y
+line 59
+line 60
+"""
+cursor = [2, 2]
+
+[[case]]
+name = '] CTRL-I in a long buffer with scrolloff'
+keys = ']<Tab>'
+buffer = """
+line 1
+x foo y
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+x foo y
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+line 51
+line 52
+line 53
+line 54
+line 55
+line 56
+line 57
+x foo y
+line 59
+line 60
+"""
+cursor = [2, 2]
+options = { scrolloff = 5 }
+
+[[case]]
+name = '[ CTRL-I then x'
+keys = '[<Tab>x'
+
+[[case]]
+name = '] CTRL-I then x'
+keys = ']<Tab>x'
+
+[[case]]
+name = '3[ CTRL-I then x'
+keys = '3[<Tab>x'
+
+[[case]]
+name = '8[ CTRL-I then x'
+keys = '8[<Tab>x'
+
+[[case]]
+name = '] CTRL-I then back to the mark'
+keys = ']<Tab>``x'
+
+[[case]]
+name = '] CTRL-I then back to the line of the mark'
+keys = "]<Tab>''x"
+
+[[case]]
+name = '] CTRL-I then CTRL-O'
+keys = ']<Tab><C-o>x'
+
+[[case]]
+name = '] CTRL-I then CTRL-O and CTRL-I'
+keys = ']<Tab><C-o><Tab>x'
+
+[[case]]
+name = '[ CTRL-I then j'
+keys = '[<Tab>jx'
+
+[[case]]
+name = '] CTRL-I then k'
+keys = ']<Tab>kx'
+
+[[case]]
+name = '] CTRL-I twice'
+keys = ']<Tab>]<Tab>'
+
+[[case]]
+name = '] CTRL-I three times'
+keys = ']<Tab>]<Tab>]<Tab>'
+
+[[case]]
+name = '] CTRL-I then [ CTRL-I'
+keys = ']<Tab>[<Tab>'
+
+[[case]]
+name = '3[ CTRL-I then j'
+keys = '3[<Tab>jx'
+cursor = [3, 6]
+
+[[case]]
+name = 'd[ CTRL-I'
+keys = 'd[<Tab>'
+
+[[case]]
+name = 'd] CTRL-I'
+keys = 'd]<Tab>'
+
+[[case]]
+name = 'd2] CTRL-I'
+keys = 'd2]<Tab>'
+
+[[case]]
+name = '2d2] CTRL-I'
+keys = '2d2]<Tab>'
+
+[[case]]
+name = 'd3[ CTRL-I is the line of the cursor'
+keys = 'd3[<Tab>'
+cursor = [3, 6]
+
+[[case]]
+name = 'd8[ CTRL-I'
+keys = 'd8[<Tab>'
+
+[[case]]
+name = 'd] CTRL-I in the last line'
+keys = 'd]<Tab>'
+cursor = [9, 5]
+
+[[case]]
+name = 'd] CTRL-I then the dot command'
+keys = 'd]<Tab>.'
+
+[[case]]
+name = 'd] CTRL-I then u'
+keys = 'd]<Tab>u'
+
+[[case]]
+name = 'c] CTRL-I'
+keys = 'c]<Tab>X<Esc>'
+
+[[case]]
+name = 'y] CTRL-I'
+keys = 'y]<Tab>'
+
+[[case]]
+name = 'y[ CTRL-I'
+keys = 'y[<Tab>'
+
+[[case]]
+name = 'g~[ CTRL-I'
+keys = 'g~[<Tab>'
+
+[[case]]
+name = '>] CTRL-I'
+keys = '>]<Tab>'
+
+[[case]]
+name = 'dv] CTRL-I'
+keys = 'dv]<Tab>'
+
+[[case]]
+name = 'dV] CTRL-I'
+keys = 'dV]<Tab>'
+
+[[case]]
+name = 'd CTRL-V ] CTRL-I'
+keys = 'd<C-v>]<Tab>'
+
+[[case]]
+name = 'd] CTRL-I to column 0'
+keys = 'd]<Tab>'
+buffer = """
+a foo
+b
+foo c
+"""
+cursor = [1, 2]
+
+[[case]]
+name = 'd] CTRL-I from the indent to column 0'
+keys = 'd]<Tab>'
+buffer = """
+  foo
+b
+foo c
+"""
+cursor = [1, 0]
+
+[[case]]
+name = 'd] CTRL-I on the match in the last line'
+keys = 'd]<Tab>'
+cursor = [9, 4]
+
+[[case]]
+name = 'c] CTRL-I on the match in the last line'
+keys = 'c]<Tab>X<Esc>'
+cursor = [9, 4]
+
+[[case]]
+name = 'c3[ CTRL-I is the line of the cursor'
+keys = 'c3[<Tab>X<Esc>'
+cursor = [3, 6]
+
+[[case]]
+name = 'd CTRL-V 3[ CTRL-I is the line of the cursor'
+keys = 'd<C-v>3[<Tab>'
+cursor = [3, 6]
+
+[[case]]
+name = 'd3[ CTRL-I then the dot command'
+keys = 'd3[<Tab>w.'
+cursor = [3, 6]
+
+[[case]]
+name = 'v[ CTRL-I'
+keys = 'v[<Tab>'
+
+[[case]]
+name = 'v] CTRL-I then d'
+keys = 'v]<Tab>d'
+
+[[case]]
+name = 'v2] CTRL-I then y'
+keys = 'v2]<Tab>y'
+
+[[case]]
+name = 'V] CTRL-I then d'
+keys = 'V]<Tab>d'
+
+[[case]]
+name = 'CTRL-V ] CTRL-I then d'
+keys = '<C-v>]<Tab>d'
+
+[[case]]
+name = 'v3[ CTRL-I is the line of the cursor'
+keys = 'v3[<Tab>'
+cursor = [3, 6]
+
+[[case]]
+name = 'v8[ CTRL-I'
+keys = 'v8[<Tab>'
+
+[[case]]
+name = 'vl] CTRL-I'
+keys = 'vl]<Tab>'
+
+[[case]]
+name = 'c8[ CTRL-I is more than there is'
+keys = 'c8[<Tab>X<Esc>'
+
+[[case]]
+name = 'y8[ CTRL-I is more than there is'
+keys = 'y8[<Tab>'
+
+[[case]]
+name = '>8[ CTRL-I is more than there is'
+keys = '>8[<Tab>'
+
+[[case]]
+name = 'g~8[ CTRL-I is more than there is'
+keys = 'g~8[<Tab>'
+
+[[case]]
+name = 'dv8[ CTRL-I is more than there is'
+keys = 'dv8[<Tab>'
+
+[[case]]
+name = 'dV8[ CTRL-I is more than there is'
+keys = 'dV8[<Tab>'
+
+[[case]]
+name = 'd8[ CTRL-I then the dot command'
+keys = 'd8[<Tab>w.'
+
+[[case]]
+name = 'c[ CTRL-I after the last word'
+keys = 'c[<Tab>X<Esc>'
+cursor = [6, 10]
+
+[[case]]
+name = 'd[ CTRL-I after the last word'
+keys = 'd[<Tab>'
+cursor = [6, 10]
+
+[[case]]
+name = 'dV[ CTRL-I after the last word'
+keys = 'dV[<Tab>'
+cursor = [6, 10]
+
+[[case]]
+name = 'y] CTRL-I on the match in the last line'
+keys = 'y]<Tab>'
+cursor = [9, 4]
+
+[[case]]
+name = '>] CTRL-I in the last line'
+keys = '>]<Tab>'
+cursor = [9, 5]
+
+[[case]]
+name = 'dv3[ CTRL-I is the line of the cursor'
+keys = 'dv3[<Tab>'
+cursor = [3, 6]
+
+[[case]]
+name = '] CTRL-I into a closed fold'
+keys = 'jzfjgg]<Tab>'
+buffer = """
+foo
+x
+a foo
+b
+c
+foo
+"""
+cursor = [1, 0]
+
+[[case]]
+name = '] CTRL-I over a closed fold'
+keys = 'jzfjgg2]<Tab>'
+buffer = """
+foo
+x
+a foo
+b
+c
+foo
+"""
+cursor = [1, 0]
+
+[[case]]
+name = 'd] CTRL-I into a closed fold'
+keys = 'jzfjggd]<Tab>'
+buffer = """
+foo
+x
+a foo
+b
+c
+foo
+"""
+cursor = [1, 0]
+
+[[case]]
+name = '[ CTRL-I into a closed fold'
+keys = 'jzfjG2[<Tab>'
+buffer = """
+foo
+x
+a foo
+b
+c
+foo
+"""
+cursor = [1, 0]

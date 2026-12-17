@@ -1,0 +1,27 @@
+# `foldmethod=indent`: the folds after an edit, its undo and its redo.
+
+[defaults]
+buffer = """
+a
+  b
+    c
+    d
+  e
+f
+  g
+  h
+
+  i
+j
+    k
+l
+"""
+options = { foldmethod = 'indent', shiftwidth = 2 }
+
+[[case]]
+name = 'zr12Gox<Esc>'
+keys = 'zr12Gox<Esc>'
+
+[[case]]
+name = 'zr12GOx<Esc>'
+keys = 'zr12GOx<Esc>'

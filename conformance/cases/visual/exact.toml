@@ -1,0 +1,72 @@
+# A Visual region is deleted exactly as selected: the rule of `d{motion}`
+# that makes a charwise delete over several lines linewise when only blanks
+# are left around it applies neither in Visual mode nor to a Motion whose
+# type was forced (review finding P3).
+
+[[case]]
+name = 'vjd from the first column to the first character of a line'
+buffer = "a\nb\nc\nd\n"
+keys = 'vjd'
+
+[[case]]
+name = 'vjx'
+buffer = "a\nb\nc\nd\n"
+keys = 'vjx'
+
+[[case]]
+name = 'vd on an empty line takes its line break only'
+buffer = "abc\n\n\ndef\n"
+keys = 'jvd'
+
+[[case]]
+name = 'vd from the indent to the end of a later line'
+buffer = "  a\n  b\n  c\n"
+keys = 'wvj$hd'
+
+[[case]]
+name = 'vjd then put back'
+buffer = "a\nb\nc\nd\n"
+keys = 'vjdP'
+
+[[case]]
+name = 'vjd with selection=exclusive'
+buffer = "  a\n  b\n  c\n"
+keys = 'vjd'
+options = { selection = 'exclusive' }
+
+[[case]]
+name = 'vj$d with selection=exclusive'
+buffer = "  a\n  b\n  c\n"
+keys = 'vj$d'
+options = { selection = 'exclusive' }
+
+[[case]]
+name = 'vjd with selection=old'
+buffer = "  a\n  b\n  c\n"
+keys = 'vjd'
+options = { selection = 'old' }
+
+[[case]]
+name = 'blockwise text put over a charwise region of whole lines'
+buffer = "  a\n  b\n  c\nxy\n"
+keys = 'G<C-v>ly1Gvj$hp'
+
+[[case]]
+name = 'dv} keeps the forced charwise region'
+buffer = "  a\n  b\n\n  c\n"
+keys = 'dv}'
+
+[[case]]
+name = 'd} without the force is linewise'
+buffer = "  a\n  b\n\n  c\n"
+keys = 'd}'
+
+[[case]]
+name = 'dvj'
+buffer = "  a\n  b\n  c\n"
+keys = 'dvj'
+
+[[case]]
+name = 'dv2w'
+buffer = "  a\n  b\n  c\n"
+keys = 'dv2w'

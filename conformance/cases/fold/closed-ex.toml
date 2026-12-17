@@ -1,0 +1,156 @@
+# The range of an Ex command takes a closed fold whole. Each case makes closed folds of the lines 3 to 5 and 8 to 9 first.
+
+[defaults]
+buffer = """
+l1 a
+l2 a
+l3 a
+l4 a
+l5 a
+l6 a
+l7 a
+l8 a
+l9 a
+l10 a
+l11 a
+l12 a
+"""
+
+[[case]]
+name = ':4d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:4d<CR>'
+
+[[case]]
+name = ':4,6d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:4,6d<CR>'
+
+[[case]]
+name = ':2,4d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:2,4d<CR>'
+
+[[case]]
+name = ':4,8d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:4,8d<CR>'
+
+[[case]]
+name = '4G:d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>4G:d<CR>'
+
+[[case]]
+name = '4G:.d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>4G:.d<CR>'
+
+[[case]]
+name = '4G:+d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>4G:+d<CR>'
+
+[[case]]
+name = '6G:-d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>6G:-d<CR>'
+
+[[case]]
+name = '6G:-2d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>6G:-2d<CR>'
+
+[[case]]
+name = '2G:+d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>2G:+d<CR>'
+
+[[case]]
+name = '4G:.,+1d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>4G:.,+1d<CR>'
+
+[[case]]
+name = '4G:.,+2d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>4G:.,+2d<CR>'
+
+[[case]]
+name = '2G:.,+1d<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>2G:.,+1d<CR>'
+
+[[case]]
+name = ':4y<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:4y<CR>'
+
+[[case]]
+name = ':2,4y<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:2,4y<CR>'
+
+[[case]]
+name = ':4s/l/L/<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:4s/l/L/<CR>'
+
+[[case]]
+name = ':4,6s/l/L/<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:4,6s/l/L/<CR>'
+
+[[case]]
+name = '4G:s/a/A/<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>4G:s/a/A/<CR>'
+
+[[case]]
+name = ':4><CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:4><CR>'
+
+[[case]]
+name = ':4<lt><CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:4<lt><CR>'
+
+[[case]]
+name = ':2,3><CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:2,3><CR>'
+
+[[case]]
+name = ':1,2><CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:1,2><CR>'
+
+[[case]]
+name = ':4j<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:4j<CR>'
+
+[[case]]
+name = ':2,7j<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:2,7j<CR>'
+
+[[case]]
+name = ':4t0<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:4t0<CR>'
+
+[[case]]
+name = ':4co$<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:4co$<CR>'
+
+[[case]]
+name = 'yy:4pu<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>yy:4pu<CR>'
+
+[[case]]
+name = 'yy:4pu!<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>yy:4pu!<CR>'
+
+[[case]]
+name = ':4k a<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:4k a<CR>'
+
+[[case]]
+name = ':4<CR>'
+keys = ':3,5fold<CR>:8,9fold<CR>:4<CR>'
+
+[[case]]
+name = ':4<CR>dd'
+keys = ':3,5fold<CR>:8,9fold<CR>:4<CR>dd'
+
+[[case]]
+name = ':4d<CR> with nofoldenable'
+keys = ':3,5fold<CR>:8,9fold<CR>:4d<CR>'
+options = { foldenable = false }
+
+[[case]]
+name = ':4d<CR> with foldminlines=2'
+keys = ':3,5fold<CR>:8,9fold<CR>:4d<CR>'
+options = { foldminlines = 2 }
+
+[[case]]
+name = ':4d<CR> with foldminlines=3'
+keys = ':3,5fold<CR>:8,9fold<CR>:4d<CR>'
+options = { foldminlines = 3 }

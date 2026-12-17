@@ -1,0 +1,27 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"the line is broken","input":"03e418d9e7e672ca","text":"xxx yyy\nzzz\nnext\n","cursor":[2,3],"mode":"replace","marks":{".":[2,2]}},
+    {"name":"BS after the break","input":"03df9dfc5e6cc97f","text":"xxx yyy\nzz\nnext\n","cursor":[2,2],"mode":"replace","marks":{".":[2,2]}},
+    {"name":"BS to the start of the new line","input":"03c2d25931781e67","text":"xxx yyy\n\nnext\n","cursor":[2,0],"mode":"replace","marks":{".":[2,0]}},
+    {"name":"BS over the break puts the blank back","input":"16388fae0787469a","text":"xxx yyy \nnext\n","cursor":[1,7],"mode":"replace","marks":{".":[1,7]}},
+    {"name":"BS over the break and on","input":"750d05ba10a5fcef","text":"xxx yyb \nnext\n","cursor":[1,6],"mode":"replace","marks":{".":[1,6]}},
+    {"name":"two blanks before the break","input":"db941fdf522de092","text":"xxx yyy\nzzz\nnext\n","cursor":[2,3],"mode":"replace","marks":{".":[2,2]}},
+    {"name":"two blanks: BS over the break","input":"a87a9d9e15640ae2","text":"xxx yyy  \nnext\n","cursor":[1,7],"mode":"replace","marks":{".":[1,7]}},
+    {"name":"two blanks: BS over the break and on","input":"d354e0c587330e37","text":"xxx yy  \nnext\n","cursor":[1,6],"mode":"replace","marks":{".":[1,6]}},
+    {"name":"two blanks: BS over the break and two on","input":"6cfb204c7cdae80a","text":"xxx y  \nnext\n","cursor":[1,5],"mode":"replace","marks":{".":[1,5]}},
+    {"name":"Insert mode, for comparison","input":"3b49eb3f5cd2cb45","text":"aaaxxx yyy\nnext\n","cursor":[1,10],"mode":"insert","marks":{".":[2,0]}},
+    {"name":"autoindent: the line is broken","input":"f2aa7eadf598866c","text":"xxxxx yyy\nzzz\nnext\n","cursor":[2,3],"mode":"replace","marks":{".":[2,2]}},
+    {"name":"autoindent: BS over the break","input":"a0dbca4910124d9b","text":"xxxxx yy \nnext\n","cursor":[1,8],"mode":"replace","marks":{".":[1,8]}},
+    {"name":"autoindent: BS over the break and on","input":"9d7c78231b23c23c","text":"xxxxx y \nnext\n","cursor":[1,7],"mode":"replace","marks":{".":[1,7]}},
+    {"name":"autoindent: BS over the break and two on","input":"55c92b8628d3837b","text":"xxxxx  \nnext\n","cursor":[1,6],"mode":"replace","marks":{".":[1,6]}},
+    {"name":"CR in Insert mode with autoindent, for comparison","input":"e0a36eef8efa788e","text":"    one \n    two three\n","cursor":[2,3],"registers":{".":{"text":"\n","type":"charwise"}},"marks":{".":[1,8],"[":[1,8],"]":[2,4],"^":[2,4]}},
+    {"name":"CR at the end of a line with autoindent","input":"30396b0bd7d3971e","text":"    one\n\nx\n","cursor":[2,0],"registers":{".":{"text":"e\n","type":"charwise"}},"marks":{".":[2,0],"[":[1,6],"]":[2,0],"^":[2,0]}},
+    {"name":"CR at the end of a line in Insert mode, for comparison","input":"ada7e0a75f79d1d1","text":"    onee\n\nx\n","cursor":[2,0],"registers":{".":{"text":"e\n","type":"charwise"}},"marks":{".":[2,0],"[":[1,7],"]":[2,0],"^":[2,0]}},
+    {"name":"CR takes the blanks after it","input":"b906ae05ec631591","text":"one\nxwo\n","cursor":[2,1],"mode":"replace","marks":{".":[2,0]}},
+    {"name":"CR in Insert mode takes the blanks after it","input":"cbaa9c94c7811a70","text":"one\nxtwo\n","cursor":[2,1],"mode":"insert","marks":{".":[2,0]}},
+    {"name":"BS puts the blanks after CR back","input":"447b0ab9f6297ff1","text":"one   two\n","cursor":[1,3],"mode":"replace","marks":{".":[1,3]}},
+    {"name":"CR takes the blanks after it without autoindent","input":"7ac2c4633d401929","text":"one\nxwo\n","cursor":[2,1],"mode":"replace","marks":{".":[2,0]}},
+    {"name":"the blank at the break took the place of a character","input":"5789be5ae0d8c64e","text":"xxx yyy\nzzz\nnext\n","cursor":[2,3],"mode":"replace","marks":{".":[2,2]}}
+  ]
+}

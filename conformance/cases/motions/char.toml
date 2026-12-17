@@ -1,0 +1,140 @@
+# `h l`, `<BS> CTRL-H <Space>` and the arrow keys: characters left and right,
+# and where `whichwrap` lets a key go on in the next line.
+
+[defaults]
+buffer = """
+one two three
+  indented
+
+가나다 abc
+last
+"""
+
+[[product]]
+name = '{n}{key} in the middle of a line'
+keys = '{n}{key}'
+cursor = [1, 5]
+axes = [
+  [{ key = 'h' }, { key = '<Left>' }, { key = '<BS>' }, { key = '<C-h>' }, { key = 'l' }, { key = '<Right>' }, { key = '<Space>' }],
+  [{ n = '' }, { n = '3' }, { n = '99' }],
+]
+
+[[product]]
+name = '{n}{key} in the first column'
+keys = '{n}{key}'
+cursor = [2, 0]
+axes = [
+  [{ key = 'h' }, { key = '<Left>' }, { key = '<BS>' }, { key = '<C-h>' }],
+  [{ n = '' }, { n = '3' }],
+]
+
+[[product]]
+name = '{n}{key} on the last character of a line'
+keys = '{n}{key}'
+cursor = [1, 12]
+axes = [
+  [{ key = 'l' }, { key = '<Right>' }, { key = '<Space>' }],
+  [{ n = '' }, { n = '3' }],
+]
+
+[[product]]
+name = '{key} on an empty line'
+keys = '{key}'
+cursor = [3, 0]
+axes = [
+  [{ key = 'h' }, { key = '<BS>' }, { key = '2<BS>' }, { key = 'l' }, { key = '<Space>' }, { key = '2<Space>' }],
+]
+
+[[product]]
+name = '{key} over wide characters'
+keys = '{key}'
+cursor = [4, 3]
+axes = [
+  [{ key = 'h' }, { key = 'l' }, { key = '2l' }, { key = '<BS>' }, { key = '2<Space>' }, { key = '<Right>' }, { key = '<Left>' }],
+]
+
+[[product]]
+name = '{key} at the start of the buffer'
+keys = '{key}'
+axes = [[{ key = 'h' }, { key = '<Left>' }, { key = '<BS>' }, { key = '<C-h>' }]]
+
+[[product]]
+name = '{key} at the end of the buffer'
+keys = '{key}'
+cursor = [5, 3]
+axes = [[{ key = 'l' }, { key = '<Right>' }, { key = '<Space>' }]]
+
+# ----- whichwrap -----
+[[product]]
+name = '{n}{key} in the first column, whichwrap=h,l,<,>'
+keys = '{n}{key}'
+cursor = [2, 0]
+options = { whichwrap = 'h,l,<,>' }
+axes = [
+  [{ key = 'h' }, { key = '<Left>' }, { key = '<BS>' }, { key = '<C-h>' }],
+  [{ n = '' }, { n = '3' }],
+]
+
+[[product]]
+name = '{n}{key} on the last character, whichwrap=h,l,<,>'
+keys = '{n}{key}'
+cursor = [1, 12]
+options = { whichwrap = 'h,l,<,>' }
+axes = [
+  [{ key = 'l' }, { key = '<Right>' }, { key = '<Space>' }],
+  [{ n = '' }, { n = '3' }],
+]
+
+[[product]]
+name = '{key} with an empty whichwrap'
+keys = '{key}'
+cursor = [2, 0]
+options = { whichwrap = '' }
+axes = [[{ key = '<BS>' }, { key = '<C-h>' }, { key = '$<Space>' }]]
+
+[[product]]
+name = '{key} over an empty line, whichwrap=h,l'
+keys = '{key}'
+cursor = [4, 0]
+options = { whichwrap = 'h,l' }
+axes = [[{ key = 'h' }, { key = '2h' }, { key = '3h' }, { key = 'kl' }, { key = 'k2l' }]]
+
+# ----- after an Operator -----
+[[product]]
+name = 'd{n}{key} in the middle of a line'
+keys = 'd{n}{key}'
+cursor = [1, 5]
+axes = [
+  [{ key = 'h' }, { key = '<Left>' }, { key = '<BS>' }, { key = '<C-h>' }, { key = 'l' }, { key = '<Right>' }, { key = '<Space>' }],
+  [{ n = '' }, { n = '3' }],
+]
+
+[[product]]
+name = 'd{key} in the first column'
+keys = 'd{key}'
+cursor = [2, 0]
+axes = [[{ key = 'h' }, { key = '<Left>' }, { key = '<BS>' }, { key = '<C-h>' }, { key = '2<BS>' }]]
+
+[[product]]
+name = 'd{key} on the last character of a line'
+keys = 'd{key}'
+cursor = [1, 12]
+axes = [[{ key = 'l' }, { key = '<Right>' }, { key = '<Space>' }, { key = '2<Space>' }, { key = '3<Space>' }]]
+
+[[product]]
+name = 'd{key} on an empty line'
+keys = 'd{key}'
+cursor = [3, 0]
+axes = [[{ key = 'h' }, { key = '<BS>' }, { key = 'l' }, { key = '<Space>' }, { key = '2<Space>' }]]
+
+[[product]]
+name = 'd{key} after an empty line'
+keys = 'd{key}'
+cursor = [4, 0]
+axes = [[{ key = '<BS>' }, { key = '2<BS>' }]]
+
+[[product]]
+name = 'd{key} at a line end, whichwrap=h,l,<,>'
+keys = '{key}'
+options = { whichwrap = 'h,l,<,>' }
+axes = [[{ key = 'jdh' }, { key = 'jd<Left>' }, { key = '$dl' }, { key = '$d2l' }, { key = '$d<Right>' }]]

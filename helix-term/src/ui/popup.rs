@@ -37,6 +37,7 @@ pub struct Popup<T: Component> {
     scroll_half_pages: usize,
     auto_close: bool,
     ignore_escape_key: bool,
+    ignore_keys: bool,
     id: &'static str,
     has_scrollbar: bool,
 }
@@ -51,6 +52,7 @@ impl<T: Component> Popup<T> {
             scroll_half_pages: 0,
             auto_close: false,
             ignore_escape_key: false,
+            ignore_keys: false,
             id,
             has_scrollbar: true,
         }
@@ -92,6 +94,15 @@ impl<T: Component> Popup<T> {
     /// would be required to exit insert mode.
     pub fn ignore_escape_key(mut self, ignore: bool) -> Self {
         self.ignore_escape_key = ignore;
+        self
+    }
+
+    /// Leaves every key its contents do not take to the outer layer: the
+    /// popup neither scrolls nor closes on a key. For a popup that comes by
+    /// itself in Insert mode, where no key may do anything but what it does
+    /// with no popup.
+    pub fn ignore_keys(mut self, ignore: bool) -> Self {
+        self.ignore_keys = ignore;
         self
     }
 
@@ -273,6 +284,12 @@ impl<T: Component> Component for Popup<T> {
         if key!(Esc) == key && self.ignore_escape_key {
             return EventResult::Ignored(None);
         }
+        if self.ignore_keys {
+            return match self.contents.handle_event(event, cx) {
+                EventResult::Ignored(_) => EventResult::Ignored(None),
+                consumed => consumed,
+            };
+        }
 
         let close_fn: Callback = Box::new(|compositor, _| {
             // remove the layer
@@ -312,6 +329,10 @@ impl<T: Component> Component for Popup<T> {
             }
             ev => ev,
         }
+    }
+
+    fn typeahead_focus(&self, editor: &Editor) -> Option<crate::vim::Focus> {
+        self.contents.typeahead_focus(editor)
     }
 
     fn render(&mut self, viewport: Rect, surface: &mut Surface, cx: &mut Context) {

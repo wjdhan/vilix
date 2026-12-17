@@ -15,12 +15,10 @@ mod statusline;
 mod text;
 mod text_decorations;
 
-use crate::compositor::Compositor;
 use crate::filter_picker_entry;
-use crate::job::{self, Callback};
+use crate::job::Callback;
 pub use completion::Completion;
 pub use editor::EditorView;
-use helix_stdx::rope;
 use helix_view::theme::Style;
 pub use markdown::Markdown;
 pub use menu::Menu;
@@ -31,7 +29,7 @@ pub use select::Select;
 pub use spinner::{ProgressSpinners, Spinner};
 pub use text::Text;
 
-use helix_view::{view::Jump, Editor};
+use helix_view::Editor;
 use tui::text::{Span, Spans};
 
 use std::path::Path;
@@ -49,19 +47,6 @@ impl AsRef<str> for Utf8PathBuf {
     }
 }
 
-pub fn prompt(
-    cx: &mut crate::commands::Context,
-    prompt: std::borrow::Cow<'static, str>,
-    history_register: Option<char>,
-    completion_fn: impl FnMut(&Editor, &str) -> Vec<prompt::Completion> + 'static,
-    callback_fn: impl FnMut(&mut crate::compositor::Context, &str, PromptEvent) + 'static,
-) {
-    let mut prompt = Prompt::new(prompt, history_register, completion_fn, callback_fn);
-    // Calculate the initial completion
-    prompt.recalculate_completion(cx.editor);
-    cx.push_layer(Box::new(prompt));
-}
-
 pub fn prompt_with_input(
     cx: &mut crate::commands::Context,
     prompt: std::borrow::Cow<'static, str>,
@@ -72,133 +57,6 @@ pub fn prompt_with_input(
 ) {
     let prompt = Prompt::new(prompt, history_register, completion_fn, callback_fn)
         .with_line(input, cx.editor);
-    cx.push_layer(Box::new(prompt));
-}
-
-pub fn regex_prompt(
-    cx: &mut crate::commands::Context,
-    prompt: std::borrow::Cow<'static, str>,
-    history_register: Option<char>,
-    completion_fn: impl FnMut(&Editor, &str) -> Vec<prompt::Completion> + 'static,
-    fun: impl Fn(&mut crate::compositor::Context, rope::Regex, PromptEvent) + 'static,
-) {
-    raw_regex_prompt(
-        cx,
-        prompt,
-        history_register,
-        completion_fn,
-        move |cx, regex, _, event| fun(cx, regex, event),
-    );
-}
-pub fn raw_regex_prompt(
-    cx: &mut crate::commands::Context,
-    prompt: std::borrow::Cow<'static, str>,
-    history_register: Option<char>,
-    completion_fn: impl FnMut(&Editor, &str) -> Vec<prompt::Completion> + 'static,
-    fun: impl Fn(&mut crate::compositor::Context, rope::Regex, &str, PromptEvent) + 'static,
-) {
-    let (view, doc) = current!(cx.editor);
-    let doc_id = view.doc;
-    let view_id = view.id;
-    // Stored as a jump so that it is mapped through edits made while the prompt is open, such
-    // as an async format. Creating a jump needs the pending changes committed.
-    doc.append_changes_to_history(view);
-    let saved_selection = Jump::new(doc, doc.selection(view.id).clone());
-    let saved_offset = doc.view_offset(view.id);
-    let config = cx.editor.config();
-
-    let mut prompt = Prompt::new(
-        prompt,
-        history_register,
-        completion_fn,
-        move |cx: &mut crate::compositor::Context, input: &str, event: PromptEvent| {
-            let doc = doc!(cx.editor, &doc_id);
-            let snapshot = saved_selection.selection(doc);
-            let mut offset_snapshot = saved_offset;
-            offset_snapshot.anchor = offset_snapshot.anchor.min(doc.text().len_chars());
-
-            match event {
-                PromptEvent::Abort => {
-                    let doc = doc_mut!(cx.editor, &doc_id);
-                    let view = view_mut!(cx.editor, view_id);
-                    doc.set_selection(view.id, snapshot.clone());
-                    doc.set_view_offset(view.id, offset_snapshot);
-                }
-                PromptEvent::Update | PromptEvent::Validate => {
-                    // skip empty input
-                    if input.is_empty() {
-                        return;
-                    }
-
-                    let case_insensitive = if config.search.smart_case {
-                        !input.chars().any(char::is_uppercase)
-                    } else {
-                        false
-                    };
-
-                    let is_crlf = doc!(cx.editor).line_ending == helix_core::LineEnding::Crlf;
-                    match rope::RegexBuilder::new()
-                        .syntax(
-                            rope::Config::new()
-                                .case_insensitive(case_insensitive)
-                                .multi_line(true)
-                                .crlf(is_crlf),
-                        )
-                        .build(input)
-                    {
-                        Ok(regex) => {
-                            let doc = doc_mut!(cx.editor, &doc_id);
-                            let view = view_mut!(cx.editor, view_id);
-
-                            // revert state to what it was before the last update
-                            doc.set_selection(view.id, snapshot.clone());
-
-                            if event == PromptEvent::Validate {
-                                // Equivalent to push_jump to store selection just before jump
-                                view.push_jump_to(doc, snapshot.clone());
-                            }
-
-                            fun(cx, regex, input, event);
-
-                            let (view, doc) = current!(cx.editor);
-                            view.ensure_cursor_in_view(doc, config.scrolloff);
-                        }
-                        Err(err) => {
-                            let doc = doc_mut!(cx.editor, &doc_id);
-                            let view = view_mut!(cx.editor, view_id);
-                            doc.set_selection(view.id, snapshot.clone());
-                            doc.set_view_offset(view.id, offset_snapshot);
-
-                            if event == PromptEvent::Validate {
-                                let callback = async move {
-                                    let call: job::Callback = Callback::EditorCompositor(Box::new(
-                                        move |_editor: &mut Editor, compositor: &mut Compositor| {
-                                            let contents = Text::new(format!("{}", err));
-                                            let size = compositor.size();
-                                            let popup = Popup::new("invalid-regex", contents)
-                                                .position(Some(helix_core::Position::new(
-                                                    size.height as usize - 2, // 2 = statusline + commandline
-                                                    0,
-                                                )))
-                                                .auto_close(true);
-                                            compositor.replace_or_push("invalid-regex", popup);
-                                        },
-                                    ));
-                                    Ok(call)
-                                };
-
-                                cx.jobs.callback(callback);
-                            }
-                        }
-                    }
-                }
-            }
-        },
-    )
-    .with_language("regex", std::sync::Arc::clone(&cx.editor.syn_loader));
-    // Calculate initial completion
-    prompt.recalculate_completion(cx.editor);
-    // prompt
     cx.push_layer(Box::new(prompt));
 }
 
@@ -254,7 +112,7 @@ pub fn file_picker(editor: &Editor, root: PathBuf) -> FilePicker {
         .max_depth(config.file_picker.max_depth)
         .filter_entry(move |entry| filter_picker_entry(entry, &absolute_root, dedup_symlinks))
         .add_custom_ignore_filename(helix_loader::config_dir().join("ignore"))
-        .add_custom_ignore_filename(".helix/ignore")
+        .add_custom_ignore_filename(".vilix/ignore")
         .types(get_excluded_types())
         .build()
         .filter_map(|entry| {
@@ -388,7 +246,7 @@ fn directory_content(root: &Path, editor: &Editor) -> Result<Vec<(PathBuf, bool)
         .git_exclude(config.file_explorer.git_exclude)
         .max_depth(Some(1))
         .add_custom_ignore_filename(helix_loader::config_dir().join("ignore"))
-        .add_custom_ignore_filename(".helix/ignore")
+        .add_custom_ignore_filename(".vilix/ignore")
         .types(get_excluded_types())
         .build()
         .filter_map(|entry| {
@@ -432,7 +290,7 @@ fn get_child_if_single_dir(path: &Path) -> Option<PathBuf> {
 pub mod completers {
     use super::Utf8PathBuf;
     use crate::ui::prompt::Completion;
-    use helix_core::command_line::{self, Tokenizer};
+    use helix_core::command_line::Tokenizer;
     use helix_core::fuzzy::fuzzy_match;
     use helix_core::syntax::config::LanguageServerFeature;
     use helix_view::document::SCRATCH_BUFFER_NAME;
@@ -786,22 +644,6 @@ pub mod completers {
         for completion in completions.iter_mut() {
             completion.0.start += offset;
         }
-        completions
-    }
-
-    pub fn shell(editor: &Editor, input: &str) -> Vec<Completion> {
-        let (command, args, complete_command) = command_line::split(input);
-
-        if complete_command {
-            return program(editor, command);
-        }
-
-        let mut completions = repeating_filenames(editor, args);
-        for completion in completions.iter_mut() {
-            // + 1 for separator between `command` and `args`
-            completion.0.start += command.len() + 1;
-        }
-
         completions
     }
 }

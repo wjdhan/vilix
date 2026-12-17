@@ -1,0 +1,296 @@
+# `"{register}`: where a yank and a delete store text, and what a put reads.
+
+[defaults]
+buffer = """
+one two three four five
+  indented line here
+(punct) foo.bar baz
+
+short
+last line of the buffer
+"""
+
+# ----- the unnamed register, 0 and the small delete register -----
+[[case]]
+name = 'a yank goes to 0'
+keys = 'yw'
+
+[[case]]
+name = 'a delete in a line goes to the small delete register'
+keys = 'dw'
+
+[[case]]
+name = 'a delete in a line leaves 0 alone'
+keys = 'ywwdw'
+
+[[case]]
+name = 'a yank leaves the small delete register alone'
+keys = 'dwyw'
+
+[[case]]
+name = 'a put reads what was written last'
+keys = 'ywwdwP'
+
+[[case]]
+name = '0 still holds the yank after a delete'
+keys = 'ywwdw"0P'
+
+[[case]]
+name = 'the small delete register by name'
+keys = 'dwyw"-P'
+
+[[case]]
+name = 'the unnamed register by name'
+keys = 'yw""P'
+
+[[case]]
+name = 'a yank into the unnamed register goes to 0'
+keys = '""yw'
+
+[[case]]
+name = 'a delete into the unnamed register goes to 0'
+keys = '""dw'
+
+[[case]]
+name = 'a delete of lines into the unnamed register'
+keys = '""dd'
+
+[[case]]
+name = 'a yank into the small delete register'
+keys = '"-yw'
+
+[[case]]
+name = 'a delete into the small delete register'
+keys = '"-dw'
+
+# ----- the numbered registers -----
+[[case]]
+name = 'a delete of a line goes to 1'
+keys = 'dd'
+
+[[case]]
+name = 'a delete over a line end goes to 1'
+cursor = [1, 19]
+keys = 'd2w'
+
+[[case]]
+name = 'the second delete moves the first to 2'
+keys = 'dddd'
+
+[[case]]
+name = 'ten deletes drop the oldest'
+buffer = "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n"
+keys = 'dddddddddddddddddddd'
+
+[[case]]
+name = 'a small delete does not move the numbered registers'
+keys = 'dddwdd'
+
+[[case]]
+name = 'a yank does not move the numbered registers'
+keys = 'ddyydd'
+
+[[case]]
+name = 'a put from 2'
+keys = 'dddd"2p'
+
+[[case]]
+name = 'a put from 1 with a count'
+keys = 'dd3"1p'
+
+[[case]]
+name = 'a yank into a numbered register'
+keys = '"3yy'
+
+[[case]]
+name = 'a delete into a numbered register moves it up'
+keys = '"5dd'
+
+[[case]]
+name = 'a change of lines goes to 1'
+keys = 'ccX<Esc>'
+
+[[case]]
+name = 'a change in a line goes to the small delete register'
+keys = 'cwX<Esc>'
+
+# ----- the named registers -----
+[[case]]
+name = 'a yank into a named register'
+keys = '"ayw'
+
+[[case]]
+name = 'a yank into a named register leaves 0 alone'
+keys = 'yy"ayw'
+
+[[case]]
+name = 'a delete in a line into a named register'
+keys = '"adw'
+
+[[case]]
+name = 'a delete of lines into a named register also goes to 1'
+keys = '"add'
+
+[[case]]
+name = 'a put from a named register'
+keys = '"ayywdw"ap'
+
+[[case]]
+name = 'the unnamed register shows the named one'
+keys = '"ayywdw"byyP'
+
+[[case]]
+name = 'a count before and after the register'
+keys = '2"a2yw'
+
+[[case]]
+name = 'a register named twice'
+keys = '"a"byw'
+
+[[case]]
+name = 'an uppercase name appends'
+keys = '"ayw"Aye'
+
+[[case]]
+name = 'appending a line to characters'
+keys = '"ayw"Ayy'
+
+[[case]]
+name = 'appending characters to a line'
+keys = '"ayy"Ayw'
+
+[[case]]
+name = 'appending a line to a line'
+keys = '"ayyj"Ayy'
+
+[[case]]
+name = 'appending to an empty register'
+keys = '"Ayw'
+
+[[case]]
+name = 'appending with a delete'
+keys = '"ayww"Adw'
+
+[[case]]
+name = 'appending lines with a delete'
+keys = '"ayyj"Add'
+
+[[case]]
+name = 'appending and putting'
+keys = '"ayww"Ayw"ap'
+
+[[case]]
+name = 'the unnamed register after appending lines with a delete'
+keys = '"ayyj"Add""p'
+
+[[case]]
+name = 'every lowercase letter is a register'
+keys = '"zyw"mye"zP'
+
+[[case]]
+name = 'the dot command uses the register again'
+keys = '"adwj.'
+
+# ----- the black hole register -----
+[[case]]
+name = 'a delete into the black hole'
+keys = '"_dw'
+
+[[case]]
+name = 'a delete of lines into the black hole'
+keys = '"_dd'
+
+[[case]]
+name = 'a yank into the black hole'
+keys = '"_yy'
+
+[[case]]
+name = 'the black hole keeps the other registers'
+keys = 'yw"_ddP'
+
+[[case]]
+name = 'a put from the black hole'
+keys = 'yw"_p'
+
+[[case]]
+name = 'a change into the black hole'
+keys = '"_cwX<Esc>'
+
+# ----- the read-only registers -----
+[[case]]
+name = 'a put of the text inserted last'
+keys = 'ihello <Esc>".p'
+
+[[case]]
+name = 'a put of the text inserted last with a count'
+keys = 'iab<Esc>3".p'
+
+[[case]]
+name = 'a put of the last command line'
+keys = ':set nowrap<CR>":p'
+
+[[case]]
+name = 'the last of two command lines'
+keys = ':set nowrap<CR>:set wrap<CR>":P'
+
+[[case]]
+name = 'a put of the name of a buffer without one'
+keys = '"%p'
+
+[[case]]
+name = 'a put of the last search pattern when there is none'
+keys = '"/p'
+
+[[case]]
+name = 'a yank into the register of inserted text'
+keys = '".yw'
+
+[[case]]
+name = 'a delete into the register of the command line'
+keys = '":dd'
+
+[[case]]
+name = 'a yank into the register of the search pattern'
+keys = '"/yy'
+
+[[case]]
+name = 'a delete into the register of the file name'
+keys = '"%dw'
+
+[[case]]
+name = 'a change into a read-only register only starts Insert mode'
+cursor = [1, 4]
+keys = '".cwX<Esc>'
+
+[[case]]
+name = 'a yank into the register of the alternate file goes to 0'
+keys = '"#yy'
+
+# ----- putting from an empty register -----
+[[case]]
+name = 'a put from the empty unnamed register'
+cursor = [2, 5]
+keys = 'p'
+
+[[case]]
+name = 'a put from an empty named register'
+cursor = [2, 5]
+keys = '"zp'
+
+[[case]]
+name = 'a put from an empty numbered register'
+cursor = [2, 5]
+keys = 'dw"1P'
+
+[[case]]
+name = 'a put from an empty register stops what follows'
+cursor = [2, 5]
+keys = '"zpx'
+
+[[case]]
+name = 'a key that names no register'
+keys = '"<Esc>x'
+
+[[case]]
+name = 'a character that names no register'
+keys = '"!x'

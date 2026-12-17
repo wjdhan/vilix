@@ -1,0 +1,23 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"/one/e<CR>","input":"289e88b8e8e803b2","text":"one two one\nx one two\n  one final\n","cursor":[1,2],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[1,0]}},
+    {"name":"/one/e+1<CR>","input":"bf4e9a4504ad431a","text":"one two one\nx one two\n  one final\n","cursor":[1,3],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[1,0]}},
+    {"name":"/one/s-2<CR>","input":"4e5671b09149309b","text":"one two one\nx one two\n  one final\n","cursor":[1,6],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[1,0]}},
+    {"name":"/one/b+1<CR>","input":"11d62b2e6ef245cb","text":"one two one\nx one two\n  one final\n","cursor":[1,1],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[1,0]}},
+    {"name":"/one/+2<CR>","input":"bc05d39c2264e268","text":"one two one\nx one two\n  one final\n","cursor":[3,0],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[1,0]}},
+    {"name":"/one/;/two/<CR>","input":"4d0923fd0060c6ec","text":"one two one\nx one two\n  one final\n","cursor":[2,6],"registers":{"/":{"text":"two","type":"charwise"}},"marks":{"'":[1,0]}},
+    {"name":"/one/e<CR>n","input":"ed662e33c23e8ed4","text":"one two one\nx one two\n  one final\n","cursor":[1,10],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[1,2]}},
+    {"name":"/one/e<CR>N","input":"ed664e33c23ec534","text":"one two one\nx one two\n  one final\n","cursor":[3,4],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[1,2]}},
+    {"name":"/one/e<CR>/<CR>","input":"49abaec3ac5e9f46","text":"one two one\nx one two\n  one final\n","cursor":[1,10],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[1,2]}},
+    {"name":"/one/e<CR>//s-2<CR>","input":"895acc60234ecd5f","text":"one two one\nx one two\n  one final\n","cursor":[1,6],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[1,2]}},
+    {"name":"2/one/b+1<CR>","input":"34258ed1fa0c599d","text":"one two one\nx one two\n  one final\n","cursor":[1,9],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[1,0]}},
+    {"name":"?one?e-1<CR>","input":"41401dfb64fe4dbc","text":"one two one\nx one two\n  one final\n","cursor":[3,3],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[1,0]}},
+    {"name":"d/one/+1<CR>","input":"7102b100dfe42221","text":"  one final\n","cursor":[1,0],"registers":{"\"":{"text":"one two one\nx one two\n","type":"linewise"},"/":{"text":"one","type":"charwise"},"1":{"text":"one two one\nx one two\n","type":"linewise"}},"marks":{".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"d/one/e<CR>","input":"7845fa870e5fe5de","text":" two one\nx one two\n  one final\n","cursor":[1,0],"registers":{"\"":{"text":"one","type":"charwise"},"-":{"text":"one","type":"charwise"},"/":{"text":"one","type":"charwise"},"1":{"text":"one","type":"charwise"}},"marks":{"'":[1,0],".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"/one/+1<CR>n","input":"6d35fbdf2b55a411","text":"one two one\nx one two\n  one final\n","cursor":[3,0],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[2,0]}},
+    {"name":"/one/;/two/e<CR>n","input":"e049fb1d71c17fb9","text":"one two one\nx one two\n  one final\n","cursor":[1,6],"registers":{"/":{"text":"two","type":"charwise"}},"marks":{"'":[2,8]}},
+    {"name":"Up recalls the search line, including its offset","input":"e9a16fd0ccd346e2","text":"one two one\nx one two\n  one final\n","cursor":[2,0],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[1,4]}},
+    {"name":"the search register holds only the pattern, not its offset","input":"6dbee6228f95a62f","text":"one onetwo one\nx one two\n  one final\n","cursor":[1,6],"registers":{"/":{"text":"one","type":"charwise"}},"marks":{"'":[1,0],".":[1,4],"[":[1,4],"]":[1,6]}}
+  ]
+}

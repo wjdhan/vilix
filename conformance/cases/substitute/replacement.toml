@@ -1,0 +1,102 @@
+# The substitute string (`:help sub-replace-special`).
+
+[defaults]
+buffer = """
+foo bar baz
+  Hello World
+last one
+"""
+cursor = [1, 0]
+
+[[product]]
+name = 'special: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/bar/[&]/<CR>' },
+  { keys = ':s/bar/[\&]/<CR>' },
+  { keys = ':s/bar/[\0]/<CR>' },
+  { keys = ':s/\(foo\) \(bar\)/\2 \1/<CR>' },
+  { keys = ':s/\(f\)\(o\)\(o\) \(b\)\(a\)\(r\) \(b\)\(a\)\(z\)/\9\8\7\6\5\4\3\2\1/<CR>' },
+  { keys = ':s/\(foo\)\|\(bar\)/[\1|\2]/g<CR>' },
+  { keys = ':s/\(a\)\?r/[\1]/g<CR>' },
+  { keys = ':s/\(\(a\)\|b\)\+/[\1\2]/g<CR>' },
+  { keys = ':s/\%(foo\) \(bar\)/\1/<CR>' },
+  { keys = ':s/bar/\3/<CR>' },
+  { keys = ':s/bar/\ubar/<CR>' },
+  { keys = ':s/bar/\u&/<CR>' },
+  { keys = ':s/bar/\U&/<CR>' },
+  { keys = ':s/bar/\U&x\Ey/<CR>' },
+  { keys = ':s/bar/\U&x\ey/<CR>' },
+  { keys = ':2s/Hello/\l&/<CR>' },
+  { keys = ':2s/Hello/\L&/<CR>' },
+  { keys = ':2s/Hello/\L&X\EY/<CR>' },
+  { keys = ':2s/\w\+/\L\u&/g<CR>' },
+  { keys = ':2s/\w\+/\U\l&/g<CR>' },
+  { keys = ':s/\w\+/\u&/g<CR>' },
+  { keys = ':s/bar/\Uabc &\E &/<CR>' },
+  { keys = ':s/bar/a\tb/<CR>' },
+  { keys = ':s/bar/a\bb/<CR>' },
+  { keys = ':s/bar/a\nb/<CR>' },
+  { keys = ':s/bar/a\\b/<CR>' },
+  { keys = ':s/bar/a\/b/<CR>' },
+  { keys = ':s/bar/a\qb/<CR>' },
+  { keys = ':s/bar/a\<C-v><CR>b/<CR>' },
+  { keys = ':s/bar/a\&b\~c/<CR>' },
+  { keys = ':s/bar/~/<CR>' },
+  { keys = ':s/bar/한글 &/<CR>' },
+  { keys = ':%s/\(\w\+\) \(\w\+\)/\2 \1/<CR>' },
+  { keys = ':%s/o/0/g<CR>' },
+]]
+
+[[product]]
+name = 'line break: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/ /\r/<CR>' },
+  { keys = ':s/ /\r/g<CR>' },
+  { keys = ':s/bar/a\rb/<CR>' },
+  { keys = ':s/bar/a<C-v><CR>b/<CR>' },
+  { keys = ':s/bar/\r/<CR>' },
+  { keys = ':s/foo/\r/<CR>' },
+  { keys = ':s/baz/\r/<CR>' },
+  { keys = ':s/$/\r/<CR>' },
+  { keys = ':s/$/\rnew line/<CR>' },
+  { keys = ':s/ /\r  /g<CR>' },
+  { keys = ':%s/ /\r/<CR>' },
+  { keys = ':%s/ /\r/g<CR>' },
+  { keys = ':2,3s/ /\r/g<CR>' },
+  { keys = ':3s/ /\r/<CR>' },
+  { keys = ':3s/$/\r/<CR>' },
+  { keys = ':3s/$/\r\r/<CR>' },
+  { keys = ':2s/o/\r/g<CR>' },
+  { keys = ':s/ /\r/g 2<CR>' },
+  { keys = ':s/a/\r\r/g<CR>' },
+  { keys = ':s/bar/\U&\r&/<CR>' },
+  { keys = ':s/ /\r/<CR>j' },
+  { keys = ''':s/ /\r/g<CR>'[''' },
+  { keys = ''':s/ /\r/g<CR>']''' },
+  { keys = ':%s/ /\r/<CR>`.' },
+  { keys = ":%s/ /\\r/<CR>''" },
+  { keys = '3Gmx:1s/ /\r/g<CR>`x' },
+  { keys = '$mx:s/ /\r/<CR>`x' },
+  { keys = 'G:1s/ /\r/<CR>u' },
+  { keys = 'G:1s/ /\r/g<CR>u' },
+  { keys = 'G:1s/$/\r/<CR>u' },
+  { keys = 'G:s/$/\rx/<CR>u' },
+  { keys = '2G:3s/ /\r/<CR>u' },
+]]
+
+[[product]]
+name = 'tilde: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':s/foo/X/<CR>:s/bar/~/<CR>' },
+  { keys = ':s/foo/X/<CR>:s/bar/~~/<CR>' },
+  { keys = ':s/foo/X/<CR>:s/bar/a~b/<CR>:s/baz/~/<CR>' },
+  { keys = ':s/foo/X/<CR>:s/bar/\~/<CR>' },
+  { keys = ':s/foo/[&]/<CR>:s/bar/~/<CR>' },
+  { keys = ':s/foo/X/<CR>:s/bar/\U~y/<CR>' },
+  { keys = ':s/foo/bar/<CR>:s/~/Y/g<CR>' },
+  { keys = ':s/foo/a.z/<CR>:s/b~/Y/g<CR>' },
+  { keys = ':set nomagic<CR>:s/foo/X/<CR>:s/bar/~\~/<CR>' },
+]]

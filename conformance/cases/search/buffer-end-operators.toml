@@ -1,0 +1,38 @@
+# Operators and the match objects with matches at the ends of lines and at
+# the end of the buffer: a match at the end of a line is one on its last
+# character, and the last line break of the buffer is in no region.
+
+[[product]]
+name = '{search} then {at}{op}{n}{key}'
+keys = '{search}<CR>{at}{op}{n}{key}'
+buffer = "foo\nbar\n"
+axes = [
+  [{ search = '/^$' }, { search = '/r\n' }, { search = '/x*' }],
+  [{ at = 'gg0' }, { at = 'G$' }],
+  [{ op = '' }, { op = 'd' }],
+  [{ n = '' }, { n = '2' }],
+  [{ key = 'gn' }, { key = 'gN' }, { key = 'n' }, { key = 'N' }],
+]
+
+[[product]]
+name = '{search} then {at}{op}{n}{key}'
+keys = '{search}<CR>{at}{op}{n}{key}'
+buffer = "foo\nbar\n"
+axes = [
+  [{ search = '/$' }, { search = '/\n' }],
+  [{ at = 'gg0' }, { at = 'G$' }],
+  [{ op = '' }, { op = 'd' }],
+  [{ n = '' }, { n = '2' }],
+  [{ key = 'n' }, { key = 'N' }],
+]
+
+[[product]]
+name = '{op}{key}{pat} from {at}'
+keys = '{at}{op}{key}{pat}<CR>'
+buffer = "foo\nbar\n"
+axes = [
+  [{ at = 'gg0' }, { at = 'G0' }, { at = 'G$' }],
+  [{ op = 'd' }, { op = 'y' }],
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '$' }, { pat = '\n' }, { pat = '^$' }, { pat = 'x*' }],
+]

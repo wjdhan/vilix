@@ -1,0 +1,24 @@
+# The Hand-written tests of the options of the `:set` list (gate 4 of the
+# matrix check, see README.md). An option needs a line here only when no
+# Conformance case runs under a non-default value of it: its name, and the
+# test that pins what a non-default value does, as `<test file>::<test name>`.
+
+[hand_written]
+filetype = 'helix-term/tests/test/vim/options.rs::set_filetype_switches_the_language_of_the_buffer'
+list = 'helix-term/tests/test/vim/options.rs::list_switches_the_drawing_of_whitespace'
+number = 'helix-term/tests/test/vim/options.rs::number_and_relativenumber_draw_the_line_number_column'
+relativenumber = 'helix-term/tests/test/vim/options.rs::number_and_relativenumber_draw_the_line_number_column'
+hlsearch = 'helix-term/tests/test/vim/search.rs::hlsearch_paints_other_matches_and_clears_until_the_next_search'
+incsearch = 'helix-term/tests/test/vim/search.rs::incsearch_steps_in_both_directions_and_escape_restores_view'
+fileformat = 'helix-term/tests/test/vim/files.rs::fileformat_and_fixendofline_say_how_lines_end_in_the_file'
+fixendofline = 'helix-term/tests/test/vim/files.rs::fileformat_and_fixendofline_say_how_lines_end_in_the_file'
+autowrite = 'helix-term/tests/test/vim/buffers.rs::autowrite_writes_a_changed_buffer_that_is_left'
+autoread = 'helix-term/tests/test/vim/buffers.rs::autoread_reads_a_file_again_that_was_changed_outside'
+confirm = 'helix-term/tests/test/vim/buffers.rs::confirm_asks_what_to_do_with_changes_that_are_in_the_way'
+clipboard = 'helix-term/tests/test/vim/registers.rs::clipboard_links_yanks_deletes_and_puts_to_the_clipboard_registers'
+timeout = 'helix-term/tests/test/vim/mapping.rs::timeout_and_timeoutlen_say_how_long_the_keys_of_a_mapping_wait'
+timeoutlen = 'helix-term/tests/test/vim/mapping.rs::timeout_and_timeoutlen_say_how_long_the_keys_of_a_mapping_wait'
+cursorline = 'helix-term/tests/test/vim/options.rs::cursorline_paints_the_line_of_the_cursor_in_every_window_that_has_it'
+colorcolumn = 'helix-term/tests/test/vim/options.rs::colorcolumn_paints_its_columns_on_the_lines_of_the_text'
+showtabline = 'helix-term/tests/test/vim/options.rs::showtabline_takes_the_first_line_of_the_screen_from_the_windows'
+laststatus = 'helix-term/tests/test/vim/options.rs::laststatus_says_which_windows_have_a_status_line'

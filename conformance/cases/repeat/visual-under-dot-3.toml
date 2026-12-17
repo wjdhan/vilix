@@ -1,0 +1,117 @@
+# What the dot cases of Visual mode rest on, without `.`: the Visual-mode
+# commands themselves, and where the cursor is after a Motion that follows.
+# At the end, more of the region `.` makes than the dot case files hold.
+# (File 3 of 3.)
+
+[defaults]
+buffer = """
+one two three four five six seven eight nine ten
+  second line with some words in it
+third line
+
+fifth line is the longest line of all in here
+sixth
+seventh line here
+last line
+"""
+
+[[product]]
+name = 'put: {yank}{select}{put}{then}'
+keys = '{yank}{select}{put}{then}'
+cursor = [1, 4]
+axes = [
+  [{ yank = 'yiw' }, { yank = 'yy' }],
+  [{ select = 'wve' }, { select = 'jVj' }, { select = 'wvj' }],
+  [{ put = 'p' }, { put = 'P' }, { put = '2p' }],
+  [{ then = '' }, { then = 'j0' }],
+]
+
+[[product]]
+name = 'count: {keys}{then}'
+keys = '{keys}{then}'
+cursor = [1, 4]
+axes = [
+  [{ keys = 'Vj3>' }, { keys = 'vj2<lt>' }, { keys = 'V2J' }, { keys = 'v3J' }, { keys = 'vl3rx' }, { keys = '2vd' }],
+  [{ then = '' }, { then = 'j' }],
+]
+
+# Lines selected upwards begin where the cursor is, in one line in column 0
+
+[[product]]
+name = 'lines upwards or in one line: {select}{op}'
+keys = '{select}{op}'
+cursor = [2, 6]
+axes = [
+  [{ select = 'Vk' }, { select = 'Vhhh' }, { select = 'Vlll' }, { select = 'jVkk' }, { select = 'kVj' }],
+  [{ op = 'd' }, { op = 'y' }, { op = 'U' }, { op = '>' }, { op = '=' }, { op = 'gq' }, { op = 'rZ' }, { op = 'J' }],
+]
+
+# After lines are deleted, the column the cursor is in is the one vertical
+
+# Motions aim for
+
+[[product]]
+name = 'lines deleted, then down: {keys}'
+keys = '{keys}'
+buffer = "abcdefghijkl\nabc\nabcdefghijkl\nabcdefghijklmnop\nabcdefghijkl\n"
+cursor = [1, 10]
+axes = [
+  [
+    { keys = 'ddj' }, { keys = 'ddjj' }, { keys = '$ddjj' }, { keys = 'Vdj' }, { keys = '$Vdjj' }, { keys = '$Vjdj' },
+    { keys = 'dd.' }, { keys = 'Vd.' }, { keys = 'vXjj' }, { keys = 'djjj' },
+  ],
+]
+
+# I and A on characters and on lines
+
+[[product]]
+name = 'insert at an end: {keys}'
+keys = '{keys}'
+cursor = [2, 4]
+axes = [
+  [
+    { keys = 'veAX<Esc>' }, { keys = 'veIX<Esc>' }, { keys = 'VjIX<Esc>' }, { keys = 'VjAX<Esc>' },
+    { keys = 'v$AX<Esc>' }, { keys = 'vjAX<Esc>' }, { keys = 'vjIX<Esc>' }, { keys = 'vbAX<Esc>' },
+    { keys = 'vbIX<Esc>' }, { keys = 'VkIX<Esc>' }, { keys = 'VkAX<Esc>' }, { keys = 'vkIX<Esc>' },
+    { keys = 'vkAX<Esc>' }, { keys = 'wvkIX<Esc>' },
+  ],
+]
+
+# ... and the dot command after them: an insert or an append at the cursor
+
+[[product]]
+name = 'insert at an end: {keys}{then}'
+keys = '{keys}{then}'
+cursor = [2, 4]
+axes = [
+  [
+    { keys = 'veAX<Esc>' }, { keys = 'veIX<Esc>' }, { keys = 'VjIX<Esc>' }, { keys = 'vjIX<Esc>' },
+    { keys = 'vbAX<Esc>' }, { keys = 'vbIX<Esc>' }, { keys = 'VkIX<Esc>' },
+  ],
+  [{ then = 'j0.' }, { then = 'jjw.' }],
+]
+
+# The region `.` makes: of one line made with `$` it ends before the line
+
+# from the third column on; the count of `.` is not used; lines and columns
+
+# are cut where the buffer or the line ends
+
+[[product]]
+name = 'the region of the dot command: {keys}'
+keys = '{keys}'
+cursor = [1, 4]
+axes = [
+  [
+    { keys = 'v$dj0.' }, { keys = 'v$dj0l.' }, { keys = 'v$dj0ll.' }, { keys = 'v$dj$.' },
+    { keys = 'vd3.' }, { keys = 'vld2.' }, { keys = 'Vd2.' }, { keys = 'vcX<Esc>3.' }, { keys = 'vlrZ3.' },
+    { keys = 'V2J3.' }, { keys = 'vl3rxw2.' }, { keys = 'Vj>j5.' },
+    { keys = 'Vj2>jw.' }, { keys = 'Vj2>jwl.' }, { keys = 'Vj2>jw4l.' }, { keys = 'Vj2>jwh.' },
+    { keys = 've>.' }, { keys = 've>l.' }, { keys = 've>ll.' },
+    { keys = 'vjXjw.j' }, { keys = 'veXjw.k' }, { keys = 'vjgwjw.' }, { keys = 'vjgwG$.' },
+    { keys = 'v3eD.' }, { keys = 'v$D.' }, { keys = 'vDj.' }, { keys = 'vDw.' }, { keys = 'vj$Dw.' },
+    { keys = 've=G$.' }, { keys = 'v=G$.' }, { keys = 'vl=G$.' }, { keys = 've=G$h.' },
+    { keys = 'v3ed4j.' }, { keys = 'v3edG$.' }, { keys = 'vjd4j$.' }, { keys = 'vjjdGk$.' },
+    { keys = 'v3ed..' }, { keys = 'Vjd..' }, { keys = 'vjd.u.' }, { keys = 'v3ed.uu<C-r>.' },
+  ],
+]

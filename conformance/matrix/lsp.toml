@@ -1,0 +1,254 @@
+# Conformance matrix, family `lsp`: the entries owned by ticket 29.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-T'
+tag = 'CTRL-T'
+description = 'jump to N older Tag in tag list'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::tag_stack_and_matches'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-]'
+tag = 'CTRL-]'
+description = ':ta to ident under cursor'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::tag_stack_and_matches'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-D'
+tag = 'CTRL-W_CTRL-D'
+description = 'same as "CTRL-W d"'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::published_diagnostics_and_float'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-]'
+tag = 'CTRL-W_CTRL-]'
+description = 'same as "CTRL-W ]"'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::tag_windows_and_selection'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W ]'
+tag = 'CTRL-W_]'
+description = 'split window and jump to tag under cursor'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::tag_windows_and_selection'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W g CTRL-]'
+tag = 'CTRL-W_g_CTRL-]'
+description = 'split window and do |:tjump| to tag under cursor'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::tag_windows_and_selection'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W g ]'
+tag = 'CTRL-W_g]'
+description = 'split window and do |:tselect| for tag under cursor'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::tag_windows_and_selection'
+
+[[entry]]
+mode = 'normal'
+keys = 'g CTRL-]'
+tag = 'g_CTRL-]'
+description = '|:tjump| to the tag under the cursor'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::tag_windows_and_selection'
+
+[[entry]]
+mode = 'normal'
+keys = 'g]'
+tag = 'g]'
+description = ':tselect on the tag under the cursor'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::tag_windows_and_selection'
+
+[[entry]]
+mode = 'visual'
+keys = 'CTRL-]'
+tag = 'v_CTRL-]'
+description = 'jump to highlighted tag'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::selected_symbol_and_action_range'
+
+[[entry]]
+mode = 'visual'
+keys = 'K'
+tag = 'v_K'
+description = "run 'keywordprg' on the highlighted area"
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::selected_symbol_and_action_range'
+
+[[entry]]
+mode = 'normal'
+keys = 'grn'
+tag = 'grn'
+description = 'rename all references to the symbol under the cursor (vim.lsp.buf.rename())'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::rename_action_signature_help'
+
+[[entry]]
+mode = 'normal'
+keys = 'gra'
+tag = 'gra'
+description = 'select a code action available at the cursor (vim.lsp.buf.code_action())'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::rename_action_signature_help'
+
+[[entry]]
+mode = 'visual'
+keys = 'gra'
+tag = 'gra'
+description = 'select a code action available for the highlighted area (vim.lsp.buf.code_action())'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::selected_symbol_and_action_range'
+
+[[entry]]
+mode = 'normal'
+keys = 'grt'
+tag = 'grt'
+description = 'jump to the definition of the type of the symbol under the cursor (vim.lsp.buf.type_definition())'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::hover_and_type_definition'
+
+[[entry]]
+mode = 'insert'
+keys = 'CTRL-S'
+tag = 'i_CTRL-S'
+description = 'display signature information about the symbol under the cursor (vim.lsp.buf.signature_help())'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::rename_action_signature_help'
+
+[[entry]]
+mode = 'normal'
+keys = ']d'
+tag = ']d-default'
+description = 'jump to the next diagnostic in the current buffer'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::published_diagnostics_and_float'
+
+[[entry]]
+mode = 'normal'
+keys = '[d'
+tag = '[d-default'
+description = 'jump to the previous diagnostic in the current buffer'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::published_diagnostics_and_float'
+
+[[entry]]
+mode = 'normal'
+keys = '[D'
+tag = '[D-default'
+description = 'jump to the first diagnostic in the current buffer'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::published_diagnostics_and_float'
+
+[[entry]]
+mode = 'normal'
+keys = ']D'
+tag = ']D-default'
+description = 'jump to the last diagnostic in the current buffer'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::published_diagnostics_and_float'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W d'
+tag = 'CTRL-W_d-default'
+description = 'show diagnostics under the cursor in a floating window (vim.diagnostic.open_float())'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::published_diagnostics_and_float'
+
+[[entry]]
+mode = 'normal'
+keys = '[t'
+tag = '[t'
+description = 'mapped to :tprevious'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::tag_stack_and_matches'
+
+[[entry]]
+mode = 'normal'
+keys = ']t'
+tag = ']t'
+description = 'mapped to :tnext'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::tag_stack_and_matches'
+
+[[entry]]
+mode = 'normal'
+keys = '[T'
+tag = '[T'
+description = 'mapped to :trewind'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::tag_stack_and_matches'
+
+[[entry]]
+mode = 'normal'
+keys = ']T'
+tag = ']T'
+description = 'mapped to :tlast'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::tag_stack_and_matches'
+
+[[entry]]
+mode = 'normal'
+keys = '[ CTRL-T'
+tag = '[CTRL-T'
+description = 'mapped to :ptprevious'
+ticket = 29
+status = "excluded"
+reason = 'A preview-window tag key. Spec, New subsystems, Window sizes: "The preview window (`CTRL-W z`, `P`, `}`, `g }`, `:pclose`, `:ptag`) is Excluded." Out of Scope: "ctags files and the `tags` option; the preview window." (design-04/A3, design-04/A5)'
+
+[[entry]]
+mode = 'normal'
+keys = '] CTRL-T'
+tag = ']CTRL-T'
+description = 'mapped to :ptnext'
+ticket = 29
+status = "excluded"
+reason = 'A preview-window tag key. Spec, New subsystems, Window sizes: "The preview window (`CTRL-W z`, `P`, `}`, `g }`, `:pclose`, `:ptag`) is Excluded." Out of Scope: "ctags files and the `tags` option; the preview window." (design-04/A3, design-04/A5)'
+
+[[entry]]
+mode = 'normal'
+keys = 'K'
+tag = 'K-lsp-default'
+description = 'show LSP "hover" information about the symbol under the cursor'
+ticket = 29
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/lsp.rs::hover_and_type_definition'

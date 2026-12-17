@@ -1,0 +1,159 @@
+# `D`, `X` and `<Del>`, and `d` where it stores what it deletes. `d{motion}`,
+# `dd` and `x` are in `cases/engine/delete.toml`.
+
+[defaults]
+buffer = """
+one two three four five
+  indented line here
+(punct) foo.bar baz
+
+short
+last line of the buffer
+"""
+
+# ----- D -----
+[[case]]
+name = 'D'
+cursor = [1, 8]
+keys = 'D'
+
+[[case]]
+name = '2D'
+cursor = [1, 8]
+keys = '2D'
+
+[[case]]
+name = 'D in the first column'
+keys = 'D'
+
+[[case]]
+name = 'D on the last character'
+cursor = [1, 22]
+keys = 'D'
+
+[[case]]
+name = 'D on an empty line'
+cursor = [4, 0]
+keys = 'D'
+
+[[case]]
+name = 'D with a count on the last line'
+cursor = [6, 3]
+keys = '2D'
+
+[[case]]
+name = 'D with a count past the last line'
+cursor = [5, 2]
+keys = '9D'
+
+[[case]]
+name = 'D into a named register'
+cursor = [1, 8]
+keys = '"qD'
+
+[[case]]
+name = 'D then the dot command'
+cursor = [1, 8]
+keys = 'Dj.'
+
+[[case]]
+name = 'u after D'
+cursor = [1, 8]
+keys = 'Du'
+
+[[case]]
+name = '3D takes whole lines after the first'
+cursor = [2, 2]
+keys = '3D'
+
+# ----- X -----
+[[case]]
+name = 'X'
+cursor = [1, 5]
+keys = 'X'
+
+[[case]]
+name = '3X'
+cursor = [1, 5]
+keys = '3X'
+
+[[case]]
+name = 'X in the first column'
+keys = 'X'
+
+[[case]]
+name = 'X with a count past the start of the line'
+cursor = [1, 3]
+keys = '9X'
+
+[[case]]
+name = 'X on an empty line'
+cursor = [4, 0]
+keys = 'X'
+
+[[case]]
+name = 'X after a wide character'
+buffer = "가나다\n"
+cursor = [1, 3]
+keys = 'X'
+
+[[case]]
+name = 'X into a named register'
+cursor = [1, 5]
+keys = '"qX'
+
+[[case]]
+name = 'X then the dot command'
+cursor = [1, 5]
+keys = 'X.'
+
+[[case]]
+name = 'u after X'
+cursor = [1, 5]
+keys = 'Xu'
+
+[[case]]
+name = 'X on the last character'
+cursor = [1, 22]
+keys = 'X'
+
+# ----- <Del> -----
+[[case]]
+name = '<Del>'
+keys = '<Del>'
+
+[[case]]
+name = '<Del> in a count of one digit removes the count'
+cursor = [1, 4]
+keys = '3<Del>x'
+
+[[case]]
+name = '<Del> on the last character'
+cursor = [1, 22]
+keys = '<Del>'
+
+[[case]]
+name = '<Del> on an empty line'
+cursor = [4, 0]
+keys = '<Del>'
+
+[[case]]
+name = '<Del> in the count after an Operator'
+cursor = [1, 4]
+keys = 'd23<Del>w'
+
+[[case]]
+name = '<Del> in a count removes its last digit'
+keys = '12<Del>x'
+
+[[case]]
+name = '<Del> in a count of two digits'
+keys = '23<Del>x'
+
+[[case]]
+name = '<Del> into a named register'
+keys = '"q<Del>'
+
+[[case]]
+name = '<Del> then the dot command'
+keys = '<Del>.'

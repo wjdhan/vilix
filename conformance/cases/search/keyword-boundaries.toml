@@ -1,0 +1,90 @@
+# `\<lt>` and `\>` are where a keyword character of `iskeyword` meets one that
+# is none: the word searches `*` and `#` put them round the word under the
+# cursor, and a typed pattern may hold them.
+
+[[product]]
+name = '{n}{key} from {at} with a dash in iskeyword'
+keys = '{at}{n}{key}'
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b\n"
+options = { iskeyword = '@,-' }
+axes = [
+  [{ at = '0w' }, { at = '0wl' }, { at = '0$' }, { at = 'j0' }, { at = 'j0fb' }, { at = 'j0w' }, { at = 'G0' }, { at = 'G$' }],
+  [{ key = '*' }, { key = '#' }, { key = 'g*' }, { key = 'g#' }],
+  [{ n = '' }, { n = '2' }, { n = '9' }],
+]
+
+[[product]]
+name = '{n}{key}{pat} then {then} with a dash in iskeyword'
+keys = '{n}{key}{pat}<CR>{then}'
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b\n"
+options = { iskeyword = '@,-' }
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '\<lt>a-b\>' }, { pat = '\<lt>foo\>' }, { pat = '\<lt>b' }, { pat = 'b\>' }, { pat = '\<lt>a' }, { pat = '\<lt>-' }, { pat = '-\>' }, { pat = '\<lt>' }, { pat = '\>' }, { pat = '\v<lt>a-b>' }, { pat = '\<lt>\k\+\>' }],
+  [{ n = '' }, { n = '2' }],
+  [{ then = '' }, { then = 'n' }, { then = 'N' }],
+]
+
+[[product]]
+name = '{n}{key} from {at} with only digits in iskeyword'
+keys = '{at}{n}{key}'
+buffer = "ab1 c2d 12 1\ncab 12 abc 123 a12\n"
+options = { iskeyword = '48-57' }
+axes = [
+  [{ at = '0' }, { at = '0fc' }, { at = '02w' }, { at = '0$' }, { at = 'j0' }, { at = 'j0w' }, { at = 'j$' }],
+  [{ key = '*' }, { key = '#' }, { key = 'g*' }, { key = 'g#' }],
+  [{ n = '' }, { n = '2' }],
+]
+
+[[product]]
+name = '{key}{pat} then {then} with only digits in iskeyword'
+keys = '{key}{pat}<CR>{then}'
+buffer = "ab1 c2d 12 1\ncab 12 abc 123 a12\n"
+options = { iskeyword = '48-57' }
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '\<lt>12\>' }, { pat = '\<lt>1' }, { pat = '2\>' }, { pat = '\<lt>' }, { pat = '\>' }, { pat = '\<lt>a' }, { pat = 'b\>' }],
+  [{ then = '' }, { then = 'n' }, { then = '2n' }, { then = 'N' }],
+]
+
+[[product]]
+name = '{n}{key} from {at} with letters taken out of iskeyword'
+keys = '{at}{n}{key}'
+buffer = "abcd@e f de d@e\nd@e abc xyz de\n"
+options = { iskeyword = '@,^a-c,@-@' }
+axes = [
+  [{ at = '0' }, { at = '03l' }, { at = '0fd;' }, { at = 'j0' }, { at = 'j$' }, { at = 'j0fx' }],
+  [{ key = '*' }, { key = '#' }, { key = 'g*' }, { key = 'g#' }],
+  [{ n = '' }, { n = '2' }],
+]
+
+[[product]]
+name = '{key}{pat} then {then} with letters taken out of iskeyword'
+keys = '{key}{pat}<CR>{then}'
+buffer = "abcd@e f de d@e\nd@e abc xyz de\n"
+options = { iskeyword = '@,^a-c,@-@' }
+axes = [
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '\<lt>d' }, { pat = 'e\>' }, { pat = '\<lt>de\>' }, { pat = '\<lt>' }, { pat = '\>' }, { pat = 'c\>' }, { pat = '\<lt>a' }],
+  [{ then = '' }, { then = 'n' }, { then = 'N' }],
+]
+
+[[product]]
+name = '{op}{key}{pat} with a dash in iskeyword'
+keys = 'w{op}{key}{pat}<CR>'
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b\n"
+options = { iskeyword = '@,-' }
+axes = [
+  [{ op = 'd' }, { op = 'y' }],
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '\<lt>a-b\>' }, { pat = 'b\>' }, { pat = '\<lt>foo\>' }],
+]
+
+[[product]]
+name = '{cmd} with a dash in iskeyword'
+keys = ':{cmd}<CR>'
+buffer = "x a-b a-b-c a-b\nfoo-bar foo bar-foo a-b\n-a b- a-b\n"
+options = { iskeyword = '@,-' }
+axes = [
+  [{ cmd = '%s/\<lt>a-b\>/X/g' }, { cmd = '%s/b\>/X/g' }, { cmd = '%s/\<lt>foo\>/X/g' }, { cmd = '%s/\<lt>./X/g' }, { cmd = 'g/\<lt>foo\>/d' }, { cmd = 'v/\<lt>a-b\>/d' }],
+]

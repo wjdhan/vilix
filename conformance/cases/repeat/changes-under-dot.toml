@@ -1,0 +1,419 @@
+# What the dot cases of this family rest on, pinned without `.`: the window
+# while typed text is repeated for a count, the mark `.` of changes that
+# take no character away, and a put over a Visual region as `.` repeats it.
+
+[defaults]
+buffer = """
+one two three four five
+  indented line here
+third line
+
+fifth line is the longest line of all here
+last
+"""
+cursor = [1, 4]
+
+# The window follows the cursor once before the last repeat and once after
+# it: at the bottom, or with the cursor in the middle when it went far.
+
+[[case]]
+name = '20ox<Esc> in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = '20ox<Esc>'
+
+[[case]]
+name = '33ox<Esc> in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = '33ox<Esc>'
+
+[[case]]
+name = '34ox<Esc> in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = '34ox<Esc>'
+
+[[case]]
+name = '60ox<Esc> in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = '60ox<Esc>'
+
+[[case]]
+name = 'ox<Esc>33. in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = 'ox<Esc>33.'
+
+[[case]]
+name = 'ox<Esc>34. in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = 'ox<Esc>34.'
+
+[[case]]
+name = '2ox<Esc>33. in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = '2ox<Esc>33.'
+
+[[case]]
+name = '2ox<Esc>34. in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = '2ox<Esc>34.'
+
+[[case]]
+name = '4j29ox<Esc> in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = '4j29ox<Esc>'
+
+[[case]]
+name = '4j30ox<Esc> in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = '4j30ox<Esc>'
+
+[[case]]
+name = '34Ox<Esc> in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = '34Ox<Esc>'
+
+[[case]]
+name = '35Ox<Esc> in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = '35Ox<Esc>'
+
+[[case]]
+name = '3ia<CR><Esc> in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = '3ia<CR><Esc>'
+
+[[case]]
+name = '40ia<CR><Esc> in 10 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\n"
+cursor = [1, 0]
+keys = '40ia<CR><Esc>'
+
+[[case]]
+name = '33ox<Esc> in 20 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\n"
+cursor = [1, 0]
+keys = '33ox<Esc>'
+
+[[case]]
+name = '34ox<Esc> in 20 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\n"
+cursor = [1, 0]
+keys = '34ox<Esc>'
+
+[[case]]
+name = '4j39ox<Esc> in 20 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\n"
+cursor = [1, 0]
+keys = '4j39ox<Esc>'
+
+[[case]]
+name = '4j40ox<Esc> in 20 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\n"
+cursor = [1, 0]
+keys = '4j40ox<Esc>'
+
+[[case]]
+name = '4jox<Esc>39. in 20 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\n"
+cursor = [1, 0]
+keys = '4jox<Esc>39.'
+
+[[case]]
+name = '33ox<Esc> in 60 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49\nline 50\nline 51\nline 52\nline 53\nline 54\nline 55\nline 56\nline 57\nline 58\nline 59\nline 60\n"
+cursor = [1, 0]
+keys = '33ox<Esc>'
+
+[[case]]
+name = '34ox<Esc> in 60 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49\nline 50\nline 51\nline 52\nline 53\nline 54\nline 55\nline 56\nline 57\nline 58\nline 59\nline 60\n"
+cursor = [1, 0]
+keys = '34ox<Esc>'
+
+[[case]]
+name = '60ox<Esc> in 60 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49\nline 50\nline 51\nline 52\nline 53\nline 54\nline 55\nline 56\nline 57\nline 58\nline 59\nline 60\n"
+cursor = [1, 0]
+keys = '60ox<Esc>'
+
+[[case]]
+name = 'ox<Esc>60. in 60 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49\nline 50\nline 51\nline 52\nline 53\nline 54\nline 55\nline 56\nline 57\nline 58\nline 59\nline 60\n"
+cursor = [1, 0]
+keys = 'ox<Esc>60.'
+
+[[case]]
+name = 'Gox<Esc>40. in 60 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49\nline 50\nline 51\nline 52\nline 53\nline 54\nline 55\nline 56\nline 57\nline 58\nline 59\nline 60\n"
+cursor = [1, 0]
+keys = 'Gox<Esc>40.'
+
+[[case]]
+name = 'G40ox<Esc> in 60 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49\nline 50\nline 51\nline 52\nline 53\nline 54\nline 55\nline 56\nline 57\nline 58\nline 59\nline 60\n"
+cursor = [1, 0]
+keys = 'G40ox<Esc>'
+
+[[case]]
+name = '21j5ox<Esc> in 60 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49\nline 50\nline 51\nline 52\nline 53\nline 54\nline 55\nline 56\nline 57\nline 58\nline 59\nline 60\n"
+cursor = [1, 0]
+keys = '21j5ox<Esc>'
+
+# A jump towards the end of the buffer: the window keeps the cursor at the
+# bottom while fewer lines are below it than it went down.
+
+[[case]]
+name = '33G in 40 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\n"
+cursor = [1, 0]
+keys = '33G'
+
+[[case]]
+name = '34G in 40 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\n"
+cursor = [1, 0]
+keys = '34G'
+
+[[case]]
+name = '36G in 40 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\n"
+cursor = [1, 0]
+keys = '36G'
+
+[[case]]
+name = '38G in 40 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\n"
+cursor = [1, 0]
+keys = '38G'
+
+[[case]]
+name = '40G in 40 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\n"
+cursor = [1, 0]
+keys = '40G'
+
+[[case]]
+name = '35j in 40 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\n"
+cursor = [1, 0]
+keys = '35j'
+
+[[case]]
+name = '36G in 45 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\n"
+cursor = [1, 0]
+keys = '36G'
+
+[[case]]
+name = '42G in 45 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\n"
+cursor = [1, 0]
+keys = '42G'
+
+[[case]]
+name = '45G in 45 lines'
+buffer = "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\n"
+cursor = [1, 0]
+keys = '45G'
+
+# The mark `.` and the marks of a line
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [
+  [
+    { keys = '3jo<Esc>' }, { keys = '3jo<Esc>u' }, { keys = 'x3jo<Esc>u' }, { keys = '3jmao<Esc>`a' },
+    { keys = 'o<Esc>o<Esc>' }, { keys = 'o<Esc>o<Esc>u' }, { keys = '3joabc<Esc>' }, { keys = '3jOabc<Esc>' },
+    { keys = 'x3jcw<Esc>' }, { keys = 'x3jcc<Esc>' }, { keys = 'x3jS<Esc>' }, { keys = 'x3js<Esc>' },
+    { keys = 'x3jC<Esc>' }, { keys = 'x3jccabc<Esc>' },
+    { keys = '3l~' }, { keys = '3l3~' }, { keys = '~2l~' }, { keys = 'x3l~u' }, { keys = 'x3l~.' }, { keys = 'x3j~' },
+    { keys = '4li<C-w><Esc>' }, { keys = '4li<C-w>' }, { keys = '4lix<C-w><Esc>' }, { keys = '4li<C-w>x<Esc>' },
+    { keys = '4li<C-w><C-w><Esc>' }, { keys = '4li<C-u><Esc>' }, { keys = '4la<C-w><Esc>' },
+  ],
+]
+
+# A put over a Visual region: `.` deletes as much text, and puts nothing
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+buffer = """
+one two three four five six seven eight nine ten
+second line with some words in it
+third line
+fourth line
+fifth line
+sixth line
+"""
+cursor = [1, 0]
+axes = [
+  [
+    { keys = 'ddddddviw"1pw.' }, { keys = 'ddddddviw"2pw.' }, { keys = 'ddddddviw"1Pw.' },
+    { keys = 'ddddddV"1pj.' }, { keys = 'yiwwviwpw.' }, { keys = 'yiwwviwPw.' }, { keys = 'yyjVpj.' },
+  ],
+]
+
+# What the cases of `dot-changes-1.toml` and `dot-changes-2.toml` rest on,
+# typed a second time instead of repeated with `.`.
+
+# A buffer whose last line was deleted has no line: there is none to delete
+[[product]]
+name = 'no line is left: {keys}'
+keys = '{keys}'
+axes = [
+  [
+    { keys = 'dGdG' }, { keys = 'dGdd' }, { keys = 'dGdj' }, { keys = 'dGyy' }, { keys = 'dGgUU' },
+    { keys = 'dG>>' }, { keys = 'dGdw' }, { keys = 'dGD' }, { keys = 'dGx' }, { keys = 'dGJ' },
+    { keys = 'wmajmbjmcggdG' }, { keys = "wm'jwm'ggdG" }, { keys = 'wmajmbjmcggdGu' },
+    { keys = 'Gmaggxjdkjdd' }, { keys = 'dGix<Esc>dd' }, { keys = 'dGudG' }, { keys = 'dGu<C-r>dd' },
+  ],
+]
+
+[[product]]
+name = 'the only line: {keys}'
+keys = '{keys}'
+buffer = "abc def\n"
+cursor = [1, 0]
+axes = [[{ keys = 'wmadd' }, { keys = "wm'0dd" }, { keys = 'wmaddu' }, { keys = 'wmaxdd' }, { keys = 'dddd' }, { keys = 'ddp' }]]
+
+# Lines deleted at the end of a buffer that keeps a line: the mark `.` is
+# where they were
+[[product]]
+name = 'the last lines: {keys}'
+keys = '{keys}'
+buffer = "\nsixth Line Here\nlast line 99 here\n"
+cursor = [1, 0]
+axes = [[{ keys = 'jwdip' }, { keys = 'jdis' }, { keys = 'jdj' }, { keys = 'jdG' }, { keys = 'Gdd' }, { keys = 'dG' }]]
+
+# A case Operator on text that has that case already is an undo step that
+# changes nothing
+[[product]]
+name = 'no case to change: {keys}'
+keys = '{keys}'
+buffer = "ab CD 12 ef\nGH\n\nxy\n"
+cursor = [1, 0]
+axes = [
+  [
+    { keys = 'wgUw' }, { keys = 'xwgUw' }, { keys = 'xwgUwu' }, { keys = 'xwgUwuu' }, { keys = 'xwwg~w' },
+    { keys = 'xwwg~wu' }, { keys = 'xwwg?wu' }, { keys = 'xwwguwu' }, { keys = 'xjgUU' }, { keys = 'xjgUUu' },
+    { keys = 'xjjgUU' }, { keys = 'xjjgUUu' }, { keys = 'xjgUj' }, { keys = 'xjgUju' }, { keys = 'xwgUwu<C-r>' },
+    { keys = 'xwgUwix<Esc>u' }, { keys = 'jgUUx' }, { keys = 'jgUUxu' }, { keys = 'jgUUxuu' },
+  ],
+]
+
+# A case Operator on a Text object of lines or sentences
+[[product]]
+name = 'case of an object: {keys}'
+keys = '{keys}'
+buffer = """
+one two three four five six seven eight nine ten
+  alpha (beta gamma) "delta epsilon" zeta 7 eta
+third line of 12 words, with a comma, and more
+fourth line
+
+sixth Line Here
+last line 99 here
+"""
+cursor = [2, 10]
+axes = [
+  [
+    { keys = 'gUip' }, { keys = 'gUipgUip' }, { keys = 'gUipjwgUip' }, { keys = 'gUip2gUip' }, { keys = 'guis' },
+    { keys = 'guisguis' }, { keys = 'guisjguis' }, { keys = 'guis$guis' }, { keys = 'g~ap' }, { keys = 'g?as' },
+    { keys = 'kgUip' }, { keys = '4jgUip' }, { keys = '3jg~ip' }, { keys = 'gUapj' }, { keys = '5jgUapk' },
+  ],
+]
+
+[[product]]
+name = 'case of indented lines: {keys}'
+keys = '{keys}'
+buffer = "top\n\n  one\n    two\n\n   single\n\nend\n"
+cursor = [4, 6]
+axes = [[{ keys = 'gUip' }, { keys = 'gUap' }, { keys = 'jjgUip' }, { keys = 'jj$gUap' }, { keys = 'g~is' }, { keys = 'gUipj' }]]
+
+# A join of more lines than the last line has after it leaves the cursor at
+# the start of the line
+[[product]]
+name = 'join on the last line: {keys}'
+keys = '{keys}'
+buffer = "a\n\t bcd efg\n"
+cursor = [2, 6]
+axes = [[{ keys = '3J' }, { keys = '3gJ' }, { keys = 'J' }, { keys = '2J' }, { keys = '3Jx' }, { keys = '3Jk' }]]
+
+# After a shift the column of the cursor is the one vertical Motions aim for
+[[product]]
+name = 'shift then {keys}'
+keys = '{keys}'
+buffer = "abcdefghijklmnop\n        ab\nabcdefghijklmnop\n    abcdefghijkl\n"
+cursor = [2, 9]
+axes = [
+  [
+    { keys = '<lt><lt>j' }, { keys = '<lt><lt>k' }, { keys = '>>j' }, { keys = '>>k' }, { keys = '<lt>jj' },
+    { keys = '>jj' }, { keys = '>jk' }, { keys = '>>jj' }, { keys = '>>j>>j' }, { keys = '<lt><lt>j<lt><lt>k' },
+    { keys = '$>>j' }, { keys = '$<lt><lt>j' }, { keys = '$>jj' }, { keys = '>$j' }, { keys = '<lt>$j' },
+    { keys = '==j' }, { keys = '>>G>>' }, { keys = '2>>G2>>' },
+  ],
+]
+
+[[product]]
+name = 'shift by spaces then {keys}'
+keys = '{keys}'
+buffer = "abcdefghijklmnop\n        ab\nabcdefghijklmnop\n    abcdefghijkl\n"
+cursor = [2, 9]
+options = { expandtab = true, shiftwidth = 4 }
+axes = [[{ keys = '<lt><lt>j' }, { keys = '>>j' }, { keys = '<lt>jj' }, { keys = '>jj' }, { keys = '>>j>>j' }]]
+
+# `gqq` is `gq_`: its text starts at the cursor or at the first character of
+# the line that is no blank, whichever comes first
+[[product]]
+name = 'format: {keys}'
+keys = '{keys}'
+buffer = """
+one two three four five six seven eight nine ten
+  alpha (beta gamma) "delta epsilon" zeta 7 eta
+third line of 12 words, with a comma, and more
+"""
+cursor = [2, 6]
+axes = [
+  [
+    { keys = 'gqq' }, { keys = 'gww' }, { keys = 'jgqq' }, { keys = 'jgww' }, { keys = 'gqgq' }, { keys = '2gqq' },
+    { keys = 'gqqjgqq' }, { keys = 'kgqq' }, { keys = '0gqq' },
+  ],
+]
+
+# A filter: the lines, the command line and the cursor it leaves
+[[product]]
+name = 'filter: {keys}'
+keys = '{keys}'
+buffer = """
+one two three four five six seven eight nine ten
+  alpha (beta gamma) "delta epsilon" zeta 7 eta
+third line of 12 words, with a comma, and more
+fourth line
+
+sixth Line Here
+last line 99 here
+"""
+cursor = [2, 4]
+axes = [
+  [
+    { keys = '!!tr a-z A-Z<CR>' }, { keys = '!!tr a-z A-Z<CR>j!!!<CR>' }, { keys = '!jtr a-z A-Z<CR>' },
+    { keys = '!jtr a-z A-Z<CR>jj.' }, { keys = '!jtr a-z A-Z<CR>G.' }, { keys = '!jtr a-z A-Z<CR>3.' },
+    { keys = '!jtr a-z A-Z<CR>jj3.' }, { keys = '!iptr a-z A-Z<CR>G.' }, { keys = '!wtr a-z A-Z<CR>jj.' },
+    { keys = '!!tr a-z A-Z<CR>:!true<CR>j.' }, { keys = '!!tr a-z A-Z<CR>j:.!tr a-z b<CR>j.' },
+    { keys = '!!tr a-z A-Z<CR>j.u' }, { keys = '!!tr a-z A-Z<CR>j.uu' }, { keys = '!!tr a-z A-Z<CR>jyy.' },
+    { keys = '!!tr a-z A-Z<CR>j2.j.' }, { keys = '2!!tr a-z A-Z<CR>jj.' }, { keys = '!Gtr a-z A-Z<CR>3G.' },
+    { keys = '!!tr a-z A-Z<CR>:s/A/q/<CR>j.' },
+  ],
+]

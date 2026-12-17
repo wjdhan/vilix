@@ -1,0 +1,22 @@
+# `:cdo` at the current entry, alone and as the command of a `:cdo`, and
+# `:cc` as the command of one (item 3 of ticket 99): the mark `'` after
+# them. The list has six entries in three buffers (`zza`: 1 to 3, `zzb`: 4
+# and 5, `zzc`: 6), files that do not exist.
+
+[[product]]
+name = '{then}'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>:e zzc<CR>ic two<Esc>:vimgrep /two/g zza zzb zzc<CR>{then}'
+axes = [
+  [
+    { then = ':cc 6<CR>:.cdo normal! Ax<CR>' },
+    { then = ':cc 6<CR>:cdo .cdo normal! Ax<CR>' },
+    { then = ':cc 5<CR>:.,$cdo .cdo normal! Ax<CR>' },
+    { then = ':cc 6<CR>:.cdo .cdo normal! Ax<CR>' },
+    { then = ':cc 6<CR>:.cdo cc<CR>' },
+    { then = ':cc 6<CR>:.cdo cc|normal! Ax<CR>' },
+    { then = ':cc 5<CR>:.,$cdo cc<CR>' },
+    { then = ':cc 5<CR>:.,$cdo cc|normal! Ax<CR>' },
+    { then = ':cdo cc|normal! Ax<CR>' },
+    { then = ':cdo cc<CR>' },
+  ],
+]

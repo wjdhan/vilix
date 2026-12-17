@@ -1,0 +1,32 @@
+[defaults]
+buffer = "  one two\nthree four\n five six\n"
+
+[[product]]
+name = 'visit Visual {mark} {motion}: {region}, {variant}'
+keys = '{region}<Esc>gg{count}{motion}{mark}'
+axes = [
+  [{mark='<lt>'}, {mark='>'}],
+  [{motion="'"}, {motion='`'}],
+  [{region='wvj'}, {region='GjVk'}, {region='ggv'}],
+  [{variant='plain',count=''}, {variant='counted',count='2'}],
+]
+
+[[case]]
+name = 'a jump extending a Visual selection records its origin'
+keys = 'lvG<Esc><C-o>'
+
+[[case]]
+name = 'gv uses a pair of manually set endpoints'
+keys = 'm<lt>jlm>gggv'
+
+[[case]]
+name = 'undo restores the Visual endpoints of deleted lines'
+keys = 'Vjdugv'
+
+[[case]]
+name = 'manual start replaces the last Visual start'
+keys = 'vjl<Esc>kwm<lt>G`<lt>'
+
+[[case]]
+name = 'Visual exit replaces a manual end'
+keys = 'Gm>ggVj<Esc>`>'

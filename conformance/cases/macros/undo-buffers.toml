@@ -1,0 +1,1785 @@
+# What an executed register or a mapping changes in a second buffer is one
+# undo step of that buffer, made when the run leaves the buffer or ends.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+"""
+
+[[case]]
+name = ' qax<C-w>wxq@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@a'
+
+[[case]]
+name = ' qax<C-w>wxq@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@au'
+
+[[case]]
+name = ' qax<C-w>wxq@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@ax'
+
+[[case]]
+name = ' qax<C-w>wxq@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@axu'
+
+[[case]]
+name = ' qax<C-w>wxq@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@axuu'
+
+[[case]]
+name = ' qax<C-w>wxq@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@a<C-w>wu'
+
+[[case]]
+name = ' qax<C-w>wxq@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@a<C-w>wx'
+
+[[case]]
+name = ' qax<C-w>wxq@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@a<C-w>wxu'
+
+[[case]]
+name = ' qax<C-w>wxq@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@a<C-w>wxuu'
+
+[[case]]
+name = ' qax<C-w>wxq@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@ajxu'
+
+[[case]]
+name = ' qax<C-w>wxq@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@a<C-w>wjxu'
+
+[[case]]
+name = ' qax<C-w>wxq@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@au<C-w>wu'
+
+[[case]]
+name = ' qax<C-w>wxq@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@au<C-w>wuu'
+
+[[case]]
+name = ' qax<C-w>wxq@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@auu<C-w>wu'
+
+[[case]]
+name = ' qax<C-w>wxq@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@au<C-r>'
+
+[[case]]
+name = ' qax<C-w>wxq@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wxq@a<C-w>wu<C-r>'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@a'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@au'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@ax'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@axu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@axuu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@a<C-w>wu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@a<C-w>wx'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@a<C-w>wxu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@a<C-w>wxuu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@ajxu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@a<C-w>wjxu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@au<C-w>wu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@au<C-w>wuu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@auu<C-w>wu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@au<C-r>'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wq@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wq@a<C-w>wu<C-r>'
+
+[[case]]
+name = ' qa<C-w>wxxq@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@a'
+
+[[case]]
+name = ' qa<C-w>wxxq@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@au'
+
+[[case]]
+name = ' qa<C-w>wxxq@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@ax'
+
+[[case]]
+name = ' qa<C-w>wxxq@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@axu'
+
+[[case]]
+name = ' qa<C-w>wxxq@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@axuu'
+
+[[case]]
+name = ' qa<C-w>wxxq@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@a<C-w>wu'
+
+[[case]]
+name = ' qa<C-w>wxxq@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@a<C-w>wx'
+
+[[case]]
+name = ' qa<C-w>wxxq@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@a<C-w>wxu'
+
+[[case]]
+name = ' qa<C-w>wxxq@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@a<C-w>wxuu'
+
+[[case]]
+name = ' qa<C-w>wxxq@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@ajxu'
+
+[[case]]
+name = ' qa<C-w>wxxq@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@a<C-w>wjxu'
+
+[[case]]
+name = ' qa<C-w>wxxq@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@au<C-w>wu'
+
+[[case]]
+name = ' qa<C-w>wxxq@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@au<C-w>wuu'
+
+[[case]]
+name = ' qa<C-w>wxxq@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@auu<C-w>wu'
+
+[[case]]
+name = ' qa<C-w>wxxq@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@au<C-r>'
+
+[[case]]
+name = ' qa<C-w>wxxq@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wxxq@a<C-w>wu<C-r>'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@a'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@ax'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@axu'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@a<C-w>wu'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@a<C-w>wx'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@a<C-w>wxu'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@a<C-w>wxuu'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@ajxu'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@a<C-w>wjxu'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@au<C-w>wu'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@au<C-w>wuu'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@auu<C-w>wu'
+
+[[case]]
+name = ' qa<C-w>wx<C-w>wq3@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqa<C-w>wx<C-w>wq3@a<C-w>wu<C-r>'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@a'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@au'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@ax'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@axu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@axuu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wx'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wxu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wxuu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@ajxu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wjxu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@au<C-w>wu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@au<C-w>wuu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@auu<C-w>wu'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@au<C-r>'
+
+[[case]]
+name = ' qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wu<C-r>'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Q'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Qu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Qx'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Qxu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Qxuu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wx'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wxu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wxuu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Qjxu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wjxu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Qu<C-w>wu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Quu<C-w>wu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Qu<C-r>'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wu<C-r>'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qx'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qxu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qxuu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wx'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wxu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wxuu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qjxu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wjxu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qu<C-w>wu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qu<C-w>wuu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Quu<C-w>wu'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qu<C-r>'
+
+[[case]]
+name = ' :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wu<C-r>'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Q'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Qu'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Qx'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Qxu'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Qxuu'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wx'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wxu'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Qjxu'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wjxu'
+
+[[case]]
+name = ' :nnoremap Q <lt>C-w>wxx<CR>Q u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:nnoremap Q <lt>C-w>wxx<CR>Qu<C-r>'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR>'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR>u'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR>x'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR>xu'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR>xuu'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR><C-w>wu'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR><C-w>wx'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR><C-w>wxu'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR><C-w>wxuu'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR>jxu'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR><C-w>wjxu'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR>u<C-w>wu'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR>uu<C-w>wu'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR>u<C-r>'
+
+[[case]]
+name = ' :normal x<C-v><C-w>wx<CR> <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal x<C-v><C-w>wx<CR><C-w>wu<C-r>'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR>'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR>u'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR>x'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR>xu'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR>xuu'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR><C-w>wx'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR><C-w>wxu'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR>jxu'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR><C-w>wjxu'
+
+[[case]]
+name = ' :normal <C-v><C-w>wxx<CR> u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg:normal <C-v><C-w>wxx<CR>u<C-r>'
+
+[[case]]
+name = 'x qax<C-w>wxq@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@a'
+
+[[case]]
+name = 'x qax<C-w>wxq@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@au'
+
+[[case]]
+name = 'x qax<C-w>wxq@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@ax'
+
+[[case]]
+name = 'x qax<C-w>wxq@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@axu'
+
+[[case]]
+name = 'x qax<C-w>wxq@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@axuu'
+
+[[case]]
+name = 'x qax<C-w>wxq@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@a<C-w>wu'
+
+[[case]]
+name = 'x qax<C-w>wxq@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@a<C-w>wx'
+
+[[case]]
+name = 'x qax<C-w>wxq@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@a<C-w>wxu'
+
+[[case]]
+name = 'x qax<C-w>wxq@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@a<C-w>wxuu'
+
+[[case]]
+name = 'x qax<C-w>wxq@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@ajxu'
+
+[[case]]
+name = 'x qax<C-w>wxq@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@a<C-w>wjxu'
+
+[[case]]
+name = 'x qax<C-w>wxq@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@au<C-w>wu'
+
+[[case]]
+name = 'x qax<C-w>wxq@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@au<C-w>wuu'
+
+[[case]]
+name = 'x qax<C-w>wxq@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@auu<C-w>wu'
+
+[[case]]
+name = 'x qax<C-w>wxq@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@au<C-r>'
+
+[[case]]
+name = 'x qax<C-w>wxq@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wxq@a<C-w>wu<C-r>'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@a'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@au'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@ax'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@axu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@axuu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@a<C-w>wu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@a<C-w>wx'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@a<C-w>wxu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@a<C-w>wxuu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@ajxu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@a<C-w>wjxu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@au<C-w>wu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@au<C-w>wuu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@auu<C-w>wu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@au<C-r>'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wq@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wq@a<C-w>wu<C-r>'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@a'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@au'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@ax'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@axu'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@axuu'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@a<C-w>wu'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@a<C-w>wx'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@a<C-w>wxu'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@a<C-w>wxuu'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@ajxu'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@a<C-w>wjxu'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@au<C-w>wu'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@au<C-w>wuu'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@auu<C-w>wu'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@au<C-r>'
+
+[[case]]
+name = 'x qa<C-w>wxxq@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wxxq@a<C-w>wu<C-r>'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@a'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@au'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@ax'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@axu'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@axuu'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@a<C-w>wu'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@a<C-w>wx'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@a<C-w>wxu'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@a<C-w>wxuu'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@ajxu'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@a<C-w>wjxu'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@au<C-w>wu'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@au<C-w>wuu'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@auu<C-w>wu'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@au<C-r>'
+
+[[case]]
+name = 'x qa<C-w>wx<C-w>wq3@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqa<C-w>wx<C-w>wq3@a<C-w>wu<C-r>'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@a'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@au'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@ax'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@axu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@axuu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wx'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wxu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wxuu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@ajxu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wjxu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@au<C-w>wu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@au<C-w>wuu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@auu<C-w>wu'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@au<C-r>'
+
+[[case]]
+name = 'x qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggxqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wu<C-r>'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Q'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Qu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Qx'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Qxu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Qxuu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wx'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wxu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wxuu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Qjxu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wjxu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Qu<C-w>wu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Qu<C-w>wuu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Quu<C-w>wu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Qu<C-r>'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wu<C-r>'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qx'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qxu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qxuu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wx'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wxu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wxuu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qjxu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wjxu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qu<C-w>wu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qu<C-w>wuu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Quu<C-w>wu'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qu<C-r>'
+
+[[case]]
+name = 'x :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wu<C-r>'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Q'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Qu'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Qx'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Qxu'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Qxuu'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wu'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wx'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wxu'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wxuu'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Qjxu'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wjxu'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Qu<C-w>wu'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Quu<C-w>wu'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Qu<C-r>'
+
+[[case]]
+name = 'x :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wu<C-r>'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR>'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR>u'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR>x'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR>xu'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR>xuu'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR><C-w>wu'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR><C-w>wx'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR><C-w>wxu'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR><C-w>wxuu'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR>jxu'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR><C-w>wjxu'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR>u<C-w>wu'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR>u<C-w>wuu'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR>uu<C-w>wu'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR>u<C-r>'
+
+[[case]]
+name = 'x :normal x<C-v><C-w>wx<CR> <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal x<C-v><C-w>wx<CR><C-w>wu<C-r>'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR>'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR>u'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR>x'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR>xu'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR>xuu'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR><C-w>wu'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR><C-w>wx'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR><C-w>wxu'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR><C-w>wxuu'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR>jxu'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR><C-w>wjxu'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR>u<C-w>wu'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR>uu<C-w>wu'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR>u<C-r>'
+
+[[case]]
+name = 'x :normal <C-v><C-w>wxx<CR> <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>ggx:normal <C-v><C-w>wxx<CR><C-w>wu<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@a'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@au'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@ax'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@axu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@axuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@a<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@a<C-w>wx'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@a<C-w>wxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@a<C-w>wxuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@ajxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@a<C-w>wjxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@au<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@au<C-w>wuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@auu<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@au<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wxq@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wxq@a<C-w>wu<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@a'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@au'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@ax'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@axu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@axuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@a<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@a<C-w>wx'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@a<C-w>wxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@a<C-w>wxuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@ajxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@a<C-w>wjxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@au<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@au<C-w>wuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@auu<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@au<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wq@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wq@a<C-w>wu<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@a'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@au'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@ax'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@axu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@axuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@a<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@a<C-w>wx'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@a<C-w>wxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@a<C-w>wxuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@ajxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@a<C-w>wjxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@au<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@au<C-w>wuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@auu<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@au<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wxxq@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wxxq@a<C-w>wu<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@a'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@ax'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@axu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@a<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@a<C-w>wx'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@a<C-w>wxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@a<C-w>wxuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@ajxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@a<C-w>wjxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@au<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@au<C-w>wuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@auu<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qa<C-w>wx<C-w>wq3@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqa<C-w>wx<C-w>wq3@a<C-w>wu<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@a'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@au'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@ax'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@axu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@axuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wx'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wxuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@ajxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wjxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@au<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@au<C-w>wuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@auu<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@au<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w qax<C-w>wx<C-w>wx<C-w>wxq@a <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>wqax<C-w>wx<C-w>wx<C-w>wxq@a<C-w>wu<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Q'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Qu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Qx'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Qxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Qxuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wx'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wxuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Qjxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wjxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Qu<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Quu<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Qu<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<CR>Q <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<CR>Q<C-w>wu<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qx'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qxuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wx'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wxuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qjxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wjxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qu<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q u<C-w>wuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qu<C-w>wuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Quu<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Qu<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q x<lt>C-w>wx<lt>C-w>w<CR>Q<C-w>wu<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Q'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Qu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Qx'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Qxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Qxuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wx'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Qjxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Q<C-w>wjxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :nnoremap Q <lt>C-w>wxx<CR>Q u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:nnoremap Q <lt>C-w>wxx<CR>Qu<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR>'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR>u'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR>x'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR>xu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR>xuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> <C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR><C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR><C-w>wx'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR><C-w>wxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> <C-w>wxuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR><C-w>wxuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR>jxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR><C-w>wjxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> u<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR>u<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> uu<C-w>wu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR>uu<C-w>wu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR>u<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal x<C-v><C-w>wx<CR> <C-w>wu<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal x<C-v><C-w>wx<CR><C-w>wu<C-r>'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> '
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR>'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> u'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR>u'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> x'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR>x'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> xu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR>xu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> xuu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR>xuu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> <C-w>wx'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR><C-w>wx'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> <C-w>wxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR><C-w>wxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> jxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR>jxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> <C-w>wjxu'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR><C-w>wjxu'
+
+[[case]]
+name = '<C-w>wx<C-w>w :normal <C-v><C-w>wxx<CR> u<C-r>'
+keys = ':new<CR>ialpha beta gamma<CR>delta<Esc>gg<C-w>wx<C-w>w:normal <C-v><C-w>wxx<CR>u<C-r>'

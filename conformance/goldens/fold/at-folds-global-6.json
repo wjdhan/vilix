@@ -1,0 +1,7 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"F: 6G:.,+2g/e/normal yyp<CR>u<C-r>","input":"986f092a99ea8543","text":"one two\n  three four\nfive x\nsix y\n  seven eight\nnine ten\nnine ten\neleven\neleven\n  twelve\n  twelve\nthirteen\nlast line\n","cursor":[6,0],"registers":{"\"":{"text":"  twelve\n","type":"linewise"},"/":{"text":"e","type":"charwise"},"0":{"text":"  twelve\n","type":"linewise"},":":{"text":".,+2g/e/normal yyp","type":"charwise"}},"marks":{"'":[1,0],".":[11,0],"[":[7,0],"]":[12,0]}},
+    {"name":"F: 6G:.,+2g/^  /normal yyp<CR>u<C-r>","input":"cdffc7d63214e35c","text":"one two\n  three four\nfive x\nsix y\n  seven eight\nnine ten\neleven\n  twelve\n  twelve\nthirteen\nlast line\n","cursor":[8,0],"registers":{"\"":{"text":"  twelve\n","type":"linewise"},"/":{"text":"^  ","type":"charwise"},"0":{"text":"  twelve\n","type":"linewise"},":":{"text":".,+2g/^  /normal yyp","type":"charwise"}},"marks":{"'":[6,0],".":[9,0],"[":[9,0],"]":[10,0]}}
+  ]
+}

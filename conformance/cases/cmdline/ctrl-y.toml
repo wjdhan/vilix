@@ -1,0 +1,50 @@
+# CTRL-Y on a command line. The Oracle has no modeless selection to copy
+# (that is of the GUI and of the terminal itself), so the key is what
+# `:help c_CTRL-Y` says it is without one: a typed character, CTRL-Y.
+#
+# A command line itself is not in a Golden: each case runs the line, and
+# the text of the buffer and the registers `:` and `/` show what was typed.
+
+[defaults]
+buffer = """
+one two three four
+five six seven
+"""
+
+[[case]]
+name = 'CTRL-Y is typed'
+keys = ':s/one/<C-y>/<CR>'
+
+[[case]]
+name = 'CTRL-Y twice'
+keys = ':s/one/<C-y><C-y>/<CR>'
+
+[[case]]
+name = 'CTRL-Y in the middle of the line'
+keys = ':s/one/ab/<Left><Left><C-y><CR>'
+
+[[case]]
+name = 'CTRL-Y at the begin of the line'
+keys = ':/one/1/<C-b><C-y><CR>'
+
+[[case]]
+name = 'CTRL-Y on an empty line'
+keys = ':<C-y><CR>'
+
+[[case]]
+name = 'CTRL-Y in overstrike'
+keys = ':s/one/ab/<Left><Left><Insert><C-y><CR>'
+
+[[case]]
+name = 'CTRL-Y on a search line'
+keys = '/t<C-y><CR>'
+
+[[case]]
+name = 'CTRL-Y on a backward search line'
+cursor = [2, 0]
+keys = '?t<C-y><CR>'
+
+[[case]]
+name = 'CTRL-Y is found by the search it was typed in'
+buffer = "one\u0019two\nthree\n"
+keys = '/<C-y>t<CR>'

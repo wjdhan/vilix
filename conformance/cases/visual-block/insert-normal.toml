@@ -1,0 +1,20 @@
+# The eleven cases ticket 86 took out of
+# `conformance/cases/visual-block/modifiable.toml` (t86-01/A3): they end
+# right after Insert-mode `CTRL-O`, a state the replay harness cannot report
+# or close from. Unchanged, with their Goldens from the Oracle.
+
+[defaults]
+buffer = "abcdefgh\nij\n\nklmnopqr\n한글 텍스트\n\tx\ty\nlast\n"
+options = { modifiable = false }
+
+[[product]]
+name = '{select}{keys}'
+keys = '{select}{keys}'
+axes = [
+  [
+    { select = '<C-v>' }, { select = '3l<C-v>jl' }, { select = '3l<C-v>3jl' }, { select = '2j<C-v>jl' },
+    { select = 'j<C-v>j' }, { select = '<C-v>G$' }, { select = 'G<C-v>2kl' }, { select = '4j<C-v>jl' },
+    { select = '3j4l<C-v>jj' }, { select = '4j<C-v>jo' }, { select = '3j<C-v>jlO' },
+  ],
+  [{ keys = 'I<C-o>' }],
+]

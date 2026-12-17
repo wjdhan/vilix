@@ -1,0 +1,168 @@
+# `ip ap` after `d`, `c` and `y`: plain, with a count and at a boundary (blank
+# lines, lines of blanks only, the first and the last paragraph, a count that
+# passes the end of the buffer).
+
+[defaults]
+buffer = """
+first paragraph
+  second line of it
+
+second paragraph
+
+   
+	
+third paragraph
+goes on
+and on
+
+last paragraph
+"""
+
+# ----- every Operator -----
+
+[[product]]
+name = '{op}{object} in a paragraph'
+keys = '{op}{object}{finish}'
+cursor = [2, 6]
+axes = [
+  [{ op = 'd', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = 'y', finish = '' }],
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '2ap' }, { object = '3ip' }, { object = '3ap' }],
+]
+
+[[product]]
+name = '{op}{object} on a blank line'
+keys = '{op}{object}{finish}'
+cursor = [3, 0]
+axes = [
+  [{ op = 'd', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = 'y', finish = '' }],
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '2ap' }],
+]
+
+[[product]]
+name = '{op}{object} in the last paragraph of the buffer'
+keys = '{op}{object}{finish}'
+cursor = [12, 3]
+axes = [
+  [{ op = 'd', finish = '' }, { op = 'c', finish = 'X<Esc>' }, { op = 'y', finish = '' }],
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '2ap' }],
+]
+
+# ----- blank lines -----
+
+[[product]]
+name = 'd{object} on the first of several blank lines'
+keys = 'd{object}'
+cursor = [5, 0]
+axes = [
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '2ap' }, { object = '3ip' }],
+]
+
+[[product]]
+name = 'd{object} on a line of blanks'
+keys = 'd{object}'
+cursor = [6, 2]
+axes = [
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '3ap' }],
+]
+
+[[product]]
+name = 'd{object} on the last blank line before the last paragraph'
+keys = 'd{object}'
+cursor = [11, 0]
+axes = [
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '2ap' }, { object = '3ap' }],
+]
+
+# ----- the first and the last paragraph -----
+
+[[product]]
+name = 'd{object} in the first line of the buffer'
+keys = 'd{object}'
+cursor = [1, 3]
+axes = [
+  [{ object = 'ip' }, { object = 'ap' }, { object = '4ip' }, { object = '4ap' }],
+]
+
+[[product]]
+name = 'd{object} in a paragraph of one line'
+keys = 'd{object}'
+cursor = [4, 9]
+axes = [
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '2ap' }],
+]
+
+[[product]]
+name = 'd{object} in the paragraph before the last'
+keys = 'd{object}'
+cursor = [9, 4]
+axes = [
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '2ap' }, { object = '3ip' }, { object = '3ap' }],
+]
+
+[[product]]
+name = 'd{object} with a count that passes the end of the buffer'
+keys = 'd{object}'
+cursor = [8, 2]
+axes = [
+  [{ object = '9ip' }, { object = '9ap' }, { object = '5ip' }, { object = '4ip' }],
+]
+
+[[product]]
+name = 'd{object} in a buffer of one paragraph'
+keys = 'd{object}'
+buffer = "one\ntwo\n"
+cursor = [2, 1]
+axes = [
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '2ap' }],
+]
+
+[[product]]
+name = 'd{object} in a buffer of one empty line'
+keys = 'd{object}'
+buffer = ""
+axes = [
+  [{ object = 'ip' }, { object = 'ap' }],
+]
+
+[[product]]
+name = 'd{object} in a buffer that ends in blank lines'
+keys = 'd{object}'
+buffer = "one\n\n\n"
+cursor = [1, 0]
+axes = [
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }, { object = '2ap' }, { object = '3ip' }],
+]
+
+[[product]]
+name = 'd{object} in a buffer that starts with blank lines'
+keys = 'd{object}'
+buffer = "\n\none\ntwo\n"
+cursor = [3, 0]
+axes = [
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ap' }],
+]
+
+[[product]]
+name = 'd{object} before an nroff macro, which starts a paragraph'
+keys = 'd{object}'
+buffer = "one\ntwo\n.PP\nthree\n\nfour\n"
+cursor = [1, 0]
+axes = [
+  [{ object = 'ip' }, { object = 'ap' }, { object = '2ip' }],
+]
+
+# ----- the cursor column, repeating and undoing -----
+
+[[case]]
+name = 'dap keeps the column vertical Motions aim for'
+cursor = [1, 12]
+keys = 'jdapj'
+
+[[product]]
+name = '{keys} then {then}'
+keys = '{keys}{then}'
+cursor = [4, 3]
+axes = [
+  [{ keys = 'dap' }, { keys = 'dip' }, { keys = 'd2ap' }],
+  [{ then = '.' }, { then = 'u' }],
+]

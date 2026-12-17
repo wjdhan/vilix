@@ -1,0 +1,12 @@
+# Marks on the line beside a linewise put. Named marks are restored
+# from the undo step; the previous-context mark follows exchanged lines.
+[[product]]
+name = "{where} {op}mam'{direction}{walk}"
+keys = "{at}{op}mam'{direction}{walk}"
+buffer = "{text}"
+axes = [
+  [{ where = 'one empty line', text = '', at = '' }, { where = 'empty last line', text = "one\n\n", at = 'j' }, { where = 'nonempty line', text = 'one', at = '' }],
+  [{ op = 'yy' }, { op = 'dd' }],
+  [{ direction = 'p' }, { direction = 'P' }],
+  [{ walk = '' }, { walk = 'u' }, { walk = 'u<C-r>' }],
+]

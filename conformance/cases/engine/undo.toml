@@ -1,0 +1,122 @@
+# `u` and `CTRL-R`, plain, with a count and at a boundary.
+
+[defaults]
+buffer = """
+one two three four five
+  indented line here
+last line
+"""
+
+[[case]]
+name = 'u after x'
+cursor = [1, 4]
+keys = 'xu'
+
+[[case]]
+name = 'u after x on the last character'
+cursor = [1, 22]
+keys = 'xu'
+
+[[case]]
+name = 'u after dw'
+cursor = [1, 4]
+keys = 'dwu'
+
+[[case]]
+name = 'u after db'
+cursor = [1, 10]
+keys = 'dbu'
+
+[[case]]
+name = 'u after dd'
+cursor = [2, 6]
+keys = 'ddu'
+
+[[case]]
+name = 'u after dd on the last line'
+cursor = [3, 4]
+keys = 'ddu'
+
+[[case]]
+name = 'u after dk'
+cursor = [2, 6]
+keys = 'dku'
+
+[[case]]
+name = 'u after an insert'
+cursor = [1, 4]
+keys = 'iabc<Esc>u'
+
+[[case]]
+name = 'u after an append'
+cursor = [1, 4]
+keys = 'aabc<Esc>u'
+
+[[case]]
+name = 'u after an insert with a count'
+cursor = [1, 4]
+keys = '3iab<Esc>u'
+
+[[case]]
+name = 'u undoes one Change'
+keys = 'xxxu'
+
+[[case]]
+name = '2u'
+keys = 'xxx2u'
+
+[[case]]
+name = 'u with a count past the oldest Change'
+keys = 'xx9u'
+
+[[case]]
+name = 'u with nothing to undo'
+cursor = [1, 4]
+keys = 'u'
+
+[[case]]
+name = 'CTRL-R after x'
+cursor = [1, 4]
+keys = 'xu<C-r>'
+
+[[case]]
+name = 'CTRL-R after dw'
+cursor = [1, 4]
+keys = 'dwu<C-r>'
+
+[[case]]
+name = 'CTRL-R after dd'
+cursor = [2, 6]
+keys = 'ddu<C-r>'
+
+[[case]]
+name = 'CTRL-R after dd on the last line'
+cursor = [3, 4]
+keys = 'ddu<C-r>'
+
+[[case]]
+name = 'CTRL-R after an insert'
+cursor = [1, 4]
+keys = 'iabc<Esc>u<C-r>'
+
+[[case]]
+name = '2 CTRL-R'
+keys = 'xxx3u2<C-r>'
+
+[[case]]
+name = 'CTRL-R with a count past the newest Change'
+keys = 'xx2u9<C-r>'
+
+[[case]]
+name = 'CTRL-R with nothing to redo'
+cursor = [1, 4]
+keys = 'x<C-r>'
+
+[[case]]
+name = 'a new Change after u forgets what was undone'
+keys = 'xxuix<Esc><C-r>'
+
+[[case]]
+name = 'u after moving elsewhere'
+cursor = [1, 4]
+keys = 'xjju'

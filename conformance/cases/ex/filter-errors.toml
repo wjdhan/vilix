@@ -1,0 +1,30 @@
+# What a filter writes to its standard error is among what it writes to its
+# standard output, in the order written (`:help 'shellredir'`).
+
+[defaults]
+buffer = """
+pear
+  Apple
+fig tree
+apple
+"""
+cursor = [3, 4]
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':%!echo a; echo b >&2; echo c<CR>' },
+  { keys = ':.!echo a; echo b >&2; echo c<CR>' },
+  { keys = ':2,3!cat; echo b >&2; echo c<CR>' },
+  { keys = ':%!echo b >&2; cat<CR>' },
+  { keys = ':%!cat >&2<CR>' },
+  { keys = ':r !echo a; echo b >&2; echo c<CR>' },
+  { keys = ':r !echo b >&2<CR>' },
+  { keys = ':$r !echo b >&2; echo c<CR>' },
+  { keys = ':%!echo a; echo b >&2; echo c<CR>u' },
+  { keys = ':%!echo a; echo b >&2; exit 3<CR>' },
+  { keys = '!!echo a; echo b >&2; echo c<CR>' },
+  { keys = '2!!echo a; echo b >&2; echo c<CR>.' },
+  { keys = 'Vj!echo a; echo b >&2; echo c<CR>' },
+]]

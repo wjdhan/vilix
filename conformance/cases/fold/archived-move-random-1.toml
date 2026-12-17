@@ -1,0 +1,69 @@
+# `:m` over folds in folds, made at random; `zM` and `zr` show the folds of each depth.
+
+[defaults]
+buffer = """
+l1
+l2
+l3
+l4
+l5
+l6
+l7
+l8
+l9
+l10
+l11
+l12
+"""
+
+[[case]]
+name = '8 zMzr'
+keys = ':3,3fold<CR>zR:1,3fold<CR>zR:5,6fold<CR>zR:8,10fold<CR>zR:8,11fold<CR>zR:5,11fold<CR>zRzR:8,9m1<CR>zMzr'
+
+[[case]]
+name = '133 zM'
+keys = ':2,2fold<CR>zR:3,4fold<CR>zR:11,11fold<CR>zR:8,11fold<CR>zRzR:9,9m0<CR>zM'
+
+[[case]]
+name = '163 zMzr'
+keys = ':4,4fold<CR>zR:4,6fold<CR>zR:8,8fold<CR>zR:3,9fold<CR>zR:11,11fold<CR>zR:12,12fold<CR>zR4Gzc11Gzc:4,4m1<CR>zMzr'
+
+[[case]]
+name = '217 zM'
+keys = ':4,4fold<CR>zR:2,4fold<CR>zR:2,4fold<CR>zR:11,11fold<CR>zR:10,11fold<CR>zR:8,11fold<CR>zRzR:9,10m0<CR>zM'
+
+[[case]]
+name = '238 zMzr'
+keys = ':4,5fold<CR>zR:7,7fold<CR>zR:6,9fold<CR>zR:3,9fold<CR>zR:11,12fold<CR>zR7Gzc4Gzc:7,10m4<CR>zMzr'
+
+[[case]]
+name = '262 zMzr'
+keys = ':3,3fold<CR>zR:5,5fold<CR>zR:3,5fold<CR>zR:6,6fold<CR>zR:6,7fold<CR>zR:3,7fold<CR>zR:10,11fold<CR>zR:12,12fold<CR>zR3Gzc5Gzc6Gzc7Gzc5Gzc3Gzc:10,10m6<CR>zMzr'
+
+[[case]]
+name = '332 '
+keys = ':3,4fold<CR>zR:1,5fold<CR>zR:7,8fold<CR>zR:7,8fold<CR>zR:7,8fold<CR>zR:12,12fold<CR>zR:11,12fold<CR>zR7Gzc12Gzc5Gzc:12,12m7<CR>'
+
+[[case]]
+name = '332 zMzr'
+keys = ':3,4fold<CR>zR:1,5fold<CR>zR:7,8fold<CR>zR:7,8fold<CR>zR:7,8fold<CR>zR:12,12fold<CR>zR:11,12fold<CR>zR7Gzc12Gzc5Gzc:12,12m7<CR>zMzr'
+
+[[case]]
+name = '332 zM2zr'
+keys = ':3,4fold<CR>zR:1,5fold<CR>zR:7,8fold<CR>zR:7,8fold<CR>zR:7,8fold<CR>zR:12,12fold<CR>zR:11,12fold<CR>zR7Gzc12Gzc5Gzc:12,12m7<CR>zM2zr'
+
+[[case]]
+name = '404 zM'
+keys = ':1,2fold<CR>zR:4,5fold<CR>zR:8,8fold<CR>zR:4,8fold<CR>zRzR:5,5m0<CR>zM'
+
+[[case]]
+name = '433 zM'
+keys = ':3,3fold<CR>zR:2,3fold<CR>zR:5,6fold<CR>zR:5,7fold<CR>zR:4,8fold<CR>zR6Gzc2Gzc:2,4m6<CR>zM'
+
+[[case]]
+name = '449 '
+keys = ':2,2fold<CR>zR:2,3fold<CR>zR:1,4fold<CR>zR:6,7fold<CR>zR:6,7fold<CR>zR:11,12fold<CR>zR:11,12fold<CR>zR:10,12fold<CR>zR11Gzc7Gzc12Gzc10Gzc:8,9m6<CR>'
+
+[[case]]
+name = '449 zMzr'
+keys = ':2,2fold<CR>zR:2,3fold<CR>zR:1,4fold<CR>zR:6,7fold<CR>zR:6,7fold<CR>zR:11,12fold<CR>zR:11,12fold<CR>zR:10,12fold<CR>zR11Gzc7Gzc12Gzc10Gzc:8,9m6<CR>zMzr'

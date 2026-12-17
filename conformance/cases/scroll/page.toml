@@ -1,0 +1,130 @@
+# A 22-row window, cursor in the text (not at the first nonblank).
+
+[defaults]
+buffer = """
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+  abcdef
+"""
+
+[[product]]
+name = 'middle {keys}'
+keys = '{keys}'
+cursor = [40, 5]
+axes = [
+  [{ keys = '<C-f>' }, { keys = '<PageDown>' }, { keys = '<S-Down>' }, { keys = '<S-CR>' }, { keys = '<S-NL>' }, { keys = '<S-+>' }, { keys = '<C-b>' }, { keys = '<PageUp>' }, { keys = '<S-Up>' }, { keys = '<S-->' }],
+]
+
+[[product]]
+name = 'count {keys}'
+keys = '2{keys}'
+cursor = [40, 5]
+axes = [
+  [{ keys = '<C-f>' }, { keys = '<PageDown>' }, { keys = '<S-Down>' }, { keys = '<S-CR>' }, { keys = '<S-NL>' }, { keys = '<S-+>' }, { keys = '<C-b>' }, { keys = '<PageUp>' }, { keys = '<S-Up>' }, { keys = '<S-->' }],
+]
+
+[[product]]
+name = 'boundary {keys}'
+keys = '{keys}'
+cursor = [1, 0]
+buffer = """
+
+"""
+axes = [
+  [{ keys = '<C-f>' }, { keys = '<PageDown>' }, { keys = '<S-Down>' }, { keys = '<S-CR>' }, { keys = '<S-NL>' }, { keys = '<S-+>' }, { keys = '<C-b>' }, { keys = '<PageUp>' }, { keys = '<S-Up>' }, { keys = '<S-->' }],
+]
+
+[[case]]
+name = 'margin: 9<C-f>'
+keys = '9<C-f>'
+cursor = [79, 5]
+options = { scrolloff = 3 }
+
+[[case]]
+name = 'margin: <C-e><C-f>'
+keys = '<C-e><C-f>'
+cursor = [79, 5]
+options = { scrolloff = 3 }
+
+[[case]]
+name = 'margin: <C-b>'
+keys = '<C-b>'
+cursor = [79, 5]
+options = { scrolloff = 3 }

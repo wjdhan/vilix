@@ -1,0 +1,22 @@
+# The state right after Insert-mode `CTRL-O` (ticket 91, from ticket 86):
+# the mode is `insert-normal` until the one Normal-mode command is typed.
+
+[defaults]
+buffer = "abc def\nnext line\n\nlast\n"
+
+[[product]]
+name = '{at}{enter}<C-o>{then}'
+keys = '{at}{enter}<C-o>{then}'
+axes = [
+  [{ at = '' }, { at = '$' }, { at = '2j' }, { at = 'G$' }],
+  [{ enter = 'i' }, { enter = 'a' }, { enter = 'A' }, { enter = 'I' }, { enter = 'o' }, { enter = 'O' }, { enter = 'R' }, { enter = 'gR' }, { enter = '3ix' }, { enter = 'ixy' }, { enter = 'cw' }, { enter = 'ix<C-o>l' }, { enter = 'v' }, { enter = 'Rxy' }],
+  [{ then = '' }, { then = '<Esc>' }, { then = '<Esc><Esc>' }, { then = '<C-o>' }, { then = 'l' }, { then = '<C-c>' }, { then = '<Esc>x<Esc>' }],
+]
+
+[[product]]
+name = 'modifiable is off: {keys}'
+keys = '{keys}'
+options = { modifiable = false }
+axes = [
+  [{ keys = 'i<C-o>' }, { keys = 'A<C-o>' }, { keys = 'R<C-o>' }, { keys = 'o<C-o>' }, { keys = 'i<C-o>l' }, { keys = '<C-v>jI<C-o>' }, { keys = '<C-v>j$A<C-o>' }],
+]

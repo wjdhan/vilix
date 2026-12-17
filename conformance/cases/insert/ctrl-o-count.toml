@@ -1,0 +1,26 @@
+# `CTRL-O` in an insert with a count (ticket 12): from then on `<Up>` and
+# `<Down>` aim for the column the cursor is in for the one command.
+
+[defaults]
+buffer = """
+one two three
+  four five
+six
+"""
+cursor = [2, 4]
+
+[[product]]
+name = '{start} {keys}'
+keys = '{start}ab{keys}'
+axes = [
+  [{ start = 'i' }, { start = 'A' }, { start = 'o' }, { start = '3i' }, { start = '2o' }, { start = '2A' }, { start = '2O' }],
+  [
+    { keys = '<C-o>:<CR><Up>c<Esc>' }, { keys = '<C-o>:<CR><Up>' }, { keys = '<C-o>:<CR><Down>' },
+    { keys = '<C-o>l<Up>' }, { keys = '<C-o>h<Up>' }, { keys = '<C-o>:<CR>c<Up>' }, { keys = '<C-o>:<CR>c<Esc>' },
+    { keys = '<C-o>:<CR><C-o>:<CR><Up>' },{ keys = '<Up>' },{ keys = '<C-o>ma<Up>' },{ keys = '<C-o>0<Up>' },{ keys = '<C-o>$<Up>' },
+    { keys = '<C-o>:<CR>c<C-o>:<CR><Up>' }, { keys = '<Left><Right><C-o>:<CR><Up>' },
+    { keys = '<C-o>:<CR><Left><Right><C-o>:<CR><Up>' }, { keys = '<C-o>:<CR><C-o>:<CR><C-o>:<CR><Up>' },
+    { keys = '<C-o>:<CR><Up><Down><C-o>:<CR><Up>' }, { keys = '<C-g>u<C-o>:<CR><Up>' },
+    { keys = '<C-o>$<C-o>:<CR><Up>' }, { keys = '<C-o>h<C-o>:<CR><Up>' },
+  ],
+]

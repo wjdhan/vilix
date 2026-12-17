@@ -1,0 +1,550 @@
+[defaults]
+buffer = """
+foo foobar fox
+bar food
+x
+football fo
+"""
+cursor = [3, 0]
+
+[[case]]
+name = 'CTRL-N 1 times'
+keys = 'Sfo<C-n>'
+
+[[case]]
+name = 'CTRL-N 2 times'
+keys = 'Sfo<C-n><C-n>'
+
+[[case]]
+name = 'CTRL-N 3 times'
+keys = 'Sfo<C-n><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-N 4 times'
+keys = 'Sfo<C-n><C-n><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-N 5 times'
+keys = 'Sfo<C-n><C-n><C-n><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-N 6 times'
+keys = 'Sfo<C-n><C-n><C-n><C-n><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-N 7 times'
+keys = 'Sfo<C-n><C-n><C-n><C-n><C-n><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-P 1 times'
+keys = 'Sfo<C-p>'
+
+[[case]]
+name = 'CTRL-P 2 times'
+keys = 'Sfo<C-p><C-p>'
+
+[[case]]
+name = 'CTRL-P 3 times'
+keys = 'Sfo<C-p><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-P 4 times'
+keys = 'Sfo<C-p><C-p><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-P 5 times'
+keys = 'Sfo<C-p><C-p><C-p><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-P 6 times'
+keys = 'Sfo<C-p><C-p><C-p><C-p><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-P 7 times'
+keys = 'Sfo<C-p><C-p><C-p><C-p><C-p><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-P 8 times'
+keys = 'Sfo<C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-N then CTRL-P is what was typed'
+keys = 'Sfo<C-n><C-p>'
+
+[[case]]
+name = 'CTRL-P then CTRL-N is what was typed'
+keys = 'Sfo<C-p><C-n>'
+
+[[case]]
+name = 'CTRL-N and Esc'
+keys = 'Sfo<C-n><Esc>'
+
+[[case]]
+name = 'CTRL-P and Esc'
+keys = 'Sfo<C-p><Esc>'
+
+[[case]]
+name = 'CTRL-N twice and Esc'
+keys = 'Sfo<C-n><C-n><Esc>'
+
+[[case]]
+name = 'back to what was typed and Esc'
+keys = 'Sfo<C-n><C-n><C-n><C-n><C-n><C-n><C-n><Esc>'
+
+[[case]]
+name = 'no keyword in front of the cursor'
+keys = 'S<C-n>'
+
+[[case]]
+name = 'no keyword, second match'
+keys = 'S<C-n><C-n>'
+
+[[case]]
+name = 'no keyword, CTRL-P'
+keys = 'S<C-p>'
+
+[[case]]
+name = 'after a blank'
+keys = 'S <C-n>'
+
+[[case]]
+name = 'the last keyword of the line'
+keys = 'Sa fo<C-n>'
+
+[[case]]
+name = 'a longer keyword'
+keys = 'Sfoo<C-n>'
+
+[[case]]
+name = 'one match'
+keys = 'Sfoob<C-n>'
+
+[[case]]
+name = 'one match, back to what was typed'
+keys = 'Sfoob<C-n><C-n>'
+
+[[case]]
+name = 'one match, CTRL-P'
+keys = 'Sfoob<C-p>'
+
+[[case]]
+name = 'one match, CTRL-P twice'
+keys = 'Sfoob<C-p><C-p>'
+
+[[case]]
+name = 'one match and Esc'
+keys = 'Sfoob<C-n><Esc>'
+
+[[case]]
+name = 'no match'
+keys = 'Szz<C-n>'
+
+[[case]]
+name = 'no match, twice'
+keys = 'Szz<C-n><C-n>'
+
+[[case]]
+name = 'no match, then text'
+keys = 'Szz<C-n>a<Esc>'
+
+[[case]]
+name = 'no match, CTRL-P then text'
+keys = 'Szz<C-p>a<Esc>'
+
+[[case]]
+name = 'with a count'
+keys = '3Sfo<C-n><Esc>'
+
+[[case]]
+name = 'with a count on the insert'
+keys = '3ifo<C-n> <Esc>'
+buffer = "foo foobar fox\nbar food\nx\nfootball fo\n"
+cursor = [3, 0]
+
+[[case]]
+name = 'undone'
+keys = 'Sfo<C-n><Esc>u'
+
+[[case]]
+name = 'undone and redone'
+keys = 'Sfo<C-n><C-n><C-n><Esc>u<C-r>'
+
+[[case]]
+name = 'repeated'
+keys = 'Sfo<C-n><Esc>j.'
+
+[[case]]
+name = 'repeated with text after it'
+keys = 'Sfo<C-n><C-n> a<Esc>j.'
+
+[[case]]
+name = 'repeated with a count'
+keys = 'Afo<C-n> <Esc>2.'
+buffer = "foo foobar fox\nbar food\nx\nfootball fo\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'on the first line'
+keys = 'Ofo<C-n>'
+buffer = "foo foobar fox\nbar food\nx\nfootball fo\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'on the first line, CTRL-P'
+keys = 'Ofo<C-p>'
+buffer = "foo foobar fox\nbar food\nx\nfootball fo\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'on the last line'
+keys = 'ofo<C-n>'
+buffer = "foo foobar fox\nbar food\nx\nfootball fo\n"
+cursor = [4, 0]
+
+[[case]]
+name = 'on the last line, CTRL-P'
+keys = 'ofo<C-p>'
+buffer = "foo foobar fox\nbar food\nx\nfootball fo\n"
+cursor = [4, 0]
+
+[[case]]
+name = 'in an empty buffer'
+keys = 'ifo<C-n>'
+buffer = ""
+cursor = [1, 0]
+
+[[case]]
+name = 'in an empty buffer, no keyword'
+keys = 'i<C-n>x'
+buffer = ""
+cursor = [1, 0]
+
+[[case]]
+name = 'the keyword was there before'
+keys = 'A<C-n><Esc>'
+buffer = "unique|word fo\nfootball x\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'the keyword was there before, back'
+keys = 'A<C-n><C-n><Esc>'
+buffer = "unique|word fo\nfootball x\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'half of the keyword was there before'
+keys = 'Ao<C-n><Esc>'
+buffer = "unique|word fo\nfootball x\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'after a cursor key'
+keys = 'Ao<Left><Right><C-n><Esc>'
+buffer = "unique|word fo\nfootball x\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'after CTRL-H'
+keys = 'Ax<C-h><C-n><Esc>'
+buffer = "unique|word fo\nfootball x\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'the keyword under the cursor is no match'
+keys = 'fqi<C-n>'
+buffer = "unique|word fo\nfootball x\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'before the end of a keyword'
+keys = 'fwa<C-n>'
+buffer = "unique|word fo\nfootball x\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'in the middle of a word'
+keys = 'li<C-n>'
+buffer = "ab abc\nabd\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'in the middle of a word, CTRL-P'
+keys = 'li<C-p>'
+buffer = "ab abc\nabd\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'words of one character are no match for no keyword'
+keys = 'O<C-n>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'no keyword, CTRL-P, in the order of the text'
+keys = 'O<C-p>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'no keyword, all the way'
+keys = 'A <C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'no keyword, CTRL-P all the way'
+keys = 'A <C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'a keyword of one character'
+keys = 'A é<C-n>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'Hangul'
+keys = 'A 한<C-n>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'Hangul, second match'
+keys = 'A 한<C-n><C-n>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'Hangul, CTRL-P'
+keys = 'A 한<C-p>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'Hangul and Esc'
+keys = 'A 한<C-n><Esc>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'Hangul, back to what was typed'
+keys = 'A 한<C-n><C-n><C-n><Esc>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'after a character that is no keyword'
+keys = 'A x-<C-n>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'after a dot'
+keys = 'A foo.b<C-n>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'case matters'
+keys = 'A FOO<C-n>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'second match of two'
+keys = 'A b<C-n><C-n>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'with an underscore'
+keys = 'A c<C-n><Esc>'
+buffer = "a bb c_1 한글 한국 é ée x-y foo.bar foo\nfoobar zzfoo\nbb\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'with an indent'
+keys = 'S<Tab>fo<C-n><Esc>'
+buffer = "foo foobar fox\nbar food\nx\nfootball fo\n"
+cursor = [3, 0]
+
+[[case]]
+name = 'on a line opened with an indent'
+keys = 'ofo<C-n><Esc>'
+buffer = "\tfoobar\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'no keyword on a line opened with an indent'
+keys = 'o<C-n><Esc>'
+buffer = "\tfoobar\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'in Replace mode'
+keys = 'Rfo<C-n><Esc>'
+buffer = "xxxxxxxxxxxx\nfoobar\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'other windows and buffers'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, 2 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, 3 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, 6 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-n><C-n><C-n><C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, 7 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-n><C-n><C-n><C-n><C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, 8 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, 10 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, 11 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, 12 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, CTRL-P 1 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-p>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, CTRL-P 2 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-p><C-p>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, CTRL-P 3 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-p><C-p><C-p>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, CTRL-P 6 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-p><C-p><C-p><C-p><C-p><C-p>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, CTRL-P 7 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-p><C-p><C-p><C-p><C-p><C-p><C-p>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, CTRL-P 8 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, CTRL-P 10 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, CTRL-P 11 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'other windows and buffers, CTRL-P 12 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>joaa<C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p><C-p>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'from the last window, 1 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>j<C-w>jOaa<C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'from the last window, 2 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>j<C-w>jOaa<C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'from the last window, 4 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>j<C-w>jOaa<C-n><C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'from the last window, 6 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>j<C-w>jOaa<C-n><C-n><C-n><C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'from the last window, 8 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>j<C-w>jOaa<C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'from the last window, 11 times'
+keys = ':new<CR>iaa4 aa5<Esc>:new<CR>iaa6 aa7<Esc>:enew<CR>iaa8 aa9<Esc>:enew<CR>iaaA aaB<Esc><C-w>j<C-w>jOaa<C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'a word of two buffers is one match'
+keys = ':new<CR>iaa4 aa1<Esc>:vnew<CR>iaa6 aa4 aa7<Esc><C-w>joaa<C-n><C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'a buffer of another tab page'
+keys = ':new<CR>iaa4 aa1<Esc>:tabnew<CR>iaa6 aa7<Esc>gtoaa<C-n><C-n><C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]
+
+[[case]]
+name = 'two windows of one buffer'
+keys = ':new<CR>iaa4 aa5<Esc>:sp<CR>:sp<CR>oaa<C-n><C-n><C-n>'
+buffer = "aa1 aa2\nx\naa3\n"
+cursor = [2, 0]

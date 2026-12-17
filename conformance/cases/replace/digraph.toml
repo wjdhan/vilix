@@ -1,0 +1,403 @@
+# Digraphs: `CTRL-K {char1} {char2}` in Insert mode and in the argument of
+# `r`, `f`, `t`, `F` and `T`; `:digraphs` defines new ones. `{char1} <BS>
+# {char2}` is a digraph only with the option `digraph`, which is off.
+
+[defaults]
+buffer = """
+one two
+three
+"""
+
+# ----- CTRL-K in Insert mode -----
+
+[[case]]
+name = 'CTRL-K a:'
+keys = 'i<C-k>a:<Esc>'
+
+[[case]]
+name = 'the two characters the other way round'
+keys = 'i<C-k>:a<Esc>'
+
+[[case]]
+name = 'no such digraph: the second character'
+keys = 'i<C-k>zq<Esc>'
+
+[[case]]
+name = 'a digraph of two digits'
+keys = 'i<C-k>12x<Esc>'
+
+[[case]]
+name = 'two digraphs of one character'
+keys = 'i<C-k>Eu<C-k>=e<Esc>'
+
+[[case]]
+name = 'a digraph at the end of a line'
+keys = 'A<C-k>o:<C-k>ss<Esc>'
+
+[[case]]
+name = 'a digraph in an empty buffer'
+buffer = ""
+keys = 'i<C-k>e><Esc>'
+
+[[case]]
+name = 'a digraph of a wide character'
+keys = 'i<C-k>a5<C-k>KA<Esc>'
+
+[[case]]
+name = 'a digraph of a control character'
+keys = 'i<C-k>ECx<Esc>'
+
+[[case]]
+name = 'the digraph of the tab with expandtab'
+keys = 'i<C-k>HTx<Esc>'
+options = { expandtab = true }
+
+[[case]]
+name = 'the digraph NU is NUL'
+keys = 'i<C-k>NUx<Esc>'
+
+[[case]]
+name = 'the digraph LF is NUL'
+keys = 'i<C-k>LFx<Esc>'
+
+[[case]]
+name = 'the digraph CR is a carriage return'
+keys = 'i<C-k>CRx<Esc>'
+
+[[case]]
+name = 'the digraph SP is a blank'
+keys = 'i<C-k>SPx<Esc>'
+
+# ----- <Space> and a character -----
+
+[[case]]
+name = '<Space> and a character sets bit 7'
+keys = 'i<C-k><Space>a<Esc>'
+
+[[case]]
+name = 'a character and <Space> sets bit 7'
+keys = 'i<C-k>a<Space>x<Esc>'
+
+[[case]]
+name = '<Space> and a capital'
+keys = 'i<C-k><Space>Ax<Esc>'
+
+[[case]]
+name = '<Space> twice'
+keys = 'i<C-k><Space><Space>x<Esc>'
+
+[[case]]
+name = '<Space> and a character that has bit 7'
+keys = 'i<C-k><Space>äx<Esc>'
+
+[[case]]
+name = '<Space> and a wide character'
+keys = 'i<C-k><Space>글x<Esc>'
+
+# ----- characters that are no part of a digraph -----
+
+[[case]]
+name = 'two wide characters'
+keys = 'i<C-k>한글x<Esc>'
+
+[[case]]
+name = 'a letter and a wide character'
+keys = 'i<C-k>a글x<Esc>'
+
+[[case]]
+name = '<CR> is a character of the digraph'
+keys = 'i<C-k><CR>x<Esc>'
+
+[[case]]
+name = '<CR> as the second character'
+keys = 'i<C-k>a<CR>x<Esc>'
+
+[[case]]
+name = '<Tab> as the first character'
+keys = 'i<C-k><Tab>ax<Esc>'
+
+[[case]]
+name = 'CTRL-A as the first character'
+keys = 'i<C-k><C-a>bx<Esc>'
+
+[[case]]
+name = 'CTRL-A as the second character'
+keys = 'i<C-k>a<C-a>x<Esc>'
+
+[[case]]
+name = 'CTRL-K as the first character'
+keys = 'i<C-k><C-k>a:x<Esc>'
+
+[[case]]
+name = 'CTRL-K as the second character'
+keys = 'i<C-k>a<C-k>:x<Esc>'
+
+[[case]]
+name = 'CTRL-V as the second character'
+keys = 'i<C-k>a<C-v>:x<Esc>'
+
+# ----- <Esc> and keys with no character form -----
+
+[[case]]
+name = '<Esc> gives the digraph up and Insert mode goes on'
+keys = 'i<C-k><Esc>x'
+
+[[case]]
+name = '<Esc> after the first character'
+keys = 'i<C-k>a<Esc>x'
+
+[[case]]
+name = '<Esc> after <Space>'
+keys = 'i<C-k><Space><Esc>x'
+
+[[case]]
+name = '<Up> is the name of the key'
+keys = 'jli<C-k><Up>x<Esc>'
+
+[[case]]
+name = '<Up> as the second character'
+keys = 'jli<C-k>a<Up>x<Esc>'
+
+[[case]]
+name = '<Up> after <Space>'
+keys = 'jli<C-k><Space><Up>x<Esc>'
+
+[[case]]
+name = '<BS> is the name of the key'
+keys = 'ia<C-k><BS>x<Esc>'
+
+[[case]]
+name = '<BS> as the second character'
+keys = 'ia<C-k>a<BS>x<Esc>'
+
+# ----- counts, the dot command, what is typed again -----
+
+[[case]]
+name = 'a count and the dot command'
+keys = '3i<C-k>e:<Esc>j.'
+
+[[case]]
+name = 'a count on a at the end of a line'
+keys = '2A<C-k>Co<C-k>Rg<Esc>'
+
+[[case]]
+name = 'the dot command with a count'
+keys = 'i<C-k>a:<Esc>j3.'
+
+[[case]]
+name = 'a digraph, undone'
+keys = 'i<C-k>a:<C-k>o:<Esc>u'
+
+[[case]]
+name = 'CTRL-A types the digraph again'
+keys = 'i<C-k>12<Esc>ja<C-a><Esc>'
+
+[[case]]
+name = 'a digraph that is a digit begins a number when typed again'
+keys = 'i<C-k>z7<C-k>z7<Esc>j.'
+
+# ----- options -----
+
+[[case]]
+name = 'a digraph breaks a line at textwidth'
+keys = 'A<C-k>a: <C-k>o: <C-k>u:<Esc>'
+options = { textwidth = 8 }
+
+[[case]]
+name = 'a digraph where modifiable is off'
+keys = ':set noma<CR>i<C-k>a:<Esc>'
+
+[[case]]
+name = 'a digraph after an abbreviation that it does not end'
+keys = ':iab ab XX<CR>iab<C-k>a:ab <Esc>'
+
+[[case]]
+name = 'a digraph that is no keyword character ends an abbreviation'
+keys = ':iab ab XX<CR>iab<C-k>SPab<C-k>a:ab <Esc>'
+
+[[case]]
+name = 'a digraph ends an abbreviation at the end of a line'
+keys = ':iab ab XX<CR>A ab<C-k>!I<Esc>'
+
+[[case]]
+name = 'a digraph ends an abbreviation, with a count'
+keys = ':iab ab XX<CR>2Aab<C-k>-M <Esc>'
+
+[[case]]
+name = 'a digraph of Latin-1 ends an abbreviation and text follows'
+keys = ':iab ab XX<CR>iab<C-k>.Mx<Esc>'
+
+[[case]]
+name = 'a digraph ends an abbreviation and Insert mode'
+keys = ':iab ab XX<CR>iab<C-k>-M<Esc>'
+
+# ----- :digraphs -----
+
+[[case]]
+name = ':digraphs defines a digraph, typed in either order'
+keys = ':digraphs zq 9731<CR>i<C-k>zqx<C-k>qzx<Esc>'
+
+[[case]]
+name = ':dig defines several, in place of a default one'
+keys = ':dig zq 9731 a: 65<CR>i<C-k>zq<C-k>a:<C-k>:a<Esc>'
+
+[[case]]
+name = 'a digraph in the order typed goes before one the other way round'
+keys = ':dig :a 66<CR>i<C-k>a:<C-k>:a<Esc>'
+
+[[case]]
+name = ':digraphs with a digraph of a wide character'
+keys = ':digraphs hg 54620<CR>i<C-k>hg<C-k>gh<Esc>'
+
+[[case]]
+name = ':digraphs defines the same digraph twice'
+keys = ':digraphs zq 65 zq 66<CR>i<C-k>zq<Esc>'
+
+[[case]]
+name = ':digraphs with one character defines nothing'
+keys = ':digraphs zq 65 x<CR>i<C-k>zq<C-k>xy<Esc>'
+
+# ----- the argument of r -----
+
+[[case]]
+name = 'r CTRL-K'
+keys = 'r<C-k>a:'
+
+[[case]]
+name = 'r CTRL-K with a count'
+keys = '3r<C-k>e:'
+
+[[case]]
+name = 'r CTRL-K with a count too large'
+keys = '$2r<C-k>e:'
+
+[[case]]
+name = 'r CTRL-K and the dot command'
+keys = 'r<C-k>a:j.'
+
+[[case]]
+name = 'r CTRL-K and no such digraph'
+keys = 'r<C-k>zq'
+
+[[case]]
+name = 'r CTRL-K <Esc> replaces with CTRL-K'
+keys = 'r<C-k><Esc>'
+
+[[case]]
+name = 'r CTRL-K and <Esc> after the first character'
+keys = 'r<C-k>a<Esc>l'
+
+[[case]]
+name = 'r CTRL-K <Up> replaces with CTRL-K'
+keys = 'jr<C-k><Up>'
+
+[[case]]
+name = 'r CTRL-K with the digraph of the tab'
+keys = 'r<C-k>HT'
+options = { expandtab = true }
+
+[[case]]
+name = 'r CTRL-K with the digraph CR'
+keys = 'r<C-k>CR'
+
+[[case]]
+name = 'r CTRL-K with the digraph NU'
+keys = 'r<C-k>NU'
+
+[[case]]
+name = 'r CTRL-K with a digraph of a wide character'
+keys = 'r<C-k>a5'
+
+[[case]]
+name = 'Visual r CTRL-K'
+keys = 'vlr<C-k>o:'
+
+[[case]]
+name = 'linewise Visual r CTRL-K'
+keys = 'Vr<C-k>o:'
+
+[[case]]
+name = 'blockwise Visual r CTRL-K'
+keys = 'l<C-v>jlr<C-k>u:'
+
+# ----- the argument of f, t, F and T -----
+
+[[case]]
+name = 'f CTRL-K'
+buffer = "one ä two ä three ä\n"
+keys = 'f<C-k>a:'
+
+[[case]]
+name = 'f CTRL-K repeated by ;'
+buffer = "one ä two ä three ä\n"
+keys = 'f<C-k>a:;'
+
+[[case]]
+name = 't CTRL-K with a count'
+buffer = "one ä two ä three ä\n"
+keys = '2t<C-k>a:'
+
+[[case]]
+name = 'f CTRL-K with a count too large'
+buffer = "one ä two ä three ä\n"
+keys = '4f<C-k>a:'
+
+[[case]]
+name = 'F CTRL-K with the characters the other way round'
+buffer = "one ä two ä three ä\n"
+keys = '$F<C-k>:a'
+
+[[case]]
+name = 'T CTRL-K repeated by ,'
+buffer = "one ä two ä three ä\n"
+keys = '$T<C-k>a:,'
+
+[[case]]
+name = 'd f CTRL-K and the dot command'
+buffer = "one ä two ä three ä\n"
+keys = 'df<C-k>a:.'
+
+[[case]]
+name = 'c t CTRL-K'
+buffer = "one ä two ä three ä\n"
+keys = 'ct<C-k>a:x<Esc>'
+
+[[case]]
+name = 'f CTRL-K and no such digraph'
+buffer = "one q two\n"
+keys = 'f<C-k>zq'
+
+[[case]]
+name = 'f CTRL-K <Esc> finds nothing'
+buffer = "one ä two ä three ä\n"
+keys = 'f<C-k><Esc>x'
+
+[[case]]
+name = 'f CTRL-K with a defined digraph'
+buffer = "one ☃ two\n"
+keys = ':dig zq 9731<CR>f<C-k>zq'
+
+[[case]]
+name = 'Visual f CTRL-K'
+buffer = "one ä two ä three ä\n"
+keys = 'vf<C-k>a:d'
+
+# ----- {char1} <BS> {char2} -----
+
+[[case]]
+name = '<BS> between two characters is no digraph'
+keys = 'ia<BS>:<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = '<BS> between two characters at the end of a line'
+keys = 'Ae<BS>:<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"
+
+[[case]]
+name = '<BS> between two characters with a count'
+keys = '2ia<BS>:<Esc>'
+skip = ['registers..']
+skip_reason = "the Oracle holds a key with no character form in the register `.` in its internal key bytes; vilix holds it in key notation"

@@ -1,0 +1,222 @@
+# The buffer list on Neovim's default mappings: `]b` (`:bnext`), `[b`
+# (`:bprevious`), `[B` (`:brewind`) and `]B` (`:blast`), and `CTRL-^`, the
+# alternate file. The buffers are the one the case starts in and files
+# that do not exist; each is told from the others by its text. The Ex
+# commands, their messages and what the options `hidden`, `autowrite`,
+# `autoread` and `confirm` do to them are in the Hand-written tests of
+# `helix-term/tests/test/vim/files.rs`.
+
+[defaults]
+buffer = """
+one two
+three
+four
+"""
+
+# ----- ]b -------------------------------------------------------------------
+
+[[case]]
+name = ']b goes to the next buffer'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>:bfirst<CR>]b'
+
+[[case]]
+name = ']b twice'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>:bfirst<CR>]b]b'
+
+[[case]]
+name = ']b with a count'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>:bfirst<CR>2]b'
+
+[[case]]
+name = ']b from the last buffer goes around to the first'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>]b'
+
+[[case]]
+name = ']b with a count goes around the end of the list'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>2]b'
+
+[[case]]
+name = ']b with a count larger than the list'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>7]b'
+
+[[case]]
+name = ']b with one buffer stays'
+cursor = [2, 3]
+keys = ']b'
+
+[[case]]
+name = ']b keeps the cursor of the buffer it comes back to'
+cursor = [2, 3]
+keys = ':e zza<CR>ia<Esc>]b'
+
+[[case]]
+name = ']b in a split shows the buffer in that window only'
+keys = ':e zza<CR>ia<Esc><C-w>s]b'
+
+[[case]]
+name = ']b leaves a changed buffer hidden'
+keys = 'xx:e zza<CR>ia<Esc>]b'
+
+[[case]]
+name = ']b with hidden off stays in a changed buffer'
+keys = ':e zza<CR>ia<Esc>]b'
+options = { hidden = false }
+
+[[case]]
+name = ']b passes a buffer that was deleted'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>:bd! 2<CR>:bfirst<CR>]b'
+
+# ----- [b -------------------------------------------------------------------
+
+[[case]]
+name = '[b goes to the previous buffer'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>[b'
+
+[[case]]
+name = '[b twice'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>[b[b'
+
+[[case]]
+name = '[b with a count'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>2[b'
+
+[[case]]
+name = '[b from the first buffer goes around to the last'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>:bfirst<CR>[b'
+
+[[case]]
+name = '[b with a count goes around the start of the list'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>:bfirst<CR>2[b'
+
+[[case]]
+name = '[b with a count larger than the list'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>8[b'
+
+[[case]]
+name = '[b with one buffer stays'
+cursor = [3, 1]
+keys = '[b'
+
+[[case]]
+name = '[b then ]b'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>[b]b'
+
+[[case]]
+name = '[b in a new, empty buffer'
+keys = ':enew<CR>[b'
+
+# ----- [B -------------------------------------------------------------------
+
+[[case]]
+name = '[B goes to the first buffer'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>[B'
+
+[[case]]
+name = '[B in the first buffer stays'
+cursor = [2, 2]
+keys = ':e zza<CR>ia<Esc>:bfirst<CR>[B'
+
+[[case]]
+name = '[B with a count goes to the buffer of that number'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>2[B'
+
+[[case]]
+name = '[B with the number of the current buffer stays'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>3[B'
+
+[[case]]
+name = '[B with a number no buffer has stays'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>9[B'
+
+[[case]]
+name = '[B with one buffer stays'
+cursor = [3, 2]
+keys = '[B'
+
+# ----- ]B -------------------------------------------------------------------
+
+[[case]]
+name = ']B goes to the last buffer'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>:bfirst<CR>]B'
+
+[[case]]
+name = ']B in the last buffer stays'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>]B'
+
+[[case]]
+name = ']B with a count goes to the buffer of that number'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>1]B'
+
+[[case]]
+name = ']B with the number of the middle buffer'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>2]B'
+
+[[case]]
+name = ']B with a number no buffer has stays'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>:bfirst<CR>7]B'
+
+[[case]]
+name = ']B with one buffer stays'
+cursor = [2, 1]
+keys = ']B'
+
+# ----- CTRL-^ ---------------------------------------------------------------
+
+[[case]]
+name = 'CTRL-^ goes to the alternate file'
+keys = ':e zza<CR>ia<Esc><C-^>'
+
+[[case]]
+name = 'CTRL-^ twice comes back'
+keys = ':e zza<CR>ia<Esc><C-^><C-^>'
+
+[[case]]
+name = 'CTRL-^ keeps the cursor of each buffer'
+cursor = [2, 3]
+keys = ':e zza<CR>ia<CR>bcd<Esc><C-^>'
+
+[[case]]
+name = 'CTRL-^ goes to the buffer the window showed last'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>:bfirst<CR><C-^>'
+
+[[case]]
+name = 'CTRL-^ with a count goes to the buffer of that number'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>1<C-^>'
+
+[[case]]
+name = 'CTRL-^ with the number of the middle buffer'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>2<C-^>'
+
+[[case]]
+name = 'CTRL-^ with a count makes the buffer it leaves the alternate file'
+keys = ':e zza<CR>ia<Esc>:e zzb<CR>ib<Esc>1<C-^><C-^>'
+
+[[case]]
+name = 'CTRL-^ with no alternate file stays'
+cursor = [2, 2]
+keys = '<C-^>'
+
+[[case]]
+name = 'CTRL-^ with a number no buffer has stays'
+keys = ':e zza<CR>ia<Esc>9<C-^>'
+
+[[case]]
+name = 'CTRL-^ with the number of the current buffer stays'
+keys = ':e zza<CR>ia<Esc>2<C-^>'
+
+[[case]]
+name = 'CTRL-^ with hidden off stays in a changed buffer'
+keys = ':e zza<CR>ia<Esc><C-^>'
+options = { hidden = false }
+
+[[case]]
+name = 'CTRL-^ in a split goes to the alternate file of that window'
+keys = ':e zza<CR>ia<Esc><C-w>s<C-^>'
+
+[[case]]
+name = 'the register # is the name of the alternate file'
+keys = ':e zza<CR>:e zzb<CR>"#p'
+
+[[case]]
+name = 'the register # is the alternate file after CTRL-^'
+keys = ':e zza<CR>:e zzb<CR><C-^>"#p'

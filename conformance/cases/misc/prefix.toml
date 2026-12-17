@@ -1,0 +1,134 @@
+# `g{char}`, `z{char}`, `[{char}`, `]{char}` and `CTRL-W {char}`: the keys that
+# begin a command of two keys. After one of them a key that completes no
+# command gives the command up, with its count, and `<Esc>` does so too. The
+# key is never a command of its own: the `x` typed after it is the first.
+
+[defaults]
+buffer = """
+one two three
+four five
+"""
+
+[[product]]
+name = '{prefix}<Esc>{then}'
+keys = '{prefix}<Esc>{then}'
+axes = [
+  [{ prefix = 'g' }, { prefix = 'z' }, { prefix = '[' }, { prefix = ']' }],
+  [{ then = '' }, { then = 'x' }],
+]
+
+[[product]]
+name = 'a count is forgotten: 3{prefix}<Esc>x'
+keys = '3{prefix}<Esc>x'
+axes = [[{ prefix = 'g' }, { prefix = 'z' }, { prefix = '[' }, { prefix = ']' }]]
+
+[[product]]
+name = 'an Operator is given up: d{prefix}<Esc>x'
+keys = 'd{prefix}<Esc>x'
+axes = [[{ prefix = 'g' }, { prefix = '[' }, { prefix = ']' }]]
+
+[[product]]
+name = 'a key that completes no command: {keys}'
+keys = '{keys}'
+axes = [[{ keys = 'gZ' }, { keys = 'zQ' }, { keys = '[Z' }, { keys = ']Z' }, { keys = '3gZ' }, { keys = 'dgZ' }]]
+
+[[product]]
+name = 'on the last character of the last line: {prefix}<Esc>x'
+cursor = [2, 8]
+keys = '{prefix}<Esc>x'
+axes = [[{ prefix = 'g' }, { prefix = 'z' }, { prefix = '[' }, { prefix = ']' }]]
+
+# ----- a key with no binding after the prefix does not act alone -------------
+
+[[product]]
+name = 'no command: {prefix}{key}{then}'
+keys = '{prefix}{key}{then}'
+axes = [
+  [{ prefix = 'g' }, { prefix = 'z' }, { prefix = '[' }, { prefix = ']' }, { prefix = '<C-w>' }, { prefix = '<C-w>g' }, { prefix = '<C-w><C-g>' }],
+  [{ key = 'Z' }, { key = 'x' }, { key = '!' }, { key = '<Del>' }, { key = '<C-y>' }],
+  [{ then = '' }, { then = 'x' }, { then = 'dw' }],
+]
+
+[[product]]
+name = 'no command, with a count: 3{prefix}{key}x'
+keys = '3{prefix}{key}x'
+axes = [
+  [{ prefix = 'g' }, { prefix = 'z' }, { prefix = '[' }, { prefix = ']' }, { prefix = '<C-w>' }, { prefix = '<C-w>g' }],
+  [{ key = 'Z' }, { key = 'x' }],
+]
+
+[[product]]
+name = 'no command, with a register: "a{prefix}{key}x'
+keys = '"a{prefix}{key}x'
+axes = [
+  [{ prefix = 'g' }, { prefix = 'z' }, { prefix = '[' }, { prefix = ']' }, { prefix = '<C-w>' }, { prefix = '<C-w>g' }],
+  [{ key = 'Z' }, { key = 'x' }],
+]
+
+[[product]]
+name = 'no command, on the last character of the last line: {prefix}{key}x'
+cursor = [2, 8]
+keys = '{prefix}{key}x'
+axes = [
+  [{ prefix = 'g' }, { prefix = 'z' }, { prefix = '[' }, { prefix = ']' }, { prefix = '<C-w>' }, { prefix = '<C-w>g' }],
+  [{ key = 'Z' }, { key = 'x' }],
+]
+
+[[product]]
+name = 'no command, in an empty buffer: {prefix}{key}{then}'
+buffer = ''
+keys = '{prefix}{key}{then}'
+axes = [
+  [{ prefix = 'g' }, { prefix = 'z' }, { prefix = '[' }, { prefix = ']' }, { prefix = '<C-w>' }, { prefix = '<C-w>g' }],
+  [{ key = 'Z' }, { key = 'x' }],
+  [{ then = 'ia<Esc>' }],
+]
+
+# Visual mode goes on, with what is selected
+[[product]]
+name = 'no command in Visual mode: {visual}{prefix}{key}{then}'
+keys = '{visual}{prefix}{key}{then}'
+axes = [
+  [{ visual = 'vl' }, { visual = 'V' }, { visual = '<C-v>jl' }],
+  [{ prefix = 'g' }, { prefix = 'z' }, { prefix = '[' }, { prefix = ']' }, { prefix = '<C-w>' }, { prefix = '<C-w>g' }],
+  [{ key = 'Z' }, { key = '!' }],
+  [{ then = '' }, { then = 'd' }],
+]
+
+# the Operator is given up with the command
+[[product]]
+name = 'no command after an Operator: d{prefix}{key}{then}'
+keys = 'd{prefix}{key}{then}'
+axes = [
+  [{ prefix = 'g' }, { prefix = 'z' }, { prefix = '[' }, { prefix = ']' }],
+  [{ key = 'Z' }, { key = 'x' }],
+  [{ then = '' }, { then = 'x' }],
+]
+
+# `CTRL-W` is no Motion: it gives the Operator up and begins no command
+[[product]]
+name = 'CTRL-W after an Operator: {operator}<C-w>{then}'
+keys = '{operator}<C-w>{then}'
+axes = [
+  [{ operator = 'd' }, { operator = '2d' }, { operator = 'gU' }],
+  [{ then = '' }, { then = 'x' }, { then = 'Zx' }, { then = 'jx' }],
+]
+
+# `CTRL-W 0` is no count: `0` is the key with no binding
+[[product]]
+name = 'CTRL-W 0: {keys}'
+keys = '{keys}'
+axes = [[{ keys = '<C-w>0' }, { keys = '<C-w>0x' }, { keys = '<C-w>0sx' }, { keys = '3<C-w>0x' }, { keys = '<C-w>10x' }, { keys = 'v<C-w>0ld' }]]
+
+# `zu` begins the commands that take a spelling back: vilix has none of them,
+# and the key after `zu` is still theirs
+[[product]]
+name = 'zu: {keys}'
+keys = '{keys}'
+axes = [[{ keys = 'zux' }, { keys = 'zuxx' }, { keys = 'zuZx' }, { keys = 'zu<Esc>x' }, { keys = '3zuxx' }, { keys = 'dzuxx' }, { keys = 'vlzuxd' }]]
+
+# `g@` is an Operator: the key after it is its Motion, or gives it up
+[[product]]
+name = 'g@: {keys}'
+keys = '{keys}'
+axes = [[{ keys = 'g@Zx' }, { keys = 'g@<Esc>x' }, { keys = 'g@xx' }, { keys = '3g@Zx' }]]

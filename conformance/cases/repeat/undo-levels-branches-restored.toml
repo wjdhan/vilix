@@ -1,0 +1,1032 @@
+# `undolevels` on a history with branches older than the steps it keeps, and
+# `:undo!` from a revision that is not the newest.
+
+[defaults]
+buffer = """
+one two three four five six seven
+second line
+"""
+
+[[case]]
+name = 'ul=3 xxxuuxx x 3g-'
+keys = 'xxxuuxx:set ul=3<CR>x3g-'
+
+[[case]]
+name = 'ul=3 xxxuuxx x 9g-'
+keys = 'xxxuuxx:set ul=3<CR>x9g-'
+
+[[case]]
+name = 'ul=3 xxxuuxx x 9u'
+keys = 'xxxuuxx:set ul=3<CR>x9u'
+
+[[case]]
+name = 'ul=3 xxxuuxx x :undo 3<CR>'
+keys = 'xxxuuxx:set ul=3<CR>x:undo 3<CR>'
+
+[[case]]
+name = 'ul=3 xxxuuxx x :undo 0<CR>'
+keys = 'xxxuuxx:set ul=3<CR>x:undo 0<CR>'
+
+[[case]]
+name = 'ul=3 xxxuuxx x :earlier 9<CR>'
+keys = 'xxxuuxx:set ul=3<CR>x:earlier 9<CR>'
+
+[[case]]
+name = 'ul=3 xxxuuxx xx 9g-'
+keys = 'xxxuuxx:set ul=3<CR>xx9g-'
+
+[[case]]
+name = 'ul=3 xxxuuxx xx 9u'
+keys = 'xxxuuxx:set ul=3<CR>xx9u'
+
+[[case]]
+name = 'ul=3 xxxuuxx xx :undo 0<CR>'
+keys = 'xxxuuxx:set ul=3<CR>xx:undo 0<CR>'
+
+[[case]]
+name = 'ul=3 xxxuuxx xx :earlier 9<CR>'
+keys = 'xxxuuxx:set ul=3<CR>xx:earlier 9<CR>'
+
+[[case]]
+name = 'ul=3 xxxxuuuxuxx x 9g-'
+keys = 'xxxxuuuxuxx:set ul=3<CR>x9g-'
+
+[[case]]
+name = 'ul=3 xxxxuuuxuxx x 9u'
+keys = 'xxxxuuuxuxx:set ul=3<CR>x9u'
+
+[[case]]
+name = 'ul=3 xxxxuuuxuxx x :undo 0<CR>'
+keys = 'xxxxuuuxuxx:set ul=3<CR>x:undo 0<CR>'
+
+[[case]]
+name = 'ul=3 xxxxuuuxuxx x :earlier 9<CR>'
+keys = 'xxxxuuuxuxx:set ul=3<CR>x:earlier 9<CR>'
+
+[[case]]
+name = 'ul=3 xxxxuuuxuxx xx 9g-'
+keys = 'xxxxuuuxuxx:set ul=3<CR>xx9g-'
+
+[[case]]
+name = 'ul=3 xxxxuuuxuxx xx 9u'
+keys = 'xxxxuuuxuxx:set ul=3<CR>xx9u'
+
+[[case]]
+name = 'ul=3 xxxxuuuxuxx xx :undo 0<CR>'
+keys = 'xxxxuuuxuxx:set ul=3<CR>xx:undo 0<CR>'
+
+[[case]]
+name = 'ul=3 xxxxuuuxuxx xx :earlier 9<CR>'
+keys = 'xxxxuuuxuxx:set ul=3<CR>xx:earlier 9<CR>'
+
+[[case]]
+name = 'ul=3 xxxxuuuxuxx xxxx :earlier 9<CR>:later 9<CR>'
+keys = 'xxxxuuuxuxx:set ul=3<CR>xxxx:earlier 9<CR>:later 9<CR>'
+
+[[case]]
+name = 'ul=3 xxuxuxux x 9g-'
+keys = 'xxuxuxux:set ul=3<CR>x9g-'
+
+[[case]]
+name = 'ul=3 xxuxuxux x uu'
+keys = 'xxuxuxux:set ul=3<CR>xuu'
+
+[[case]]
+name = 'ul=3 xxuxuxux x 9u'
+keys = 'xxuxuxux:set ul=3<CR>x9u'
+
+[[case]]
+name = 'ul=3 xxuxuxux x :undo 0<CR>'
+keys = 'xxuxuxux:set ul=3<CR>x:undo 0<CR>'
+
+[[case]]
+name = 'ul=3 xxuxuxux x g-g-g+'
+keys = 'xxuxuxux:set ul=3<CR>xg-g-g+'
+
+[[case]]
+name = 'ul=3 xxuxuxux x :earlier 9<CR>'
+keys = 'xxuxuxux:set ul=3<CR>x:earlier 9<CR>'
+
+[[case]]
+name = 'ul=3 xxuxuxux x :earlier 2<CR>:later 1<CR>'
+keys = 'xxuxuxux:set ul=3<CR>x:earlier 2<CR>:later 1<CR>'
+
+[[case]]
+name = 'ul=3 xxuxuxux xx 9g-'
+keys = 'xxuxuxux:set ul=3<CR>xx9g-'
+
+[[case]]
+name = 'ul=3 xxuxuxux xx 9u'
+keys = 'xxuxuxux:set ul=3<CR>xx9u'
+
+[[case]]
+name = 'ul=3 xxuxuxux xx :undo 0<CR>'
+keys = 'xxuxuxux:set ul=3<CR>xx:undo 0<CR>'
+
+[[case]]
+name = 'ul=3 xxuxuxux xx :earlier 9<CR>'
+keys = 'xxuxuxux:set ul=3<CR>xx:earlier 9<CR>'
+
+[[case]]
+name = 'ul=3 xxxxuuuuxx x 3g-'
+keys = 'xxxxuuuuxx:set ul=3<CR>x3g-'
+
+[[case]]
+name = 'ul=3 xxxxuuuuxx x 9g-'
+keys = 'xxxxuuuuxx:set ul=3<CR>x9g-'
+
+[[case]]
+name = 'ul=3 xxxxuuuuxx x 9u'
+keys = 'xxxxuuuuxx:set ul=3<CR>x9u'
+
+[[case]]
+name = 'ul=3 xxxxuuuuxx x :undo 4<CR>'
+keys = 'xxxxuuuuxx:set ul=3<CR>x:undo 4<CR>'
+
+[[case]]
+name = 'ul=3 xxxxuuuuxx x :undo 0<CR>'
+keys = 'xxxxuuuuxx:set ul=3<CR>x:undo 0<CR>'
+
+[[case]]
+name = 'ul=3 xxxxuuuuxx x :earlier 9<CR>'
+keys = 'xxxxuuuuxx:set ul=3<CR>x:earlier 9<CR>'
+
+[[case]]
+name = 'ul=3 xxxxuuuuxx xx 9g-'
+keys = 'xxxxuuuuxx:set ul=3<CR>xx9g-'
+
+[[case]]
+name = 'ul=3 xxxxuuuuxx xx 9u'
+keys = 'xxxxuuuuxx:set ul=3<CR>xx9u'
+
+[[case]]
+name = 'ul=3 xxxxuuuuxx xx :undo 0<CR>'
+keys = 'xxxxuuuuxx:set ul=3<CR>xx:undo 0<CR>'
+
+[[case]]
+name = 'ul=3 xxxxuuuuxx xx :earlier 9<CR>'
+keys = 'xxxxuuuuxx:set ul=3<CR>xx:earlier 9<CR>'
+
+[[case]]
+name = 'ul=3 xxxxuuuuxx xxxx :earlier 9<CR>:later 9<CR>'
+keys = 'xxxxuuuuxx:set ul=3<CR>xxxx:earlier 9<CR>:later 9<CR>'
+
+[[case]]
+name = 'ul=3 xxxuuxuuxx x 3g-'
+keys = 'xxxuuxuuxx:set ul=3<CR>x3g-'
+
+[[case]]
+name = 'ul=3 xxxuuxuuxx x 9g-'
+keys = 'xxxuuxuuxx:set ul=3<CR>x9g-'
+
+[[case]]
+name = 'ul=3 xxxuuxuuxx x 9u'
+keys = 'xxxuuxuuxx:set ul=3<CR>x9u'
+
+[[case]]
+name = 'ul=3 xxxuuxuuxx x :undo 4<CR>'
+keys = 'xxxuuxuuxx:set ul=3<CR>x:undo 4<CR>'
+
+[[case]]
+name = 'ul=3 xxxuuxuuxx x :undo 0<CR>'
+keys = 'xxxuuxuuxx:set ul=3<CR>x:undo 0<CR>'
+
+[[case]]
+name = 'ul=3 xxxuuxuuxx x :earlier 9<CR>'
+keys = 'xxxuuxuuxx:set ul=3<CR>x:earlier 9<CR>'
+
+[[case]]
+name = 'ul=3 xxxuuxuuxx xx 9g-'
+keys = 'xxxuuxuuxx:set ul=3<CR>xx9g-'
+
+[[case]]
+name = 'ul=3 xxxuuxuuxx xx 9u'
+keys = 'xxxuuxuuxx:set ul=3<CR>xx9u'
+
+[[case]]
+name = 'ul=3 xxxuuxuuxx xx :undo 0<CR>'
+keys = 'xxxuuxuuxx:set ul=3<CR>xx:undo 0<CR>'
+
+[[case]]
+name = 'ul=3 xxxuuxuuxx xx :earlier 9<CR>'
+keys = 'xxxuuxuuxx:set ul=3<CR>xx:earlier 9<CR>'
+
+[[case]]
+name = 'ul=3 xxxuuxuuxx xxxx :earlier 9<CR>:later 9<CR>'
+keys = 'xxxuuxuuxx:set ul=3<CR>xxxx:earlier 9<CR>:later 9<CR>'
+
+[[case]]
+name = 'ul=2 xxxuuxx x 3g-'
+keys = 'xxxuuxx:set ul=2<CR>x3g-'
+
+[[case]]
+name = 'ul=2 xxxuuxx x 9g-'
+keys = 'xxxuuxx:set ul=2<CR>x9g-'
+
+[[case]]
+name = 'ul=2 xxxuuxx x 9u'
+keys = 'xxxuuxx:set ul=2<CR>x9u'
+
+[[case]]
+name = 'ul=2 xxxuuxx x :undo 0<CR>'
+keys = 'xxxuuxx:set ul=2<CR>x:undo 0<CR>'
+
+[[case]]
+name = 'ul=2 xxxuuxx x :earlier 9<CR>'
+keys = 'xxxuuxx:set ul=2<CR>x:earlier 9<CR>'
+
+[[case]]
+name = 'ul=2 xxxxuuuxuxx x 3g-'
+keys = 'xxxxuuuxuxx:set ul=2<CR>x3g-'
+
+[[case]]
+name = 'ul=2 xxxxuuuxuxx x 9g-'
+keys = 'xxxxuuuxuxx:set ul=2<CR>x9g-'
+
+[[case]]
+name = 'ul=2 xxxxuuuxuxx x 9u'
+keys = 'xxxxuuuxuxx:set ul=2<CR>x9u'
+
+[[case]]
+name = 'ul=2 xxxxuuuxuxx x :undo 0<CR>'
+keys = 'xxxxuuuxuxx:set ul=2<CR>x:undo 0<CR>'
+
+[[case]]
+name = 'ul=2 xxxxuuuxuxx x :earlier 9<CR>'
+keys = 'xxxxuuuxuxx:set ul=2<CR>x:earlier 9<CR>'
+
+[[case]]
+name = 'ul=2 xxxxuuuxuxx xxxx :earlier 9<CR>:later 9<CR>'
+keys = 'xxxxuuuxuxx:set ul=2<CR>xxxx:earlier 9<CR>:later 9<CR>'
+
+[[case]]
+name = 'ul=2 xxuxuxux x 3g-'
+keys = 'xxuxuxux:set ul=2<CR>x3g-'
+
+[[case]]
+name = 'ul=2 xxuxuxux x 9g-'
+keys = 'xxuxuxux:set ul=2<CR>x9g-'
+
+[[case]]
+name = 'ul=2 xxuxuxux x uu'
+keys = 'xxuxuxux:set ul=2<CR>xuu'
+
+[[case]]
+name = 'ul=2 xxuxuxux x 9u'
+keys = 'xxuxuxux:set ul=2<CR>x9u'
+
+[[case]]
+name = 'ul=2 xxuxuxux x :undo 0<CR>'
+keys = 'xxuxuxux:set ul=2<CR>x:undo 0<CR>'
+
+[[case]]
+name = 'ul=2 xxuxuxux x g-g-g+'
+keys = 'xxuxuxux:set ul=2<CR>xg-g-g+'
+
+[[case]]
+name = 'ul=2 xxuxuxux x :earlier 9<CR>'
+keys = 'xxuxuxux:set ul=2<CR>x:earlier 9<CR>'
+
+[[case]]
+name = 'ul=2 xxuxuxux x :earlier 2<CR>:later 1<CR>'
+keys = 'xxuxuxux:set ul=2<CR>x:earlier 2<CR>:later 1<CR>'
+
+[[case]]
+name = 'ul=2 xxuxuxux xx 3g-'
+keys = 'xxuxuxux:set ul=2<CR>xx3g-'
+
+[[case]]
+name = 'ul=2 xxuxuxux xx 9g-'
+keys = 'xxuxuxux:set ul=2<CR>xx9g-'
+
+[[case]]
+name = 'ul=2 xxuxuxux xx 9u'
+keys = 'xxuxuxux:set ul=2<CR>xx9u'
+
+[[case]]
+name = 'ul=2 xxuxuxux xx :undo 0<CR>'
+keys = 'xxuxuxux:set ul=2<CR>xx:undo 0<CR>'
+
+[[case]]
+name = 'ul=2 xxuxuxux xx :earlier 9<CR>'
+keys = 'xxuxuxux:set ul=2<CR>xx:earlier 9<CR>'
+
+[[case]]
+name = 'ul=2 xxxxuuuuxx x 3g-'
+keys = 'xxxxuuuuxx:set ul=2<CR>x3g-'
+
+[[case]]
+name = 'ul=2 xxxxuuuuxx x 9g-'
+keys = 'xxxxuuuuxx:set ul=2<CR>x9g-'
+
+[[case]]
+name = 'ul=2 xxxxuuuuxx x 9u'
+keys = 'xxxxuuuuxx:set ul=2<CR>x9u'
+
+[[case]]
+name = 'ul=2 xxxxuuuuxx x :undo 0<CR>'
+keys = 'xxxxuuuuxx:set ul=2<CR>x:undo 0<CR>'
+
+[[case]]
+name = 'ul=2 xxxxuuuuxx x :earlier 9<CR>'
+keys = 'xxxxuuuuxx:set ul=2<CR>x:earlier 9<CR>'
+
+[[case]]
+name = 'ul=2 xxxxuuuuxx xxxx :earlier 9<CR>:later 9<CR>'
+keys = 'xxxxuuuuxx:set ul=2<CR>xxxx:earlier 9<CR>:later 9<CR>'
+
+[[case]]
+name = 'ul=2 xxxuuxuuxx x 3g-'
+keys = 'xxxuuxuuxx:set ul=2<CR>x3g-'
+
+[[case]]
+name = 'ul=2 xxxuuxuuxx x 9g-'
+keys = 'xxxuuxuuxx:set ul=2<CR>x9g-'
+
+[[case]]
+name = 'ul=2 xxxuuxuuxx x 9u'
+keys = 'xxxuuxuuxx:set ul=2<CR>x9u'
+
+[[case]]
+name = 'ul=2 xxxuuxuuxx x :undo 0<CR>'
+keys = 'xxxuuxuuxx:set ul=2<CR>x:undo 0<CR>'
+
+[[case]]
+name = 'ul=2 xxxuuxuuxx x :earlier 9<CR>'
+keys = 'xxxuuxuuxx:set ul=2<CR>x:earlier 9<CR>'
+
+[[case]]
+name = 'ul=2 xxxuuxuuxx xxxx :earlier 9<CR>:later 9<CR>'
+keys = 'xxxuuxuuxx:set ul=2<CR>xxxx:earlier 9<CR>:later 9<CR>'
+
+[[case]]
+name = 'ul=1 xxxxuuuxuxx xxxx :earlier 9<CR>:later 9<CR>'
+keys = 'xxxxuuuxuxx:set ul=1<CR>xxxx:earlier 9<CR>:later 9<CR>'
+
+[[case]]
+name = 'ul=1 xxuxuxux x g-g-'
+keys = 'xxuxuxux:set ul=1<CR>xg-g-'
+
+[[case]]
+name = 'ul=1 xxuxuxux x 3g-'
+keys = 'xxuxuxux:set ul=1<CR>x3g-'
+
+[[case]]
+name = 'ul=1 xxuxuxux x 9g-'
+keys = 'xxuxuxux:set ul=1<CR>x9g-'
+
+[[case]]
+name = 'ul=1 xxuxuxux x ug-'
+keys = 'xxuxuxux:set ul=1<CR>xug-'
+
+[[case]]
+name = 'ul=1 xxuxuxux x uu'
+keys = 'xxuxuxux:set ul=1<CR>xuu'
+
+[[case]]
+name = 'ul=1 xxuxuxux x 9u'
+keys = 'xxuxuxux:set ul=1<CR>x9u'
+
+[[case]]
+name = 'ul=1 xxuxuxux x :undo 0<CR>'
+keys = 'xxuxuxux:set ul=1<CR>x:undo 0<CR>'
+
+[[case]]
+name = 'ul=1 xxuxuxux x g-g-g+'
+keys = 'xxuxuxux:set ul=1<CR>xg-g-g+'
+
+[[case]]
+name = 'ul=1 xxuxuxux x :earlier 9<CR>'
+keys = 'xxuxuxux:set ul=1<CR>x:earlier 9<CR>'
+
+[[case]]
+name = 'ul=1 xxuxuxux x :earlier 2<CR>:later 1<CR>'
+keys = 'xxuxuxux:set ul=1<CR>x:earlier 2<CR>:later 1<CR>'
+
+[[case]]
+name = 'ul=1 xxxxuuuuxx xxxx :earlier 9<CR>:later 9<CR>'
+keys = 'xxxxuuuuxx:set ul=1<CR>xxxx:earlier 9<CR>:later 9<CR>'
+
+[[case]]
+name = 'ul=1 xxxuuxuuxx xxxx :earlier 9<CR>:later 9<CR>'
+keys = 'xxxuuxuuxx:set ul=1<CR>xxxx:earlier 9<CR>:later 9<CR>'
+
+[[case]]
+name = 'xxxx :undo! 1<CR> xx:undo 5<CR>'
+keys = 'xxxx:undo! 1<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxx :undo! 2<CR> xx:undo 5<CR>'
+keys = 'xxxx:undo! 2<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxx :undo! 0<CR> xx:undo 5<CR>'
+keys = 'xxxx:undo! 0<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxu :undo!<CR> xx:undo 5<CR>'
+keys = 'xxxxu:undo!<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxu :undo!<CR>:undo!<CR> xx:undo 5<CR>'
+keys = 'xxxxu:undo!<CR>:undo!<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxu :undo! 1<CR> '
+keys = 'xxxxu:undo! 1<CR>'
+
+[[case]]
+name = 'xxxxu :undo! 1<CR> <C-r>'
+keys = 'xxxxu:undo! 1<CR><C-r>'
+
+[[case]]
+name = 'xxxxu :undo! 1<CR> x'
+keys = 'xxxxu:undo! 1<CR>x'
+
+[[case]]
+name = 'xxxxu :undo! 1<CR> xu'
+keys = 'xxxxu:undo! 1<CR>xu'
+
+[[case]]
+name = 'xxxxu :undo! 1<CR> xg-'
+keys = 'xxxxu:undo! 1<CR>xg-'
+
+[[case]]
+name = 'xxxxu :undo! 1<CR> g+'
+keys = 'xxxxu:undo! 1<CR>g+'
+
+[[case]]
+name = 'xxxxu :undo! 1<CR> x:undo 3<CR>'
+keys = 'xxxxu:undo! 1<CR>x:undo 3<CR>'
+
+[[case]]
+name = 'xxxxu :undo! 1<CR> x:undo 4<CR>'
+keys = 'xxxxu:undo! 1<CR>x:undo 4<CR>'
+
+[[case]]
+name = 'xxxxu :undo! 1<CR> xx:undo 5<CR>'
+keys = 'xxxxu:undo! 1<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxu :undo! 1<CR> 9g-9g+'
+keys = 'xxxxu:undo! 1<CR>9g-9g+'
+
+[[case]]
+name = 'xxxxu :undo! 1<CR> x9g-9g+'
+keys = 'xxxxu:undo! 1<CR>x9g-9g+'
+
+[[case]]
+name = 'xxxxu :undo! 2<CR> '
+keys = 'xxxxu:undo! 2<CR>'
+
+[[case]]
+name = 'xxxxu :undo! 2<CR> <C-r>'
+keys = 'xxxxu:undo! 2<CR><C-r>'
+
+[[case]]
+name = 'xxxxu :undo! 2<CR> u'
+keys = 'xxxxu:undo! 2<CR>u'
+
+[[case]]
+name = 'xxxxu :undo! 2<CR> x'
+keys = 'xxxxu:undo! 2<CR>x'
+
+[[case]]
+name = 'xxxxu :undo! 2<CR> xu'
+keys = 'xxxxu:undo! 2<CR>xu'
+
+[[case]]
+name = 'xxxxu :undo! 2<CR> xg-'
+keys = 'xxxxu:undo! 2<CR>xg-'
+
+[[case]]
+name = 'xxxxu :undo! 2<CR> g-'
+keys = 'xxxxu:undo! 2<CR>g-'
+
+[[case]]
+name = 'xxxxu :undo! 2<CR> g+'
+keys = 'xxxxu:undo! 2<CR>g+'
+
+[[case]]
+name = 'xxxxu :undo! 2<CR> x:undo 3<CR>'
+keys = 'xxxxu:undo! 2<CR>x:undo 3<CR>'
+
+[[case]]
+name = 'xxxxu :undo! 2<CR> x:undo 4<CR>'
+keys = 'xxxxu:undo! 2<CR>x:undo 4<CR>'
+
+[[case]]
+name = 'xxxxu :undo! 2<CR> xx:undo 5<CR>'
+keys = 'xxxxu:undo! 2<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxu :undo! 2<CR> 9g-9g+'
+keys = 'xxxxu:undo! 2<CR>9g-9g+'
+
+[[case]]
+name = 'xxxxu :undo! 2<CR> x9g-9g+'
+keys = 'xxxxu:undo! 2<CR>x9g-9g+'
+
+[[case]]
+name = 'xxxxu :undo! 3<CR> <C-r>'
+keys = 'xxxxu:undo! 3<CR><C-r>'
+
+[[case]]
+name = 'xxxxu :undo! 3<CR> xg-'
+keys = 'xxxxu:undo! 3<CR>xg-'
+
+[[case]]
+name = 'xxxxu :undo! 3<CR> g+'
+keys = 'xxxxu:undo! 3<CR>g+'
+
+[[case]]
+name = 'xxxxu :undo! 3<CR> xx:undo 5<CR>'
+keys = 'xxxxu:undo! 3<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxu :undo! 3<CR> 9g-9g+'
+keys = 'xxxxu:undo! 3<CR>9g-9g+'
+
+[[case]]
+name = 'xxxxu :undo! 0<CR> xx:undo 5<CR>'
+keys = 'xxxxu:undo! 0<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxuu :undo!<CR> xx:undo 5<CR>'
+keys = 'xxxxuu:undo!<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxuu :undo!<CR>:undo!<CR> xx:undo 5<CR>'
+keys = 'xxxxuu:undo!<CR>:undo!<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxuu :undo! 1<CR> '
+keys = 'xxxxuu:undo! 1<CR>'
+
+[[case]]
+name = 'xxxxuu :undo! 1<CR> <C-r>'
+keys = 'xxxxuu:undo! 1<CR><C-r>'
+
+[[case]]
+name = 'xxxxuu :undo! 1<CR> x'
+keys = 'xxxxuu:undo! 1<CR>x'
+
+[[case]]
+name = 'xxxxuu :undo! 1<CR> xu'
+keys = 'xxxxuu:undo! 1<CR>xu'
+
+[[case]]
+name = 'xxxxuu :undo! 1<CR> xg-'
+keys = 'xxxxuu:undo! 1<CR>xg-'
+
+[[case]]
+name = 'xxxxuu :undo! 1<CR> g+'
+keys = 'xxxxuu:undo! 1<CR>g+'
+
+[[case]]
+name = 'xxxxuu :undo! 1<CR> x:undo 3<CR>'
+keys = 'xxxxuu:undo! 1<CR>x:undo 3<CR>'
+
+[[case]]
+name = 'xxxxuu :undo! 1<CR> x:undo 4<CR>'
+keys = 'xxxxuu:undo! 1<CR>x:undo 4<CR>'
+
+[[case]]
+name = 'xxxxuu :undo! 1<CR> xx:undo 5<CR>'
+keys = 'xxxxuu:undo! 1<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxuu :undo! 1<CR> 9g-9g+'
+keys = 'xxxxuu:undo! 1<CR>9g-9g+'
+
+[[case]]
+name = 'xxxxuu :undo! 1<CR> x9g-9g+'
+keys = 'xxxxuu:undo! 1<CR>x9g-9g+'
+
+[[case]]
+name = 'xxxxuu :undo! 2<CR> <C-r>'
+keys = 'xxxxuu:undo! 2<CR><C-r>'
+
+[[case]]
+name = 'xxxxuu :undo! 2<CR> xg-'
+keys = 'xxxxuu:undo! 2<CR>xg-'
+
+[[case]]
+name = 'xxxxuu :undo! 2<CR> g+'
+keys = 'xxxxuu:undo! 2<CR>g+'
+
+[[case]]
+name = 'xxxxuu :undo! 2<CR> x:undo 4<CR>'
+keys = 'xxxxuu:undo! 2<CR>x:undo 4<CR>'
+
+[[case]]
+name = 'xxxxuu :undo! 2<CR> xx:undo 5<CR>'
+keys = 'xxxxuu:undo! 2<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxuu :undo! 2<CR> 9g-9g+'
+keys = 'xxxxuu:undo! 2<CR>9g-9g+'
+
+[[case]]
+name = 'xxxxuu :undo! 0<CR> xx:undo 5<CR>'
+keys = 'xxxxuu:undo! 0<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxuuu :undo!<CR> xx:undo 5<CR>'
+keys = 'xxxxuuu:undo!<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxuuu :undo!<CR>:undo!<CR> xx:undo 5<CR>'
+keys = 'xxxxuuu:undo!<CR>:undo!<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxuuu :undo! 1<CR> <C-r>'
+keys = 'xxxxuuu:undo! 1<CR><C-r>'
+
+[[case]]
+name = 'xxxxuuu :undo! 1<CR> xg-'
+keys = 'xxxxuuu:undo! 1<CR>xg-'
+
+[[case]]
+name = 'xxxxuuu :undo! 1<CR> g+'
+keys = 'xxxxuuu:undo! 1<CR>g+'
+
+[[case]]
+name = 'xxxxuuu :undo! 1<CR> x:undo 3<CR>'
+keys = 'xxxxuuu:undo! 1<CR>x:undo 3<CR>'
+
+[[case]]
+name = 'xxxxuuu :undo! 1<CR> x:undo 4<CR>'
+keys = 'xxxxuuu:undo! 1<CR>x:undo 4<CR>'
+
+[[case]]
+name = 'xxxxuuu :undo! 1<CR> xx:undo 5<CR>'
+keys = 'xxxxuuu:undo! 1<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxuuu :undo! 1<CR> 9g-9g+'
+keys = 'xxxxuuu:undo! 1<CR>9g-9g+'
+
+[[case]]
+name = 'xxxxuuu :undo! 0<CR> xx:undo 5<CR>'
+keys = 'xxxxuuu:undo! 0<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxuuuu :undo!<CR> xx:undo 5<CR>'
+keys = 'xxxxuuuu:undo!<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxuuuu :undo!<CR>:undo!<CR> xx:undo 5<CR>'
+keys = 'xxxxuuuu:undo!<CR>:undo!<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxuuuu :undo! 0<CR> <C-r>'
+keys = 'xxxxuuuu:undo! 0<CR><C-r>'
+
+[[case]]
+name = 'xxxxuuuu :undo! 0<CR> xg-'
+keys = 'xxxxuuuu:undo! 0<CR>xg-'
+
+[[case]]
+name = 'xxxxuuuu :undo! 0<CR> g+'
+keys = 'xxxxuuuu:undo! 0<CR>g+'
+
+[[case]]
+name = 'xxxxuuuu :undo! 0<CR> x:undo 3<CR>'
+keys = 'xxxxuuuu:undo! 0<CR>x:undo 3<CR>'
+
+[[case]]
+name = 'xxxxuuuu :undo! 0<CR> x:undo 4<CR>'
+keys = 'xxxxuuuu:undo! 0<CR>x:undo 4<CR>'
+
+[[case]]
+name = 'xxxxuuuu :undo! 0<CR> xx:undo 5<CR>'
+keys = 'xxxxuuuu:undo! 0<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxxuuuu :undo! 0<CR> 9g-9g+'
+keys = 'xxxxuuuu:undo! 0<CR>9g-9g+'
+
+[[case]]
+name = 'xxxuux :undo!<CR> <C-r>'
+keys = 'xxxuux:undo!<CR><C-r>'
+
+[[case]]
+name = 'xxxuux :undo!<CR> xg-'
+keys = 'xxxuux:undo!<CR>xg-'
+
+[[case]]
+name = 'xxxuux :undo!<CR> g+'
+keys = 'xxxuux:undo!<CR>g+'
+
+[[case]]
+name = 'xxxuux :undo!<CR> x:undo 3<CR>'
+keys = 'xxxuux:undo!<CR>x:undo 3<CR>'
+
+[[case]]
+name = 'xxxuux :undo!<CR> 9g-9g+'
+keys = 'xxxuux:undo!<CR>9g-9g+'
+
+[[case]]
+name = 'xxxuux :undo! 1<CR> <C-r>'
+keys = 'xxxuux:undo! 1<CR><C-r>'
+
+[[case]]
+name = 'xxxuux :undo! 1<CR> xg-'
+keys = 'xxxuux:undo! 1<CR>xg-'
+
+[[case]]
+name = 'xxxuux :undo! 1<CR> g+'
+keys = 'xxxuux:undo! 1<CR>g+'
+
+[[case]]
+name = 'xxxuux :undo! 1<CR> x:undo 3<CR>'
+keys = 'xxxuux:undo! 1<CR>x:undo 3<CR>'
+
+[[case]]
+name = 'xxxuux :undo! 1<CR> 9g-9g+'
+keys = 'xxxuux:undo! 1<CR>9g-9g+'
+
+[[case]]
+name = 'xxxuux :undo! 0<CR> xx:undo 5<CR>'
+keys = 'xxxuux:undo! 0<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxuuxu :undo!<CR> xx:undo 5<CR>'
+keys = 'xxxuuxu:undo!<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxuuxu :undo!<CR>:undo!<CR> xx:undo 5<CR>'
+keys = 'xxxuuxu:undo!<CR>:undo!<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxuuxu :undo! 1<CR> <C-r>'
+keys = 'xxxuuxu:undo! 1<CR><C-r>'
+
+[[case]]
+name = 'xxxuuxu :undo! 1<CR> xg-'
+keys = 'xxxuuxu:undo! 1<CR>xg-'
+
+[[case]]
+name = 'xxxuuxu :undo! 1<CR> g+'
+keys = 'xxxuuxu:undo! 1<CR>g+'
+
+[[case]]
+name = 'xxxuuxu :undo! 1<CR> x:undo 3<CR>'
+keys = 'xxxuuxu:undo! 1<CR>x:undo 3<CR>'
+
+[[case]]
+name = 'xxxuuxu :undo! 1<CR> xx:undo 5<CR>'
+keys = 'xxxuuxu:undo! 1<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxuuxu :undo! 1<CR> 9g-9g+'
+keys = 'xxxuuxu:undo! 1<CR>9g-9g+'
+
+[[case]]
+name = 'xxxuuxu :undo! 0<CR> xx:undo 5<CR>'
+keys = 'xxxuuxu:undo! 0<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxuuxxg-g- :undo!<CR> g+'
+keys = 'xxxuuxxg-g-:undo!<CR>g+'
+
+[[case]]
+name = 'xxxuuxxg-g- :undo!<CR>:undo!<CR> <C-r>'
+keys = 'xxxuuxxg-g-:undo!<CR>:undo!<CR><C-r>'
+
+[[case]]
+name = 'xxxuuxxg-g- :undo!<CR>:undo!<CR> xg-'
+keys = 'xxxuuxxg-g-:undo!<CR>:undo!<CR>xg-'
+
+[[case]]
+name = 'xxxuuxxg-g- :undo!<CR>:undo!<CR> g+'
+keys = 'xxxuuxxg-g-:undo!<CR>:undo!<CR>g+'
+
+[[case]]
+name = 'xxxuuxxg-g- :undo!<CR>:undo!<CR> 9g-9g+'
+keys = 'xxxuuxxg-g-:undo!<CR>:undo!<CR>9g-9g+'
+
+[[case]]
+name = 'xxxuuxxg-g- :undo! 1<CR> <C-r>'
+keys = 'xxxuuxxg-g-:undo! 1<CR><C-r>'
+
+[[case]]
+name = 'xxxuuxxg-g- :undo! 1<CR> xg-'
+keys = 'xxxuuxxg-g-:undo! 1<CR>xg-'
+
+[[case]]
+name = 'xxxuuxxg-g- :undo! 1<CR> g+'
+keys = 'xxxuuxxg-g-:undo! 1<CR>g+'
+
+[[case]]
+name = 'xxxuuxxg-g- :undo! 1<CR> 9g-9g+'
+keys = 'xxxuuxxg-g-:undo! 1<CR>9g-9g+'
+
+[[case]]
+name = 'xxxuuxxg-g- :undo! 2<CR> g+'
+keys = 'xxxuuxxg-g-:undo! 2<CR>g+'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo!<CR> xx:undo 5<CR>'
+keys = 'xxxx:undo 2<CR>:undo!<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo!<CR>:undo!<CR> xx:undo 5<CR>'
+keys = 'xxxx:undo 2<CR>:undo!<CR>:undo!<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 1<CR> '
+keys = 'xxxx:undo 2<CR>:undo! 1<CR>'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 1<CR> <C-r>'
+keys = 'xxxx:undo 2<CR>:undo! 1<CR><C-r>'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 1<CR> x'
+keys = 'xxxx:undo 2<CR>:undo! 1<CR>x'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 1<CR> xu'
+keys = 'xxxx:undo 2<CR>:undo! 1<CR>xu'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 1<CR> xg-'
+keys = 'xxxx:undo 2<CR>:undo! 1<CR>xg-'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 1<CR> g+'
+keys = 'xxxx:undo 2<CR>:undo! 1<CR>g+'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 1<CR> x:undo 3<CR>'
+keys = 'xxxx:undo 2<CR>:undo! 1<CR>x:undo 3<CR>'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 1<CR> x:undo 4<CR>'
+keys = 'xxxx:undo 2<CR>:undo! 1<CR>x:undo 4<CR>'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 1<CR> xx:undo 5<CR>'
+keys = 'xxxx:undo 2<CR>:undo! 1<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 1<CR> 9g-9g+'
+keys = 'xxxx:undo 2<CR>:undo! 1<CR>9g-9g+'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 1<CR> x9g-9g+'
+keys = 'xxxx:undo 2<CR>:undo! 1<CR>x9g-9g+'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 2<CR> <C-r>'
+keys = 'xxxx:undo 2<CR>:undo! 2<CR><C-r>'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 2<CR> xg-'
+keys = 'xxxx:undo 2<CR>:undo! 2<CR>xg-'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 2<CR> g+'
+keys = 'xxxx:undo 2<CR>:undo! 2<CR>g+'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 2<CR> x:undo 4<CR>'
+keys = 'xxxx:undo 2<CR>:undo! 2<CR>x:undo 4<CR>'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 2<CR> xx:undo 5<CR>'
+keys = 'xxxx:undo 2<CR>:undo! 2<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 2<CR> 9g-9g+'
+keys = 'xxxx:undo 2<CR>:undo! 2<CR>9g-9g+'
+
+[[case]]
+name = 'xxxx:undo 2<CR> :undo! 0<CR> xx:undo 5<CR>'
+keys = 'xxxx:undo 2<CR>:undo! 0<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxuuxx:undo 3<CR> :undo!<CR> g+'
+keys = 'xxxuuxx:undo 3<CR>:undo!<CR>g+'
+
+[[case]]
+name = 'xxxuuxx:undo 3<CR> :undo!<CR>:undo!<CR> <C-r>'
+keys = 'xxxuuxx:undo 3<CR>:undo!<CR>:undo!<CR><C-r>'
+
+[[case]]
+name = 'xxxuuxx:undo 3<CR> :undo!<CR>:undo!<CR> xg-'
+keys = 'xxxuuxx:undo 3<CR>:undo!<CR>:undo!<CR>xg-'
+
+[[case]]
+name = 'xxxuuxx:undo 3<CR> :undo!<CR>:undo!<CR> g+'
+keys = 'xxxuuxx:undo 3<CR>:undo!<CR>:undo!<CR>g+'
+
+[[case]]
+name = 'xxxuuxx:undo 3<CR> :undo!<CR>:undo!<CR> 9g-9g+'
+keys = 'xxxuuxx:undo 3<CR>:undo!<CR>:undo!<CR>9g-9g+'
+
+[[case]]
+name = 'xxxuuxx:undo 3<CR> :undo! 1<CR> <C-r>'
+keys = 'xxxuuxx:undo 3<CR>:undo! 1<CR><C-r>'
+
+[[case]]
+name = 'xxxuuxx:undo 3<CR> :undo! 1<CR> xg-'
+keys = 'xxxuuxx:undo 3<CR>:undo! 1<CR>xg-'
+
+[[case]]
+name = 'xxxuuxx:undo 3<CR> :undo! 1<CR> g+'
+keys = 'xxxuuxx:undo 3<CR>:undo! 1<CR>g+'
+
+[[case]]
+name = 'xxxuuxx:undo 3<CR> :undo! 1<CR> 9g-9g+'
+keys = 'xxxuuxx:undo 3<CR>:undo! 1<CR>9g-9g+'
+
+[[case]]
+name = 'xxxuuxx:undo 3<CR> :undo! 2<CR> g+'
+keys = 'xxxuuxx:undo 3<CR>:undo! 2<CR>g+'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo!<CR> <C-r>'
+keys = 'xxxuuxx:undo 2<CR>:undo!<CR><C-r>'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo!<CR> xg-'
+keys = 'xxxuuxx:undo 2<CR>:undo!<CR>xg-'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo!<CR> g+'
+keys = 'xxxuuxx:undo 2<CR>:undo!<CR>g+'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo!<CR> 9g-9g+'
+keys = 'xxxuuxx:undo 2<CR>:undo!<CR>9g-9g+'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo! 1<CR> '
+keys = 'xxxuuxx:undo 2<CR>:undo! 1<CR>'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo! 1<CR> <C-r>'
+keys = 'xxxuuxx:undo 2<CR>:undo! 1<CR><C-r>'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo! 1<CR> x'
+keys = 'xxxuuxx:undo 2<CR>:undo! 1<CR>x'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo! 1<CR> xu'
+keys = 'xxxuuxx:undo 2<CR>:undo! 1<CR>xu'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo! 1<CR> xg-'
+keys = 'xxxuuxx:undo 2<CR>:undo! 1<CR>xg-'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo! 1<CR> g+'
+keys = 'xxxuuxx:undo 2<CR>:undo! 1<CR>g+'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo! 1<CR> x:undo 3<CR>'
+keys = 'xxxuuxx:undo 2<CR>:undo! 1<CR>x:undo 3<CR>'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo! 1<CR> x:undo 4<CR>'
+keys = 'xxxuuxx:undo 2<CR>:undo! 1<CR>x:undo 4<CR>'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo! 1<CR> xx:undo 5<CR>'
+keys = 'xxxuuxx:undo 2<CR>:undo! 1<CR>xx:undo 5<CR>'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo! 1<CR> 9g-9g+'
+keys = 'xxxuuxx:undo 2<CR>:undo! 1<CR>9g-9g+'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo! 1<CR> x9g-9g+'
+keys = 'xxxuuxx:undo 2<CR>:undo! 1<CR>x9g-9g+'
+
+[[case]]
+name = 'xxxuuxx:undo 2<CR> :undo! 2<CR> <C-r>'
+keys = 'xxxuuxx:undo 2<CR>:undo! 2<CR><C-r>'
+
+[[case]]
+name = 'xxxuuxx:undo 1<CR> :undo! 1<CR> <C-r>'
+keys = 'xxxuuxx:undo 1<CR>:undo! 1<CR><C-r>'
+
+[[case]]
+name = 'xxxuuxx:undo 1<CR> :undo! 1<CR> xg-'
+keys = 'xxxuuxx:undo 1<CR>:undo! 1<CR>xg-'
+
+[[case]]
+name = 'xxxuuxx:undo 1<CR> :undo! 1<CR> g+'
+keys = 'xxxuuxx:undo 1<CR>:undo! 1<CR>g+'
+
+[[case]]
+name = 'xxxuuxx:undo 1<CR> :undo! 1<CR> x:undo 3<CR>'
+keys = 'xxxuuxx:undo 1<CR>:undo! 1<CR>x:undo 3<CR>'
+
+[[case]]
+name = 'xxxuuxx:undo 1<CR> :undo! 1<CR> 9g-9g+'
+keys = 'xxxuuxx:undo 1<CR>:undo! 1<CR>9g-9g+'

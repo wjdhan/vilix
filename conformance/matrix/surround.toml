@@ -1,0 +1,7 @@
+# Conformance matrix, family `surround`: surround and tree-sitter Text objects.
+#
+# This family has no entry. `ys`, `ds`, `cs` and the Text objects `af`, `if`,
+# `ac`, `ic`, `aa`, `ia` are Inherited features on key sequences the Oracle
+# leaves unbound, so no Oracle binding is theirs to classify and no Golden
+# can pin them. `helix-term/tests/test/vim/surround.rs` checks that the
+# matrix lists none of these keys, and holds their Hand-written tests.

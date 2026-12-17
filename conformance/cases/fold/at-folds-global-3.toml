@@ -1,0 +1,23 @@
+# `:g` and `:v` at closed folds, and an undo and a redo of them.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = 'F: :2,8v/x\|y/normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/x\|y/normal yyp<CR>u<C-r>'
+
+[[case]]
+name = 'F: :2,8v/^  /normal yyp<CR>u<C-r>'
+keys = ':3,5fold<CR>:7,8fold<CR>zR:2,8v/^  /normal yyp<CR>u<C-r>'

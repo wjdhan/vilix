@@ -1,0 +1,42 @@
+[defaults]
+buffer = "one two\nthree four\nfive\n"
+
+[[case]]
+name = "d/two<C-f><CR>"
+keys = "d/two<C-f><CR>"
+
+[[case]]
+name = "d/tw<C-f>ao<CR>l"
+keys = "d/tw<C-f>ao<CR>l"
+
+[[case]]
+name = "d/two<C-f><CR>w"
+keys = "d/two<C-f><CR>w"
+
+[[case]]
+name = "d/two<C-f><CR>2l"
+keys = "d/two<C-f><CR>2l"
+
+[[case]]
+name = "d/nothing<C-f><CR>"
+keys = "d/nothing<C-f><CR>"
+
+[[case]]
+name = "d/two<C-f>:q<CR>x"
+keys = "d/two<C-f>:q<CR>x"
+
+[[case]]
+name = 'the edited pattern leaves the operator waiting'
+keys = 'd/tw<C-f>ao<CR>'
+
+[[case]]
+name = 'backward search then backward motion'
+keys = 'G$d?two<C-f><CR>h'
+
+[[case]]
+name = 'vertical motion after search'
+keys = 'd/two<C-f><CR>j'
+
+[[case]]
+name = 'a search with one match can wrap to its origin'
+keys = 'd/one<C-f><CR>l'

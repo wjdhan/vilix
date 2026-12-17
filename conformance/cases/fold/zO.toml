@@ -1,0 +1,270 @@
+# `zO` (`:help zO`): opens every fold that holds the line of the cursor,
+# and of the outermost closed one all the folds in it too. A count changes
+# nothing. In Visual mode it does so at every line selected.
+
+[defaults]
+buffer = """
+one
+  two words here
+three
+
+  five
+six
+seven seven
+eight
+nine
+ten
+"""
+
+[[product]]
+name = 'no fold: {keys}'
+keys = '{keys}'
+axes = [
+  [
+    { keys = 'zO' },
+    { keys = '3zO' },
+    { keys = 'GzO' },
+    { keys = 'zOx' },
+    { keys = ':2,3fold<CR>zO' },
+    { keys = ':2,3fold<CR>4GzOx' },
+  ],
+]
+
+[[case]]
+name = 'no fold in an empty buffer'
+keys = 'zO'
+buffer = ""
+
+[[case]]
+name = 'a fold of one line in an empty buffer'
+keys = ':fold<CR>zO:set fml=0<CR>'
+buffer = ""
+
+# four folds: 2-8 holds 3-6, which holds 4-5; and 9-10
+[[product]]
+name = 'closed, nested: {keys} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}{then}'
+axes = [
+  [
+    { keys = '4GzO' },
+    { keys = '2GzO' },
+    { keys = '7GzO' },
+    { keys = '8GzO' },
+    { keys = '3GzO' },
+    { keys = '4G3zO' },
+    { keys = '9GzO' },
+    { keys = '10GzO' },
+    { keys = '1GzO' },
+    { keys = 'GzO' },
+    { keys = '4GzO9GzO' },
+    { keys = '7GzO4GzO' },
+    { keys = ':1,2fold<CR>:1,8fold<CR>zO' },
+    { keys = ':1,2fold<CR>:1,8fold<CR>zozO' },
+    { keys = ':1,2fold<CR>:1,8fold<CR>4GzOzC1Gzozo' },
+  ],
+  [
+    { then = '' },
+    { then = 'zo' },
+    { then = 'zc' },
+  ],
+]
+
+[[product]]
+name = 'open, nested: {keys} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>4GzO{keys}{then}'
+axes = [
+  [
+    { keys = 'zO' },
+    { keys = '7GzczO' },
+    { keys = '4GzczO' },
+    { keys = '4GzCzO' },
+    { keys = '4GzC7GzO' },
+    { keys = '4Gzc7Gzc4GzO' },
+    { keys = '9GzO' },
+    { keys = '4GzC3GzO' },
+  ],
+  [
+    { then = '' },
+    { then = 'zo' },
+    { then = 'zc' },
+  ],
+]
+
+# one fold open, the folds in it closed
+[[product]]
+name = 'half open: {keys} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>4Gzo{keys}{then}'
+axes = [
+  [
+    { keys = 'zO' },
+    { keys = '7GzO' },
+    { keys = '3GzO' },
+    { keys = '5GzO' },
+    { keys = '2GzO' },
+    { keys = '9GzO' },
+  ],
+  [
+    { then = '' },
+    { then = 'zo' },
+    { then = 'zc' },
+  ],
+]
+
+# folds that foldlevel opens and closes
+[[product]]
+name = 'foldlevel {level}: {keys} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>:set fdl={level}<CR>{keys}{then}'
+axes = [
+  [
+    { level = '1' },
+    { level = '2' },
+  ],
+  [
+    { keys = '4GzO' },
+    { keys = '7GzO' },
+    { keys = '4GzczO' },
+    { keys = '4GzCzO' },
+    { keys = '3GzO' },
+    { keys = '9GzO' },
+    { keys = '4GzCzozO' },
+  ],
+  [
+    { then = '' },
+    { then = 'zo' },
+    { then = 'zX' },
+  ],
+]
+
+# a closed fold of no more lines than foldminlines is displayed open
+[[product]]
+name = 'foldminlines {fml}, then {after}: {keys} then {then}'
+keys = ':set fml={fml}<CR>:4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}:set fml={after}<CR>{then}'
+axes = [
+  [
+    { fml = '0' },
+    { fml = '4' },
+  ],
+  [
+    { keys = '4GzO' },
+    { keys = '9GzO' },
+    { keys = '7GzO' },
+    { keys = '3GzO' },
+  ],
+  [
+    { after = '0' },
+    { after = '1' },
+  ],
+  [
+    { then = '' },
+    { then = 'zo' },
+  ],
+]
+
+[[product]]
+name = 'nofoldenable: {keys} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>:set nofen<CR>{keys}{then}'
+axes = [
+  [
+    { keys = '4GzO' },
+    { keys = '2GzO' },
+    { keys = '7GzO' },
+    { keys = '8GzO' },
+    { keys = '3GzO' },
+    { keys = '4G3zO' },
+    { keys = '4GzOzO' },
+    { keys = '4GzO7GzczO' },
+    { keys = '4GzO4GzczO' },
+    { keys = '4GzO4GzCzO' },
+  ],
+  [
+    { then = '' },
+    { then = 'zN' },
+    { then = 'zNzo' },
+  ],
+]
+
+[[product]]
+name = 'pinned nofoldenable: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldenable = false }
+axes = [
+  [
+    { keys = '4GzO' },
+    { keys = '2GzO' },
+    { keys = '7GzO' },
+    { keys = '8GzO' },
+  ],
+]
+
+[[product]]
+name = 'pinned foldlevel: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldlevel = 2 }
+axes = [
+  [
+    { keys = '' },
+    { keys = '4GzO' },
+    { keys = '7GzO' },
+    { keys = '4GzczO' },
+    { keys = '4GzCzO' },
+    { keys = '3GzO' },
+  ],
+]
+
+[[product]]
+name = 'pinned foldminlines: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{keys}'
+options = { foldminlines = 4 }
+axes = [
+  [
+    { keys = '' },
+    { keys = '4GzO' },
+    { keys = '2GzO' },
+    { keys = '7GzO' },
+    { keys = '8GzO' },
+    { keys = '3GzO' },
+  ],
+]
+
+# in Visual mode: at every line selected. No end of what is selected is
+# in a closed fold.
+[[product]]
+name = 'Visual, {state}: {sel} then {then}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:9,10fold<CR>{state}{sel}zO{then}'
+axes = [
+  [
+    { state = '9Gzo4GzO' },
+    { state = '9Gzo4GzOzc' },
+    { state = '9Gzo4GzO3Gzc' },
+    { state = 'zR' },
+  ],
+  [
+    { sel = '2GV8G' },
+    { sel = '1GVG' },
+    { sel = '2Gv7G' },
+    { sel = '8GV2G' },
+    { sel = '7GV8G' },
+    { sel = '1GV2G' },
+    { sel = '2G<C-v>7G' },
+    { sel = '1GV' },
+    { sel = '9GV' },
+    { sel = '2GV' },
+  ],
+  [
+    { then = '' },
+    { then = 'zo' },
+  ],
+]
+
+[[product]]
+name = 'Visual, no fold: {keys}'
+keys = '{keys}'
+axes = [
+  [
+    { keys = 'VzO' },
+    { keys = 'VGzO' },
+    { keys = 'vGzO' },
+    { keys = ':2,3fold<CR>4GVzO' },
+    { keys = ':2,3fold<CR>4GVGzO' },
+  ],
+]

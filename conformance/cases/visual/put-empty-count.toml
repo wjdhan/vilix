@@ -1,0 +1,18 @@
+[defaults]
+buffer = "alpha beta\n  delta\nomega\n"
+
+[[case]]
+name = 'counted put from a missing register deletes the characters once'
+keys = 'yiwvl"a3p'
+
+[[case]]
+name = 'counted preserving put deletes the last line once'
+keys = 'yiwGV"b3P'
+
+[[case]]
+name = 'reselect after a missing put at the end of a line'
+keys = 'yiw$v"apgv'
+
+[[case]]
+name = 'reselect after a missing put over an indented line'
+keys = 'yiwjV"bPgv'

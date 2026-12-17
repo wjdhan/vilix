@@ -1,0 +1,43 @@
+# One character of a pattern (`.`, a collection, a class) matches a
+# character of the text with the composing characters that follow it.
+
+[[product]]
+name = '{key}{pat} then {then} from {at}'
+keys = '{at}{key}{pat}<CR>{then}'
+buffer = "e\u0301x a\u0300\u0301b cafe\u0301 y\nxe\u0301 e e\u0301e\n"
+axes = [
+  [{ at = 'gg0' }, { at = 'G$' }],
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = 'e.' }, { pat = '.x' }, { pat = '[a-z]x' }, { pat = '[a-z]b' }, { pat = 'a.' }, { pat = '\a ' }, { pat = '\l\l' }, { pat = 'e\>' }, { pat = 'e' }, { pat = 'e\%u301' }, { pat = '[e]e' }, { pat = '\w$' }, { pat = 'f. ' }, { pat = 'e*' }, { pat = '[^x] ' }, { pat = '\ae' }, { pat = 'e\+' }, { pat = 'e\{2}' }, { pat = 'x.\=' }, { pat = '\S\s' }, { pat = '\k\k' }, { pat = 'e\zs.' }, { pat = '.\zeb' }, { pat = '\Ve' }, { pat = '\ve.' }, { pat = '\%u65 ' }],
+  [{ then = '' }, { then = 'n' }, { then = '2n' }, { then = 'N' }, { then = 'dgn' }],
+]
+
+[[product]]
+name = '{op}{key}{pat}{off}'
+keys = '{op}{key}{pat}{sep}{off}<CR>'
+buffer = "e\u0301x a\u0300\u0301b cafe\u0301 y\nxe\u0301 e e\u0301e\n"
+axes = [
+  [{ op = 'd' }, { op = 'y' }, { op = '' }],
+  [{ key = '/', sep = '/' }, { key = '?', sep = '?' }],
+  [{ pat = '[a-z]b' }, { pat = '.x' }, { pat = 'f.' }, { pat = 'e' }, { pat = 'a.' }],
+  [{ off = '' }, { off = 'e' }, { off = 'e+1' }, { off = 's+1' }],
+]
+
+[[product]]
+name = '{key}{pat} then {then} from {at} in emoji'
+keys = '{at}{key}{pat}<CR>{then}'
+buffer = "a\U0001F468\u200D\U0001F469\u200D\U0001F467x \U0001F1F0\U0001F1F7y \U0001F44D\U0001F3FDz\nq\U0001F44Dw \u1112\u1161\u11ABv\n"
+axes = [
+  [{ at = 'gg0' }, { at = 'G$' }],
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '.x' }, { pat = 'a.' }, { pat = '.y' }, { pat = ' .' }, { pat = '.z' }, { pat = '.w' }, { pat = '.v' }, { pat = 'q.' }, { pat = '[^a]x' }, { pat = '\S\+' }, { pat = '.\{2}' }, { pat = '..z' }, { pat = '.' }],
+  [{ then = '' }, { then = 'n' }, { then = '3n' }, { then = 'N' }, { then = 'dgn' }],
+]
+
+[[product]]
+name = '{cmd}'
+keys = ':{cmd}<CR>'
+buffer = "e\u0301x a\u0300\u0301b cafe\u0301 y\nxe\u0301 e e\u0301e\na\U0001F468\u200D\U0001F469\u200D\U0001F467x \U0001F1F0\U0001F1F7y \U0001F44D\U0001F3FDz\n"
+axes = [
+  [{ cmd = '%s/./X/g' }, { cmd = '%s/[a-z]/X/g' }, { cmd = '%s/e/X/g' }, { cmd = '%s/e./X/g' }, { cmd = '%s/\a/X/g' }, { cmd = '%s/.x/X/g' }, { cmd = '%s/\(.\)\(.\)/\2\1/g' }, { cmd = '%s/[^ ]/X/g' }, { cmd = '%s/\S\+/X/g' }, { cmd = '%s/e\>/X/g' }, { cmd = '%s/e*/X/g' }, { cmd = '%s/\w/X/g' }, { cmd = '%s/x*/-/g' }, { cmd = '%s/.\{3}/X/g' }, { cmd = '%s/\l/\u&/g' }, { cmd = 'g/e $/d' }, { cmd = 'g/^.x/d' }],
+]

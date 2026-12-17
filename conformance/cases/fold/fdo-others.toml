@@ -1,0 +1,367 @@
+# The commands that open the closed fold the cursor comes into or is in, as
+# `foldopen` says. Each case makes closed folds of the lines 3 to 5 and 7 to 8
+# first.
+# `foldopen` is `quickfix,tag`.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+options = { foldopen = "quickfix,tag" }
+
+[[case]]
+name = '4Gl with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl'
+
+[[case]]
+name = '4Gh with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gh'
+
+[[case]]
+name = '4G$ with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$'
+
+[[case]]
+name = '4G0 with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G0'
+
+[[case]]
+name = '4G^ with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G^'
+
+[[case]]
+name = '4Gfx with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gfx'
+
+[[case]]
+name = '4G$Fs with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$Fs'
+
+[[case]]
+name = '4Gtx with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gtx'
+
+[[case]]
+name = '4Gfi; with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gfi;'
+
+[[case]]
+name = '4G$Fi, with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G$Fi,'
+
+[[case]]
+name = '4G<Space> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<Space>'
+
+[[case]]
+name = '4Gl<BS> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl<BS>'
+
+[[case]]
+name = '4G<Right> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<Right>'
+
+[[case]]
+name = '4Gl<Left> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gl<Left>'
+
+[[case]]
+name = '4G<End> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<End>'
+
+[[case]]
+name = '4G<Home> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<Home>'
+
+[[case]]
+name = '2Gw with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gw'
+
+[[case]]
+name = '2G$l with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>2G$l'
+
+[[case]]
+name = '6Gb with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gb'
+
+[[case]]
+name = '6Gh with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gh'
+
+[[case]]
+name = '2Ge with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>2Ge'
+
+[[case]]
+name = '2GW with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>2GW'
+
+[[case]]
+name = '6GB with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>6GB'
+
+[[case]]
+name = '2GE with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>2GE'
+
+[[case]]
+name = '4G with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G'
+
+[[case]]
+name = '4gg with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4gg'
+
+[[case]]
+name = '9Gk4G with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>9Gk4G'
+
+[[case]]
+name = '/six<CR> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>/six<CR>'
+
+[[case]]
+name = '?six<CR> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>?six<CR>'
+
+[[case]]
+name = '/x<CR> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>/x<CR>'
+
+[[case]]
+name = '?y<CR> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>?y<CR>'
+
+[[case]]
+name = '6G* with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>6G*'
+
+[[case]]
+name = '6G# with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>6G#'
+
+[[case]]
+name = '6Gg* with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gg*'
+
+[[case]]
+name = '6Gg# with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gg#'
+
+[[case]]
+name = '/six<CR>ggn with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>/six<CR>ggn'
+
+[[case]]
+name = '/six<CR>GN with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>/six<CR>GN'
+
+[[case]]
+name = "4Gmaggzj'a with foldopen=quickfix,tag"
+keys = ":3,5fold<CR>:7,8fold<CR>4Gmaggzj'a"
+
+[[case]]
+name = '4Gmagg`a with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gmagg`a'
+
+[[case]]
+name = '4Grxgg`. with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Grxgg`.'
+
+[[case]]
+name = "4Grxgg'. with foldopen=quickfix,tag"
+keys = ":3,5fold<CR>:7,8fold<CR>4Grxgg'."
+
+[[case]]
+name = '4Grxggg; with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Grxggg;'
+
+[[case]]
+name = '4Gmagg`a<C-o> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gmagg`a<C-o>'
+
+[[case]]
+name = '4Grxggu with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Grxggu'
+
+[[case]]
+name = '4Grxuggzj<C-r> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Grxuggzj<C-r>'
+
+[[case]]
+name = '4Gix<Esc> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gix<Esc>'
+
+[[case]]
+name = '4Gax<Esc> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gax<Esc>'
+
+[[case]]
+name = '4GAx<Esc> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4GAx<Esc>'
+
+[[case]]
+name = '4GIx<Esc> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4GIx<Esc>'
+
+[[case]]
+name = '4Gi with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gi'
+
+[[case]]
+name = '4Ga with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Ga'
+
+[[case]]
+name = '4GR with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4GR'
+
+[[case]]
+name = '4Gox<Esc> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gox<Esc>'
+
+[[case]]
+name = '4GOx<Esc> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4GOx<Esc>'
+
+[[case]]
+name = '2GA<Down> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Down>'
+
+[[case]]
+name = '2GA<Down>x with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>2GA<Down>x'
+
+[[case]]
+name = '6GA<Up>x with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>6GA<Up>x'
+
+[[case]]
+name = '4Gzz with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzz'
+
+[[case]]
+name = '4Gj with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gj'
+
+[[case]]
+name = '4Gk with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gk'
+
+[[case]]
+name = '2Gj with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>2Gj'
+
+[[case]]
+name = '6Gk with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>6Gk'
+
+[[case]]
+name = '4G| with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G|'
+
+[[case]]
+name = '4G3| with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G3|'
+
+[[case]]
+name = '4G_ with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G_'
+
+[[case]]
+name = '4G) with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G)'
+
+[[case]]
+name = '4G( with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G('
+
+[[case]]
+name = '2G) with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>2G)'
+
+[[case]]
+name = '6G( with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>6G('
+
+[[case]]
+name = '4G~ with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G~'
+
+[[case]]
+name = '4Grz with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Grz'
+
+[[case]]
+name = '4G>> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G>>'
+
+[[case]]
+name = '4G<lt><lt> with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4G<lt><lt>'
+
+[[case]]
+name = '4Gyy with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gyy'
+
+[[case]]
+name = '4Gdd with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gdd'
+
+[[case]]
+name = '4GJ with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4GJ'
+
+[[case]]
+name = '4Gp with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gp'
+
+[[case]]
+name = '4Gzv with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzv'
+
+[[case]]
+name = '4Gzc with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gzc'
+
+[[case]]
+name = '4GzN with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4GzN'
+
+[[case]]
+name = 'j with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>j'
+
+[[case]]
+name = '2j with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>2j'
+
+[[case]]
+name = '3j with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>3j'
+
+[[case]]
+name = '4Gge with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gge'
+
+[[case]]
+name = '4Gg_ with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gg_'
+
+[[case]]
+name = '4Gdl with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gdl'
+
+[[case]]
+name = '4Gyl with foldopen=quickfix,tag'
+keys = ':3,5fold<CR>:7,8fold<CR>4Gyl'

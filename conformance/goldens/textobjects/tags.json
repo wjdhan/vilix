@@ -1,0 +1,18 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"it inside","input":"6763fb81fc8367bc","text":"x <em>a <em></em> c</em>  y\n","cursor":[1,12],"registers":{"\"":{"text":"item","type":"charwise"},"-":{"text":"item","type":"charwise"}},"marks":{"'":[1,12],".":[1,12],"[":[1,12],"]":[1,12]}},
+    {"name":"it with count","input":"3578ba0311d2a7fa","text":"x <em>X</em>  y\n","cursor":[1,6],"registers":{"\"":{"text":"a <em>item</em> c","type":"charwise"},"-":{"text":"a <em>item</em> c","type":"charwise"},".":{"text":"X","type":"charwise"}},"marks":{"'":[1,12],".":[1,6],"[":[1,6],"]":[1,7],"^":[1,7]}},
+    {"name":"it on opening delimiter","input":"41baeb756c469ca2","text":"x <em>a <em>item</em> c</em>  y\n","cursor":[1,6],"registers":{"\"":{"text":"a <em>item</em> c","type":"charwise"},"0":{"text":"a <em>item</em> c","type":"charwise"}},"marks":{"'":[1,2],"[":[1,6],"]":[1,22]}},
+    {"name":"it without closing delimiter","input":"4399a9e318075fb0","text":"x <em>only\n","cursor":[1,3],"marks":{"'":[1,3]}},
+    {"name":"at inside","input":"677f0b81fc9a4aa4","text":"x <em>a  c</em>  y\n","cursor":[1,8],"registers":{"\"":{"text":"<em>item</em>","type":"charwise"},"-":{"text":"<em>item</em>","type":"charwise"}},"marks":{"'":[1,12],".":[1,8],"[":[1,8],"]":[1,8]}},
+    {"name":"at with count","input":"5a739aa33b5c89d2","text":"x X  y\n","cursor":[1,2],"registers":{"\"":{"text":"<em>a <em>item</em> c</em>","type":"charwise"},"-":{"text":"<em>a <em>item</em> c</em>","type":"charwise"},".":{"text":"X","type":"charwise"}},"marks":{"'":[1,12],".":[1,2],"[":[1,2],"]":[1,3],"^":[1,3]}},
+    {"name":"at on opening delimiter","input":"41d5fb756c5d7f8a","text":"x <em>a <em>item</em> c</em>  y\n","cursor":[1,2],"registers":{"\"":{"text":"<em>a <em>item</em> c</em>","type":"charwise"},"0":{"text":"<em>a <em>item</em> c</em>","type":"charwise"}},"marks":{"'":[1,2],"[":[1,2],"]":[1,27]}},
+    {"name":"at without closing delimiter","input":"437eb9e317f0b328","text":"x <em>only\n","cursor":[1,3],"marks":{"'":[1,3]}},
+    {"name":"before opening delimiter","input":"02e785e20f6ab15a","text":"x <em>abc</em>\n","cursor":[1,0],"marks":{"'":[1,0]}},
+    {"name":"at closing delimiter","input":"47d06862b3af4e26","text":"<em></em>\n","cursor":[1,4],"registers":{"\"":{"text":"abc","type":"charwise"},"-":{"text":"abc","type":"charwise"}},"marks":{"'":[1,4],".":[1,4],"[":[1,4],"]":[1,4]}},
+    {"name":"whole inner lines","input":"afdf1f77f76957c1","text":"prefix <em></em> end\n","cursor":[1,11],"registers":{"\"":{"text":"\n  first\n  second\n  ","type":"charwise"},"1":{"text":"\n  first\n  second\n  ","type":"charwise"}},"marks":{".":[2,0],"[":[1,11],"]":[1,11]}},
+    {"name":"unbalanced inner tag","input":"b7d60a0919ef2514","text":"<outer></outer>\n","cursor":[1,7],"registers":{"\"":{"text":"aa <inner> here","type":"charwise"},"-":{"text":"aa <inner> here","type":"charwise"}},"marks":{"'":[1,20],".":[1,7],"[":[1,7],"]":[1,7]}},
+    {"name":"greater-than sign inside attribute","input":"485a7136cdfa160e","text":"<a attr=\"x>y\"></a>\n","cursor":[1,14],"registers":{"\"":{"text":"text","type":"charwise"},"-":{"text":"text","type":"charwise"}},"marks":{"'":[1,15],".":[1,14],"[":[1,14],"]":[1,14]}}
+  ]
+}

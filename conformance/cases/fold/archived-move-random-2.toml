@@ -1,0 +1,65 @@
+# `:m` over folds in folds, made at random; `zM` and `zr` show the folds of each depth.
+
+[defaults]
+buffer = """
+l1
+l2
+l3
+l4
+l5
+l6
+l7
+l8
+l9
+l10
+l11
+l12
+"""
+
+[[case]]
+name = '63 zMzr'
+keys = ':2,3fold<CR>zR:1,3fold<CR>zR:8,9fold<CR>zR:6,9fold<CR>zR:10,11fold<CR>zR:5,11fold<CR>zR9Gzc2Gzc6Gzc3Gzc:12,12m2<CR>zMzr'
+
+[[case]]
+name = '103 zMzr'
+keys = ':5,5fold<CR>zR:4,6fold<CR>zR:3,6fold<CR>zR:10,10fold<CR>zR5Gzc5Gzc3Gzc:7,10m4<CR>zMzr'
+
+[[case]]
+name = '137 zMzr'
+keys = ':2,2fold<CR>zR:5,8fold<CR>zR:2,8fold<CR>zR:9,11fold<CR>zRzR:4,5m0<CR>zMzr'
+
+[[case]]
+name = '148 zMzr'
+keys = ':3,3fold<CR>zR:5,6fold<CR>zR:5,8fold<CR>zR:5,8fold<CR>zR:12,12fold<CR>zR:11,12fold<CR>zRzR:11,12m5<CR>zMzr'
+
+[[case]]
+name = '254 zMzr'
+keys = ':1,1fold<CR>zR:1,2fold<CR>zR:1,3fold<CR>zR:5,5fold<CR>zR:4,5fold<CR>zR:4,5fold<CR>zR:9,9fold<CR>zR:7,9fold<CR>zR:11,11fold<CR>zR:11,12fold<CR>zR1Gzc5Gzc9Gzc1Gzc11Gzc5Gzc7Gzc12Gzc2Gzc4Gzc:12,12m1<CR>zMzr'
+
+[[case]]
+name = '319 zMzr'
+keys = ':2,3fold<CR>zR:2,4fold<CR>zR:5,6fold<CR>zR:5,6fold<CR>zR:1,7fold<CR>zR:10,10fold<CR>zR3Gzc5Gzc4Gzc1Gzc10Gzc:12,12m2<CR>zMzr'
+
+[[case]]
+name = '365 zM2zr'
+keys = ':3,3fold<CR>zR:2,3fold<CR>zR:6,8fold<CR>zR:4,8fold<CR>zR:2,8fold<CR>zR:11,12fold<CR>zR3Gzc3Gzc:6,6m11<CR>zM2zr'
+
+[[case]]
+name = '373 zM'
+keys = ':4,4fold<CR>zR:3,4fold<CR>zR:2,4fold<CR>zR:5,6fold<CR>zR:10,11fold<CR>zR:9,11fold<CR>zRzR:10,10m2<CR>zM'
+
+[[case]]
+name = '399 zMzr'
+keys = ':1,2fold<CR>zR:1,2fold<CR>zR:6,6fold<CR>zR:6,7fold<CR>zR:5,7fold<CR>zR:8,8fold<CR>zR:12,12fold<CR>zRzR:2,3m11<CR>zMzr'
+
+[[case]]
+name = '414 zMzr'
+keys = ':2,3fold<CR>zR:9,12fold<CR>zR:7,12fold<CR>zR3Gzc:9,9m2<CR>zMzr'
+
+[[case]]
+name = '426 zMzr'
+keys = ':2,2fold<CR>zR:2,3fold<CR>zR:2,3fold<CR>zR:6,6fold<CR>zR:8,8fold<CR>zR:5,8fold<CR>zR:11,12fold<CR>zRzR:6,9m2<CR>zMzr'
+
+[[case]]
+name = '451 zMzr'
+keys = ':3,5fold<CR>zR:2,5fold<CR>zR:2,5fold<CR>zR:9,11fold<CR>zR5Gzc9Gzc:3,8m10<CR>zMzr'

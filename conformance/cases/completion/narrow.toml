@@ -1,0 +1,354 @@
+# Family `completion` (ticket 31): `<BS>`, `CTRL-H` and `CTRL-L` of the popup
+# menu, and the characters typed where the text is no match put in whole.
+#
+# The generator feeds the Oracle all the keys of a case at once, and the
+# Oracle does not look for matches again while a key waits. Every case here
+# was also run with each key read before the next one; only cases where both
+# runs agree are here. The rest is in the Hand-written tests
+# `backspace_narrows_the_matches` and
+# `ctrl_l_and_typed_characters_narrow_the_matches`.
+
+[defaults]
+buffer = """
+alpha alpine also
+beta alto
+x
+albatross alb
+"""
+cursor = [3, 0]
+
+[[case]]
+name = 'Sal<C-n><BS>'
+keys = 'Sal<C-n><BS>'
+
+[[case]]
+name = 'Sal<C-n><BS><Esc>'
+keys = 'Sal<C-n><BS><Esc>'
+
+[[case]]
+name = 'Sal<C-n><BS>!<Esc>j.'
+keys = 'Sal<C-n><BS>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-h>'
+keys = 'Sal<C-n><C-h>'
+
+[[case]]
+name = 'Sal<C-n><C-h><Esc>'
+keys = 'Sal<C-n><C-h><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-h>!<Esc>j.'
+keys = 'Sal<C-n><C-h>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><BS><C-n><C-n>'
+keys = 'Sal<C-n><BS><C-n><C-n>'
+
+[[case]]
+name = 'Sal<C-n><BS><C-n><C-n><Esc>'
+keys = 'Sal<C-n><BS><C-n><C-n><Esc>'
+
+[[case]]
+name = 'Sal<C-n><BS><C-n><C-n>!<Esc>j.'
+keys = 'Sal<C-n><BS><C-n><C-n>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><BS><C-e>x'
+keys = 'Sal<C-n><BS><C-e>x'
+
+[[case]]
+name = 'Sal<C-n><BS><C-e>x<Esc>'
+keys = 'Sal<C-n><BS><C-e>x<Esc>'
+
+[[case]]
+name = 'Sal<C-n><BS><C-e>x!<Esc>j.'
+keys = 'Sal<C-n><BS><C-e>x!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><BS><BS>x'
+keys = 'Sal<C-n><BS><BS>x'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><BS><C-n>'
+keys = 'Sal<C-n><C-n><BS><BS><C-n>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><BS><BS>'
+keys = 'Sal<C-n><C-n><BS><BS><BS>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><BS><BS><BS>x'
+keys = 'Sal<C-n><C-n><BS><BS><BS><BS>x'
+
+[[case]]
+name = 'Sal<C-n><C-p><BS><C-n>'
+keys = 'Sal<C-n><C-p><BS><C-n>'
+
+[[case]]
+name = 'Salbat<C-n><BS><C-n><C-n>'
+keys = 'Salbat<C-n><BS><C-n><C-n>'
+
+[[case]]
+name = 'Salbat<C-n><BS><C-n><C-n><Esc>'
+keys = 'Salbat<C-n><BS><C-n><C-n><Esc>'
+
+[[case]]
+name = 'Salbat<C-n><BS><C-n><C-n>!<Esc>j.'
+keys = 'Salbat<C-n><BS><C-n><C-n>!<Esc>j.'
+
+[[case]]
+name = 'Salbat<C-n><C-n><BS><C-n>'
+keys = 'Salbat<C-n><C-n><BS><C-n>'
+
+[[case]]
+name = 'Sal<C-x><C-n><BS><BS><C-n><C-n>'
+keys = 'Sal<C-x><C-n><BS><BS><C-n><C-n>'
+
+[[case]]
+name = 'Sal<C-x><C-l><BS><C-e>'
+keys = 'Sal<C-x><C-l><BS><C-e>'
+
+[[case]]
+name = 'Sal<C-x><C-l><BS><C-e><Esc>'
+keys = 'Sal<C-x><C-l><BS><C-e><Esc>'
+
+[[case]]
+name = 'Sal<C-x><C-l><BS><C-e>!<Esc>j.'
+keys = 'Sal<C-x><C-l><BS><C-e>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-l>'
+keys = 'Sal<C-n><C-l>'
+
+[[case]]
+name = 'Sal<C-n><C-l><Esc>'
+keys = 'Sal<C-n><C-l><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-l>!<Esc>j.'
+keys = 'Sal<C-n><C-l>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-h><C-l><C-y>'
+keys = 'Sal<C-n><C-h><C-l><C-y>'
+
+[[case]]
+name = 'Sal<C-n><C-h><C-l><C-y><Esc>'
+keys = 'Sal<C-n><C-h><C-l><C-y><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-h><C-l><C-y>!<Esc>j.'
+keys = 'Sal<C-n><C-h><C-l><C-y>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><C-l>'
+keys = 'Sal<C-n><C-n><BS><C-l>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><C-l><Esc>'
+keys = 'Sal<C-n><C-n><BS><C-l><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><C-l>!<Esc>j.'
+keys = 'Sal<C-n><C-n><BS><C-l>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><C-l><C-l><C-l>'
+keys = 'Sal<C-n><C-n><BS><C-l><C-l><C-l>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><C-l><C-l><C-l><Esc>'
+keys = 'Sal<C-n><C-n><BS><C-l><C-l><C-l><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><C-l><C-l><C-l>!<Esc>j.'
+keys = 'Sal<C-n><C-n><BS><C-l><C-l><C-l>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><C-l><C-l><C-l><C-n><C-n>'
+keys = 'Sal<C-n><C-n><BS><C-l><C-l><C-l><C-n><C-n>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><C-l><C-l><C-l><C-n><C-n><Esc>'
+keys = 'Sal<C-n><C-n><BS><C-l><C-l><C-l><C-n><C-n><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><C-l><C-l><C-l><C-n><C-n>!<Esc>j.'
+keys = 'Sal<C-n><C-n><BS><C-l><C-l><C-l><C-n><C-n>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><C-l><C-e>'
+keys = 'Sal<C-n><C-n><BS><C-l><C-e>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><C-l><C-e><Esc>'
+keys = 'Sal<C-n><C-n><BS><C-l><C-e><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><C-l><C-e>!<Esc>j.'
+keys = 'Sal<C-n><C-n><BS><C-l><C-e>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-p><C-l>'
+keys = 'Sal<C-n><C-p><C-l>'
+
+[[case]]
+name = 'Sal<C-n><C-p><C-l><Esc>'
+keys = 'Sal<C-n><C-p><C-l><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-p><C-l>!<Esc>j.'
+keys = 'Sal<C-n><C-p><C-l>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-p><C-l><C-n><C-n>'
+keys = 'Sal<C-n><C-p><C-l><C-n><C-n>'
+
+[[case]]
+name = 'Sal<C-n><C-p><C-l><C-n><C-n><Esc>'
+keys = 'Sal<C-n><C-p><C-l><C-n><C-n><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-p><C-l><C-n><C-n>!<Esc>j.'
+keys = 'Sal<C-n><C-p><C-l><C-n><C-n>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-p>p<C-l>'
+keys = 'Sal<C-n><C-p>p<C-l>'
+
+[[case]]
+name = 'Sal<C-n><C-p>p<C-l><Esc>'
+keys = 'Sal<C-n><C-p>p<C-l><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-p>p<C-l>!<Esc>j.'
+keys = 'Sal<C-n><C-p>p<C-l>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-p>p<C-l><C-n>'
+keys = 'Sal<C-n><C-p>p<C-l><C-n>'
+
+[[case]]
+name = 'Sal<C-n><C-p>p<C-l><C-n><Esc>'
+keys = 'Sal<C-n><C-p>p<C-l><C-n><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-p>p<C-l><C-n>!<Esc>j.'
+keys = 'Sal<C-n><C-p>p<C-l><C-n>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS>p'
+keys = 'Sal<C-n><C-n><BS>p'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS>p<Esc>'
+keys = 'Sal<C-n><C-n><BS>p<Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS>p!<Esc>j.'
+keys = 'Sal<C-n><C-n><BS>p!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS>p<C-e>'
+keys = 'Sal<C-n><C-n><BS>p<C-e>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS>p<C-e><Esc>'
+keys = 'Sal<C-n><C-n><BS>p<C-e><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS>p<C-e>!<Esc>j.'
+keys = 'Sal<C-n><C-n><BS>p<C-e>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS>px<C-n>'
+keys = 'Sal<C-n><C-n><BS>px<C-n>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS>px<C-n><Esc>'
+keys = 'Sal<C-n><C-n><BS>px<C-n><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS>px<C-n>!<Esc>j.'
+keys = 'Sal<C-n><C-n><BS>px<C-n>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS>px<C-n><BS><C-n>'
+keys = 'Sal<C-n><C-n><BS>px<C-n><BS><C-n>'
+
+[[case]]
+name = 'Sal<C-n><C-p>p<CR>z'
+keys = 'Sal<C-n><C-p>p<CR>z'
+
+[[case]]
+name = 'Sal<C-n><C-p>p<CR>z<Esc>'
+keys = 'Sal<C-n><C-p>p<CR>z<Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-p>p<CR>z!<Esc>j.'
+keys = 'Sal<C-n><C-p>p<CR>z!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-p>p<BS><C-n>'
+keys = 'Sal<C-n><C-p>p<BS><C-n>'
+
+[[case]]
+name = 'Sal<C-n><C-p>.<C-n>'
+keys = 'Sal<C-n><C-p>.<C-n>'
+
+[[case]]
+name = 'Sal<C-n><C-p>.<C-n><Esc>'
+keys = 'Sal<C-n><C-p>.<C-n><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-p>.<C-n>!<Esc>j.'
+keys = 'Sal<C-n><C-p>.<C-n>!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><Space>'
+keys = 'Sal<C-n><C-n><BS><Space>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><Space><Esc>'
+keys = 'Sal<C-n><C-n><BS><Space><Esc>'
+
+[[case]]
+name = 'Sal<C-n><C-n><BS><Space>!<Esc>j.'
+keys = 'Sal<C-n><C-n><BS><Space>!<Esc>j.'
+
+[[case]]
+name = 'Salbat<C-n><C-n>r<C-n>'
+keys = 'Salbat<C-n><C-n>r<C-n>'
+
+[[case]]
+name = 'Salbat<C-n><C-n>r<C-n><Esc>'
+keys = 'Salbat<C-n><C-n>r<C-n><Esc>'
+
+[[case]]
+name = 'Salbat<C-n><C-n>r<C-n>!<Esc>j.'
+keys = 'Salbat<C-n><C-n>r<C-n>!<Esc>j.'
+
+[[case]]
+name = 'Sxyz<C-n>a'
+keys = 'Sxyz<C-n>a'
+
+[[case]]
+name = 'Sxyz<C-n>a<Esc>'
+keys = 'Sxyz<C-n>a<Esc>'
+
+[[case]]
+name = 'Sxyz<C-n>a!<Esc>j.'
+keys = 'Sxyz<C-n>a!<Esc>j.'
+
+[[case]]
+name = 'Sal<C-x><C-l><BS><C-l><C-n>'
+keys = 'Sal<C-x><C-l><BS><C-l><C-n>'
+
+[[case]]
+name = 'Sal<C-x><C-l><BS><C-l><C-n><Esc>'
+keys = 'Sal<C-x><C-l><BS><C-l><C-n><Esc>'
+
+[[case]]
+name = 'Sal<C-x><C-l><BS><C-l><C-n>!<Esc>j.'
+keys = 'Sal<C-x><C-l><BS><C-l><C-n>!<Esc>j.'

@@ -1,0 +1,221 @@
+# `:[line]pu[t] [x]` and `:[line]pu[t]! [x]` (`:help :put`).
+
+[defaults]
+buffer = """
+one
+  two
+three four
+    five
+six
+
+eight
+"""
+cursor = [3, 6]
+
+[[product]]
+name = 'below: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'yy:pu<CR>' },
+  { keys = 'yy:put<CR>' },
+  { keys = 'yw:pu<CR>' },
+  { keys = 'yj:pu<CR>' },
+  { keys = 'jyy:pu<CR>' },
+  { keys = '"ayy:pu a<CR>' },
+  { keys = '"ayw:pu a<CR>' },
+  { keys = 'yy:pua<CR>' },
+  { keys = '<C-v>jly:pu<CR>' },
+  { keys = 'v$y:pu<CR>' },
+  { keys = 'jyyG:pu<CR>' },
+  { keys = 'yy:pu "<CR>' },
+  { keys = 'yy:pu 0<CR>' },
+]]
+
+[[product]]
+name = 'above: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'yy:pu!<CR>' },
+  { keys = 'yy:put!<CR>' },
+  { keys = 'yw:pu!<CR>' },
+  { keys = 'yj:pu!<CR>' },
+  { keys = 'jyy:pu!<CR>' },
+  { keys = '"ayy:pu! a<CR>' },
+  { keys = '"ayw:pu!a<CR>' },
+  { keys = '<C-v>jly:pu!<CR>' },
+  { keys = 'jyygg:pu!<CR>' },
+  { keys = 'yy:pu !<CR>' },
+]]
+
+[[product]]
+name = 'at a line: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'yy:0pu<CR>' },
+  { keys = 'yy:$pu<CR>' },
+  { keys = 'yy:2pu<CR>' },
+  { keys = 'yy:2pu!<CR>' },
+  { keys = 'yy:1pu!<CR>' },
+  { keys = 'yy:7pu<CR>' },
+  { keys = 'yy:7pu!<CR>' },
+  { keys = 'yy:6pu<CR>' },
+  { keys = 'yw:0pu<CR>' },
+  { keys = 'yj:$pu<CR>' },
+  { keys = 'yy:2,4pu<CR>' },
+  { keys = 'yy:2,4pu!<CR>' },
+  { keys = 'jyy:0pu<CR>' },
+  { keys = 'jyy:5pu<CR>' },
+  { keys = 'yy:.pu<CR>' },
+  { keys = 'yy:+2pu<CR>' },
+  { keys = 'yy:%pu<CR>' },
+  { keys = 'yy:0pu!<CR>' },
+]]
+
+[[product]]
+name = 'registers: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'ix<Esc>:pu .<CR>' },
+  { keys = 'x:pu -<CR>' },
+  { keys = 'dd:pu 1<CR>' },
+  { keys = '/two<CR>:pu /<CR>' },
+  { keys = ':pu :<CR>' },
+  { keys = ':2<CR>:pu :<CR>' },
+  { keys = 'yy:pu _<CR>' },
+  { keys = '"Ayy:pu A<CR>' },
+  { keys = '"ayy:pu A<CR>' },
+  { keys = 'yy:pu<CR>p' },
+  { keys = 'yiw:pu<CR>P' },
+  { keys = 'yy:pu|pu<CR>' },
+  { keys = 'yy:3pu|pu!<CR>' },
+  { keys = 'ddyiw:pu 1|pu 0<CR>' },
+]]
+
+[[product]]
+name = 'undo, the dot command and the column: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'yy:pu<CR>u' },
+  { keys = 'yy:pu<CR>u<C-r>' },
+  { keys = 'yj:pu!<CR>u' },
+  { keys = 'yy:0pu<CR>u' },
+  { keys = 'yy:$pu<CR>u<C-r>' },
+  { keys = 'yy:pu<CR>j' },
+  { keys = 'yy:pu<CR>k' },
+  { keys = 'yy:pu!<CR>j' },
+  { keys = 'x:pu<CR>.' },
+  { keys = 'yy:pu<CR>.' },
+  { keys = 'yy:pu<CR>`[' },
+  { keys = 'yj:pu<CR>`]' },
+  { keys = 'yj:pu!<CR>`]' },
+  { keys = 'yw:pu<CR>`]' },
+]]
+
+[[product]]
+name = 'what it refuses: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':pu<CR>' },
+  { keys = ':pu z<CR>' },
+  { keys = ':pu!<CR>' },
+  { keys = 'yy:8pu<CR>' },
+  { keys = 'yy:pu a b<CR>' },
+  { keys = 'yy:pu a<CR>' },
+  { keys = 'yy:pu ?<CR>' },
+  { keys = 'yy:pu 3x<CR>' },
+  { keys = 'yy:set noma<CR>:pu<CR>' },
+  { keys = 'yy:set noma<CR>:pu!<CR>' },
+  { keys = 'yy:set noma<CR>:0pu<CR>' },
+]]
+
+[[product]]
+name = 'more undo and columns: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'yy:$pu<CR>u' },
+  { keys = 'yy:0pu<CR>u<C-r>' },
+  { keys = 'yj:2pu<CR>u' },
+  { keys = 'yj:2pu<CR>u<C-r>' },
+  { keys = 'yy:pu!<CR>u<C-r>' },
+  { keys = 'yy:1pu!<CR>u' },
+  { keys = 'jjyy:pu<CR>j' },
+  { keys = 'yy$:pu<CR>j' },
+  { keys = 'yy:pu<CR>uu' },
+  { keys = 'yw:pu<CR>u' },
+  { keys = 'yw:pu<CR>u<C-r>' },
+  { keys = 'mayy:pu!<CR>`a' },
+  { keys = 'yy:pu<CR>x' },
+]]
+
+[[product]]
+name = 'a count before and Visual mode: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'yy2:pu<CR>' },
+  { keys = 'yyVj:pu<CR>' },
+  { keys = 'yyVj:pu!<CR>' },
+  { keys = 'yyVk:pu<CR>' },
+]]
+
+[[product]]
+name = 'startofline: {keys}'
+keys = '{keys}'
+options = { startofline = true }
+axes = [[
+  { keys = 'yy:pu<CR>' },
+  { keys = 'jyy:pu!<CR>' },
+  { keys = 'jyy:0pu<CR>' },
+  { keys = 'yy:pu<CR>j' },
+  { keys = 'yy:pu<CR>u' },
+]]
+
+[[product]]
+name = 'a cursor out of the column vertical Motions aim for: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'kyy:4pu<CR>' },
+  { keys = 'kyy:4pu<CR>u' },
+  { keys = 'kyy:4pu<CR>u<C-r>' },
+  { keys = 'kyy:pu<CR>u' },
+  { keys = 'kyy:4pu!<CR>u' },
+  { keys = 'kyy:0pu<CR>u' },
+  { keys = 'kyy:4pu<CR>j' },
+]]
+
+[[product]]
+name = 'nothing in the register, at a line: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':4pu<CR>' },
+  { keys = ':0pu<CR>' },
+  { keys = ':4pu!<CR>' },
+  { keys = ':7pu<CR>' },
+  { keys = ':1pu!<CR>' },
+  { keys = ':4pu<CR>u' },
+  { keys = ':4pu<CR>u<C-r>' },
+  { keys = ':4pu<CR>j' },
+  { keys = 'k:4pu<CR>' },
+  { keys = 'k:4pu<CR>u' },
+  { keys = ':4pu z<CR>' },
+  { keys = ':4pu<CR>ix<Esc>u' },
+  { keys = ':4pu<CR>ix<Esc>uu' },
+  { keys = ':pu<CR>u' },
+  { keys = ':pu<CR>ix<Esc>uu' },
+]]
+
+[[product]]
+name = 'wide characters: {keys}'
+keys = '{keys}'
+buffer = """
+한글 가나다
+a
+日本語 text
+é́ x
+"""
+cursor = [1, 7]
+axes = [[
+  { keys = 'yy:pu<CR>' },
+  { keys = 'yiw:3pu<CR>' },
+  { keys = 'yy:3pu!<CR>u' },
+  { keys = 'yiw:pu<CR>u<C-r>' },
+]]

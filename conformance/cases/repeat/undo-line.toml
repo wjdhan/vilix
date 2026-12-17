@@ -1,0 +1,292 @@
+# `U`: undo all latest changes on one line; `U` is a change that `U` and `u` undo.
+#
+# No case changes line 1 first: the Oracle remembers of the line it is given
+# first what it was before the buffer of the case was put there.
+
+[defaults]
+cursor = [2, 0]
+buffer = """
+zero
+one two three
+  four five
+six
+six
+six
+seven eight
+"""
+
+[[case]]
+name = 'U after x'
+keys = 'xU'
+
+[[case]]
+name = 'U after three changes on a line'
+keys = 'xxxU'
+
+[[case]]
+name = 'U after changes in the middle of a line'
+cursor = [2, 4]
+keys = 'xxU'
+
+[[case]]
+name = 'U after changes at two places of a line'
+cursor = [2, 8]
+keys = 'xhhhxU'
+
+[[case]]
+name = 'U twice'
+keys = 'xxUU'
+
+[[case]]
+name = 'U three times'
+keys = 'xxUUU'
+
+[[case]]
+name = 'u after U'
+keys = 'xxUu'
+
+[[case]]
+name = 'u twice after U'
+keys = 'xxUuu'
+
+[[case]]
+name = 'CTRL-R after u after U'
+keys = 'xxUu<C-r>'
+
+[[case]]
+name = 'U with a count'
+keys = 'xx3U'
+
+[[case]]
+name = 'U after an insert'
+keys = 'Aabc<Esc>U'
+
+[[case]]
+name = 'U after two inserts'
+cursor = [2, 4]
+keys = 'ix<Esc>ay<Esc>U'
+
+[[case]]
+name = 'U after an insert with a line break'
+cursor = [2, 4]
+keys = 'ia<CR>b<Esc>U'
+
+[[case]]
+name = 'U after changes on two lines'
+keys = 'xjxU'
+
+[[case]]
+name = 'U from another line'
+keys = 'xjxkU'
+
+[[case]]
+name = 'U from a line far away'
+keys = 'xxGU'
+
+[[case]]
+name = 'U after going back to a line changed before'
+keys = 'xjxkxU'
+
+[[case]]
+name = 'U after dd'
+keys = 'ddU'
+
+[[case]]
+name = 'U after x and dd below'
+keys = 'xjddU'
+
+[[case]]
+name = 'U after x and dd below, from the line'
+keys = 'xjddkU'
+
+[[case]]
+name = 'U after x and dd above'
+cursor = [3, 2]
+keys = 'xkddU'
+
+[[case]]
+name = 'U after x and a line opened below'
+keys = 'xoabc<Esc>U'
+
+[[case]]
+name = 'U after x and a line opened below, from the line'
+keys = 'xoabc<Esc>kU'
+
+[[case]]
+name = 'U after x and a line opened above'
+keys = 'xOabc<Esc>jU'
+
+[[case]]
+name = 'U after J'
+keys = 'xJU'
+
+[[case]]
+name = 'U after x and u'
+keys = 'xuU'
+
+[[case]]
+name = 'U after xx and u'
+keys = 'xxuU'
+
+[[case]]
+name = 'U after xx and uu'
+keys = 'xxuuU'
+
+[[case]]
+name = 'U after x, u and CTRL-R'
+keys = 'xu<C-r>U'
+
+[[case]]
+name = 'U then x then U'
+keys = 'xxUxU'
+
+[[case]]
+name = 'U after cw and x'
+cursor = [2, 4]
+keys = 'cwfoo<Esc>wxU'
+
+[[case]]
+name = 'U after a put in the line'
+keys = 'ywPU'
+
+[[case]]
+name = 'U after a put of a line'
+keys = 'yypxU'
+
+[[case]]
+name = 'U after shifting'
+keys = '>>U'
+
+[[case]]
+name = 'U after changing case'
+keys = 'g~~U'
+
+[[case]]
+name = 'U after r'
+cursor = [2, 4]
+keys = 'rXU'
+
+[[case]]
+name = 'U on the last line'
+cursor = [7, 6]
+keys = 'xxU'
+
+[[case]]
+name = 'U on a line with indent'
+cursor = [3, 4]
+keys = 'dwxU'
+
+[[case]]
+name = 'U after a change with a count'
+keys = '3xxU'
+
+[[case]]
+name = 'u after U after an insert'
+keys = 'Aabc<Esc>Uu'
+
+[[case]]
+name = 'U after U and a motion'
+keys = 'xxUwU'
+
+[[case]]
+name = 'U after xx on a second line, then on the first'
+keys = 'xjxxkU'
+
+[[case]]
+name = 'g- after U'
+keys = 'xxUg-'
+
+[[case]]
+name = 'U leaves marks'
+cursor = [5, 0]
+keys = 'xxjU'
+
+[[case]]
+name = 'U after a change of the line above the line changed'
+cursor = [3, 4]
+keys = 'xkxjU'
+
+[[case]]
+name = 'U after x and a line opened above another line'
+cursor = [3, 4]
+keys = 'xggOabc<Esc>3jU'
+
+[[case]]
+name = 'U after x and dd far above'
+cursor = [5, 1]
+keys = 'xggddGkkU'
+
+[[case]]
+name = 'U after x and dd far above, from the line'
+cursor = [5, 1]
+keys = 'xggdd3jU'
+
+[[case]]
+name = 'U after x and the dot command'
+cursor = [3, 4]
+keys = 'x..U'
+
+[[case]]
+name = 'U after D'
+cursor = [3, 4]
+keys = 'DU'
+
+[[case]]
+name = 'U after x at the end of a line'
+cursor = [3, 10]
+keys = 'xxU'
+
+[[case]]
+name = 'u after U from another line'
+cursor = [3, 4]
+keys = 'xxGUu'
+
+[[case]]
+name = 'CTRL-R after U from another line'
+cursor = [3, 4]
+keys = 'xxGUuG<C-r>'
+
+[[case]]
+name = 'U after an insert in the middle'
+cursor = [3, 4]
+keys = 'iabc<Esc>U'
+
+[[case]]
+name = 'U twice after an insert in the middle'
+cursor = [3, 4]
+keys = 'iabc<Esc>UU'
+
+[[case]]
+name = 'U after x, then x on another line and u'
+cursor = [3, 4]
+keys = 'xjxukU'
+
+[[case]]
+name = 'U after x and u of an older change elsewhere'
+cursor = [5, 0]
+keys = 'xkkxuuU'
+
+[[case]]
+name = 'U after dd and u'
+cursor = [3, 4]
+keys = 'xjdduU'
+
+[[case]]
+name = 'U after an insert with CTRL-G u'
+cursor = [3, 4]
+keys = 'ifoo<C-g>ubar<Esc>U'
+
+[[case]]
+name = 'U after a line break at the end'
+cursor = [3, 4]
+keys = 'xA<CR>b<Esc>kU'
+
+[[case]]
+name = 'U after x and J'
+cursor = [3, 4]
+keys = 'xJU'
+
+[[case]]
+name = 'U after x and J above'
+cursor = [3, 4]
+keys = 'xkJU'

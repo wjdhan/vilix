@@ -1,0 +1,12 @@
+# Change from an indent and across lines, with existing change marks and
+# a previous-context mark inside (rather than above) the lines that go.
+[defaults]
+buffer = "  first word\n  second word\n  third line\nend\n"
+
+[[product]]
+name = '{keys}: {when}'
+keys = '{keys}{when}'
+axes = [
+  [{keys='ylcc'}, {keys='ylyj2cc'}, {keys='2Gggc2j'}, {keys='2Gggc2w'}, {keys='2G$ggc3w'}, {keys='3G$ggc3w'}, {keys='2GggcG'}, {keys='3Gggc2/<Space>word<CR>'}],
+  [{when=''}, {when='<Esc>'}]
+]

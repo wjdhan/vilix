@@ -1,0 +1,472 @@
+# Tag objects on a Visual region of more than one character, every region
+# of each buffer: selected forwards and, in the first buffer, backwards;
+# plain and with a count. A region that is just what is between two tags
+# takes them as well.
+
+[[case]]
+name = "v3<Space>it<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v6<Space>it<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v6<Space>it<Esc>"
+
+[[case]]
+name = "v6<Space>at<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v6<Space>at<Esc>"
+
+[[case]]
+name = "v6<Space>2it<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v6<Space>2it<Esc>"
+
+[[case]]
+name = "v7<Space>it<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v7<Space>it<Esc>"
+
+[[case]]
+name = "v7<Space>at<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v7<Space>at<Esc>"
+
+[[case]]
+name = "v7<Space>2it<Esc> at 1,6 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 6]
+keys = "v7<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v6<Space>it<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v6<Space>it<Esc>"
+
+[[case]]
+name = "v6<Space>at<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v6<Space>at<Esc>"
+
+[[case]]
+name = "v6<Space>2it<Esc> at 1,7 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 7]
+keys = "v6<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v5<Space>it<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v5<Space>it<Esc>"
+
+[[case]]
+name = "v5<Space>at<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v5<Space>at<Esc>"
+
+[[case]]
+name = "v5<Space>2it<Esc> at 1,8 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 8]
+keys = "v5<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 1,9 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 9]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 1,9 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 9]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 1,9 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 9]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 1,9 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 9]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 1,9 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 9]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 1,9 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 9]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 1,9 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 9]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 1,9 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 9]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 1,9 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 9]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v4<Space>it<Esc> at 1,9 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 9]
+keys = "v4<Space>it<Esc>"
+
+[[case]]
+name = "v4<Space>at<Esc> at 1,9 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 9]
+keys = "v4<Space>at<Esc>"
+
+[[case]]
+name = "v4<Space>2it<Esc> at 1,9 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 9]
+keys = "v4<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 1,10 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 10]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 1,10 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 10]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 1,10 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 10]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 1,10 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 10]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 1,10 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 10]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 1,10 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 10]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v3<Space>it<Esc> at 1,10 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 10]
+keys = "v3<Space>it<Esc>"
+
+[[case]]
+name = "v3<Space>at<Esc> at 1,10 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 10]
+keys = "v3<Space>at<Esc>"
+
+[[case]]
+name = "v3<Space>2it<Esc> at 1,10 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 10]
+keys = "v3<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 1,11 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 11]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 1,11 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 11]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 1,11 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 11]
+keys = "v1<Space>2it<Esc>"
+
+[[case]]
+name = "v2<Space>it<Esc> at 1,11 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 11]
+keys = "v2<Space>it<Esc>"
+
+[[case]]
+name = "v2<Space>at<Esc> at 1,11 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 11]
+keys = "v2<Space>at<Esc>"
+
+[[case]]
+name = "v2<Space>2it<Esc> at 1,11 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 11]
+keys = "v2<Space>2it<Esc>"
+
+[[case]]
+name = "v1<Space>it<Esc> at 1,12 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 12]
+keys = "v1<Space>it<Esc>"
+
+[[case]]
+name = "v1<Space>at<Esc> at 1,12 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 12]
+keys = "v1<Space>at<Esc>"
+
+[[case]]
+name = "v1<Space>2it<Esc> at 1,12 in <p><a></a></p>"
+buffer = "<p><a></a></p>"
+cursor = [1, 12]
+keys = "v1<Space>2it<Esc>"

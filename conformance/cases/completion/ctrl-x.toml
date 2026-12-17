@@ -1,0 +1,331 @@
+# `CTRL-X CTRL-N` and `CTRL-X CTRL-P`: the words of the current buffer; the
+# sub-mode of `CTRL-X` and the keys that leave it.
+
+[defaults]
+buffer = """
+foo foobar fox
+bar food
+x
+football fo
+"""
+cursor = [3, 0]
+
+[[case]]
+name = 'CTRL-X CTRL-N then CTRL-N 0 times'
+keys = 'Sfo<C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P then CTRL-P 0 times'
+keys = 'Sfo<C-x><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-N then CTRL-N 1 times'
+keys = 'Sfo<C-x><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P then CTRL-P 1 times'
+keys = 'Sfo<C-x><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-N then CTRL-N 2 times'
+keys = 'Sfo<C-x><C-n><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P then CTRL-P 2 times'
+keys = 'Sfo<C-x><C-p><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-N then CTRL-N 3 times'
+keys = 'Sfo<C-x><C-n><C-n><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P then CTRL-P 3 times'
+keys = 'Sfo<C-x><C-p><C-p><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-N then CTRL-N 4 times'
+keys = 'Sfo<C-x><C-n><C-n><C-n><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P then CTRL-P 4 times'
+keys = 'Sfo<C-x><C-p><C-p><C-p><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-N then CTRL-N 5 times'
+keys = 'Sfo<C-x><C-n><C-n><C-n><C-n><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P then CTRL-P 5 times'
+keys = 'Sfo<C-x><C-p><C-p><C-p><C-p><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-N then CTRL-N 6 times'
+keys = 'Sfo<C-x><C-n><C-n><C-n><C-n><C-n><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P then CTRL-P 6 times'
+keys = 'Sfo<C-x><C-p><C-p><C-p><C-p><C-p><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-N with no keyword'
+keys = 'S<C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P with no keyword'
+keys = 'S<C-x><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-N with no keyword, twice on'
+keys = 'S<C-x><C-n><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-N no match'
+keys = 'Szz<C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-N no match then text'
+keys = 'Szz<C-x><C-n>a'
+
+[[case]]
+name = 'CTRL-X CTRL-P no match then CTRL-P'
+keys = 'Szz<C-x><C-p><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-N one match'
+keys = 'Sfoob<C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-N one match then CTRL-N'
+keys = 'Sfoob<C-x><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-N after a blank'
+keys = 'Sa fo<C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-N in the middle of a line'
+keys = 'Afo<Esc>0ifoob<C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-N in the first line'
+keys = 'ggOfo<C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P in the first line'
+keys = 'ggOfo<C-x><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-N in the last line'
+keys = 'Gofo<C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P in the last line'
+keys = 'Gofo<C-x><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-N with a count'
+keys = '3afo<C-x><C-n><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-P with a count'
+keys = '2afo<C-x><C-p> <Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-N then Esc'
+keys = 'Sfo<C-x><C-n><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-N then text'
+keys = 'Sfo<C-x><C-n>!'
+
+[[case]]
+name = 'CTRL-X CTRL-N then CTRL-Y'
+keys = 'Sfo<C-x><C-n><C-y>'
+
+[[case]]
+name = 'CTRL-X CTRL-N then CTRL-E'
+keys = 'Sfo<C-x><C-n><C-e>'
+
+[[case]]
+name = 'CTRL-X CTRL-P then CTRL-E and text'
+keys = 'Sfo<C-x><C-p><C-p><C-e>!'
+
+[[case]]
+name = 'CTRL-X CTRL-N repeated with the dot command'
+keys = 'Sfo<C-x><C-n>!<Esc>j.'
+
+[[case]]
+name = 'CTRL-X CTRL-P repeated with the dot command'
+keys = 'Sfo<C-x><C-p><C-p>!<Esc>j.'
+
+[[case]]
+name = 'CTRL-X CTRL-N undone'
+keys = 'Sfo<C-x><C-n><Esc>u'
+
+[[case]]
+name = 'CTRL-X CTRL-N in Replace mode'
+keys = 'Rb<C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P in Replace mode over text'
+keys = 'kRfoo<C-x><C-p><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-N finds no word of another buffer'
+keys = ':new<CR>ifoz<Esc><C-w>pSfoz<C-x><C-n>'
+
+[[case]]
+name = 'CTRL-N finds the word of another buffer'
+keys = ':new<CR>ifoz<Esc><C-w>pSfoz<C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P finds no word of another buffer'
+keys = ':new<CR>ifoz fozz<Esc><C-w>pSfoz<C-x><C-p>!'
+
+[[case]]
+name = 'CTRL-X alone'
+keys = 'Sfo<C-x>'
+
+[[case]]
+name = 'CTRL-X then Esc'
+keys = 'Sfo<C-x><Esc>'
+
+[[case]]
+name = 'CTRL-X then text'
+keys = 'Sfo<C-x>a'
+
+[[case]]
+name = 'CTRL-X then a blank'
+keys = 'Sfo<C-x> b'
+
+[[case]]
+name = 'CTRL-X then CR'
+keys = 'Sfo<C-x><CR>b'
+
+[[case]]
+name = 'CTRL-X then BS'
+keys = 'Sfo<C-x><BS>'
+
+[[case]]
+name = 'CTRL-X CTRL-X then text'
+keys = 'Sfo<C-x><C-x>a'
+
+[[case]]
+name = 'CTRL-X CTRL-X CTRL-N'
+keys = 'Sfo<C-x><C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X then text then CTRL-N is text and all buffers'
+keys = ':new<CR>ifoz<Esc><C-w>pSfo<C-x>z<C-n>'
+
+[[case]]
+name = 'CTRL-X with a count'
+keys = '2afo<C-x>a<Esc>'
+
+[[case]]
+name = 'CTRL-X repeated with the dot command'
+keys = 'Sfo<C-x>a<Esc>j.'
+
+[[case]]
+name = 'CTRL-X after a completion'
+keys = 'Sfo<C-x><C-n><C-x>'
+
+[[case]]
+name = 'CTRL-X after a completion then text'
+keys = 'Sfo<C-x><C-n><C-x>a'
+
+[[case]]
+name = 'CTRL-X after CTRL-N then text'
+keys = 'Sfoob<C-n><C-x>a'
+
+[[case]]
+name = 'CTRL-X after a completion then Esc'
+keys = 'Sfo<C-x><C-n><C-x><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-Z'
+keys = 'Sfo<C-x><C-z>'
+
+[[case]]
+name = 'CTRL-X CTRL-Z then text'
+keys = 'Sfo<C-x><C-z>a'
+
+[[case]]
+name = 'CTRL-X CTRL-Z after a completion'
+keys = 'Sfo<C-x><C-n><C-x><C-z>'
+
+[[case]]
+name = 'CTRL-X CTRL-Z after a completion then text'
+keys = 'Sfo<C-x><C-n><C-x><C-z>a'
+
+[[case]]
+name = 'CTRL-X CTRL-Z after a completion then Esc'
+keys = 'Sfo<C-x><C-n><C-x><C-z><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-Z after CTRL-P'
+keys = 'Sfoob<C-p><C-x><C-z>!'
+
+[[case]]
+name = 'CTRL-X CTRL-Z with a count'
+keys = '2afo<C-x><C-n><C-x><C-z> <Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-Z then CTRL-X CTRL-N'
+keys = 'Sfo<C-x><C-z><C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-N twice goes on with the next word'
+keys = 'Sfoo<C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-N goes on, then CTRL-N is back at the match'
+keys = 'Sfoo<C-x><C-n><C-x><C-n><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-N three times finds no more'
+keys = 'Sfoo<C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-N four times begins again'
+keys = 'Sfoo<C-x><C-n><C-x><C-n><C-x><C-n><C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P goes on'
+keys = 'Sba<C-x><C-p><C-x><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-P goes on into the next line'
+keys = 'Sba<C-x><C-p><C-x><C-p><C-x><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-N goes on after CTRL-N'
+keys = 'Sba<C-n><C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-P goes on after CTRL-X CTRL-N'
+keys = 'Sfoo<C-x><C-n><C-x><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-X CTRL-N does not go on'
+keys = 'Sba<C-x><C-n><C-x><C-x><C-n>'
+
+[[case]]
+name = 'going on then Esc'
+keys = 'Sba<C-x><C-n><C-x><C-n><Esc>'
+
+[[case]]
+name = 'going on then CTRL-E'
+keys = 'Sba<C-x><C-n><C-x><C-n><C-e>!'
+
+[[case]]
+name = 'going on then CTRL-Y'
+keys = 'Sfoob<C-x><C-n><C-x><C-n><C-y>!'
+
+[[case]]
+name = 'going on repeated with the dot command'
+keys = 'Sba<C-x><C-n><C-x><C-n>!<Esc>j.'
+
+[[case]]
+name = 'going on with a count'
+keys = '2aba<C-x><C-n><C-x><C-n> <Esc>'

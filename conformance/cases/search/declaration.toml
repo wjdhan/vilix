@@ -1,0 +1,92 @@
+[defaults]
+buffer = "int id;\n\nvoid fn(int id)\n{\n  int id;\n  use(id);\n}\n"
+
+[[case]]
+name = "gd from [6, 7]"
+keys = "gd"
+cursor = [6, 7]
+
+[[case]]
+name = "gd from [1, 4]"
+keys = "gd"
+cursor = [1, 4]
+
+[[case]]
+name = "gd from [5, 6]"
+keys = "gd"
+cursor = [5, 6]
+
+[[case]]
+name = "gD from [6, 7]"
+keys = "gD"
+cursor = [6, 7]
+
+[[case]]
+name = "gD from [1, 4]"
+keys = "gD"
+cursor = [1, 4]
+
+[[case]]
+name = "gD from [5, 6]"
+keys = "gD"
+cursor = [5, 6]
+
+[[case]]
+name = "1gd from [6, 7]"
+keys = "1gd"
+cursor = [6, 7]
+
+[[case]]
+name = "1gd from [1, 4]"
+keys = "1gd"
+cursor = [1, 4]
+
+[[case]]
+name = "1gd from [5, 6]"
+keys = "1gd"
+cursor = [5, 6]
+
+[[case]]
+name = "1gD from [6, 7]"
+keys = "1gD"
+cursor = [6, 7]
+
+[[case]]
+name = "1gD from [1, 4]"
+keys = "1gD"
+cursor = [1, 4]
+
+[[case]]
+name = "1gD from [5, 6]"
+keys = "1gD"
+cursor = [5, 6]
+
+[[case]]
+name = "2gd from [6, 7]"
+keys = "2gd"
+cursor = [6, 7]
+
+[[case]]
+name = "2gd from [1, 4]"
+keys = "2gd"
+cursor = [1, 4]
+
+[[case]]
+name = "2gd from [5, 6]"
+keys = "2gd"
+cursor = [5, 6]
+
+[[case]]
+name = "2gD from [6, 7]"
+keys = "2gD"
+cursor = [6, 7]
+
+[[case]]
+name = "2gD from [1, 4]"
+keys = "2gD"
+cursor = [1, 4]
+
+[[case]]
+name = "2gD from [5, 6]"
+keys = "2gD"
+cursor = [5, 6]

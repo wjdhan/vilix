@@ -82,6 +82,21 @@ impl<T: 'static + Send + Sync, D: 'static + Send + Sync> AsyncHook
                     Ok(syntax) => syntax,
                     Err(err) => {
                         log::info!("highlighting picker preview failed: {err}");
+                        // It is not asked for again: the preview has no
+                        // language to highlight it with any more.
+                        job::dispatch_blocking(move |_editor, compositor| {
+                            let Some(Overlay {
+                                content: picker, ..
+                            }) = compositor.find::<Overlay<Picker<T, D>>>()
+                            else {
+                                return;
+                            };
+                            if let Some(CachedPreview::Document(ref mut doc)) =
+                                picker.preview_cache.get_mut(&path)
+                            {
+                                doc.language = None;
+                            }
+                        });
                         return;
                     }
                 };

@@ -1,0 +1,18 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":":%!echo a; echo b >&2; echo c<CR>","input":"d3c200e3edd5f01c","text":"a\nb\nc\n","cursor":[1,0],"registers":{":":{"text":"%!echo a; echo b >&2; echo c","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[3,0]}},
+    {"name":":.!echo a; echo b >&2; echo c<CR>","input":"bd804cd6455e0e9f","text":"pear\n  Apple\na\nb\nc\napple\n","cursor":[3,0],"registers":{":":{"text":".!echo a; echo b >&2; echo c","type":"charwise"}},"marks":{".":[3,0],"[":[3,0],"]":[5,0]}},
+    {"name":":2,3!cat; echo b >&2; echo c<CR>","input":"d496ec49bdb9c01a","text":"pear\n  Apple\nfig tree\nb\nc\napple\n","cursor":[2,2],"registers":{":":{"text":"2,3!cat; echo b >&2; echo c","type":"charwise"}},"marks":{".":[2,0],"[":[2,0],"]":[5,0]}},
+    {"name":":%!echo b >&2; cat<CR>","input":"d843bf8e09318499","text":"b\npear\n  Apple\nfig tree\napple\n","cursor":[1,0],"registers":{":":{"text":"%!echo b >&2; cat","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[5,0]}},
+    {"name":":%!cat >&2<CR>","input":"c8d694508f777099","text":"pear\n  Apple\nfig tree\napple\n","cursor":[1,0],"registers":{":":{"text":"%!cat >&2","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[4,0]}},
+    {"name":":r !echo a; echo b >&2; echo c<CR>","input":"9a71d9b30e6adac7","text":"pear\n  Apple\nfig tree\na\nb\nc\napple\n","cursor":[6,0],"registers":{":":{"text":"r !echo a; echo b >&2; echo c","type":"charwise"}},"marks":{".":[4,0],"[":[4,0],"]":[6,0]}},
+    {"name":":r !echo b >&2<CR>","input":"30a900fd33975ca9","text":"pear\n  Apple\nfig tree\nb\napple\n","cursor":[4,0],"registers":{":":{"text":"r !echo b >&2","type":"charwise"}},"marks":{".":[4,0],"[":[4,0],"]":[4,0]}},
+    {"name":":$r !echo b >&2; echo c<CR>","input":"99a5a696a9c43902","text":"pear\n  Apple\nfig tree\napple\nb\nc\n","cursor":[6,0],"registers":{":":{"text":"$r !echo b >&2; echo c","type":"charwise"}},"marks":{".":[5,0],"[":[5,0],"]":[6,0]}},
+    {"name":":%!echo a; echo b >&2; echo c<CR>u","input":"a897ec4d2287826b","text":"pear\n  Apple\nfig tree\napple\n","cursor":[1,0],"registers":{":":{"text":"%!echo a; echo b >&2; echo c","type":"charwise"}},"marks":{".":[5,0],"[":[1,0],"]":[4,0]}},
+    {"name":":%!echo a; echo b >&2; exit 3<CR>","input":"9dd7a758d428e6f9","text":"a\nb\n","cursor":[1,0],"registers":{":":{"text":"%!echo a; echo b >&2; exit 3","type":"charwise"}},"marks":{".":[1,0],"[":[1,0],"]":[2,0]}},
+    {"name":"!!echo a; echo b >&2; echo c<CR>","input":"814d015b3ad50baa","text":"pear\n  Apple\na\nb\nc\napple\n","cursor":[3,0],"registers":{":":{"text":".!echo a; echo b >&2; echo c","type":"charwise"}},"marks":{".":[3,0],"[":[3,0],"]":[5,0]}},
+    {"name":"2!!echo a; echo b >&2; echo c<CR>.","input":"773df3bfc22797f2","text":"pear\n  Apple\na\nb\nc\nc\n","cursor":[3,0],"registers":{":":{"text":".,.+1!echo a; echo b >&2; echo c","type":"charwise"}},"marks":{".":[3,0],"[":[3,0],"]":[5,0]}},
+    {"name":"Vj!echo a; echo b >&2; echo c<CR>","input":"e428b1fd9eb253ef","text":"pear\n  Apple\na\nb\nc\n","cursor":[3,0],"registers":{":":{"text":"'<,'>!echo a; echo b >&2; echo c","type":"charwise"}},"marks":{".":[3,0],"<":[3,4],">":[4,4],"[":[3,0],"]":[5,0]}}
+  ]
+}

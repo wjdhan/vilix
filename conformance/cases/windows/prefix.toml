@@ -1,0 +1,37 @@
+# `CTRL-W` is a prefix: the key after it belongs to the window command, also
+# where there is no such command. `CTRL-W CTRL-G` is `CTRL-W g`.
+
+[defaults]
+buffer = """
+one
+two
+three
+"""
+
+[[case]]
+name = 'CTRL-G and a key that is no command: both are taken'
+keys = '<C-w><C-g>xx'
+
+[[case]]
+name = 'CTRL-G with a count'
+keys = '3<C-w><C-g>xx'
+
+[[case]]
+name = 'CTRL-G after a split'
+keys = '<C-w>s<C-w><C-g>xx'
+
+[[case]]
+name = 'g and a key that is no command: both are taken'
+keys = '<C-w>gxx'
+
+[[case]]
+name = 'a key that is no window command is taken'
+keys = '<C-w>yx'
+
+[[case]]
+name = 'a count and a key that is no window command'
+keys = '3<C-w>yx'
+
+[[case]]
+name = '<Esc> ends the command'
+keys = '<C-w><Esc>x'

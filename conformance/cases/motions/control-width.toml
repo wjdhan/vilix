@@ -1,0 +1,23 @@
+# The width of control characters (ticket 91, item 11): a control character
+# is two cells wide (`^A`), so the columns `j`, `k`, `|` and the screen-line
+# keys go to count it so, and a tab after it is narrower.
+
+[defaults]
+buffer = "a\u0001b\u0002c\u0003d\u0004e\nabcdefghijklmnop\n\u0001\u0002\u0003\u0004\u0005\nabcdefghijklmnop\n\u0001\tx\u007fy\u001bz\nabcdefghijklmnop\n"
+
+[[product]]
+name = '{line} {col} {keys}'
+keys = '{line}{col}{keys}'
+axes = [
+  [{ line = '' }, { line = 'j' }, { line = '2j' }, { line = '3j' }, { line = '4j' }, { line = '5j' }],
+  [{ col = '' }, { col = 'l' }, { col = '2l' }, { col = '3l' }, { col = '4l' }, { col = '5l' }, { col = '7l' }, { col = '$' }],
+  [{ keys = 'j' }, { keys = 'k' }, { keys = '2j' }, { keys = '2k' }, { keys = 'jk' }, { keys = 'kj' }, { keys = 'jj' }, { keys = 'kk' }],
+]
+
+[[product]]
+name = '{line} {keys}'
+keys = '{line}{keys}'
+axes = [
+  [{ line = '' }, { line = '2j' }, { line = '4j' }],
+  [{ keys = '2|' }, { keys = '3|' }, { keys = '4|' }, { keys = '5|' }, { keys = '8|' }, { keys = '9|' }, { keys = '10|' }, { keys = '12|' }, { keys = '20|' }, { keys = 'gm' }, { keys = 'g$' }, { keys = '3lg0' }, { keys = '<C-v>jlld' }, { keys = 'l<C-v>j$d' }, { keys = '<C-v>j3lIX<Esc>' }, { keys = 'd3|' }, { keys = '5|i<Tab><Esc>' }, { keys = 'A<Tab>x<Esc>' }, { keys = '3lgRxy<Esc>' }, { keys = 'gRx<Tab>y<Esc>' }],
+]

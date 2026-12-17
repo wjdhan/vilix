@@ -10,12 +10,14 @@ pub mod config;
 pub mod diagnostic;
 pub mod diff;
 pub mod doc_formatter;
+pub mod document_text;
 pub mod editor_config;
 pub mod fuzzy;
 pub mod graphemes;
 pub mod history;
 pub mod increment;
 pub mod indent;
+pub use document_text::DocumentText;
 pub mod line_ending;
 pub mod macros;
 pub mod match_brackets;
@@ -32,6 +34,7 @@ pub mod text_annotations;
 pub mod textobject;
 mod transaction;
 pub mod uri;
+pub mod vim_pattern;
 pub mod wrap;
 
 pub mod unicode {

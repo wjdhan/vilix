@@ -1,0 +1,126 @@
+# The word Motions `w b e ge`, the WORD Motions `W B E gE`, and
+# `<S-Right> <C-Right> <S-Left> <C-Left>`; `iskeyword`.
+
+[defaults]
+buffer = """
+one two.three four_five  six
+  (punct) foo-bar baz!
+
+x y
+한글 word 漢字かな。끝
+last word
+"""
+
+[[product]]
+name = '{n}{key}'
+keys = '{n}{key}'
+cursor = [1, 5]
+axes = [
+  [{ key = 'w' }, { key = 'W' }, { key = 'b' }, { key = 'B' }, { key = 'e' }, { key = 'E' }, { key = 'ge' }, { key = 'gE' }, { key = '<S-Right>' }, { key = '<C-Right>' }, { key = '<S-Left>' }, { key = '<C-Left>' }],
+  [{ n = '' }, { n = '3' }, { n = '99' }],
+]
+
+[[product]]
+name = '{key} at the start of the buffer'
+keys = '{key}'
+axes = [[{ key = 'b' }, { key = 'B' }, { key = 'ge' }, { key = 'gE' }, { key = '<S-Left>' }, { key = '<C-Left>' }]]
+
+[[product]]
+name = '{key} at the end of the buffer'
+keys = '{key}'
+cursor = [6, 8]
+axes = [[{ key = 'w' }, { key = 'W' }, { key = 'e' }, { key = 'E' }, { key = '<S-Right>' }, { key = '<C-Right>' }]]
+
+[[product]]
+name = '{key} on an empty line'
+keys = '{key}'
+cursor = [3, 0]
+axes = [[{ key = 'w' }, { key = 'W' }, { key = 'b' }, { key = 'B' }, { key = 'e' }, { key = 'E' }, { key = 'ge' }, { key = 'gE' }]]
+
+[[product]]
+name = '{key} over an empty line'
+keys = '{key}'
+cursor = [2, 19]
+axes = [[{ key = 'w' }, { key = '2w' }, { key = 'e' }, { key = '2e' }, { key = 'W' }, { key = '2E' }, { key = 'jjb' }, { key = 'jj2b' }, { key = 'jjge' }, { key = 'jj2ge' }, { key = 'jj2B' }, { key = 'jj2gE' }]]
+
+[[product]]
+name = '{key} over punctuation'
+keys = '{key}'
+cursor = [2, 2]
+axes = [[{ key = 'w' }, { key = '2w' }, { key = 'e' }, { key = '3e' }, { key = 'W' }, { key = 'E' }, { key = 'b' }, { key = 'ge' }, { key = '4wb' }, { key = '4wge' }, { key = '2WB' }, { key = '2WgE' }]]
+
+[[product]]
+name = '{key} over scripts'
+keys = '{key}'
+cursor = [5, 0]
+axes = [[{ key = 'w' }, { key = '2w' }, { key = '3w' }, { key = '4w' }, { key = '5w' }, { key = 'e' }, { key = '3e' }, { key = '4e' }, { key = 'W' }, { key = '2W' }, { key = '$b' }, { key = '$2b' }, { key = '$3b' }, { key = '$ge' }, { key = '$B' }, { key = '$gE' }]]
+
+# ----- iskeyword -----
+[[product]]
+name = '{key} with - in iskeyword'
+keys = '{key}'
+cursor = [2, 10]
+options = { iskeyword = '@,48-57,_,192-255,-' }
+axes = [[{ key = 'w' }, { key = 'e' }, { key = 'lb' }, { key = 'wge' }, { key = 'dw' }]]
+
+[[product]]
+name = '{key} without _ in iskeyword'
+keys = '{key}'
+cursor = [1, 14]
+options = { iskeyword = '@,48-57' }
+axes = [[{ key = 'w' }, { key = 'e' }, { key = '$b' }, { key = '2w' }]]
+
+[[product]]
+name = '{key} with . and no letters o in iskeyword'
+keys = '{key}'
+cursor = [1, 4]
+options = { iskeyword = '@,46,^o' }
+axes = [[{ key = 'w' }, { key = 'e' }, { key = '2w' }, { key = '0w' }, { key = '0e' }]]
+
+[[product]]
+name = '{key} with iskeyword=a-z,@-@,^,'
+keys = '{key}'
+buffer = "ab@cd,ef GH\n"
+options = { iskeyword = 'a-z,@-@,^,' }
+axes = [[{ key = 'w' }, { key = 'e' }, { key = '2w' }, { key = '3w' }]]
+
+# ----- after an Operator -----
+[[product]]
+name = 'd{key}'
+keys = 'd{key}'
+cursor = [1, 5]
+axes = [[
+  { key = 'w' }, { key = 'W' }, { key = 'b' }, { key = 'B' }, { key = 'e' }, { key = 'E' }, { key = 'ge' }, { key = 'gE' },
+  { key = '2w' }, { key = '3e' }, { key = '2b' }, { key = '2ge' }, { key = '<S-Right>' }, { key = '<C-Right>' }, { key = '<S-Left>' }, { key = '<C-Left>' }, { key = '99w' }, { key = '99b' },
+]]
+
+[[product]]
+name = 'd{key} on the last word of a line'
+keys = 'd{key}'
+cursor = [1, 25]
+axes = [[{ key = 'w' }, { key = '2w' }, { key = 'W' }, { key = 'e' }, { key = '2e' }, { key = '3w' }]]
+
+[[product]]
+name = 'd{key} on an empty line'
+keys = 'd{key}'
+cursor = [3, 0]
+axes = [[{ key = 'w' }, { key = '2w' }, { key = 'e' }, { key = 'b' }, { key = 'ge' }]]
+
+[[product]]
+name = 'd{key} at the first word of a line'
+keys = 'd{key}'
+cursor = [2, 2]
+axes = [[{ key = 'b' }, { key = 'ge' }, { key = 'B' }, { key = '2b' }]]
+
+[[product]]
+name = 'd{key} in the last word of the buffer'
+keys = 'd{key}'
+cursor = [6, 6]
+axes = [[{ key = 'w' }, { key = 'e' }, { key = '2w' }, { key = 'W' }, { key = 'E' }]]
+
+[[product]]
+name = 'd{key} on trailing blanks'
+keys = 'd{key}'
+buffer = "word   \n  next\n"
+cursor = [1, 5]
+axes = [[{ key = 'w' }, { key = 'e' }, { key = '2w' }]]

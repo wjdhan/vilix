@@ -1,0 +1,234 @@
+[defaults]
+buffer = """
+foo foobar fox
+bar food
+x
+football fo
+"""
+cursor = [3, 0]
+
+[[case]]
+name = 'CTRL-Y accepts'
+keys = 'Sfo<C-n><C-y>'
+
+[[case]]
+name = 'CTRL-Y and Esc'
+keys = 'Sfo<C-n><C-y><Esc>'
+
+[[case]]
+name = 'CTRL-Y the third match, then text'
+keys = 'Sfo<C-n><C-n><C-n><C-y>x<Esc>'
+
+[[case]]
+name = 'CTRL-Y undone'
+keys = 'Sfo<C-n><C-y><Esc>u'
+
+[[case]]
+name = 'CTRL-Y repeated'
+keys = 'Sfo<C-n><C-y>!<Esc>j.'
+
+[[case]]
+name = 'CTRL-Y with one match copies the character above'
+keys = 'Sfoob<C-n><C-y>'
+
+[[case]]
+name = 'CTRL-Y with no match copies the character above'
+keys = 'Szz<C-n><C-y>a<Esc>'
+
+[[case]]
+name = 'CTRL-Y, then CTRL-Y copies the character above'
+keys = 'Sfo<C-n><C-n><C-n><C-y><C-y><Esc>'
+
+[[case]]
+name = 'CTRL-E puts back what was typed'
+keys = 'Sfo<C-n><C-e>'
+
+[[case]]
+name = 'CTRL-E and Esc'
+keys = 'Sfo<C-n><C-e><Esc>'
+
+[[case]]
+name = 'CTRL-E the third match, then text'
+keys = 'Sfo<C-n><C-n><C-n><C-e>x<Esc>'
+
+[[case]]
+name = 'CTRL-E after CTRL-P'
+keys = 'Sfo<C-p><C-e>x<Esc>'
+
+[[case]]
+name = 'CTRL-E on what was typed'
+keys = 'Sfo<C-n><C-p><C-e>x<Esc>'
+
+[[case]]
+name = 'CTRL-E undone'
+keys = 'Sfo<C-n><C-e><Esc>u'
+
+[[case]]
+name = 'CTRL-E repeated'
+keys = 'Sfo<C-n><C-e>!<Esc>j.'
+
+[[case]]
+name = 'CTRL-E with a count'
+keys = '3Sfo<C-n><C-e> <Esc>'
+
+[[case]]
+name = 'CTRL-E with one match'
+keys = 'Sfoob<C-n><C-e>'
+
+[[case]]
+name = 'CTRL-E with no match copies nothing'
+keys = 'Szz<C-n><C-e>a<Esc>'
+
+[[case]]
+name = 'CTRL-E, then CTRL-E copies the character below'
+keys = 'Sfo<C-n><C-e><C-e><Esc>'
+
+[[case]]
+name = 'CTRL-E where the keyword was there before'
+keys = 'A<C-n><C-e><Esc>'
+buffer = "unique|word fo\nfootball x\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'CTRL-E where half of the keyword was there before'
+keys = 'Ao<C-n><C-e><Esc>'
+buffer = "unique|word fo\nfootball x\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'CTRL-Y where the keyword was there before'
+keys = 'A<C-p><C-y>x<Esc>'
+buffer = "unique|word fo\nfootball x\nab\n"
+cursor = [1, 0]
+
+[[case]]
+name = 'a letter'
+keys = 'Sfo<C-n>z<Esc>'
+
+[[case]]
+name = 'a letter after the third match'
+keys = 'Sfo<C-n><C-n><C-n>z<Esc>'
+
+[[case]]
+name = 'a dot'
+keys = 'Sfo<C-n><C-n><C-n>.<Esc>'
+
+[[case]]
+name = 'a blank and text'
+keys = 'Sfo<C-n> z<Esc>'
+
+[[case]]
+name = 'a letter on what was typed'
+keys = 'Sfo<C-n><C-p>z<Esc>'
+
+[[case]]
+name = 'a letter with one match'
+keys = 'Sfoob<C-n>z<Esc>'
+
+[[case]]
+name = 'a letter repeated'
+keys = 'Sfo<C-n>z<Esc>j.'
+
+[[case]]
+name = 'a letter with a count'
+keys = '2Sfo<C-n>z<Esc>'
+
+[[case]]
+name = 'Esc'
+keys = 'Sfo<C-n><Esc>'
+
+[[case]]
+name = 'CR breaks the line after the match'
+keys = 'Sfo<C-n><CR>z<Esc>'
+
+[[case]]
+name = 'CR on what was typed'
+keys = 'Sfo<C-n><C-n><CR>z<Esc>'
+
+[[case]]
+name = 'CR with one match'
+keys = 'Sfoob<C-n><CR>z<Esc>'
+
+[[case]]
+name = 'Tab'
+keys = 'Sfo<C-n><Tab>z<Esc>'
+
+[[case]]
+name = 'Left'
+keys = 'Sfo<C-n><Left>z<Esc>'
+
+[[case]]
+name = 'Right'
+keys = 'Sfo<C-n><Right>z<Esc>'
+
+[[case]]
+name = 'Home'
+keys = 'Sfo<C-n><Home>x'
+
+[[case]]
+name = 'End'
+keys = 'Sfo<C-n><End>x<Esc>'
+
+[[case]]
+name = 'CTRL-W'
+keys = 'Sfo<C-n><C-w>z<Esc>'
+
+[[case]]
+name = 'CTRL-U'
+keys = 'Sfo<C-n><C-u>z<Esc>'
+
+[[case]]
+name = 'Del'
+keys = 'Sfo<C-n><Del>'
+
+[[case]]
+name = 'CTRL-T'
+keys = 'Sfo<C-n><C-t>'
+
+[[case]]
+name = 'CTRL-D'
+keys = 'S<Tab>fo<C-n><C-d>'
+
+[[case]]
+name = 'CTRL-A'
+keys = 'Sfo<C-n><C-a>'
+
+[[case]]
+name = 'CTRL-O'
+keys = 'Sfo<C-n><C-o>0'
+
+[[case]]
+name = 'CTRL-K'
+keys = 'Sfo<C-n><C-k>a:'
+
+[[case]]
+name = 'CTRL-V'
+keys = 'Sfo<C-n><C-v>u00e9<Esc>'
+
+[[case]]
+name = 'CTRL-R'
+keys = 'Sfo<C-n><C-r>.<Esc>'
+
+[[case]]
+name = 'CTRL-G u'
+keys = 'Sfo<C-n><C-g>ux<Esc>u'
+
+[[case]]
+name = 'Up with one match moves the cursor'
+keys = 'Sfoob<C-n><Up>x<Esc>'
+
+[[case]]
+name = 'Down with one match moves the cursor'
+keys = 'Sfoob<C-n><Down>'
+
+[[case]]
+name = 'a new completion after text'
+keys = 'Sfo<C-n> fo<C-n><C-n>'
+
+[[case]]
+name = 'a new completion after CTRL-E'
+keys = 'Sfo<C-n><C-e>o<C-n>'
+
+[[case]]
+name = 'a new completion after CTRL-Y'
+keys = 'Sfo<C-n><C-n><C-n><C-y>b<C-n>'

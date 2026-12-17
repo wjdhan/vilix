@@ -1,0 +1,357 @@
+# Splitting windows: `CTRL-W s S v n ^` and their `CTRL-W CTRL-{x}` forms, with
+# counts, at the limits of the screen and under `splitbelow`, `splitright`,
+# `equalalways`, `winheight`, `winwidth`, `winminheight` and `winminwidth`.
+
+[defaults]
+buffer = """
+one
+two
+three
+"""
+
+# CTRL-W s, CTRL-W S, CTRL-W CTRL-S: the new window is above, half as high
+[[case]]
+name = 's'
+keys = '<C-w>s'
+
+[[case]]
+name = 's twice: three equal windows'
+keys = '<C-w>s<C-w>s'
+
+[[case]]
+name = 's with a count: the new window is that high'
+keys = '5<C-w>s'
+
+[[case]]
+name = 's with the count after CTRL-W'
+keys = '<C-w>5s'
+
+[[case]]
+name = 's with a count of 1'
+keys = '1<C-w>s'
+
+[[case]]
+name = 's with a count larger than the screen'
+keys = '99<C-w>s'
+
+[[case]]
+name = 'S'
+keys = '<C-w>S'
+
+[[case]]
+name = 'S twice: three equal windows'
+keys = '<C-w>S<C-w>S'
+
+[[case]]
+name = 'S with a count: the new window is that high'
+keys = '5<C-w>S'
+
+[[case]]
+name = 'S with the count after CTRL-W'
+keys = '<C-w>5S'
+
+[[case]]
+name = 'S with a count of 1'
+keys = '1<C-w>S'
+
+[[case]]
+name = 'S with a count larger than the screen'
+keys = '99<C-w>S'
+
+[[case]]
+name = 'CTRL-S'
+keys = '<C-w><C-s>'
+
+[[case]]
+name = 'CTRL-S twice: three equal windows'
+keys = '<C-w><C-s><C-w><C-s>'
+
+[[case]]
+name = 'CTRL-S with a count: the new window is that high'
+keys = '5<C-w><C-s>'
+
+[[case]]
+name = 'CTRL-S with the count after CTRL-W'
+keys = '<C-w>5<C-s>'
+
+[[case]]
+name = 'CTRL-S with a count of 1'
+keys = '1<C-w><C-s>'
+
+[[case]]
+name = 'CTRL-S with a count larger than the screen'
+keys = '99<C-w><C-s>'
+
+[[case]]
+name = 's with a count before and after CTRL-W: the counts multiply'
+keys = '2<C-w>3s'
+
+[[case]]
+name = 's with a count in the lower window: the other windows give the lines'
+keys = '<C-w>s<C-w>j15<C-w>s'
+
+[[case]]
+name = 's until there is no room: the twelfth split fails'
+keys = '<C-w>s<C-w>s<C-w>s<C-w>s<C-w>s<C-w>s<C-w>s<C-w>s<C-w>s<C-w>s<C-w>s<C-w>s'
+
+[[case]]
+name = 's of the middle window makes all equal again'
+keys = '<C-w>s<C-w>s<C-w>j<C-w>s'
+
+[[case]]
+name = 's in a window beside another: only that side changes'
+keys = '<C-w>v<C-w>s'
+
+[[case]]
+name = 's in a small window: the neighbours stay as they are'
+keys = '<C-w>s<C-w>3_<C-w>s'
+
+[[case]]
+name = 's below with splitbelow'
+keys = '<C-w>s'
+options = { splitbelow = true }
+
+[[case]]
+name = 's twice with splitbelow'
+keys = '<C-w>s<C-w>s'
+options = { splitbelow = true }
+
+[[case]]
+name = 's with a count and splitbelow'
+keys = '5<C-w>s'
+options = { splitbelow = true }
+
+[[case]]
+name = 's twice without equalalways: the current window is halved'
+keys = '<C-w>s<C-w>s'
+options = { equalalways = false }
+
+[[case]]
+name = 's with a count without equalalways'
+keys = '<C-w>s4<C-w>s'
+options = { equalalways = false }
+
+[[case]]
+name = 's without equalalways in a window of one line: no room'
+keys = '<C-w>s<C-w>1_<C-w>s'
+options = { equalalways = false }
+
+[[case]]
+name = 's with winheight: the new window is not lower'
+keys = '<C-w>s<C-w>s<C-w>s'
+options = { winheight = 10 }
+
+[[case]]
+name = 's with winminheight 3: five windows fit'
+keys = '<C-w>s<C-w>s<C-w>s<C-w>s<C-w>s<C-w>s<C-w>s<C-w>s'
+options = { winminheight = 3, winheight = 3 }
+
+[[case]]
+name = 's with winminheight 0: the other windows shrink to their status lines'
+keys = '<C-w>s<C-w>s99<C-w>s'
+options = { winminheight = 0 }
+
+# CTRL-W v, CTRL-W CTRL-V: the new window is left, half as wide
+[[case]]
+name = 'v'
+keys = '<C-w>v'
+
+[[case]]
+name = 'v twice: three equal windows'
+keys = '<C-w>v<C-w>v'
+
+[[case]]
+name = 'v with a count: the new window is that wide'
+keys = '30<C-w>v'
+
+[[case]]
+name = 'v with the count after CTRL-W'
+keys = '<C-w>30v'
+
+[[case]]
+name = 'v with a count below winwidth'
+keys = '5<C-w>v'
+
+[[case]]
+name = 'v with a count larger than the screen'
+keys = '999<C-w>v'
+
+[[case]]
+name = 'CTRL-V'
+keys = '<C-w><C-v>'
+
+[[case]]
+name = 'CTRL-V twice: three equal windows'
+keys = '<C-w><C-v><C-w><C-v>'
+
+[[case]]
+name = 'CTRL-V with a count: the new window is that wide'
+keys = '30<C-w><C-v>'
+
+[[case]]
+name = 'CTRL-V with the count after CTRL-W'
+keys = '<C-w>30<C-v>'
+
+[[case]]
+name = 'CTRL-V with a count below winwidth'
+keys = '5<C-w><C-v>'
+
+[[case]]
+name = 'CTRL-V with a count larger than the screen'
+keys = '999<C-w><C-v>'
+
+[[case]]
+name = 'v four times: the current window keeps winwidth columns'
+keys = '<C-w>v<C-w>v<C-w>v<C-w>v'
+
+[[case]]
+name = 'v nine times: the windows that were split give up their columns'
+keys = '<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v'
+
+[[case]]
+name = 'v until there is no room'
+keys = '<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v'
+options = { winwidth = 1 }
+
+[[case]]
+name = 'v right with splitright'
+keys = '<C-w>v'
+options = { splitright = true }
+
+[[case]]
+name = 'v twice with splitright'
+keys = '<C-w>v<C-w>v'
+options = { splitright = true }
+
+[[case]]
+name = 'v with a count and splitright'
+keys = '30<C-w>v'
+options = { splitright = true }
+
+[[case]]
+name = 'v twice without equalalways'
+keys = '<C-w>v<C-w>v'
+options = { equalalways = false }
+
+[[case]]
+name = 'v with winwidth 50'
+keys = '<C-w>v<C-w>v'
+options = { winwidth = 50 }
+
+[[case]]
+name = 'v with winwidth 1: equal windows'
+keys = '<C-w>v<C-w>v<C-w>v<C-w>v'
+options = { winwidth = 1 }
+
+[[case]]
+name = 'v with winminwidth 10'
+keys = '<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v<C-w>v'
+options = { winminwidth = 10 }
+
+[[case]]
+name = 'v with winminwidth 0'
+keys = '<C-w>v<C-w>v999<C-w>v'
+options = { winminwidth = 0 }
+
+[[case]]
+name = 'v in a window above another: only that row changes'
+keys = '<C-w>s<C-w>v'
+
+[[case]]
+name = 's and v nested'
+keys = '<C-w>s<C-w>v<C-w>s<C-w>v'
+
+# CTRL-W n, CTRL-W CTRL-N: a new window with an empty buffer
+[[case]]
+name = 'n'
+keys = '<C-w>n'
+
+[[case]]
+name = 'n with a count'
+keys = '5<C-w>n'
+
+[[case]]
+name = 'n with the count after CTRL-W'
+keys = '<C-w>5n'
+
+[[case]]
+name = 'n with a count larger than the screen'
+keys = '99<C-w>n'
+
+[[case]]
+name = 'n twice'
+keys = '<C-w>n<C-w>n'
+
+[[case]]
+name = 'CTRL-N'
+keys = '<C-w><C-n>'
+
+[[case]]
+name = 'CTRL-N with a count'
+keys = '5<C-w><C-n>'
+
+[[case]]
+name = 'CTRL-N with the count after CTRL-W'
+keys = '<C-w>5<C-n>'
+
+[[case]]
+name = 'CTRL-N with a count larger than the screen'
+keys = '99<C-w><C-n>'
+
+[[case]]
+name = 'CTRL-N twice'
+keys = '<C-w><C-n><C-w><C-n>'
+
+[[case]]
+name = 'n: the old window still shows the text'
+keys = '<C-w>n<C-w>j'
+
+[[case]]
+name = 'n below with splitbelow'
+keys = '<C-w>n'
+options = { splitbelow = true }
+
+[[case]]
+name = 'n until there is no room'
+keys = '<C-w>n<C-w>n<C-w>n<C-w>n<C-w>n<C-w>n<C-w>n<C-w>n<C-w>n<C-w>n<C-w>n<C-w>n'
+
+# CTRL-W ^, CTRL-W CTRL-^: split and edit the alternate file
+[[case]]
+name = '^'
+keys = 'ix<Esc>:enew<CR><C-w>^'
+
+[[case]]
+name = '^ with the number of a buffer'
+keys = 'ix<Esc>:enew<CR>1<C-w>^'
+
+[[case]]
+name = '^ with the number of the current buffer'
+keys = 'ix<Esc>:enew<CR>2<C-w>^'
+
+[[case]]
+name = '^ without an alternate file'
+keys = '<C-w>^'
+
+[[case]]
+name = '^ with the number of no buffer'
+keys = '9<C-w>^'
+
+[[case]]
+name = 'CTRL-^'
+keys = 'ix<Esc>:enew<CR><C-w><C-^>'
+
+[[case]]
+name = 'CTRL-^ with the number of a buffer'
+keys = 'ix<Esc>:enew<CR>1<C-w><C-^>'
+
+[[case]]
+name = 'CTRL-^ with the number of the current buffer'
+keys = 'ix<Esc>:enew<CR>2<C-w><C-^>'
+
+[[case]]
+name = 'CTRL-^ without an alternate file'
+keys = '<C-w><C-^>'
+
+[[case]]
+name = 'CTRL-^ with the number of no buffer'
+keys = '9<C-w><C-^>'

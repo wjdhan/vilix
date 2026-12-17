@@ -1,0 +1,42 @@
+# The state after `u` of an Operator of Visual mode that changes the text in place.# Cut by ticket 85: these differed from the Oracle when it ended. Keys, buffers and
+# Goldens are as probed.
+
+[[case]]
+name = '2G$Vk<lt>u'
+keys = '2G$Vk<lt>u'
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[case]]
+name = '2G$Vk=u'
+keys = '2G$Vk=u'
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[case]]
+name = '2G$Vkrxu'
+keys = '2G$Vkrxu'
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[case]]
+name = '2G$Vk<C-a>u'
+keys = '2G$Vk<C-a>u'
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[case]]
+name = '5G$Vk<lt>u'
+keys = '5G$Vk<lt>u'
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[case]]
+name = '5G$Vk=u'
+keys = '5G$Vk=u'
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[case]]
+name = '5G$Vkrxu'
+keys = '5G$Vkrxu'
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[case]]
+name = '5G$Vk<C-a>u'
+keys = '5G$Vk<C-a>u'
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"

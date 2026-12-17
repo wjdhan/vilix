@@ -1,0 +1,31 @@
+# `:normal` with a range at closed folds.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = 'C: 1G:.,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+1normal J<CR>'
+
+[[case]]
+name = 'C: 1G:-1,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:-1,+1normal J<CR>'
+
+[[case]]
+name = 'C: 1G:.,+2normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>1G:.,+2normal J<CR>'
+
+[[case]]
+name = 'C: 2G:-1,+1normal J<CR>'
+keys = ':3,5fold<CR>:7,8fold<CR>:2,9fold<CR>2G:-1,+1normal J<CR>'

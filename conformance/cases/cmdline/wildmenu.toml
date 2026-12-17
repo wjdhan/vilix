@@ -1,0 +1,310 @@
+# The keys of the popup menu of command-line completion (the wildmenu):
+# <Left> and <Right>, <PageUp> and <PageDown> select another match, CTRL-E
+# puts back what was typed, CTRL-Y keeps the selected match, <CR> runs the
+# line with it, and any other key takes the popup menu away and does what it
+# does on any command line. <Up> and <Down> are such keys unless the matches
+# are the names of files; what they do then is pinned by a Hand-written test,
+# as is the popup menu itself.
+#
+# A command line itself is not in a Golden: each case runs the line, and the
+# Register `:` and the text of the buffer show what was selected. The matches
+# are those vilix and the Oracle agree on (see `complete.toml`): three after
+# `:set so`, two after `:set nowra`, `:set shi` and `:mar`.
+
+[defaults]
+buffer = """
+one two three
+four five
+"""
+
+# <Right> and <Left>: they select a match once <Tab> was typed; after
+# <S-Tab> alone they move the cursor.
+
+[[case]]
+name = 'Right selects the next match'
+keys = ':set so<Tab><Right>=5<CR>'
+
+[[case]]
+name = 'Right twice'
+keys = ':set so<Tab><Right><Right><CR>'
+
+[[case]]
+name = 'Right after the last match is what was typed'
+keys = ':set so<Tab><Right><Right><Right>=5<CR>'
+
+[[case]]
+name = 'Right begins again with the first match'
+keys = ':set so<Tab><Right><Right><Right><Right>=5<CR>'
+
+[[case]]
+name = 'Left before the first match is what was typed'
+keys = ':set so<Tab><Left>=5<CR>'
+
+[[case]]
+name = 'Left twice selects the last match'
+keys = ':set so<Tab><Left><Left><CR>'
+
+[[case]]
+name = 'Left three times'
+keys = ':set so<Tab><Left><Left><Left>=5<CR>'
+
+[[case]]
+name = 'Left after S-Tab alone moves the cursor'
+keys = ':set nowra<S-Tab><Left><BS>a<CR>'
+
+[[case]]
+name = 'Right after S-Tab alone moves the cursor'
+keys = ':set nowra<S-Tab><Left><Left><Right><BS>a<CR>'
+
+[[case]]
+name = 'Left after S-Tab and Tab'
+keys = ':set so<S-Tab><Tab><Left><CR>'
+
+[[case]]
+name = 'Right after S-Tab and Tab'
+keys = ':set so<S-Tab><Tab><Right>=5<CR>'
+
+[[case]]
+name = 'Left after Tab and S-Tab'
+keys = ':set so<Tab><S-Tab><Left><CR>'
+
+[[case]]
+name = 'Left after S-Tab and CTRL-N moves the cursor'
+keys = ':set nowra<S-Tab><C-p><Left><BS>a<CR>'
+
+[[case]]
+name = 'Left and Right in the names of commands'
+keys = ':mar<Tab><Right><Left> a<CR>'
+
+[[case]]
+name = 'Left with no popup menu moves the cursor'
+keys = ':set shiftw<Tab>=3<Left>1<CR>'
+
+[[case]]
+name = 'Right with no popup menu moves the cursor'
+keys = ':set so=5<C-b><Right><Right><Right><Right><Right><Right><Tab><Tab><Tab><Tab><C-y><Right><Right>1<CR>'
+
+# <PageDown> and <PageUp>: several matches on or back; of three, two.
+
+[[case]]
+name = 'PageDown selects a match further on'
+keys = ':set so<Tab><PageDown><CR>'
+
+[[case]]
+name = 'PageDown on the last match is what was typed'
+keys = ':set so<Tab><PageDown><PageDown>=5<CR>'
+
+[[case]]
+name = 'PageDown from what was typed is the first match'
+keys = ':set so<Tab><PageDown><PageDown><PageDown>=5<CR>'
+
+[[case]]
+name = 'PageDown of two matches'
+keys = ':set nowra<Tab><PageDown><CR>'
+
+[[case]]
+name = 'PageDown twice of two matches'
+keys = ':set shi<Tab><PageDown><PageDown>ftw<Tab>=3<CR>'
+
+[[case]]
+name = 'PageUp on the first match is what was typed'
+keys = ':set so<Tab><PageUp>=5<CR>'
+
+[[case]]
+name = 'PageUp from what was typed is the last match'
+keys = ':set so<Tab><PageUp><PageUp><CR>'
+
+[[case]]
+name = 'PageUp selects a match further back'
+keys = ':set so<Tab><PageUp><PageUp><PageUp>=5<CR>'
+
+[[case]]
+name = 'PageUp after S-Tab'
+keys = ':set so<S-Tab><PageUp>=5<CR>'
+
+[[case]]
+name = 'PageUp of two matches'
+keys = ':set nowra<S-Tab><PageUp><CR>'
+
+[[case]]
+name = 'PageDown after Right'
+keys = ':set so<Tab><Right><PageDown><CR>'
+
+[[case]]
+name = 'PageUp after Right'
+keys = ':set so<Tab><Right><PageUp>=5<CR>'
+
+# CTRL-E: what was typed, and the popup menu is gone.
+
+[[case]]
+name = 'CTRL-E on the first match'
+keys = ':set so<Tab><C-e>=5<CR>'
+
+[[case]]
+name = 'CTRL-E on the second match'
+keys = ':set so<Tab><Tab><C-e>=5<CR>'
+
+[[case]]
+name = 'CTRL-E on what was typed'
+keys = ':set so<Tab><Tab><Tab><Tab><C-e>=5<CR>'
+
+[[case]]
+name = 'CTRL-E and Tab begins anew'
+keys = ':set so<Tab><Tab><C-e><Tab>=5<CR>'
+
+[[case]]
+name = 'CTRL-E and CTRL-N recalls a line'
+keys = ':set sw=3<CR>:set so<Tab><C-e><C-p><CR>'
+
+[[case]]
+name = 'CTRL-E after S-Tab'
+keys = ':set so<S-Tab><C-e>=5<CR>'
+
+[[case]]
+name = 'CTRL-E in the names of commands'
+keys = ':mar<Tab><Tab><C-e>k a<CR>'
+
+[[case]]
+name = 'CTRL-E with no popup menu is the end of the line'
+keys = ':set shiftw<Tab><C-b><C-e>=3<CR>'
+
+# CTRL-Y: the selected match stays, and the popup menu is gone.
+
+[[case]]
+name = 'CTRL-Y on the first match'
+keys = ':set so<Tab><C-y>=5<CR>'
+
+[[case]]
+name = 'CTRL-Y on the second match'
+keys = ':set so<Tab><Tab><C-y>=5<CR>'
+
+[[case]]
+name = 'CTRL-Y on what was typed'
+keys = ':set so<Tab><Tab><Tab><Tab><C-y>=5<CR>'
+
+[[case]]
+name = 'CTRL-Y and Tab completes the match'
+keys = ':set so<Tab><Tab><C-y><Tab>=5<CR>'
+
+[[case]]
+name = 'CTRL-Y and CTRL-P recalls a line'
+keys = ':set sw=3<CR>:set so<Tab><C-y><C-p><CR>'
+
+[[case]]
+name = 'CTRL-Y after S-Tab'
+keys = ':set so<S-Tab><C-y><CR>'
+
+[[case]]
+name = 'CTRL-Y in the names of commands'
+keys = ':mar<Tab><C-y> a<CR>'
+
+# <CR> runs the line with the selected match on it.
+
+[[case]]
+name = 'CR on the first match'
+keys = ':set nowra<Tab><CR>'
+
+[[case]]
+name = 'CR on the second match'
+keys = ':set nowra<Tab><Tab><CR>'
+
+[[case]]
+name = 'CR on the last match'
+keys = ':set so<S-Tab><CR>'
+
+[[case]]
+name = 'CR on the name of a command'
+keys = ':jo<Tab><CR>'
+
+[[case]]
+name = 'CR after Right'
+keys = ':set invh<Tab><Right><CR>'
+
+[[case]]
+name = 'NL on the second match'
+keys = ':set nowra<Tab><Tab><NL>'
+
+# Any other key takes the popup menu away and does what it does.
+
+[[case]]
+name = 'a character is typed after the match'
+keys = ':set so<Tab>=5<CR>'
+
+[[case]]
+name = 'a character is typed after the second match'
+keys = ':set so<Tab><Tab>=5<CR>'
+
+[[case]]
+name = 'a blank is typed after the match'
+keys = ':set nowra<Tab> sw=3<CR>'
+
+[[case]]
+name = 'BS deletes of the match'
+keys = ':set so<Tab><BS>f=5<CR>'
+
+[[case]]
+name = 'CTRL-W deletes the match'
+keys = ':set so<Tab><C-w>sw=3<CR>'
+
+[[case]]
+name = 'CTRL-U deletes the line'
+keys = ':set so<Tab><C-u>set sw=3<CR>'
+
+[[case]]
+name = 'CTRL-B moves and Tab completes nothing there'
+keys = ':set so<Tab><C-b><C-e>=5<CR>'
+
+[[case]]
+name = 'Home moves'
+keys = ':set so<Tab><Home><Del>s<CR>'
+
+[[case]]
+name = 'Esc gives the line up'
+keys = ':s/one/1/<CR>:set so<Tab><Esc>x'
+
+[[case]]
+name = 'CTRL-C gives the line up'
+keys = ':s/one/1/<CR>:set so<Tab><C-c>'
+
+[[case]]
+name = 'CTRL-R inserts a register after the match'
+keys = 'yiw:set nowra<Tab><Tab><C-r>:<C-u>s/<C-r>0/X/<CR>'
+
+[[case]]
+name = 'CTRL-V types the next key'
+keys = ':s/one/X/<CR>u:set nowra<Tab><C-u>s/one/a<C-v><Tab>b/<CR>'
+
+[[case]]
+name = 'Tab after another key begins anew'
+keys = ':set so<Tab><Tab><BS>p<Tab>=5<CR>'
+
+# <Up> and <Down> where the matches are no names of files: they recall a
+# line that begins as the command line does.
+
+[[case]]
+name = 'Up with no such line'
+keys = ':set so<Tab><Up>=5<CR>'
+
+[[case]]
+name = 'Down with no such line'
+keys = ':set so<Tab><Down>=5<CR>'
+
+[[case]]
+name = 'Up recalls a line'
+keys = ':set scrolloff=7<CR>:set so<Tab><Up><CR>'
+
+[[case]]
+name = 'Up on the second match'
+keys = ':set softtabstop=7<CR>:set scrolloff=6<CR>:set so<Tab><Tab><Up><CR>'
+
+[[case]]
+name = 'Up and Down'
+keys = ':set scrolloff=7<CR>:set so<Tab><Up><Down>=5<CR>'
+
+[[case]]
+name = 'Up in the names of commands'
+keys = ':mark a<CR>:mar<Tab><Up><BS>b<CR>'
+
+[[case]]
+name = 'Down and Tab begins anew'
+keys = ':set so<Tab><Tab><Down><Tab>=5<CR>'

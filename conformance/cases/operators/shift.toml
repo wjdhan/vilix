@@ -1,0 +1,158 @@
+[defaults]
+buffer = "   MiX ab\n\tTwo\n tail\n"
+options = { shiftwidth = 2, tabstop = 4, shiftround = true, expandtab = true }
+
+[[case]]
+name = '>>'
+keys = '>>'
+
+[[case]]
+name = '2>>'
+keys = '2>>'
+
+[[case]]
+name = '>w'
+keys = '>w'
+
+[[case]]
+name = '2>w'
+keys = '2>w'
+
+[[case]]
+name = '<<'
+keys = '<lt><lt>'
+
+[[case]]
+name = '2<<'
+keys = '2<lt><lt>'
+
+[[case]]
+name = '<w'
+keys = '<lt>w'
+
+[[case]]
+name = '2<w'
+keys = '2<lt>w'
+
+[[case]]
+name = '=='
+keys = '=='
+
+[[case]]
+name = '2=='
+keys = '2=='
+
+[[case]]
+name = '=w'
+keys = '=w'
+
+[[case]]
+name = '2=w'
+keys = '2=w'
+
+[[case]]
+name = '2>> at boundary'
+keys = '2>>'
+buffer = ''
+
+[[case]]
+name = '2<< at boundary'
+keys = '2<lt><lt>'
+buffer = ''
+
+[[case]]
+name = '2>w at boundary'
+keys = '2>w'
+buffer = ''
+
+[[case]]
+name = '2<w at boundary'
+keys = '2<lt>w'
+buffer = ''
+
+[[case]]
+name = '2== at boundary'
+keys = '2=='
+buffer = ''
+
+[[case]]
+name = '2=w at boundary'
+keys = '2=w'
+buffer = ''
+
+[[case]]
+name = "shift with default tab indentation"
+buffer = "  hello\n"
+keys = ">>"
+options = { shiftwidth = 8, tabstop = 8, expandtab = false, shiftround = false }
+
+[[case]]
+name = "insert a tab per tabstop"
+buffer = "  hello\n"
+keys = ">>"
+options = { expandtab = false, tabstop = 4, shiftwidth = 0, shiftround = false }
+
+[[case]]
+name = "shift backwards in a tab-indented line"
+buffer = "\tvalue\n"
+keys = "<lt><lt>"
+options = { expandtab = false, tabstop = 8, shiftwidth = 4, shiftround = false }
+
+[[case]]
+name = "indent inherits preceding nonblank line"
+buffer = "    first\n\n next\n   final\n"
+keys = "2=="
+options = { autoindent = true }
+cursor = [3,1]
+
+[[case]]
+name = "apply startofline when shifting"
+buffer = "    ab\nxy\n"
+keys = "2>>"
+options = { startofline = true }
+cursor = [1,5]
+
+[[case]]
+name = "shift a blank line with spaces"
+buffer = "   \n"
+keys = ">>"
+
+# `_` under a shift: without `startofline` the lines begin at the cursor, as
+# those of `>>` do; with it, on the first character that is no blank. The
+# mark `[` and the cursor an undo leaves show where.
+[[product]]
+name = '{op}_{then} from inside the line, startofline {sol}'
+keys = '{set}{op}_{then}'
+buffer = "  one two three\nfour\n"
+cursor = [1, 9]
+axes = [
+  [{ sol = 'off', set = '' }, { sol = 'on', set = ':set startofline<CR>' }],
+  [{ op = '>' }, { op = '<lt>' }],
+  [{ then = '' }, { then = 'u' }, { then = '.' }],
+]
+
+# A linewise Motion to a mark or a Text object in the cursor's line: the
+# mark `[` is where the region begins, not at the cursor.
+[[product]]
+name = '{op}{motion}{then} begins where its region does'
+keys = '{op}{motion}{then}'
+buffer = "  one two.  Three four five.  Six\nseven\n\nlast\n"
+cursor = [1, 20]
+axes = [
+  [{ op = '>' }, { op = '<lt>' }],
+  [{ motion = "'(" }, { motion = "')" }, { motion = 'is' }, { motion = 'as' }, { motion = 'ip' }, { motion = 'Vb' }, { motion = 'V0' }, { motion = 'Vl' }],
+  [{ then = '' }, { then = 'u' }, { then = '.' }],
+]
+
+# `gc` where there are no comment tokens selects every line as linewise
+# Visual mode does: the column vertical Motions aim for stays the cursor's,
+# though the last line is shorter.
+[[product]]
+name = '{op}gc{then} keeps the column aimed for'
+keys = '{op}gc{then}'
+buffer = "  first line of three\n  one two three four\n  ab\n"
+cursor = [2, 14]
+axes = [
+  [{ op = '>' }, { op = '<lt>' }, { op = 'gU' }],
+  [{ then = '' }, { then = 'j' }, { then = 'u' }, { then = '.' }],
+]

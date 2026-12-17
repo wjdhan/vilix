@@ -1,0 +1,14 @@
+# Linewise Visual mode at the edges: the marks, the cursor and the column vertical Motions aim
+# for after the region ends, from a cursor a Motion put there and from one `$` put there.
+
+[defaults]
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[product]]
+name = '{at}{select}{action}'
+keys = '{at}{select}{action}'
+axes = [
+    [{ at = 'gg$' }, { at = '2G$' }, { at = '3G' }, { at = '4G3l' }, { at = '4G$' }, { at = '5G6l' }, { at = '5G$' }, { at = 'G$' }],
+    [{ select = 'V' }, { select = 'Vj' }, { select = 'Vk' }, { select = 'VG' }, { select = 'Vgg' }, { select = '2V' }, { select = 'V2k' }],
+    [{ action = '<Esc>' }, { action = '<Esc>j' }, { action = '<Esc>k' }, { action = 'y' }, { action = 'yj' }, { action = 'd' }, { action = 'dj' }, { action = 'dk' }, { action = '>' }, { action = '>j' }, { action = 'J' }, { action = '<Esc>gv<Esc>' }, { action = 'o<Esc>' }, { action = '$<Esc>' }, { action = '$<Esc>k' }],
+]

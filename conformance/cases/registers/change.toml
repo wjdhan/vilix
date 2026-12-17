@@ -1,0 +1,552 @@
+# `c{motion}`, `cc`, `C`, `s` and `S`, plain, with a count and at a boundary.
+
+[defaults]
+buffer = """
+one two three four five
+  indented line here
+(punct) foo.bar baz
+
+short
+last line of the buffer
+"""
+
+# ----- cw is ce on a word -----
+[[case]]
+name = 'cw'
+keys = 'cwX<Esc>'
+
+[[case]]
+name = '3cw'
+keys = '3cwX<Esc>'
+
+[[case]]
+name = 'c2w'
+keys = 'c2wX<Esc>'
+
+[[case]]
+name = '2c2w'
+keys = '2c2wX<Esc>'
+
+[[case]]
+name = 'cw in the middle of a word'
+cursor = [1, 5]
+keys = 'cwX<Esc>'
+
+[[case]]
+name = 'cw on the last character of a word'
+cursor = [1, 2]
+keys = 'cwX<Esc>'
+
+[[case]]
+name = 'c2w on the last character of a word'
+cursor = [1, 2]
+keys = 'c2wX<Esc>'
+
+[[case]]
+name = 'cw on a word of one character'
+buffer = "a b c d\n"
+cursor = [1, 2]
+keys = 'cwX<Esc>'
+
+[[case]]
+name = 'cw on a blank'
+cursor = [1, 3]
+keys = 'cwX<Esc>'
+
+[[case]]
+name = 'c2w on a blank'
+cursor = [1, 3]
+keys = 'c2wX<Esc>'
+
+[[case]]
+name = 'cw on several blanks'
+buffer = "a    b c\n"
+cursor = [1, 2]
+keys = 'cwX<Esc>'
+
+[[case]]
+name = 'cw on punctuation'
+cursor = [3, 0]
+keys = 'cwX<Esc>'
+
+[[case]]
+name = 'cw before punctuation'
+cursor = [3, 8]
+keys = 'cwX<Esc>'
+
+[[case]]
+name = 'cw on the last word of a line'
+cursor = [1, 19]
+keys = 'cwX<Esc>'
+
+[[case]]
+name = 'c2w over the end of a line'
+cursor = [1, 19]
+keys = 'c2wX<Esc>'
+
+[[case]]
+name = 'cw on the last character of the buffer'
+cursor = [6, 22]
+keys = 'cwX<Esc>'
+
+[[case]]
+name = 'cw on an empty line'
+cursor = [4, 0]
+keys = 'cwX<Esc>'
+
+[[case]]
+name = 'cw with a count past the end of the buffer'
+cursor = [5, 0]
+keys = 'c20wX<Esc>'
+
+[[case]]
+name = 'cw on a wide character'
+buffer = "가나다 라마\nabc\n"
+cursor = [1, 3]
+keys = 'cwX<Esc>'
+
+[[case]]
+name = 'cw stays in Insert mode'
+cursor = [1, 4]
+keys = 'cw'
+
+[[case]]
+name = 'cw typing nothing'
+cursor = [1, 4]
+keys = 'cw<Esc>'
+
+# ----- c with other Motions -----
+[[case]]
+name = 'ce'
+keys = 'ceX<Esc>'
+
+[[case]]
+name = 'c2e'
+keys = 'c2eX<Esc>'
+
+[[case]]
+name = 'ce over the end of a line'
+cursor = [1, 22]
+keys = 'ceX<Esc>'
+
+[[case]]
+name = 'ce on the last character of the buffer'
+cursor = [6, 22]
+keys = 'ceX<Esc>'
+
+[[case]]
+name = 'cb'
+cursor = [1, 10]
+keys = 'cbX<Esc>'
+
+[[case]]
+name = 'c2b'
+cursor = [1, 15]
+keys = 'c2bX<Esc>'
+
+[[case]]
+name = 'cb over the start of a line'
+cursor = [2, 2]
+keys = 'cbX<Esc>'
+
+[[case]]
+name = 'cb at the start of the buffer'
+keys = 'cbX<Esc>'
+
+[[case]]
+name = 'cl'
+keys = 'clX<Esc>'
+
+[[case]]
+name = 'c3l'
+keys = 'c3lX<Esc>'
+
+[[case]]
+name = 'cl on the last character'
+cursor = [1, 22]
+keys = 'clX<Esc>'
+
+[[case]]
+name = 'cl on an empty line'
+cursor = [4, 0]
+keys = 'clX<Esc>'
+
+[[case]]
+name = 'ch'
+cursor = [1, 5]
+keys = 'chX<Esc>'
+
+[[case]]
+name = 'c3h'
+cursor = [1, 5]
+keys = 'c3hX<Esc>'
+
+[[case]]
+name = 'ch in the first column'
+keys = 'chX<Esc>'
+
+[[case]]
+name = 'c0'
+cursor = [2, 10]
+keys = 'c0X<Esc>'
+
+[[case]]
+name = 'c0 in the first column'
+keys = 'c0X<Esc>'
+
+[[case]]
+name = 'c$'
+cursor = [1, 8]
+keys = 'c$X<Esc>'
+
+[[case]]
+name = 'c2$'
+cursor = [1, 8]
+keys = 'c2$X<Esc>'
+
+[[case]]
+name = 'c$ on an empty line'
+cursor = [4, 0]
+keys = 'c$X<Esc>'
+
+[[case]]
+name = 'c$ with a count on the last line'
+cursor = [6, 3]
+keys = 'c2$X<Esc>'
+
+[[case]]
+name = 'cj'
+cursor = [1, 5]
+keys = 'cjX<Esc>'
+
+[[case]]
+name = 'c2j'
+cursor = [2, 5]
+keys = 'c2jX<Esc>'
+
+[[case]]
+name = 'cj on the last line'
+cursor = [6, 3]
+keys = 'cjX<Esc>'
+
+[[case]]
+name = 'cj to the last line'
+cursor = [5, 2]
+keys = 'cjX<Esc>'
+
+[[case]]
+name = 'cj from an indented line'
+cursor = [2, 8]
+keys = 'cjX<Esc>'
+
+[[case]]
+name = 'ck'
+cursor = [3, 5]
+keys = 'ckX<Esc>'
+
+[[case]]
+name = 'c2k'
+cursor = [4, 0]
+keys = 'c2kX<Esc>'
+
+[[case]]
+name = 'ck on the first line'
+cursor = [1, 5]
+keys = 'ckX<Esc>'
+
+[[case]]
+name = 'c2w from the indent stays charwise'
+cursor = [2, 0]
+keys = 'c4wX<Esc>'
+
+# ----- cc and S -----
+[[case]]
+name = 'cc'
+keys = 'ccX<Esc>'
+
+[[case]]
+name = '2cc'
+cursor = [2, 6]
+keys = '2ccX<Esc>'
+
+[[case]]
+name = 'c2c'
+cursor = [2, 6]
+keys = 'c2cX<Esc>'
+
+[[case]]
+name = 'cc keeps the indent'
+cursor = [2, 8]
+keys = 'ccX<Esc>'
+
+[[case]]
+name = 'cc typing nothing removes the indent'
+cursor = [2, 8]
+keys = 'cc<Esc>'
+
+[[case]]
+name = 'cc without autoindent'
+cursor = [2, 8]
+keys = 'ccX<Esc>'
+options = { autoindent = false }
+
+[[case]]
+name = 'cc on the last line'
+cursor = [6, 5]
+keys = 'ccX<Esc>'
+
+[[case]]
+name = 'cc with a count past the last line'
+cursor = [5, 0]
+keys = '9ccX<Esc>'
+
+[[case]]
+name = 'cc with a count on the last line'
+cursor = [6, 0]
+keys = '2ccX<Esc>'
+
+[[case]]
+name = 'cc on an empty line'
+cursor = [4, 0]
+keys = 'ccX<Esc>'
+
+[[case]]
+name = 'cc on an empty buffer'
+buffer = ""
+keys = 'ccX<Esc>'
+
+[[case]]
+name = 'cc on the only line'
+buffer = "only\n"
+keys = 'ccX<Esc>'
+
+[[case]]
+name = 'cc stays in Insert mode'
+cursor = [2, 8]
+keys = 'cc'
+
+[[case]]
+name = 'cc on a line of blanks'
+buffer = "a\n    \nb\n"
+cursor = [2, 1]
+keys = 'ccX<Esc>'
+
+[[case]]
+name = 'cc on a line indented with a tab'
+buffer = "a\n\tbcd\n"
+cursor = [2, 2]
+keys = 'ccX<Esc>'
+
+[[case]]
+name = 'S'
+keys = 'SX<Esc>'
+
+[[case]]
+name = '2S'
+cursor = [2, 6]
+keys = '2SX<Esc>'
+
+[[case]]
+name = 'S keeps the indent'
+cursor = [2, 8]
+keys = 'SX<Esc>'
+
+[[case]]
+name = 'S on the last line'
+cursor = [6, 5]
+keys = 'SX<Esc>'
+
+[[case]]
+name = 'S with a count past the last line'
+cursor = [5, 0]
+keys = '9SX<Esc>'
+
+[[case]]
+name = 'S on an empty line'
+cursor = [4, 0]
+keys = 'SX<Esc>'
+
+[[case]]
+name = 'S into a named register'
+cursor = [2, 6]
+keys = '"qSX<Esc>'
+
+# ----- C -----
+[[case]]
+name = 'C'
+cursor = [1, 8]
+keys = 'CX<Esc>'
+
+[[case]]
+name = '2C'
+cursor = [1, 8]
+keys = '2CX<Esc>'
+
+[[case]]
+name = 'C in the first column'
+keys = 'CX<Esc>'
+
+[[case]]
+name = 'C on the last character'
+cursor = [1, 22]
+keys = 'CX<Esc>'
+
+[[case]]
+name = 'C on an empty line'
+cursor = [4, 0]
+keys = 'CX<Esc>'
+
+[[case]]
+name = 'C with a count on the last line'
+cursor = [6, 3]
+keys = '2CX<Esc>'
+
+[[case]]
+name = 'C with a count past the last line'
+cursor = [5, 2]
+keys = '9CX<Esc>'
+
+[[case]]
+name = 'C into a named register'
+cursor = [1, 8]
+keys = '"qCX<Esc>'
+
+[[case]]
+name = 'C stays in Insert mode'
+cursor = [1, 8]
+keys = 'C'
+
+# ----- s -----
+[[case]]
+name = 's'
+keys = 'sX<Esc>'
+
+[[case]]
+name = '3s'
+cursor = [1, 4]
+keys = '3sX<Esc>'
+
+[[case]]
+name = 's on the last character'
+cursor = [1, 22]
+keys = 'sX<Esc>'
+
+[[case]]
+name = 's with a count past the end of the line'
+cursor = [1, 20]
+keys = '9sX<Esc>'
+
+[[case]]
+name = 's on an empty line'
+cursor = [4, 0]
+keys = 'sX<Esc>'
+
+[[case]]
+name = 's on a wide character'
+buffer = "가나다\n"
+cursor = [1, 3]
+keys = 'sX<Esc>'
+
+[[case]]
+name = 's into a named register'
+keys = '"qsX<Esc>'
+
+[[case]]
+name = 's typing nothing'
+cursor = [1, 4]
+keys = 's<Esc>'
+
+[[case]]
+name = 's typing several lines'
+cursor = [1, 4]
+keys = 'sa<CR>b<Esc>'
+
+# ----- repeating and undoing a change -----
+[[case]]
+name = 'cw then the dot command'
+keys = 'cwX<Esc>w.'
+
+[[case]]
+name = 'cw then the dot command with a count'
+keys = 'cwX<Esc>w2.'
+
+[[case]]
+name = '3cw then the dot command'
+keys = '3cwX<Esc>w.'
+
+[[case]]
+name = 'cc then the dot command'
+keys = 'ccX<Esc>j.'
+
+[[case]]
+name = 'C then the dot command'
+cursor = [1, 8]
+keys = 'CX<Esc>j.'
+
+[[case]]
+name = 's then the dot command'
+keys = 'sX<Esc>l.'
+
+[[case]]
+name = '3s then the dot command'
+keys = '3sX<Esc>l.'
+
+[[case]]
+name = 'S then the dot command'
+keys = 'SX<Esc>j.'
+
+[[case]]
+name = 'cw into a register then the dot command'
+keys = '"qcwX<Esc>w.'
+
+[[case]]
+name = 'u after cw'
+cursor = [1, 4]
+keys = 'cwX<Esc>u'
+
+[[case]]
+name = 'u after cc'
+cursor = [2, 8]
+keys = 'ccX<Esc>u'
+
+[[case]]
+name = 'u after C'
+cursor = [1, 8]
+keys = 'CX<Esc>u'
+
+[[case]]
+name = 'u after s'
+cursor = [1, 4]
+keys = 'sX<Esc>u'
+
+[[case]]
+name = 'u after S'
+cursor = [2, 8]
+keys = 'SX<Esc>u'
+
+[[case]]
+name = 'u after c2j'
+cursor = [2, 5]
+keys = 'c2jX<Esc>u'
+
+[[case]]
+name = 'CTRL-R after cw'
+cursor = [1, 4]
+keys = 'cwX<Esc>u<C-r>'
+
+[[case]]
+name = 'CTRL-R after cc'
+cursor = [2, 8]
+keys = 'ccX<Esc>u<C-r>'
+
+[[case]]
+name = 'c<Esc> changes nothing'
+keys = 'c<Esc>'
+
+[[case]]
+name = 'c waits for a Motion'
+keys = 'c'
+
+[[case]]
+name = 'c followed by a key that is no Motion changes nothing'
+keys = 'cZx'

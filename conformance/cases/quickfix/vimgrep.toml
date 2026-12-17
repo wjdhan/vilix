@@ -1,0 +1,87 @@
+# `:vimgrep` and `:vimgrepadd`: the quickfix list they make, and the first
+# match they go to. The buffer of a case has no file, so each case edits
+# buffers of files that do not exist (`zza`, `zzb`) and types their text:
+# `:vimgrep` searches a buffer as it is. Files on disk, file patterns,
+# `:grep` and the messages are in the Hand-written tests of
+# `helix-term/tests/test/vim/quickfix.rs`.
+
+[[product]]
+name = 'vimgrep {form}{then}'
+keys = ':e zza<CR>ione two<CR>  three two Two<CR>four<CR>five two<Esc>gg0{form}<CR>{then}'
+axes = [
+  [
+    { form = ':vimgrep /two/ %' },
+    { form = ':vimgrep /two/g %' },
+    { form = ':vimgrep /two/j %' },
+    { form = ':vimgrep /two/gj %' },
+    { form = ':vimgrep /two/jg %' },
+    { form = ':vim /two/ %' },
+    { form = ':vimgrep two %' },
+    { form = ':vimgrep /two/ zza' },
+    { form = ':vimgrep !two!g %' },
+    { form = ':vimgrep /t\w\+/g %' },
+    { form = ':vimgrep /\<lt>f/ %' },
+    { form = ':vimgrep /\ctwo/g %' },
+    { form = ':vimgrep /o$/g %' },
+    { form = ':vimgrep /^/ %' },
+    { form = ':vimgrep /e t/ %' },
+    { form = ':vimgrep /zzz/ %' },
+    { form = ':vimgrep /two/ zzq' },
+    { form = ':vimgrep /two/' },
+    { form = ':vimgrep' },
+    { form = '/four<CR>gg:vimgrep // %' },
+    { form = ':vimgrep // %' },
+    { form = 'G:vimgrep /two/ %' },
+    { form = ':vimgrep /four/ %<CR>:vimgrepadd /five/ %' },
+    { form = ':vimgrep /four/ %<CR>:vimgrepa /two/g %' },
+    { form = ':vimgrep /four/ %<CR>:vimgrepadd /zzz/ %' },
+    { form = ':vimgrepadd /five/ %' },
+    { form = ':vimgrep /two/ % | normal! x' },
+  ],
+  [
+    { then = '' },
+    { then = ':cnext<CR>' },
+    { then = ':clast<CR>' },
+    { then = ':copen<CR>' },
+  ],
+]
+
+[[product]]
+name = 'vimgrep in two buffers {form}{then}'
+keys = ':e zza<CR>ione two<CR>three two two<Esc>:e zzb<CR>itwo b<CR>xx<CR>b two<Esc>gg0{form}<CR>{then}'
+axes = [
+  [
+    { form = ':vimgrep /two/ zza zzb' },
+    { form = ':vimgrep /two/g zza zzb' },
+    { form = ':vimgrep /two/ zzb zza' },
+    { form = ':vimgrep /two/ # %' },
+    { form = ':vimgrep /two/ #' },
+    { form = ':vimgrep /two/j zza' },
+    { form = ':vimgrep /b/g zza zzb' },
+    { form = ':vimgrep /two/ zza zzq zzb' },
+    { form = ':vimgrep /two/ zzb zzb' },
+    { form = ':vimgrep /two/ zzb<CR>:vimgrepadd /one/ zza' },
+  ],
+  [
+    { then = '' },
+    { then = ':cnext<CR>' },
+    { then = ':clast<CR>' },
+    { then = ':copen<CR>' },
+  ],
+]
+
+[[case]]
+name = 'vimgrep with ignorecase'
+keys = ':e zza<CR>iTwo<CR>two<Esc>gg:vimgrep /two/ %<CR>:copen<CR>'
+options = { ignorecase = true }
+
+[[case]]
+name = 'vimgrep with ignorecase and smartcase'
+keys = ':e zza<CR>iTwo<CR>two<Esc>gg:vimgrep /Two/ %<CR>:copen<CR>'
+options = { ignorecase = true, smartcase = true }
+
+[[case]]
+name = 'vimgrep with nomagic'
+keys = ':e zza<CR>ia.c<CR>abc<Esc>gg:vimgrep /a.c/ %<CR>:copen<CR>'
+options = { magic = false }
+

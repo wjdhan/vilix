@@ -1,0 +1,7 @@
+[defaults]
+buffer = "one two\nthree four\nfive\n"
+
+[[product]]
+name = '{select}{action}'
+keys = '{select}{action}'
+axes = [[{ select = 'vl' }, { select = 'v3l' }, { select = 'Vj' }, { select = 'GV' }], [{ action = '<Esc>' }, { action = '<C-c>' }, { action = 'o' }, { action = 'V' }, { action = 'v' }, { action = '<Esc>gv' }, { action = '<Esc>02v' }]]

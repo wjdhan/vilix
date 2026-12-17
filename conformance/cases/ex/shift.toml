@@ -1,0 +1,240 @@
+# `:[range]> [count]` and `:[range]< [count]`, repeated for more shifts
+# (`:help :>`).
+
+[defaults]
+buffer = """
+one
+  two
+three four
+    five
+\tsix
+
+eight
+"""
+cursor = [3, 6]
+
+[[product]]
+name = 'to the right: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':><CR>' },
+  { keys = ':>><CR>' },
+  { keys = ':>>><CR>' },
+  { keys = ':> ><CR>' },
+  { keys = ':2><CR>' },
+  { keys = ':2,4><CR>' },
+  { keys = ':%><CR>' },
+  { keys = ':> 3<CR>' },
+  { keys = ':>3<CR>' },
+  { keys = ':>> 2<CR>' },
+  { keys = ':2,3> 2<CR>' },
+  { keys = ':> 99<CR>' },
+  { keys = ':6><CR>' },
+  { keys = ':7><CR>' },
+  { keys = ':5><CR>' },
+  { keys = ':5>><CR>' },
+  { keys = ':$><CR>' },
+  { keys = ':.,+1>><CR>' },
+  { keys = ':6,7><CR>' },
+  { keys = ':>>>>>>>>>><CR>' },
+]]
+
+[[product]]
+name = 'to the left: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':<lt><CR>' },
+  { keys = ':<lt><lt><CR>' },
+  { keys = ':<lt><lt><lt><CR>' },
+  { keys = ':<lt> <lt><CR>' },
+  { keys = ':2<lt><CR>' },
+  { keys = ':4<lt><CR>' },
+  { keys = ':4<lt><lt><CR>' },
+  { keys = ':4<lt><lt><lt><CR>' },
+  { keys = ':2,4<lt><CR>' },
+  { keys = ':%<lt><CR>' },
+  { keys = ':<lt> 3<CR>' },
+  { keys = ':<lt>3<CR>' },
+  { keys = ':4<lt><lt> 2<CR>' },
+  { keys = ':2,4<lt> 2<CR>' },
+  { keys = ':<lt> 99<CR>' },
+  { keys = ':6<lt><CR>' },
+  { keys = ':5<lt><CR>' },
+  { keys = ':5<lt><lt><CR>' },
+  { keys = ':$<lt><CR>' },
+  { keys = ':1,5<lt><lt><lt><CR>' },
+]]
+
+[[product]]
+name = 'undo, the dot command and the column: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':><CR>u' },
+  { keys = ':><CR>u<C-r>' },
+  { keys = ':2,4><CR>u' },
+  { keys = ':2,4<lt><CR>u' },
+  { keys = ':%><CR>u<C-r>' },
+  { keys = ':><CR>j' },
+  { keys = ':><CR>k' },
+  { keys = ':2,4><CR>j' },
+  { keys = 'x:><CR>.' },
+  { keys = 'x:><CR>u' },
+  { keys = ':><CR>.' },
+  { keys = ':>|><CR>' },
+  { keys = ':>|<lt><CR>' },
+  { keys = ':2,4><CR>`[' },
+  { keys = ':2,4><CR>`]' },
+  { keys = ':4<lt><CR>`]' },
+  { keys = '>>:2><CR>.' },
+  { keys = ':2,4<lt><CR>j' },
+  { keys = ":2,4><CR>''" },
+]]
+
+[[product]]
+name = 'marks: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'ma:><CR>' },
+  { keys = 'jlma:2,4<lt><CR>' },
+  { keys = 'mA:2,4><CR>' },
+  { keys = ':6ka|6><CR>' },
+]]
+
+[[product]]
+name = 'what it refuses: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':8><CR>' },
+  { keys = ':> x<CR>' },
+  { keys = ':> 0<CR>' },
+  { keys = ':<lt> 0<CR>' },
+  { keys = ':2,9><CR>' },
+  { keys = ':>!<CR>' },
+  { keys = ':<lt>!<CR>' },
+  { keys = ':><lt><CR>' },
+  { keys = ':<lt>><CR>' },
+  { keys = ':0><CR>' },
+  { keys = ':>>x<CR>' },
+  { keys = ':set noma<CR>:><CR>' },
+  { keys = ':set noma<CR>:2,4<lt><CR>' },
+  { keys = ':set noma<CR>:6><CR>' },
+  { keys = ':set noma<CR>:> 3<CR>' },
+]]
+
+[[product]]
+name = 'options: {keys}'
+keys = '{keys}'
+options = { shiftwidth = 3, expandtab = true }
+axes = [[
+  { keys = ':><CR>' },
+  { keys = ':<lt><CR>' },
+  { keys = ':2,5><CR>' },
+  { keys = ':2,5<lt><CR>' },
+  { keys = ':>><CR>' },
+  { keys = ':4<lt><lt><CR>' },
+  { keys = ':5><CR>' },
+  { keys = ':5<lt><CR>' },
+]]
+
+[[product]]
+name = 'shiftround: {keys}'
+keys = '{keys}'
+options = { shiftwidth = 4, shiftround = true }
+axes = [[
+  { keys = ':2><CR>' },
+  { keys = ':2<lt><CR>' },
+  { keys = ':2,5><CR>' },
+  { keys = ':2,5<lt><CR>' },
+  { keys = ':2>><CR>' },
+  { keys = ':4<lt><lt><CR>' },
+]]
+
+[[product]]
+name = 'startofline: {keys}'
+keys = '{keys}'
+options = { startofline = true }
+axes = [[
+  { keys = ':><CR>' },
+  { keys = ':2,4><CR>' },
+  { keys = ':2,4<lt><CR>' },
+  { keys = ':> 3<CR>' },
+]]
+
+[[product]]
+name = 'more undo and columns: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = ':2,4><CR>u<C-r>' },
+  { keys = ':2,4<lt><CR>u<C-r>' },
+  { keys = ':<lt><CR>u' },
+  { keys = ':<lt><CR>ix<Esc>uu' },
+  { keys = ':4<lt><CR>u' },
+  { keys = ':4<lt><CR>u<C-r>' },
+  { keys = ':><CR>uu' },
+  { keys = 'jj:><CR>j' },
+  { keys = '$:><CR>j' },
+  { keys = '$:<lt><CR>j' },
+  { keys = ':><CR>x' },
+  { keys = ':6><CR>u' },
+  { keys = ':5,6><CR>u' },
+  { keys = ':> 3<CR>u' },
+  { keys = ':> 3<CR>u<C-r>' },
+  { keys = '$:2,4><CR>u' },
+  { keys = '$:2,4><CR>u<C-r>' },
+  { keys = ':><CR>>>' },
+  { keys = ':2><CR>>>' },
+  { keys = ':2><CR><lt><lt>' },
+  { keys = ':2><CR>>j' },
+  { keys = ':%<lt><CR>j' },
+  { keys = ':1<lt><CR>' },
+  { keys = ':1,3<lt><CR>' },
+  { keys = ':6,7<lt><CR>' },
+]]
+
+[[product]]
+name = 'a count before and Visual mode: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = '2:><CR>' },
+  { keys = '2:<lt><CR>' },
+  { keys = 'Vj:><CR>' },
+  { keys = 'Vj:<lt><CR>' },
+  { keys = 'Vk:>><CR>' },
+  { keys = 'Vj:><CR>gv' },
+  { keys = 'jVj:<lt><CR>u' },
+  { keys = 'Vj:> 2<CR>' },
+]]
+
+[[product]]
+name = 'a cursor out of the column vertical Motions aim for: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'k:3,4><CR>' },
+  { keys = 'k:3,4><CR>j' },
+  { keys = 'k:3,4><CR>u' },
+  { keys = 'k:3,4><CR>u<C-r>' },
+  { keys = 'k:3,4<lt><CR>' },
+  { keys = 'k:3<lt><CR>' },
+  { keys = 'k:3<lt><CR>j' },
+  { keys = 'k:><CR>u' },
+  { keys = 'k:><CR>u<C-r>' },
+  { keys = 'k:3<lt><CR>u' },
+]]
+
+[[product]]
+name = 'wide characters: {keys}'
+keys = '{keys}'
+buffer = """
+한글 가나다
+a
+日本語 text
+é́ x
+"""
+cursor = [1, 7]
+axes = [[
+  { keys = ':><CR>' },
+  { keys = ':%><CR>' },
+  { keys = ':><CR>u' },
+  { keys = ':><CR>u<C-r>' },
+  { keys = ':3><CR>' },
+]]

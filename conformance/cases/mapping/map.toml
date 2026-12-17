@@ -1,0 +1,198 @@
+# `:map` and its relatives in Normal and Operator-pending mode: what a mapped
+# key does, how a count, a register name and an argument meet a mapping, and
+# which of two mappings wins.
+#
+# A case never ends in keys that only begin a mapping: how long those wait is
+# `timeoutlen`, which the Hand-written tests of this family pin.
+
+[defaults]
+buffer = """
+one two three four five six
+seven eight nine ten
+last
+"""
+# an Ex line is typed in every case, and often several
+
+[[case]]
+name = 'nmap'
+keys = ':nmap x dw<CR>x'
+
+[[case]]
+name = 'nmap with a count before the mapped key'
+keys = ':nmap x dw<CR>2x'
+
+[[case]]
+name = 'nmap with a count in the mapping and one before it'
+keys = ':nmap x 2dw<CR>2x'
+
+[[case]]
+name = 'nmap at the end of the buffer'
+cursor = [3, 3]
+keys = ':nmap x dw<CR>x'
+
+[[case]]
+name = 'a mapping to several commands'
+keys = ':nmap x dwwdw<CR>x'
+
+[[case]]
+name = 'the keys of a mapping are mapped again'
+keys = ':nmap x w<CR>:nmap w dw<CR>x'
+
+[[case]]
+name = 'the keys of a noremap mapping are not mapped again'
+keys = ':nnoremap x w<CR>:nmap w dw<CR>x'
+
+[[case]]
+name = 'a mapping that begins with its own keys is not mapped again there'
+keys = ':nmap x xl<CR>:nmap l dw<CR>x'
+
+[[case]]
+name = 'two mappings to each other end in an error'
+keys = ':nmap x w<CR>:nmap w x<CR>x'
+options = { maxmapdepth = 20 }
+
+[[case]]
+name = 'Nop'
+keys = ':nmap x <lt>Nop><CR>xw'
+
+[[case]]
+name = 'Leader is a backslash'
+keys = ':nmap <lt>Leader>d dw<CR>\d'
+
+[[case]]
+name = 'lt and Bar in a mapping'
+keys = ':nmap x i<lt>lt>b><lt>Bar><lt>Esc><CR>x'
+
+[[case]]
+name = 'CR and Esc in a mapping'
+keys = ':nmap x ia<lt>CR>b<lt>Esc><CR>x'
+
+[[case]]
+name = 'a mapping of a key with CTRL'
+keys = ':nmap <lt>C-j> dw<CR><C-j>'
+
+[[case]]
+name = 'a mapping of a key with ALT'
+keys = ':nmap <lt>M-x> dw<CR><M-x>'
+
+[[case]]
+name = 'a mapping of a named key'
+keys = ':nmap <lt>F5> dw<CR><F5>'
+
+[[case]]
+name = 'a mapping of several keys'
+keys = ':nmap ,d dw<CR>,d'
+
+[[case]]
+name = 'the longer of two mappings wins'
+keys = ':nmap ,d dw<CR>:nmap ,dd 2dw<CR>,dd'
+
+[[case]]
+name = 'the shorter of two mappings runs when another key follows'
+keys = ':nmap ,d dw<CR>:nmap ,dd 2dw<CR>,dx'
+
+[[case]]
+name = 'keys that begin a mapping and do not go on are what they were'
+keys = ':nmap ww dw<CR>wx'
+
+[[case]]
+name = 'a count before a mapping of several keys'
+keys = ':nmap ,d dw<CR>3,d'
+
+[[case]]
+name = 'zero is not mapped inside a count'
+keys = ':nmap 0 dw<CR>10x'
+
+[[case]]
+name = 'zero is mapped when it begins a command'
+cursor = [1, 4]
+keys = ':nmap 0 dw<CR>0'
+
+[[case]]
+name = 'a digit can be mapped'
+keys = ':nmap 2 dw<CR>2x'
+
+[[case]]
+name = 'a register name is not mapped'
+keys = ':nmap a w<CR>"adw'
+
+[[case]]
+name = 'nmap is not for Operator-pending mode'
+keys = ':nmap w e<CR>dw'
+
+[[case]]
+name = 'omap'
+keys = ':omap w e<CR>dw'
+
+[[case]]
+name = 'omap with a count'
+keys = ':omap w e<CR>d2w'
+
+[[case]]
+name = 'omap is not for Normal mode'
+keys = ':omap w e<CR>wx'
+
+[[case]]
+name = 'onoremap'
+keys = ':onoremap w e<CR>:omap e $<CR>dw'
+
+[[case]]
+name = 'map is for Normal and Operator-pending mode'
+keys = ':map w e<CR>wdw'
+
+[[case]]
+name = 'noremap'
+keys = ':noremap w e<CR>:map e $<CR>wdw'
+
+[[case]]
+name = 'a mapping for one mode replaces that of map there'
+keys = ':map w e<CR>:nmap w b<CR>wwdw'
+cursor = [1, 8]
+
+[[case]]
+name = 'map is not for Insert mode'
+keys = ':map w e<CR>iw<Esc>'
+
+[[case]]
+name = 'a mapping replaces the one of the same keys'
+keys = ':nmap x dw<CR>:nmap x w<CR>x'
+
+[[case]]
+name = 'nunmap'
+keys = ':nmap x dw<CR>:nunmap x<CR>x'
+
+[[case]]
+name = 'unmap'
+keys = ':map w e<CR>:unmap w<CR>wdw'
+
+[[case]]
+name = 'ounmap leaves the mapping of the other modes'
+keys = ':map w e<CR>:ounmap w<CR>wdw'
+
+[[case]]
+name = 'nmapclear'
+keys = ':nmap x dw<CR>:nmap w e<CR>:nmapclear<CR>wx'
+
+[[case]]
+name = 'mapclear'
+keys = ':map w e<CR>:mapclear<CR>wdw'
+
+[[case]]
+name = 'omapclear leaves the mappings of the other modes'
+keys = ':map w e<CR>:omapclear<CR>wdw'
+
+[[case]]
+name = 'the short names of the map commands'
+keys = ':nn x dw<CR>:nm w x<CR>:ono e $<CR>:no l w<CR>wlde'
+
+[[case]]
+name = 'the short names of the unmap commands'
+keys = ':nn x dw<CR>:nun x<CR>:map w e<CR>:unm w<CR>xw'
+
+[[case]]
+name = 'a mapping to an Ex line'
+keys = ':nmap x :nmap w dw<lt>CR><CR>xw'
+
+[[case]]
+name = 'a bar in a mapping written with a backslash'
+keys = ':nmap x ia\|b<lt>Esc><CR>x'

@@ -1,0 +1,276 @@
+# An Ex line of several commands that change text is one undo step.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+"""
+cursor = [2, 3]
+
+[[case]]
+name = ':s/e/E/|s/o/O/<CR>u'
+keys = ':s/e/E/|s/o/O/<CR>u'
+
+[[case]]
+name = ':s/e/E/|s/o/O/<CR>uu'
+keys = ':s/e/E/|s/o/O/<CR>uu'
+
+[[case]]
+name = ':s/e/E/|s/o/O/<CR>u<C-r>'
+keys = ':s/e/E/|s/o/O/<CR>u<C-r>'
+
+[[case]]
+name = ':s/e/E/|s/o/O/<CR>uu<C-r>'
+keys = ':s/e/E/|s/o/O/<CR>uu<C-r>'
+
+[[case]]
+name = ':s/e/E/|s/o/O/<CR>U'
+keys = ':s/e/E/|s/o/O/<CR>U'
+
+[[case]]
+name = ':s/e/E/|s/o/O/<CR>u.'
+keys = ':s/e/E/|s/o/O/<CR>u.'
+
+[[case]]
+name = ':1s/e/E/|3s/x/X/<CR>u'
+keys = ':1s/e/E/|3s/x/X/<CR>u'
+
+[[case]]
+name = ':1s/e/E/|3s/x/X/<CR>uu'
+keys = ':1s/e/E/|3s/x/X/<CR>uu'
+
+[[case]]
+name = ':1s/e/E/|3s/x/X/<CR>u<C-r>'
+keys = ':1s/e/E/|3s/x/X/<CR>u<C-r>'
+
+[[case]]
+name = ':1s/e/E/|3s/x/X/<CR>uu<C-r>'
+keys = ':1s/e/E/|3s/x/X/<CR>uu<C-r>'
+
+[[case]]
+name = ':1s/e/E/|3s/x/X/<CR>u.'
+keys = ':1s/e/E/|3s/x/X/<CR>u.'
+
+[[case]]
+name = ':d|normal x<CR>u'
+keys = ':d|normal x<CR>u'
+
+[[case]]
+name = ':d|normal x<CR>uu'
+keys = ':d|normal x<CR>uu'
+
+[[case]]
+name = ':d|normal x<CR>u<C-r>'
+keys = ':d|normal x<CR>u<C-r>'
+
+[[case]]
+name = ':d|normal x<CR>uu<C-r>'
+keys = ':d|normal x<CR>uu<C-r>'
+
+[[case]]
+name = ':d|normal x<CR>u.'
+keys = ':d|normal x<CR>u.'
+
+[[case]]
+name = ':d|u<CR>u<C-r>'
+keys = ':d|u<CR>u<C-r>'
+
+[[case]]
+name = ':d|u<CR>uu<C-r>'
+keys = ':d|u<CR>uu<C-r>'
+
+[[case]]
+name = ':d|d|u<CR>u<C-r>'
+keys = ':d|d|u<CR>u<C-r>'
+
+[[case]]
+name = ':d|d|u<CR>uu<C-r>'
+keys = ':d|d|u<CR>uu<C-r>'
+
+[[case]]
+name = ':1m$|1m$<CR>u<C-r>'
+keys = ':1m$|1m$<CR>u<C-r>'
+
+[[case]]
+name = ':1m$|1m$<CR>uu<C-r>'
+keys = ':1m$|1m$<CR>uu<C-r>'
+
+[[case]]
+name = ':d|put<CR>u<C-r>'
+keys = ':d|put<CR>u<C-r>'
+
+[[case]]
+name = ':d|put<CR>uu<C-r>'
+keys = ':d|put<CR>uu<C-r>'
+
+[[case]]
+name = ':put|put<CR>'
+keys = ':put|put<CR>'
+
+[[case]]
+name = ':put|put<CR>u'
+keys = ':put|put<CR>u'
+
+[[case]]
+name = ':put|put<CR>uu'
+keys = ':put|put<CR>uu'
+
+[[case]]
+name = ':put|put<CR>u<C-r>'
+keys = ':put|put<CR>u<C-r>'
+
+[[case]]
+name = ':put|put<CR>uu<C-r>'
+keys = ':put|put<CR>uu<C-r>'
+
+[[case]]
+name = ':put|put<CR>U'
+keys = ':put|put<CR>U'
+
+[[case]]
+name = ':put|put<CR>.'
+keys = ':put|put<CR>.'
+
+[[case]]
+name = ':put|put<CR>u.'
+keys = ':put|put<CR>u.'
+
+[[case]]
+name = 'x:s/e/E/|s/o/O/<CR>u'
+keys = 'x:s/e/E/|s/o/O/<CR>u'
+
+[[case]]
+name = 'x:s/e/E/|s/o/O/<CR>uu'
+keys = 'x:s/e/E/|s/o/O/<CR>uu'
+
+[[case]]
+name = 'x:s/e/E/|s/o/O/<CR>u<C-r>'
+keys = 'x:s/e/E/|s/o/O/<CR>u<C-r>'
+
+[[case]]
+name = 'x:s/e/E/|s/o/O/<CR>uu<C-r>'
+keys = 'x:s/e/E/|s/o/O/<CR>uu<C-r>'
+
+[[case]]
+name = 'x:s/e/E/|s/o/O/<CR>u.'
+keys = 'x:s/e/E/|s/o/O/<CR>u.'
+
+[[case]]
+name = 'x:1s/e/E/|3s/x/X/<CR>u'
+keys = 'x:1s/e/E/|3s/x/X/<CR>u'
+
+[[case]]
+name = 'x:1s/e/E/|3s/x/X/<CR>uu'
+keys = 'x:1s/e/E/|3s/x/X/<CR>uu'
+
+[[case]]
+name = 'x:1s/e/E/|3s/x/X/<CR>u<C-r>'
+keys = 'x:1s/e/E/|3s/x/X/<CR>u<C-r>'
+
+[[case]]
+name = 'x:1s/e/E/|3s/x/X/<CR>uu<C-r>'
+keys = 'x:1s/e/E/|3s/x/X/<CR>uu<C-r>'
+
+[[case]]
+name = 'x:1s/e/E/|3s/x/X/<CR>u.'
+keys = 'x:1s/e/E/|3s/x/X/<CR>u.'
+
+[[case]]
+name = 'x:d|normal x<CR>u'
+keys = 'x:d|normal x<CR>u'
+
+[[case]]
+name = 'x:d|normal x<CR>uu'
+keys = 'x:d|normal x<CR>uu'
+
+[[case]]
+name = 'x:d|normal x<CR>u<C-r>'
+keys = 'x:d|normal x<CR>u<C-r>'
+
+[[case]]
+name = 'x:d|normal x<CR>uu<C-r>'
+keys = 'x:d|normal x<CR>uu<C-r>'
+
+[[case]]
+name = 'x:d|normal x<CR>u.'
+keys = 'x:d|normal x<CR>u.'
+
+[[case]]
+name = 'x:1m$|1m$<CR>u<C-r>'
+keys = 'x:1m$|1m$<CR>u<C-r>'
+
+[[case]]
+name = 'x:1m$|1m$<CR>U'
+keys = 'x:1m$|1m$<CR>U'
+
+[[case]]
+name = 'x:d|put<CR>u<C-r>'
+keys = 'x:d|put<CR>u<C-r>'
+
+[[case]]
+name = 'x:put|put<CR>u<C-r>'
+keys = 'x:put|put<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:s/e/E/|s/o/O/<CR>u'
+keys = 'Gx:s/e/E/|s/o/O/<CR>u'
+
+[[case]]
+name = 'Gx:s/e/E/|s/o/O/<CR>u<C-r>'
+keys = 'Gx:s/e/E/|s/o/O/<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:s/e/E/|s/o/O/<CR>u.'
+keys = 'Gx:s/e/E/|s/o/O/<CR>u.'
+
+[[case]]
+name = 'Gx:d|normal x<CR>u'
+keys = 'Gx:d|normal x<CR>u'
+
+[[case]]
+name = 'Gx:d|normal x<CR>uu'
+keys = 'Gx:d|normal x<CR>uu'
+
+[[case]]
+name = 'Gx:d|normal x<CR>u<C-r>'
+keys = 'Gx:d|normal x<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:d|normal x<CR>uu<C-r>'
+keys = 'Gx:d|normal x<CR>uu<C-r>'
+
+[[case]]
+name = 'Gx:d|normal x<CR>u.'
+keys = 'Gx:d|normal x<CR>u.'
+
+[[case]]
+name = 'Gx:d|4nosuch|d<CR>u<C-r>'
+keys = 'Gx:d|4nosuch|d<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:d|s/nomatch/x/|d<CR>u<C-r>'
+keys = 'Gx:d|s/nomatch/x/|d<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:d|d|u<CR>'
+keys = 'Gx:d|d|u<CR>'
+
+[[case]]
+name = 'Gx:d|d|u<CR>U'
+keys = 'Gx:d|d|u<CR>U'
+
+[[case]]
+name = 'Gx:1m$|1m$<CR>U'
+keys = 'Gx:1m$|1m$<CR>U'
+
+[[case]]
+name = 'Gx:1ka|d|ka<CR>u<C-r>'
+keys = 'Gx:1ka|d|ka<CR>u<C-r>'
+
+[[case]]
+name = 'Gx:d|redo<CR>u<C-r>'
+keys = 'Gx:d|redo<CR>u<C-r>'

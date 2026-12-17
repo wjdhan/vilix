@@ -94,6 +94,7 @@ impl InlineDiagnosticsConfig {
         };
 
         TextFormat {
+            literal_cr: false,
             soft_wrap: true,
             tab_width: 4,
             max_wrap: self.max_wrap.min(width / 4),

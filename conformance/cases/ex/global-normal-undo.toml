@@ -1,0 +1,16 @@
+# `u` typed by the command of a `:global` after a change of that `:global`.
+
+[defaults]
+buffer = """
+  one two one
+\tthree One one
+four
+    one ONE one one
+five one
+"""
+cursor = [2, 3]
+
+[[case]]
+name = 'x:g/five/normal ggxu<CR>'
+keys = 'x:g/five/normal ggxu<CR>'
+

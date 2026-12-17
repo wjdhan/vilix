@@ -1,0 +1,115 @@
+# The smoke cases: what `conformance/smoke/vx-smoke.sh` types into the real
+# `vx` binary. They are Conformance cases like any other, so each is pinned at
+# the application key seam too. `conformance/smoke/record.py` reads this file;
+# a smoke case starts at the first character, pins no option and ends in
+# Normal mode.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+ten eleven twelve
+last
+"""
+
+# Macros
+
+[[case]]
+name = 'an invalid register aborts the macro before deletion'
+buffer = "abcd\n"
+keys = 'O@%x<Esc>0"ay$dd@a'
+
+[[case]]
+name = 'include completion finds a keyword in the current buffer'
+buffer = "alphabet\nal\n"
+keys = 'GA<C-X><C-I><Esc>'
+
+[[case]]
+name = 'command completion finds a known Ex command'
+buffer = "unused\nsubstitu\n"
+keys = 'GA<C-X><C-V><Esc>'
+
+[[case]]
+name = 'a macro is recorded and executed'
+keys = 'qaA!<Esc>jq@a'
+
+[[case]]
+name = 'a macro is executed again by @@'
+keys = 'qaA!<Esc>jq@a@@'
+
+[[case]]
+name = 'a macro is executed with a count'
+keys = 'qaA!<Esc>jq3@a'
+
+[[case]]
+name = 'an uppercase register name appends to a macro'
+keys = 'qaA!<Esc>qqAj0xq@a@a'
+
+[[case]]
+name = 'a recursive macro stops at a Motion that fails'
+keys = 'qaqqaA!<Esc>j@aq@a'
+
+[[case]]
+name = 'a macro is put, edited, yanked and executed'
+keys = 'qaA!<Esc>qo<Esc>"aphr?0"ay$ddk@a'
+
+[[case]]
+name = 'normal types keys in every line of a range'
+keys = ':2,4normal Ax<CR>:normal 0D<CR>'
+
+[[case]]
+name = 'normal executes a macro in the lines of Visual mode'
+keys = 'qaA!<Esc>qjVj:normal @a<CR>'
+
+[[case]]
+name = 'the last Ex command line is executed again'
+keys = ':s/e/E/g<CR>j@:j@@'
+
+[[case]]
+name = 'Q executes the macro recorded last'
+keys = 'qaA!<Esc>jqQ2Q'
+
+# Dot-repeat
+
+[[case]]
+name = 'a change of a word is repeated'
+keys = 'ciwfoo<Esc>w.'
+
+[[case]]
+name = 'a change is repeated with a count'
+keys = 'x3.j.'
+
+[[case]]
+name = 'an Operator of Visual mode is repeated'
+keys = 'vlldj0.'
+
+[[case]]
+name = 'an insert of blockwise Visual mode is repeated'
+keys = '<C-v>jI# <Esc>jj.'
+
+[[case]]
+name = 'a macro repeats a change'
+keys = 'qacwX<Esc>w.jq@a'
+
+[[case]]
+name = 'a repeated change is undone'
+keys = 'ciwfoo<Esc>w.w.u'
+
+# One of each subsystem
+
+[[case]]
+name = 'a search and its repeats'
+keys = '/e\+ <CR>nxNrE?t\w*e<CR>~'
+
+[[case]]
+name = 'a substitute with groups'
+keys = ':2,$s/\(\a\+\) \(\a\+\)/\2 \1/<CR>:1s/[aeiou]/*/g<CR>'
+
+[[case]]
+name = 'a closed fold is one line'
+keys = 'jzfjggjddp'
+
+[[case]]
+name = 'a tab page keeps its own cursor'
+keys = ':tab split<CR>Gddgtxgtx'

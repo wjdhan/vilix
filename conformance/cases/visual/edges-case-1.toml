@@ -1,0 +1,15 @@
+# The cursor after an Operator of Visual mode that changes the text in place: lines begin in
+# column 0, characters at the start of the region.
+
+[defaults]
+buffer = "alpha beta gamma\nde\n\neta theta\niota kappa lambda\nmu\n"
+
+[[product]]
+name = '{at}{select}{op}{then}'
+keys = '{at}{select}{op}{then}'
+axes = [
+    [{ at = 'gg5l' }, { at = '2G$' }, { at = '3G' }],
+    [{ select = 'V' }, { select = 'Vj' }, { select = 'Vk' }, { select = '2V' }, { select = 'v' }, { select = 'vl' }, { select = 'vh' }, { select = 'vj' }, { select = 'vk' }, { select = 'v$' }, { select = 'viw' }, { select = 'vip' }],
+    [{ op = 'U' }, { op = 'u' }, { op = '~' }, { op = 'g?' }, { op = 'gU' }, { op = 'gu' }, { op = 'g~' }, { op = '>' }, { op = '<lt>' }, { op = 'J' }, { op = 'gJ' }, { op = '=' }, { op = 'rx' }, { op = '<C-a>' }, { op = 'y' }],
+    [{ then = '' }, { then = '.' }, { then = 'j' }, { then = 'k' }],
+]

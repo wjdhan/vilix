@@ -1,0 +1,97 @@
+# Undo and redo of `:put`: where the cursor and the marks are left, from
+# the cursor in three lines.
+
+[defaults]
+buffer = """
+one
+  two
+three four
+    five
+six
+
+eight
+"""
+
+[[product]]
+name = 'from 1: {yank}{line}{then}'
+keys = '{yank}:{line}<CR>{then}'
+cursor = [1, 2]
+axes = [
+  [{ yank = 'yy' }, { yank = 'yl' }],
+  [
+    { line = '0pu' },
+    { line = '1pu' },
+    { line = '2pu' },
+    { line = '3pu' },
+    { line = '4pu' },
+    { line = '5pu' },
+    { line = '6pu' },
+    { line = '7pu' },
+    { line = '1pu!' },
+    { line = '2pu!' },
+    { line = '3pu!' },
+    { line = '4pu!' },
+    { line = '5pu!' },
+    { line = '6pu!' },
+    { line = '7pu!' },
+    { line = 'pu' },
+    { line = 'pu!' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]
+
+[[product]]
+name = 'from 3: {yank}{line}{then}'
+keys = '{yank}:{line}<CR>{then}'
+cursor = [3, 6]
+axes = [
+  [{ yank = 'yy' }, { yank = 'yl' }],
+  [
+    { line = '0pu' },
+    { line = '1pu' },
+    { line = '2pu' },
+    { line = '3pu' },
+    { line = '4pu' },
+    { line = '5pu' },
+    { line = '6pu' },
+    { line = '7pu' },
+    { line = '1pu!' },
+    { line = '2pu!' },
+    { line = '3pu!' },
+    { line = '4pu!' },
+    { line = '5pu!' },
+    { line = '6pu!' },
+    { line = '7pu!' },
+    { line = 'pu' },
+    { line = 'pu!' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]
+
+[[product]]
+name = 'from 6: {yank}{line}{then}'
+keys = '{yank}:{line}<CR>{then}'
+cursor = [6, 0]
+axes = [
+  [{ yank = 'yy' }, { yank = 'yl' }],
+  [
+    { line = '0pu' },
+    { line = '1pu' },
+    { line = '2pu' },
+    { line = '3pu' },
+    { line = '4pu' },
+    { line = '5pu' },
+    { line = '6pu' },
+    { line = '7pu' },
+    { line = '1pu!' },
+    { line = '2pu!' },
+    { line = '3pu!' },
+    { line = '4pu!' },
+    { line = '5pu!' },
+    { line = '6pu!' },
+    { line = '7pu!' },
+    { line = 'pu' },
+    { line = 'pu!' },
+  ],
+  [{ then = 'u' }, { then = 'u<C-r>' }],
+]

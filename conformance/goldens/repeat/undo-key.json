@@ -1,0 +1,14 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"<Undo> after x","input":"c04cc6e3b1bc361e","text":"one two three\n  four five\nsix\nsix\nsix\nseven eight\n","cursor":[1,4],"registers":{"\"":{"text":"t","type":"charwise"},"-":{"text":"t","type":"charwise"}},"marks":{"'":[1,4],".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"<Undo> after dd","input":"ed74787bd74109cf","text":"one two three\n  four five\nsix\nsix\nsix\nseven eight\n","cursor":[2,2],"registers":{"\"":{"text":"  four five\n","type":"linewise"},"1":{"text":"  four five\n","type":"linewise"}},"marks":{"'":[3,2],".":[2,0],"[":[2,0],"]":[2,0]}},
+    {"name":"<Undo> undoes one Change","input":"71df3bae627aa98a","text":"e two three\n  four five\nsix\nsix\nsix\nseven eight\n","cursor":[1,0],"registers":{"\"":{"text":"e","type":"charwise"},"-":{"text":"e","type":"charwise"}},"marks":{"'":[1,0],".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"<Undo> with a count","input":"278831beb46ea1fc","text":"ne two three\n  four five\nsix\nsix\nsix\nseven eight\n","cursor":[1,0],"registers":{"\"":{"text":"e","type":"charwise"},"-":{"text":"e","type":"charwise"}},"marks":{"'":[1,0],".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"<Undo> with a count past the oldest Change","input":"9b804ca73a6a3de9","text":"one two three\n  four five\nsix\nsix\nsix\nseven eight\n","cursor":[1,0],"registers":{"\"":{"text":"n","type":"charwise"},"-":{"text":"n","type":"charwise"}},"marks":{"'":[1,0],".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"<Undo> with nothing to undo","input":"095ca18bcd08ce12","text":"one two three\n  four five\nsix\nsix\nsix\nseven eight\n","cursor":[1,4]},
+    {"name":"<Undo> after an insert","input":"fada73072eccd6f8","text":"one two three\n  four five\nsix\nsix\nsix\nseven eight\n","cursor":[1,4],"registers":{".":{"text":"abc","type":"charwise"}},"marks":{"'":[1,6],".":[1,0],"[":[1,0],"]":[1,0],"^":[1,7]}},
+    {"name":"CTRL-R after <Undo>","input":"00faa59e37b3d416","text":"one wo three\n  four five\nsix\nsix\nsix\nseven eight\n","cursor":[1,4],"registers":{"\"":{"text":"t","type":"charwise"},"-":{"text":"t","type":"charwise"}},"marks":{"'":[1,4],".":[1,0],"[":[1,0],"]":[1,0]}},
+    {"name":"<Undo> after u","input":"a570cd6cda9330d5","text":"one two three\n  four five\nsix\nsix\nsix\nseven eight\n","cursor":[1,0],"registers":{"\"":{"text":"n","type":"charwise"},"-":{"text":"n","type":"charwise"}},"marks":{"'":[1,0],".":[1,0],"[":[1,0],"]":[1,0]}}
+  ]
+}

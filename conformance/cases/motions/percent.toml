@@ -1,0 +1,94 @@
+# `%`: the matching bracket, comment end or preprocessor line; `matchpairs`.
+
+[defaults]
+buffer = """
+if (a[1] == b) { call(x, "str)ing", ')'); }
+/* comment (x */ code /* two */
+#if A
+  #ifdef B
+  #else
+  #endif
+#elif C
+#endif
+plain text
+{ \\( esc \\) ( }
+<tag> «q» "(" )
+"""
+
+[[product]]
+name = '% in code: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = '%' }, { keys = '%%' }, { keys = '3l%' }, { keys = '5l%' }, { keys = '7l%' }, { keys = '13l%' }, { keys = '15l%' },
+  { keys = '$%' }, { keys = '20l%' }, { keys = '21l%' }, { keys = '26l%' }, { keys = '29l%' }, { keys = '37l%' }, { keys = '39l%' }, { keys = '41l%' },
+]]
+
+[[product]]
+name = '% on a comment: {keys}'
+keys = '{keys}'
+cursor = [2, 0]
+axes = [[{ keys = '%' }, { keys = 'l%' }, { keys = '3l%' }, { keys = '11l%' }, { keys = '14l%' }, { keys = '15l%' }, { keys = '17l%' }, { keys = '22l%' }, { keys = '23l%' }, { keys = '$%' }, { keys = '$h%' }]]
+
+[[product]]
+name = '% on a preprocessor line: {keys}'
+keys = '{keys}'
+cursor = [3, 0]
+axes = [[
+  { keys = '%' }, { keys = '%%' }, { keys = '%%%' }, { keys = '%%%%' }, { keys = '2l%' }, { keys = 'j%' }, { keys = 'j%%' }, { keys = 'j%%%' },
+  { keys = 'j$%' }, { keys = '2j^%' }, { keys = '3j%' }, { keys = '3j^%' }, { keys = '4j%' }, { keys = '5j%' },
+]]
+
+[[product]]
+name = '% with no partner: {keys}'
+keys = '{keys}'
+cursor = [9, 0]
+axes = [[{ keys = '%' }, { keys = '%x' }, { keys = 'd%' }]]
+
+[[product]]
+name = '% and backslashes: {keys}'
+keys = '{keys}'
+cursor = [10, 0]
+axes = [[{ keys = '%' }, { keys = '2l%' }, { keys = '3l%' }, { keys = '4l%' }, { keys = '10l%' }, { keys = '12l%' }, { keys = '$%' }]]
+
+[[product]]
+name = '% and quotes: {keys}'
+keys = '{keys}'
+cursor = [11, 0]
+axes = [[{ keys = '%' }, { keys = '$%' }, { keys = '11l%' }]]
+
+[[product]]
+name = '% across lines: {keys}'
+keys = '{keys}'
+buffer = """
+f(
+  a, "x\\
+  )", [
+    1 ],
+  'c', '(', "odd(
+)
+"""
+axes = [[{ keys = '%' }, { keys = '%%' }, { keys = 'G%' }, { keys = '2j$%' }, { keys = '3j$%' }, { keys = '2j%' }]]
+
+# ----- matchpairs -----
+[[product]]
+name = '% with matchpairs+=<:>: {keys}'
+keys = '{keys}'
+cursor = [11, 0]
+options = { matchpairs = '(:),{:},[:],<:>' }
+axes = [[{ keys = '%' }, { keys = '%%' }, { keys = '2l%' }, { keys = 'd%' }]]
+
+[[product]]
+name = '% with matchpairs=«:»: {keys}'
+keys = '{keys}'
+cursor = [11, 6]
+options = { matchpairs = '«:»' }
+axes = [[{ keys = '%' }, { keys = '%%' }, { keys = '0%' }, { keys = 'kk0%' }]]
+
+# ----- after an Operator -----
+[[product]]
+name = '{keys} after an Operator'
+keys = '{keys}'
+axes = [[
+  { keys = 'd%' }, { keys = '3ld%' }, { keys = '$d%' }, { keys = '15ld%' }, { keys = 'jd%' }, { keys = 'j$d%' },
+  { keys = '2jd%' }, { keys = '4jd%' }, { keys = '7jd%' }, { keys = '3j^d%' }, { keys = 'd%u' }, { keys = '15ld%.' },
+]]

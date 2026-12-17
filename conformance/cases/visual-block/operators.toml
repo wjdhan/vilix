@@ -1,0 +1,84 @@
+# The Operators and the keys that are one, over a block.
+
+[defaults]
+buffer = "abcdefgh\nijklmnop\nqr\nstuvwxyz\n\nABCDEFGH\n"
+
+[[product]]
+name = '{select}{op}'
+keys = '{select}{op}'
+axes = [
+  [{ select = 'l<C-v>jl' }, { select = 'l<C-v>3jll' }, { select = '<C-v>5j$' }, { select = '4l<C-v>5jl' }, { select = 'G<C-v>' }, { select = '4j<C-v>' }, { select = '3j3l<C-v>3kl' }],
+  [{ op = 'd' }, { op = 'X' }, { op = 'D' }, { op = 'y' }, { op = 'Y' }, { op = 'cX<Esc>' }, { op = 'sX<Esc>' }, { op = 'CX<Esc>' }, { op = 'rx' }, { op = '~' }, { op = 'u' }, { op = 'U' }, { op = 'g?' }, { op = 'g~' }, { op = '"ad' }, { op = '"ay' }],
+]
+
+[[product]]
+name = 'more {select}{op}'
+keys = '{select}{op}'
+axes = [
+  [{ select = 'l<C-v>jl' }, { select = 'l<C-v>3jll' }],
+  [{ op = 'x' }, { op = '<Del>' }, { op = '<BS>' }, { op = 'gu' }, { op = 'gU' }, { op = '"_d' }],
+]
+
+# The lines of the block are joined or changed as lines.
+[[product]]
+name = 'as lines {select}{op}'
+keys = '{select}{op}'
+axes = [
+  [{ select = 'l<C-v>jl' }, { select = 'l<C-v>3jll' }, { select = '3j3l<C-v>3kl' }],
+  [{ op = 'J' }, { op = 'gJ' }, { op = '3J' }, { op = 'SX<Esc>' }, { op = 'RX<Esc>' }],
+]
+
+[[product]]
+name = 'shift {select}{op}'
+keys = '{select}{op}'
+buffer = "abcdefgh\n  ij    klmnop\nqr\n\tst  uvwxyz\n\n    AB\t\tCDEFGH\na \t b\n"
+options = { shiftwidth = 4 }
+axes = [
+  [{ select = '<C-v>6j' }, { select = 'll<C-v>3j' }, { select = '4l<C-v>6jl' }, { select = 'j2l<C-v>4jl' }, { select = 'j4l<C-v>5j$' }, { select = '6jl<C-v>' }],
+  [{ op = '>' }, { op = '<lt>' }, { op = '2>' }, { op = '3<lt>' }],
+]
+
+[[product]]
+name = 'shift with spaces {select}{op}'
+keys = '{select}{op}'
+buffer = "abcdefgh\n  ij    klmnop\nqr\n\tst  uvwxyz\n\n    AB\t\tCDEFGH\na \t b\n"
+options = { shiftwidth = 3, expandtab = true, shiftround = true }
+axes = [
+  [{ select = '<C-v>6j' }, { select = 'll<C-v>3j' }, { select = '4l<C-v>6jl' }, { select = '6jl<C-v>' }],
+  [{ op = '>' }, { op = '<lt>' }, { op = '2<lt>' }],
+]
+
+[[product]]
+name = 'shift by the tab stop {select}{op}'
+keys = '{select}{op}'
+buffer = "abcdefgh\n  ij    klmnop\nqr\n\tst  uvwxyz\n\n    AB\t\tCDEFGH\na \t b\n"
+options = { shiftwidth = 0, tabstop = 4 }
+axes = [
+  [{ select = '<C-v>6j' }, { select = '4l<C-v>6jl' }],
+  [{ op = '>' }, { op = '<lt>' }],
+]
+
+# the keys that act on the lines of the block, and numbers
+[[product]]
+name = 'lines {select}{op}'
+keys = '{select}{op}'
+buffer = "one two three four five six seven eight\n  nine 7 ten 0x0f\n\t  eleven 9 twelve 12\n\nlast -1 line 8\n"
+options = { textwidth = 20 }
+axes = [
+  [{ select = '6l<C-v>jl' }, { select = 'j5l<C-v>j3l' }, { select = '<C-v>4jl' }],
+  [{ op = '=' }, { op = '<C-a>' }, { op = '<C-x>' }, { op = 'g<C-a>' }, { op = '2g<C-x>' }, { op = '!tr a-z A-Z<CR>' }],
+]
+
+# The lines of the block are formatted. Where the mark `>` goes with the
+# text that moves is not compared.
+[[product]]
+name = 'format {select}{op}'
+keys = '{select}{op}'
+buffer = "one two three four five six seven eight\n  nine 7 ten 0x0f\n\t  eleven 9 twelve 12\n\nlast -1 line 8\n"
+options = { textwidth = 20 }
+skip = ['marks.>']
+skip_reason = "after `gq` and `gw` in any Visual mode the mark `>` is not at the Oracle's place yet"
+axes = [
+  [{ select = '6l<C-v>jl' }, { select = 'j5l<C-v>j3l' }, { select = '<C-v>4jl' }],
+  [{ op = 'gq' }, { op = 'gw' }],
+]

@@ -1,0 +1,285 @@
+# Deleting in a command line: <BS>, CTRL-H, <Del>, CTRL-W, CTRL-U.
+#
+# A command line itself is not in a Golden: each case runs the line, and the
+# text of the buffer and the registers `:` and `/` show what was left of it.
+
+[defaults]
+buffer = """
+one two three four
+five six seven
+"""
+
+# --- <BS> and CTRL-H ---------------------------------------------------------
+
+[[case]]
+name = 'BS deletes the character in front of the cursor'
+keys = ':s/one/XY<BS>/<CR>'
+
+[[case]]
+name = 'BS three times'
+keys = ':s/one/Xabc<BS><BS><BS>/<CR>'
+
+[[case]]
+name = 'BS in the middle'
+keys = ':s/one/XaY/<Left><Left><BS><CR>'
+
+[[case]]
+name = 'BS at the begin of a command line that is not empty does nothing'
+keys = ':/one/X/<C-b><BS>s<CR>'
+
+[[case]]
+name = 'BS on an empty command line leaves it'
+keys = ':<BS>x'
+
+[[case]]
+name = 'BS deletes the last character and stays in the command line'
+keys = ':x<BS>s/one/X/<CR>'
+
+[[case]]
+name = 'BS past the last character leaves the command line'
+keys = ':s<BS><BS>x'
+
+[[case]]
+name = 'BS deletes a wide character'
+keys = ':s/one/한글<BS>/<CR>'
+
+[[case]]
+name = 'BS deletes a character with its combining marks'
+keys = ':s/one/xé́<BS>/<CR>'
+
+[[case]]
+name = 'BS in an emoji sequence'
+keys = ':s/one/a👨‍👩‍👧<BS>/<CR>'
+
+[[case]]
+name = 'BS in a search'
+keys = '/twx<BS>o<CR>'
+
+[[case]]
+name = 'BS on an empty search leaves it'
+keys = '/<BS>x'
+
+[[case]]
+name = 'BS on an empty backward search leaves it'
+cursor = [2, 0]
+keys = '?<BS>x'
+
+[[case]]
+name = 'BS on an empty command line from Visual mode'
+keys = 'vl:<C-u><BS>x'
+
+[[case]]
+name = 'BS on an empty search after an Operator'
+keys = 'd/<BS>x'
+
+[[case]]
+name = 'CTRL-H deletes the character in front of the cursor'
+keys = ':s/one/XY<C-h>/<CR>'
+
+[[case]]
+name = 'CTRL-H three times'
+keys = ':s/one/Xabc<C-h><C-h><C-h>/<CR>'
+
+[[case]]
+name = 'CTRL-H at the begin of a command line that is not empty does nothing'
+keys = ':/one/X/<C-b><C-h>s<CR>'
+
+[[case]]
+name = 'CTRL-H on an empty command line leaves it'
+keys = ':<C-h>x'
+
+[[case]]
+name = 'CTRL-H deletes a wide character'
+keys = ':s/one/한글<C-h>/<CR>'
+
+[[case]]
+name = 'CTRL-H in a search'
+keys = '/twx<C-h>o<CR>'
+
+[[case]]
+name = 'CTRL-H on an empty search leaves it'
+keys = '/<C-h>x'
+
+# --- <Del> -------------------------------------------------------------------
+
+[[case]]
+name = 'Del deletes the character under the cursor'
+keys = ':s/one/XaY/<Left><Left><Left><Del><CR>'
+
+[[case]]
+name = 'Del three times'
+keys = ':s/one/Xabc/<Left><Left><Left><Left><Del><Del><Del><CR>'
+
+[[case]]
+name = 'Del at the begin'
+keys = ':xs/one/X/<C-b><Del><CR>'
+
+[[case]]
+name = 'Del at the end deletes the character in front of the cursor'
+keys = ':s/one/XY<Del>/<CR>'
+
+[[case]]
+name = 'Del at the end three times'
+keys = ':s/one/Xabc<Del><Del><Del>/<CR>'
+
+[[case]]
+name = 'Del on an empty command line leaves it'
+keys = ':<Del>x'
+
+[[case]]
+name = 'Del deletes the last character and stays in the command line'
+keys = ':x<Del>s/one/X/<CR>'
+
+[[case]]
+name = 'Del past the last character leaves the command line'
+keys = ':s<Del><Del>x'
+
+[[case]]
+name = 'Del deletes the only character from the begin'
+keys = ':x<C-b><Del>s/one/X/<CR>'
+
+[[case]]
+name = 'Del deletes a wide character'
+keys = ':s/one/한글/<C-b><Right><Right><Right><Right><Right><Right><Del><CR>'
+
+[[case]]
+name = 'Del deletes a character with its combining marks'
+keys = ':s/one/é́x/<C-b><Right><Right><Right><Right><Right><Right><Del><CR>'
+
+[[case]]
+name = 'Del in an emoji sequence'
+keys = ':s/one/a👨‍👩‍👧b/<C-b><Right><Right><Right><Right><Right><Right><Right><Del><CR>'
+
+[[case]]
+name = 'Del in a search'
+keys = '/txwo<C-b><Right><Del><CR>'
+
+[[case]]
+name = 'Del on an empty search leaves it'
+keys = '/<Del>x'
+
+# --- CTRL-W ------------------------------------------------------------------
+
+[[case]]
+name = 'CTRL-W deletes the word in front of the cursor'
+keys = ':s/one/X abc<C-w>/<CR>'
+
+[[case]]
+name = 'CTRL-W twice'
+keys = ':s/one/X abc def<C-w><C-w>/<CR>'
+
+[[case]]
+name = 'CTRL-W three times'
+keys = ':s/one/X abc def ghi<C-w><C-w><C-w>/<CR>'
+
+[[case]]
+name = 'CTRL-W at the begin does nothing'
+keys = ':/one/X/<C-b><C-w>s<CR>'
+
+[[case]]
+name = 'CTRL-W on an empty command line stays in it'
+keys = ':<C-w>s/one/X/<CR>'
+
+[[case]]
+name = 'CTRL-W deletes the whole command line and stays in it'
+keys = ':abc<C-w>s/one/X/<CR>'
+
+[[case]]
+name = 'CTRL-W deletes the blanks after the word with it'
+keys = ':s/one/X abc   <C-w>/<CR>'
+
+[[case]]
+name = 'CTRL-W on blanks only'
+keys = ':   <C-w>s/one/X/<CR>'
+
+[[case]]
+name = 'CTRL-W stops at punctuation'
+keys = ':s/one/X.abc<C-w>/<CR>'
+
+[[case]]
+name = 'CTRL-W deletes a run of punctuation'
+keys = ':s/one/X abc.,;<C-w>/<CR>'
+
+[[case]]
+name = 'CTRL-W deletes punctuation and the blanks after it'
+keys = ':s/one/X abc., <C-w>/<CR>'
+
+[[case]]
+name = 'CTRL-W from inside a word'
+keys = ':s/one/X abcdef/<Left><Left><Left><C-w><CR>'
+
+[[case]]
+name = 'CTRL-W over a tab'
+keys = ':s/one/X<C-v><Tab>abc<C-v><Tab><C-w>/<CR>'
+
+[[case]]
+name = 'CTRL-W with an underscore and digits'
+keys = ':s/one/X a_b1<C-w>/<CR>'
+
+[[case]]
+name = 'CTRL-W deletes wide characters'
+keys = ':s/one/X 한글<C-w>/<CR>'
+
+[[case]]
+name = 'CTRL-W between Hangul and CJK'
+keys = ':s/one/X 한글好好<C-w>/<CR>'
+
+[[case]]
+name = 'CTRL-W between letters and Hangul'
+keys = ':s/one/X abc한글<C-w>/<CR>'
+
+[[case]]
+name = 'CTRL-W with iskeyword'
+options = { iskeyword = '@,48-57,_,192-255,.' }
+keys = ':s/one/X a.b<C-w>/<CR>'
+
+[[case]]
+name = 'CTRL-W in a search'
+keys = '/two abc<C-w>three<CR>'
+
+[[case]]
+name = 'CTRL-W empties a search and stays in it'
+keys = '/abc<C-w>two<CR>'
+
+# --- CTRL-U ------------------------------------------------------------------
+
+[[case]]
+name = 'CTRL-U removes all characters in front of the cursor'
+keys = ':abc def<C-u>s/one/X/<CR>'
+
+[[case]]
+name = 'CTRL-U keeps what is after the cursor'
+keys = ':abc def/one/X/<C-b><S-Right><S-Right><C-u>s<CR>'
+
+[[case]]
+name = 'CTRL-U twice'
+keys = ':abc<C-u><C-u>s/one/X/<CR>'
+
+[[case]]
+name = 'CTRL-U at the begin does nothing'
+keys = ':/one/X/<C-b><C-u>s<CR>'
+
+[[case]]
+name = 'CTRL-U on an empty command line stays in it'
+keys = ':<C-u>s/one/X/<CR>'
+
+[[case]]
+name = 'CTRL-U removes the range of Visual mode'
+keys = 'Vj:<C-u>s/one/X/<CR>'
+
+[[case]]
+name = 'CTRL-U removes the range of a count'
+keys = '2:<C-u>s/one/X/<CR>'
+
+[[case]]
+name = 'CTRL-U removes wide characters'
+keys = ':한글 好<C-u>s/one/X/<CR>'
+
+[[case]]
+name = 'CTRL-U in a search'
+keys = '/abc def<C-u>two<CR>'
+
+[[case]]
+name = 'CTRL-U in a backward search'
+cursor = [2, 0]
+keys = '?abc def<C-u>two<CR>'

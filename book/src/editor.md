@@ -1,5 +1,6 @@
 ## Editor
 
+- [Vim options](#vim-options)
 - [`[editor]` Section](#editor-section)
 - [`[editor.clipboard-provider]` Section](#editorclipboard-provider-section)
 - [`[editor.statusline]` Section](#editorstatusline-section)
@@ -9,8 +10,8 @@
 - [`[editor.file-explorer]` Section](#editorfile-explorer-section)
 - [`[editor.buffer-picker]` Section](#editorbuffer-picker-section)
 - [`[editor.auto-pairs]` Section](#editorauto-pairs-section)
+- [`[editor.smart-tab]` Section](#editorsmart-tab-section)
 - [`[editor.auto-save]` Section](#editorauto-save-section)
-- [`[editor.search]` Section](#editorsearch-section)
 - [`[editor.whitespace]` Section](#editorwhitespace-section)
 - [`[editor.indent-guides]` Section](#editorindent-guides-section)
 - [`[editor.gutters]` Section](#editorgutters-section)
@@ -20,26 +21,57 @@
   - [`[editor.gutters.spacer]` Section](#editorguttersspacer-section)
   - [`[editor.gutters.code-action-hint]` Section](#editorgutterscode-action-hint-section)
 - [`[editor.soft-wrap]` Section](#editorsoft-wrap-section)
-- [`[editor.smart-tab]` Section](#editorsmart-tab-section)
 - [`[editor.inline-diagnostics]` Section](#editorinline-diagnostics-section)
 - [`[editor.word-completion]` Section](#editorword-completion-section)
 - [`[editor.workspace-trust]` Section](#editorworkspace-trust-section)
+
+### Vim options
+
+The options of vim are written in `[editor]` under their vim names, next to the settings of the following sections. The table below is generated from the option list of the editor; the same list is in the editor as `:help options.txt`.
+
+```toml
+[editor]
+number = true
+relativenumber = true
+tabstop = 4
+expandtab = true
+ignorecase = true
+smartcase = true
+colorcolumn = "80,120"
+```
+
+At runtime they are changed with `:set`, `:setlocal` and `:setglobal`, in all of vim's forms: `:set number`, `:set nonumber`, `:set number!`, `:set tabstop?`, `:set tabstop&`, `:set tabstop=4 shiftwidth=4`, `:set formatoptions+=r`. The short names are accepted too. Any other name is `E518: Unknown option`. The other settings of this chapter are changed with `:set-option`, `:toggle-option` and `:get-option`.
+
+Options that change what keys do default to the values of `nvim --clean`. `tabstop`, `shiftwidth` and `expandtab` come from the language of a buffer (`indent` in `languages.toml`) or from EditorConfig, and have the values below in a buffer with no language. A language may also give `textwidth` (`text-width`), `colorcolumn` (`rulers`) and `wrap` (`soft-wrap.enable`). A value set with `:set` in a buffer wins over all of these.
+
+{{#include ./generated/options.md}}
+
+`fileformat` is `unix` or `dos`; a new buffer gets its line ending from `default-line-ending`. `foldmethod` is `manual` or `indent`. `formatoptions` takes the flags `t c q j r o n l 1 2`. Some options are registered ahead of the keys that read them.
+
+The Helix settings these options replaced are no longer read; `config.toml` fails to load with a message that names the option to write instead:
+
+| Old key | Vim option |
+|--|--|
+| `line-number` | `number`, `relativenumber` |
+| `rulers` | `colorcolumn` |
+| `text-width` | `textwidth` |
+| `insert-final-newline` | `fixendofline` |
+| `search.smart-case` | `ignorecase` and `smartcase` |
+| `search.wrap-around` | `wrapscan` |
+| `soft-wrap.enable` | `wrap` |
+| `default-yank-register` | `clipboard`: `"unnamedplus"` for the register `+`, `"unnamed"` for `*` |
+| `continue-comments` | `formatoptions` with the flags `r` (Enter) and `o` (`o` and `O`), such as `"tcqjro"` |
 
 ### `[editor]` Section
 
 | Key | Description | Default |
 |--|--|---------|
-| `scrolloff` | Number of lines of padding around the edge of the screen when scrolling | `5` |
 | `mouse` | Enable mouse mode | `true` |
 | `mouse-yank-register` | Which register to use for mouse yanks. | `*` |
 | `middle-click-paste` | Middle click paste support | `true` |
-| `default-yank-register` | Default register used for yank/paste | `'"'` |
 | `scroll-lines` | Number of lines to scroll per scroll wheel step | `3` |
 | `shell` | Shell to use when running external commands | Unix: `["sh", "-c"]`<br/>Windows: `["cmd", "/C"]` |
-| `line-number` | Line number display: `absolute` simply shows each line's number, while `relative` shows the distance from the current line. When unfocused or in insert mode, `relative` will still show absolute line numbers | `"absolute"` |
-| `cursorline` | Highlight all lines with a cursor | `false` |
 | `cursorcolumn` | Highlight all columns with a cursor | `false` |
-| `continue-comments` | if helix should automatically add a line comment token if you create a new line inside a comment. | `true` |
 | `gutters` | Gutters to display: Available are `diagnostics` and `diff` and `line-numbers` and `spacer` and `code-action-hint`, note that `diagnostics` also includes other features like breakpoints, 1-width padding will be inserted if gutters is non-empty | `["diagnostics", "spacer", "line-numbers", "spacer", "diff"]` |
 | `auto-completion` | Enable automatic pop up of auto-completion | `true` |
 | `path-completion` | Enable filepath completion. Show files and directories if an existing path at the cursor was recognized, either absolute or relative to the current opened document or current working directory (if the buffer is not yet saved). Defaults to true. | `true` |
@@ -52,13 +84,10 @@
 | `auto-info` | Whether to display info boxes | `true` |
 | `true-color` | Whether to override automatic detection of terminal truecolor support in the event of a false negative | `false` |
 | `undercurl` | Whether to override automatic detection of terminal undercurl support in the event of a false negative | `false` |
-| `rulers` | List of column positions at which to display the rulers. Can be overridden by language specific `rulers` in `languages.toml` file | `[]` |
-| `bufferline` | Renders a line at the top of the editor displaying open buffers. Can be `always`, `never` or `multiple` (only shown if more than one buffer is in use) | `"never"` |
+| `bufferline` | Renders a line at the top of the editor displaying open buffers. Can be `always`, `never` or `multiple` (only shown if more than one buffer is in use). The tab line of the vim option `showtabline` comes first: while it is shown, with more than one tab page by default, the line lists the tab pages instead | `"never"` |
 | `color-modes` | Whether to color the mode indicator with different colors depending on the mode itself | `false` |
-| `text-width` | Maximum line length. Used for the `:reflow` command and soft-wrapping if `soft-wrap.wrap-at-text-width` is set | `80` |
-| `workspace-lsp-roots` | Directories relative to the workspace root that are treated as LSP roots. Should only be set in `.helix/config.toml` | `[]` |
+| `workspace-lsp-roots` | Directories relative to the workspace root that are treated as LSP roots. Should only be set in `.vilix/config.toml` | `[]` |
 | `default-line-ending` | The line ending to use for new documents. Can be `native`, `lf`, `crlf`, `ff`, `cr` or `nel`. `native` uses the platform's native line ending (`crlf` on Windows, otherwise `lf`). | `"native"` |
-| `insert-final-newline` | Whether to automatically insert a trailing line-ending on write if missing | `true` |
 | `atomic-save` | Whether to use atomic operations to write documents to disk. This prevents data loss if the editor is interrupted while writing the file, but may confuse some file watching/hot reloading programs. | `true` |
 | `trim-final-newlines` | Whether to automatically remove line-endings after the final one on write | `false` |
 | `trim-trailing-whitespace` | Whether to automatically remove whitespace preceding line endings on write | `false` |
@@ -75,7 +104,7 @@
 
 ### `[editor.clipboard-provider]` Section
 
-Helix can be configured either to use a builtin clipboard configuration or to use
+vilix can be configured either to use a builtin clipboard configuration or to use
 a provided command.
 
 For instance, setting it to use OSC 52 termcodes, the configuration would be:
@@ -84,14 +113,14 @@ For instance, setting it to use OSC 52 termcodes, the configuration would be:
 clipboard-provider = "termcode"
 ```
 
-Alternatively, Helix can be configured to use arbitrary commands for clipboard integration:
+Alternatively, vilix can be configured to use arbitrary commands for clipboard integration:
 
 ```toml
 [editor.clipboard-provider.custom]
 yank = { command = "cat",  args = ["test.txt"] }
 paste = { command = "tee",  args = ["test.txt"] }
-primary-yank = { command = "cat",  args = ["test-primary.txt"] } # optional
-primary-paste = { command = "tee",  args = ["test-primary.txt"] } # optional
+yank-primary = { command = "cat",  args = ["test-primary.txt"] } # optional
+paste-primary = { command = "tee",  args = ["test-primary.txt"] } # optional
 ```
 
 For custom commands the contents of the yank/paste is communicated over stdin/stdout.
@@ -114,7 +143,7 @@ right = ["diagnostics", "selections", "position", "file-encoding", "file-line-en
 separator = "│"
 mode.normal = "NORMAL"
 mode.insert = "INSERT"
-mode.select = "SELECT"
+mode.operator-pending = "O-PENDING"
 diagnostics = ["warning", "error"]
 workspace-diagnostics = ["warning", "error"]
 ```
@@ -124,11 +153,15 @@ The `[editor.statusline]` key takes the following sub-keys:
 | ---           | ---         | ---     |
 | `left`        | A list of elements aligned to the left of the statusline | `["mode", "spinner", "file-name", "read-only-indicator", "file-modification-indicator"]` |
 | `center`      | A list of elements aligned to the middle of the statusline | `[]` |
-| `right`       | A list of elements aligned to the right of the statusline | `["diagnostics", "selections", "register", "position", "file-encoding"]` |
+| `right`       | A list of elements aligned to the right of the statusline | `["diagnostics", "selections", "pending-keys", "position", "file-encoding"]` |
 | `separator`   | The character used to separate elements in the statusline | `"│"` |
-| `mode.normal` | The text shown in the `mode` element for normal mode | `"NOR"` |
-| `mode.insert` | The text shown in the `mode` element for insert mode | `"INS"` |
-| `mode.select` | The text shown in the `mode` element for select mode | `"SEL"` |
+| `mode.normal` | The text shown in the `mode` element for Normal mode | `"NORMAL"` |
+| `mode.insert` | The text shown in the `mode` element for Insert mode | `"INSERT"` |
+| `mode.replace` | The text shown in the `mode` element for Replace mode | `"REPLACE"` |
+| `mode.operator-pending` | The text shown in the `mode` element for Operator-pending mode | `"O-PENDING"` |
+| `mode.visual` | The text shown in the `mode` element for Visual mode | `"VISUAL"` |
+| `mode.visual-line` | The text shown in the `mode` element for linewise Visual mode | `"V-LINE"` |
+| `mode.visual-block` | The text shown in the `mode` element for blockwise Visual mode | `"V-BLOCK"` |
 | `diagnostics` | A list of severities which are displayed for the current buffer | `["warning", "error"]` |
 | `workspace-diagnostics` | A list of severities which are displayed for the workspace | `["warning", "error"]` |
 
@@ -136,7 +169,8 @@ The following statusline elements can be configured:
 
 | Key    | Description |
 | ------ | ----------- |
-| `mode` | The current editor mode (`mode.normal`/`mode.insert`/`mode.select`) |
+| `mode` | The current editor mode (`mode.normal`/`mode.insert`/`mode.replace`/`mode.operator-pending`/`mode.visual`/`mode.visual-line`/`mode.visual-block`) |
+| `pending-keys` | The count and keys of a command that is not complete yet |
 | `spinner` | A progress spinner indicating LSP activity |
 | `file-name` | The path/name of the opened file |
 | `file-absolute-path` | The absolute path/name of the opened file |
@@ -158,7 +192,7 @@ The following statusline elements can be configured:
 | `separator` | The string defined in `editor.statusline.separator` (defaults to `"│"`) |
 | `spacer` | Inserts a space between elements (multiple/contiguous spacers may be specified) |
 | `version-control` | The current branch name or detached commit hash of the opened workspace |
-| `register` | The current selected register |
+| `register` | The register named with `"` for the command being typed, as `reg=a`. Not in the default list: `pending-keys` shows it with the other keys |
 | `code-action-hint` | Indicator for when code actions are available |
 
 ### `[editor.lsp]` Section
@@ -179,7 +213,7 @@ The following statusline elements can be configured:
 
 [^1]: By default, a progress spinner is shown in the statusline beside the file path.
 
-[^2]: You may also have to activate them in the language server config for them to appear, not just in Helix. Inlay hints in Helix are still being improved on and may be a little bit laggy/janky under some circumstances. Please report any bugs you see so we can fix them!
+[^2]: You may also have to activate them in the language server config for them to appear, not just in vilix. Inlay hints in vilix are still being improved on and may be a little bit laggy/janky under some circumstances. Please report any bugs you see so we can fix them!
 
 ### `[editor.cursor-shape]` Section
 
@@ -191,18 +225,21 @@ Valid values for these options are `block`, `bar`, `underline`, or `hidden`.
 
 | Key      | Description                                | Default   |
 | ---      | -----------                                | -------   |
-| `normal` | Cursor shape in [normal mode][normal mode] | `"block"` |
-| `insert` | Cursor shape in [insert mode][insert mode] | `"block"` |
-| `select` | Cursor shape in [select mode][select mode] | `"block"` |
+| `normal` | Cursor shape in [Normal mode][normal mode] | `"block"` |
+| `operator-pending` | Cursor shape in [Operator-pending mode][operator-pending mode] | `"block"` |
+| `insert` | Cursor shape in [Insert mode][insert mode] | `"block"` |
+| `visual` | Cursor shape in Visual mode, and in the linewise and blockwise Visual modes unless they have their own | `"block"` |
+| `visual-line` | Cursor shape in linewise Visual mode | that of `visual` |
+| `visual-block` | Cursor shape in blockwise Visual mode | that of `visual` |
 
 [normal mode]: ./keymap.md#normal-mode
+[operator-pending mode]: ./keymap.md#operator-pending-mode
 [insert mode]: ./keymap.md#insert-mode
-[select mode]: ./keymap.md#select--extend-mode
 
 ### `[editor.file-picker]` Section
 
 Set options for file picker and global search. Ignoring a file means it is
-not visible in the Helix file picker and global search.
+not visible in the vilix file picker and global search.
 
 All git related options are only enabled in a git repository.
 
@@ -220,9 +257,9 @@ All git related options are only enabled in a git repository.
 
 Ignore files can be placed locally as `.ignore` or put in your home directory as `~/.ignore`. They support the usual ignore and negative ignore (unignore) rules used in `.gitignore` files.
 
-Additionally, you can use Helix-specific ignore files by creating a local `.helix/ignore` file in the current workspace or a global `ignore` file located in your Helix config directory:
-- Linux and Mac: `~/.config/helix/ignore`
-- Windows: `%AppData%\helix\ignore`
+Additionally, you can use vilix-specific ignore files by creating a local `.vilix/ignore` file in the current workspace or a global `ignore` file located in your vilix config directory:
+- Linux and Mac: `~/.config/vilix/ignore`
+- Windows: `%AppData%\vilix\ignore`
 
 Example:
 
@@ -237,7 +274,7 @@ Example:
 
 In addition to the options for the file picker and global search, a similar set of options is presented to configure the file explorer separately. However, unlike the file picker, the defaults are set to avoid ignoring most files.
 
-Note that the ignore files consulted by the file explorer when `ignore` is set to true are the same ones used by the file picker, including the aforementioned Helix-specific ignore files.
+Note that the ignore files consulted by the file explorer when `ignore` is set to true are the same ones used by the file picker, including the aforementioned vilix-specific ignore files.
 
 
 | Key | Description | Default |
@@ -271,11 +308,11 @@ start-position = "previous"
 Enables automatic insertion of pairs to parentheses, brackets, etc. Can be a
 simple boolean value, or a specific mapping of pairs of single characters.
 
-To disable auto-pairs altogether, set `auto-pairs` to `false`:
+Auto-pairs are off by default. To enable them, set `auto-pairs` to `true`:
 
 ```toml
 [editor]
-auto-pairs = false # defaults to `true`
+auto-pairs = true # defaults to `false`
 ```
 
 The default pairs are <code>(){}[]''""``</code>, but these can be customized by
@@ -291,9 +328,26 @@ setting `auto-pairs` to a TOML table:
 '<' = '>'
 ```
 
+With auto-pairs on, in Insert mode:
+
+| You type | Result |
+|--|--|
+| an opener | The opener and its closer, with the cursor between them. In front of a letter or a digit the opener comes alone. A quote typed after a letter or a digit comes alone too: it is an apostrophe. |
+| the closer that is after the cursor | Nothing is inserted: the cursor moves past the closer. |
+| Space between the two | A space on each side of the cursor. |
+| Backspace between the two | Both are deleted, and both spaces of `( | )`. |
+| Enter between the two | The closer goes to a line of its own and the cursor to a new line between the two, one `shiftwidth` deeper. |
+
+Only keys make pairs: keys you type, keys of a mapping and keys of an executed register (`@a`). Text that is not typed is inserted as it is: a paste, `Ctrl-r`, a character after `Ctrl-v`, `Ctrl-y` and `Ctrl-e`, an accepted completion or snippet, and everything typed in Replace mode. To type one opener without its closer, press `Ctrl-v` first.
+
+The dot command, a count (`3i(`) and `Ctrl-a` insert again what the insert left, whatever is around the cursor then: after `i(x<Esc>`, `.` inserts `(x)` in front of a word too, where a typed `(` would come alone.
+
+`:set-option auto-pairs true` and `:toggle-option auto-pairs` change the setting while the editor runs, and so does `:config-reload` after you edit the file.
+
 Additionally, this setting can be used in a language config. Unless
 the editor setting is `false`, this will override the editor config in
-documents with this language.
+documents with this language. `auto-pairs = false` in a language config
+turns the pairs off for that language only.
 
 Example `languages.toml` that adds `<>` and removes `''`
 
@@ -310,32 +364,39 @@ name = "rust"
 '<' = '>'
 ```
 
+### `[editor.smart-tab]` Section
+
+Off by default: Tab in Insert mode inserts a tab or indents, as in Vim. Turn it on to leave the bracket, string or other syntax node the cursor is in with Tab:
+
+```toml
+[editor.smart-tab]
+enable = true
+```
+
+| Key | Description | Default |
+|--|--|---------|
+| `enable` | Tab typed after text moves the cursor behind the end of the syntax node it is in, and inserts nothing. Typed again, it moves behind the node around that one. With only blanks before the cursor in the line, Tab indents as before. | `false` |
+| `supersede-menu` | Accepted and without effect: Tab is never a key of the completion menu here, which is moved in with `Ctrl-n` and `Ctrl-p`. | `false` |
+
+This needs a syntax tree: in a file whose language has no grammar, Tab is the Tab it was. While a snippet has placeholders left, Tab goes to the next placeholder first. To insert a tab after text, press `Ctrl-v` and then Tab. The cursor movement ends the insert, as an arrow key does: text typed after it is a new undo step, and is what the dot command repeats.
+
 ### `[editor.auto-save]` Section
 
 Control auto save behavior.
 
 | Key | Description | Default |
 |--|--|---------|
-| `focus-lost` | Enable automatic saving on the focus moving away from Helix. Requires [focus event support](https://github.com/helix-editor/helix/wiki/Terminal-Support) from your terminal | `false` |
+| `focus-lost` | Enable automatic saving on the focus moving away from vilix. Requires [focus event support](https://github.com/helix-editor/helix/wiki/Terminal-Support) from your terminal | `false` |
 | `after-delay.enable` | Enable automatic saving after `auto-save.after-delay.timeout` milliseconds have passed since last edit. | `false` |
 | `after-delay.timeout` | Time in milliseconds since last edit before auto save timer triggers. | `3000` |
 
-### `[editor.search]` Section
-
-Search specific options.
-
-| Key | Description | Default |
-|--|--|---------|
-| `smart-case` | Enable smart case regex searching (case-insensitive unless pattern contains upper case characters) | `true` |
-| `wrap-around`| Whether the search should wrap after depleting the matches | `true` |
-
 ### `[editor.whitespace]` Section
 
-Options for rendering whitespace with visible characters. Use `:set whitespace.render all` to temporarily enable visible whitespace.
+Options for rendering whitespace with visible characters. Whitespace is drawn only while the vim option `list` is on (`list = true` in `[editor]`, or `:set list`); `render` says which kinds are drawn then.
 
 | Key | Description | Default |
 |-----|-------------|---------|
-| `render` | Whether to render whitespace. May either be `all` or `none`, or a table with sub-keys `space`, `nbsp`, `nnbsp`, `tab`, and `newline` | `"none"` |
+| `render` | Whether to render whitespace. May either be `all` or `none`, or a table with sub-keys `space`, `nbsp`, `nnbsp`, `tab`, and `newline` | `{ tab = "all", nbsp = "all" }` |
 | `characters` | Literal characters to use when rendering whitespace. Sub-keys may be any of `tab`, `space`, `nbsp`, `nnbsp`, `newline` or `tabpad` | See example below |
 
 Example
@@ -343,7 +404,11 @@ Example
 ```toml
 [editor.whitespace]
 render = "all"
-# or control each character
+```
+
+Or control each character:
+
+```toml
 [editor.whitespace.render]
 space = "all"
 tab = "all"
@@ -444,49 +509,22 @@ There are currently no options for this section.
 
 ### `[editor.soft-wrap]` Section
 
-Options for soft wrapping lines that exceed the view width:
+Options for soft wrapping lines that exceed the view width. Whether lines are wrapped is the vim option `wrap`; with the vim option `linebreak` off a line is broken at the edge of the window and `max-wrap` is not used.
 
 | Key                  | Description                                                  | Default |
 | ---                  | ---                                                          | ---     |
-| `enable`             | Whether soft wrapping is enabled.                            | `false` |
 | `max-wrap`           | Maximum free space left at the end of the line.              | `20`    |
 | `max-indent-retain`  | Maximum indentation to carry over when soft wrapping a line. | `40`    |
 | `wrap-indicator`     | Text inserted before soft wrapped lines, highlighted with `ui.virtual.wrap` | `"↪ "`    |
-| `wrap-at-text-width` | Soft wrap at `text-width` instead of using the full viewport size. | `false` |
+| `wrap-at-text-width` | Soft wrap at `textwidth` instead of using the full viewport size. | `false` |
 
 Example:
 
 ```toml
 [editor.soft-wrap]
-enable = true
 max-wrap = 25 # increase value to reduce forced mid-word wrapping
 max-indent-retain = 0
 wrap-indicator = ""  # set wrap-indicator to "" to hide it
-```
-
-### `[editor.smart-tab]` Section
-
-Options for navigating and editing using tab key.
-
-| Key        | Description | Default |
-|------------|-------------|---------|
-| `enable` | If set to true, then when the cursor is in a position with non-whitespace to its left, instead of inserting a tab, it will run `move_parent_node_end`. If there is only whitespace to the left, then it inserts a tab as normal. With the default bindings, to explicitly insert a tab character, press Shift-tab. | `true` |
-| `supersede-menu` | Normally, when a menu is on screen, such as when auto complete is triggered, the tab key is bound to cycling through the items. This means when menus are on screen, one cannot use the tab key to trigger the `smart-tab` command. If this option is set to true, the `smart-tab` command always takes precedence, which means one cannot use the tab key to cycle through menu items. One of the other bindings must be used instead, such as arrow keys or `C-n`/`C-p`. | `false` |
-
-
-Due to lack of support for S-tab in some terminals, the default keybindings don't fully embrace smart-tab editing experience. If you enjoy smart-tab navigation and a terminal that supports the [Enhanced Keyboard protocol](https://github.com/helix-editor/helix/wiki/Terminal-Support#enhanced-keyboard-protocol), consider setting extra keybindings:
-
-```toml
-[keys.normal]
-tab = "move_parent_node_end"
-S-tab = "move_parent_node_start"
-
-[keys.insert]
-S-tab = "move_parent_node_start"
-
-[keys.select]
-tab = "extend_parent_node_end"
-S-tab = "extend_parent_node_start"
 ```
 
 ### `[editor.inline-diagnostics]` Section
@@ -558,11 +596,11 @@ prompt = false
 
 # "none":     prompt for every workspace.
 # "servers":  trust LSP and DAP launches but still gate local config and git;
-#             .helix/config.toml, .helix/languages.toml, etc. need :workspace-trust.
+#             .vilix/config.toml, .vilix/languages.toml, etc. need :workspace-trust.
 # "insecure": trust everything (discouraged).
 level = "servers"
 
-# Discouraged: skips .helix/ change detection and trusts anything that lands
+# Discouraged: skips .vilix/ change detection and trusts anything that lands
 # under a matching path. `~` and environment variables are expanded.
 trusted = ["~/src/github.com/me/*"]
 ```

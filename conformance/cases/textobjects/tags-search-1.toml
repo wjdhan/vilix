@@ -1,0 +1,1203 @@
+# Tag objects after an Operator: tags that pair up whatever their case,
+# opening tags with no closing tag, stray closing tags, tags that are none,
+# counts, and the cursor inside a tag or in the indent before one.
+
+[[case]]
+name = "yat at 1,3 in xy</ab>"
+buffer = "xy</ab>"
+cursor = [1, 3]
+keys = "yat"
+
+[[case]]
+name = "y2at at 1,10 in </b><A></ab>x"
+buffer = "</b><A></ab>x"
+cursor = [1, 10]
+keys = "y2at"
+
+[[case]]
+name = "yit at 2,5 in <A>\\n</a><b><ab><A>"
+buffer = "<A>\n</a><b><ab><A>"
+cursor = [2, 5]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,15 in <a><ab x></A><b><a>"
+buffer = "<a><ab x></A><b><a>"
+cursor = [1, 15]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,21 in </a><A><a></ab></A></b>xy<a>"
+buffer = "</a><A><a></ab></A></b>xy<a>"
+cursor = [1, 21]
+keys = "y2it"
+
+[[case]]
+name = "y3at at 1,8 in <ab></a><b/><a x>"
+buffer = "<ab></a><b/><a x>"
+cursor = [1, 8]
+keys = "y3at"
+
+[[case]]
+name = "yat at 1,1 in </A> </a><A/></b><1></a>"
+buffer = "</A> </a><A/></b><1></a>"
+cursor = [1, 1]
+keys = "yat"
+
+[[case]]
+name = "y2at at 1,3 in </b>"
+buffer = "</b>"
+cursor = [1, 3]
+keys = "y2at"
+
+[[case]]
+name = "yit at 1,12 in <ab><ab/><b>x y</b></ab>xy"
+buffer = "<ab><ab/><b>x y</b></ab>xy"
+cursor = [1, 12]
+keys = "yit"
+
+[[case]]
+name = "y3at at 1,22 in </b>xy</a></a><a><b x></b><ab>"
+buffer = "</b>xy</a></a><a><b x></b><ab>"
+cursor = [1, 22]
+keys = "y3at"
+
+[[case]]
+name = "y3at at 1,0 in <ab>"
+buffer = "<ab>"
+cursor = [1, 0]
+keys = "y3at"
+
+[[case]]
+name = "yat at 2,8 in \\n< /a></b><a></a><A><b></A>"
+buffer = "\n< /a></b><a></a><A><b></A>"
+cursor = [2, 8]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,2 in <A/>xy"
+buffer = "<A/>xy"
+cursor = [1, 2]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,8 in </a></a>xy"
+buffer = "</a></a>xy"
+cursor = [1, 8]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,6 in <a></a>x"
+buffer = "<a></a>x"
+cursor = [1, 6]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,11 in </b></ab>xy<A><a/b>"
+buffer = "</b></ab>xy<A><a/b>"
+cursor = [1, 11]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,16 in <A></a><a><ab/></b><<a>"
+buffer = "<A></a><a><ab/></b><<a>"
+cursor = [1, 16]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,1 in </ab></a>\\n</a><b>"
+buffer = "</ab></a>\n</a><b>"
+cursor = [1, 1]
+keys = "yat"
+
+[[case]]
+name = "y2at at 1,18 in <b><ab></A>x</b></A>"
+buffer = "<b><ab></A>x</b></A>"
+cursor = [1, 18]
+keys = "y2at"
+
+[[case]]
+name = "yat at 1,1 in </a><b><b><ab>"
+buffer = "</a><b><b><ab>"
+cursor = [1, 1]
+keys = "yat"
+
+[[case]]
+name = "y2at at 1,5 in <b></b><a\\n>"
+buffer = "<b></b><a\n>"
+cursor = [1, 5]
+keys = "y2at"
+
+[[case]]
+name = "yat at 1,7 in xy<ab></A>"
+buffer = "xy<ab></A>"
+cursor = [1, 7]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,0 in </b></a><b><A>x"
+buffer = "</b></a><b><A>x"
+cursor = [1, 0]
+keys = "yat"
+
+[[case]]
+name = "y2at at 1,7 in <A><b x><a>"
+buffer = "<A><b x><a>"
+cursor = [1, 7]
+keys = "y2at"
+
+[[case]]
+name = "yit at 1,0 in </A>  "
+buffer = "</A>  "
+cursor = [1, 0]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,4 in </b>x"
+buffer = "</b>x"
+cursor = [1, 4]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,19 in </a></A>x<a></a><ab>"
+buffer = "</a></A>x<a></a><ab>"
+cursor = [1, 19]
+keys = "y2it"
+
+[[case]]
+name = "y2at at 2,2 in \\n<A> "
+buffer = "\n<A> "
+cursor = [2, 2]
+keys = "y2at"
+
+[[case]]
+name = "y3at at 1,1 in <ab> < a><b><a>\\nxx"
+buffer = "<ab> < a><b><a>\nxx"
+cursor = [1, 1]
+keys = "y3at"
+
+[[case]]
+name = "yit at 1,3 in x y<ab><b>\\n<b>"
+buffer = "x y<ab><b>\n<b>"
+cursor = [1, 3]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,21 in xy</b>x y<A x></A></ab>"
+buffer = "xy</b>x y<A x></A></ab>"
+cursor = [1, 21]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,1 in </A><A><A>"
+buffer = "</A><A><A>"
+cursor = [1, 1]
+keys = "y2it"
+
+[[case]]
+name = "y2at at 1,4 in </A> "
+buffer = "</A> "
+cursor = [1, 4]
+keys = "y2at"
+
+[[case]]
+name = "y3at at 1,6 in <a></a><a><a x><b>\\n<b></A>"
+buffer = "<a></a><a><a x><b>\n<b></A>"
+cursor = [1, 6]
+keys = "y3at"
+
+[[case]]
+name = "yit at 1,11 in <b><b><A></ab>xyxxy"
+buffer = "<b><b><A></ab>xyxxy"
+cursor = [1, 11]
+keys = "yit"
+
+[[case]]
+name = "y3at at 1,5 in </a><A><A x><b></<b>x"
+buffer = "</a><A><A x><b></<b>x"
+cursor = [1, 5]
+keys = "y3at"
+
+[[case]]
+name = "yit at 1,8 in </ab><A><ab>\\n<A>x<b>"
+buffer = "</ab><A><ab>\n<A>x<b>"
+cursor = [1, 8]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,2 in <b></ab></b>"
+buffer = "<b></ab></b>"
+cursor = [1, 2]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,5 in <a>xy<A><A><A> <a>"
+buffer = "<a>xy<A><A><A> <a>"
+cursor = [1, 5]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,8 in   <ab>x</A><<b>"
+buffer = "  <ab>x</A><<b>"
+cursor = [1, 8]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,4 in <a><ab></ab></><b><b><b>"
+buffer = "<a><ab></ab></><b><b><b>"
+cursor = [1, 4]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,8 in <a><a /></ab>\\n</b>"
+buffer = "<a><a /></ab>\n</b>"
+cursor = [1, 8]
+keys = "y2it"
+
+[[case]]
+name = "y2it at 1,13 in </ab></A></a>x y<A><ab x>x y</b>"
+buffer = "</ab></A></a>x y<A><ab x>x y</b>"
+cursor = [1, 13]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,0 in </a></b><ab></b>x y<b><A>"
+buffer = "</a></b><ab></b>x y<b><A>"
+cursor = [1, 0]
+keys = "yat"
+
+[[case]]
+name = "yat at 2,3 in xy\\n</ab><A></ab>\\n</a>"
+buffer = "xy\n</ab><A></ab>\n</a>"
+cursor = [2, 3]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,20 in </a><ab></b></ab><ab><</ab></A>"
+buffer = "</a><ab></b></ab><ab><</ab></A>"
+cursor = [1, 20]
+keys = "yat"
+
+[[case]]
+name = "y2at at 1,2 in <b></A>"
+buffer = "<b></A>"
+cursor = [1, 2]
+keys = "y2at"
+
+[[case]]
+name = "y2it at 1,4 in xy</a>"
+buffer = "xy</a>"
+cursor = [1, 4]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,0 in ></ab>"
+buffer = "></ab>"
+cursor = [1, 0]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,3 in <A>x"
+buffer = "<A>x"
+cursor = [1, 3]
+keys = "yit"
+
+[[case]]
+name = "y2at at 1,4 in <A><b><b><1>"
+buffer = "<A><b><b><1>"
+cursor = [1, 4]
+keys = "y2at"
+
+[[case]]
+name = "y3at at 1,19 in <b x><A></a-b></</b></a><ab/>"
+buffer = "<b x><A></a-b></</b></a><ab/>"
+cursor = [1, 19]
+keys = "y3at"
+
+[[case]]
+name = "yat at 1,4 in </A></b>x y<A/>x<<a><b x><b>"
+buffer = "</A></b>x y<A/>x<<a><b x><b>"
+cursor = [1, 4]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,11 in <a></b></b><b x></A>xy</ab>"
+buffer = "<a></b></b><b x></A>xy</ab>"
+cursor = [1, 11]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,13 in <ab><b><b><ab></A></1></b>"
+buffer = "<ab><b><b><ab></A></1></b>"
+cursor = [1, 13]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,3 in <A x><1> "
+buffer = "<A x><1> "
+cursor = [1, 3]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,1 in </ab><a>"
+buffer = "</ab><a>"
+cursor = [1, 1]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,6 in <ab><a>"
+buffer = "<ab><a>"
+cursor = [1, 6]
+keys = "yit"
+
+[[case]]
+name = "y3at at 3,4 in \\n<A>\\n<b></a>x yxy"
+buffer = "\n<A>\n<b></a>x yxy"
+cursor = [3, 4]
+keys = "y3at"
+
+[[case]]
+name = "yit at 1,5 in </b></a><b><A>x"
+buffer = "</b></a><b><A>x"
+cursor = [1, 5]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,0 in </ab> "
+buffer = "</ab> "
+cursor = [1, 0]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,2 in </a>"
+buffer = "</a>"
+cursor = [1, 2]
+keys = "yit"
+
+[[case]]
+name = "y3at at 1,5 in <b><ab>"
+buffer = "<b><ab>"
+cursor = [1, 5]
+keys = "y3at"
+
+[[case]]
+name = "yit at 1,22 in </b><a><a><A></a><A>x y"
+buffer = "</b><a><a><A></a><A>x y"
+cursor = [1, 22]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,1 in  <a/></ab></A></a>x yx</ab>"
+buffer = " <a/></ab></A></a>x yx</ab>"
+cursor = [1, 1]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,8 in </b><A></b></ab></b>"
+buffer = "</b><A></b></ab></b>"
+cursor = [1, 8]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,4 in </b></ab>"
+buffer = "</b></ab>"
+cursor = [1, 4]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,0 in <b></b><A></ab><a></A>x y"
+buffer = "<b></b><A></ab><a></A>x y"
+cursor = [1, 0]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,2 in x yxy"
+buffer = "x yxy"
+cursor = [1, 2]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,14 in </A><A x></b><A>"
+buffer = "</A><A x></b><A>"
+cursor = [1, 14]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,0 in xy<a>\\n</a>"
+buffer = "xy<a>\n</a>"
+cursor = [1, 0]
+keys = "yat"
+
+[[case]]
+name = "y3at at 1,12 in <a></b></b><b x></A>xy</ab>"
+buffer = "<a></b></b><b x></A>xy</ab>"
+cursor = [1, 12]
+keys = "y3at"
+
+[[case]]
+name = "yit at 1,4 in /></b>"
+buffer = "/></b>"
+cursor = [1, 4]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,5 in <a><b><a>"
+buffer = "<a><b><a>"
+cursor = [1, 5]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,14 in </ab><b>xy<A></b></A><ab/>"
+buffer = "</ab><b>xy<A></b></A><ab/>"
+cursor = [1, 14]
+keys = "y2it"
+
+[[case]]
+name = "y2at at 1,0 in \\n</ab><b><a>x<A> <a>"
+buffer = "\n</ab><b><a>x<A> <a>"
+cursor = [1, 0]
+keys = "y2at"
+
+[[case]]
+name = "y2it at 1,8 in <A><A><a>xy<ab><A></a\\n>"
+buffer = "<A><A><a>xy<ab><A></a\n>"
+cursor = [1, 8]
+keys = "y2it"
+
+[[case]]
+name = "y2it at 1,16 in x y<ab/><b>x<ab></1>"
+buffer = "x y<ab/><b>x<ab></1>"
+cursor = [1, 16]
+keys = "y2it"
+
+[[case]]
+name = "yit at 1,4 in x<A><ab><a><ab> "
+buffer = "x<A><ab><a><ab> "
+cursor = [1, 4]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,6 in <ab></ab>x<><A></b><ab>"
+buffer = "<ab></ab>x<><A></b><ab>"
+cursor = [1, 6]
+keys = "y2it"
+
+[[case]]
+name = "yat at 2,3 in \\n</b><ab>"
+buffer = "\n</b><ab>"
+cursor = [2, 3]
+keys = "yat"
+
+[[case]]
+name = "y3at at 1,16 in xxy<A></a><a><ab>"
+buffer = "xxy<A></a><a><ab>"
+cursor = [1, 16]
+keys = "y3at"
+
+[[case]]
+name = "y2it at 1,5 in xy<ab></A>"
+buffer = "xy<ab></A>"
+cursor = [1, 5]
+keys = "y2it"
+
+[[case]]
+name = "y2at at 1,0 in <ab>"
+buffer = "<ab>"
+cursor = [1, 0]
+keys = "y2at"
+
+[[case]]
+name = "yit at 2,6 in \\n<ab><ab x>xy"
+buffer = "\n<ab><ab x>xy"
+cursor = [2, 6]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,0 in <b></ab></b>"
+buffer = "<b></ab></b>"
+cursor = [1, 0]
+keys = "yat"
+
+[[case]]
+name = "yat at 2,12 in \\n<A> </ab><ab><a>"
+buffer = "\n<A> </ab><ab><a>"
+cursor = [2, 12]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,0 in  <a/b>\\n<A></ab>xy"
+buffer = " <a/b>\n<A></ab>xy"
+cursor = [1, 0]
+keys = "y2it"
+
+[[case]]
+name = "yit at 2,8 in \\n</a></b>xy"
+buffer = "\n</a></b>xy"
+cursor = [2, 8]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,29 in </b>xy</a></a><a><b x></b><ab>"
+buffer = "</b>xy</a></a><a><b x></b><ab>"
+cursor = [1, 29]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,1 in  </a>"
+buffer = " </a>"
+cursor = [1, 1]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,1 in <a> </a><A>"
+buffer = "<a> </a><A>"
+cursor = [1, 1]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,1 in <b></a>"
+buffer = "<b></a>"
+cursor = [1, 1]
+keys = "yat"
+
+[[case]]
+name = "y3at at 1,1 in </A><A>"
+buffer = "</A><A>"
+cursor = [1, 1]
+keys = "y3at"
+
+[[case]]
+name = "yit at 1,16 in </A>xy<a></A><ab><ab>"
+buffer = "</A>xy<a></A><ab><ab>"
+cursor = [1, 16]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,8 in x</a><a><A>xy\\n<A>"
+buffer = "x</a><a><A>xy\n<A>"
+cursor = [1, 8]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,16 in </A>xy<ab>x</b></ab><1>"
+buffer = "</A>xy<ab>x</b></ab><1>"
+cursor = [1, 16]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,2 in </a>"
+buffer = "</a>"
+cursor = [1, 2]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,3 in xy</A>"
+buffer = "xy</A>"
+cursor = [1, 3]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,1 in </A><b>xy<a><b>"
+buffer = "</A><b>xy<a><b>"
+cursor = [1, 1]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,3 in <a/b>"
+buffer = "<a/b>"
+cursor = [1, 3]
+keys = "yit"
+
+[[case]]
+name = "yit at 2,4 in <A><ab></A><b>\\n</a><a>"
+buffer = "<A><ab></A><b>\n</a><a>"
+cursor = [2, 4]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,5 in <a></b><b></a>"
+buffer = "<a></b><b></a>"
+cursor = [1, 5]
+keys = "yit"
+
+[[case]]
+name = "y3at at 1,0 in <b>"
+buffer = "<b>"
+cursor = [1, 0]
+keys = "y3at"
+
+[[case]]
+name = "y2it at 1,1 in </A> "
+buffer = "</A> "
+cursor = [1, 1]
+keys = "y2it"
+
+[[case]]
+name = "y2it at 2,10 in \\nx y<ab>xy</a>"
+buffer = "\nx y<ab>xy</a>"
+cursor = [2, 10]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,2 in <ab><a>"
+buffer = "<ab><a>"
+cursor = [1, 2]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,9 in <ab></A><b x> </ab>x</a>"
+buffer = "<ab></A><b x> </ab>x</a>"
+cursor = [1, 9]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,6 in <A>xy<b></A>"
+buffer = "<A>xy<b></A>"
+cursor = [1, 6]
+keys = "yat"
+
+[[case]]
+name = "y2at at 1,8 in </a>xy<b>"
+buffer = "</a>xy<b>"
+cursor = [1, 8]
+keys = "y2at"
+
+[[case]]
+name = "y3at at 2,4 in <A>< a></A>\\nx y<a>\\nxy"
+buffer = "<A>< a></A>\nx y<a>\nxy"
+cursor = [2, 4]
+keys = "y3at"
+
+[[case]]
+name = "yit at 1,13 in <b></b></b><A><A></a><a>"
+buffer = "<b></b></b><A><A></a><a>"
+cursor = [1, 13]
+keys = "yit"
+
+[[case]]
+name = "yit at 2,5 in  \\n</1><a></b><A>"
+buffer = " \n</1><a></b><A>"
+cursor = [2, 5]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,3 in xy</a>"
+buffer = "xy</a>"
+cursor = [1, 3]
+keys = "yat"
+
+[[case]]
+name = "y3at at 1,3 in <ab></A>\\n<a><<b>"
+buffer = "<ab></A>\n<a><<b>"
+cursor = [1, 3]
+keys = "y3at"
+
+[[case]]
+name = "yit at 2,2 in \\n</ab>"
+buffer = "\n</ab>"
+cursor = [2, 2]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,10 in <a><ab></b>"
+buffer = "<a><ab></b>"
+cursor = [1, 10]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,6 in </ab></A><ab><>"
+buffer = "</ab></A><ab><>"
+cursor = [1, 6]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,16 in </a-b><a></ab></ab>"
+buffer = "</a-b><a></ab></ab>"
+cursor = [1, 16]
+keys = "y2it"
+
+[[case]]
+name = "y2it at 1,8 in </A></b>x y<A/>x<<a><b x><b>"
+buffer = "</A></b>x y<A/>x<<a><b x><b>"
+cursor = [1, 8]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,15 in <ab></ab><b x><a>"
+buffer = "<ab></ab><b x><a>"
+cursor = [1, 15]
+keys = "yat"
+
+[[case]]
+name = "y2it at 2,2 in \\n<a><b><A><b><"
+buffer = "\n<a><b><A><b><"
+cursor = [2, 2]
+keys = "y2it"
+
+[[case]]
+name = "y2at at 1,2 in <1><a/>x"
+buffer = "<1><a/>x"
+cursor = [1, 2]
+keys = "y2at"
+
+[[case]]
+name = "y2it at 3,0 in x<A>\\nx\\n<A><a>x"
+buffer = "x<A>\nx\n<A><a>x"
+cursor = [3, 0]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,6 in  </A><ab x>"
+buffer = " </A><ab x>"
+cursor = [1, 6]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,1 in <A/>"
+buffer = "<A/>"
+cursor = [1, 1]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,5 in xy</ab>"
+buffer = "xy</ab>"
+cursor = [1, 5]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,3 in </A>xxy</ab>"
+buffer = "</A>xxy</ab>"
+cursor = [1, 3]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,23 in <a/><b x><A/><a></A><ab></b>"
+buffer = "<a/><b x><A/><a></A><ab></b>"
+cursor = [1, 23]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,2 in  <a>"
+buffer = " <a>"
+cursor = [1, 2]
+keys = "y2it"
+
+[[case]]
+name = "yit at 1,7 in </b></ab><ab>"
+buffer = "</b></ab><ab>"
+cursor = [1, 7]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,5 in </A><a x><b><A> <a></A><ab>"
+buffer = "</A><a x><b><A> <a></A><ab>"
+cursor = [1, 5]
+keys = "y2it"
+
+[[case]]
+name = "y2it at 1,10 in <ab><ab><a/><b>"
+buffer = "<ab><ab><a/><b>"
+cursor = [1, 10]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,4 in <A/></A><a x><a></ab></ab></a>"
+buffer = "<A/></A><a x><a></ab></ab></a>"
+cursor = [1, 4]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,2 in </ab>x</>"
+buffer = "</ab>x</>"
+cursor = [1, 2]
+keys = "y2it"
+
+[[case]]
+name = "yit at 1,4 in <A></A>"
+buffer = "<A></A>"
+cursor = [1, 4]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,7 in <a><ab></b>"
+buffer = "<a><ab></b>"
+cursor = [1, 7]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,3 in <a></ab></ab>x y"
+buffer = "<a></ab></ab>x y"
+cursor = [1, 3]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,25 in <b><b><A></A></a><A/><a><ab>"
+buffer = "<b><b><A></A></a><A/><a><ab>"
+cursor = [1, 25]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,4 in </b>x y</A></ab><ab><b/><a><a />"
+buffer = "</b>x y</A></ab><ab><b/><a><a />"
+cursor = [1, 4]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,7 in <A>xxy</ab></a></b>"
+buffer = "<A>xxy</ab></a></b>"
+cursor = [1, 7]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,1 in </A>"
+buffer = "</A>"
+cursor = [1, 1]
+keys = "yit"
+
+[[case]]
+name = "y2at at 1,5 in </ab><A></a>xy <ab/>x y"
+buffer = "</ab><A></a>xy <ab/>x y"
+cursor = [1, 5]
+keys = "y2at"
+
+[[case]]
+name = "yat at 1,5 in </A><A>x</b>"
+buffer = "</A><A>x</b>"
+cursor = [1, 5]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,14 in </b><><b><A></b><ab>"
+buffer = "</b><><b><A></b><ab>"
+cursor = [1, 14]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,8 in </A>xy<a></A><ab><ab>"
+buffer = "</A>xy<a></A><ab><ab>"
+cursor = [1, 8]
+keys = "yit"
+
+[[case]]
+name = "y3at at 1,3 in </A><ab x>"
+buffer = "</A><ab x>"
+cursor = [1, 3]
+keys = "y3at"
+
+[[case]]
+name = "yit at 1,6 in xy</ab>"
+buffer = "xy</ab>"
+cursor = [1, 6]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,9 in <a></ab></ab>x y"
+buffer = "<a></ab></ab>x y"
+cursor = [1, 9]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,8 in </ab><ab><A><A><A>"
+buffer = "</ab><ab><A><A><A>"
+cursor = [1, 8]
+keys = "yat"
+
+[[case]]
+name = "y3at at 1,10 in <a><A x></ab></ab><a>x y</ab></b>"
+buffer = "<a><A x></ab></ab><a>x y</ab></b>"
+cursor = [1, 10]
+keys = "y3at"
+
+[[case]]
+name = "yat at 1,7 in </a></a>"
+buffer = "</a></a>"
+cursor = [1, 7]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,5 in xy</A><A><A>"
+buffer = "xy</A><A><A>"
+cursor = [1, 5]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,12 in <b x> </b></b>"
+buffer = "<b x> </b></b>"
+cursor = [1, 12]
+keys = "yat"
+
+[[case]]
+name = "yit at 2,12 in <a x></\\n<A><a></a></A>"
+buffer = "<a x></\n<A><a></a></A>"
+cursor = [2, 12]
+keys = "yit"
+
+[[case]]
+name = "y3at at 1,3 in <ab><ab></A>"
+buffer = "<ab><ab></A>"
+cursor = [1, 3]
+keys = "y3at"
+
+[[case]]
+name = "yit at 1,14 in </a><a></A> </a></b></A>"
+buffer = "</a><a></A> </a></b></A>"
+cursor = [1, 14]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,23 in <a></a>xy</ab></b><b> <b>"
+buffer = "<a></a>xy</ab></b><b> <b>"
+cursor = [1, 23]
+keys = "y2it"
+
+[[case]]
+name = "y2at at 1,2 in </a><A>"
+buffer = "</a><A>"
+cursor = [1, 2]
+keys = "y2at"
+
+[[case]]
+name = "yat at 1,29 in x y<ab x><a x>x y<A x><b><b></ab>"
+buffer = "x y<ab x><a x>x y<A x><b><b></ab>"
+cursor = [1, 29]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,17 in </A></A><a><ab>x<b>"
+buffer = "</A></A><a><ab>x<b>"
+cursor = [1, 17]
+keys = "yit"
+
+[[case]]
+name = "y2it at 1,13 in </A> <a><A><A><ab></b><ab>"
+buffer = "</A> <a><A><A><ab></b><ab>"
+cursor = [1, 13]
+keys = "y2it"
+
+[[case]]
+name = "yit at 1,2 in </A><a><b><a> x y"
+buffer = "</A><a><b><a> x y"
+cursor = [1, 2]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,1 in x y"
+buffer = "x y"
+cursor = [1, 1]
+keys = "yit"
+
+[[case]]
+name = "yit at 2,0 in <b></b>\\n<A></a>"
+buffer = "<b></b>\n<A></a>"
+cursor = [2, 0]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,1 in <ab><b></A><b><a>\\n<b>"
+buffer = "<ab><b></A><b><a>\n<b>"
+cursor = [1, 1]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,2 in <a>"
+buffer = "<a>"
+cursor = [1, 2]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,4 in xy</A>"
+buffer = "xy</A>"
+cursor = [1, 4]
+keys = "yat"
+
+[[case]]
+name = "yat at 1,0 in <ab/><A x></ab></a></A><b></1>"
+buffer = "<ab/><A x></ab></a></A><b></1>"
+cursor = [1, 0]
+keys = "yat"
+
+[[case]]
+name = "yit at 1,4 in <</A>"
+buffer = "<</A>"
+cursor = [1, 4]
+keys = "yit"
+
+[[case]]
+name = "yit at 2,10 in </a\\n><a> <a><b><a x>"
+buffer = "</a\n><a> <a><b><a x>"
+cursor = [2, 10]
+keys = "yit"
+
+[[case]]
+name = "y3at at 1,29 in </b></a><a><1><a></a><ab></ab>"
+buffer = "</b></a><a><1><a></a><ab></ab>"
+cursor = [1, 29]
+keys = "y3at"
+
+[[case]]
+name = "y2at at 1,9 in <a x><A/></b>"
+buffer = "<a x><A/></b>"
+cursor = [1, 9]
+keys = "y2at"
+
+[[case]]
+name = "yit at 1,9 in <ab> </A></a> "
+buffer = "<ab> </A></a> "
+cursor = [1, 9]
+keys = "yit"
+
+[[case]]
+name = "y3at at 1,2 in <a><a>"
+buffer = "<a><a>"
+cursor = [1, 2]
+keys = "y3at"
+
+[[case]]
+name = "yit at 2,3 in \\n<a><a/></b><b><A>\\n<b x>"
+buffer = "\n<a><a/></b><b><A>\n<b x>"
+cursor = [2, 3]
+keys = "yit"
+
+[[case]]
+name = "y2at at 1,3 in </A><A>"
+buffer = "</A><A>"
+cursor = [1, 3]
+keys = "y2at"
+
+[[case]]
+name = "yat at 1,7 in <ab/><ab>"
+buffer = "<ab/><ab>"
+cursor = [1, 7]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,3 in <b></A></ab><ab>"
+buffer = "<b></A></ab><ab>"
+cursor = [1, 3]
+keys = "y2it"
+
+[[case]]
+name = "y3at at 1,0 in </ab>\\n<A>"
+buffer = "</ab>\n<A>"
+cursor = [1, 0]
+keys = "y3at"
+
+[[case]]
+name = "y2at at 1,3 in </a></><ab></a>"
+buffer = "</a></><ab></a>"
+cursor = [1, 3]
+keys = "y2at"
+
+[[case]]
+name = "yit at 1,3 in <b><a><A></ab><b>"
+buffer = "<b><a><A></ab><b>"
+cursor = [1, 3]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,15 in xy<ab></A><b></a><A x>"
+buffer = "xy<ab></A><b></a><A x>"
+cursor = [1, 15]
+keys = "yit"
+
+[[case]]
+name = "yit at 1,9 in <A><ab><b><b/></ab><a/></A><A>"
+buffer = "<A><ab><b><b/></ab><a/></A><A>"
+cursor = [1, 9]
+keys = "yit"
+
+[[case]]
+name = "y2it at 2,0 in </a>\\n\\nxy"
+buffer = "</a>\n\nxy"
+cursor = [2, 0]
+keys = "y2it"
+
+[[case]]
+name = "y3at at 2,0 in <>\\n</ab>"
+buffer = "<>\n</ab>"
+cursor = [2, 0]
+keys = "y3at"
+
+[[case]]
+name = "y2at at 1,2 in </a><b x>"
+buffer = "</a><b x>"
+cursor = [1, 2]
+keys = "y2at"
+
+[[case]]
+name = "yit at 1,4 in </b></\\n<a>"
+buffer = "</b></\n<a>"
+cursor = [1, 4]
+keys = "yit"
+
+[[case]]
+name = "yat at 1,4 in <ab></ab>x y<1> <b>"
+buffer = "<ab></ab>x y<1> <b>"
+cursor = [1, 4]
+keys = "yat"
+
+[[case]]
+name = "yat at 2,1 in \\n<ab> <a>x"
+buffer = "\n<ab> <a>x"
+cursor = [2, 1]
+keys = "yat"
+
+[[case]]
+name = "y2at at 1,21 in </a><a></1>xy</ab></b></a><A>"
+buffer = "</a><a></1>xy</ab></b></a><A>"
+cursor = [1, 21]
+keys = "y2at"
+
+[[case]]
+name = "yat at 1,26 in <A x></b></b><a/b><a>xy<ab><ab>"
+buffer = "<A x></b></b><a/b><a>xy<ab><ab>"
+cursor = [1, 26]
+keys = "yat"
+
+[[case]]
+name = "y2at at 1,6 in <A></A>"
+buffer = "<A></A>"
+cursor = [1, 6]
+keys = "y2at"
+
+[[case]]
+name = "yat at 1,3 in </a> </a></a>xy"
+buffer = "</a> </a></a>xy"
+cursor = [1, 3]
+keys = "yat"
+
+[[case]]
+name = "y2it at 2,10 in \\n</ab></A></a><b>x y"
+buffer = "\n</ab></A></a><b>x y"
+cursor = [2, 10]
+keys = "y2it"
+
+[[case]]
+name = "yat at 1,6 in </A>xy<a></A><ab><ab>"
+buffer = "</A>xy<a></A><ab><ab>"
+cursor = [1, 6]
+keys = "yat"
+
+[[case]]
+name = "yat at 2,3 in  \\n</1><a></b><A>"
+buffer = " \n</1><a></b><A>"
+cursor = [2, 3]
+keys = "yat"
+
+[[case]]
+name = "y2it at 1,17 in <a></A><a><ab/><ab></A><A x>"
+buffer = "<a></A><a><ab/><ab></A><A x>"
+cursor = [1, 17]
+keys = "y2it"
+
+[[case]]
+name = "y3at at 1,4 in  </b>\\n<b x>"
+buffer = " </b>\n<b x>"
+cursor = [1, 4]
+keys = "y3at"
+
+[[case]]
+name = "yat at 3,1 in <a/>\\n\\n</a>"
+buffer = "<a/>\n\n</a>"
+cursor = [3, 1]
+keys = "yat"

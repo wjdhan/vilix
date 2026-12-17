@@ -1,0 +1,90 @@
+# `CTRL-X CTRL-F` where no file name begins with the text, and `CTRL-X
+# CTRL-O` with no language server. What they find is in the Hand-written
+# tests: a Golden has no files and no language server.
+
+[defaults]
+buffer = """
+foo zzqq.none/zz
+x
+"""
+cursor = [2, 0]
+
+[[case]]
+name = 'CTRL-X CTRL-F no match'
+keys = 'Szzqq.none<C-x><C-f>'
+
+[[case]]
+name = 'CTRL-X CTRL-F no match then CTRL-F'
+keys = 'Szzqq.none<C-x><C-f><C-f>'
+
+[[case]]
+name = 'CTRL-X CTRL-F no match then CTRL-N and CTRL-P'
+keys = 'Szzqq.none<C-x><C-f><C-n><C-p>'
+
+[[case]]
+name = 'CTRL-X CTRL-F no match then text'
+keys = 'Szzqq.none<C-x><C-f>a'
+
+[[case]]
+name = 'CTRL-X CTRL-F no match then Esc'
+keys = 'Szzqq.none<C-x><C-f><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-F no match then CTRL-E'
+keys = 'Szzqq.none<C-x><C-f><C-e>!'
+
+[[case]]
+name = 'CTRL-X CTRL-F no match in a directory there is not'
+keys = 'Szzqq.none/a<C-x><C-f>!'
+
+[[case]]
+name = 'CTRL-X CTRL-F no match after other text'
+keys = 'Sa (zzqq.none<C-x><C-f>!'
+
+[[case]]
+name = 'CTRL-X CTRL-F no match with a count'
+keys = '2azzqq.none<C-x><C-f> <Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-F no match repeated with the dot command'
+keys = 'Szzqq.none<C-x><C-f><Esc>k.'
+
+[[case]]
+name = 'CTRL-X CTRL-F no match then CTRL-X CTRL-N'
+keys = 'Szz<C-x><C-f><C-x><C-n>'
+
+[[case]]
+name = 'CTRL-X CTRL-O'
+keys = 'Sfo<C-x><C-o>'
+
+[[case]]
+name = 'CTRL-X CTRL-O then text'
+keys = 'Sfo<C-x><C-o>a'
+
+[[case]]
+name = 'CTRL-X CTRL-O then CTRL-O and text'
+keys = 'Sfo<C-x><C-o><C-o>a'
+
+[[case]]
+name = 'CTRL-X CTRL-O then CTRL-N and CTRL-P'
+keys = 'Sfo<C-x><C-o><C-n><C-p>a'
+
+[[case]]
+name = 'CTRL-X CTRL-O then Esc'
+keys = 'Sfo<C-x><C-o><Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-O with no text'
+keys = 'S<C-x><C-o>a'
+
+[[case]]
+name = 'CTRL-X CTRL-O with a count'
+keys = '2afo<C-x><C-o> <Esc>'
+
+[[case]]
+name = 'CTRL-X CTRL-O repeated with the dot command'
+keys = 'Sfo<C-x><C-o><Esc>k.'
+
+[[case]]
+name = 'CTRL-X CTRL-O then CTRL-X CTRL-N'
+keys = 'Sfo<C-x><C-o><C-x><C-n>'

@@ -1,0 +1,199 @@
+# `zd` (`:help zd`): deletes the fold at the cursor: the outermost closed
+# fold that holds the line, or the innermost fold if none is closed. The
+# folds in it take its place. In Visual mode it does so at every line
+# selected, going on after the fold that went.
+
+[defaults]
+buffer = """
+one
+  two words here
+three
+
+  five
+six
+seven seven
+eight
+nine
+ten
+"""
+
+[[product]]
+name = 'no fold: {keys}'
+keys = '{keys}'
+axes = [[
+  { keys = 'zd' },
+  { keys = '3zd' },
+  { keys = 'Gzd' },
+  { keys = 'Vjzd' },
+  { keys = 'vjzd' },
+  { keys = 'zdx' },
+  { keys = ':2,3fold<CR>zd' },
+  { keys = ':2,3fold<CR>4Gzd' },
+  { keys = ':2,3fold<CR>Gzd' },
+  { keys = ':2,3fold<CR>4GVGzd' },
+]]
+
+[[case]]
+name = 'no fold in an empty buffer'
+buffer = ""
+keys = 'zd'
+
+[[case]]
+name = 'a fold of one line in an empty buffer'
+buffer = ""
+keys = ':fold<CR>zd:set fml=0<CR>'
+
+# three closed folds, one in the other: the outermost goes first
+[[product]]
+name = 'closed, nested: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>{keys}'
+axes = [[
+  { keys = '' },
+  { keys = '4Gzd' },
+  { keys = '2Gzd' },
+  { keys = '8Gzd' },
+  { keys = '2zd' },
+  { keys = '2G5zd' },
+  { keys = '4Gzdzd' },
+  { keys = '4Gzdzdzd' },
+  { keys = '4Gzdzdzdzd' },
+  { keys = '7Gzd' },
+  { keys = '7Gzdzd' },
+  { keys = '7Gzd4Gzd' },
+  { keys = '7Gzd4Gzdzd' },
+  { keys = '9Gzd' },
+  { keys = 'zd' },
+  { keys = '"a4Gzd' },
+  { keys = 'x4Gzd9G.' },
+  { keys = '4Gzdu' },
+]]
+
+[[product]]
+name = 'closed, side by side: {keys}'
+keys = ':2,3fold<CR>:5,6fold<CR>:8,9fold<CR>{keys}'
+axes = [[
+  { keys = '' },
+  { keys = '2Gzd' },
+  { keys = '3Gzd' },
+  { keys = '6Gzd' },
+  { keys = '9Gzd' },
+  { keys = '4Gzd' },
+  { keys = 'Gzd' },
+  { keys = '2Gzd5Gzd8Gzd' },
+  { keys = '2Gzdzd' },
+]]
+
+# With `foldminlines` this high no fold counts as closed: the innermost one
+# goes first. The folds show again with `foldminlines` 0.
+[[product]]
+name = 'drawn open, nested: {keys} then {then}'
+keys = ':2,8fold<CR>:3,6fold<CR>:4,5fold<CR>{keys}:set fml=0<CR>{then}'
+options = { foldminlines = 20 }
+axes = [
+  [
+    { keys = '' },
+    { keys = '4Gzd' },
+    { keys = '5Gzd' },
+    { keys = '3Gzd' },
+    { keys = '6Gzd' },
+    { keys = '2Gzd' },
+    { keys = '7Gzd' },
+    { keys = '8Gzd' },
+    { keys = '9Gzd' },
+    { keys = 'zd' },
+    { keys = '4G3zd' },
+    { keys = '4Gzdzd' },
+    { keys = '4Gzdzdzd' },
+    { keys = '4Gzdzdzdzd' },
+    { keys = '3Gzdzd' },
+    { keys = '4GVzd' },
+    { keys = '3GVjzd' },
+    { keys = '1GVjzd' },
+    { keys = '1GVzd' },
+    { keys = '6GVjzd' },
+    { keys = '8GVjzd' },
+    { keys = '9GVjzd' },
+    { keys = 'ggVGzd' },
+    { keys = 'ggVGzdgvzd' },
+    { keys = 'GVggzd' },
+    { keys = '5GVkkzd' },
+    { keys = '4Gvjzd' },
+    { keys = '4Gv3jzd' },
+    { keys = '6Gvkzd' },
+    { keys = '4G<C-v>jzd' },
+    { keys = '7G<C-v>kzd' },
+    { keys = '4GV3zd' },
+  ],
+  [{ then = '' }, { then = '4Gzd' }],
+]
+
+[[product]]
+name = 'drawn open, side by side: {keys}'
+keys = ':2,3fold<CR>:5,6fold<CR>:8,9fold<CR>{keys}:set fml=0<CR>'
+options = { foldminlines = 20 }
+axes = [[
+  { keys = '3Gzd' },
+  { keys = '4Gzd' },
+  { keys = '3GVjjzd' },
+  { keys = '3Gvjjzd' },
+  { keys = '3G<C-v>jjzd' },
+  { keys = '4GVzd' },
+  { keys = '3GVzd' },
+  { keys = '6GVkkzd' },
+  { keys = '6GVkkkzd' },
+  { keys = 'ggVGzd' },
+  { keys = '4GV7Gzd' },
+  { keys = '1GV4Gzd' },
+]]
+
+# closed folds in what is selected, which ends outside them
+[[product]]
+name = 'Visual, closed: {keys}'
+keys = ':2,3fold<CR>:5,6fold<CR>:8,9fold<CR>{keys}'
+axes = [[
+  { keys = '1GV4Gzd' },
+  { keys = '4GV1Gzd' },
+  { keys = '4GV7Gzd' },
+  { keys = '1Gv7Gzd' },
+  { keys = 'ggVGzd' },
+  { keys = '4GVzd' },
+  { keys = '7GVGzd' },
+]]
+
+[[product]]
+name = 'Visual, closed and nested: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>{keys}'
+axes = [[
+  { keys = 'ggVGzd' },
+  { keys = 'ggVGzdgvzd' },
+  { keys = 'ggVGzdgvzdgvzd' },
+  { keys = '1GV9Gzd' },
+  { keys = '9GV1Gzd' },
+  { keys = '9GVGzd' },
+]]
+
+# `foldenable` does not matter to which fold goes
+[[product]]
+name = 'nofoldenable: {keys}'
+keys = ':4,5fold<CR>:3,6fold<CR>:2,8fold<CR>:set nofen<CR>{keys}:set fen<CR>'
+axes = [[
+  { keys = '' },
+  { keys = '4Gzd' },
+  { keys = '4Gzdzd' },
+  { keys = '9Gzd' },
+  { keys = '4GVzd' },
+  { keys = '6GVjzd' },
+  { keys = 'ggVGzd' },
+]]
+
+[[product]]
+name = 'folds made with nofoldenable: {keys}'
+keys = ':2,8fold<CR>:3,6fold<CR>:4,5fold<CR>{keys}:set fen<CR>'
+options = { foldenable = false }
+axes = [[
+  { keys = '' },
+  { keys = '4Gzd' },
+  { keys = '4Gzdzd' },
+  { keys = '4GVzd' },
+  { keys = '6GVjzd' },
+]]

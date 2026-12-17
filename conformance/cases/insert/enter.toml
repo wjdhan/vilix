@@ -1,0 +1,331 @@
+# Entering Insert mode: `I` `A` `o` `O` `gi` `gI` and `<Insert>`, plain, with a
+# count and at a boundary. `i` and `a` are in `engine/insert.toml`.
+
+[defaults]
+buffer = """
+hello world
+    indented line
+\tafter a tab
+
+last
+"""
+
+# ----- I -----
+
+[[case]]
+name = 'I'
+cursor = [1, 6]
+keys = 'Ix<Esc>'
+
+[[case]]
+name = 'I goes to the first character that is not a blank'
+cursor = [2, 10]
+keys = 'Ix<Esc>'
+
+[[case]]
+name = 'I after a tab'
+cursor = [3, 4]
+keys = 'Ix<Esc>'
+
+[[case]]
+name = 'I with a count'
+cursor = [2, 10]
+keys = '3Iab<Esc>'
+
+[[case]]
+name = 'I on an empty line'
+cursor = [4, 0]
+keys = 'Ix<Esc>'
+
+[[case]]
+name = 'I on a line of blanks goes to its end'
+buffer = "one\n    \ntwo\n"
+cursor = [2, 1]
+keys = 'Ix<Esc>'
+
+[[case]]
+name = 'I stays in Insert mode'
+cursor = [2, 10]
+keys = 'I'
+
+[[case]]
+name = 'I then the dot command'
+cursor = [2, 10]
+keys = 'Ix<Esc>k.'
+
+[[case]]
+name = 'I then undo'
+cursor = [2, 10]
+keys = 'Ixy<Esc>u'
+
+# ----- gI -----
+
+[[case]]
+name = 'gI'
+cursor = [1, 6]
+keys = 'gIx<Esc>'
+
+[[case]]
+name = 'gI goes before the indent'
+cursor = [2, 10]
+keys = 'gIx<Esc>'
+
+[[case]]
+name = 'gI with a count'
+cursor = [2, 10]
+keys = '3gIab<Esc>'
+
+[[case]]
+name = 'gI on an empty line'
+cursor = [4, 0]
+keys = 'gIx<Esc>'
+
+[[case]]
+name = 'gI then the dot command'
+cursor = [2, 10]
+keys = 'gIx<Esc>j.'
+
+# ----- A -----
+
+[[case]]
+name = 'A'
+cursor = [1, 2]
+keys = 'A!<Esc>'
+
+[[case]]
+name = 'A on the last character'
+cursor = [1, 10]
+keys = 'A!<Esc>'
+
+[[case]]
+name = 'A with a count'
+cursor = [1, 2]
+keys = '3A!?<Esc>'
+
+[[case]]
+name = 'A on an empty line'
+cursor = [4, 0]
+keys = 'Atext<Esc>'
+
+[[case]]
+name = 'A stays in Insert mode'
+cursor = [1, 2]
+keys = 'A'
+
+[[case]]
+name = 'A and <Esc> at once'
+cursor = [1, 2]
+keys = 'A<Esc>'
+
+[[case]]
+name = 'A then the dot command'
+cursor = [1, 2]
+keys = 'A!<Esc>j.'
+
+[[case]]
+name = 'A then undo'
+cursor = [1, 2]
+keys = 'A!<Esc>u'
+
+[[case]]
+name = 'A after a wide character'
+buffer = "가나다\n"
+keys = 'A라<Esc>'
+
+# ----- o -----
+
+[[case]]
+name = 'o'
+cursor = [1, 3]
+keys = 'onew<Esc>'
+
+[[case]]
+name = 'o keeps the indent'
+cursor = [2, 8]
+keys = 'onew<Esc>'
+
+[[case]]
+name = 'o keeps a tab of indent'
+cursor = [3, 3]
+keys = 'onew<Esc>'
+
+[[case]]
+name = 'o and <Esc> at once leaves no indent'
+cursor = [2, 8]
+keys = 'o<Esc>'
+
+[[case]]
+name = 'o stays in Insert mode after the indent'
+cursor = [2, 8]
+keys = 'o'
+
+[[case]]
+name = 'o on the last line'
+cursor = [5, 0]
+keys = 'onew<Esc>'
+
+[[case]]
+name = 'o on an empty line'
+cursor = [4, 0]
+keys = 'onew<Esc>'
+
+[[case]]
+name = 'o with a count'
+cursor = [1, 3]
+keys = '3oab<Esc>'
+
+[[case]]
+name = 'o with a count keeps the indent'
+cursor = [2, 8]
+keys = '3oab<Esc>'
+
+[[case]]
+name = 'o with a count and nothing typed'
+cursor = [2, 8]
+keys = '3o<Esc>'
+
+[[case]]
+name = 'o without autoindent'
+cursor = [2, 8]
+keys = 'onew<Esc>'
+options = { autoindent = false }
+
+[[case]]
+name = 'o then the dot command'
+cursor = [1, 3]
+keys = 'onew<Esc>.'
+
+[[case]]
+name = 'o then the dot command with a count'
+cursor = [1, 3]
+keys = 'onew<Esc>2.'
+
+[[case]]
+name = 'o then undo'
+cursor = [2, 8]
+keys = 'onew<Esc>u'
+
+[[case]]
+name = 'o then undo and redo'
+cursor = [2, 8]
+keys = 'onew<Esc>u<C-r>'
+
+[[case]]
+name = 'o and typing a line break'
+cursor = [2, 8]
+keys = 'oone<CR>two<Esc>'
+
+# ----- O -----
+
+[[case]]
+name = 'O'
+cursor = [1, 3]
+keys = 'Onew<Esc>'
+
+[[case]]
+name = 'O keeps the indent'
+cursor = [2, 8]
+keys = 'Onew<Esc>'
+
+[[case]]
+name = 'O and <Esc> at once leaves no indent'
+cursor = [2, 8]
+keys = 'O<Esc>'
+
+[[case]]
+name = 'O stays in Insert mode after the indent'
+cursor = [3, 3]
+keys = 'O'
+
+[[case]]
+name = 'O on the last line'
+cursor = [5, 2]
+keys = 'Onew<Esc>'
+
+[[case]]
+name = 'O with a count'
+cursor = [1, 3]
+keys = '3Oab<Esc>'
+
+[[case]]
+name = 'O with a count keeps the indent'
+cursor = [2, 8]
+keys = '2Oab<Esc>'
+
+[[case]]
+name = 'O without autoindent'
+cursor = [2, 8]
+keys = 'Onew<Esc>'
+options = { autoindent = false }
+
+[[case]]
+name = 'O then the dot command'
+cursor = [2, 8]
+keys = 'Onew<Esc>j.'
+
+[[case]]
+name = 'O then undo'
+cursor = [2, 8]
+keys = 'Onew<Esc>u'
+
+[[case]]
+name = 'the column after o and <Esc> on an indented line'
+cursor = [2, 8]
+keys = 'o<Esc>k'
+
+# ----- gi -----
+
+[[case]]
+name = 'gi'
+cursor = [1, 6]
+keys = 'ibig <Esc>jjgix<Esc>'
+
+[[case]]
+name = 'gi after an insert at the end of a line'
+keys = 'A!<Esc>jgi?<Esc>'
+
+[[case]]
+name = 'gi with a count'
+cursor = [1, 6]
+keys = 'ia<Esc>j3gixy<Esc>'
+
+[[case]]
+name = 'gi with no insert before inserts at the cursor'
+cursor = [1, 6]
+keys = 'gix<Esc>'
+
+[[case]]
+name = 'gi where the line got shorter'
+keys = 'A!!<Esc>0D0jgix<Esc>'
+
+[[case]]
+name = 'gi after the cursor was moved in Insert mode'
+cursor = [1, 6]
+keys = 'ia<Left><Left><Esc>jgix<Esc>'
+
+[[case]]
+name = 'gi stays in Insert mode'
+cursor = [1, 6]
+keys = 'ia<Esc>jgi'
+
+[[case]]
+name = 'gi then the dot command'
+cursor = [1, 6]
+keys = 'ia<Esc>jgib<Esc>j.'
+
+# ----- <Insert> -----
+
+[[case]]
+name = '<Insert>'
+cursor = [1, 6]
+keys = '<Insert>big <Esc>'
+
+[[case]]
+name = '<Insert> with a count'
+cursor = [1, 6]
+keys = '3<Insert>ab<Esc>'
+
+[[case]]
+name = '<Insert> on an empty line'
+cursor = [4, 0]
+keys = '<Insert>x<Esc>'

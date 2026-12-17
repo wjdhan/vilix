@@ -1,0 +1,14 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":"CTRL-A inserts all matches","input":"d6de883628b51456","text":"set scrolloff softtabstop startofline\n","cursor":[1,37],"registers":{"\"":{"text":"\u0001","type":"charwise"},"a":{"text":"\u0001","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":"CTRL-D lists without adding a character","input":"d8c7e764bf0de4b1","text":"set so\n","cursor":[1,6],"registers":{"\"":{"text":"\u0004","type":"charwise"},"a":{"text":"\u0004","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":"CTRL-Z selects the first match","input":"7e933a4210a13c03","text":"set scrolloff\n","cursor":[1,13],"registers":{"\"":{"text":"\u001a","type":"charwise"},"a":{"text":"\u001a","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":"text later in the register ends completion","input":"49915b2f3a4c4942","text":"set scrolloffX\n","cursor":[1,14],"registers":{"\"":{"text":"\u001aX","type":"charwise"},"a":{"text":"\u001aX","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":"CTRL-N after completion does not end the register as a failed history recall","input":"1977bdc9e9caad19","text":"set softtabstopX\n","cursor":[1,16],"registers":{"\"":{"text":"\u001a\u000eX","type":"charwise"},"a":{"text":"\u001a\u000eX","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":"CTRL-F opens the window","input":"582adfc28f09674d","text":"set so\n","cursor":[1,6],"registers":{"\"":{"text":"\u0006","type":"charwise"},"a":{"text":"\u0006","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":"the rest of the register edits the window","input":"c818973c04230275","text":"X\u001bset so\n","cursor":[1,2],"mode":"insert","registers":{"\"":{"text":"\u0006IX\u001b","type":"charwise"},"a":{"text":"\u0006IX\u001b","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0],".":[1,1]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":"literal CTRL-F in a register does not open the window","input":"90627fb26177df6f","text":"set so\u0006\n","cursor":[1,7],"registers":{"\"":{"text":"\u0006","type":"charwise"},"a":{"text":"\u0006","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}},
+    {"name":"CTRL-Z from a register stays literal on a search line","input":"6b276042ec6da6c6","text":"so\u001a\n","cursor":[1,3],"registers":{"\"":{"text":"\u001a","type":"charwise"},"a":{"text":"\u001a","type":"charwise"}},"marks":{"\"":[1,0],"'":[1,0]},"layout":{"current":1,"windows":[[0,0,80,14],[15,0,80,7]]}}
+  ]
+}

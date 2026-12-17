@@ -1,0 +1,38 @@
+# Conformance matrix, family `language`: the entries owned by ticket 32.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'gc{motion}'
+tag = 'gc-default'
+description = 'comment or uncomment lines covered by {motion}'
+ticket = 32
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/language.rs::gc_toggles_the_comments_of_the_lines_of_a_motion'
+
+[[entry]]
+mode = 'visual'
+keys = 'gc'
+tag = 'v_gc-default'
+description = 'comment or uncomment the selected line(s)'
+ticket = 32
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/language.rs::visual_gc_toggles_the_comments_of_the_selected_lines'
+
+[[entry]]
+mode = 'operator-pending'
+keys = 'gc'
+tag = 'o_gc-default'
+description = 'text object for the largest contiguous block of non-blank commented lines around the cursor'
+ticket = 32
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/language.rs::gc_text_object_is_the_block_of_comment_lines'
+
+[[entry]]
+mode = 'normal'
+keys = 'gcc'
+tag = 'gcc-default'
+description = 'comment or uncomment N lines starting at cursor'
+ticket = 32
+status = "supported"
+hand_written = 'helix-term/tests/test/vim/language.rs::gcc_toggles_the_comments_of_count_lines'

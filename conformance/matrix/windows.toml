@@ -1,0 +1,554 @@
+# Conformance matrix, family `windows`: the entries owned by ticket 24.
+# Format and rules: conformance/README.md.
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W {char}'
+tag = 'CTRL-W'
+description = 'window commands, see |CTRL-W|'
+ticket = 24
+status = "supported"
+cases = ['windows/prefix.toml', 'windows/split.toml', 'windows/close.toml', 'windows/focus.toml', 'windows/size.toml', 'windows/move.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-B'
+tag = 'CTRL-W_CTRL-B'
+description = 'same as "CTRL-W b"'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-C'
+tag = 'CTRL-W_CTRL-C'
+description = 'same as "CTRL-W c"'
+ticket = 24
+status = "supported"
+cases = ['windows/close.toml']
+hand_written = 'helix-term/tests/test/vim/windows.rs::ctrl_w_ctrl_c_closes_nothing'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-G'
+tag = ''
+description = 'same as "CTRL-W g .."'
+ticket = 24
+status = "supported"
+cases = ['windows/prefix.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-H'
+tag = 'CTRL-W_CTRL-H'
+description = 'same as "CTRL-W h"'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-J'
+tag = 'CTRL-W_CTRL-J'
+description = 'same as "CTRL-W j"'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-K'
+tag = 'CTRL-W_CTRL-K'
+description = 'same as "CTRL-W k"'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-L'
+tag = 'CTRL-W_CTRL-L'
+description = 'same as "CTRL-W l"'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-N'
+tag = 'CTRL-W_CTRL-N'
+description = 'same as "CTRL-W n"'
+ticket = 24
+status = "supported"
+cases = ['windows/split.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-O'
+tag = 'CTRL-W_CTRL-O'
+description = 'same as "CTRL-W o"'
+ticket = 24
+status = "supported"
+cases = ['windows/close.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-P'
+tag = 'CTRL-W_CTRL-P'
+description = 'same as "CTRL-W p"'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-Q'
+tag = 'CTRL-W_CTRL-Q'
+description = 'same as "CTRL-W q"'
+ticket = 24
+status = "supported"
+cases = ['windows/close.toml']
+hand_written = 'helix-term/tests/test/vim/windows.rs::ctrl_w_q_in_the_last_window_quits'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-R'
+tag = 'CTRL-W_CTRL-R'
+description = 'same as "CTRL-W r"'
+ticket = 24
+status = "supported"
+cases = ['windows/move.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-S'
+tag = 'CTRL-W_CTRL-S'
+description = 'same as "CTRL-W s"'
+ticket = 24
+status = "supported"
+cases = ['windows/split.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-T'
+tag = 'CTRL-W_CTRL-T'
+description = 'same as "CTRL-W t"'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-V'
+tag = 'CTRL-W_CTRL-V'
+description = 'same as "CTRL-W v"'
+ticket = 24
+status = "supported"
+cases = ['windows/split.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-W'
+tag = 'CTRL-W_CTRL-W'
+description = 'same as "CTRL-W w"'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-X'
+tag = 'CTRL-W_CTRL-X'
+description = 'same as "CTRL-W x"'
+ticket = 24
+status = "supported"
+cases = ['windows/move.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-Z'
+tag = 'CTRL-W_CTRL-Z'
+description = 'same as "CTRL-W z"'
+ticket = 24
+status = "excluded"
+reason = '''Closes the preview window, the same as `CTRL-W z` (`:help CTRL-W_CTRL-Z`). The spec's Implementation Decisions exclude the preview window by name: "The preview window (`CTRL-W z`, `P`, `}`, `g }`, `:pclose`, `:ptag`) is Excluded." (design-04/A5).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-^'
+tag = 'CTRL-W_CTRL-^'
+description = 'same as "CTRL-W ^"'
+ticket = 24
+status = "supported"
+cases = ['windows/split.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W CTRL-_'
+tag = 'CTRL-W_CTRL-_'
+description = 'same as "CTRL-W _"'
+ticket = 24
+status = "supported"
+cases = ['windows/size.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W +'
+tag = 'CTRL-W_+'
+description = 'increase current window height N lines'
+ticket = 24
+status = "supported"
+cases = ['windows/size.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W -'
+tag = 'CTRL-W_-'
+description = 'decrease current window height N lines'
+ticket = 24
+status = "supported"
+cases = ['windows/size.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W <'
+tag = 'CTRL-W_<'
+description = 'decrease current window width N columns'
+ticket = 24
+status = "supported"
+cases = ['windows/size.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W ='
+tag = 'CTRL-W_='
+description = 'make all windows the same height & width'
+ticket = 24
+status = "supported"
+cases = ['windows/size.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W >'
+tag = 'CTRL-W_>'
+description = 'increase current window width N columns'
+ticket = 24
+status = "supported"
+cases = ['windows/size.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W H'
+tag = 'CTRL-W_H'
+description = 'move current window to the far left'
+ticket = 24
+status = "supported"
+cases = ['windows/move.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W J'
+tag = 'CTRL-W_J'
+description = 'move current window to the very bottom'
+ticket = 24
+status = "supported"
+cases = ['windows/move.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W K'
+tag = 'CTRL-W_K'
+description = 'move current window to the very top'
+ticket = 24
+status = "supported"
+cases = ['windows/move.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W L'
+tag = 'CTRL-W_L'
+description = 'move current window to the far right'
+ticket = 24
+status = "supported"
+cases = ['windows/move.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W P'
+tag = 'CTRL-W_P'
+description = 'go to preview window'
+ticket = 24
+status = "excluded"
+reason = '''Goes to the preview window (`:help CTRL-W_P`). The spec's Implementation Decisions exclude the preview window by name: "The preview window (`CTRL-W z`, `P`, `}`, `g }`, `:pclose`, `:ptag`) is Excluded." (design-04/A5).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W R'
+tag = 'CTRL-W_R'
+description = 'rotate windows upwards N times'
+ticket = 24
+status = "supported"
+cases = ['windows/move.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W S'
+tag = 'CTRL-W_S'
+description = 'same as "CTRL-W s"'
+ticket = 24
+status = "supported"
+cases = ['windows/split.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W W'
+tag = 'CTRL-W_W'
+description = 'go to N previous window (wrap around)'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W ^'
+tag = 'CTRL-W_^'
+description = 'split current window and edit alternate file N'
+ticket = 24
+status = "supported"
+cases = ['windows/split.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W _'
+tag = 'CTRL-W__'
+description = 'set current window height to N (default: very high)'
+ticket = 24
+status = "supported"
+cases = ['windows/size.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W b'
+tag = 'CTRL-W_b'
+description = 'go to bottom window'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W c'
+tag = 'CTRL-W_c'
+description = 'close current window (like |:close|)'
+ticket = 24
+status = "supported"
+cases = ['windows/close.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W g }'
+tag = 'CTRL-W_g}'
+description = 'do a |:ptjump| to the tag under the cursor'
+ticket = 24
+status = "excluded"
+reason = '''Shows the tag under the cursor in the preview window, as `:ptjump` does (`:help CTRL-W_g}`). The spec's Implementation Decisions exclude the preview window by name: "The preview window (`CTRL-W z`, `P`, `}`, `g }`, `:pclose`, `:ptag`) is Excluded." (design-04/A5).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W h'
+tag = 'CTRL-W_h'
+description = 'go to Nth left window (stop at first window)'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W j'
+tag = 'CTRL-W_j'
+description = 'go N windows down (stop at last window)'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W k'
+tag = 'CTRL-W_k'
+description = 'go N windows up (stop at first window)'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W l'
+tag = 'CTRL-W_l'
+description = 'go to Nth right window (stop at last window)'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W n'
+tag = 'CTRL-W_n'
+description = 'open new window, N lines high'
+ticket = 24
+status = "supported"
+cases = ['windows/split.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W o'
+tag = 'CTRL-W_o'
+description = 'close all but current window (like |:only|)'
+ticket = 24
+status = "supported"
+cases = ['windows/close.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W p'
+tag = 'CTRL-W_p'
+description = 'go to previous (last accessed) window'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W q'
+tag = 'CTRL-W_q'
+description = 'quit current window (like |:quit|)'
+ticket = 24
+status = "supported"
+cases = ['windows/close.toml']
+hand_written = 'helix-term/tests/test/vim/windows.rs::ctrl_w_q_in_the_last_window_quits'
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W r'
+tag = 'CTRL-W_r'
+description = 'rotate windows downwards N times'
+ticket = 24
+status = "supported"
+cases = ['windows/move.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W s'
+tag = 'CTRL-W_s'
+description = 'split current window in two parts, new window N lines high'
+ticket = 24
+status = "supported"
+cases = ['windows/split.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W t'
+tag = 'CTRL-W_t'
+description = 'go to top window'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W v'
+tag = 'CTRL-W_v'
+description = 'split current window vertically, new window N columns wide'
+ticket = 24
+status = "supported"
+cases = ['windows/split.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W w'
+tag = 'CTRL-W_w'
+description = 'go to N next window (wrap around)'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W x'
+tag = 'CTRL-W_x'
+description = 'exchange current window with window N (default: next window)'
+ticket = 24
+status = "supported"
+cases = ['windows/move.toml', 'windows/view.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W z'
+tag = 'CTRL-W_z'
+description = 'close preview window'
+ticket = 24
+status = "excluded"
+reason = '''Closes the preview window (`:help CTRL-W_z`). The spec's Implementation Decisions exclude the preview window by name: "The preview window (`CTRL-W z`, `P`, `}`, `g }`, `:pclose`, `:ptag`) is Excluded." (design-04/A5).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W |'
+tag = 'CTRL-W_bar'
+description = 'set window width to N columns'
+ticket = 24
+status = "supported"
+cases = ['windows/size.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W }'
+tag = 'CTRL-W_}'
+description = 'show tag under cursor in preview window'
+ticket = 24
+status = "excluded"
+reason = '''Shows the tag under the cursor in the preview window, as `:ptag` does (`:help CTRL-W_}`). The spec's Implementation Decisions exclude the preview window by name: "The preview window (`CTRL-W z`, `P`, `}`, `g }`, `:pclose`, `:ptag`) is Excluded." (design-04/A5).'''
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W <Down>'
+tag = 'CTRL-W_<Down>'
+description = 'same as "CTRL-W j"'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W <Up>'
+tag = 'CTRL-W_<Up>'
+description = 'same as "CTRL-W k"'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W <Left>'
+tag = 'CTRL-W_<Left>'
+description = 'same as "CTRL-W h"'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'CTRL-W <Right>'
+tag = 'CTRL-W_<Right>'
+description = 'same as "CTRL-W l"'
+ticket = 24
+status = "supported"
+cases = ['windows/focus.toml']
+
+[[entry]]
+mode = 'normal'
+keys = 'z{height}<CR>'
+tag = 'zN<CR>'
+description = 'redraw, make window {height} lines high'
+ticket = 24
+status = "supported"
+cases = ['windows/size.toml', 'windows/view.toml']

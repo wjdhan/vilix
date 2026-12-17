@@ -1,0 +1,25 @@
+# The end of the buffer. The text of a buffer ends with a line break, and
+# nothing comes after it: no pattern matches there, not even one that
+# matches the empty string.
+
+[[product]]
+name = '{key}{pat} then {then} from {at}'
+keys = '{at}{key}{pat}<CR>{then}'
+buffer = "foo\nbar\n"
+axes = [
+  [{ at = 'gg0' }, { at = 'G$' }],
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '^$' }, { pat = '$' }, { pat = '\n' }, { pat = 'x*' }, { pat = '\_s*' }, { pat = 'bar\_s*' }, { pat = 'r\n' }, { pat = '\n*' }, { pat = '^' }, { pat = '\_.*' }, { pat = '\n\n' }],
+  [{ then = '' }, { then = 'n' }, { then = '3n' }, { then = 'N' }],
+]
+
+[[product]]
+name = '{key}{pat} then {then} from {at}, the last line empty'
+keys = '{at}{key}{pat}<CR>{then}'
+buffer = "foo\n\n"
+axes = [
+  [{ at = 'gg0' }, { at = 'G' }],
+  [{ key = '/' }, { key = '?' }],
+  [{ pat = '^$' }, { pat = '$' }, { pat = '\n' }, { pat = 'x*' }, { pat = '^' }],
+  [{ then = '' }, { then = 'n' }, { then = 'N' }],
+]

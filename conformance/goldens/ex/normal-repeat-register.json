@@ -1,0 +1,7 @@
+{
+  "oracle": "nvim 0.11",
+  "cases": [
+    {"name":":3,2d<CR>y:normal @:<CR>","input":"e68f133de753fc57","text":"one two\nsix y\n  seven eight\nnine ten\n","cursor":[2,0],"registers":{"\"":{"text":"  three four\nfive x\n","type":"linewise"},"1":{"text":"  three four\nfive x\n","type":"linewise"},":":{"text":"3,2d","type":"charwise"}},"marks":{".":[2,0],"[":[2,0],"]":[2,0]}},
+    {"name":":3,2d<CR>y:normal @:<CR>y","input":"1919e03013b5822a","text":"one two\nsix y\n  seven eight\nnine ten\n","cursor":[2,0],"mode":"operator-pending","registers":{"\"":{"text":"  three four\nfive x\n","type":"linewise"},"1":{"text":"  three four\nfive x\n","type":"linewise"},":":{"text":"3,2d","type":"charwise"}},"marks":{".":[2,0],"[":[2,0],"]":[2,0]}}
+  ]
+}

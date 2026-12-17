@@ -1,0 +1,25 @@
+# `f`, `t`, `F` and `T` with `CTRL-V` (ticket 91, item 12): the character
+# looked for is the `CTRL-V` character itself; the key starts no literal
+# input.
+
+[defaults]
+buffer = "ab\u0016cd\u0016ef\u0011gh\u0016ij\nnext\u0016\n"
+
+[[product]]
+name = '{at}{op}{count}{find}{key}{then}'
+keys = '{at}{op}{count}{find}{key}{then}'
+axes = [
+  [{ at = '' }, { at = '$' }, { at = '6l' }, { at = 'j' }],
+  [{ op = '' }, { op = 'd' }, { op = 'v' }],
+  [{ count = '' }, { count = '2' }, { count = '9' }],
+  [{ find = 'f' }, { find = 't' }, { find = 'F' }, { find = 'T' }],
+  [{ key = '<C-v>' }, { key = '<C-q>' }],
+  [{ then = '' }, { then = ';' }, { then = ',' }, { then = '<Esc>.' }],
+]
+
+[[product]]
+name = 'after it: {keys}'
+keys = '{keys}'
+axes = [
+  [{ keys = 'f<C-v>x' }, { keys = 'f<C-v><C-v>' }, { keys = 'f<C-k>a:' }, { keys = 'r<C-v><C-v>' }],
+]

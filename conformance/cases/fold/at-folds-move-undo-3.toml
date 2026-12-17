@@ -1,0 +1,59 @@
+# An undo and a redo of `:m` at folds.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+eleven
+  twelve
+thirteen
+last line
+"""
+
+[[case]]
+name = 'E: 6G:m2<CR>u<C-r>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo6G:m2<CR>u<C-r>'
+
+[[case]]
+name = 'E: 6G:m3<CR>u<C-r>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo6G:m3<CR>u<C-r>'
+
+[[case]]
+name = 'E: 6G:.,+1m2<CR>u<C-r>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo6G:.,+1m2<CR>u<C-r>'
+
+[[case]]
+name = 'E: 7G:.,+1m2<CR>u<C-r>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo7G:.,+1m2<CR>u<C-r>'
+
+[[case]]
+name = 'E: 7G:-1,.m2<CR>u<C-r>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo7G:-1,.m2<CR>u<C-r>'
+
+[[case]]
+name = 'E: 8G:-1,.m2<CR>u<C-r>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo8G:-1,.m2<CR>u<C-r>'
+
+[[case]]
+name = 'E: :7,8m2<CR>u<C-r>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo:7,8m2<CR>u<C-r>'
+
+[[case]]
+name = 'E: :1,2m5<CR>u'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo:1,2m5<CR>u'
+
+[[case]]
+name = 'E: :1,2m5<CR>u<C-r>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo:1,2m5<CR>u<C-r>'
+
+[[case]]
+name = 'E: :1,2m6<CR>u'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo:1,2m6<CR>u'
+
+[[case]]
+name = 'E: :1,2m6<CR>u<C-r>'
+keys = ':4,5fold<CR>:3,7fold<CR>3Gzo:1,2m6<CR>u<C-r>'

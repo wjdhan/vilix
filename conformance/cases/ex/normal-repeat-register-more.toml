@@ -1,0 +1,768 @@
+# `@:` typed by `:normal`: the register `:` holds the line it ran again.
+
+[defaults]
+buffer = """
+one two
+  three four
+five x
+six y
+  seven eight
+nine ten
+"""
+cursor = [2, 3]
+
+[[case]]
+name = ':d<CR>:normal @:<CR>'
+keys = ':d<CR>:normal @:<CR>'
+
+[[case]]
+name = ':d<CR>:normal @:<CR>@:'
+keys = ':d<CR>:normal @:<CR>@:'
+
+[[case]]
+name = ':d<CR>:normal @:<CR>@@'
+keys = ':d<CR>:normal @:<CR>@@'
+
+[[case]]
+name = ':d<CR>:normal @:<CR>u'
+keys = ':d<CR>:normal @:<CR>u'
+
+[[case]]
+name = ':d<CR>:normal @:<CR>:<Up><CR>'
+keys = ':d<CR>:normal @:<CR>:<Up><CR>'
+
+[[case]]
+name = ':d<CR>:normal @:<CR>":p'
+keys = ':d<CR>:normal @:<CR>":p'
+
+[[case]]
+name = ':d<CR>:normal 2@:<CR>'
+keys = ':d<CR>:normal 2@:<CR>'
+
+[[case]]
+name = ':d<CR>:normal 2@:<CR>@:'
+keys = ':d<CR>:normal 2@:<CR>@:'
+
+[[case]]
+name = ':d<CR>:normal 2@:<CR>@@'
+keys = ':d<CR>:normal 2@:<CR>@@'
+
+[[case]]
+name = ':d<CR>:normal 2@:<CR>u'
+keys = ':d<CR>:normal 2@:<CR>u'
+
+[[case]]
+name = ':d<CR>:normal 2@:<CR>:<Up><CR>'
+keys = ':d<CR>:normal 2@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':d<CR>:normal 2@:<CR>":p'
+keys = ':d<CR>:normal 2@:<CR>":p'
+
+[[case]]
+name = ':d<CR>:normal @:@:<CR>'
+keys = ':d<CR>:normal @:@:<CR>'
+
+[[case]]
+name = ':d<CR>:normal @:@:<CR>@:'
+keys = ':d<CR>:normal @:@:<CR>@:'
+
+[[case]]
+name = ':d<CR>:normal @:@:<CR>@@'
+keys = ':d<CR>:normal @:@:<CR>@@'
+
+[[case]]
+name = ':d<CR>:normal @:@:<CR>u'
+keys = ':d<CR>:normal @:@:<CR>u'
+
+[[case]]
+name = ':d<CR>:normal @:@:<CR>:<Up><CR>'
+keys = ':d<CR>:normal @:@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':d<CR>:normal @:@:<CR>":p'
+keys = ':d<CR>:normal @:@:<CR>":p'
+
+[[case]]
+name = ':d<CR>:normal @:@@<CR>'
+keys = ':d<CR>:normal @:@@<CR>'
+
+[[case]]
+name = ':d<CR>:normal @:@@<CR>@:'
+keys = ':d<CR>:normal @:@@<CR>@:'
+
+[[case]]
+name = ':d<CR>:normal @:@@<CR>@@'
+keys = ':d<CR>:normal @:@@<CR>@@'
+
+[[case]]
+name = ':d<CR>:normal @:@@<CR>u'
+keys = ':d<CR>:normal @:@@<CR>u'
+
+[[case]]
+name = ':d<CR>:normal @:@@<CR>:<Up><CR>'
+keys = ':d<CR>:normal @:@@<CR>:<Up><CR>'
+
+[[case]]
+name = ':d<CR>:normal @:@@<CR>":p'
+keys = ':d<CR>:normal @:@@<CR>":p'
+
+[[case]]
+name = ':d<CR>:normal j@:<CR>'
+keys = ':d<CR>:normal j@:<CR>'
+
+[[case]]
+name = ':d<CR>:normal j@:<CR>@:'
+keys = ':d<CR>:normal j@:<CR>@:'
+
+[[case]]
+name = ':d<CR>:normal j@:<CR>@@'
+keys = ':d<CR>:normal j@:<CR>@@'
+
+[[case]]
+name = ':d<CR>:normal j@:<CR>u'
+keys = ':d<CR>:normal j@:<CR>u'
+
+[[case]]
+name = ':d<CR>:normal j@:<CR>:<Up><CR>'
+keys = ':d<CR>:normal j@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':d<CR>:normal j@:<CR>":p'
+keys = ':d<CR>:normal j@:<CR>":p'
+
+[[case]]
+name = ':d<CR>:normal @:x<CR>'
+keys = ':d<CR>:normal @:x<CR>'
+
+[[case]]
+name = ':d<CR>:normal @:x<CR>@:'
+keys = ':d<CR>:normal @:x<CR>@:'
+
+[[case]]
+name = ':d<CR>:normal @:x<CR>@@'
+keys = ':d<CR>:normal @:x<CR>@@'
+
+[[case]]
+name = ':d<CR>:normal @:x<CR>:<Up><CR>'
+keys = ':d<CR>:normal @:x<CR>:<Up><CR>'
+
+[[case]]
+name = ':d<CR>:normal @:x<CR>":p'
+keys = ':d<CR>:normal @:x<CR>":p'
+
+[[case]]
+name = ':d<CR>:normal :d<C-v><CR>@:<CR>'
+keys = ':d<CR>:normal :d<C-v><CR>@:<CR>'
+
+[[case]]
+name = ':d<CR>:normal :d<C-v><CR>@:<CR>@:'
+keys = ':d<CR>:normal :d<C-v><CR>@:<CR>@:'
+
+[[case]]
+name = ':d<CR>:normal :d<C-v><CR>@:<CR>@@'
+keys = ':d<CR>:normal :d<C-v><CR>@:<CR>@@'
+
+[[case]]
+name = ':d<CR>:normal :d<C-v><CR>@:<CR>:<Up><CR>'
+keys = ':d<CR>:normal :d<C-v><CR>@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':d<CR>:normal :d<C-v><CR>@:<CR>":p'
+keys = ':d<CR>:normal :d<C-v><CR>@:<CR>":p'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:<CR>'
+keys = ':s/e/E/<CR>:normal @:<CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:<CR>@:'
+keys = ':s/e/E/<CR>:normal @:<CR>@:'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:<CR>@@'
+keys = ':s/e/E/<CR>:normal @:<CR>@@'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:<CR>:<Up><CR>'
+keys = ':s/e/E/<CR>:normal @:<CR>:<Up><CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:<CR>":p'
+keys = ':s/e/E/<CR>:normal @:<CR>":p'
+
+[[case]]
+name = ':s/e/E/<CR>:normal 2@:<CR>'
+keys = ':s/e/E/<CR>:normal 2@:<CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal 2@:<CR>@:'
+keys = ':s/e/E/<CR>:normal 2@:<CR>@:'
+
+[[case]]
+name = ':s/e/E/<CR>:normal 2@:<CR>@@'
+keys = ':s/e/E/<CR>:normal 2@:<CR>@@'
+
+[[case]]
+name = ':s/e/E/<CR>:normal 2@:<CR>:<Up><CR>'
+keys = ':s/e/E/<CR>:normal 2@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal 2@:<CR>":p'
+keys = ':s/e/E/<CR>:normal 2@:<CR>":p'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:@:<CR>'
+keys = ':s/e/E/<CR>:normal @:@:<CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:@:<CR>@:'
+keys = ':s/e/E/<CR>:normal @:@:<CR>@:'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:@:<CR>@@'
+keys = ':s/e/E/<CR>:normal @:@:<CR>@@'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:@:<CR>:<Up><CR>'
+keys = ':s/e/E/<CR>:normal @:@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:@:<CR>":p'
+keys = ':s/e/E/<CR>:normal @:@:<CR>":p'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:@@<CR>'
+keys = ':s/e/E/<CR>:normal @:@@<CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:@@<CR>@:'
+keys = ':s/e/E/<CR>:normal @:@@<CR>@:'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:@@<CR>@@'
+keys = ':s/e/E/<CR>:normal @:@@<CR>@@'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:@@<CR>:<Up><CR>'
+keys = ':s/e/E/<CR>:normal @:@@<CR>:<Up><CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:@@<CR>":p'
+keys = ':s/e/E/<CR>:normal @:@@<CR>":p'
+
+[[case]]
+name = ':s/e/E/<CR>:normal j@:<CR>'
+keys = ':s/e/E/<CR>:normal j@:<CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal j@:<CR>@:'
+keys = ':s/e/E/<CR>:normal j@:<CR>@:'
+
+[[case]]
+name = ':s/e/E/<CR>:normal j@:<CR>@@'
+keys = ':s/e/E/<CR>:normal j@:<CR>@@'
+
+[[case]]
+name = ':s/e/E/<CR>:normal j@:<CR>:<Up><CR>'
+keys = ':s/e/E/<CR>:normal j@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal j@:<CR>":p'
+keys = ':s/e/E/<CR>:normal j@:<CR>":p'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:x<CR>'
+keys = ':s/e/E/<CR>:normal @:x<CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:x<CR>@:'
+keys = ':s/e/E/<CR>:normal @:x<CR>@:'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:x<CR>@@'
+keys = ':s/e/E/<CR>:normal @:x<CR>@@'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:x<CR>:<Up><CR>'
+keys = ':s/e/E/<CR>:normal @:x<CR>:<Up><CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal @:x<CR>":p'
+keys = ':s/e/E/<CR>:normal @:x<CR>":p'
+
+[[case]]
+name = ':s/e/E/<CR>:normal :d<C-v><CR>@:<CR>'
+keys = ':s/e/E/<CR>:normal :d<C-v><CR>@:<CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal :d<C-v><CR>@:<CR>@:'
+keys = ':s/e/E/<CR>:normal :d<C-v><CR>@:<CR>@:'
+
+[[case]]
+name = ':s/e/E/<CR>:normal :d<C-v><CR>@:<CR>@@'
+keys = ':s/e/E/<CR>:normal :d<C-v><CR>@:<CR>@@'
+
+[[case]]
+name = ':s/e/E/<CR>:normal :d<C-v><CR>@:<CR>:<Up><CR>'
+keys = ':s/e/E/<CR>:normal :d<C-v><CR>@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':s/e/E/<CR>:normal :d<C-v><CR>@:<CR>":p'
+keys = ':s/e/E/<CR>:normal :d<C-v><CR>@:<CR>":p'
+
+[[case]]
+name = ':><CR>:normal @:<CR>'
+keys = ':><CR>:normal @:<CR>'
+
+[[case]]
+name = ':><CR>:normal @:<CR>@:'
+keys = ':><CR>:normal @:<CR>@:'
+
+[[case]]
+name = ':><CR>:normal @:<CR>@@'
+keys = ':><CR>:normal @:<CR>@@'
+
+[[case]]
+name = ':><CR>:normal @:<CR>:<Up><CR>'
+keys = ':><CR>:normal @:<CR>:<Up><CR>'
+
+[[case]]
+name = ':><CR>:normal @:<CR>":p'
+keys = ':><CR>:normal @:<CR>":p'
+
+[[case]]
+name = ':><CR>:normal 2@:<CR>'
+keys = ':><CR>:normal 2@:<CR>'
+
+[[case]]
+name = ':><CR>:normal 2@:<CR>@:'
+keys = ':><CR>:normal 2@:<CR>@:'
+
+[[case]]
+name = ':><CR>:normal 2@:<CR>@@'
+keys = ':><CR>:normal 2@:<CR>@@'
+
+[[case]]
+name = ':><CR>:normal 2@:<CR>:<Up><CR>'
+keys = ':><CR>:normal 2@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':><CR>:normal 2@:<CR>":p'
+keys = ':><CR>:normal 2@:<CR>":p'
+
+[[case]]
+name = ':><CR>:normal @:@:<CR>'
+keys = ':><CR>:normal @:@:<CR>'
+
+[[case]]
+name = ':><CR>:normal @:@:<CR>@:'
+keys = ':><CR>:normal @:@:<CR>@:'
+
+[[case]]
+name = ':><CR>:normal @:@:<CR>@@'
+keys = ':><CR>:normal @:@:<CR>@@'
+
+[[case]]
+name = ':><CR>:normal @:@:<CR>:<Up><CR>'
+keys = ':><CR>:normal @:@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':><CR>:normal @:@:<CR>":p'
+keys = ':><CR>:normal @:@:<CR>":p'
+
+[[case]]
+name = ':><CR>:normal @:@@<CR>'
+keys = ':><CR>:normal @:@@<CR>'
+
+[[case]]
+name = ':><CR>:normal @:@@<CR>@:'
+keys = ':><CR>:normal @:@@<CR>@:'
+
+[[case]]
+name = ':><CR>:normal @:@@<CR>@@'
+keys = ':><CR>:normal @:@@<CR>@@'
+
+[[case]]
+name = ':><CR>:normal @:@@<CR>:<Up><CR>'
+keys = ':><CR>:normal @:@@<CR>:<Up><CR>'
+
+[[case]]
+name = ':><CR>:normal @:@@<CR>":p'
+keys = ':><CR>:normal @:@@<CR>":p'
+
+[[case]]
+name = ':><CR>:normal j@:<CR>'
+keys = ':><CR>:normal j@:<CR>'
+
+[[case]]
+name = ':><CR>:normal j@:<CR>@:'
+keys = ':><CR>:normal j@:<CR>@:'
+
+[[case]]
+name = ':><CR>:normal j@:<CR>@@'
+keys = ':><CR>:normal j@:<CR>@@'
+
+[[case]]
+name = ':><CR>:normal j@:<CR>u'
+keys = ':><CR>:normal j@:<CR>u'
+
+[[case]]
+name = ':><CR>:normal j@:<CR>:<Up><CR>'
+keys = ':><CR>:normal j@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':><CR>:normal j@:<CR>":p'
+keys = ':><CR>:normal j@:<CR>":p'
+
+[[case]]
+name = ':><CR>:normal @:x<CR>'
+keys = ':><CR>:normal @:x<CR>'
+
+[[case]]
+name = ':><CR>:normal @:x<CR>@:'
+keys = ':><CR>:normal @:x<CR>@:'
+
+[[case]]
+name = ':><CR>:normal @:x<CR>@@'
+keys = ':><CR>:normal @:x<CR>@@'
+
+[[case]]
+name = ':><CR>:normal @:x<CR>:<Up><CR>'
+keys = ':><CR>:normal @:x<CR>:<Up><CR>'
+
+[[case]]
+name = ':><CR>:normal @:x<CR>":p'
+keys = ':><CR>:normal @:x<CR>":p'
+
+[[case]]
+name = ':><CR>:normal :d<C-v><CR>@:<CR>'
+keys = ':><CR>:normal :d<C-v><CR>@:<CR>'
+
+[[case]]
+name = ':><CR>:normal :d<C-v><CR>@:<CR>@:'
+keys = ':><CR>:normal :d<C-v><CR>@:<CR>@:'
+
+[[case]]
+name = ':><CR>:normal :d<C-v><CR>@:<CR>@@'
+keys = ':><CR>:normal :d<C-v><CR>@:<CR>@@'
+
+[[case]]
+name = ':><CR>:normal :d<C-v><CR>@:<CR>:<Up><CR>'
+keys = ':><CR>:normal :d<C-v><CR>@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':><CR>:normal :d<C-v><CR>@:<CR>":p'
+keys = ':><CR>:normal :d<C-v><CR>@:<CR>":p'
+
+[[case]]
+name = ':3<CR>:normal @:<CR>'
+keys = ':3<CR>:normal @:<CR>'
+
+[[case]]
+name = ':3<CR>:normal @:<CR>@:'
+keys = ':3<CR>:normal @:<CR>@:'
+
+[[case]]
+name = ':3<CR>:normal @:<CR>@@'
+keys = ':3<CR>:normal @:<CR>@@'
+
+[[case]]
+name = ':3<CR>:normal @:<CR>u'
+keys = ':3<CR>:normal @:<CR>u'
+
+[[case]]
+name = ':3<CR>:normal @:<CR>:<Up><CR>'
+keys = ':3<CR>:normal @:<CR>:<Up><CR>'
+
+[[case]]
+name = ':3<CR>:normal @:<CR>":p'
+keys = ':3<CR>:normal @:<CR>":p'
+
+[[case]]
+name = ':3<CR>:normal 2@:<CR>'
+keys = ':3<CR>:normal 2@:<CR>'
+
+[[case]]
+name = ':3<CR>:normal 2@:<CR>@:'
+keys = ':3<CR>:normal 2@:<CR>@:'
+
+[[case]]
+name = ':3<CR>:normal 2@:<CR>@@'
+keys = ':3<CR>:normal 2@:<CR>@@'
+
+[[case]]
+name = ':3<CR>:normal 2@:<CR>u'
+keys = ':3<CR>:normal 2@:<CR>u'
+
+[[case]]
+name = ':3<CR>:normal 2@:<CR>:<Up><CR>'
+keys = ':3<CR>:normal 2@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':3<CR>:normal 2@:<CR>":p'
+keys = ':3<CR>:normal 2@:<CR>":p'
+
+[[case]]
+name = ':3<CR>:normal @:@:<CR>'
+keys = ':3<CR>:normal @:@:<CR>'
+
+[[case]]
+name = ':3<CR>:normal @:@:<CR>@:'
+keys = ':3<CR>:normal @:@:<CR>@:'
+
+[[case]]
+name = ':3<CR>:normal @:@:<CR>@@'
+keys = ':3<CR>:normal @:@:<CR>@@'
+
+[[case]]
+name = ':3<CR>:normal @:@:<CR>u'
+keys = ':3<CR>:normal @:@:<CR>u'
+
+[[case]]
+name = ':3<CR>:normal @:@:<CR>:<Up><CR>'
+keys = ':3<CR>:normal @:@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':3<CR>:normal @:@:<CR>":p'
+keys = ':3<CR>:normal @:@:<CR>":p'
+
+[[case]]
+name = ':3<CR>:normal @:@@<CR>'
+keys = ':3<CR>:normal @:@@<CR>'
+
+[[case]]
+name = ':3<CR>:normal @:@@<CR>@:'
+keys = ':3<CR>:normal @:@@<CR>@:'
+
+[[case]]
+name = ':3<CR>:normal @:@@<CR>@@'
+keys = ':3<CR>:normal @:@@<CR>@@'
+
+[[case]]
+name = ':3<CR>:normal @:@@<CR>u'
+keys = ':3<CR>:normal @:@@<CR>u'
+
+[[case]]
+name = ':3<CR>:normal @:@@<CR>:<Up><CR>'
+keys = ':3<CR>:normal @:@@<CR>:<Up><CR>'
+
+[[case]]
+name = ':3<CR>:normal @:@@<CR>":p'
+keys = ':3<CR>:normal @:@@<CR>":p'
+
+[[case]]
+name = ':3<CR>:normal j@:<CR>'
+keys = ':3<CR>:normal j@:<CR>'
+
+[[case]]
+name = ':3<CR>:normal j@:<CR>@:'
+keys = ':3<CR>:normal j@:<CR>@:'
+
+[[case]]
+name = ':3<CR>:normal j@:<CR>@@'
+keys = ':3<CR>:normal j@:<CR>@@'
+
+[[case]]
+name = ':3<CR>:normal j@:<CR>u'
+keys = ':3<CR>:normal j@:<CR>u'
+
+[[case]]
+name = ':3<CR>:normal j@:<CR>:<Up><CR>'
+keys = ':3<CR>:normal j@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':3<CR>:normal j@:<CR>":p'
+keys = ':3<CR>:normal j@:<CR>":p'
+
+[[case]]
+name = ':3<CR>:normal @:x<CR>'
+keys = ':3<CR>:normal @:x<CR>'
+
+[[case]]
+name = ':3<CR>:normal @:x<CR>@:'
+keys = ':3<CR>:normal @:x<CR>@:'
+
+[[case]]
+name = ':3<CR>:normal @:x<CR>@@'
+keys = ':3<CR>:normal @:x<CR>@@'
+
+[[case]]
+name = ':3<CR>:normal @:x<CR>u'
+keys = ':3<CR>:normal @:x<CR>u'
+
+[[case]]
+name = ':3<CR>:normal @:x<CR>:<Up><CR>'
+keys = ':3<CR>:normal @:x<CR>:<Up><CR>'
+
+[[case]]
+name = ':3<CR>:normal @:x<CR>":p'
+keys = ':3<CR>:normal @:x<CR>":p'
+
+[[case]]
+name = ':3<CR>:normal :d<C-v><CR>@:<CR>'
+keys = ':3<CR>:normal :d<C-v><CR>@:<CR>'
+
+[[case]]
+name = ':3<CR>:normal :d<C-v><CR>@:<CR>@:'
+keys = ':3<CR>:normal :d<C-v><CR>@:<CR>@:'
+
+[[case]]
+name = ':3<CR>:normal :d<C-v><CR>@:<CR>@@'
+keys = ':3<CR>:normal :d<C-v><CR>@:<CR>@@'
+
+[[case]]
+name = ':3<CR>:normal :d<C-v><CR>@:<CR>:<Up><CR>'
+keys = ':3<CR>:normal :d<C-v><CR>@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':3<CR>:normal :d<C-v><CR>@:<CR>":p'
+keys = ':3<CR>:normal :d<C-v><CR>@:<CR>":p'
+
+[[case]]
+name = ':d|d<CR>:normal @:<CR>'
+keys = ':d|d<CR>:normal @:<CR>'
+
+[[case]]
+name = ':d|d<CR>:normal @:<CR>@:'
+keys = ':d|d<CR>:normal @:<CR>@:'
+
+[[case]]
+name = ':d|d<CR>:normal @:<CR>@@'
+keys = ':d|d<CR>:normal @:<CR>@@'
+
+[[case]]
+name = ':d|d<CR>:normal @:<CR>u'
+keys = ':d|d<CR>:normal @:<CR>u'
+
+[[case]]
+name = ':d|d<CR>:normal @:<CR>:<Up><CR>'
+keys = ':d|d<CR>:normal @:<CR>:<Up><CR>'
+
+[[case]]
+name = ':d|d<CR>:normal @:<CR>":p'
+keys = ':d|d<CR>:normal @:<CR>":p'
+
+[[case]]
+name = ':d|d<CR>:normal 2@:<CR>'
+keys = ':d|d<CR>:normal 2@:<CR>'
+
+[[case]]
+name = ':d|d<CR>:normal 2@:<CR>@:'
+keys = ':d|d<CR>:normal 2@:<CR>@:'
+
+[[case]]
+name = ':d|d<CR>:normal 2@:<CR>@@'
+keys = ':d|d<CR>:normal 2@:<CR>@@'
+
+[[case]]
+name = ':d|d<CR>:normal 2@:<CR>:<Up><CR>'
+keys = ':d|d<CR>:normal 2@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':d|d<CR>:normal 2@:<CR>":p'
+keys = ':d|d<CR>:normal 2@:<CR>":p'
+
+[[case]]
+name = ':d|d<CR>:normal @:@:<CR>'
+keys = ':d|d<CR>:normal @:@:<CR>'
+
+[[case]]
+name = ':d|d<CR>:normal @:@:<CR>@:'
+keys = ':d|d<CR>:normal @:@:<CR>@:'
+
+[[case]]
+name = ':d|d<CR>:normal @:@:<CR>@@'
+keys = ':d|d<CR>:normal @:@:<CR>@@'
+
+[[case]]
+name = ':d|d<CR>:normal @:@:<CR>:<Up><CR>'
+keys = ':d|d<CR>:normal @:@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':d|d<CR>:normal @:@:<CR>":p'
+keys = ':d|d<CR>:normal @:@:<CR>":p'
+
+[[case]]
+name = ':d|d<CR>:normal @:@@<CR>'
+keys = ':d|d<CR>:normal @:@@<CR>'
+
+[[case]]
+name = ':d|d<CR>:normal @:@@<CR>@:'
+keys = ':d|d<CR>:normal @:@@<CR>@:'
+
+[[case]]
+name = ':d|d<CR>:normal @:@@<CR>@@'
+keys = ':d|d<CR>:normal @:@@<CR>@@'
+
+[[case]]
+name = ':d|d<CR>:normal @:@@<CR>:<Up><CR>'
+keys = ':d|d<CR>:normal @:@@<CR>:<Up><CR>'
+
+[[case]]
+name = ':d|d<CR>:normal @:@@<CR>":p'
+keys = ':d|d<CR>:normal @:@@<CR>":p'
+
+[[case]]
+name = ':d|d<CR>:normal j@:<CR>'
+keys = ':d|d<CR>:normal j@:<CR>'
+
+[[case]]
+name = ':d|d<CR>:normal j@:<CR>@:'
+keys = ':d|d<CR>:normal j@:<CR>@:'
+
+[[case]]
+name = ':d|d<CR>:normal j@:<CR>@@'
+keys = ':d|d<CR>:normal j@:<CR>@@'
+
+[[case]]
+name = ':d|d<CR>:normal j@:<CR>u'
+keys = ':d|d<CR>:normal j@:<CR>u'
+
+[[case]]
+name = ':d|d<CR>:normal j@:<CR>:<Up><CR>'
+keys = ':d|d<CR>:normal j@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':d|d<CR>:normal j@:<CR>":p'
+keys = ':d|d<CR>:normal j@:<CR>":p'
+
+[[case]]
+name = ':d|d<CR>:normal @:x<CR>'
+keys = ':d|d<CR>:normal @:x<CR>'
+
+[[case]]
+name = ':d|d<CR>:normal @:x<CR>@:'
+keys = ':d|d<CR>:normal @:x<CR>@:'
+
+[[case]]
+name = ':d|d<CR>:normal @:x<CR>@@'
+keys = ':d|d<CR>:normal @:x<CR>@@'
+
+[[case]]
+name = ':d|d<CR>:normal @:x<CR>:<Up><CR>'
+keys = ':d|d<CR>:normal @:x<CR>:<Up><CR>'
+
+[[case]]
+name = ':d|d<CR>:normal @:x<CR>":p'
+keys = ':d|d<CR>:normal @:x<CR>":p'
+
+[[case]]
+name = ':d|d<CR>:normal :d<C-v><CR>@:<CR>'
+keys = ':d|d<CR>:normal :d<C-v><CR>@:<CR>'
+
+[[case]]
+name = ':d|d<CR>:normal :d<C-v><CR>@:<CR>@:'
+keys = ':d|d<CR>:normal :d<C-v><CR>@:<CR>@:'
+
+[[case]]
+name = ':d|d<CR>:normal :d<C-v><CR>@:<CR>@@'
+keys = ':d|d<CR>:normal :d<C-v><CR>@:<CR>@@'
+
+[[case]]
+name = ':d|d<CR>:normal :d<C-v><CR>@:<CR>:<Up><CR>'
+keys = ':d|d<CR>:normal :d<C-v><CR>@:<CR>:<Up><CR>'
+
+[[case]]
+name = ':d|d<CR>:normal :d<C-v><CR>@:<CR>":p'
+keys = ':d|d<CR>:normal :d<C-v><CR>@:<CR>":p'

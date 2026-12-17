@@ -4,6 +4,7 @@ use crate::text_annotations::{InlineAnnotation, Overlay, TextAnnotations};
 impl TextFormat {
     fn new_test(softwrap: bool) -> Self {
         TextFormat {
+            literal_cr: false,
             soft_wrap: softwrap,
             tab_width: 2,
             max_wrap: 3,

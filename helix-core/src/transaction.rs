@@ -700,11 +700,6 @@ impl Transaction {
         Self::from(changeset)
     }
 
-    pub fn insert_at_eof(mut self, text: Tendril) -> Transaction {
-        self.changes.insert(text);
-        self
-    }
-
     /// Generate a transaction with a change per selection range.
     pub fn change_by_selection<F>(doc: &Rope, selection: &Selection, f: F) -> Self
     where
@@ -798,65 +793,6 @@ impl Transaction {
 
             (from, to, replacement)
         });
-
-        transaction.with_selection(Selection::new(end_ranges, selection.primary_index()))
-    }
-
-    /// Generate a transaction with a deletion per selection range.
-    /// Compared to using `change_by_selection` directly these ranges may overlap.
-    /// In that case they are merged.
-    pub fn delete_by_selection<F>(doc: &Rope, selection: &Selection, f: F) -> Self
-    where
-        F: FnMut(&Range) -> Deletion,
-    {
-        Self::delete(doc, selection.iter().map(f))
-    }
-
-    /// Generate a transaction with a delete per selection range, which
-    /// generates a new selection as well. Each range is operated upon by
-    /// the given function and can optionally produce a new range. If none
-    /// is returned by the function, that range is mapped through the change
-    /// as usual.
-    ///
-    /// Compared to using `change_by_and_with_selection` directly these ranges
-    /// may overlap. In that case they are merged.
-    pub fn delete_by_and_with_selection<F>(doc: &Rope, selection: &Selection, mut f: F) -> Self
-    where
-        F: FnMut(&Range) -> (Deletion, Option<Range>),
-    {
-        let mut end_ranges: SmallVec<[Range; 1]> = SmallVec::with_capacity(selection.len());
-        let transaction = Transaction::delete_by_selection(doc, selection, |start_range| {
-            let ((from, to), end_range) = f(start_range);
-            // `end_range` is a position in the text after only this deletion. Move it back into
-            // the original text so that all ranges are mapped through the merged deletions below.
-            let range = if let Some(range) = end_range {
-                // A range can end one past the text, so clamp it.
-                let old_pos = |pos: usize| {
-                    if pos < from {
-                        pos
-                    } else {
-                        (pos + (to - from)).min(doc.len_chars())
-                    }
-                };
-                Range::new(old_pos(range.anchor), old_pos(range.head))
-            } else {
-                *start_range
-            };
-            end_ranges.push(range);
-            (from, to)
-        });
-
-        transaction
-            .changes
-            .update_positions(end_ranges.iter_mut().flat_map(|range| {
-                range.old_visual_position = None;
-                let (start, end) = if range.anchor <= range.head {
-                    (&mut range.anchor, &mut range.head)
-                } else {
-                    (&mut range.head, &mut range.anchor)
-                };
-                [(start, Assoc::Before), (end, Assoc::Before)]
-            }));
 
         transaction.with_selection(Selection::new(end_ranges, selection.primary_index()))
     }

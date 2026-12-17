@@ -1,0 +1,90 @@
+# The sentence Motions `(` and `)`.
+
+[defaults]
+buffer = """
+First sentence.  Second one!  Third?
+Fourth spans
+two lines.  Fifth "quoted."  Sixth (paren.)  Seventh
+
+New paragraph here.  Last one.
+  indented sentence. final
+"""
+
+[[product]]
+name = '{n}{key} in a sentence'
+keys = '{n}{key}'
+cursor = [1, 20]
+axes = [
+  [{ key = '(' }, { key = ')' }],
+  [{ n = '' }, { n = '2' }, { n = '3' }, { n = '99' }],
+]
+
+[[product]]
+name = '{n}{key} in a sentence of two lines'
+keys = '{n}{key}'
+cursor = [2, 3]
+axes = [
+  [{ key = '(' }, { key = ')' }],
+  [{ n = '' }, { n = '2' }, { n = '4' }],
+]
+
+[[product]]
+name = '{key} at the start of the buffer'
+keys = '{key}'
+axes = [[{ key = '(' }, { key = ')' }, { key = '2)' }, { key = '))(' }]]
+
+[[product]]
+name = '{key} at the end of the buffer'
+keys = '{key}'
+cursor = [6, 23]
+axes = [[{ key = '(' }, { key = ')' }, { key = '2(' }]]
+
+[[product]]
+name = '{key} on an empty line'
+keys = '{key}'
+cursor = [4, 0]
+axes = [[{ key = '(' }, { key = ')' }, { key = '2(' }, { key = '2)' }]]
+
+[[product]]
+name = '{key} around closing punctuation'
+keys = '{key}'
+cursor = [3, 30]
+axes = [[{ key = '(' }, { key = ')' }, { key = '2(' }, { key = '2)' }, { key = '3)' }, { key = '4)' }]]
+
+[[product]]
+name = '{key} at the start of a sentence'
+keys = '{key}'
+cursor = [1, 17]
+axes = [[{ key = '(' }, { key = ')' }]]
+
+[[product]]
+name = '{key} on the blanks between sentences'
+keys = '{key}'
+cursor = [1, 15]
+axes = [[{ key = '(' }, { key = ')' }]]
+
+[[product]]
+name = '{key} with one blank after the dot'
+keys = '{key}'
+buffer = "One. Two.\tThree.Four. Five\n"
+cursor = [1, 6]
+axes = [[{ key = '(' }, { key = ')' }, { key = '2)' }, { key = '3)' }]]
+
+# ----- after an Operator -----
+[[product]]
+name = 'd{key}'
+keys = 'd{key}'
+cursor = [1, 20]
+axes = [[{ key = '(' }, { key = ')' }, { key = '2)' }, { key = '2(' }, { key = '99)' }]]
+
+[[product]]
+name = 'd{key} to another line'
+keys = 'd{key}'
+cursor = [3, 5]
+axes = [[{ key = '(' }, { key = ')' }, { key = '4)' }, { key = '5)' }]]
+
+[[product]]
+name = 'd{key} at the end of the buffer'
+keys = 'd{key}'
+cursor = [6, 21]
+axes = [[{ key = ')' }, { key = '(' }]]

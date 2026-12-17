@@ -1,0 +1,24 @@
+# Grapheme and column motion are different: a wide grapheme takes two
+# columns but a single `l`; with virtualedit, columns beyond a short line
+# are reachable and matter when the cursor next moves vertically.
+[defaults]
+buffer = "a가é漢👩‍💻🇰🇷👍🏽b\nx\n01234567890123456789\n"
+
+[[product]]
+name = '{keys} over wide and joined graphemes'
+keys = '{keys}'
+axes = [[{ keys = '2l' }, { keys = '3l' }, { keys = '4l' }, { keys = '5l' }, { keys = '6l' }, { keys = '7l' }, { keys = '$3h' }, { keys = '5|' }, { keys = '8|' }, { keys = '10|' }, { keys = '14|' }, { keys = 'gm' }]]
+
+[[product]]
+name = '{keys} with virtualedit=all'
+keys = '{keys}'
+cursor = [2, 0]
+options = { virtualedit = 'all' }
+axes = [[{ keys = '4l' }, { keys = '4lj' }, { keys = '4lhj' }, { keys = '9|j' }, { keys = 'j8|kk' }, { keys = 'j8|khj' }, { keys = '$j' }]]
+
+[[product]]
+name = '{keys} in a tab with virtualedit=all'
+keys = '{keys}'
+buffer = "\ta\n0123456789\n"
+options = { virtualedit = 'all' }
+axes = [[{ keys = 'l' }, { keys = '3lj' }, { keys = '8lj' }, { keys = '6|j' }, { keys = '7|hj' }]]

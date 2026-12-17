@@ -1,0 +1,98 @@
+# In linewise Visual mode `@{register}` and `Q` execute the register at
+# each selected line, as `:'<,'>normal! @{register}` does; a count is not
+# used. In the other Visual modes the text of the register is typed in
+# Visual mode.
+
+[defaults]
+buffer = """
+one two three
+four five six
+seven eight nine
+ten eleven
+twelve
+"""
+
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+axes = [[
+  # plain
+  { keys = 'qqxqVj@q' },
+  { keys = 'qqxqVjQ' },
+  { keys = 'qqA!<Esc>qVjj@q' },
+  { keys = 'qqA!<Esc>qVjjQ' },
+  { keys = 'qqA!<Esc>qjVj@q' },
+  { keys = 'qqxqV@q' },
+  { keys = 'qqxqVQ' },
+  # with a count, which is not used
+  { keys = 'qqxqVj2@q' },
+  { keys = 'qqxqVj2Q' },
+  { keys = 'qqA!<Esc>qVj3@q' },
+  # at a boundary: to the last line, upwards, lines that go away, a
+  # command that fails in some lines
+  { keys = 'qqxqjVG@q' },
+  { keys = 'qqxqjVGQ' },
+  { keys = 'qqxqGVgg@q' },
+  { keys = 'qqxqGVggQ' },
+  { keys = 'qqddqVjj@q' },
+  { keys = 'qqddqjVG@q' },
+  { keys = 'qqddqjVGQ' },
+  { keys = 'Ofvx<Esc>0"qy$ddVG@q' },
+  { keys = 'jqqkxqggVG@q' },
+  { keys = 'jqqkxqggVGQ' },
+  # no register, an empty one, nothing recorded or executed yet
+  { keys = 'VjQ' },
+  { keys = 'VjQx' },
+  { keys = 'Vj@zx' },
+  { keys = 'qqxqVj@@' },
+  { keys = 'qqxq@qVj@@' },
+  # other registers
+  { keys = 'yyVj@"' },
+  { keys = 'ix<Esc>Vj@.' },
+  { keys = 'qqxqVj"aQ' },
+  { keys = 'qqxqVj"a@q' },
+  # afterwards
+  { keys = 'qqA!<Esc>qVjjQu' },
+  { keys = 'qqA!<Esc>qVjjQ.' },
+  { keys = 'qqA!<Esc>qVjjQj@@' },
+  { keys = 'qqA!<Esc>qVjjQjQ' },
+  { keys = 'qqA!<Esc>qVjjQgv' },
+  { keys = 'qqxqVj@q:<Up><CR>' },
+  # mappings: those of Normal mode apply to the text of the register, and
+  # one of Visual mode for the key itself comes first
+  { keys = 'qqxq:nnoremap x dd<CR>Vj@q' },
+  { keys = 'qqxq:nnoremap x dd<CR>VjQ' },
+  { keys = 'qqxq:xnoremap Q y<CR>VjQ' },
+  { keys = 'qqxq:nnoremap @ dd<CR>Vj@q' },
+  # recorded and executed again
+  { keys = 'qqVjQq' },
+  { keys = 'qaxqqqVj@aq@q' },
+  { keys = 'qaxqqqVj@aqj@q' },
+  # charwise and blockwise Visual mode
+  { keys = 'qqxqvj@q' },
+  { keys = 'qqxqvjQ' },
+  { keys = 'qqxqvj2@q' },
+  { keys = 'qqxq<C-v>j@q' },
+  { keys = 'qqxq<C-v>jQ' },
+  { keys = 'qqxq:xnoremap x y<CR>vj@q' },
+  { keys = 'qqlq0vj@q' },
+  { keys = 'qqlq0vj3@q' },
+  { keys = 'qqlq0vj3Q' },
+  { keys = 'qqlq0<C-v>j2@qd' },
+  { keys = 'qqlq@qvj@@' },
+  { keys = 'vjQ' },
+  { keys = 'vj@z' },
+]]
+
+# A key that types no character is in the register by its name, where the
+# Oracle has codes of its own: the text of that register is not compared.
+[[product]]
+name = '{keys}'
+keys = '{keys}'
+skip = ['registers.q']
+skip_reason = 'a key with no character form is stored as its name'
+axes = [[
+  { keys = 'qqA<Left>!<Esc>qVj@q' },
+  { keys = 'qqA<Left>!<Esc>qVjQ' },
+  { keys = 'qq<Right>xqvj@q' },
+]]

@@ -1,0 +1,14 @@
+[defaults]
+buffer = "one two\nthree four\nfive\n"
+
+[[case]]
+name = ":2<CR>:s/missing/y/|d<CR>q:"
+keys = ":2<CR>:s/missing/y/|d<CR>q:"
+
+[[case]]
+name = ":s/missing/y/|d<CR>q:"
+keys = ":s/missing/y/|d<CR>q:"
+
+[[case]]
+name = ":s/one/y/|d<CR>q:"
+keys = ":s/one/y/|d<CR>q:"

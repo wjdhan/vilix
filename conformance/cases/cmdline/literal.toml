@@ -1,0 +1,137 @@
+# CTRL-V and CTRL-Q (literal input) and CTRL-K (digraphs) in a command line.
+#
+# A command line itself is not in a Golden: each case runs the line, and the
+# text of the buffer and the registers `:` and `/` show what was typed.
+
+[defaults]
+buffer = """
+one two three four
+five six seven
+"""
+
+# ----- CTRL-V and CTRL-Q ------------------------------------------------------
+
+[[product]]
+name = '{key}: {what}'
+keys = ':s/one/X{key}{typed}Y/<CR>'
+axes = [
+  [{ key = '<C-v>' }, { key = '<C-q>' }],
+  [
+    { what = 'a character', typed = 'a' },
+    { what = 'a backspace', typed = '<C-h>' },
+    { what = 'Esc', typed = '<Esc>' },
+    { what = 'CR', typed = '<CR>' },
+    { what = 'Tab', typed = '<Tab>' },
+    { what = 'CTRL-V', typed = '<C-v>' },
+    { what = 'CTRL-Q', typed = '<C-q>' },
+    { what = 'CTRL-U', typed = '<C-u>' },
+    { what = 'CTRL-R', typed = '<C-r>' },
+    { what = 'CTRL-K', typed = '<C-k>' },
+    { what = 'a decimal value', typed = '065' },
+    { what = 'a short decimal value', typed = '06' },
+    { what = 'the largest decimal value', typed = '255' },
+    { what = 'a decimal value over the largest', typed = '256' },
+    { what = 'a hexadecimal value', typed = 'x4a' },
+    { what = 'a short hexadecimal value', typed = 'x4' },
+    { what = 'an octal value', typed = 'o101' },
+    { what = 'a code point of four digits', typed = 'u20ac' },
+    { what = 'a code point of eight digits', typed = 'U0001f600' },
+    { what = 'a key with a name', typed = '<Left>' },
+    { what = 'Up is no history key', typed = '<Up>' },
+    { what = 'BS has a name', typed = '<BS>' },
+  ],
+]
+
+[[case]]
+name = 'CTRL-SHIFT-V: CTRL with a key is a name'
+keys = ':s/one/X<C-S-v><C-h>Y/<CR>'
+
+[[case]]
+name = 'CTRL-SHIFT-Q: CTRL with a key is a name'
+keys = ':s/one/X<C-S-q><C-h>Y/<CR>'
+
+[[case]]
+name = 'CTRL-SHIFT-V: a character'
+keys = ':s/one/X<C-S-v>aY/<CR>'
+
+[[case]]
+name = 'CTRL-Q at the begin of the command line'
+keys = ':/one/X/<C-b><C-q>115<CR>'
+
+[[case]]
+name = 'CTRL-Q on an empty command line'
+keys = ':<C-q>115/one/X/<CR>'
+
+[[case]]
+name = 'CTRL-Q twice'
+keys = ':s/one/<C-q>065<C-q>066/<CR>'
+
+[[case]]
+name = 'CTRL-Q in overstrike replaces'
+keys = ':s/one/abc/<Left><Left><Left><Left><Insert><C-q>065<CR>'
+
+[[case]]
+name = 'CTRL-Q in a search'
+keys = '/<C-q>116wo<CR>'
+
+[[case]]
+name = 'CTRL-Q in a backward search'
+keys = 'G?<C-q>116wo<CR>'
+
+# ----- CTRL-K -----------------------------------------------------------------
+
+[[product]]
+name = 'CTRL-K: {what}'
+keys = ':s/one/X<C-k>{typed}Y/<CR>'
+axes = [
+  [
+    { what = 'a digraph', typed = 'a:' },
+    { what = 'a digraph the other way round', typed = ':a' },
+    { what = 'a digraph with a quote', typed = "e'" },
+    { what = 'the Euro sign', typed = 'Eu' },
+    { what = 'a digraph of a wide character', typed = 'ka' },
+    { what = 'no such digraph gives the second character', typed = 'zq' },
+    { what = 'Esc gives it up', typed = '<Esc>' },
+    { what = 'Esc after one character gives it up', typed = 'a<Esc>' },
+    { what = 'a key with a name', typed = '<Left>' },
+    { what = 'a key with a name after one character', typed = 'a<Left>' },
+    { what = 'BS has a name', typed = '<BS>' },
+    { what = 'BS has a name after one character', typed = 'a<BS>' },
+    { what = 'CR is the first character', typed = '<CR>z' },
+    { what = 'CR is the second character', typed = 'a<CR>' },
+    { what = 'Space first sets the high bit', typed = '<Space>a' },
+    { what = 'Space second sets the high bit', typed = 'a<Space>' },
+    { what = 'CTRL-K is the first character', typed = '<C-k>a' },
+    { what = 'CTRL-V is the first character', typed = '<C-v>z' },
+  ],
+]
+
+[[case]]
+name = 'CTRL-K at the begin of the command line'
+keys = ':/one/X/<C-b><C-k>a:<BS>s<CR>'
+
+[[case]]
+name = 'CTRL-K on an empty command line'
+keys = ':<C-k>a:<BS>s/one/X/<CR>'
+
+[[case]]
+name = 'CTRL-K twice'
+keys = ':s/one/<C-k>a:<C-k>o:/<CR>'
+
+[[case]]
+name = 'CTRL-K in overstrike replaces'
+keys = ':s/one/abc/<Left><Left><Left><Left><Insert><C-k>a:<CR>'
+
+[[case]]
+name = 'CTRL-K in a search'
+keys = '/<C-k>a:<CR>'
+buffer = "one\ntwo ä three\n"
+
+[[case]]
+name = 'CTRL-K in a backward search'
+keys = '?<C-k>a:<CR>'
+buffer = "one\ntwo ä three\n"
+
+[[case]]
+name = 'CTRL-K: a digraph :digraphs defined'
+keys = ':digraphs zq 8364<CR>:s/one/X<C-k>zqY/<CR>'

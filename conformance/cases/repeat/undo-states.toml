@@ -1,0 +1,167 @@
+# `g-` and `g+`: to the older and the newer text state, in the order the states were made.
+
+[defaults]
+buffer = """
+one two three
+  four five
+six
+six
+six
+seven eight
+"""
+
+[[case]]
+name = 'g- after x'
+cursor = [1, 4]
+keys = 'xg-'
+
+[[case]]
+name = 'g- after three changes'
+keys = 'xxxg-'
+
+[[case]]
+name = 'g- twice'
+keys = 'xxxg-g-'
+
+[[case]]
+name = 'g- with a count'
+keys = 'xxx2g-'
+
+[[case]]
+name = 'g- with a count past the first state'
+keys = 'xxx9g-'
+
+[[case]]
+name = 'g- with nothing changed'
+cursor = [1, 4]
+keys = 'g-'
+
+[[case]]
+name = 'g+ with nothing changed'
+cursor = [1, 4]
+keys = 'g+'
+
+[[case]]
+name = 'g+ at the newest state'
+keys = 'xxg+'
+
+[[case]]
+name = 'g+ after u'
+keys = 'xxxuug+'
+
+[[case]]
+name = 'g+ with a count'
+keys = 'xxxuuu2g+'
+
+[[case]]
+name = 'g+ with a count past the newest state'
+keys = 'xxxuu9g+'
+
+[[case]]
+name = 'g+ after g-'
+keys = 'xxxg-g-g+'
+
+[[case]]
+name = 'g- into another branch'
+keys = 'xxuuAy<Esc>g-'
+
+[[case]]
+name = 'g- twice into another branch'
+keys = 'xxuuAy<Esc>g-g-'
+
+[[case]]
+name = 'g- three times into another branch'
+keys = 'xxuuAy<Esc>g-g-g-'
+
+[[case]]
+name = 'g- four times with a branch'
+keys = 'xxuuAy<Esc>4g-'
+
+[[case]]
+name = 'g- and g+ through a branch'
+keys = 'xxuuAy<Esc>g-g-g-g+'
+
+[[case]]
+name = 'g- and 2g+ through a branch'
+keys = 'xxuuAy<Esc>3g-2g+'
+
+[[case]]
+name = 'g- and 3g+ through a branch'
+keys = 'xxuuAy<Esc>3g-3g+'
+
+[[case]]
+name = 'u after g- into another branch'
+keys = 'xxuuAy<Esc>g-u'
+
+[[case]]
+name = 'CTRL-R after g- to the first state'
+keys = 'xxuuAy<Esc>3g-<C-r>'
+
+[[case]]
+name = 'CTRL-R twice after g- to the first state'
+keys = 'xxuuAy<Esc>3g-<C-r><C-r>'
+
+[[case]]
+name = 'CTRL-R after g- into another branch and u'
+keys = 'xxuuAy<Esc>g-u<C-r>'
+
+[[case]]
+name = 'CTRL-R twice after g- and uu'
+keys = 'xxuuAy<Esc>g-uu<C-r><C-r>'
+
+[[case]]
+name = 'u after a branch'
+keys = 'xxuuAy<Esc>u'
+
+[[case]]
+name = 'u and CTRL-R after a branch'
+keys = 'xxuuAy<Esc>u<C-r>'
+
+[[case]]
+name = 'g- after dd'
+cursor = [2, 2]
+keys = 'ddjxg-'
+
+[[case]]
+name = 'g- twice after dd'
+cursor = [2, 2]
+keys = 'ddjxg-g-'
+
+[[case]]
+name = 'g+ after dd'
+cursor = [2, 2]
+keys = 'ddjxuug+'
+
+[[case]]
+name = 'g+ twice after dd'
+cursor = [2, 2]
+keys = 'ddjxuug+g+'
+
+[[case]]
+name = 'g- after an insert'
+cursor = [1, 4]
+keys = 'iabc<Esc>jddg-g-'
+
+[[case]]
+name = 'g+ after a change in a branch'
+keys = 'xuAy<Esc>g-g+'
+
+[[case]]
+name = 'g- after g+ in a branch'
+keys = 'xuAy<Esc>g-g-g+g+g-'
+
+[[case]]
+name = 'g- on changes of several lines'
+cursor = [3, 0]
+keys = 'ddGxggxg-g-'
+
+[[case]]
+name = 'g- with a count on changes of several lines'
+cursor = [3, 0]
+keys = 'ddGxggx3g-'
+
+[[case]]
+name = 'g+ on changes of several lines'
+cursor = [3, 0]
+keys = 'ddGxggxuuug+g+g+'
+
