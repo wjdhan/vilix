@@ -20,6 +20,11 @@ Updated languages and queries:
 Packaging:
 -->
 
+# 26.12.2 (2026-12-18)
+
+* Run `vx --tutor-ko` to practise all thirteen chapters with Korean instructions. `vx --tutor` still opens the English edition.
+* Updated the Vilix maintainer details in `vx --help`, the book and package metadata.
+
 # 26.12.1 (2026-12-18)
 
 * The Vilix tutorial now has thirteen hands-on chapters. Run `vx --tutor` or type `:tutor` to practise Vim commands and Range sessions.
