@@ -3768,7 +3768,7 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
     TypableCommand {
         name: "tutor",
         aliases: &[],
-        doc: "Open the lesson: a new copy of the tutor in a tab page of its own, to edit and to leave with `:q!`. It is no file, and the installed lesson is never written. `vx --tutor` starts on it.",
+        doc: "Open a fresh, unnamed copy of the English Tutor in a new tab page. Edit it and leave with `:q!` without changing the installed lesson. From a shell, run `vx --tutor` for English or `vx --tutor-ko` for Korean.",
         fun: crate::vim::tutor::ex_tutor,
         completer: CommandCompleter::none(),
         signature: Signature {

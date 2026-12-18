@@ -18,6 +18,9 @@ _Avoid_: upstream mode, helix mode
 A capability that comes from Helix and has no counterpart in the Oracle, such as pickers, the debugger client or tree-sitter text objects.
 _Avoid_: helix feature, extra
 
+**Tutor**:
+Vilix’s hands-on lesson, opened as a fresh, unnamed copy to edit. Its English and Korean editions teach the same commands on the same practice text.
+
 **Leader menu**:
 The key menu, opened with the leader key, through which Inherited features without an Oracle binding are reached.
 _Avoid_: space menu, space mode

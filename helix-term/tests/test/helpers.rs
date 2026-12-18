@@ -435,10 +435,12 @@ impl AppBuilder {
         self
     }
 
-    /// The application starts on the lesson, as with `--tutor`.
-    pub fn with_tutor(mut self) -> Self {
-        self.args.load_tutor = true;
-        self
+    /// Parse a full command line, including the program name, as at startup.
+    pub fn from_args(argv: &[&str]) -> anyhow::Result<Self> {
+        Ok(Self {
+            args: Args::parse_from(argv.iter().map(|s| s.to_string()))?,
+            ..Self::default()
+        })
     }
 
     pub fn with_input_text<S: Into<String>>(mut self, input_text: S) -> Self {

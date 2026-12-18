@@ -381,7 +381,7 @@
 | `:reflow` | Hard-wrap the lines of the range, or the current line, to a given width. |
 | `:tree-sitter-subtree`, `:ts-subtree` | Display the smallest tree-sitter subtree that spans the primary selection, primarily for debugging queries. |
 | `:config-reload` | Refresh user config. |
-| `:tutor` | Open the lesson: a new copy of the tutor in a tab page of its own, to edit and to leave with `:q!`. It is no file, and the installed lesson is never written. `vx --tutor` starts on it. |
+| `:tutor` | Open a fresh, unnamed copy of the English Tutor in a new tab page. Edit it and leave with `:q!` without changing the installed lesson. From a shell, run `vx --tutor` for English or `vx --tutor-ko` for Korean. |
 | `:config-open` | Open the user config.toml file. |
 | `:config-open-workspace` | Open the workspace config.toml file. |
 | `:log-open` | Open the vilix log file. |

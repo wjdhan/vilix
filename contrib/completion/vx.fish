@@ -3,7 +3,8 @@
 
 complete -c vx -s h -l help -d "Prints help information"
 complete -c vx -l strict -d "Bail on error for commands that can fail"
-complete -c vx -l tutor -d "Opens the lesson"
+complete -c vx -l tutor -d "Opens the English Tutor"
+complete -c vx -l tutor-ko -d "Opens the Korean Tutor"
 complete -c vx -l health -xa "(__vx_langs_ops)" -d "Checks for errors"
 complete -c vx -l health -xka all -d "Prints all diagnostic informations"
 complete -c vx -l health -xka all-languages -d "Lists all languages"

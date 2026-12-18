@@ -4,13 +4,18 @@ use helix_view::tree::Layout;
 use indexmap::IndexMap;
 use std::path::{Path, PathBuf};
 
+pub enum Tutor {
+    English,
+    Korean,
+}
+
 #[derive(Default)]
 pub struct Args {
     pub display_help: bool,
     pub display_version: bool,
     pub health: bool,
     pub health_arg: Option<String>,
-    pub load_tutor: bool,
+    pub tutor: Option<Tutor>,
     pub fetch_grammars: bool,
     pub build_grammars: bool,
     pub strict: bool,
@@ -26,10 +31,15 @@ pub struct Args {
 }
 
 impl Args {
-    #[allow(clippy::too_many_lines)]
     pub fn parse_args() -> Result<Args> {
+        Self::parse_from(std::env::args())
+    }
+
+    /// Parse the command line, including the program name.
+    #[allow(clippy::too_many_lines)]
+    pub fn parse_from(argv: impl Iterator<Item = String>) -> Result<Args> {
         let mut args = Args::default();
-        let mut argv = std::env::args().peekable();
+        let mut argv = argv.peekable();
         let mut line_number = 0;
 
         let mut insert_file_with_position = |file_with_position: &str| {
@@ -51,7 +61,8 @@ impl Args {
                 "--" => break, // stop parsing at this point treat the remaining as files
                 "--version" => args.display_version = true,
                 "--help" => args.display_help = true,
-                "--tutor" => args.load_tutor = true,
+                "--tutor" => args.tutor = Some(Tutor::English),
+                "--tutor-ko" => args.tutor = Some(Tutor::Korean),
                 "--strict" => args.strict = true,
                 "--vsplit" => match args.split {
                     Some(_) => anyhow::bail!("can only set a split once of a specific type"),

@@ -635,24 +635,37 @@ fn the_shell_completions_name_every_flag_of_the_help() {
         .split(|c: char| c.is_whitespace() || c == ',')
         .filter(|word| word.starts_with("--") && word.len() > 2)
         .collect();
-    for flag in ["--tutor", "--help", "--health", "--log", "--vsplit"] {
+    for flag in [
+        "--tutor",
+        "--tutor-ko",
+        "--help",
+        "--health",
+        "--log",
+        "--vsplit",
+    ] {
         assert!(flags.contains(&flag), "{flag} is not in {flags:?}");
     }
     for shell in ["bash", "elv", "fish", "nu", "zsh"] {
         let completion =
             std::fs::read_to_string(format!("{root}/contrib/completion/vx.{shell}")).unwrap();
         for flag in &flags {
-            // fish writes `-l tutor`
-            let long = format!("-l {}", &flag[2..]);
             // the pinned completions of bash and elvish have no
             // `--working-dir` either
             if *flag == "--working-dir" && ["bash", "elv"].contains(&shell) {
                 continue;
             }
-            assert!(
-                completion.contains(flag) || completion.contains(&long),
-                "vx.{shell} does not complete {flag}"
-            );
+            // Match a complete option: --tutor-ko must not count as --tutor.
+            let found = match shell {
+                "bash" => completion.split([' ', '"']).any(|word| word == *flag),
+                "elv" => completion.contains(&format!("$candidate \"{flag}\"")),
+                "fish" => completion.contains(&format!("-l {} ", &flag[2..])),
+                "nu" => completion
+                    .lines()
+                    .any(|line| line.trim_start().split([',', '(', ':']).next() == Some(*flag)),
+                "zsh" => completion.contains(&format!("\"{flag}[")),
+                _ => unreachable!(),
+            };
+            assert!(found, "vx.{shell} does not complete {flag}");
         }
     }
 }

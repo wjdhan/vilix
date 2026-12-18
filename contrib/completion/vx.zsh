@@ -11,7 +11,8 @@ _vx() {
 		"-vvv[Increase logging verbosity]" \
 		"-V[Prints version information]" \
 		"--version[Prints version information]" \
-		"--tutor[Opens the lesson]" \
+		"--tutor[Opens the English Tutor]" \
+		"--tutor-ko[Opens the Korean Tutor]" \
 		"--health[Checks for errors in editor setup]:language:->health" \
 		"-g[Fetches or builds tree-sitter grammars]:action:->grammar" \
 		"--grammar[Fetches or builds tree-sitter grammars]:action:->grammar" \

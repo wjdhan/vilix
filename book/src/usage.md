@@ -4,7 +4,9 @@ Open a file with `vx notes.txt`. You start in Normal mode. Press `i`, type a lin
 
 ### Learn by doing
 
-Start with `vx --tutor` from a shell. It opens just the lesson, not any files named alongside it. Already in Vilix? Type `:tutor` and press Enter. The lesson opens in a new tab page, leaving your windows in place. Either way you get a fresh, unnamed copy you can edit as you read.
+From a shell, run `vx --tutor` for the English Tutor or `vx --tutor-ko` for the Korean Tutor. Both open just the lesson, not any files named alongside it. The directions differ, but the practice text and keys are the same.
+
+Already in Vilix? Type `:tutor` and press Enter. This always opens the English edition in a new tab page, leaving your windows in place. To start over in Korean, run `vx --tutor-ko` again from a shell. Each time you get a fresh, unnamed copy you can edit as you read.
 
 Hold `j` to reach the introduction. In thirteen chapters you'll go from fixing a letter to combining Vim commands, changing several places in a Range session and working in splits. Edit each arrow line and compare it with the answer underneath. Other exercises use plain lines or temporary windows. You can skip the workspace pickers and the JSON exercise if you don't have files to search or a JSON grammar.
 

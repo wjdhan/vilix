@@ -2,13 +2,13 @@
 # Or add `eval (slurp < ~/$REPOS/vilix/contrib/completion/vx.elv)`
 # Be sure to replace `$REPOS` with something that makes sense for you!
 
-### Renders a pretty completion candidate
+# Elvish 0.17 requires a plain string for &display.
 var candidate = { | _stem  _desc |
-  edit:complex-candidate $_stem &display=(styled $_stem bold)(styled " "$_desc dim)
+  edit:complex-candidate $_stem &display=$_stem" "$_desc
 }
 
 ### These commands will invalidate further input (i.e. not react to them)
-var skips = [ "--tutor" "--help" "--version" "-V" "--health" ]
+var skips = [ "--help" "--version" "-V" "--health" ]
 
 ### Grammar commands
 var grammar = [ "--grammar" "-g" ]
@@ -32,12 +32,12 @@ set edit:completion:arg-completer[vx] = {|@args|
       return
     }
     # When we have --config, we need a file
-    if (has-values $config $args[-2]) {
+    if (has-value $config $args[-2]) {
       edit:complete-filename $args[-1] | each { |v| put $v[stem] }
       return
     }
     # When we have --log, we need a file
-    if (has-values "log" $args[-2]) {
+    if (eq $args[-2] "--log") {
       edit:complete-filename $args[-1] | each { |v| put $v[stem] }
       return
     }
@@ -45,7 +45,8 @@ set edit:completion:arg-completer[vx] = {|@args|
   edit:complete-filename $args[-1] | each { |v| put $v[stem]}
   $candidate "--help" "(Prints help information)"
   $candidate "--strict" "(Bail on error for commands that can fail)"
-  $candidate "--tutor" "(Opens the lesson)"
+  $candidate "--tutor" "(Opens the English Tutor)"
+  $candidate "--tutor-ko" "(Opens the Korean Tutor)"
   $candidate "--version" "(Prints version information)"
   $candidate "--health" "(Checks for errors in editor setup)"
   $candidate "--grammar" "(Fetch or build the tree-sitter grammars)"

@@ -45,7 +45,8 @@ ARGS:
 
 FLAGS:
     -h, --help                     Print help information
-    --tutor                        Open the lesson: a copy of the tutor to edit. No file is opened
+    --tutor                        Open an editable copy of the English Tutor instead of files
+    --tutor-ko                     Open an editable copy of the Korean Tutor instead of files
     --strict                       Bail on error for commands that can fail.
     --health [CATEGORY]            Check for potential errors in editor setup
                                    CATEGORY can be a language or one of 'clipboard', 'languages',

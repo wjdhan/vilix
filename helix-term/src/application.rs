@@ -196,9 +196,10 @@ impl Application {
         let jobs = Jobs::new();
         let data_directory = args.data_directory.clone().or_else(default_data_directory);
 
-        if args.load_tutor {
+        if let Some(tutor) = args.tutor {
             // the lesson alone: files named besides are not opened
-            crate::vim::tutor::open(&mut editor, Action::VerticalSplit).map_err(Error::msg)?;
+            crate::vim::tutor::open(&mut editor, Action::VerticalSplit, tutor)
+                .map_err(Error::msg)?;
         } else if !args.files.is_empty() {
             // the files named on the command line are the argument list
             editor.ex.args = args

@@ -1,6 +1,6 @@
 # vilix
 
-vilix is a terminal editor with Vim's operator-first editing model and Helix's tree-sitter grammars, language-server client, pickers and debugger client. It is a **hard fork** of [Helix](https://github.com/helix-editor/helix), not a keymap for Helix or a frontend for Neovim. Credit for the editor it builds on belongs to the Helix contributors. vilix retains the [Mozilla Public License 2.0](LICENSE).
+vilix is a terminal editor with Vim's operator-first editing model and Helix's tree-sitter grammars, language-server client, pickers and debugger client. It is a **hard fork** of [Helix](https://github.com/helix-editor/helix), an editor by Blaž Hrastnik and contributors. It is not a keymap for Helix or a frontend for Neovim. vilix retains the [Mozilla Public License 2.0](LICENSE).
 
 ## Source versions
 
@@ -36,6 +36,9 @@ vx README.md
 Type `:q` and press Enter to quit. The export lasts only for this shell.
 For a [one-time setup, version selection and troubleshooting](book/src/building-from-source.md),
 see the build guide. Keep the checkout in place while using its runtime.
+
+To practise, run `vx --tutor` for English or `vx --tutor-ko` for Korean.
+Inside Vilix, `:tutor` always opens the English lesson in a new tab page.
 
 See the [book](book/src/title-page.md) for editing examples, configuration and the command reference.
 

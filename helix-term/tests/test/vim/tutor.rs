@@ -1,6 +1,6 @@
-//! Hand-written tests of the lesson (parity ticket 18): `:tutor` and
-//! `--tutor` show a copy of `runtime/tutor` that is edited as any buffer
-//! and is no file. The Oracle has no such command, so there is no Golden.
+//! Hand-written tests of the Tutor (parity ticket 18). Both editions
+//! are editable copies, not files. The Oracle has no such command, so
+//! there is no Golden.
 
 use super::*;
 use helix_view::document::Mode;
@@ -8,6 +8,10 @@ use helix_view::document::Mode;
 /// The lesson as it is installed.
 fn installed() -> String {
     std::fs::read_to_string(helix_loader::runtime_file("tutor")).unwrap()
+}
+
+fn korean() -> String {
+    std::fs::read_to_string(helix_loader::runtime_file("tutor-ko")).unwrap()
 }
 
 fn text(app: &Application) -> String {
@@ -24,8 +28,12 @@ fn message(app: &Application) -> String {
 /// The current buffer is the lesson as it is installed: it has no name
 /// and no change.
 fn is_fresh_lesson(app: &Application) {
+    assert_fresh_copy(app, &installed());
+}
+
+fn assert_fresh_copy(app: &Application, lesson: &str) {
     let doc = helix_view::doc!(app.editor);
-    assert_eq!(doc.text().to_string(), installed());
+    assert_eq!(doc.text().to_string(), lesson);
     assert_eq!(doc.path(), None);
     assert!(!doc.is_modified());
     assert_eq!(app.editor.mode, Mode::Normal);
@@ -115,10 +123,8 @@ async fn a_change_to_the_lesson_is_undone_and_the_next_lesson_is_fresh() -> anyh
 #[tokio::test(flavor = "multi_thread")]
 async fn the_flag_starts_on_the_lesson_alone() -> anyhow::Result<()> {
     let file = helpers::temp_file_with_contents("mine\n")?;
-    let mut app = AppBuilder::new()
-        .with_tutor()
-        .with_file(file.path(), None)
-        .build()?;
+    let mut app =
+        AppBuilder::from_args(&["vx", "--tutor", file.path().to_str().unwrap()])?.build()?;
     test_key_sequences(
         &mut app,
         vec![
@@ -141,6 +147,140 @@ async fn the_flag_starts_on_the_lesson_alone() -> anyhow::Result<()> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+async fn the_last_tutor_flag_before_the_terminator_wins() -> anyhow::Result<()> {
+    let mut app =
+        AppBuilder::from_args(&["vx", "--tutor-ko", "--tutor", "--tutor", "--", "--tutor-ko"])?
+            .build()?;
+    test_key_sequence(&mut app, None, Some(&is_fresh_lesson), false).await?;
+
+    // With no earlier choice, the flag after -- is just a file name.
+    let mut app = AppBuilder::from_args(&["vx", "--", "--tutor-ko"])?.build()?;
+    test_key_sequence(
+        &mut app,
+        None,
+        Some(&|app| {
+            assert!(helix_view::doc!(app.editor)
+                .path()
+                .unwrap()
+                .ends_with("--tutor-ko"));
+        }),
+        false,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn the_korean_tutor_is_a_disposable_copy_and_ex_still_opens_english() -> anyhow::Result<()> {
+    let file = helpers::temp_file_with_contents("mine\n")?;
+    let mut app = AppBuilder::from_args(&[
+        "vx",
+        "--tutor",
+        file.path().to_str().unwrap(),
+        "--tutor-ko",
+        "--tutor-ko",
+        "--",
+        "--tutor",
+    ])?
+    .build()?;
+    let before = korean();
+    let edited = before.split_once('\n').unwrap().1;
+    test_key_sequences(
+        &mut app,
+        vec![
+            (
+                None,
+                Some(&|app| {
+                    assert_fresh_copy(app, &before);
+                    assert_eq!(app.editor.documents().count(), 1);
+                    assert_eq!(app.editor.tree.views().count(), 1);
+                    assert_eq!(app.editor.tree.tab_count(), 1);
+                }),
+            ),
+            (
+                Some("dd"),
+                Some(&|app| {
+                    assert_eq!(text(app), edited);
+                    assert!(helix_view::doc!(app.editor).is_modified());
+                }),
+            ),
+            (Some("u"), Some(&|app| assert_eq!(text(app), before))),
+            (
+                Some("dd:w<ret>"),
+                Some(&|app| assert_eq!(message(app), "E32: No file name")),
+            ),
+            (
+                Some(":tutor<ret>"),
+                Some(&|app| {
+                    is_fresh_lesson(app);
+                    assert_eq!(app.editor.tree.tab_count(), 2);
+                    assert_eq!(others(app), [edited]);
+                }),
+            ),
+            (
+                Some(":q!<ret>"),
+                Some(&|app| {
+                    assert_eq!(text(app), edited);
+                    assert!(helix_view::doc!(app.editor).is_modified());
+                }),
+            ),
+            (Some(":q!<ret>"), None),
+        ],
+        true,
+    )
+    .await?;
+    assert_eq!(korean(), before);
+    assert_eq!(std::fs::read_to_string(file.path())?, "mine\n");
+    let mut fresh = AppBuilder::from_args(&["vx", "--tutor-ko"])?.build()?;
+    test_key_sequence(
+        &mut fresh,
+        None,
+        Some(&|app| assert_fresh_copy(app, &before)),
+        false,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn unreadable_korean_tutor_reports_its_path_instead_of_opening_english() -> anyhow::Result<()>
+{
+    const CHILD: &str = "VILIX_TEST_TUTOR_CHILD";
+    if std::env::var_os(CHILD).is_some() {
+        assert_eq!(installed(), "English\n");
+        let err = AppBuilder::from_args(&["vx", "--tutor-ko"])?
+            .build()
+            .err()
+            .expect("an unreadable Tutor must fail startup");
+        eprintln!("{err}");
+        return Ok(());
+    }
+
+    // Cargo's sibling runtime precedes even VILIX_RUNTIME. Redirect it
+    // in a fresh process, before the first runtime lookup.
+    let dir = tempfile::tempdir()?;
+    let runtime = dir.path().join("runtime");
+    std::fs::create_dir(&runtime)?;
+    std::fs::write(runtime.join("tutor"), "English\n")?;
+    let path = runtime.join("tutor-ko");
+    std::fs::write(&path, [0xff])?; // invalid UTF-8, even when run as root
+    let child = std::process::Command::new(std::env::current_exe()?)
+        .args([
+            "--exact",
+            "test::vim::tutor::unreadable_korean_tutor_reports_its_path_instead_of_opening_english",
+            "--nocapture",
+        ])
+        .env(CHILD, "1")
+        .env("CARGO_MANIFEST_DIR", dir.path().join("helix-term"))
+        .output()?;
+    assert!(child.status.success(), "{child:?}");
+    let expected = format!("E484: Can't open file {}:", path.display());
+    assert!(
+        String::from_utf8_lossy(&child.stderr).contains(&expected),
+        "{child:?}"
+    );
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread")]
 async fn ex_tutor_takes_no_range_and_no_argument() -> anyhow::Result<()> {
     let mut app = AppBuilder::new().with_input_text("#[m|]#ine\n").build()?;
     test_key_sequences(
@@ -159,6 +299,43 @@ async fn ex_tutor_takes_no_range_and_no_argument() -> anyhow::Result<()> {
                     assert!(app.editor.is_err());
                     assert_eq!(text(app), "mine\n");
                 }),
+            ),
+        ],
+        false,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn tutor_help_distinguishes_the_english_and_korean_startup_commands() -> anyhow::Result<()> {
+    let mut app = AppBuilder::from_args(&["vx", "--tutor-ko"])?.build()?;
+    test_key_sequences(
+        &mut app,
+        vec![
+            (
+                Some(":help :tutor<ret>"),
+                Some(&|app| {
+                    let row = helix_term::vim::marks::cursor_pos(&app.editor).0;
+                    let help = text(app);
+                    let mut lines = help.lines().skip(row);
+                    assert!(lines.next().unwrap().contains("*:tutor*"));
+                    let entry = lines
+                        .take_while(|line| !line.is_empty())
+                        .flat_map(str::split_whitespace)
+                        .collect::<Vec<_>>()
+                        .join(" ");
+                    for term in [
+                        "English Tutor",
+                        "`vx --tutor` for English",
+                        "`vx --tutor-ko` for Korean",
+                    ] {
+                        assert!(entry.contains(term), "missing {term} in {entry}");
+                    }
+                }),
+            ),
+            (
+                Some(":q<ret>"),
+                Some(&|app| assert_fresh_copy(app, &korean())),
             ),
         ],
         false,
@@ -195,7 +372,11 @@ fn exercises(lesson: &str) -> Vec<(String, String)> {
 
 #[test]
 fn each_chapter_ends_with_a_recap_after_its_exercises() {
-    let lesson = installed();
+    check_recaps(&installed(), |n| format!("CHAPTER {n} RECAP"));
+    check_recaps(&korean(), |n| format!("{n}장 복습"));
+}
+
+fn check_recaps(lesson: &str, expected: impl Fn(usize) -> String) {
     let mut chapter = 1;
     let mut has_exercise = false;
     for line in lesson.lines() {
@@ -203,8 +384,8 @@ fn each_chapter_ends_with_a_recap_after_its_exercises() {
             has_exercise = true;
         }
         let heading = line.trim_matches('=').trim();
-        if heading.starts_with("CHAPTER ") {
-            assert_eq!(heading, format!("CHAPTER {chapter} RECAP"));
+        if heading.starts_with("CHAPTER ") || heading.ends_with("장 복습") {
+            assert_eq!(heading, expected(chapter));
             assert_eq!(
                 has_exercise,
                 matches!(chapter, 1..=10 | 12),
@@ -218,10 +399,88 @@ fn each_chapter_ends_with_a_recap_after_its_exercises() {
     assert!(!has_exercise, "exercise after the last recap");
 }
 
+/// Section numbers and chapter recaps in reading order.
+fn outline(lesson: &str) -> Vec<&str> {
+    lesson
+        .lines()
+        .filter(|line| line.starts_with("= "))
+        .filter_map(|line| {
+            let title = line.trim_matches('=').trim();
+            if let Some(number) = title
+                .strip_prefix("CHAPTER ")
+                .and_then(|s| s.strip_suffix(" RECAP"))
+            {
+                return Some(number);
+            }
+            if let Some(number) = title.strip_suffix("장 복습") {
+                return Some(number);
+            }
+            title
+                .split_whitespace()
+                .next()
+                .filter(|s| s.starts_with(|c: char| c.is_ascii_digit()))
+        })
+        .collect()
+}
+
+#[test]
+fn the_korean_lesson_preserves_the_route_and_drills() {
+    let english = installed();
+    let lesson = korean();
+    let route = outline(&lesson);
+    assert_eq!(route, outline(&english));
+    assert_eq!(route.iter().filter(|id| id.contains('.')).count(), 56);
+    assert_eq!(exercises(&lesson), exercises(&english));
+    // The logo, diagram and plain rows also have meaningful spacing.
+    assert_eq!(
+        lesson.lines().take(5).collect::<Vec<_>>(),
+        english.lines().take(5).collect::<Vec<_>>()
+    );
+    for block in [
+        "             k\n         h   *   l\n             j",
+        "    Noon",
+        "    Midday",
+        "    lake-side trail",
+        "    NW  NE\n    SW  SE",
+        "    START HERE\n    finch-A    finch-B    finch-C\n    STOP HERE",
+        "    red:blue:green:gold",
+        "    Turn left\n    at dusk.",
+        "    Supplies\n    lantern",
+        "    fern-A    ferns    fern-B",
+        "    Quay\n       ~ ~ ~ ~ ~\n                 island",
+        "    Jetty\n                 lighthouse",
+        "    nest((egg))!",
+        "    Dock",
+    ] {
+        let rows = format!("\n{block}\n");
+        assert!(english.contains(&rows) && lesson.contains(&rows), "{block}");
+    }
+    // Outside the Korean directions, keep only rows from the original.
+    for line in lesson
+        .lines()
+        .filter(|s| !s.chars().any(|c| ('가'..='힣').contains(&c)))
+    {
+        assert!(
+            english.lines().any(|row| row == line),
+            "unexpected row: {line}"
+        );
+    }
+    let (keys, commands) = check_keys_and_commands(&lesson);
+    let (original_keys, original_commands) = check_keys_and_commands(&english);
+    for key in original_keys {
+        assert!(keys.contains(&key), "{key} is not in the Korean lesson");
+    }
+    for command in original_commands {
+        assert!(
+            commands.contains(&command),
+            "{command} is not in the Korean lesson"
+        );
+    }
+}
+
 /// The lesson with every exercise done: each line to practise on reads
 /// as the line below it, and no other line differs.
-fn done() -> String {
-    let lesson = installed();
+fn done(lesson: &str) -> String {
     let lines: Vec<&str> = lesson.lines().collect();
     let mut done = String::new();
     for (at, line) in lines.iter().enumerate() {
@@ -260,21 +519,26 @@ fn assert_match(app: &Application, expected: &str) {
     assert_eq!(line[column..].split_whitespace().next(), Some(expected));
 }
 
-fn back_in_lesson(app: &Application, word: &str) {
+fn back_in_lesson(app: &Application, lesson: &str, word: &str) {
     assert_eq!(app.editor.tree.views().count(), 1);
     assert_eq!(app.editor.mode, Mode::Normal);
-    assert_eq!(text(app), installed());
+    assert_eq!(text(app), lesson);
     assert_match(app, word);
 }
 
 #[tokio::test(flavor = "multi_thread")]
 async fn comments_toggle_in_the_scratch_window_only() -> anyhow::Result<()> {
-    let mut app = AppBuilder::new().with_tutor().build()?;
+    toggle_comments("--tutor", &installed()).await?;
+    toggle_comments("--tutor-ko", &korean()).await
+}
+
+async fn toggle_comments(flag: &str, lesson: &str) -> anyhow::Result<()> {
+    let mut app = AppBuilder::from_args(&["vx", flag])?.build()?;
     test_key_sequences(
         &mut app,
         vec![
             (
-                Some("/COMMENT ONE LINE<ret>:new<ret>:set filetype=python<ret>"),
+                Some("/11.1<ret>:new<ret>:set filetype=python<ret>"),
                 Some(&|app| {
                     assert_eq!(app.editor.tree.views().count(), 2);
                     assert_eq!(text(app), "\n");
@@ -282,7 +546,7 @@ async fn comments_toggle_in_the_scratch_window_only() -> anyhow::Result<()> {
             ),
             (
                 Some("ilamp = 1<ret>bell = 0<esc><C-w>p"),
-                Some(&|app| assert_match(app, "COMMENT")),
+                Some(&|app| assert_match(app, "11.1")),
             ),
             (
                 Some("<C-w>pgcc"),
@@ -302,7 +566,7 @@ async fn comments_toggle_in_the_scratch_window_only() -> anyhow::Result<()> {
             ),
             (
                 Some(":q!<ret>"),
-                Some(&|app| back_in_lesson(app, "COMMENT")),
+                Some(&|app| back_in_lesson(app, lesson, "11.1")),
             ),
         ],
         false,
@@ -312,12 +576,22 @@ async fn comments_toggle_in_the_scratch_window_only() -> anyhow::Result<()> {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn splits_return_to_the_lesson_and_leave_other_work_alone() -> anyhow::Result<()> {
-    let mut app = AppBuilder::new().with_input_text("#[m|]#ine\n").build()?;
+    let mut app = AppBuilder::from_args(&["vx"])?
+        .with_input_text("#[m|]#ine\n")
+        .build()?;
+    split_windows(&mut app, "x:tutor<ret>", &installed()).await?;
+
+    // Korean opens at startup, so create the other tab afterwards.
+    let mut app = AppBuilder::from_args(&["vx", "--tutor-ko"])?.build()?;
+    split_windows(&mut app, ":tabnew<ret>imine<esc>0xgT", &korean()).await
+}
+
+async fn split_windows(app: &mut Application, setup: &str, lesson: &str) -> anyhow::Result<()> {
     test_key_sequences(
-        &mut app,
+        app,
         vec![
             (
-                Some("x:tutor<ret>/VISIT AN EMPTY WINDOW<ret><C-w>n"),
+                Some(&format!("{setup}/13.1<ret><C-w>n")),
                 Some(&|app| {
                     assert_eq!(app.editor.tree.views().count(), 2);
                     assert_eq!(text(app), "\n");
@@ -326,12 +600,15 @@ async fn splits_return_to_the_lesson_and_leave_other_work_alone() -> anyhow::Res
             (
                 Some("<C-w>j"),
                 Some(&|app| {
-                    assert_eq!(text(app), installed());
-                    assert_match(app, "VISIT");
+                    assert_eq!(text(app), lesson);
+                    assert_match(app, "13.1");
                 }),
             ),
             (Some("<C-w>k"), Some(&|app| assert_eq!(text(app), "\n"))),
-            (Some("<C-w>c"), Some(&|app| back_in_lesson(app, "VISIT"))),
+            (
+                Some("<C-w>c"),
+                Some(&|app| back_in_lesson(app, lesson, "13.1")),
+            ),
             // A split of this buffer shows the same edit in both windows.
             (
                 Some("/Dock<ret><C-w>srR"),
@@ -343,7 +620,7 @@ async fn splits_return_to_the_lesson_and_leave_other_work_alone() -> anyhow::Res
             (Some("<C-w>j"), Some(&|app| assert_match(app, "Rock"))),
             (
                 Some("<C-w>ku<C-w>c"),
-                Some(&|app| back_in_lesson(app, "Dock")),
+                Some(&|app| back_in_lesson(app, lesson, "Dock")),
             ),
             (
                 Some(":q!<ret>"),
@@ -355,20 +632,34 @@ async fn splits_return_to_the_lesson_and_leave_other_work_alone() -> anyhow::Res
     .await
 }
 
-/// The keys the lesson tells to type do what it says they do, exercise by
-/// exercise, and change no other line.
+/// The same keystrokes leave only the practice rows changed in each edition.
+#[tokio::test(flavor = "multi_thread")]
+async fn the_korean_steps_leave_only_the_exercises_changed() -> anyhow::Result<()> {
+    walk_lesson("--tutor-ko", &korean()).await
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn the_steps_of_the_lesson_leave_each_line_as_the_lesson_shows_it() -> anyhow::Result<()> {
+    walk_lesson("--tutor", &installed()).await
+}
+
+async fn walk_lesson(flag: &str, lesson: &str) -> anyhow::Result<()> {
     // The deletion exercise is restored; all other pairs change.
-    let todo = exercises(&installed());
+    let todo = exercises(lesson);
     assert_eq!(todo.len(), 27);
     assert_eq!(todo.iter().filter(|(now, shown)| now != shown).count(), 26);
-
-    let mut app = AppBuilder::new().with_tutor().build()?;
+    let expected = done(lesson);
+    let mut app = AppBuilder::from_args(&["vx", flag])?.build()?;
     test_key_sequences(
         &mut app,
         vec![
-            // 1: cancel an Ex line, then fix an extra letter and a gap
+            // 1: follow the diagram, cancel an Ex line, then fix a letter and a gap.
+            (
+                Some("/h   \\*<ret>013lj"),
+                Some(&|app| assert_match(app, "j")),
+            ),
+            (Some("k4l"), Some(&|app| assert_match(app, "l"))),
+            (Some("4h"), Some(&|app| assert_match(app, "*"))),
             (
                 Some(":q!<esc>/bassket<ret>llx"),
                 Some(&|app| {
@@ -410,10 +701,16 @@ async fn the_steps_of_the_lesson_leave_each_line_as_the_lesson_shows_it() -> any
                 Some("kODawn<esc>"),
                 Some(&|app| assert!(text(app).contains("\n    Dawn\n    Midday\n    Dusk\n"))),
             ),
-            // 3: Operator + Motion, change inside a word and repeat,
-            // then select the text before deleting it.
+            // 3: word and WORD Motions on the sign, then combine with Operators.
             (
-                Some("uu/spare plates<ret>dw"),
+                Some("uu/lake-side<ret>ebw"),
+                Some(&|app| assert_match(app, "-side")),
+            ),
+            (Some("w"), Some(&|app| assert_match(app, "side"))),
+            (Some("bb2w"), Some(&|app| assert_match(app, "side"))),
+            (Some("bbEBW"), Some(&|app| assert_match(app, "trail"))),
+            (
+                Some("/spare plates<ret>dw"),
                 Some(&|app| assert_eq!(practice(app, "Stack"), "Stack the plates.")),
             ),
             (
@@ -433,9 +730,26 @@ async fn the_steps_of_the_lesson_leave_each_line_as_the_lesson_shows_it() -> any
                 Some("d"),
                 Some(&|app| assert_eq!(practice(app, "Fold"), "Fold the map.")),
             ),
+            // Look at both rows, then just the left column. Don't edit the table.
+            (
+                Some("/NW  NE<ret>Vj"),
+                Some(&|app| assert_eq!(app.editor.mode, Mode::VisualLine)),
+            ),
+            (
+                Some("<esc>k^<C-v>jl"),
+                Some(&|app| {
+                    let (view, doc) = helix_view::current_ref!(app.editor);
+                    let column: Vec<_> = doc
+                        .selection(view.id)
+                        .fragments(doc.text().slice(..))
+                        .collect();
+                    assert_eq!(column, ["NW", "SW"]);
+                    assert_eq!(app.editor.mode, Mode::VisualBlock);
+                }),
+            ),
             // 4: even the pair whose answer is identical must be edited
             (
-                Some("/Delete this<ret>dd"),
+                Some("<esc>/Delete this<ret>dd"),
                 Some(&|app| assert_eq!(practice(app, "Delete"), "")),
             ),
             (
@@ -469,6 +783,7 @@ async fn the_steps_of_the_lesson_leave_each_line_as_the_lesson_shows_it() -> any
                 Some(&|app| assert_match(app, "finch-B")),
             ),
             (Some("N"), Some(&|app| assert_match(app, "finch-C"))),
+            (Some("j"), None),
             // 5: preview, cancel back to the Visual line, then re-enter
             (
                 Some("/red kite<ret>V\\mmred"),
@@ -690,7 +1005,7 @@ async fn the_steps_of_the_lesson_leave_each_line_as_the_lesson_shows_it() -> any
                 Some("/parcels<ret>ds["),
                 Some(&|app| {
                     assert_eq!(practice(app, "Six"), "Six parcels.");
-                    assert_eq!(text(app), done());
+                    assert_eq!(text(app), expected);
                 }),
             ),
             // Syntax: a buffer with a grammar, the syntax node, its siblings
@@ -721,7 +1036,7 @@ async fn the_steps_of_the_lesson_leave_each_line_as_the_lesson_shows_it() -> any
                 Some(":q!<ret>"),
                 Some(&|app| {
                     assert_eq!(app.editor.tree.views().count(), 1);
-                    assert_eq!(text(app), done());
+                    assert_eq!(text(app), expected);
                 }),
             ),
             // Options: pairs for as long as they are asked for
@@ -740,14 +1055,14 @@ async fn the_steps_of_the_lesson_leave_each_line_as_the_lesson_shows_it() -> any
             (
                 Some("u:set-option auto-pairs false<ret>"),
                 Some(&|app| {
-                    assert_eq!(text(app), done());
+                    assert_eq!(text(app), expected);
                 }),
             ),
             (
                 Some(":get-option auto-pairs<ret>"),
                 Some(&|app| {
                     assert_eq!(message(app), "false");
-                    assert_eq!(text(app), done());
+                    assert_eq!(text(app), expected);
                     let shown = exercises(&text(app));
                     assert!(shown.iter().all(|(now, shown)| now == shown));
                 }),
@@ -762,18 +1077,18 @@ async fn the_steps_of_the_lesson_leave_each_line_as_the_lesson_shows_it() -> any
 /// key is a mapping of the Leader menu or the start of some, and every Ex
 /// command is one. The lesson fits a terminal of 80 columns beside the
 /// line numbers.
-#[test]
-fn the_lesson_writes_keys_and_commands_that_vilix_has() {
+fn check_keys_and_commands(lesson: &str) -> (Vec<&str>, Vec<&str>) {
+    use helix_core::unicode::width::UnicodeWidthStr;
     use helix_term::vim::ex::names::{find, Found};
 
-    let lesson = installed();
-    assert_eq!(
-        lesson
-            .lines()
-            .filter(|line| line.chars().count() > 72)
-            .count(),
-        0
-    );
+    for (i, line) in lesson.lines().enumerate() {
+        assert!(
+            line.width() <= 72,
+            "line {} is {} cells: {line}",
+            i + 1,
+            line.width()
+        );
+    }
     let menu: Vec<String> = helix_view::mappings::LEADER_MENU
         .iter()
         .map(|(keys, ..)| format!("\\{keys}"))
@@ -806,6 +1121,14 @@ fn the_lesson_writes_keys_and_commands_that_vilix_has() {
             commands.push(name);
         }
     }
+    (keys, commands)
+}
+
+#[test]
+fn the_lesson_writes_keys_and_commands_that_vilix_has() {
+    let lesson = installed();
+    assert!(lesson.lines().all(|line| line.chars().count() <= 72));
+    let (keys, commands) = check_keys_and_commands(&lesson);
     // the routes the lesson is there to teach are among them
     for key in ["\\?", "\\f", "\\/", "\\'", "\\to", "\\ti", "\\m", "\\]f"] {
         assert!(keys.contains(&key), "{key} is not in the lesson");

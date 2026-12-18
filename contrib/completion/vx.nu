@@ -16,7 +16,8 @@ def grammar_categories [] { ["fetch", "build"] }
 export extern vx [
     --help(-h),                                 # Prints help information
     --strict,                                   # Bail on error for commands that can fail
-    --tutor,                                    # Opens the lesson
+    --tutor,                                    # Opens the English Tutor
+    --tutor-ko,                                 # Opens the Korean Tutor
     --health: string@health_categories,         # Checks for potential errors in editor setup
     --grammar(-g): string@grammar_categories,   # Fetches or builds tree-sitter grammars listed in `languages.toml`
     --config(-c): glob,                         # Specifies a file to use for configuration

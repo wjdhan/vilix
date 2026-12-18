@@ -1,27 +1,27 @@
-//! The lesson (parity ticket 18): `:tutor` and `vx --tutor`.
+//! The lesson (parity ticket 18): `:tutor`, `vx --tutor` and `vx --tutor-ko`.
 //!
-//! The lesson is the file `tutor` of the runtime directory. What is shown
+//! The lesson is `tutor` or `tutor-ko` in the runtime. What is shown
 //! is a buffer with the text of that file and no name, made anew each
 //! time: it is edited and undone as any buffer, and no write reaches the
 //! installed file.
 
-use crate::{compositor, ui::PromptEvent};
+use crate::{args::Tutor, compositor, ui::PromptEvent};
 use helix_core::{command_line::Args, Rope};
 use helix_view::{editor::Action, Document, Editor};
 
-/// The name of the lesson in a runtime directory.
-const FILE: &str = "tutor";
-
 /// The text of the installed lesson.
-fn lesson() -> Result<String, String> {
-    let path = helix_loader::runtime_file(FILE);
+fn lesson(tutor: Tutor) -> Result<String, String> {
+    let path = helix_loader::runtime_file(match tutor {
+        Tutor::English => "tutor",
+        Tutor::Korean => "tutor-ko",
+    });
     std::fs::read_to_string(&path)
         .map_err(|err| format!("E484: Can't open file {}: {err}", path.display()))
 }
 
 /// Shows a new copy of the lesson in a window that `action` makes.
-pub fn open(editor: &mut Editor, action: Action) -> Result<(), String> {
-    let text = lesson()?;
+pub fn open(editor: &mut Editor, action: Action, tutor: Tutor) -> Result<(), String> {
+    let text = lesson(tutor)?;
     let doc = Document::from(
         Rope::from(text),
         None,
@@ -49,7 +49,7 @@ pub(crate) fn ex_tutor(
     }
     let after = editor.tree.tab_index() + 1;
     let previous = editor.tree.redirect_split_to_tab(Some(after));
-    let opened = open(editor, Action::HorizontalSplit);
+    let opened = open(editor, Action::HorizontalSplit, Tutor::English);
     editor.tree.redirect_split_to_tab(previous);
     if let Err(message) = opened {
         editor.set_error(message);
