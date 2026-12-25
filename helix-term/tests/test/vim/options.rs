@@ -5,7 +5,7 @@
 //!
 //! What `:set` shows and reports is a message, which no Golden records. The
 //! values expected here were read off Neovim 0.11.5 started with
-//! `nvim --clean`, running the same commands.
+//! `nvim --clean`, except where the Product defaults differ (ADR 0009).
 
 use super::*;
 
@@ -98,16 +98,30 @@ async fn set_switches_a_boolean_option_on_off_and_over() -> anyhow::Result<()> {
             &["set expandtab", "set noexpandtab", "set expandtab?"],
             "noexpandtab",
         ),
-        (&["set invexpandtab", "set expandtab?"], "  expandtab"),
-        (&["set expandtab!", "set expandtab?"], "  expandtab"),
         (
-            &["set expandtab!", "set expandtab!", "set expandtab?"],
+            &["set noexpandtab", "set invexpandtab", "set expandtab?"],
+            "  expandtab",
+        ),
+        (
+            &["set noexpandtab", "set expandtab!", "set expandtab?"],
+            "  expandtab",
+        ),
+        (
+            &[
+                "set noexpandtab",
+                "set expandtab!",
+                "set expandtab!",
+                "set expandtab?",
+            ],
             "noexpandtab",
         ),
-        (&["set noexpandtab!", "set expandtab?"], "  expandtab"),
         (
-            &["set expandtab", "set expandtab&", "set expandtab?"],
-            "noexpandtab",
+            &["set noexpandtab", "set noexpandtab!", "set expandtab?"],
+            "  expandtab",
+        ),
+        (
+            &["set noexpandtab", "set expandtab&", "set expandtab?"],
+            "  expandtab",
         ),
         // a boolean option takes no value, a number option no `no`
         (&["set expandtab=1"], "E474: Invalid argument: expandtab=1"),
@@ -124,18 +138,27 @@ async fn set_switches_a_boolean_option_on_off_and_over() -> anyhow::Result<()> {
 #[tokio::test(flavor = "multi_thread")]
 async fn set_gives_a_number_option_a_value() -> anyhow::Result<()> {
     check(&[
-        (&["set tabstop?"], "  tabstop=8"),
+        (&["set tabstop?"], "  tabstop=4"),
         // the name alone shows the value too
-        (&["set tabstop"], "  tabstop=8"),
-        (&["set tabstop=4", "set tabstop?"], "  tabstop=4"),
+        (&["set tabstop"], "  tabstop=4"),
+        (&["set tabstop=8", "set tabstop?"], "  tabstop=8"),
         (&["set tabstop:3", "set tabstop?"], "  tabstop=3"),
         (&["set tabstop=0x10", "set tabstop?"], "  tabstop=16"),
-        (&["set tabstop+=4", "set tabstop?"], "  tabstop=12"),
-        (&["set tabstop-=4", "set tabstop?"], "  tabstop=4"),
-        (&["set tabstop^=2", "set tabstop?"], "  tabstop=16"),
         (
-            &["set tabstop=4", "set tabstop&", "set tabstop?"],
-            "  tabstop=8",
+            &["set tabstop=8", "set tabstop+=4", "set tabstop?"],
+            "  tabstop=12",
+        ),
+        (
+            &["set tabstop=8", "set tabstop-=4", "set tabstop?"],
+            "  tabstop=4",
+        ),
+        (
+            &["set tabstop=8", "set tabstop^=2", "set tabstop?"],
+            "  tabstop=16",
+        ),
+        (
+            &["set tabstop=8", "set tabstop&", "set tabstop?"],
+            "  tabstop=4",
         ),
     ])
     .await
@@ -199,6 +222,7 @@ async fn set_takes_several_options_on_one_line() -> anyhow::Result<()> {
     check(&[
         (
             &[
+                "set ts=8 noet",
                 "set tabstop=4 shiftwidth=2 expandtab",
                 "set tabstop? shiftwidth? expandtab?",
             ],
@@ -217,11 +241,75 @@ async fn set_alone_lists_the_options_that_differ_from_their_default() -> anyhow:
     check(&[
         (&["set"], "--- Options ---"),
         (
-            &["set tabstop=4 shiftwidth=2 expandtab", "set"],
-            "--- Options ---  tabstop=4  shiftwidth=2  expandtab",
+            &["set tabstop=8 shiftwidth=2 noexpandtab", "set"],
+            "--- Options ---  tabstop=8  shiftwidth=2  noexpandtab",
         ),
     ])
     .await
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn number_resets_and_differences_use_the_product_default() -> anyhow::Result<()> {
+    assert_eq!(
+        messages_in(
+            app()?,
+            &[
+                &["set nu?"],
+                &["set"],
+                &["set nu!", "set"],
+                &["set nu&", "set nu?"],
+                &["set nonu nu&vi", "set nu?"],
+                &["set nonu nu&vim", "set nu?"],
+                &["set nonu all&", "set nu?"],
+                &["set"],
+            ],
+        )
+        .await?,
+        [
+            "  number",
+            "--- Options ---",
+            "--- Options ---  nonumber",
+            "  number",
+            "  number",
+            "  number",
+            "  number",
+            "--- Options ---",
+        ]
+    );
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn configuring_line_numbers_does_not_redefine_their_defaults() -> anyhow::Result<()> {
+    let mut config = helpers::test_config();
+    config.editor.options.number = false;
+    config.editor.options.relativenumber = false;
+    let app = AppBuilder::new().with_config(config).build()?;
+    assert_eq!(
+        messages_in(
+            app,
+            &[
+                &["set nu? rnu?"],
+                &["set"],
+                &["setlocal nu& rnu&vi", "setlocal"],
+                &["setglobal"],
+                &["setglobal nu& rnu&vim", "setglobal"],
+                &["set nornu", "set rnu&", "set rnu?"],
+                &["set nornu", "set all&", "set rnu?"],
+            ],
+        )
+        .await?,
+        [
+            "nonumber  norelativenumber",
+            "--- Options ---  nonumber  norelativenumber",
+            "--- Options ---",
+            "--- Options ---  nonumber  norelativenumber",
+            "--- Options ---",
+            "  relativenumber",
+            "  relativenumber",
+        ]
+    );
+    Ok(())
 }
 
 #[tokio::test(flavor = "multi_thread")]
@@ -254,13 +342,13 @@ async fn an_invalid_value_is_refused_and_changes_nothing() -> anyhow::Result<()>
             &["set tabstop=0"],
             "E487: Argument must be positive: tabstop=0",
         ),
-        (&["set tabstop=0", "set tabstop?"], "  tabstop=8"),
+        (&["set tabstop=0", "set tabstop?"], "  tabstop=4"),
         (&["set ts=-1"], "E487: Argument must be positive: ts=-1"),
         (&["set sw=-1"], "E487: Argument must be positive: sw=-1"),
         (&["set tw=-1"], "E487: Argument must be positive: tw=-1"),
         (&["set ts=abc"], "E521: Number required after =: ts=abc"),
         (&["set ts="], "E521: Number required after =: ts="),
-        (&["set ts=abc", "set ts?"], "  tabstop=8"),
+        (&["set ts=abc", "set ts?"], "  tabstop=4"),
         (&["set ff=foo"], "E474: Invalid argument: ff=foo"),
         (&["set ff=foo", "set ff?"], "  fileformat=unix"),
         (&["set fo=Z"], "E539: Illegal character <Z>: fo=Z"),
@@ -283,9 +371,9 @@ async fn an_invalid_value_is_refused_and_changes_nothing() -> anyhow::Result<()>
 #[tokio::test(flavor = "multi_thread")]
 async fn an_error_ends_the_line_at_the_wrong_argument() -> anyhow::Result<()> {
     check(&[
-        (&["set ts=4 foo sw=2"], "E518: Unknown option: foo"),
-        (&["set ts=4 foo sw=2", "set ts?"], "  tabstop=4"),
-        (&["set ts=4 foo sw=2", "set sw?"], "  shiftwidth=8"),
+        (&["set ts=6 foo sw=2"], "E518: Unknown option: foo"),
+        (&["set ts=6 foo sw=2", "set ts?"], "  tabstop=6"),
+        (&["set ts=6 foo sw=2", "set sw?"], "  shiftwidth=4"),
     ])
     .await
 }
@@ -379,9 +467,12 @@ async fn short_names_are_accepted_wherever_a_long_name_is() -> anyhow::Result<()
 
     check(&[
         (&["set noet", "set et", "set et?"], "  expandtab"),
-        (&["set invet", "set et!", "set et?"], "noexpandtab"),
-        (&["setlocal ts=4", "setlocal ts?"], "  tabstop=4"),
-        (&["setglobal ts=4", "setglobal ts?"], "  tabstop=4"),
+        (
+            &["set noet", "set invet", "set et!", "set et?"],
+            "noexpandtab",
+        ),
+        (&["setlocal ts=6", "setlocal ts?"], "  tabstop=6"),
+        (&["setglobal ts=6", "setglobal ts?"], "  tabstop=6"),
         (&["set fo+=r", "set fo?"], "  formatoptions=tcqjr"),
     ])
     .await
@@ -461,13 +552,18 @@ const ORACLE: &[(&str, &str)] = &[
     ("foldclose", ""),
 ];
 
-/// Out of the box, every option that changes what a key does has the value
-/// it has in `nvim --clean`.
+/// Check the full option inventory against the Oracle, allowing only the
+/// six Product defaults in ADR 0009.
 #[tokio::test(flavor = "multi_thread")]
-async fn the_defaults_of_key_affecting_options_are_those_of_the_oracle() -> anyhow::Result<()> {
-    // The defaults that are not the Oracle's, by the spec: line numbers are
-    // on, as in Helix. `number` only draws; no key reads it.
-    const DISPLAY_ONLY: &[(&str, &str)] = &[("number", "true")];
+async fn only_approved_product_defaults_differ_from_the_oracle() -> anyhow::Result<()> {
+    const PRODUCT_DEFAULTS: &[(&str, &str)] = &[
+        ("number", "true"),
+        ("relativenumber", "true"),
+        ("expandtab", "true"),
+        ("shiftwidth", "4"),
+        ("tabstop", "4"),
+        ("scrolloff", "3"),
+    ];
     // `scroll` is 0 until it is set, which means half the height of the
     // window, as in vim; the Oracle reports that half, 11 of 22 lines.
     const DERIVED: &[(&str, &str)] = &[("scroll", "0")];
@@ -492,7 +588,7 @@ async fn the_defaults_of_key_affecting_options_are_those_of_the_oracle() -> anyh
             continue;
         }
         let opt = Opt::named(name).unwrap_or_else(|| panic!("no option `{name}`"));
-        let expected = DISPLAY_ONLY
+        let expected = PRODUCT_DEFAULTS
             .iter()
             .chain(DERIVED)
             .find(|(other, _)| other == name)
@@ -504,23 +600,23 @@ async fn the_defaults_of_key_affecting_options_are_those_of_the_oracle() -> anyh
         };
         assert_eq!(value, expected, "the default of `{name}`");
     }
-    // auto-pairs are no vim option; the Oracle pairs nothing
-    assert!(app.editor.auto_pairs.is_none());
+    // Pairing is an editor setting, not a seventh Vim option.
+    assert!(Opt::named("auto-pairs").is_none());
     Ok(())
 }
 
 #[tokio::test(flavor = "multi_thread")]
 async fn setlocal_and_setglobal_keep_to_the_scope_of_a_buffer_option() -> anyhow::Result<()> {
     check(&[
-        (&["setlocal ts=4", "setlocal ts?"], "  tabstop=4"),
-        (&["setlocal ts=4", "setglobal ts?"], "  tabstop=8"),
-        (&["setglobal ts=4", "setlocal ts?"], "  tabstop=8"),
-        (&["setglobal ts=4", "setglobal ts?"], "  tabstop=4"),
-        (&["set ts=4", "setglobal ts?"], "  tabstop=4"),
-        (&["set ts=4", "setlocal ts?"], "  tabstop=4"),
+        (&["setlocal ts=8", "setlocal ts?"], "  tabstop=8"),
+        (&["setlocal ts=8", "setglobal ts?"], "  tabstop=4"),
+        (&["setglobal ts=8", "setlocal ts?"], "  tabstop=4"),
+        (&["setglobal ts=8", "setglobal ts?"], "  tabstop=8"),
+        (&["set ts=8", "setglobal ts?"], "  tabstop=8"),
+        (&["set ts=8", "setlocal ts?"], "  tabstop=8"),
         // a new buffer starts from the global value
-        (&["setglobal ts=4", "new", "setlocal ts?"], "  tabstop=4"),
-        (&["setlocal ts=4", "new", "setlocal ts?"], "  tabstop=8"),
+        (&["setglobal ts=8", "new", "setlocal ts?"], "  tabstop=8"),
+        (&["setlocal ts=8", "new", "setlocal ts?"], "  tabstop=4"),
     ])
     .await
 }
@@ -571,7 +667,7 @@ async fn a_global_option_has_one_value_for_every_set_command() -> anyhow::Result
 async fn a_global_local_option_is_overridden_by_setlocal_only() -> anyhow::Result<()> {
     check(&[
         (&["setlocal so=5", "setlocal so?"], "  scrolloff=5"),
-        (&["setlocal so=5", "setglobal so?"], "  scrolloff=0"),
+        (&["setlocal so=5", "setglobal so?"], "  scrolloff=3"),
         (&["setlocal so=5", "set so?"], "  scrolloff=5"),
         // -1 is how `:setlocal` shows that the window overrides nothing
         (&["setglobal so=7", "setlocal so?"], "  scrolloff=-1"),
@@ -588,10 +684,39 @@ async fn a_global_local_option_is_overridden_by_setlocal_only() -> anyhow::Resul
         ),
         (
             &["setlocal so=5", "setlocal so<", "set so?"],
-            "  scrolloff=0",
+            "  scrolloff=3",
         ),
     ])
     .await
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn scrolloff_resets_and_differences_ignore_the_configured_margin() -> anyhow::Result<()> {
+    let mut config = helpers::test_config();
+    config.editor.options.scrolloff = 0;
+    let app = AppBuilder::new().with_config(config).build()?;
+    let old = "--- Options ---  scrolloff=0";
+    let reset = "  scrolloff=3";
+    let unchanged = "--- Options ---";
+    assert_eq!(
+        messages_in(
+            app,
+            &[
+                &["set"],
+                &["setlocal so&vi", "set so?"],
+                &["setlocal"],
+                &["setglobal"],
+                &["setglobal so&vim", "setglobal so?"],
+                &["setglobal"],
+                &["set so=0", "set so&", "set so?"],
+                &["set so=0", "set all&", "set so?"],
+                &["set"],
+            ],
+        )
+        .await?,
+        [old, reset, unchanged, old, reset, unchanged, reset, reset, unchanged]
+    );
+    Ok(())
 }
 
 /// `:set-option` and its companions keep Helix's remaining settings; `:set`
@@ -603,15 +728,16 @@ async fn the_helix_setting_commands_still_work_under_their_full_names() -> anyho
             app()?,
             &[
                 &["get-option auto-pairs"],
-                &["set-option auto-pairs true"],
-                &["get-option auto-pairs"],
+                &["set-option auto-pairs false"],
+                &["set"],
+                &["set all&", "get-option auto-pairs"],
                 &["toggle-option auto-format"],
                 &["get auto-format"],
                 &["toggle auto-format"],
                 // the vim options are not among them, and stay as they are
                 &["get-option scrolloff"],
                 &["set-option tabstop 4"],
-                &["set ts=4", "set-option auto-pairs false"],
+                &["set ts=6", "set-option auto-pairs true"],
                 &["set ts?"],
                 // `:set` no longer reads Helix's `key value`
                 &["set auto-format false"],
@@ -619,18 +745,79 @@ async fn the_helix_setting_commands_still_work_under_their_full_names() -> anyho
         )
         .await?,
         [
-            "false",
-            "",
             "true",
+            "",
+            "--- Options ---",
+            "false",
             "'auto-format' is now set to false",
             "false",
             "'auto-format' is now set to true",
             "'get-option': Unknown key `scrolloff`",
             "'set-option': Unknown key `tabstop`",
             "",
-            "  tabstop=4",
+            "  tabstop=6",
             "E518: Unknown option: auto-format",
         ]
+    );
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn one_local_change_fixes_all_three_indentation_options() -> anyhow::Result<()> {
+    let query = "set et? sw? ts?";
+    assert_eq!(
+        messages_in(
+            app()?,
+            &[
+                &["set ft=javascript", "setlocal ts=6", "set ft=go", query],
+                &["setglobal et? sw? ts?"],
+                &["setlocal noet sw=8 ts=8 sts=0", "new", query],
+                &["set noet sw=2 ts=2", query],
+                &["setglobal et? sw? ts?"],
+                &["setglobal et sw=3 ts=3", query],
+                &["new", query],
+            ],
+        )
+        .await?,
+        [
+            "  expandtab    shiftwidth=2    tabstop=6",
+            "  expandtab    shiftwidth=4    tabstop=4",
+            "  expandtab    shiftwidth=4    tabstop=4",
+            "noexpandtab    shiftwidth=2    tabstop=2",
+            "noexpandtab    shiftwidth=2    tabstop=2",
+            "noexpandtab    shiftwidth=2    tabstop=2",
+            "  expandtab    shiftwidth=3    tabstop=3",
+        ]
+    );
+    Ok(())
+}
+
+fn with_previous_indentation() -> AppBuilder {
+    let mut config = helpers::test_config();
+    config.editor.options.expandtab = false;
+    config.editor.options.tabstop = 8;
+    config.editor.options.shiftwidth = 8;
+    AppBuilder::new().with_config(config)
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn indentation_resets_ignore_configured_values() -> anyhow::Result<()> {
+    let old = "--- Options ---  tabstop=8  shiftwidth=8  noexpandtab";
+    let reset = "  expandtab    shiftwidth=4    tabstop=4";
+    assert_eq!(
+        messages_in(
+            with_previous_indentation().build()?,
+            &[
+                &["set"],
+                &["setlocal et& sw&vi ts&vim", "set et? sw? ts?"],
+                &["setlocal"],
+                &["setglobal"],
+                &["set all&", "setglobal et? sw? ts?"],
+                &["setglobal"],
+            ],
+        )
+        .await?,
+        [old, reset, "--- Options ---", old, reset, "--- Options ---"]
     );
     Ok(())
 }
@@ -640,7 +827,12 @@ async fn the_helix_setting_commands_still_work_under_their_full_names() -> anyho
 #[tokio::test(flavor = "multi_thread")]
 async fn indentation_options_come_from_the_language_of_the_buffer() -> anyhow::Result<()> {
     let file = tempfile::Builder::new().suffix(".rs").tempfile()?;
-    let rust = || AppBuilder::new().with_file(file.path(), None).build();
+    // Configure the previous fallback so all three values differ from Rust's.
+    let rust = || {
+        with_previous_indentation()
+            .with_file(file.path(), None)
+            .build()
+    };
 
     for (lines, expected) in [
         // languages.toml: rust = { tab-width = 4, unit = "    " }
@@ -655,7 +847,7 @@ async fn indentation_options_come_from_the_language_of_the_buffer() -> anyhow::R
         (&["set ts=2", "set ts?"], "  tabstop=2"),
         (&["set ts=2", "set sw?"], "  shiftwidth=4"),
         (&["set noet", "set sw?"], "  shiftwidth=4"),
-        // another buffer with no language has Neovim's values
+        // another buffer with no language has the configured fallback
         (&["new", "set ts?"], "  tabstop=8"),
         (&["new", "set sw?"], "  shiftwidth=8"),
         (&["new", "set et?"], "noexpandtab"),
@@ -664,12 +856,12 @@ async fn indentation_options_come_from_the_language_of_the_buffer() -> anyhow::R
         assert_eq!(message_in(rust()?, lines).await?, expected, "{lines:?}");
     }
 
-    // a file with no language keeps Neovim's values whatever its text looks like
+    // a file with no language keeps the fallback whatever its text looks like
     let file = helpers::temp_file_with_contents("if x:\n  y\n  if z:\n    w\n")?;
     let plain = AppBuilder::new().with_file(file.path(), None).build()?;
     assert_eq!(
         messages_in(plain, &[&["set et?"], &["set sw?"]]).await?,
-        ["noexpandtab", "  shiftwidth=8"]
+        ["  expandtab", "  shiftwidth=4"]
     );
     Ok(())
 }
@@ -677,7 +869,7 @@ async fn indentation_options_come_from_the_language_of_the_buffer() -> anyhow::R
 #[tokio::test(flavor = "multi_thread")]
 async fn set_filetype_switches_the_language_of_the_buffer() -> anyhow::Result<()> {
     run_steps(
-        app()?,
+        with_previous_indentation().build()?,
         &[
             &["set ft=rust", "set ft?"],
             &["set sw?"],
@@ -718,35 +910,65 @@ async fn screen_after(buffer: &str, lines: &[&str]) -> anyhow::Result<Vec<String
 
 #[tokio::test(flavor = "multi_thread")]
 async fn number_and_relativenumber_draw_the_line_number_column() -> anyhow::Result<()> {
-    let buffer = "one\n#[t|]#wo\nthree\n";
-    // what stands before the text of each line
-    let numbers = |lines: &'static [&'static str]| async move {
-        let screen = screen_after(buffer, lines).await?;
-        let column: Vec<String> = ["one", "two", "three"]
+    let mut session = super::misc::Session::new("one\n#[t|]#wo\nthree\n").await?;
+    let numbers = |app: &Application| {
+        let screen = app.screen();
+        ["one", "two", "three"]
             .iter()
             .zip(&screen)
             .map(|(text, line)| {
                 let (gutter, _) = line.split_once(text).expect("the line is drawn");
                 gutter.trim().to_string()
             })
-            .collect();
-        anyhow::Ok(column)
+            .collect::<Vec<_>>()
     };
 
-    // line numbers are on out of the box
-    assert_eq!(numbers(&["set nu?"]).await?, ["1", "2", "3"]);
-    // as in vim: the distance to the cursor line, which shows 0 ...
-    assert_eq!(numbers(&["set nonu rnu"]).await?, ["1", "0", "1"]);
-    // ... or its own number when `number` is on too
-    assert_eq!(numbers(&["set rnu"]).await?, ["1", "2", "1"]);
-    // with neither the column is gone
-    assert_eq!(numbers(&["set nonu"]).await?, ["", "", ""]);
-    let width = |screen: Vec<String>| screen[0].find("one").unwrap();
-    assert!(
-        width(screen_after(buffer, &["set nonu"]).await?)
-            < width(screen_after(buffer, &["set nu"]).await?)
-    );
-    Ok(())
+    assert_eq!(numbers(&session.app), ["1", "2", "1"]);
+    session.keys("j").await?;
+    assert_eq!(numbers(&session.app), ["2", "1", "3"]);
+    session.keys(":set nornu<ret>").await?;
+    assert_eq!(numbers(&session.app), ["1", "2", "3"]);
+    session.keys(":set nonu rnu<ret>").await?;
+    assert_eq!(numbers(&session.app), ["2", "1", "0"]);
+
+    let start = |app: &Application| app.screen()[0].find("one").unwrap();
+    let numbered = start(&session.app);
+    session.keys(":set nornu<ret>").await?;
+    assert_eq!(numbers(&session.app), ["", "", ""]);
+    assert!(start(&session.app) < numbered);
+    session.end().await
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn number_options_respect_a_layout_without_gutters() -> anyhow::Result<()> {
+    let mut config = helpers::test_config();
+    config.editor.gutters.layout.clear();
+    let app = AppBuilder::new()
+        .with_config(config)
+        .with_input_text("#[o|]#ne\ntwo\n")
+        .build()?;
+    let session = super::misc::Session::of(app).await?;
+    assert!(session.app.screen()[0].starts_with("one"));
+    session.end().await
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn relative_numbers_are_window_local() -> anyhow::Result<()> {
+    use super::misc::{message, Session};
+
+    let mut session = Session::new("one\n#[t|]#wo\nthree\n").await?;
+    session.keys(":split<ret>:setlocal nornu<ret>").await?;
+    for (keys, expected) in [
+        (":set rnu?<ret>", "norelativenumber"),
+        (":setglobal rnu?<ret>", "  relativenumber"),
+        ("<C-w>w:set rnu?<ret>", "  relativenumber"),
+        (":set nornu<ret>:setlocal rnu?<ret>", "norelativenumber"),
+        (":setglobal rnu?<ret>", "norelativenumber"),
+    ] {
+        session.keys(keys).await?;
+        assert_eq!(message(&session.app), expected, "{keys}");
+    }
+    session.end().await
 }
 
 #[tokio::test(flavor = "multi_thread")]
@@ -869,7 +1091,7 @@ async fn nomodifiable_refuses_a_change_with_e21() -> anyhow::Result<()> {
 async fn options_written_in_the_configuration_are_the_values_the_editor_starts_with(
 ) -> anyhow::Result<()> {
     let config = Config::load(
-        Ok(&"[editor]\ntabstop = 4\net = true\nscrolloff = 3\nnumber = false\nauto-format = false\n"
+        Ok(&"[editor]\ntabstop = 8\net = false\nscrolloff = 0\nnumber = false\nauto-format = false\n"
             .to_string()),
         Err(helix_term::config::ConfigLoadError::default()),
     )
@@ -893,18 +1115,18 @@ async fn options_written_in_the_configuration_are_the_values_the_editor_starts_w
                 &["setglobal ts?"],
                 &["set et?"],
                 &["set so?"],
-                &["set nu?"],
+                &["set nu? rnu?"],
                 &["set sw?"],
             ]
         )
         .await?,
         [
-            "  tabstop=4",
-            "  tabstop=4",
-            "  expandtab",
-            "  scrolloff=3",
-            "nonumber",
-            "  shiftwidth=8",
+            "  tabstop=8",
+            "  tabstop=8",
+            "noexpandtab",
+            "  scrolloff=0",
+            "nonumber    relativenumber",
+            "  shiftwidth=4",
         ]
     );
     Ok(())

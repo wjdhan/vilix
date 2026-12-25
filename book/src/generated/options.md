@@ -6,10 +6,10 @@
 | `incsearch` | `is` | boolean | global | `true` |
 | `wrapscan` | `ws` | boolean | global | `true` |
 | `magic` |  | boolean | global | `true` |
-| `tabstop` | `ts` | number | local to buffer | `8` |
-| `shiftwidth` | `sw` | number | local to buffer | `8` |
+| `tabstop` | `ts` | number | local to buffer | `4` |
+| `shiftwidth` | `sw` | number | local to buffer | `4` |
 | `softtabstop` | `sts` | number | local to buffer | `0` |
-| `expandtab` | `et` | boolean | local to buffer | `false` |
+| `expandtab` | `et` | boolean | local to buffer | `true` |
 | `autoindent` | `ai` | boolean | local to buffer | `true` |
 | `shiftround` | `sr` | boolean | global | `false` |
 | `smarttab` | `sta` | boolean | global | `true` |
@@ -36,10 +36,10 @@
 | `timeoutlen` | `tm` | number | global | `1000` |
 | `maxmapdepth` | `mmd` | number | global | `1000` |
 | `number` | `nu` | boolean | local to window | `true` |
-| `relativenumber` | `rnu` | boolean | local to window | `false` |
+| `relativenumber` | `rnu` | boolean | local to window | `true` |
 | `wrap` |  | boolean | local to window | `true` |
 | `linebreak` | `lbr` | boolean | local to window | `false` |
-| `scrolloff` | `so` | number | global or local to window | `0` |
+| `scrolloff` | `so` | number | global or local to window | `3` |
 | `sidescrolloff` | `siso` | number | global or local to window | `0` |
 | `sidescroll` | `ss` | number | global | `1` |
 | `cursorline` | `cul` | boolean | local to window | `false` |

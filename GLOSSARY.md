@@ -10,6 +10,10 @@ Vilix is a hard fork of the Helix editor whose editing model and key bindings ar
 The editor built in this repository, started as `vx`. It has one editing model, the vim one.
 _Avoid_: helix (for the product), vim mode, evil mode
 
+**Product default**:
+The value Vilix supplies for a setting when no configuration or more specific rule supplies one. It can differ from the Oracle’s starting value or apply to an Inherited feature with no Oracle counterpart.
+_Avoid_: Oracle default (for the value Vilix supplies)
+
 **Helix**:
 The upstream editor this repository was forked from. Used only for provenance and for features inherited from it.
 _Avoid_: upstream mode, helix mode

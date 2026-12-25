@@ -30,11 +30,11 @@ Options                                                          *options.txt*
         global
 
 'tabstop' 'ts'                                              *'tabstop'* *'ts'*
-        number (default 8)
+        number (default 4)
         local to buffer
 
 'shiftwidth' 'sw'                                        *'shiftwidth'* *'sw'*
-        number (default 8)
+        number (default 4)
         local to buffer
 
 'softtabstop' 'sts'                                    *'softtabstop'* *'sts'*
@@ -42,7 +42,7 @@ Options                                                          *options.txt*
         local to buffer
 
 'expandtab' 'et'                                          *'expandtab'* *'et'*
-        boolean (default off)
+        boolean (default on)
         local to buffer
 
 'autoindent' 'ai'                                        *'autoindent'* *'ai'*
@@ -150,7 +150,7 @@ Options                                                          *options.txt*
         local to window
 
 'relativenumber' 'rnu'                              *'relativenumber'* *'rnu'*
-        boolean (default off)
+        boolean (default on)
         local to window
 
 'wrap'                                                                *'wrap'*
@@ -162,7 +162,7 @@ Options                                                          *options.txt*
         local to window
 
 'scrolloff' 'so'                                          *'scrolloff'* *'so'*
-        number (default 0)
+        number (default 3)
         global or local to window
 
 'sidescrolloff' 'siso'                              *'sidescrolloff'* *'siso'*

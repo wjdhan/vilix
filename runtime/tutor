@@ -1206,8 +1206,8 @@
     the cursor is in a new, empty window before you continue.
  2. Type :set filetype=json and press Enter.
  3. Press i and type "[10, 222, 34]" without the quotes.
-    If you use auto-pairs, leave off the closing bracket that
-    Vilix supplied. Press Escape.
+    By default Vilix supplies the ] for you. Typing ] steps
+    past it. Press Escape.
 
  Note: Need to scroll the lesson? In Normal mode press Ctrl-w
        then p to switch windows. Repeat to return to the list.
@@ -1328,24 +1328,27 @@
 =                   13.4  TRY A HELPING HAND                    =
 =================================================================
 
- The hints you've seen come from auto-info, on by default.
- Two Insert mode helpers are off by default:
+ Like the hints from auto-info, auto-pairs are on by default.
+ In Insert mode, type ( and Vilix supplies the closing ) for
+ you. To type just one ( instead, press Ctrl-v before it.
 
-    auto-pairs   Type ( and Vilix supplies the closing ) for you.
-    smart-tab    Press Tab after text to move past the end of a
-                 syntax node, such as a string. Needs a grammar.
+ If you have custom settings, skip this trial. It changes a
+ setting for the whole editor.
 
- Try auto-pairs just for a moment. If you have custom settings,
- skip this trial. It changes a setting for the whole editor.
-
- 1. In Normal mode on this line, type :set-option auto-pairs true
-    and press Enter.
+ 1. In Normal mode here, type :get-option auto-pairs and press
+    Enter. Check that it says true.
  2. Press o for a new line. Type just ( and press Escape.
-    Look for () on the line you opened.
- 3. Press u once to remove that line.
- 4. Restore the default: type :set-option auto-pairs false and
-    press Enter. Type :get-option auto-pairs and press Enter.
-    Check that it says false.
+    Look for () on the line you opened. Press u to undo.
+ 3. Type :set-option auto-pairs false and press Enter.
+    Press o, type ( and press Escape. Look for just ( on the
+    new line. Press u to undo.
+ 4. Restore the default: type :set-option auto-pairs true and
+    press Enter. Repeat step 2, including the undo. Check
+    with :get-option auto-pairs again.
+
+ A separate helper, smart-tab, is off by default. It lets Tab
+ after text move past the end of a syntax node, such as a
+ string. It needs a grammar.
 
 
 
@@ -1379,7 +1382,7 @@
    view of this buffer. Press Ctrl-w then v to split vertically.
  * After Ctrl-w, use h j k l to move or c to close this window.
    Use \wx and a direction to swap, \wt to transpose.
- * Hints are on by default. Auto-pairs and smart-tab are opt-in.
+ * Hints and auto-pairs are on by default. Smart-tab is opt-in.
    Check optional tools from a shell with vx --health.
 
 

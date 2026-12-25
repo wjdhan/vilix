@@ -1,6 +1,9 @@
 ## Editor
 
 - [Vim options](#vim-options)
+  - [Indentation and tabs](#indentation-and-tabs)
+  - [Vertical scrolling](#vertical-scrolling)
+  - [Line numbers](#line-numbers)
 - [`[editor]` Section](#editor-section)
 - [`[editor.clipboard-provider]` Section](#editorclipboard-provider-section)
 - [`[editor.statusline]` Section](#editorstatusline-section)
@@ -42,7 +45,7 @@ colorcolumn = "80,120"
 
 At runtime they are changed with `:set`, `:setlocal` and `:setglobal`, in all of vim's forms: `:set number`, `:set nonumber`, `:set number!`, `:set tabstop?`, `:set tabstop&`, `:set tabstop=4 shiftwidth=4`, `:set formatoptions+=r`. The short names are accepted too. Any other name is `E518: Unknown option`. The other settings of this chapter are changed with `:set-option`, `:toggle-option` and `:get-option`.
 
-Options that change what keys do default to the values of `nvim --clean`. `tabstop`, `shiftwidth` and `expandtab` come from the language of a buffer (`indent` in `languages.toml`) or from EditorConfig, and have the values below in a buffer with no language. A language may also give `textwidth` (`text-width`), `colorcolumn` (`rulers`) and `wrap` (`soft-wrap.enable`). A value set with `:set` in a buffer wins over all of these.
+The table gives the built-in values, not necessarily the values in the current buffer. See [differences from Neovim](./deviations.md) and [indentation and tabs](#indentation-and-tabs). A language may also give `textwidth` (`text-width`), `colorcolumn` (`rulers`) and `wrap` (`soft-wrap.enable`). A value set with `:set` in a buffer wins over these.
 
 {{#include ./generated/options.md}}
 
@@ -61,6 +64,52 @@ The Helix settings these options replaced are no longer read; `config.toml` fail
 | `soft-wrap.enable` | `wrap` |
 | `default-yank-register` | `clipboard`: `"unnamedplus"` for the register `+`, `"unnamed"` for `*` |
 | `continue-comments` | `formatoptions` with the flags `r` (Enter) and `o` (`o` and `O`), such as `"tcqjro"` |
+
+#### Indentation and tabs
+
+With no file rule or override, Insert-mode Tab at the start of a line inserts four spaces. After `a` it inserts three, not four. In Normal mode `>>` shifts a line of text four columns to the right.
+
+- In leading whitespace, `smarttab` takes Tab to the next `shiftwidth` boundary. Backspace immediately afterwards removes that step.
+- In text, `softtabstop=0` and `expandtab` make Tab fill to the next `tabstop` with spaces. Backspace removes just one space.
+- To insert one literal tab without changing the next Tab, press Ctrl-v then Tab.
+
+EditorConfig's indent style takes priority. With a language, vilix next tries to detect the style from the text, then uses the language's `indent` in `languages.toml`. For example, empty Rust and JavaScript files use four and two spaces respectively; Go files and Makefiles use tabs. Without a language, vilix does not infer the style from the text. New spaces can mix with old tabs.
+
+Tab display width is separate: EditorConfig's `tab_width`, then numeric `indent_size`, then the language's `tab-width`, then the buffer's inherited `tabstop`. An indent made of spaces sets the step to the number of spaces. For tabs, the step follows the display width if EditorConfig supplies a width or the language supplies `indent`; otherwise it keeps the inherited `shiftwidth`.
+
+Changing `tabstop` moves no bytes, but can misalign tables and change vertical motion. From the `X` after a leading tab, `j` onto `abcdefghij` lands on `e` at width four, not `i` as at width eight.
+
+Compare `:set et? sw? ts? sts?` with `:setglobal et? sw? ts? sts?`. Setting any of `et`, `sw` or `ts` locally fixes the other two at their current values too. `:setglobal` changes the starting values for new buffers; `:set` changes both the current buffer and the global values.
+
+| To change only this buffer | Command |
+| --- | --- |
+| Use four-column hard tabs | `:setlocal noexpandtab tabstop=4 shiftwidth=4 softtabstop=0` |
+| Restore eight-column hard tabs | `:setlocal noexpandtab tabstop=8 shiftwidth=8 softtabstop=0` |
+
+With the other defaults, `:setlocal noet` alone gives hard tabs. Setting just `ts=8` leaves the leading step at four and moves inline stops to multiples of eight. Even with `noet`, that first four-column step needs spaces. [Restore the earlier defaults across restarts](./configuration.md#upgrading).
+
+#### Vertical scrolling
+
+With `scrolloff=3`, the window starts scrolling before the cursor reaches the edge, keeping three lines in sight above and below it when possible. For example, with 22 rows of short lines, moving from line 19 to 20 brings line 23 into view and moves line 1 off the screen. A short split or the start or end of the file can leave less room. This does not change wrapping or the horizontal margin (`sidescrolloff=0`).
+
+Compare `:set so?` (this window) with `:setglobal so?`. To scroll only at the edge:
+
+- `:setlocal scrolloff=0` changes just this window. Use `:setlocal so<` to follow the global value again.
+- `:set scrolloff=0` changes the global value and clears this window's override. Other windows keep their own overrides.
+- To keep zero across restarts, set `scrolloff = 0` in [your configuration](./configuration.md#upgrading).
+
+#### Line numbers
+
+By default, `number` and `relativenumber` are both on. The current line shows its absolute line number. Other lines show their distance from it, so you can use the number as a motion count. In a three-line file, the middle line gives you `1, 2, 1` in the gutter. Press `j` and you see `2, 1, 3`. Press `2k` to reach the first line.
+
+| In this window | Command | With the cursor on line 3 |
+| --- | --- | --- |
+| Current number and distances | `:setlocal number relativenumber` | `2, 1, 3` |
+| Absolute numbers only | `:setlocal number norelativenumber` | `1, 2, 3` |
+| Distances only | `:setlocal nonumber relativenumber` | `2, 1, 0` |
+| Hide the number column | `:setlocal nonumber norelativenumber` | No numbers |
+
+Compare `:set nu? rnu?` (this window) with `:setglobal nu? rnu?`. Use `:set` instead of `:setlocal` to change both values in this window and globally. Neither option adds a column if your [gutter layout](#editorgutters-section) omits `line-numbers`.
 
 ### `[editor]` Section
 
@@ -305,18 +354,16 @@ start-position = "previous"
 
 ### `[editor.auto-pairs]` Section
 
-Enables automatic insertion of pairs to parentheses, brackets, etc. Can be a
-simple boolean value, or a specific mapping of pairs of single characters.
+Auto-pairs are on by default. In an empty buffer, type `i(` to get `()` with the cursor between the parentheses. Type `)` to step past the closer or press Backspace to remove both. To insert just `(` once, press `Ctrl-v` before it in Insert mode.
 
-Auto-pairs are off by default. To enable them, set `auto-pairs` to `true`:
+To turn pairing off for **all** languages, even those with their own pairs:
 
 ```toml
 [editor]
-auto-pairs = true # defaults to `false`
+auto-pairs = false
 ```
 
-The default pairs are <code>(){}[]''""``</code>, but these can be customized by
-setting `auto-pairs` to a TOML table:
+The default pairs are <code>(){}[]''""``</code>, unless a language supplies its own list. To replace the editor list, use a table of single characters **instead of** the boolean:
 
 ```toml
 [editor.auto-pairs]
@@ -338,18 +385,15 @@ With auto-pairs on, in Insert mode:
 | Backspace between the two | Both are deleted, and both spaces of `( | )`. |
 | Enter between the two | The closer goes to a line of its own and the cursor to a new line between the two, one `shiftwidth` deeper. |
 
-Only keys make pairs: keys you type, keys of a mapping and keys of an executed register (`@a`). Text that is not typed is inserted as it is: a paste, `Ctrl-r`, a character after `Ctrl-v`, `Ctrl-y` and `Ctrl-e`, an accepted completion or snippet, and everything typed in Replace mode. To type one opener without its closer, press `Ctrl-v` first.
+Only keys make pairs: keys you type, keys of a mapping and keys of an executed register (`@a`). Text that is not typed is inserted as it is: a paste, `Ctrl-r`, a character after `Ctrl-v`, `Ctrl-y` and `Ctrl-e`, an accepted completion or snippet, and everything typed in Replace mode. Pairing does not make Tab jump past a closer. That is a separate [smart-tab](#editorsmart-tab-section) setting, off by default.
 
 The dot command, a count (`3i(`) and `Ctrl-a` insert again what the insert left, whatever is around the cursor then: after `i(x<Esc>`, `.` inserts `(x)` in front of a word too, where a typed `(` would come alone.
 
-`:set-option auto-pairs true` and `:toggle-option auto-pairs` change the setting while the editor runs, and so does `:config-reload` after you edit the file.
+Use `:get-option auto-pairs` to inspect the editor setting, not the language's list. Use `:set-option auto-pairs false` to disable pairing for this session and `:set-option auto-pairs true` to return to the default list. You can also toggle a boolean with `:toggle-option auto-pairs` or read the configuration again with `:config-reload`. This is not a Vim option: `:set all&` leaves it alone.
 
-Additionally, this setting can be used in a language config. Unless
-the editor setting is `false`, this will override the editor config in
-documents with this language. `auto-pairs = false` in a language config
-turns the pairs off for that language only.
+When pairing is on, a language's table replaces the editor list, including a custom one. Set `auto-pairs = false` under `[[language]]` to disable pairing for just that language. With no language rule, the editor list applies.
 
-Example `languages.toml` that adds `<>` and removes `''`
+Example `languages.toml` that adds `<>` and removes `''` from the default list for Rust:
 
 ```toml
 [[language]]

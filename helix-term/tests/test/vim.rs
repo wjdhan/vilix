@@ -17,6 +17,7 @@ mod files;
 mod fold;
 mod goto_file;
 mod help;
+mod indentation;
 mod inherited;
 mod insert;
 mod language;
@@ -41,6 +42,8 @@ mod scroll;
 mod search;
 mod served;
 mod settings;
+#[cfg(unix)]
+mod startup;
 mod substitute;
 mod surround;
 mod tabs;

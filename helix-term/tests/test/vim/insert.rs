@@ -24,6 +24,17 @@ async fn insert_mode_cursor_position() -> anyhow::Result<()> {
     Ok(())
 }
 
+#[tokio::test(flavor = "multi_thread")]
+async fn pasting_an_opener_is_literal_but_typing_the_next_one_pairs() -> anyhow::Result<()> {
+    let mut session = super::misc::Session::new("#[\n|]#").await?;
+    session.keys("i").await?;
+    session.paste("(").await?;
+    session.keys("(<esc>").await?;
+    let text = helix_view::doc!(session.app.editor).text().to_string();
+    assert_eq!(text.lines().collect::<Vec<_>>(), ["(()"]);
+    session.end().await
+}
+
 /// `CTRL-C` leaves Insert mode as `<Esc>` does, but repeats nothing for a
 /// count and expands no abbreviation. No Golden can pin it: the Oracle reads
 /// a `CTRL-C` fed to it as an interrupt and drops what was typed before.

@@ -30,6 +30,7 @@ use helix_view::{
     editor::LineEndingConfig,
     input::KeyEvent,
     keyboard::{KeyCode, KeyModifiers},
+    options::ORACLE_DEFAULTS,
     register::RegisterKind,
 };
 use serde::Deserialize;
@@ -700,11 +701,7 @@ fn pinned_config(options: &Options) -> anyhow::Result<helix_view::editor::Config
     use helix_view::options::Value;
 
     let mut config = helix_view::editor::Config {
-        // the one option whose default is not the Oracle's
-        options: helix_view::options::Options {
-            number: false,
-            ..Default::default()
-        },
+        options: ORACLE_DEFAULTS.clone(),
         // the Helix settings that would change a Golden: the Oracle pairs
         // nothing, and draws a wrapped line with no mark and no indent
         auto_pairs: AutoPairConfig::Enable(false),
@@ -872,6 +869,11 @@ fn resize_event() -> crossterm::event::Event {
 /// Feeds the keys of `case` to a fresh in-memory application and returns the
 /// state they leave.
 async fn replay(case: &Case) -> anyhow::Result<State> {
+    replay_and_check(case, |_| {}).await
+}
+
+/// Also let a Hand-written test inspect what a Golden cannot record.
+async fn replay_and_check(case: &Case, check: impl FnOnce(&Application)) -> anyhow::Result<State> {
     let mut config = helpers::test_config();
     config.editor = pinned_config(&case.options)?;
     // One language loader for every case: to build one takes longer than
@@ -884,6 +886,8 @@ async fn replay(case: &Case) -> anyhow::Result<State> {
         Arc::clone(loader),
         WorkspaceTrust::fully_trusted(),
     )?;
+
+    app.editor.option_defaults = &ORACLE_DEFAULTS;
 
     // the window has the size of the Oracle's before it shows the text: a
     // window that changes its height later scrolls its text
@@ -940,6 +944,7 @@ async fn replay(case: &Case) -> anyhow::Result<State> {
     let after = running.then(|| observe(&mut app));
 
     if running {
+        check(&app);
         if app.editor.insert_normal {
             // after Insert-mode `CTRL-O` the first `<Esc>` of the keys
             // that quit goes back to Insert mode
@@ -1317,6 +1322,71 @@ fn case(keys: &str) -> Case {
         options: Options::new(),
         skip: Vec::new(),
     }
+}
+
+// A Golden cannot record the message left by an Ex line.
+async fn check_message(case: &Case, expected: &str) -> anyhow::Result<()> {
+    replay_and_check(case, |app| {
+        let message = app.editor.get_status().map(|(text, _)| text.as_ref());
+        assert_eq!(message, Some(expected), "after {}", case.keys);
+    })
+    .await?;
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn replay_lists_differences_from_the_oracle() -> anyhow::Result<()> {
+    check_message(
+        &case(":set nu? rnu? et? sw? ts? so?<CR>"),
+        "nonumber  norelativenumber  noexpandtab    shiftwidth=8    tabstop=8    scrolloff=0",
+    )
+    .await?;
+    check_message(&case(":set<CR>"), "--- Options ---").await?;
+    check_message(&case(":set nu!<CR>:set<CR>"), "--- Options ---  number").await
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn replay_resets_to_the_oracle() -> anyhow::Result<()> {
+    for reset in ["nu&", "nu&vi", "nu&vim", "all&"] {
+        let keys = format!(":set nu! {reset}<CR>");
+        check_message(&case(&format!("{keys}:set nu?<CR>")), "nonumber").await?;
+        check_message(&case(&format!("{keys}:set<CR>")), "--- Options ---").await?;
+    }
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn replay_pins_override_startup_but_not_the_oracle() -> anyhow::Result<()> {
+    for (keys, expected) in [
+        (
+            ":set ts? nu? rnu?<CR>",
+            "  tabstop=4    number    relativenumber",
+        ),
+        (
+            ":set<CR>",
+            "--- Options ---  tabstop=4  number  relativenumber",
+        ),
+        (
+            ":set ts& nu& rnu&<CR>:set ts? nu? rnu?<CR>",
+            "  tabstop=8  nonumber  norelativenumber",
+        ),
+        (":set all&<CR>:set<CR>", "--- Options ---"),
+    ] {
+        let mut pinned = case(keys);
+        pinned.options = Options::from([
+            ("tabstop".into(), OptionValue::Int(4)),
+            ("number".into(), OptionValue::Bool(true)),
+            ("relativenumber".into(), OptionValue::Bool(true)),
+        ]);
+        check_message(&pinned, expected).await?;
+    }
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn replay_never_pairs_an_opener() -> anyhow::Result<()> {
+    assert_eq!(replay(&case("i(<Esc>")).await?.text, "(\n");
+    Ok(())
 }
 
 #[test]

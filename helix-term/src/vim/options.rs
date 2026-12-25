@@ -349,7 +349,7 @@ fn set_one(editor: &mut Editor, arg: &str, scope: SetScope) -> anyhow::Result<Op
                     .join("  "),
             )),
             "&" => {
-                let defaults = Options::default();
+                let defaults = editor.option_defaults;
                 for def in DEFS.iter().filter(|def| def.opt != Opt::Filetype) {
                     assign(editor, def.opt, defaults.get(def.opt), scope)?;
                 }
@@ -381,7 +381,7 @@ fn set_one(editor: &mut Editor, arg: &str, scope: SetScope) -> anyhow::Result<Op
 
     let value = match (op, new, &current) {
         ("", "?", _) => return Ok(Some(query(editor, opt, scope))),
-        ("", "&" | "&vim" | "&vi", _) => Options::default().get(opt),
+        ("", "&" | "&vim" | "&vi", _) => editor.option_defaults.get(opt),
         ("", "<", _) => {
             if opt.is_global_local() {
                 editor.unset_local_option(opt);
@@ -436,7 +436,7 @@ fn set_one(editor: &mut Editor, arg: &str, scope: SetScope) -> anyhow::Result<Op
 pub fn set(editor: &mut Editor, args: &str, scope: SetScope) -> anyhow::Result<Option<String>> {
     let arguments = arguments(args);
     if arguments.is_empty() {
-        let defaults = Options::default();
+        let defaults = editor.option_defaults;
         let changed: Vec<String> = DEFS
             .iter()
             .filter(|def| match scope {

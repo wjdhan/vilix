@@ -42,6 +42,8 @@ enum Wait {
 fn served(text: &str, automatic: bool, keys: &[(&str, Wait)]) -> anyhow::Result<Vec<Left>> {
     let mut config = test_config();
     config.editor.auto_completion = automatic;
+    // Outside a snippet these tests expect a literal tab.
+    config.editor.options.expandtab = false;
     served_with(config, text, keys)
 }
 

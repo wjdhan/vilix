@@ -354,18 +354,18 @@ mod tests {
         let config = Config::load_test(
             r#"
             [editor]
-            tabstop = 4
+            tabstop = 8
             ignorecase = true
             colorcolumn = "80,120"
             auto-format = false
             "#,
         );
         let options = &config.editor.options;
-        assert_eq!(options.tabstop, 4);
+        assert_eq!(options.tabstop, 8);
         assert!(options.ignorecase);
         assert_eq!(options.colorcolumn, "80,120");
         // the options the file does not name keep their defaults
-        assert_eq!(options.shiftwidth, 8);
+        assert_eq!(options.shiftwidth, 4);
         assert!(options.number);
         // and Helix's settings are read as before
         assert!(!config.editor.auto_format);
@@ -373,18 +373,18 @@ mod tests {
 
     #[test]
     fn a_short_option_name_is_read_as_the_long_one() {
-        let config = Config::load_test("[editor]\nts = 2\net = true\n");
+        let config = Config::load_test("[editor]\nts = 2\net = false\n");
         assert_eq!(config.editor.options.tabstop, 2);
-        assert!(config.editor.options.expandtab);
+        assert!(!config.editor.options.expandtab);
     }
 
     #[test]
     fn the_workspace_configuration_overrides_single_options() {
-        let global = "[editor]\ntabstop = 4\nscrolloff = 3\n".to_string();
+        let global = "[editor]\ntabstop = 4\nscrolloff = 0\n".to_string();
         let local = "[editor]\ntabstop = 2\n".to_string();
         let config = Config::load(Ok(&global), Ok(local)).unwrap();
         assert_eq!(config.editor.options.tabstop, 2);
-        assert_eq!(config.editor.options.scrolloff, 3);
+        assert_eq!(config.editor.options.scrolloff, 0);
     }
 
     #[test]
@@ -412,6 +412,7 @@ mod tests {
     fn an_option_value_vim_refuses_is_a_load_error() {
         for (line, problem) in [
             ("tabstop = 0", "E487"),
+            ("scrolloff = -1", "E474"),
             ("tabstop = \"4\"", "takes a number"),
             ("number = 1", "takes true or false"),
             ("fileformat = \"amiga\"", "E474"),

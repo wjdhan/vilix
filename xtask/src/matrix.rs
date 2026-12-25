@@ -93,17 +93,12 @@ pub struct SetOption {
 
 /// The `:set` list of the application, with the values of `nvim --clean`.
 pub fn set_options() -> Vec<SetOption> {
-    use helix_view::options::{Options, Value as Held, DEFS};
-    // as the replay harness pins it: the one default that is not the Oracle's
-    let oracle = Options {
-        number: false,
-        ..Default::default()
-    };
+    use helix_view::options::{Value as Held, DEFS, ORACLE_DEFAULTS};
     DEFS.iter()
         .map(|def| SetOption {
             name: def.name.into(),
             short: def.short.into(),
-            default: match oracle.get(def.opt) {
+            default: match ORACLE_DEFAULTS.get(def.opt) {
                 Held::Bool(value) => Value::Boolean(value),
                 Held::Number(value) => Value::Integer(value),
                 Held::String(value) => Value::String(value),
@@ -1174,6 +1169,29 @@ fn waits() {}
                 default: Value::Boolean(true),
             },
         ]
+    }
+
+    #[test]
+    fn gate_4_counts_only_departures_from_the_oracle() {
+        let fixture = Fixture::new(&entry("h", "status = 'excluded'\nreason = 'Select mode'"));
+        let names = ["nu", "rnu", "et", "sw", "ts", "so"];
+        let options: Vec<_> = set_options()
+            .into_iter()
+            .filter(|option| names.contains(&option.short.as_str()))
+            .collect();
+        fixture.write(
+            "cases/options/defaults.toml",
+            "[[case]]\nname = 'a'\n\
+             options = { nu = false, rnu = false, et = false, sw = 8, ts = 8, so = 0 }\n",
+        );
+        assert_eq!(fixture.reported(&options).len(), names.len());
+
+        fixture.write(
+            "cases/options/overrides.toml",
+            "[[case]]\nname = 'b'\n\
+             options = { nu = true, rnu = true, et = true, sw = 4, ts = 4, so = 3 }\n",
+        );
+        assert_eq!(fixture.reported(&options), [] as [&str; 0]);
     }
 
     #[test]

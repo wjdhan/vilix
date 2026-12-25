@@ -4,19 +4,6 @@ use super::*;
 
 const LINE_END: &str = helix_core::NATIVE_LINE_ENDING.as_str();
 
-/// Auto-pairs are off unless the configuration turns them on, as in the
-/// Oracle. The tests of this file run with the setting on.
-async fn test<T: Into<helpers::TestCase>>(test_case: T) -> anyhow::Result<()> {
-    let config = Config {
-        editor: helix_view::editor::Config {
-            auto_pairs: AutoPairConfig::Enable(true),
-            ..helpers::test_editor_config()
-        },
-        ..Default::default()
-    };
-    test_with_config(AppBuilder::new().with_config(config), test_case).await
-}
-
 fn differing_pairs() -> impl Iterator<Item = &'static (char, char)> {
     DEFAULT_PAIRS.iter().filter(|(open, close)| open != close)
 }
@@ -37,6 +24,13 @@ async fn insert_basic() -> anyhow::Result<()> {
     }
 
     Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_typed_pair_can_be_skipped_or_deleted() -> anyhow::Result<()> {
+    test(("#[\n|]#", "i()", "()#[|\n]#")).await?;
+    test(("#[\n|]#", "i(<backspace>", "#[|\n]#")).await?;
+    test(("#[\n|]#", ":inoremap x (<ret>ix", "(#[|)]#")).await
 }
 
 #[tokio::test(flavor = "multi_thread")]
@@ -909,7 +903,12 @@ async fn a_character_typed_literally_makes_no_pair() -> anyhow::Result<()> {
 /// `CTRL-T` counts it.
 #[tokio::test(flavor = "multi_thread")]
 async fn a_line_break_opens_a_pair() -> anyhow::Result<()> {
-    test(("#[\n|]#", "i{<ret>x<esc>", "{\n\t#[x|]#\n}\n")).await?;
+    test((
+        "#[\n|]#",
+        ":set noet ts=8 sw=8<ret>i{<ret>x<esc>",
+        "{\n\t#[x|]#\n}\n",
+    ))
+    .await?;
     // the closer keeps the indent of the line of its opener
     test((
         "    #[f|]#\n",
@@ -923,32 +922,28 @@ async fn a_line_break_opens_a_pair() -> anyhow::Result<()> {
     test(("#[\n|]#", "i{<ret>x<esc>u", "#[\n|]#")).await?;
     test((
         "#[\n|]#-\n",
-        "i{<ret>x<esc>G.",
+        ":set noet ts=8 sw=8<ret>i{<ret>x<esc>G.",
         "{\n\tx\n}\n{\n\t#[x|]#\n}-\n",
     ))
     .await?;
     // the line break of a register is no key
     test(("#[(|]#\n)\n", "yyji<C-r>0<esc>", "(\n(\n#[)|]#\n")).await?;
     // with no auto-pairs a line break is a line break
-    helpers::test(("(#[)|]#\n", "i<ret>x<esc>", "(\n#[x|]#)\n")).await?;
+    let mut config = helpers::test_config();
+    config.editor.auto_pairs = AutoPairConfig::Enable(false);
+    test_with_config(
+        AppBuilder::new().with_config(config),
+        ("(#[)|]#\n", "i<ret>x<esc>", "(\n#[x|]#)\n"),
+    )
+    .await?;
     Ok(())
 }
 
 // ----- the pairs of a language --------------------------------------------------
 
-/// The editor with auto-pairs on and `languages` merged into the languages
-/// it knows, as the `languages.toml` of a user is.
+/// Merge overrides as for a user's `languages.toml`.
 fn with_languages(languages: &str) -> AppBuilder {
-    let config = Config {
-        editor: helix_view::editor::Config {
-            auto_pairs: AutoPairConfig::Enable(true),
-            ..helpers::test_editor_config()
-        },
-        ..Default::default()
-    };
-    AppBuilder::new()
-        .with_config(config)
-        .with_lang_loader(helpers::test_syntax_loader(Some(languages.into())))
+    AppBuilder::new().with_lang_loader(helpers::test_syntax_loader(Some(languages.into())))
 }
 
 /// A language with pairs of its own has those and not the ones of the
@@ -975,6 +970,33 @@ async fn a_language_has_pairs_of_its_own() -> anyhow::Result<()> {
         ("#[\n|]#", ":lang plain<ret>i<lt>(<esc>", "<#[(|]#>\n"),
     )
     .await?;
+    Ok(())
+}
+
+/// A language replaces even a custom editor table, but cannot opt back
+/// in when the editor setting is false.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_language_overrides_a_custom_table_but_not_global_false() -> anyhow::Result<()> {
+    let json = "[[language]]\nname = 'json'\n[language.auto-pairs]\n'<' = '>'\n";
+    let custom = "[editor.auto-pairs]\n'«' = '»'\n";
+    for (editor, keys, expected) in [
+        (custom, "i<lt>«<esc>", "<#[«|]#»\n"),
+        (custom, ":lang json<ret>i<lt>«<esc>", "<#[«|]#>\n"),
+        (
+            "[editor]\nauto-pairs = false\n",
+            ":lang json<ret>i<lt>«<esc>",
+            "<#[«|]#\n",
+        ),
+    ] {
+        let parsed = Config::load(Ok(&editor.to_owned()), Err(Default::default())).unwrap();
+        let mut config = helpers::test_config();
+        config.editor.auto_pairs = parsed.editor.auto_pairs;
+        test_with_config(
+            with_languages(json).with_config(config),
+            ("#[\n|]#", keys, expected),
+        )
+        .await?;
+    }
     Ok(())
 }
 

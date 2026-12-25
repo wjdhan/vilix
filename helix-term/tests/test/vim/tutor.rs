@@ -632,6 +632,11 @@ async fn split_windows(app: &mut Application, setup: &str, lesson: &str) -> anyh
     .await
 }
 
+fn assert_opened_line(app: &Application, expected: &str) {
+    let line = helix_term::vim::marks::cursor_pos(&app.editor).0;
+    assert_eq!(text(app).lines().nth(line).map(str::trim), Some(expected));
+}
+
 /// The same keystrokes leave only the practice rows changed in each edition.
 #[tokio::test(flavor = "multi_thread")]
 async fn the_korean_steps_leave_only_the_exercises_changed() -> anyhow::Result<()> {
@@ -648,6 +653,16 @@ async fn walk_lesson(flag: &str, lesson: &str) -> anyhow::Result<()> {
     let todo = exercises(lesson);
     assert_eq!(todo.len(), 27);
     assert_eq!(todo.iter().filter(|(now, shown)| now != shown).count(), 26);
+    // The printed steps must also turn pairing off before restoring it.
+    let mut remaining = lesson;
+    for command in [
+        ":get-option auto-pairs",
+        ":set-option auto-pairs false",
+        ":set-option auto-pairs true",
+        ":get-option auto-pairs",
+    ] {
+        remaining = remaining.split_once(command).expect(command).1;
+    }
     let expected = done(lesson);
     let mut app = AppBuilder::from_args(&["vx", flag])?.build()?;
     test_key_sequences(
@@ -876,7 +891,7 @@ async fn walk_lesson(flag: &str, lesson: &str) -> anyhow::Result<()> {
             ),
             (
                 Some("u/lantern<ret><gt><gt>"),
-                Some(&|app| assert!(text(app).contains("\n    Supplies\n\t    lantern\n"))),
+                Some(&|app| assert!(text(app).contains("\n    Supplies\n        lantern\n"))),
             ),
             (
                 Some("u/Seated: 8<ret>2w<C-a>"),
@@ -1039,29 +1054,23 @@ async fn walk_lesson(flag: &str, lesson: &str) -> anyhow::Result<()> {
                     assert_eq!(text(app), expected);
                 }),
             ),
-            // Options: pairs for as long as they are asked for
+            // Options: try the default, turn it off and restore it.
             (
-                // the option is in effect once the editor is idle again
-                Some("/:set-option auto-pairs true<ret>:set-option auto-pairs true<ret>"),
-                None,
+                Some("/:get-option auto-pairs<ret>:get-option auto-pairs<ret>"),
+                Some(&|app| assert_eq!(message(app), "true")),
             ),
-            (
-                Some("o(<esc>"),
-                Some(&|app| {
-                    let line = helix_term::vim::marks::cursor_pos(&app.editor).0;
-                    assert_eq!(text(app).lines().nth(line).map(str::trim), Some("()"));
-                }),
-            ),
+            (Some("o(<esc>"), Some(&|app| assert_opened_line(app, "()"))),
             (
                 Some("u:set-option auto-pairs false<ret>"),
-                Some(&|app| {
-                    assert_eq!(text(app), expected);
-                }),
+                Some(&|app| assert_eq!(text(app), expected)),
             ),
+            (Some("o(<esc>"), Some(&|app| assert_opened_line(app, "("))),
+            (Some("u:set-option auto-pairs true<ret>"), None),
+            (Some("o(<esc>"), Some(&|app| assert_opened_line(app, "()"))),
             (
-                Some(":get-option auto-pairs<ret>"),
+                Some("u:get-option auto-pairs<ret>"),
                 Some(&|app| {
-                    assert_eq!(message(app), "false");
+                    assert_eq!(message(app), "true");
                     assert_eq!(text(app), expected);
                     let shown = exercises(&text(app));
                     assert!(shown.iter().all(|(now, shown)| now == shown));

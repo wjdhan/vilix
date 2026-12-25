@@ -13,6 +13,23 @@
 //!
 //! [`Editor::options`]: crate::Editor::options
 
+use std::sync::LazyLock;
+
+/// The built-ins used by `:set`, independent of startup configuration.
+pub static PRODUCT_DEFAULTS: LazyLock<Options> = LazyLock::new(Options::default);
+
+/// The baseline for Conformance replay and matrix gate 4. Pin the options
+/// allowed to differ from the Product defaults (ADR 0009).
+pub static ORACLE_DEFAULTS: LazyLock<Options> = LazyLock::new(|| Options {
+    number: false,
+    relativenumber: false,
+    expandtab: false,
+    shiftwidth: 8,
+    tabstop: 8,
+    scrolloff: 0,
+    ..Options::default()
+});
+
 /// The value of an option.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Value {
@@ -111,8 +128,7 @@ macro_rules! options {
             $(pub $name: $ty,)*
         }
 
-        /// Vilix's defaults: the values of `nvim --clean` for whatever changes
-        /// what keys do, Helix's for what is only drawn.
+        /// Vilix's Product defaults.
         impl Default for Options {
             fn default() -> Self {
                 Self {
@@ -162,9 +178,8 @@ macro_rules! options {
     };
 }
 
-// The closed list of the spec, with `filetype`. Scopes and defaults are those
-// of Neovim 0.11 (`nvim_get_option_info2`), except `number`, which keeps
-// Helix's line numbers.
+// Scopes follow Neovim 0.11 (`nvim_get_option_info2`). See ADR 0009 for
+// the Product defaults that differ from the Oracle.
 options! {
     // search
     Ignorecase ignorecase "ic": bool = false, Global, No;
@@ -174,10 +189,10 @@ options! {
     Wrapscan wrapscan "ws": bool = true, Global, No;
     Magic magic "": bool = true, Global, No;
     // indent and tabs
-    Tabstop tabstop "ts": i64 = 8, Buffer, No;
-    Shiftwidth shiftwidth "sw": i64 = 8, Buffer, No;
+    Tabstop tabstop "ts": i64 = 4, Buffer, No;
+    Shiftwidth shiftwidth "sw": i64 = 4, Buffer, No;
     Softtabstop softtabstop "sts": i64 = 0, Buffer, No;
-    Expandtab expandtab "et": bool = false, Buffer, No;
+    Expandtab expandtab "et": bool = true, Buffer, No;
     Autoindent autoindent "ai": bool = true, Buffer, No;
     Shiftround shiftround "sr": bool = false, Global, No;
     Smarttab smarttab "sta": bool = true, Global, No;
@@ -207,10 +222,10 @@ options! {
     Maxmapdepth maxmapdepth "mmd": i64 = 1000, Global, No;
     // display
     Number number "nu": bool = true, Window, No;
-    Relativenumber relativenumber "rnu": bool = false, Window, No;
+    Relativenumber relativenumber "rnu": bool = true, Window, No;
     Wrap wrap "": bool = true, Window, No;
     Linebreak linebreak "lbr": bool = false, Window, No;
-    Scrolloff scrolloff "so": i64 = 0, GlobalWindow, No;
+    Scrolloff scrolloff "so": i64 = 3, GlobalWindow, No;
     Sidescrolloff sidescrolloff "siso": i64 = 0, GlobalWindow, No;
     Sidescroll sidescroll "ss": i64 = 1, Global, No;
     Cursorline cursorline "cul": bool = false, Window, No;

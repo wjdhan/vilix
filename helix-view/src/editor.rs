@@ -1163,8 +1163,7 @@ impl Default for Config {
             cursorcolumn: false,
             gutters: GutterConfig::default(),
             middle_click_paste: true,
-            // off, as in the Oracle
-            auto_pairs: AutoPairConfig::Enable(false),
+            auto_pairs: AutoPairConfig::default(),
             auto_completion: true,
             path_completion: true,
             word_completion: WordCompletion::default(),
@@ -1349,6 +1348,9 @@ pub struct Editor {
     /// values of the options local to them; [`Editor::option`] reads the one
     /// in effect.
     pub options: Options,
+    /// The baseline for Vim option resets and difference lists. Conformance
+    /// replay uses the Oracle's, not the case's initial values.
+    pub option_defaults: &'static Options,
     /// The mappings and abbreviations: those of `config.toml` and what
     /// `:map` and `:ab` made of them.
     pub mappings: crate::mappings::Mappings,
@@ -1543,6 +1545,7 @@ impl Editor {
             last_completion: None,
             last_cwd: None,
             options: conf.options.clone(),
+            option_defaults: &options::PRODUCT_DEFAULTS,
             mappings: conf.mappings.clone(),
             digraphs: Default::default(),
             cmdline_history: Default::default(),

@@ -60,6 +60,31 @@ colorcolumn = "80,120"
 
 These are the options `:set` knows, and `:set` changes them while the editor runs. [Vim options](./editor.md#vim-options) lists all of them with their defaults.
 
+## Upgrading
+
+Omitted keys get the current defaults, including on upgrade. vilix does not rewrite your configuration or convert indentation when you open a file. Explicit values stay in effect, but can interact with new defaults for other keys.
+
+To restore the old [indentation fallback](./editor.md#indentation-and-tabs), [vertical scrolling](./editor.md#vertical-scrolling), [line numbers](./editor.md#line-numbers) and [delimiter input](./editor.md#editorauto-pairs-section), open your configuration with `:config-open`, set the following values and restart. Update existing entries (including short names) rather than adding a second table or duplicate keys. File-specific rules still apply.
+
+```toml
+[editor]
+expandtab = false
+tabstop = 8
+shiftwidth = 8
+softtabstop = 0
+scrolloff = 0
+relativenumber = false
+auto-pairs = false
+```
+
+Use just `scrolloff = 0` under `[editor]` if you only want to remove the margin.
+
+For absolute numbers only, keep `number = true` and set `relativenumber = false`. If you used `number = false` to hide the column, set **both** options to false. Otherwise the current line shows zero and the other lines show distances.
+
+To turn off pairing alone, use just `auto-pairs = false`. Replace any `[editor.auto-pairs]` table rather than keeping both. This also disables language-specific pairs. For this session only, use `:set-option auto-pairs false`.
+
+Resetting is different: `:set et& ts& sw& so& rnu&` restores the built-ins (expansion on, widths four, margin three, relative numbers on), not your configuration. With no arguments, `:set` lists differences from those built-ins.
+
 ## Mappings
 
 A mapping is an entry `"{lhs}" = "{rhs}"` in the table named after the vim command that would define it: `[nnoremap]` holds what `:nnoremap {lhs} {rhs}` defines. Both sides are keys in vim key notation.
@@ -79,6 +104,8 @@ vilix is a fork of Helix and reads most of what Helix's `[editor]` table holds. 
 
 You can use another configuration file with the `-c` or `--config` command line argument, for example `vx -c path/to/custom-config.toml`.
 
-`:config-reload` reads the file again. On Unix operating systems, sending the USR1 signal to the vilix process does the same, for example `pkill -USR1 vx`.
+`:config-reload` reads the file again. Changed Vim options are applied like `:set`; unchanged values leave runtime overrides in place. On Unix operating systems, sending the USR1 signal to the vilix process does the same, for example `pkill -USR1 vx`.
 
-A project can have a `config.toml` and a `languages.toml` of its own in a `.vilix` directory at its root. Their settings are merged over those of the configuration directory, which are merged over the built-in ones; a mapping of the project replaces the mapping of the same keys in the same table. `:config-open-workspace` opens the project's file. vilix reads a project's files only when the workspace is trusted; see [Workspace trust](./workspace-trust.md).
+A [trusted workspace](./workspace-trust.md) can have its own `.vilix/config.toml`. Its settings override the user file (or the file selected with `-c`), which overrides the built-ins. A project mapping replaces one for the same keys in the same table. `:config-open-workspace` opens the project's file.
+
+If the user file is missing, startup falls back to built-ins **without** merging the project configuration. An empty user file allows the merge. `languages.toml` is merged separately: built-in, user, then trusted `.vilix/languages.toml`.

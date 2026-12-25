@@ -384,6 +384,7 @@ async fn tab_completes_the_name_of_a_command() -> anyhow::Result<()> {
 #[tokio::test(flavor = "multi_thread")]
 async fn tab_completes_an_option() -> anyhow::Result<()> {
     let mut session = Session::new("#[o|]#ne two\n").await?;
+    session.keys(":set sw=8 ts=8<ret>").await?;
     for (keys, line) in [
         (":set shiftw<tab>", ":set shiftwidth"),
         // `so`, `sts` and `sol` are short names
@@ -1131,7 +1132,7 @@ async fn the_keys_of_the_popup_menu() -> anyhow::Result<()> {
         ("<tab>", ":set softtabstop"),
         // any other key: typed after the selected match
         ("<C-u>set so<tab>=", ":set scrolloff="),
-        ("<tab>", ":set scrolloff=0"),
+        ("<tab>", ":set scrolloff=3"),
         ("<C-u>set so<tab><C-w>x", ":set x"),
         ("<C-u>set so<tab><C-b>x", ":xset scrolloff"),
         // `<Left>` and `<Right>` select only after a `<Tab>`: after

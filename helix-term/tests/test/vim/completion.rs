@@ -575,7 +575,10 @@ async fn up_and_down_select_without_inserting() -> anyhow::Result<()> {
     // after `CTRL-N` the match is in the text: `<CR>` breaks the line
     assert_eq!(line(AL, "Sal<C-n><ret>z").await?, "z");
     // another key ends the completion with the text as it is
-    assert_eq!(line(AL, "Sal<C-n><down><tab>").await?, "albatross\t");
+    assert_eq!(
+        line(AL, ":set noet<ret>Sal<C-n><down><tab>").await?,
+        "albatross\t"
+    );
     // with one match there is no popup menu: the keys move the cursor
     assert_eq!(line(AL, "Salbat<C-n><down>").await?, "albatross alb");
     assert_eq!(line(AL, "Salbat<C-n><up>").await?, "beta alto");
@@ -1089,7 +1092,10 @@ async fn ctrl_x_ctrl_f_completes_file_names() -> anyhow::Result<()> {
         ("SD/wi<C-x><C-f>", "D/with space.txt"),
         // the name begins after what is no character of a file name
         ("Sfoo D/sub/in<C-x><C-f>", "foo D/sub/index.md"),
-        ("S(D/be<C-x><C-f>", "(D/beta.txt"),
+        // Quote the opener for a literal prefix as in the Oracle. With
+        // pairing on, completing the name leaves the closer in place.
+        ("S<C-v>(D/be<C-x><C-f>", "(D/beta.txt"),
+        ("S(D/be<C-x><C-f>", "(D/beta.txt)"),
         // the case of the letters matters, and `=` is of a file name
         ("SD/AL<C-x><C-f>", "D/AL"),
         ("Sfoo=D/al<C-x><C-f>", "foo=D/al"),
@@ -1245,6 +1251,7 @@ async fn typed(keys: &[&str], automatic: bool) -> anyhow::Result<Typed> {
     std::fs::write(file.path(), "one\ntwo\nthree\n")?;
     let mut config = test_config();
     config.editor.auto_completion = automatic;
+    config.editor.options.expandtab = false; // compare Tab with the Oracle
     let app = AppBuilder::new()
         .with_config(config)
         .with_scripted_server()
@@ -2467,7 +2474,7 @@ async fn page_keys_go_by_the_lines_the_menu_has() -> anyhow::Result<()> {
     for &(matches, above, selections) in rows {
         let words: Vec<String> = (1..=matches).map(|n| format!("w{n:02}")).collect();
         let buffer = format!("{}#[x|]#\n{}\n", "\n".repeat(above), words.join(" "));
-        let mut session = Session::new(&buffer).await?;
+        let mut session = Session::with_zero_scrolloff(&buffer).await?;
         assert_eq!(usize::from(session.cell(0, above + 1, 0).0), above);
         for &(keys, selected) in selections {
             session.keys(&format!("Sw{keys}")).await?;
@@ -2630,7 +2637,7 @@ async fn ctrl_r_of_a_register_that_holds_nothing_ends_nothing() -> anyhow::Resul
         ("on<C-x><C-e><C-r>z<C-e><esc>", 2),
         ("on<C-x><C-e><C-r>z<C-y><esc>", 0),
     ] {
-        let mut session = Session::new(TEXT).await?;
+        let mut session = Session::with_zero_scrolloff(TEXT).await?;
         session.keys(&format!("\"ayl\"byiwjo{keys}")).await?;
         let editor = &session.app.editor;
         let (view, doc) = helix_view::current_ref!(editor);

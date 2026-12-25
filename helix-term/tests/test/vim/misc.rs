@@ -19,7 +19,7 @@ use crossterm::event::Event;
 #[cfg(not(windows))]
 use termina::event::Event;
 
-fn message(app: &Application) -> String {
+pub(super) fn message(app: &Application) -> String {
     app.editor
         .get_status()
         .map(|(message, _)| message.to_string())
@@ -31,7 +31,7 @@ fn text(app: &Application) -> String {
 }
 
 /// Line, from 1, and character column, from 0, of the cursor.
-fn cursor(app: &Application) -> (usize, usize) {
+pub(super) fn cursor(app: &Application) -> (usize, usize) {
     let (view, doc) = helix_view::current_ref!(app.editor);
     let text = doc.text().slice(..);
     let pos = doc.selection(view.id).primary().cursor(text);
@@ -40,7 +40,7 @@ fn cursor(app: &Application) -> (usize, usize) {
 }
 
 /// The first line the current window shows, from 1.
-fn topline(app: &Application) -> usize {
+pub(super) fn topline(app: &Application) -> usize {
     let (view, doc) = helix_view::current_ref!(app.editor);
     doc.text().char_to_line(doc.view_offset(view.id).anchor) + 1
 }
@@ -153,6 +153,19 @@ fn mouse_event(kind: MouseEventKind, row: u16, column: u16, held: Held) -> Event
 impl Session {
     pub(super) async fn new(text: &str) -> anyhow::Result<Session> {
         Session::of(AppBuilder::new().with_input_text(text).build()?).await
+    }
+
+    /// Match the Oracle's margin before the first screen is drawn.
+    pub(super) async fn with_zero_scrolloff(text: &str) -> anyhow::Result<Session> {
+        let mut config = helpers::test_config();
+        config.editor.options.scrolloff = 0;
+        Session::of(
+            AppBuilder::new()
+                .with_config(config)
+                .with_input_text(text)
+                .build()?,
+        )
+        .await
     }
 
     /// A session of `app`.
@@ -1047,7 +1060,7 @@ async fn a_click_ends_visual_mode() -> anyhow::Result<()> {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn the_wheel_takes_the_end_of_the_selection_along() -> anyhow::Result<()> {
-    let mut session = Session::new(&sixty_lines()).await?;
+    let mut session = Session::with_zero_scrolloff(&sixty_lines()).await?;
     session.keys("jvj").await?;
     let cell = session.cell(0, 5, 0);
     session.mouse(MouseEventKind::ScrollDown, cell, false).await;
@@ -1062,7 +1075,7 @@ async fn the_wheel_takes_the_end_of_the_selection_along() -> anyhow::Result<()> 
 }
 
 /// Sixty numbered lines, the cursor in the first.
-fn sixty_lines() -> String {
+pub(super) fn sixty_lines() -> String {
     let mut text = String::from("#[1|]#\n");
     for line in 2..=60 {
         text.push_str(&format!("{line}\n"));
@@ -1072,7 +1085,7 @@ fn sixty_lines() -> String {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn the_wheel_scrolls_three_lines() -> anyhow::Result<()> {
-    let mut session = Session::new(&sixty_lines()).await?;
+    let mut session = Session::with_zero_scrolloff(&sixty_lines()).await?;
     let cell = session.cell(0, 5, 0);
     session.mouse(MouseEventKind::ScrollDown, cell, false).await;
     // the cursor stays in the window
@@ -1090,7 +1103,7 @@ async fn the_wheel_scrolls_three_lines() -> anyhow::Result<()> {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn the_wheel_with_shift_scrolls_a_page() -> anyhow::Result<()> {
-    let mut session = Session::new(&sixty_lines()).await?;
+    let mut session = Session::with_zero_scrolloff(&sixty_lines()).await?;
     let cell = session.cell(0, 5, 0);
     // 22 lines of text on a screen of 24: a page is two lines less
     session.mouse(MouseEventKind::ScrollDown, cell, true).await;
@@ -1102,7 +1115,7 @@ async fn the_wheel_with_shift_scrolls_a_page() -> anyhow::Result<()> {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn the_wheel_scrolls_in_insert_mode() -> anyhow::Result<()> {
-    let mut session = Session::new(&sixty_lines()).await?;
+    let mut session = Session::with_zero_scrolloff(&sixty_lines()).await?;
     session.keys("a").await?;
     let cell = session.cell(0, 5, 0);
     // nothing to scroll: the cursor stays after the last character

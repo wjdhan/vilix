@@ -418,7 +418,7 @@ async fn global_changes_nothing_where_modifiable_is_off() -> anyhow::Result<()> 
 async fn the_flag_l_shows_the_line_as_list_does() -> anyhow::Result<()> {
     const LISTED: &str = "#[o|]#ne two\n\tthree\tfour \nfive\u{1}six\n  seven\u{a0}eight  \nlast\n";
     for (keys, message) in [
-        (":2s/t/T/l<ret>", ">       Three>  four-"),
+        (":set ts=8<ret>:2s/t/T/l<ret>", ">       Three>  four-"),
         (":2s/t/T/p<ret>", "\tThree\tfour "),
         (":3s/f/F/l<ret>", "Five^Asix"),
         (":4s/s/S/l<ret>", "  Seven+eight--"),

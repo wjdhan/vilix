@@ -8,7 +8,13 @@ use super::*;
 /// The first lines of the screen as drawn after the keys, without the
 /// blanks at their ends.
 async fn screen_after(buffer: &str, keys: &str, rows: usize) -> anyhow::Result<Vec<String>> {
-    let mut app = AppBuilder::new().with_input_text(buffer).build()?;
+    // Use absolute numbers to identify which lines the folds leave visible.
+    let mut config = helpers::test_config();
+    config.editor.options.relativenumber = false;
+    let mut app = AppBuilder::new()
+        .with_config(config)
+        .with_input_text(buffer)
+        .build()?;
     let screen = std::sync::Mutex::new(Vec::new());
     test_key_sequence(
         &mut app,
