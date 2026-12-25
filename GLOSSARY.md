@@ -14,6 +14,9 @@ _Avoid_: helix (for the product), vim mode, evil mode
 The value Vilix supplies for a setting when no configuration or more specific rule supplies one. It can differ from the Oracle’s starting value or apply to an Inherited feature with no Oracle counterpart.
 _Avoid_: Oracle default (for the value Vilix supplies)
 
+**Vilix source version**:
+The calendar version that identifies a snapshot of Vilix, such as `26.12` or `26.12.2`. It identifies the source, not a binary release or an upstream Helix version.
+
 **Helix**:
 The upstream editor this repository was forked from. Used only for provenance and for features inherited from it.
 _Avoid_: upstream mode, helix mode

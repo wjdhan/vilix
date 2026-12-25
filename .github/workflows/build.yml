@@ -28,6 +28,17 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v7
 
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.18.0'
+
+      - name: Check patch notes
+        run: bash scripts/check.sh patch-notes
+
       - name: Check for case-insensitive path collisions
         shell: python
         run: |

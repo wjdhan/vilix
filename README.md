@@ -4,6 +4,12 @@ vilix is a terminal editor with Vim's operator-first editing model and Helix's t
 
 ## Source versions
 
+Patch notes for each Vilix source snapshot, newest first:
+
+- [26.12.2](patch-notes/26.12.2.md)
+- [26.12.1](patch-notes/26.12.1.md)
+- [26.12](patch-notes/26.12.md)
+
 The `26.12` tag identifies a source snapshot, not a binary release. Its parent
 is the [Helix fork point](https://github.com/helix-editor/helix/commit/ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4).
 This repository includes the editor, runtime, build files and conformance tests.
@@ -41,6 +47,8 @@ To practise, run `vx --tutor` for English or `vx --tutor-ko` for Korean.
 Inside Vilix, `:tutor` always opens the English lesson in a new tab page.
 
 See the [book](book/src/title-page.md) for editing examples, configuration and the command reference.
+
+Contributors can [check patch notes offline](docs/agents/patch-notes.md) without building the editor.
 
 ## What “complete” means
 

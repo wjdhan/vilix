@@ -2,7 +2,7 @@
 # The repo check.
 #
 #   scripts/check.sh           every stage in order, stopping at the first failure
-#   scripts/check.sh <stage>   one stage: fmt | clippy | test | integration
+#   scripts/check.sh <stage>   one stage: patch-notes | fmt | clippy | test | integration
 #
 # Every cargo command builds in this worktree's own target directory, so two
 # worktrees never mix crates. Grammar sources come from a local cache, so a
@@ -14,8 +14,7 @@
 # stage that builds it.
 set -euo pipefail
 
-STAGES=(fmt clippy test integration)
-GRAMMAR_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/vilix/grammars"
+STAGES=(patch-notes fmt clippy test integration)
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 cd "$root"
@@ -24,7 +23,26 @@ export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$root/target}"
 sources="$root/runtime/grammars/sources"
 
 usage() {
-    echo "usage: scripts/check.sh [fmt|clippy|test|integration]" >&2
+    echo "usage: scripts/check.sh [patch-notes|fmt|clippy|test|integration]" >&2
+}
+
+check_patch_notes() {
+    local python
+    for python in python3 python3.11; do
+        if "$python" -c 'import sys, tomllib; sys.exit(sys.version_info < (3, 11))' 2>/dev/null; then
+            "$python" scripts/check-patch-notes.py || return $?
+            "$python" scripts/test-patch-notes.py || return $?
+            if ! node -e 'const [major, minor] = process.versions.node.split(".").map(Number);
+                process.exit(major > 22 || (major === 22 && minor >= 18) ? 0 : 1)'; then
+                echo "check: patch-notes needs Node.js 22.18+" >&2
+                return 1
+            fi
+            node --test tests/patch-notes/*.test.mjs
+            return $?
+        fi
+    done
+    echo "check: patch-notes needs Python 3.11+ (python3 or python3.11)" >&2
+    return 1
 }
 
 # The revision a fetched grammar source is checked out at; "" for a directory
@@ -80,6 +98,7 @@ run_stage() {
     local started=$SECONDS status=0
     echo "check: stage $1 start"
     case "$1" in
+        patch-notes) check_patch_notes || status=$? ;;
         fmt) cargo fmt --all --check || status=$? ;;
         clippy) cargo clippy --workspace --all-targets -- -D warnings || status=$? ;;
         test)
@@ -111,14 +130,17 @@ if [ $# -eq 1 ]; then
     STAGES=("$1")
 fi
 
-mkdir -p "$CARGO_TARGET_DIR"
-echo "check: CARGO_TARGET_DIR=$CARGO_TARGET_DIR"
-seed_grammars
+if [ "${STAGES[*]}" != patch-notes ]; then
+    GRAMMAR_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/vilix/grammars"
+    mkdir -p "$CARGO_TARGET_DIR"
+    echo "check: CARGO_TARGET_DIR=$CARGO_TARGET_DIR"
+    seed_grammars
+fi
 for stage in "${STAGES[@]}"; do
     run_stage "$stage"
 done
-# `fmt` builds nothing, so it proves nothing about the sources
-if [ "${STAGES[*]}" != fmt ]; then
+# Only save sources after a stage that builds the grammars.
+if [ "${STAGES[*]}" != fmt ] && [ "${STAGES[*]}" != patch-notes ]; then
     save_grammars
 fi
 echo "check: ok (${SECONDS}s)"
