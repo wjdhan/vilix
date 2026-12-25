@@ -79,6 +79,7 @@ use helix_view::{
 use crate::{
     commands::{self, MappableCommand},
     events::{EditKind, OnModeSwitch, PostCommand},
+    guidance::{self, Label},
 };
 
 pub use bindings::{
@@ -220,7 +221,7 @@ pub struct State {
     /// undo and redo of it put the cursor.
     change_origin: Option<(usize, usize)>,
     /// The command that ran waits for one more character.
-    reader: Option<(&'static str, Reader)>,
+    reader: Option<(Label, Reader)>,
     /// The command that runs could not do what it was asked.
     failed: bool,
     /// The character argument of the command that runs was typed after
@@ -384,6 +385,11 @@ impl Cx<'_, '_> {
     /// the dot command repeats the character with the command. A key that is
     /// no character gives the command up.
     pub fn read_char(&mut self, hint: &'static str, then: impl FnOnce(&mut Cx, char) + 'static) {
+        // Caller-supplied text is literal, even if identical to a built-in label.
+        self.read_char_with_label(Label::new(hint, hint), then);
+    }
+
+    fn read_char_with_label(&mut self, hint: Label, then: impl FnOnce(&mut Cx, char) + 'static) {
         self.state.reader = Some((hint, Box::new(then)));
     }
 
@@ -760,12 +766,13 @@ impl Engine {
         self.settle(cx, was_insert);
     }
 
-    const REGISTER_ROW: (&'static str, &'static str) = ("name", "a-z A-Z 0-9 \"-_.:%#/*+");
+    const REGISTER_NAMES: &'static str = "a-z A-Z 0-9 \"-_.:%#/*+";
 
     /// Observe the reader at a partial mapping wait or after typeahead drains.
     /// Neither discovery path starts a deadline or owns autoinfo.
     pub(crate) fn next_input_hint(&self, editor: &Editor) -> Option<helix_view::info::Info> {
         let pending = &self.state.pending;
+        let language = editor.config().info_language;
         use helix_view::info::Info;
         if self.state.mapping_wait.is_some() {
             return self.mapping_hint(editor, Self::map_mode(editor.mode), |mut raw, shadowed| {
@@ -776,7 +783,7 @@ impl Engine {
             return None;
         }
         if let Some(reader) = &pending.special {
-            return Some(reader.hint());
+            return Some(reader.hint(language));
         }
         if editor.mode == Mode::Insert {
             if !pending.insert_keys.is_empty() {
@@ -785,21 +792,18 @@ impl Engine {
                 {
                     return None;
                 }
-                let mut rows = self.bindings.insert_choices(&pending.insert_keys);
+                let mut rows = self
+                    .bindings
+                    .insert_choices(&pending.insert_keys, &[], language);
                 if let Some(command) = pending.wants_arg {
-                    rows.extend(
-                        command
-                            .arg()
-                            .forms()
-                            .iter()
-                            .map(|&(key, doc)| (key.into(), doc)),
-                    );
+                    rows.extend(command.arg().choices(&[], language));
                 }
                 let mode = if editor.replace_mode().is_some() {
-                    "Replace"
+                    Label::new("Replace", "덮어쓰기 모드")
                 } else {
-                    "Insert"
-                };
+                    Label::new("Insert", "입력 모드")
+                }
+                .get(language);
                 let prefix: String = pending.insert_keys.iter().map(keys::display).collect();
                 return (!rows.is_empty()).then(|| Info::new(format!("{mode} {prefix}"), &rows));
             }
@@ -809,47 +813,59 @@ impl Engine {
             }
             let rows = leader::reader_rows(
                 &editor.mappings,
+                language,
                 self.focus(editor).mode?,
                 &[],
                 false,
                 |claimed| selector.choices(editor, claimed),
             );
-            return (!rows.is_empty()).then(|| Info::new("Insert completion", &rows));
+            return (!rows.is_empty()).then(|| {
+                Info::new(
+                    Label::new("Insert completion", "입력 완성").get(language),
+                    &rows,
+                )
+            });
         }
         if pending.register_follows {
-            return Some(Info::new("Select register", &[Self::REGISTER_ROW]));
+            return Some(Info::new(
+                guidance::SELECT_REGISTER.get(language),
+                &[(guidance::NAME.get(language), Self::REGISTER_NAMES)],
+            ));
         }
         if let Some((hint, _)) = &self.state.reader {
-            return Some(Info::new("Character input", &[("character", *hint)]));
+            return Some(Info::new(
+                guidance::CHARACTER_INPUT.get(language),
+                &[(guidance::CHARACTER.get(language), hint.get(language))],
+            ));
         }
         if pending.keys.is_empty() && pending.operator.is_none() {
             return None;
         }
         let (name, context) = self.choice_context(editor)?;
-        let title = format!("{name} {}", self.pending_keys());
+        let title = format!("{} {}", name.get(language), self.pending_keys());
         if let Some(mode) = self.focus(editor).mode {
             let rows = leader::reader_rows(
                 &editor.mappings,
+                language,
                 mode,
                 &[],
                 pending.digits.is_some(),
                 |claimed| {
                     self.bindings
-                        .choices_except(&pending.keys, context, claimed)
+                        .choices_except(&pending.keys, context, claimed, language)
                 },
             );
             return (!rows.is_empty()).then(|| Info::new(title, &rows));
         }
-        let forms = pending
+        let mut rows = pending
             .wants_arg
-            .map_or(&[][..], |found| found.arg().forms());
-        let mut rows: Vec<_> = forms
-            .iter()
-            .map(|&(key, doc)| (key.to_owned(), doc))
-            .collect();
+            .map_or_else(Vec::new, |found| found.arg().choices(&[], language));
         // Only outside an Operator can a longer binding win over an argument.
         if pending.wants_arg.is_none() || pending.operator.is_none() {
-            rows.extend(self.bindings.choices(&pending.keys, context));
+            rows.extend(
+                self.bindings
+                    .choices_except(&pending.keys, context, &[], language),
+            );
         }
         (!rows.is_empty()).then(|| Info::new(title, &rows))
     }
@@ -857,12 +873,12 @@ impl Engine {
     fn choice_context<'a>(
         &'a self,
         editor: &Editor,
-    ) -> Option<(&'static str, bindings::ChoiceContext<'a>)> {
+    ) -> Option<(Label, bindings::ChoiceContext<'a>)> {
         let pending = &self.state.pending;
         use bindings::Recipient;
         let (name, recipient) = match editor.mode {
             Mode::OperatorPending => (
-                "Operator",
+                Label::new("Operator", "연산자"),
                 Recipient::Operator {
                     operator: &pending.operator.as_ref()?.1,
                     counting: pending.digits.is_some(),
@@ -870,16 +886,16 @@ impl Engine {
                 },
             ),
             Mode::Normal => (
-                "Normal",
+                Label::new("Normal", "일반 모드"),
                 Recipient::Normal {
                     tildeop: editor.options.tildeop,
                 },
             ),
             mode if mode.is_visual() => (
                 match mode {
-                    Mode::VisualLine => "Visual line",
-                    Mode::VisualBlock => "Visual block",
-                    _ => "Visual",
+                    Mode::VisualLine => Label::new("Visual line", "줄 단위 비주얼 모드"),
+                    Mode::VisualBlock => Label::new("Visual block", "블록 단위 비주얼 모드"),
+                    _ => Label::new("Visual", "비주얼 모드"),
                 },
                 Recipient::Visual {
                     block: mode == Mode::VisualBlock,
@@ -919,9 +935,13 @@ impl Engine {
         }
         let raw: Vec<_> = self.state.typeahead.waiting_keys().copied().collect();
         let waiting: Vec<_> = raw.iter().copied().map(mapping::mapping_key).collect();
-        leader::menu(&editor.mappings, mode, &waiting, |shadowed| {
-            fallback(raw, shadowed)
-        })
+        leader::menu(
+            &editor.mappings,
+            editor.config().info_language,
+            mode,
+            &waiting,
+            |shadowed| fallback(raw, shadowed),
+        )
     }
 
     /// The keys a command of the Ex line typed are over, and the command

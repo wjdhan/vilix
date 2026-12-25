@@ -18,6 +18,7 @@ mod fold;
 mod goto_file;
 mod help;
 mod indentation;
+mod info;
 mod inherited;
 mod insert;
 mod language;
@@ -52,3 +53,24 @@ mod tutor;
 mod visual;
 mod visual_block;
 mod windows;
+
+/// The terminal skips updates to continuation cells of wide glyphs. The
+/// test backend can still hold whatever was there in the previous frame.
+fn screen_text(app: &Application) -> Vec<String> {
+    use helix_core::unicode::{segmentation::UnicodeSegmentation, width::UnicodeWidthStr};
+
+    app.screen()
+        .iter()
+        .map(|row| {
+            let mut cells = row.graphemes(true);
+            let mut text = String::new();
+            while let Some(glyph) = cells.next() {
+                text.push_str(glyph);
+                for _ in 1..glyph.width() {
+                    cells.next();
+                }
+            }
+            text
+        })
+        .collect()
+}

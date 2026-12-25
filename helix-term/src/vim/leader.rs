@@ -19,6 +19,7 @@ use helix_core::{
 };
 use helix_view::{
     document::Mode,
+    editor::InfoLanguage,
     info::Info,
     input::KeyEvent,
     mappings::{MapMode, Mapped, Mappings, Modes, LEADER_GROUPS},
@@ -26,7 +27,7 @@ use helix_view::{
 };
 
 use super::{inherited, keys, surround, text, typeahead::Input, visual, Bindings, Cx, RegionKind};
-use crate::commands::MappableCommand;
+use crate::{commands::MappableCommand, guidance};
 
 /// Registers the bindings of this family: it has none. The Leader menu is
 /// mappings, and the typeahead queue resolves them.
@@ -739,13 +740,10 @@ fn surround_add(cx: &mut Cx) {
 
 /// What the info box says of a mapping: what its Ex command is for, or its
 /// right-hand side as it was written.
-fn described(mapping: &helix_view::mappings::Mapping) -> String {
+fn described(mapping: &helix_view::mappings::Mapping, language: InfoLanguage) -> String {
     if let [Mapped::Cmd(line)] = mapping.rhs.as_slice() {
         if let Some(command) = super::ex::line::command_of(line) {
-            // the first sentence
-            let doc = command.doc.lines().next().unwrap_or_default();
-            let end = doc.find(". ").unwrap_or(doc.len());
-            return doc[..end].trim_end_matches('.').to_string();
+            return guidance::commands::summary(language, command).to_owned();
         }
     }
     mapping.rhs_text.clone()
@@ -757,6 +755,7 @@ fn described(mapping: &helix_view::mappings::Mapping) -> String {
 /// nothing can follow, or the keys are typed as text.
 pub(super) fn menu<D: Into<String>>(
     mappings: &Mappings,
+    language: InfoLanguage,
     mode: MapMode,
     waiting: &[KeyEvent],
     raw_choices: impl FnOnce(&[KeyEvent]) -> Vec<(String, D)>,
@@ -765,7 +764,7 @@ pub(super) fn menu<D: Into<String>>(
     if private_text_map(mode, first) {
         return None;
     }
-    let (mut rows, shadowed, consumed) = mapping_level(mappings, mode, waiting, &[]);
+    let (mut rows, shadowed, consumed) = mapping_level(mappings, language, mode, waiting, &[]);
     if shadowed.is_empty() {
         return None;
     }
@@ -784,7 +783,7 @@ pub(super) fn menu<D: Into<String>>(
         }
     }
     let title = group(mappings, waiting)
-        .map(str::to_owned)
+        .map(|name| guidance::leader_group(language, name).to_owned())
         .unwrap_or_else(|| waiting.iter().map(keys::display).collect());
     (!rows.is_empty()).then(|| Info::new(title, &rows))
 }
@@ -808,16 +807,21 @@ fn private_text_map(mode: MapMode, first: &KeyEvent) -> bool {
 /// Use this at each mappable reader, not just the outermost wait.
 pub(super) fn mapping_level(
     mappings: &Mappings,
+    language: InfoLanguage,
     mode: MapMode,
     waiting: &[KeyEvent],
     excluded: &[KeyEvent],
 ) -> (Rows, Vec<KeyEvent>, bool) {
-    let (mut rows, claimed) = branches(mappings, mode, waiting, excluded);
+    let (mut rows, claimed) = branches(mappings, language, mode, waiting, excluded);
     if let helix_view::mappings::Found::Mapping(shorter) = mappings.find(mode, waiting, true) {
         if !shorter.rhs.is_empty() && !private_text_map(mode, &shorter.lhs[0]) {
+            let label = guidance::Label::new("Fallback", "대체 동작").get(language);
             rows.insert(
                 0,
-                (String::new(), format!("Fallback: {}", described(shorter))),
+                (
+                    String::new(),
+                    format!("{label}: {}", described(shorter, language)),
+                ),
             );
         }
         (rows, claimed, true)
@@ -830,6 +834,7 @@ pub(super) fn mapping_level(
 /// Outer mapping branches still own their next key in that projection.
 pub(super) fn reader_rows(
     mappings: &Mappings,
+    language: InfoLanguage,
     mode: MapMode,
     excluded: &[KeyEvent],
     counting: bool,
@@ -839,7 +844,7 @@ pub(super) fn reader_rows(
     if counting {
         skipped.push(crate::key!('0'));
     } // the resolver takes this digit raw
-    let (mut rows, mut claimed) = branches(mappings, mode, &[], &skipped);
+    let (mut rows, mut claimed) = branches(mappings, language, mode, &[], &skipped);
     claimed.extend_from_slice(excluded);
     rows.extend(
         raw(&claimed)
@@ -851,6 +856,7 @@ pub(super) fn reader_rows(
 
 fn branches(
     mappings: &Mappings,
+    language: InfoLanguage,
     mode: MapMode,
     waiting: &[KeyEvent],
     excluded: &[KeyEvent],
@@ -886,11 +892,11 @@ fn branches(
         }
         let description = if longer == 0 {
             let Some(leaf) = leaf else { continue };
-            described(leaf)
+            described(leaf, language)
         } else if let Some(name) = group(mappings, &[waiting, &[next]].concat()) {
-            format!("+{name}")
+            format!("+{}", guidance::leader_group(language, name))
         } else {
-            format!("+{longer} mappings")
+            guidance::mapping_count(language, longer)
         };
         let key = if next.unmodified_char() == Some(' ') {
             "<Space>".to_owned()

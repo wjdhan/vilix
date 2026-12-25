@@ -21,6 +21,7 @@ pub(super) fn configured(source: &str) -> anyhow::Result<AppBuilder> {
     std::mem::swap(&mut test.editor.mappings, &mut config.editor.mappings);
     test.editor.options = config.editor.options;
     test.editor.auto_info = config.editor.auto_info;
+    test.editor.info_language = config.editor.info_language;
     Ok(AppBuilder::new().with_config(test))
 }
 

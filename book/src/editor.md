@@ -130,7 +130,8 @@ Compare `:set nu? rnu?` (this window) with `:setglobal nu? rnu?`. Use `:set` ins
 | `preview-completion-insert` | Whether to apply completion item instantly when selected | `true` |
 | `completion-trigger-len` | The min-length of word under cursor to trigger autocompletion | `2` |
 | `completion-replace` | Whether to make completions always replace the entire word and not just the part before the cursor | `false` |
-| `auto-info` | Whether to display info boxes | `true` |
+| `auto-info` | Show Next-input hints and boxes for matches and command results. Does not hide Ex line help. | `true` |
+| `info-language` | [Infobox guidance](#infobox-guidance) language: `"en"` (English) or `"ko"` (Korean) | `"en"` |
 | `true-color` | Whether to override automatic detection of terminal truecolor support in the event of a false negative | `false` |
 | `undercurl` | Whether to override automatic detection of terminal undercurl support in the event of a false negative | `false` |
 | `bufferline` | Renders a line at the top of the editor displaying open buffers. Can be `always`, `never` or `multiple` (only shown if more than one buffer is in use). The tab line of the vim option `showtabline` comes first: while it is shown, with more than one tab page by default, the line lists the tab pages instead | `"never"` |
@@ -150,6 +151,26 @@ Compare `:set nu? rnu?` (this window) with `:setglobal nu? rnu?`. Use `:set` ins
 | `kitty-keyboard-protocol` | Whether to enable Kitty Keyboard Protocol. Can be `enabled`, `disabled` or `auto` | `"auto"` |
 
 [^3]: In most cases, you also need to enable the `auto-format` setting under `languages.toml`. You can find the reasoning [here](https://github.com/helix-editor/helix/discussions/9043#discussioncomment-7811497).
+
+#### Infobox guidance
+
+To read hints and command help in Korean, put this in `config.toml`:
+
+```toml
+[editor]
+info-language = "ko"
+```
+
+Save the file and run `:config-reload`. The only other value is `"en"` (English), the default regardless of your system language or Tutor edition.
+
+To try Korean without editing the file, run `:set-option info-language ko`. Check the current value with `:get-option info-language` and switch back with `:set-option info-language en`.
+
+- In Normal mode, type `d` and pause. The [Next-input hint](./mappings.md#next-input-hints) explains the motions and text objects you can use. Another `d` still deletes the line. Press Escape to cancel instead.
+- Type `:` followed by `reg`. Before you press Enter, the Ex line help explains `:registers` in the same language. Press Enter to see the translated headings above the original Register contents. After a language change, `g<` recalls the result in its original language.
+
+The setting also covers the Leader menu and headings above completion matches. Keys, command names, flags, example input, candidates and output data stay as written. The rest of the editor, including status messages and the command palette, is unchanged.
+
+`info-language` doesn't change when boxes appear. With `auto-info = false`, Next-input hints and result boxes are hidden, but you still get help while typing an Ex line.
 
 ### `[editor.clipboard-provider]` Section
 

@@ -39,7 +39,7 @@ insert = "bar"
 | Key or table | What it is |
 | --- | --- |
 | `theme` | The theme. See [Themes](./themes.md). |
-| `[editor]` | The options of vim under their vim names, and the other settings of the editor. See [Editor](./editor.md). |
+| `[editor]` | The options of vim under their vim names, and the other settings of the editor. See [Editor](./editor.md), including [how to switch hints and Ex help to Korean](./editor.md#infobox-guidance). |
 | `mapleader` | The keys `<Leader>` stands for in a mapping. See [Mappings](./mappings.md#mapleader). |
 | `[map]`, `[nnoremap]`, `[imap]`, … | Mappings, in one table for each of vim's map commands. See [Mappings](./mappings.md). |
 

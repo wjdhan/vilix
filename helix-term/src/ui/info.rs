@@ -1,5 +1,5 @@
 use crate::compositor::{Component, Context};
-use helix_core::unicode::width::{UnicodeWidthChar, UnicodeWidthStr};
+use helix_core::unicode::{segmentation::UnicodeSegmentation, width::UnicodeWidthStr};
 use helix_view::graphics::{Margin, Rect};
 use helix_view::info::Info;
 use tui::buffer::Buffer as Surface;
@@ -26,7 +26,11 @@ pub(super) fn render_hint(mut info: Info, area: Rect, surface: &mut Surface, cx:
         match two_columns(&info.text, usize::from(rows), column) {
             Some(text) => {
                 info.height = text.lines().count() as u16;
-                info.width = text.lines().map(|line| line.width()).max().unwrap_or(0) as u16;
+                let width = text
+                    .lines()
+                    .map(str::width)
+                    .fold(info.title.width(), usize::max);
+                info.width = u16::try_from(width).unwrap_or(u16::MAX);
                 info.text = text;
             }
             None => {
@@ -38,8 +42,10 @@ pub(super) fn render_hint(mut info: Info, area: Rect, surface: &mut Surface, cx:
                     .map(str::len)
                     .sum();
                 info.text.truncate(end);
-                info.text
-                    .push_str(&format!("… {} more", info.height - rows + 1));
+                let more =
+                    crate::guidance::more(cx.editor.config().info_language, info.height - rows + 1);
+                info.width = info.width.max(more.width() as u16);
+                info.text.push_str(&more);
                 info.height = rows;
             }
         }
@@ -61,11 +67,14 @@ fn two_columns(text: &str, rows: usize, column: usize) -> Option<String> {
             return line.to_string();
         }
         let mut cut = String::new();
-        for c in line.chars() {
-            if cut.width() + c.width().unwrap_or(0) + 1 > column {
+        let mut remaining = column - 1; // leave room for the ellipsis
+        for glyph in line.graphemes(true) {
+            let width = glyph.width();
+            if width > remaining {
                 break;
             }
-            cut.push(c);
+            cut.push_str(glyph);
+            remaining -= width;
         }
         cut.push('…');
         cut
@@ -90,17 +99,34 @@ impl Component for Info {
         let text_style = cx.editor.theme.get("ui.text.info");
         let popup_style = cx.editor.theme.get("ui.popup.info");
 
-        // Calculate the area of the terminal to modify. Because we want to
-        // render at the bottom right, we use the viewport's width and height
-        // which evaluate to the most bottom right coordinate.
-        let width = self.width + 2 + 2; // +2 for border, +2 for margin
-        let height = self.height + 2; // +2 for border
-        let area = viewport.intersection(Rect::new(
-            viewport.width.saturating_sub(width),
-            viewport.height.saturating_sub(height + 2), // +2 for statusline
+        // Anchor above both status lines, even for oversized command output.
+        let available = viewport.clip_bottom(2);
+        let width = self.width.saturating_add(4).min(available.width);
+        let height = self.height.saturating_add(2).min(available.height);
+        if width < 2 || height < 3 {
+            return;
+        }
+        let area = Rect::new(
+            available.right() - width,
+            available.bottom() - height,
             width,
             height,
-        ));
+        );
+        // Erase the start of any glyph straddling the left border, or the
+        // terminal will skip the border as a continuation cell. A stored
+        // glyph spans at most as many cells as it has bytes.
+        let start = area
+            .left()
+            .saturating_sub(tui::buffer::SYMBOL_CAPACITY as u16);
+        for y in area.top()..area.bottom() {
+            for x in (start.max(surface.area.left())..area.left()).rev() {
+                let cell = &mut surface[(x, y)];
+                if cell.width() > usize::from(area.left() - x) {
+                    cell.set_char(' ');
+                    break;
+                }
+            }
+        }
         surface.clear_with(area, popup_style);
 
         let block = Block::bordered()

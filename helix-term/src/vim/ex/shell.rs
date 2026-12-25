@@ -16,6 +16,7 @@ use helix_view::{
 use super::{line, lines};
 use crate::{
     compositor,
+    guidance::Label,
     ui::PromptEvent,
     vim::{self, files, modifiable},
 };
@@ -169,17 +170,25 @@ pub fn bang(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> any
 /// Shows what a shell command wrote, and what it ended with if it failed:
 /// one line in the status line, more in the box of command output.
 fn show(editor: &mut Editor, output: &Output) {
-    let text = output.text.as_str();
-    let failed = output
-        .failed
-        .map(|status| format!("shell returned {status}"));
-    let shown: Vec<&str> = text.trim_end().lines().chain(failed.as_deref()).collect();
-    match shown[..] {
-        [] => {}
-        [line] => editor.set_status(line.to_string()),
+    let mut rows: Vec<_> = output
+        .text
+        .trim_end()
+        .lines()
+        .map(|line| (line, ""))
+        .collect();
+    match rows[..] {
+        [] => report(editor, output),
+        [(line, _)] if output.failed.is_none() => editor.set_status(line.to_string()),
         _ => {
-            let rows: Vec<(&str, &str)> = shown.iter().map(|line| (*line, "")).collect();
-            let mut info = helix_view::info::Info::new("Shell command", &rows);
+            let language = editor.config().info_language;
+            let title = Label::new("Shell command", "셸 명령").get(language);
+            let failure;
+            if let Some(status) = output.failed {
+                let label = Label::new("shell returned", "셸 종료 코드:").get(language);
+                failure = format!("{label} {status}");
+                rows.push((&failure, ""));
+            }
+            let mut info = helix_view::info::Info::new(title, &rows);
             info.width = info.width.min(editor.tree.area().width.saturating_sub(4));
             editor.show_output(info);
         }

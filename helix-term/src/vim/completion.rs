@@ -40,6 +40,7 @@
 //! The popup menu is there with two matches or more, as with the Oracle's
 //! `completeopt` (`menu,popup`).
 
+use crate::guidance::Label;
 use std::collections::HashSet;
 
 use helix_core::{syntax::config::LanguageServerFeature, RopeSlice};
@@ -63,7 +64,10 @@ const NO_SERVER: &str = "E764: Option 'omnifunc' is not set";
 /// What the Oracle says of `CTRL-X CTRL-U` with no function to complete
 /// with; here the menu of the language server is what it completes with.
 const NO_MENU: &str = "E764: Option 'completefunc' is not set";
-const MENU_DOC: &str = "Language server menu (edits, snippets)";
+const MENU_DOC: Label = Label::new(
+    "Language server menu (edits, snippets)",
+    "언어 서버 메뉴(편집, 스니펫)",
+);
 
 /// What a completion completes with.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -101,23 +105,55 @@ pub enum CtrlX {
 
 /// The implemented CTRL-X sources. Dispatch and discovery use the same
 /// selectors; recognized but unavailable sources are handled as misses below.
-const SOURCES: &[(Kind, &[KeyEvent], &str)] = &[
-    (Kind::Local, &[ctrl('n')], "Next local word"),
-    (Kind::Local, &[ctrl('p')], "Previous local word"),
-    (Kind::Lines, &[ctrl('l')], "Whole lines"),
-    (Kind::Files, &[ctrl('f')], "File names"),
+const SOURCES: &[(Kind, &[KeyEvent], Label)] = &[
+    (
+        Kind::Local,
+        &[ctrl('n')],
+        Label::new("Next local word", "현재 버퍼의 다음 단어"),
+    ),
+    (
+        Kind::Local,
+        &[ctrl('p')],
+        Label::new("Previous local word", "현재 버퍼의 이전 단어"),
+    ),
+    (
+        Kind::Lines,
+        &[ctrl('l')],
+        Label::new("Whole lines", "줄 전체"),
+    ),
+    (
+        Kind::Files,
+        &[ctrl('f')],
+        Label::new("File names", "파일 이름"),
+    ),
     (
         Kind::Include,
         &[ctrl('i'), crate::key!(Tab)],
-        "Include words (current buffer)",
+        Label::new("Include words (current buffer)", "식별자 완성(현재 버퍼만)"),
     ),
-    (Kind::Commands, &[ctrl('v')], "Ex command names"),
-    (Kind::Omni, &[ctrl('o')], "Language server completion"),
+    (
+        Kind::Commands,
+        &[ctrl('v')],
+        Label::new("Ex command names", "Ex 명령 이름"),
+    ),
+    (
+        Kind::Omni,
+        &[ctrl('o')],
+        Label::new("Language server completion", "언어 서버 자동 완성"),
+    ),
 ];
 
-const SCROLL: &[(KeyEvent, bool, &str)] = &[
-    (ctrl('e'), true, "Scroll down one line"),
-    (ctrl('y'), false, "Scroll up one line"),
+const SCROLL: &[(KeyEvent, bool, Label)] = &[
+    (
+        ctrl('e'),
+        true,
+        Label::new("Scroll down one line", "한 줄 아래로 스크롤"),
+    ),
+    (
+        ctrl('y'),
+        false,
+        Label::new("Scroll up one line", "한 줄 위로 스크롤"),
+    ),
 ];
 
 impl CtrlX {
@@ -127,14 +163,15 @@ impl CtrlX {
         shadowed: &[KeyEvent],
     ) -> Vec<(String, &'static str)> {
         let mut rows = Vec::new();
-        let mut add = |keys: &[KeyEvent], doc| {
+        let language = editor.config().info_language;
+        let mut add = |keys: &[KeyEvent], doc: Label| {
             let shown: Vec<_> = keys
                 .iter()
                 .filter(|k| !shadowed.contains(&super::mapping::mapping_key(**k)))
                 .map(super::keys::display)
                 .collect();
             if !shown.is_empty() {
-                rows.push((shown.join(", "), doc));
+                rows.push((shown.join(", "), doc.get(language)));
             }
         };
         if matches!(self, Self::NoOmni) {
@@ -149,8 +186,11 @@ impl CtrlX {
             if has_server(editor) {
                 add(&[ctrl('u')], MENU_DOC);
             }
-            add(&[ctrl('x')], "Restart selection");
-            add(&[ctrl('z')], "End completion");
+            add(
+                &[ctrl('x')],
+                Label::new("Restart selection", "선택 다시 시작"),
+            );
+            add(&[ctrl('z')], Label::new("End completion", "완성 종료"));
         }
         for &(key, _, doc) in SCROLL {
             add(&[key], doc);
@@ -929,7 +969,8 @@ fn show_menu(cx: &mut Cx) {
             (mark, completion.matches[index].as_str())
         })
         .collect();
-    cx.helix.editor.autoinfo = Some(Info::new("Completion", &lines));
+    let title = Label::new("Completion", "완성 후보").get(cx.helix.editor.config().info_language);
+    cx.helix.editor.autoinfo = Some(Info::new(title, &lines));
 }
 
 /// The completion ends with the text as it is: what was typed for it gives

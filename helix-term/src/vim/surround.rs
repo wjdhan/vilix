@@ -74,7 +74,7 @@ fn edit(cx: &mut Cx, changes: [(usize, usize, Option<char>); 2]) {
 /// `ys{motion}`: waits for the character that names the pair.
 pub(super) fn add(cx: &mut Cx, region: &Region) {
     let region = *region;
-    cx.read_char("New surrounding pair", move |cx, ch| {
+    cx.read_char_with_label(crate::guidance::NEW_PAIR, move |cx, ch| {
         let (open, close) = get_pair(ch);
         let (start, end) = cx.with_text(|text| extent(text, &region));
         edit(cx, [(start, start, Some(open)), (end, end, Some(close))]);
@@ -117,7 +117,7 @@ fn replace(cx: &mut Cx) {
     let (Some(old), count) = (cx.arg, cx.count1()) else {
         return;
     };
-    cx.read_char("New surrounding pair", move |cx, new| {
+    cx.read_char_with_label(crate::guidance::NEW_PAIR, move |cx, new| {
         let Some((open, close)) = find(cx, old, count) else {
             return;
         };

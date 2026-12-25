@@ -293,6 +293,26 @@ where
     Ok(chars)
 }
 
+/// Language of Infobox guidance.
+#[derive(Default, Debug, Copy, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum InfoLanguage {
+    #[default]
+    En,
+    Ko,
+}
+
+impl<'de> Deserialize<'de> for InfoLanguage {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        // A derived enum would also accept TOML tables like { ko = {} }.
+        match String::deserialize(deserializer)?.as_str() {
+            "en" => Ok(Self::En),
+            "ko" => Ok(Self::Ko),
+            other => Err(serde::de::Error::unknown_variant(other, &["en", "ko"])),
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case", default, deny_unknown_fields)]
 pub struct Config {
@@ -368,6 +388,8 @@ pub struct Config {
     pub completion_replace: bool,
     /// Whether to display infoboxes. Defaults to true.
     pub auto_info: bool,
+    /// Language of Infobox guidance. Defaults to English.
+    pub info_language: InfoLanguage,
     pub file_picker: FilePickerConfig,
     pub file_explorer: FileExplorerConfig,
     /// Configuration of the statusline elements
@@ -1174,6 +1196,7 @@ impl Default for Config {
             preview_completion_insert: true,
             completion_trigger_len: 2,
             auto_info: true,
+            info_language: InfoLanguage::default(),
             file_picker: FilePickerConfig::default(),
             file_explorer: FileExplorerConfig::default(),
             statusline: StatusLineConfig::default(),

@@ -109,7 +109,7 @@ pub struct WideFind {
 /// or before it, on whichever line it is. `<CR>` is the end of a line.
 pub(super) fn find(cx: &mut Cx, forward: bool, till: bool) {
     let count = cx.count1();
-    cx.read_char("Character to find", move |cx, char| {
+    cx.read_char_with_label(crate::guidance::FIND_CHARACTER, move |cx, char| {
         let find = WideFind {
             char,
             forward,

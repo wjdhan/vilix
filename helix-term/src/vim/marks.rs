@@ -513,16 +513,16 @@ pub mod ex {
     use helix_core::command_line::Args;
     use helix_view::info::Info;
 
-    use crate::{compositor, ui::PromptEvent, vim::jumps};
+    use crate::{compositor, guidance::Label, ui::PromptEvent, vim::jumps};
 
     /// Shows a listing, whose first line is its heading, or the message
     /// there is in its place.
-    fn show(cx: &mut compositor::Context, title: &'static str, listing: Listing) {
+    fn show(cx: &mut compositor::Context, title: Label, listing: Listing) {
         match listing {
             Ok(listing) => {
                 let lines: Vec<(&str, &str)> =
                     listing.lines().skip(1).map(|line| (line, "")).collect();
-                let mut info = Info::new(title, &lines);
+                let mut info = Info::new(title.get(cx.editor.config().info_language), &lines);
                 info.width = info
                     .width
                     .min(cx.editor.tree.area().width.saturating_sub(4));
@@ -577,7 +577,11 @@ pub mod ex {
     pub fn marks(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> Result {
         if event == PromptEvent::Validate {
             let listing = super::listing(cx.editor, args.first().unwrap_or_default().trim());
-            show(cx, super::HEADING, listing);
+            show(
+                cx,
+                Label::new(super::HEADING, " 마크   줄   열 파일/텍스트"),
+                listing,
+            );
         }
         Ok(())
     }
@@ -603,7 +607,11 @@ pub mod ex {
     pub fn jumps(cx: &mut compositor::Context, _args: Args, event: PromptEvent) -> Result {
         if event == PromptEvent::Validate {
             let listing = jumps::listing(cx.editor);
-            show(cx, jumps::JUMPS_HEADING, Ok(listing));
+            show(
+                cx,
+                Label::new(jumps::JUMPS_HEADING, " 점프    줄   열 파일/텍스트"),
+                Ok(listing),
+            );
         }
         Ok(())
     }
@@ -618,7 +626,11 @@ pub mod ex {
     pub fn changes(cx: &mut compositor::Context, _args: Args, event: PromptEvent) -> Result {
         if event == PromptEvent::Validate {
             let listing = jumps::changes(cx.editor);
-            show(cx, jumps::CHANGES_HEADING, Ok(listing));
+            show(
+                cx,
+                Label::new(jumps::CHANGES_HEADING, "  변경    줄   열 텍스트"),
+                Ok(listing),
+            );
         }
         Ok(())
     }

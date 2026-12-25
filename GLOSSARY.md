@@ -36,6 +36,9 @@ _Avoid_: space menu, space mode
 A passive explanation of what may follow an unfinished command or mapping: the available keys and their meanings, or the kind of argument expected. The Leader menu is one use of a next-input hint, not its limit.
 _Avoid_: key picker, Leader menu (for hints outside Leader mappings)
 
+**Infobox guidance**:
+The explanations, titles and labels Vilix shows in Next-input hints, in help while typing an Ex line, and around completion matches and command results. The keys to type, matches and results themselves are not guidance.
+
 ### Conformance
 
 **Oracle**:

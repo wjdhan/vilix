@@ -750,17 +750,32 @@ pub mod ex {
         info::Info,
     };
 
-    use crate::{compositor, ui::PromptEvent};
+    use crate::{compositor, guidance::Label, ui::PromptEvent};
 
     /// The histories the Oracle has, by the name `:history` knows each
     /// under and the character that stands for it. Vilix keeps the first
     /// two; the others are always empty.
-    const NAMES: [(&str, &str, Option<Kind>); 5] = [
-        ("cmd", ":", Some(Kind::Command)),
-        ("search", "/?", Some(Kind::Search)),
-        ("expr", "=", None),
-        ("input", "@", None),
-        ("debug", ">", None),
+    const NAMES: [(&str, &str, Option<Kind>, Label); 5] = [
+        (
+            "cmd",
+            ":",
+            Some(Kind::Command),
+            Label::new("cmd history", "명령 기록"),
+        ),
+        (
+            "search",
+            "/?",
+            Some(Kind::Search),
+            Label::new("search history", "검색 기록"),
+        ),
+        ("expr", "=", None, Label::new("expr history", "표현식 기록")),
+        ("input", "@", None, Label::new("input history", "입력 기록")),
+        (
+            "debug",
+            ">",
+            None,
+            Label::new("debug history", "디버깅 기록"),
+        ),
     ];
 
     /// What `:history` was asked for: which histories (indexes of
@@ -780,7 +795,7 @@ pub mod ex {
             .unwrap_or(args.len());
         let (names, rest) = if letters > 0 {
             let name = &args[..letters];
-            let found = NAMES.iter().position(|(full, _, _)| full.starts_with(name));
+            let found = NAMES.iter().position(|(full, ..)| full.starts_with(name));
             match found {
                 Some(found) => (vec![found], &args[letters..]),
                 None if "all".starts_with(name) => ((0..NAMES.len()).collect(), &args[letters..]),
@@ -790,7 +805,7 @@ pub mod ex {
             let sign = args.chars().next();
             match NAMES
                 .iter()
-                .position(|(_, signs, _)| sign.is_some_and(|sign| signs.contains(sign)))
+                .position(|(_, signs, ..)| sign.is_some_and(|sign| signs.contains(sign)))
             {
                 Some(found) => (vec![found], &args[1..]),
                 None => (vec![0], args),
@@ -834,8 +849,8 @@ pub mod ex {
     /// The listing of one history: its heading, and under it the lines
     /// from `first` to `last` with their numbers, the newest marked `>`. A
     /// negative number counts from the newest line back.
-    pub(crate) fn listing(name: &str, history: Option<&History>, first: i64, last: i64) -> String {
-        let mut out = format!("      #  {name} history");
+    fn listing(heading: &str, history: Option<&History>, first: i64, last: i64) -> String {
+        let mut out = format!("      #  {heading}");
         let entries = history.map(History::entries).unwrap_or_default();
         let Some(newest) = entries.last().map(|entry| entry.index as i64) else {
             return out;
@@ -874,19 +889,20 @@ pub mod ex {
                 return Ok(());
             }
         };
+        let language = cx.editor.config().info_language;
         let histories = &cx.editor.cmdline_history;
         let text = request
             .names
             .iter()
             .map(|&name| {
-                let (name, _, kind) = NAMES[name];
+                let (_, _, kind, heading) = NAMES[name];
                 let history = kind.map(|kind| histories.of(kind));
-                listing(name, history, request.first, request.last)
+                listing(heading.get(language), history, request.first, request.last)
             })
             .collect::<Vec<_>>()
             .join("\n");
         let lines: Vec<(&str, &str)> = text.lines().map(|line| (line, "")).collect();
-        let mut info = Info::new("History", &lines);
+        let mut info = Info::new(Label::new("History", "기록").get(language), &lines);
         info.width = info
             .width
             .min(cx.editor.tree.area().width.saturating_sub(4));

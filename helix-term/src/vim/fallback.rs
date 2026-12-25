@@ -25,8 +25,13 @@ impl Projection {
             return false;
         }
         let suffix = &self.mapped[self.mapped.len() - suffix_len..];
-        let (rows, claimed, consumed) =
-            leader::mapping_level(&editor.mappings, mode, suffix, &self.claimed);
+        let (rows, claimed, consumed) = leader::mapping_level(
+            &editor.mappings,
+            editor.config().info_language,
+            mode,
+            suffix,
+            &self.claimed,
+        );
         self.rows.extend(rows);
         self.claimed.extend(claimed);
         consumed
@@ -95,6 +100,7 @@ impl Engine {
         }
         leader::reader_rows(
             &editor.mappings,
+            editor.config().info_language,
             MapMode::Insert,
             &projection.claimed,
             false,
@@ -135,10 +141,18 @@ impl Engine {
                 } // no idle root menu
                 return leader::reader_rows(
                     &editor.mappings,
+                    editor.config().info_language,
                     mode,
                     &projection.claimed,
                     digits.is_some(),
-                    |claimed| self.bindings.choices_except(&[], context, claimed),
+                    |claimed| {
+                        self.bindings.choices_except(
+                            &[],
+                            context,
+                            claimed,
+                            editor.config().info_language,
+                        )
+                    },
                 );
             };
             if !(digits.is_some() && key.code == KeyCode::Char('0'))
@@ -153,7 +167,7 @@ impl Engine {
             digits = None;
             if key == crate::key!('"') {
                 let Some((name, tail)) = tail.split_first() else {
-                    return register_rows(&projection.claimed);
+                    return register_rows(editor, &projection.claimed);
                 };
                 if !name.unmodified_char().is_some_and(registers::is_register) {
                     return Vec::new();
@@ -217,11 +231,9 @@ impl Engine {
                 {
                     let arg = found.arg();
                     if matches!(arg, Arg::Digraph | Arg::Literal) {
-                        if let Some((key, doc)) = digraphs::Reader::pending_hint(
-                            rest,
-                            arg == Arg::Literal,
-                            &editor.digraphs,
-                        ) {
+                        if let Some((key, doc)) =
+                            digraphs::Reader::pending_hint(rest, arg == Arg::Literal, editor)
+                        {
                             return BindingEnd::Rows(vec![(key.into(), doc.into())]);
                         }
                     }
@@ -234,7 +246,12 @@ impl Engine {
                 _ => break,
             }
         }
-        BindingEnd::Rows(owned(self.bindings.raw_choices(&path, context, shadowed)))
+        BindingEnd::Rows(owned(self.bindings.raw_choices(
+            &path,
+            context,
+            shadowed,
+            editor.config().info_language,
+        )))
     }
 }
 
@@ -247,7 +264,7 @@ fn owned(rows: Vec<(String, &'static str)>) -> Rows {
     rows.into_iter().map(|(k, d)| (k, d.to_owned())).collect()
 }
 
-fn register_rows(shadowed: &[KeyEvent]) -> Rows {
+fn register_rows(editor: &Editor, shadowed: &[KeyEvent]) -> Rows {
     let available = (' '..='~').any(|name| {
         registers::is_register(name)
             && !shadowed
@@ -255,7 +272,14 @@ fn register_rows(shadowed: &[KeyEvent]) -> Rows {
                 .any(|key| key.unmodified_char() == Some(name))
     });
     if available {
-        vec![("name".into(), "Select unmapped register".into())]
+        use crate::guidance::{Label, NAME};
+        let language = editor.config().info_language;
+        vec![(
+            NAME.get(language).into(),
+            Label::new("Select unmapped register", "매핑되지 않은 레지스터 선택")
+                .get(language)
+                .into(),
+        )]
     } else {
         Vec::new()
     }

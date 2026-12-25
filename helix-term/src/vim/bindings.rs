@@ -7,6 +7,7 @@ use std::{
 
 use helix_core::RopeSlice;
 use helix_view::{
+    editor::InfoLanguage,
     input::KeyEvent,
     keyboard::{KeyCode, KeyModifiers},
     Editor,
@@ -33,11 +34,28 @@ pub enum Arg {
 }
 
 impl Arg {
-    fn choices(self, shadowed: &[KeyEvent]) -> Vec<(String, &'static str)> {
+    pub(super) fn choices(
+        self,
+        shadowed: &[KeyEvent],
+        language: InfoLanguage,
+    ) -> Vec<(String, &'static str)> {
+        use crate::guidance::{self, Label};
         let hidden: Vec<_> = shadowed.iter().map(keys::display).collect();
         self.forms()
             .iter()
             .filter_map(|&(forms, doc)| {
+                let doc = guidance::binding(language, doc);
+                // Only these registered forms are placeholders. Literal forms
+                // participate in mapping shadowing under their original keys.
+                let placeholder = match forms {
+                    "character" => Some(guidance::CHARACTER),
+                    "register" => Some(Label::new("register", "레지스터")),
+                    "delimiter" => Some(Label::new("delimiter", "구분 기호")),
+                    _ => None,
+                };
+                if let Some(label) = placeholder {
+                    return Some((label.get(language).into(), doc));
+                }
                 let keys = forms
                     .split(", ")
                     .filter(|key| !hidden.iter().any(|h| h == key))
@@ -758,15 +776,16 @@ impl Bindings {
         prefix: &[KeyEvent],
         context: ChoiceContext,
         shadowed: &[KeyEvent],
+        language: InfoLanguage,
     ) -> Vec<(String, &'static str)> {
         match self.lookup_for(prefix, context.recipient) {
-            Lookup::Prefix => self.choices_except(prefix, context, shadowed),
+            Lookup::Prefix => self.choices_except(prefix, context, shadowed, language),
             Lookup::Found(found)
                 if self.available(found, context) && !found.arg().forms().is_empty() =>
             {
-                let mut rows = found.arg().choices(shadowed);
+                let mut rows = found.arg().choices(shadowed, language);
                 if !matches!(context.recipient, Recipient::Operator { .. }) {
-                    rows.extend(self.choices_except(prefix, context, shadowed));
+                    rows.extend(self.choices_except(prefix, context, shadowed, language));
                 }
                 rows
             }
@@ -805,12 +824,9 @@ impl Bindings {
             .unwrap_or("More commands")
     }
 
-    pub(super) fn choices(
-        &self,
-        prefix: &[KeyEvent],
-        context: ChoiceContext,
-    ) -> Vec<(String, &'static str)> {
-        self.choices_except(prefix, context, &[])
+    #[cfg(test)]
+    fn choices(&self, prefix: &[KeyEvent], context: ChoiceContext) -> Vec<(String, &'static str)> {
+        self.choices_except(prefix, context, &[], InfoLanguage::En)
     }
 
     pub(super) fn choices_except(
@@ -818,6 +834,7 @@ impl Bindings {
         prefix: &[KeyEvent],
         context: ChoiceContext,
         shadowed: &[KeyEvent],
+        language: InfoLanguage,
     ) -> Vec<(String, &'static str)> {
         if let Recipient::Operator { operator, .. } = context.recipient {
             // g@ still reads its input, but cannot apply any region: this
@@ -927,6 +944,9 @@ impl Bindings {
             }
         };
         rows.sort_by(|(a, x), (b, y)| priority(a, x).cmp(&priority(b, y)).then_with(|| a.cmp(b)));
+        for (_, doc) in &mut rows {
+            *doc = crate::guidance::binding(language, doc);
+        }
         rows
     }
 
@@ -1102,10 +1122,6 @@ impl Bindings {
         }
     }
 
-    pub(super) fn insert_choices(&self, prefix: &[KeyEvent]) -> Vec<(String, &'static str)> {
-        self.insert_choices_except(prefix, &[])
-    }
-
     pub(super) fn raw_insert_choices(
         &self,
         prefix: &[KeyEvent],
@@ -1113,29 +1129,29 @@ impl Bindings {
         editor: &Editor,
     ) -> Vec<(String, &'static str)> {
         let mut rows = Vec::new();
+        let language = editor.config().info_language;
         if let Some((command, _)) = self.insert.found(prefix) {
             if command.refused.is_some() && super::modifiable::is_off(editor) {
                 return rows;
             }
-            rows.extend(command.arg.choices(shadowed));
+            rows.extend(command.arg.choices(shadowed, language));
         }
-        if let Some((key, doc)) =
-            super::digraphs::Reader::pending_hint(prefix, true, &editor.digraphs)
-        {
+        if let Some((key, doc)) = super::digraphs::Reader::pending_hint(prefix, true, editor) {
             if self.insert.found(&prefix[..1]).is_some_and(|(command, _)| {
                 command.refused.is_none() || !super::modifiable::is_off(editor)
             }) {
                 rows.push((key.into(), doc));
             }
         }
-        rows.extend(self.insert_choices_except(prefix, shadowed));
+        rows.extend(self.insert_choices(prefix, shadowed, language));
         rows
     }
 
-    fn insert_choices_except(
+    pub(super) fn insert_choices(
         &self,
         prefix: &[KeyEvent],
         shadowed: &[KeyEvent],
+        language: InfoLanguage,
     ) -> Vec<(String, &'static str)> {
         let mut groups = std::collections::BTreeMap::<_, Vec<_>>::new();
         for (path, (_, label)) in &self.insert.bound {
@@ -1150,7 +1166,7 @@ impl Bindings {
             .into_iter()
             .map(|(doc, mut keys)| {
                 keys.sort();
-                (keys.join(", "), doc)
+                (keys.join(", "), crate::guidance::binding(language, doc))
             })
             .collect()
     }
@@ -1276,6 +1292,86 @@ impl Bindings {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn built_in_descriptions_and_conditional_groups_have_korean_guidance() {
+        let b = super::super::Engine::default().bindings;
+        for &doc in b
+            .normal_docs
+            .values()
+            .chain(b.visual_docs.values())
+            .chain(b.block_docs.values())
+            .chain(b.doubled_docs.values())
+            .chain(b.text_objects.bound.values().map(|object| &object.doc))
+            .chain(b.insert.bound.values().filter_map(|(_, doc)| doc.as_ref()))
+        {
+            let ko = crate::guidance::binding(InfoLanguage::Ko, doc);
+            assert!(!ko.is_empty() && ko != doc, "{doc}");
+        }
+
+        // Include synthetic groups, counts, forced kinds and the special
+        // close action in the command-line window, not just leaf bindings.
+        let delete = keys::parse("d");
+        for recipient in [
+            Recipient::Normal { tildeop: false },
+            Recipient::Visual { block: false },
+            Recipient::Visual { block: true },
+            Recipient::Operator {
+                operator: &delete,
+                counting: true,
+                blockwise: false,
+            },
+        ] {
+            for cmdwin in [false, true] {
+                let context = ChoiceContext {
+                    recipient,
+                    cmdwin,
+                    manual_folds: true,
+                    modifiable: true,
+                };
+                for prefix in [vec![], keys::parse("<C-w>"), Bindings::counted("z", "")] {
+                    let en = b.choices(&prefix, context);
+                    let ko = b.choices_except(&prefix, context, &[], InfoLanguage::Ko);
+                    assert_eq!(en.len(), ko.len());
+                    for ((key, english), (localized_key, korean)) in en.iter().zip(&ko) {
+                        assert_eq!(key, localized_key);
+                        assert!(!korean.is_empty() && korean != english, "{key}: {english}");
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn every_argument_keeps_literal_keys_and_localizes_placeholders() {
+        let b = super::super::Engine::default().bindings;
+        let commands = b
+            .commands
+            .bound
+            .values()
+            .chain(b.in_normal.bound.values())
+            .chain(b.visual.bound.values())
+            .chain(b.visual_block.bound.values())
+            .chain(b.insert.bound.values().map(|(command, _)| command));
+        for arg in commands
+            .map(|command| command.arg)
+            .chain(b.motions.bound.values().map(|motion| motion.arg))
+            .chain(b.after_operators.bound.values().map(|found| found.arg()))
+        {
+            let ko = arg.choices(&[], InfoLanguage::Ko);
+            assert_eq!(arg.forms().len(), ko.len());
+            for (&(key, english), (shown, korean)) in arg.forms().iter().zip(ko) {
+                assert!(!korean.is_empty() && korean != english, "{key}: {english}");
+                let expected = match key {
+                    "character" => "글자",
+                    "register" => "레지스터",
+                    "delimiter" => "구분 기호",
+                    literal => literal,
+                };
+                assert_eq!(shown, expected);
+            }
+        }
+    }
 
     #[test]
     fn every_registered_selection_continuation_has_a_label() {

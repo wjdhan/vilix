@@ -1,10 +1,12 @@
 use crate::compositor::{Component, Compositor, Context, Event, EventResult};
+use crate::guidance::Label;
 use crate::vim::{abbrev, cmdline, wildmenu, Focus};
 use crate::{alt, ctrl, key, shift, ui};
 use arc_swap::ArcSwap;
 use helix_core::syntax;
 use helix_view::cmdline::Kind;
 use helix_view::document::Mode;
+use helix_view::editor::InfoLanguage;
 use helix_view::input::{KeyEvent, MouseButton, MouseEventKind};
 use helix_view::keyboard::{KeyCode, KeyModifiers};
 use helix_view::mappings::MapMode;
@@ -12,7 +14,7 @@ use std::sync::Arc;
 use std::{borrow::Cow, ops::RangeFrom};
 use tui::buffer::Buffer as Surface;
 use tui::text::Span;
-use tui::widgets::{Block, Widget};
+use tui::widgets::{Block, Paragraph, Widget, Wrap};
 
 use helix_core::{
     unicode::segmentation::UnicodeSegmentation, unicode::width::UnicodeWidthStr, Position,
@@ -25,7 +27,7 @@ use helix_view::{
 pub type Completion = (RangeFrom<usize>, Span<'static>);
 type CompletionFn = Box<dyn FnMut(&Editor, &str) -> Vec<Completion>>;
 type CallbackFn = Box<dyn FnMut(&mut Context, &str, PromptEvent)>;
-pub type DocFn = Box<dyn Fn(&str) -> Option<Cow<str>>>;
+pub type DocFn = Box<dyn Fn(&str, InfoLanguage) -> Option<Cow<str>>>;
 
 // Focus-loss cleanup runs asynchronously, after any already queued keys.
 static NEXT_PROMPT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
@@ -136,7 +138,7 @@ impl Prompt {
             typed_in_prompt: false,
             completion_fn: Box::new(completion_fn),
             callback_fn: Box::new(callback_fn),
-            doc_fn: Box::new(|_| None),
+            doc_fn: Box::new(|_, _| None),
             special: None,
             register: None,
             lookfor: None,
@@ -327,7 +329,8 @@ impl Prompt {
             return;
         }
         let lines: Vec<(&str, &str)> = lines.iter().map(|line| (line.as_str(), "")).collect();
-        cx.editor.autoinfo = Some(helix_view::info::Info::new("Matches", &lines));
+        let title = Label::new("Matches", "일치 항목").get(cx.editor.config().info_language);
+        cx.editor.autoinfo = Some(helix_view::info::Info::new(title, &lines));
         self.listed = true;
         if active {
             // Cycle matches of the text on the line now, not the prefix
@@ -546,7 +549,10 @@ impl Prompt {
         }
     }
 
-    fn backslash_choices(shadowed: &[KeyEvent]) -> Vec<(String, &'static str)> {
+    fn backslash_choices(
+        shadowed: &[KeyEvent],
+        language: helix_view::editor::InfoLanguage,
+    ) -> Vec<(String, &'static str)> {
         let keys = [ctrl!('n'), ctrl!('g')]
             .iter()
             .filter(|key| !shadowed.contains(key))
@@ -555,9 +561,15 @@ impl Prompt {
             .join(", ");
         let mut rows = Vec::new();
         if !keys.is_empty() {
-            rows.push((keys, "Abandon command line"));
+            rows.push((
+                keys,
+                Label::new("Abandon command line", "명령줄 취소").get(language),
+            ));
         }
-        rows.push(("text".into(), "Insert CTRL-\\ before text"));
+        rows.push((
+            Label::new("text", "텍스트").get(language).into(),
+            Label::new("Insert CTRL-\\ before text", "텍스트 앞에 CTRL-\\ 입력").get(language),
+        ));
         rows
     }
 
@@ -577,17 +589,21 @@ impl Prompt {
         {
             return None;
         }
+        let language = editor.config().info_language;
         if let Some(reader) = self.special {
-            Some(reader.hint())
+            Some(reader.hint(language))
         } else if !self.backslash {
             vim.mapping_hint(editor, MapMode::Cmdline, |raw, shadowed| match &raw[..] {
-                [key] if *key == ctrl!('\\') => Self::backslash_choices(shadowed),
-                keys => crate::vim::digraphs::Reader::pending_hint(keys, true, &editor.digraphs)
+                [key] if *key == ctrl!('\\') => Self::backslash_choices(shadowed, language),
+                keys => crate::vim::digraphs::Reader::pending_hint(keys, true, editor)
                     .map(|(key, doc)| vec![(key.into(), doc)])
                     .unwrap_or_default(),
             })
         } else {
-            Some(Info::new("Command line", &Self::backslash_choices(&[])))
+            Some(Info::new(
+                Label::new("Command line", "명령줄").get(language),
+                &Self::backslash_choices(&[], language),
+            ))
         }
     }
 
@@ -971,38 +987,24 @@ impl Prompt {
             .as_ref()
             .is_some_and(|menu| menu.display == wildmenu::Display::Popup);
         // the popup menu and the listing of `CTRL-D` are in its place
-        if let Some(doc) = (self.doc_fn)(&self.line).filter(|_| !wild_shown && !self.listed) {
-            let mut text = ui::Text::new(doc.to_string());
-
-            let max_width = BASE_WIDTH * 3;
-            let horizontal_padding = 2; // border + margin
-            let vertical_padding = 1; // border only
-            let text_width = max_width - horizontal_padding * 2;
-
-            let viewport = area;
-
-            let (_width, height) = ui::text::required_size(&text.contents, text_width);
-
-            let area = viewport.intersection(Rect::new(
-                completion_area.x,
-                completion_area
-                    .y
-                    .saturating_sub(height + vertical_padding * 2),
-                max_width,
-                height + vertical_padding * 2,
-            ));
-
-            let background = theme.get("ui.help");
-            surface.clear_with(area, background);
-
-            let block = Block::bordered()
-                // .title(self.title.as_str())
-                .border_style(background);
-
-            let inner = block.inner(area).inner(Margin::horizontal(1));
-
-            block.render(area, surface);
-            text.render(inner, surface, cx);
+        let available = area.clip_bottom((height + 1).max(2)); // prompt, completions and status
+        if !wild_shown && !self.listed && available.height >= 3 && available.width >= 6 {
+            if let Some(doc) = (self.doc_fn)(&self.line, cx.editor.config().info_language) {
+                let width = available.width.min(BASE_WIDTH * 3);
+                let text = tui::text::Text::from(doc);
+                let paragraph = Paragraph::new(&text).wrap(Wrap { trim: false });
+                // Measure with the same word wrapping as rendering, inside
+                // both borders and the one-cell margins.
+                let (_, lines) = paragraph.required_size(width - 4);
+                let height = (lines + 2).min(available.height);
+                let area = Rect::new(available.x, available.bottom() - height, width, height);
+                let background = theme.get("ui.help");
+                surface.clear_with(area, background);
+                let block = Block::bordered().border_style(background);
+                let inner = block.inner(area).inner(Margin::horizontal(1));
+                block.render(area, surface);
+                paragraph.render(inner, surface);
+            }
         }
 
         let line = area.height - 1;

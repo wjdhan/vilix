@@ -9,11 +9,13 @@
 
 use helix_view::{
     digraphs::Digraphs,
+    editor::InfoLanguage,
     input::KeyEvent,
     keyboard::{KeyCode, KeyModifiers},
 };
 
 use super::{keys, Bindings, Command, Cx};
+use crate::guidance::{self, Label};
 
 /// Registers the bindings of this module.
 pub(super) fn register(bindings: &mut Bindings) {
@@ -198,34 +200,53 @@ impl Reader {
     pub(crate) fn pending_hint(
         keys: &[KeyEvent],
         literal: bool,
-        digraphs: &Digraphs,
+        editor: &helix_view::Editor,
     ) -> Option<(&'static str, &'static str)> {
         let (first, rest) = keys.split_first()?;
         let mut reader = Self::started_by(*first, literal)?;
         for &key in rest {
-            if !matches!(reader.feed(key, digraphs), Read::More) {
+            if !matches!(reader.feed(key, &editor.digraphs), Read::More) {
                 return None;
             }
         }
-        Some(reader.hint_row())
+        Some(reader.hint_row(editor.config().info_language))
     }
 
     /// The next input accepted at this point, without echoing typed characters.
-    pub(crate) fn hint(&self) -> helix_view::info::Info {
-        helix_view::info::Info::new("Character input", &[self.hint_row()])
+    pub(crate) fn hint(&self, language: InfoLanguage) -> helix_view::info::Info {
+        helix_view::info::Info::new(
+            guidance::CHARACTER_INPUT.get(language),
+            &[self.hint_row(language)],
+        )
     }
 
-    pub(crate) fn hint_row(&self) -> (&'static str, &'static str) {
-        match self.kind {
-            Kind::Digraph { first: None } => ("character", "First digraph character"),
-            Kind::Digraph { first: Some(_) } => ("character", "Second digraph character"),
+    fn hint_row(&self, language: InfoLanguage) -> (&'static str, &'static str) {
+        let (key, doc) = match self.kind {
+            Kind::Digraph { first } => (
+                guidance::CHARACTER.get(language),
+                if first.is_none() {
+                    Label::new("First digraph character", "다이그래프 첫 번째 글자")
+                } else {
+                    Label::new("Second digraph character", "다이그래프 두 번째 글자")
+                },
+            ),
             Kind::Literal { number, .. } => match number.radix() {
-                16 => ("0-9 a-f A-F", "Hexadecimal digit"),
-                8 => ("0-7", "Octal digit"),
-                _ if number.digits != 0 => ("0-9", "Decimal digit"),
-                _ => ("key or number", "Literal character (decimal, x/o/u/U)"),
+                16 => (
+                    "0-9 a-f A-F",
+                    Label::new("Hexadecimal digit", "16진수 한 자리"),
+                ),
+                8 => ("0-7", Label::new("Octal digit", "8진수 한 자리")),
+                _ if number.digits != 0 => ("0-9", Label::new("Decimal digit", "10진수 한 자리")),
+                _ => (
+                    Label::new("key or number", "키 또는 숫자").get(language),
+                    Label::new(
+                        "Literal character (decimal, x/o/u/U)",
+                        "글자 그대로 입력(10진수, x/o/u/U)",
+                    ),
+                ),
             },
-        }
+        };
+        (key, doc.get(language))
     }
 
     /// Whether the reader was started by `CTRL-K`.
@@ -321,10 +342,13 @@ pub(super) fn typed(cx: &mut Cx, read: &Read, digraph: bool) {
 
 /// The Ex command `:digraphs`.
 pub mod ex {
-    use helix_core::{command_line::Args, unicode::width::UnicodeWidthChar};
-    use helix_view::{digraphs::Digraphs, info::Info};
+    use helix_core::{
+        command_line::Args,
+        unicode::width::{UnicodeWidthChar, UnicodeWidthStr},
+    };
+    use helix_view::{digraphs::Digraphs, editor::InfoLanguage, info::Info};
 
-    use crate::{compositor, ui::PromptEvent};
+    use crate::{compositor, guidance::Label, ui::PromptEvent};
 
     /// How wide the listing of one digraph is.
     const COLUMN: usize = 13;
@@ -343,43 +367,51 @@ pub mod ex {
 
     /// Where `:digraphs!` puts its headers: before the first digraph of a
     /// character from this one on.
-    const HEADERS: [(u32, &str); 26] = [
-        (0xa1, "Latin supplement"),
-        (0x386, "Greek and Coptic"),
-        (0x401, "Cyrillic"),
-        (0x5d0, "Hebrew"),
-        (0x60c, "Arabic"),
-        (0x1e02, "Latin extended"),
-        (0x1f00, "Greek extended"),
-        (0x2002, "Punctuation"),
-        (0x2070, "Super- and subscripts"),
-        (0x20a4, "Currency"),
-        (0x2103, "Other"),
-        (0x2160, "Roman numbers"),
-        (0x2190, "Arrows"),
-        (0x2200, "Mathematical operators"),
-        (0x2302, "Technical"),
-        (0x2423, "Other"),
-        (0x2500, "Box drawing"),
-        (0x2580, "Block elements"),
-        (0x25a0, "Geometric shapes"),
-        (0x2605, "Symbols"),
-        (0x2713, "Dingbats"),
-        (0x3000, "CJK symbols and punctuation"),
-        (0x3041, "Hiragana"),
-        (0x30a1, "Katakana"),
-        (0x3105, "Bopomofo"),
-        (0x3220, "Other"),
+    const HEADERS: [(u32, Label); 26] = [
+        (0xa1, Label::new("Latin supplement", "라틴 문자 보충")),
+        (
+            0x386,
+            Label::new("Greek and Coptic", "그리스 문자와 콥트 문자"),
+        ),
+        (0x401, Label::new("Cyrillic", "키릴 문자")),
+        (0x5d0, Label::new("Hebrew", "히브리 문자")),
+        (0x60c, Label::new("Arabic", "아랍 문자")),
+        (0x1e02, Label::new("Latin extended", "라틴 문자 확장")),
+        (0x1f00, Label::new("Greek extended", "그리스 문자 확장")),
+        (0x2002, Label::new("Punctuation", "문장 부호")),
+        (
+            0x2070,
+            Label::new("Super- and subscripts", "위 첨자와 아래 첨자"),
+        ),
+        (0x20a4, Label::new("Currency", "통화 기호")),
+        (0x2103, Label::new("Other", "기타")),
+        (0x2160, Label::new("Roman numbers", "로마 숫자")),
+        (0x2190, Label::new("Arrows", "화살표")),
+        (0x2200, Label::new("Mathematical operators", "수학 연산자")),
+        (0x2302, Label::new("Technical", "기술 기호")),
+        (0x2423, Label::new("Other", "기타")),
+        (0x2500, Label::new("Box drawing", "괘선 문자")),
+        (0x2580, Label::new("Block elements", "블록 요소")),
+        (0x25a0, Label::new("Geometric shapes", "기하 도형")),
+        (0x2605, Label::new("Symbols", "기호")),
+        (0x2713, Label::new("Dingbats", "장식 기호")),
+        (
+            0x3000,
+            Label::new("CJK symbols and punctuation", "한중일 기호와 문장 부호"),
+        ),
+        (0x3041, Label::new("Hiragana", "히라가나")),
+        (0x30a1, Label::new("Katakana", "가타카나")),
+        (0x3105, Label::new("Bopomofo", "주음부호")),
+        (0x3220, Label::new("Other", "기타")),
     ];
 
     /// The listing of `:digraphs` in lines `width` wide: for each digraph
     /// its two characters, the character it types and the value of that in
     /// decimal. With `headers`, a line that names the kind of characters
     /// goes before each group of them.
-    fn listing(digraphs: &Digraphs, width: usize, headers: bool) -> String {
-        let per_line = (width / COLUMN).max(1);
+    fn listing(digraphs: &Digraphs, width: usize, headers: bool, language: InfoLanguage) -> String {
         let mut out = String::new();
-        let mut in_line = 0;
+        let mut line_width = 0;
         let mut header = 0;
         for (first, second, c) in digraphs.iter() {
             let mut title = None;
@@ -392,28 +424,31 @@ pub mod ex {
                 header += 1;
             }
             if let Some(title) = title {
-                if in_line > 0 {
-                    out.truncate(out.trim_end().len());
+                if line_width > 0 {
                     out.push('\n');
                 }
-                out.push_str(title);
+                out.push_str(title.get(language));
                 out.push('\n');
-                in_line = 0;
+                line_width = 0;
             }
             let (shown, shown_width) = shown(c);
             let pad = 2usize.saturating_sub(shown_width);
-            let number = (c as u32).to_string();
-            out.push_str(&format!("{first}{second} {shown}{:pad$} {number:>3}", ""));
-            in_line += 1;
-            if in_line == per_line {
-                out.push('\n');
-                in_line = 0;
-            } else {
-                let entry_width = 3 + shown_width + pad + 1 + number.len().max(3);
-                out.push_str(&" ".repeat(COLUMN.saturating_sub(entry_width).max(1)));
+            let entry = format!("{first}{second} {shown}{:pad$} {:>3}", "", c as u32);
+            let entry_width = entry.width();
+            if line_width > 0 {
+                // Leave at least one space, even when wide keys fill a column.
+                let gap = COLUMN - line_width % COLUMN;
+                if line_width + gap + COLUMN.max(entry_width) > width {
+                    out.push('\n');
+                    line_width = 0;
+                } else {
+                    out.extend(std::iter::repeat_n(' ', gap));
+                    line_width += gap;
+                }
             }
+            out.push_str(&entry);
+            line_width += entry_width;
         }
-        out.truncate(out.trim_end().len());
         out
     }
 
@@ -461,9 +496,11 @@ pub mod ex {
             return;
         }
         let width = usize::from(cx.editor.tree.area().width.saturating_sub(4));
-        let listing = listing(&cx.editor.digraphs, width, headers);
+        let language = cx.editor.config().info_language;
+        let listing = listing(&cx.editor.digraphs, width, headers, language);
         let lines: Vec<(&str, &str)> = listing.lines().map(|line| (line, "")).collect();
-        cx.editor.show_output(Info::new("Digraphs", &lines));
+        let title = Label::new("Digraphs", "다이그래프").get(language);
+        cx.editor.show_output(Info::new(title, &lines));
     }
 
     /// `:digraphs`: lists the digraphs, or with arguments defines some.

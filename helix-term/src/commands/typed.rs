@@ -1,6 +1,7 @@
 use std::fmt::Write;
 use std::ops::{self, Deref};
 
+use crate::guidance::{commands as guidance, Label};
 use crate::job::Job;
 
 use super::*;
@@ -11,7 +12,7 @@ use helix_core::indent::MAX_INDENT;
 use helix_core::line_ending;
 use helix_stdx::path::home_dir;
 use helix_view::document::DEFAULT_LANGUAGE_NAME;
-use helix_view::editor::{CloseError, ConfigEvent};
+use helix_view::editor::{CloseError, ConfigEvent, InfoLanguage};
 use helix_view::expansion;
 use serde_json::Value;
 use ui::completers::{self, Completer};
@@ -1936,7 +1937,9 @@ fn show_registers(
     let names = args.first().unwrap_or_default();
     let listing = crate::vim::registers::listing(cx.editor, names);
     let lines: Vec<(&str, &str)> = listing.lines().skip(1).map(|line| (line, "")).collect();
-    let mut info = helix_view::info::Info::new("Type Name Content", &lines);
+    let title =
+        Label::new("Type Name Content", " 종류 이름 내용").get(cx.editor.config().info_language);
+    let mut info = helix_view::info::Info::new(title, &lines);
     // a register can hold very long lines
     info.width = info
         .width
@@ -4127,6 +4130,32 @@ fn command_line(cx: &mut Context, line: String, cursor: Option<usize>) {
 }
 
 #[test]
+fn every_registered_command_has_korean_help_with_the_same_literal_examples() {
+    for command in TYPABLE_COMMAND_LIST {
+        let korean = guidance::help(InfoLanguage::Ko, command);
+        assert_ne!(korean, command.doc, ":{}", command.name);
+        // Leave space in a 30-cell column for a single key and two blanks.
+        let summary = guidance::summary(InfoLanguage::Ko, command);
+        assert!(
+            (1..=27).contains(&helix_core::unicode::width::UnicodeWidthStr::width(summary)),
+            ":{}: {summary}",
+            command.name
+        );
+        for flag in command.signature.flags {
+            let translated = guidance::flag_help(InfoLanguage::Ko, flag);
+            assert_ne!(translated, flag.doc, "--{}", flag.name);
+        }
+        for literal in command.doc.split('`').skip(1).step_by(2) {
+            assert!(
+                korean.contains(&format!("`{literal}`")),
+                ":{}: missing {literal} in {korean}",
+                command.name
+            );
+        }
+    }
+}
+
+#[test]
 fn command_hints_explain_the_command_without_editor_comparisons() {
     for command in TYPABLE_COMMAND_LIST {
         let doc = command.doc.to_ascii_lowercase();
@@ -4148,17 +4177,19 @@ fn command_hints_explain_the_command_without_editor_comparisons() {
     }
 }
 
-fn command_line_doc(input: &str) -> Option<Cow<'_, str>> {
+fn command_line_doc(input: &str, language: InfoLanguage) -> Option<Cow<'_, str>> {
     let command = crate::vim::ex::line::command_of(input)?;
+    let help = guidance::help(language, command);
 
     if command.aliases.is_empty() && command.signature.flags.is_empty() {
-        return Some(Cow::Borrowed(command.doc));
+        return Some(Cow::Borrowed(help));
     }
 
-    let mut doc = command.doc.to_string();
+    let mut doc = help.to_string();
 
     if !command.aliases.is_empty() {
-        write!(doc, "\nAliases: {}", command.aliases.join(", ")).unwrap();
+        let aliases = Label::new("Aliases", "별칭").get(language);
+        write!(doc, "\n{aliases}: {}", command.aliases.join(", ")).unwrap();
     }
 
     if !command.signature.flags.is_empty() {
@@ -4179,7 +4210,7 @@ fn command_line_doc(input: &str) -> Option<Cow<'_, str>> {
             name_len + alias_len + arg_len
         }
 
-        doc.push_str("\nFlags:");
+        doc.push_str(Label::new("\nFlags:", "\n플래그:").get(language));
 
         let max_flag_len = command.signature.flags.iter().map(flag_len).max().unwrap();
 
@@ -4189,7 +4220,7 @@ fn command_line_doc(input: &str) -> Option<Cow<'_, str>> {
             write!(
                 doc,
                 "\n  --{flag_text}{spacer:spacing$}  {doc}",
-                doc = flag.doc,
+                doc = guidance::flag_help(language, flag),
                 // `fmt::Arguments` does not respect width controls so we must place the spacers
                 // explicitly:
                 spacer = "",

@@ -7,6 +7,7 @@ pub mod commands;
 pub mod compositor;
 pub mod config;
 pub mod events;
+mod guidance;
 pub mod health;
 pub mod job;
 pub mod keymap;

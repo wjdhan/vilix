@@ -124,6 +124,8 @@ Try `d` to see motions and text objects, or `f` for a reminder that the next key
 
 Hints appear on the next redraw while a command is unfinished. A built-in `g` by itself has no deadline: mapping `timeoutlen` is not a display delay. To hide the hints, set `auto-info = false` under `[editor]`; the same keys still work.
 
+To see hints and the Leader menu in Korean, set [`info-language = "ko"`](./editor.md#infobox-guidance) under `[editor]`. The description of a single recognized `<Cmd>` command follows the language setting. When a hint shows the mapping's right-hand side instead, it stays exactly as written.
+
 Ordinary typing, paste and printable-first text mappings stay quiet. Explicit control sequences in Insert, Replace and the Ex or search line can show hints. Pickers, completion lists and prompts that already explain their input keep their own display.
 
 ## The Leader menu

@@ -24,6 +24,7 @@ use helix_view::{
 use super::{line, lines, substitute};
 use crate::{
     compositor,
+    guidance::Label,
     ui::PromptEvent,
     vim::{self, jumps, marks, text, Bindings},
 };
@@ -428,7 +429,8 @@ fn finish(cx: &mut compositor::Context) {
         [line] => cx.editor.set_status(line.clone()),
         lines => {
             let rows: Vec<(&str, &str)> = lines.iter().map(|line| (line.as_str(), "")).collect();
-            let mut info = Info::new("Lines", &rows);
+            let title = Label::new("Lines", "줄 목록").get(cx.editor.config().info_language);
+            let mut info = Info::new(title, &rows);
             info.width = info
                 .width
                 .min(cx.editor.tree.area().width.saturating_sub(4));

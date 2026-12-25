@@ -3,12 +3,13 @@ use super::{Bindings, Command, Cx};
 use crate::{
     commands::lsp,
     compositor,
+    guidance::{Label, TagColumns},
     job::{Callback, Jobs},
     ui::PromptEvent,
 };
 use helix_core::{
     chars::char_is_word, command_line::Args, syntax::config::LanguageServerFeature as Feature,
-    Selection,
+    unicode::width::UnicodeWidthStr, Selection,
 };
 use helix_view::{
     editor::Action,
@@ -532,6 +533,15 @@ pub(crate) fn ex_tags(
             return Ok(());
         }
         let stack = &helix_view::view!(cx.editor).tags;
+        let language = cx.editor.config().info_language;
+        let TagColumns {
+            title,
+            target_width,
+            tag_width,
+        } = TagColumns::new(
+            language,
+            stack.entries.iter().map(|entry| entry.name.as_str()),
+        );
         let rows: Vec<_> = stack
             .entries
             .iter()
@@ -552,21 +562,23 @@ pub(crate) fn ex_tags(
                             doc.display_name()
                         )
                     })
-                    .unwrap_or_else(|| "[deleted]".into());
+                    .unwrap_or_else(|| Label::new("[deleted]", "[삭제됨]").get(language).into());
+                let pad = tag_width.saturating_sub(entry.name.width());
                 (
                     format!(
-                        "{} {:>2} {:>2} {} {}",
+                        "{} {:>2} {:>target_width$} {}{:pad$} {}",
                         if i == stack.depth { ">" } else { " " },
                         i + 1,
                         entry.selected + 1,
                         entry.name,
+                        "",
                         origin
                     ),
                     "",
                 )
             })
             .collect();
-        let mut info = helix_view::info::Info::new("# TO tag FROM", &rows);
+        let mut info = helix_view::info::Info::new(title, &rows);
         info.width = info
             .width
             .min(cx.editor.tree.area().width.saturating_sub(4));

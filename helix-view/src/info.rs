@@ -8,7 +8,7 @@ pub struct Info {
     pub title: Cow<'static, str>,
     /// Text body, should contain newlines.
     pub text: String,
-    /// Body width.
+    /// Width in display cells, including the title but not border or margins.
     pub width: u16,
     /// Body height.
     pub height: u16,
@@ -22,36 +22,25 @@ impl Info {
         V: AsRef<str>,
     {
         let title = title.into();
-        if body.is_empty() {
-            return Self {
-                height: 1,
-                width: title.len() as u16,
-                text: "".to_string(),
-                title,
-            };
-        }
-
         let item_width = body
             .iter()
             .map(|(item, _)| item.as_ref().width())
             .max()
-            .unwrap();
+            .unwrap_or(0);
         let mut text = String::new();
 
         for (item, desc) in body {
-            let _ = writeln!(
-                text,
-                "{:width$}  {}",
-                item.as_ref(),
-                desc.as_ref(),
-                width = item_width
-            );
+            let item = item.as_ref();
+            text.push_str(item);
+            text.extend(std::iter::repeat_n(' ', item_width - item.width() + 2));
+            let _ = writeln!(text, "{}", desc.as_ref());
         }
 
+        let width = text.lines().map(str::width).fold(title.width(), usize::max);
         Self {
             title,
-            width: text.lines().map(|l| l.width()).max().unwrap() as u16,
-            height: body.len() as u16,
+            width: u16::try_from(width).unwrap_or(u16::MAX),
+            height: u16::try_from(text.lines().count().max(1)).unwrap_or(u16::MAX),
             text,
         }
     }
